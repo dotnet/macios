@@ -168,11 +168,11 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher.OnActivated2(Foundation.NSObject)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher.ValidateMenuItem(AppKit.NSMenuItem)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2594_AppKit_ActionDispatcher_OnActivated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2595_AppKit_ActionDispatcher_OnActivated2(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2596_AppKit_ActionDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2597_AppKit_ActionDispatcher_ValidateMenuItem(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2598_AppKit_ActionDispatcher_get_WorksWhenModal(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2608_AppKit_ActionDispatcher_OnActivated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2609_AppKit_ActionDispatcher_OnActivated2(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2610_AppKit_ActionDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2611_AppKit_ActionDispatcher_ValidateMenuItem(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2612_AppKit_ActionDispatcher_get_WorksWhenModal(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext.Post(System.Threading.SendOrPostCallback, System.Object)
@@ -195,7 +195,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate..ctor(Foundation.NSObjectFlag)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate..ctor(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__.callback_2807_AppKit_NSApplicationDelegate__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__.callback_2821_AppKit_NSApplicationDelegate__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer..cctor()
@@ -206,7 +206,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSClickGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback.Activated(AppKit.NSClickGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2756_AppKit_NSClickGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2770_AppKit_NSClickGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer..cctor()
@@ -218,17 +218,17 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch..ctor(System.Action)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch.Activated()
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__.callback_2747_AppKit_NSGestureRecognizer_ParameterlessDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__.callback_2761_AppKit_NSGestureRecognizer_ParameterlessDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch..cctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch..ctor(System.Action`1<AppKit.NSGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch.Activated(AppKit.NSGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__.callback_2748_AppKit_NSGestureRecognizer_ParametrizedDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__.callback_2762_AppKit_NSGestureRecognizer_ParametrizedDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2746_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2760_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer..cctor()
@@ -239,7 +239,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSMagnificationGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback.Activated(AppKit.NSMagnificationGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2757_AppKit_NSMagnificationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2771_AppKit_NSMagnificationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMenuItem
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMenuItem._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSMenuItem..cctor()
@@ -256,7 +256,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSPanGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback.Activated(AppKit.NSPanGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2758_AppKit_NSPanGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2772_AppKit_NSPanGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer..cctor()
@@ -267,7 +267,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSPressGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback.Activated(AppKit.NSPressGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2759_AppKit_NSPressGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2773_AppKit_NSPressGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSResponder
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSResponder._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSResponder..cctor()
@@ -283,7 +283,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSRotationGestureRecognizer>)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback.Activated(AppKit.NSRotationGestureRecognizer)
 .xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2760_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2774_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray..cctor()
@@ -329,14 +329,14 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher.Apply()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2481_Foundation_NSAsyncDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2482_Foundation_NSAsyncDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2495_Foundation_NSAsyncDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2496_Foundation_NSAsyncDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher..cctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher..ctor(System.Threading.SendOrPostCallback, System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher.Apply()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2484_Foundation_NSAsyncSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2498_Foundation_NSAsyncSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSComparisonResult
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSComparisonResult Foundation.NSComparisonResult::Ascending
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSComparisonResult Foundation.NSComparisonResult::Descending
@@ -346,8 +346,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher..ctor()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher.Apply()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2476_Foundation_NSDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2477_Foundation_NSDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2490_Foundation_NSDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2491_Foundation_NSDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
@@ -454,8 +454,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer.Drain(Foundation.NSObject)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer.ScheduleDrain()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2509_Foundation_NSObject_NSObject_Disposer__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2510_Foundation_NSObject_NSObject_Disposer_Drain(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2523_Foundation_NSObject_NSObject_Disposer__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2524_Foundation_NSObject_NSObject_Disposer_Drain(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags Foundation.NSObject/XamarinGCHandleFlags::HasManagedRef
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags Foundation.NSObject/XamarinGCHandleFlags::InitialSet
@@ -491,7 +491,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher..ctor(System.Threading.SendOrPostCallback, System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher.Apply()
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__
-.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2479_Foundation_NSSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2493_Foundation_NSSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSValue
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSValue._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:Foundation.NSValue..cctor()
@@ -27241,11 +27241,11 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher.OnActivated2(Foundation.NSObject)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher.ValidateMenuItem(AppKit.NSMenuItem)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2594_AppKit_ActionDispatcher_OnActivated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2595_AppKit_ActionDispatcher_OnActivated2(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2596_AppKit_ActionDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2597_AppKit_ActionDispatcher_ValidateMenuItem(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2598_AppKit_ActionDispatcher_get_WorksWhenModal(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2608_AppKit_ActionDispatcher_OnActivated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2609_AppKit_ActionDispatcher_OnActivated2(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2610_AppKit_ActionDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2611_AppKit_ActionDispatcher_ValidateMenuItem(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.ActionDispatcher/__Registrar_Callbacks__.callback_2612_AppKit_ActionDispatcher_get_WorksWhenModal(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.AppKitSynchronizationContext.Post(System.Threading.SendOrPostCallback, System.Object)
@@ -27268,7 +27268,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate..ctor(Foundation.NSObjectFlag)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate..ctor(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__.callback_2807_AppKit_NSApplicationDelegate__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSApplicationDelegate/__Registrar_Callbacks__.callback_2821_AppKit_NSApplicationDelegate__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer..cctor()
@@ -27279,7 +27279,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSClickGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback.Activated(AppKit.NSClickGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2756_AppKit_NSClickGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSClickGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2770_AppKit_NSClickGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer..cctor()
@@ -27291,17 +27291,17 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch..ctor(System.Action)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch.Activated()
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__.callback_2747_AppKit_NSGestureRecognizer_ParameterlessDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParameterlessDispatch/__Registrar_Callbacks__.callback_2761_AppKit_NSGestureRecognizer_ParameterlessDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch..cctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch..ctor(System.Action`1<AppKit.NSGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch.Activated(AppKit.NSGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__.callback_2748_AppKit_NSGestureRecognizer_ParametrizedDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/ParametrizedDispatch/__Registrar_Callbacks__.callback_2762_AppKit_NSGestureRecognizer_ParametrizedDispatch_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2746_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSGestureRecognizer/Token/__Registrar_Callbacks__.callback_2760_AppKit_NSGestureRecognizer_Token__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer..cctor()
@@ -27312,7 +27312,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSMagnificationGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback.Activated(AppKit.NSMagnificationGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2757_AppKit_NSMagnificationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMagnificationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2771_AppKit_NSMagnificationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMenuItem
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMenuItem._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSMenuItem..cctor()
@@ -27329,7 +27329,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSPanGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback.Activated(AppKit.NSPanGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2758_AppKit_NSPanGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPanGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2772_AppKit_NSPanGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer..cctor()
@@ -27340,7 +27340,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSPressGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback.Activated(AppKit.NSPressGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2759_AppKit_NSPressGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSPressGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2773_AppKit_NSPressGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSResponder
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSResponder._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSResponder..cctor()
@@ -27356,7 +27356,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback..ctor(System.Action`1<AppKit.NSRotationGestureRecognizer>)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback.Activated(AppKit.NSRotationGestureRecognizer)
 .xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2760_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:AppKit.NSRotationGestureRecognizer/Callback/__Registrar_Callbacks__.callback_2774_AppKit_NSRotationGestureRecognizer_Callback_Activated(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray..cctor()
@@ -27402,14 +27402,14 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher.Apply()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2481_Foundation_NSAsyncDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2482_Foundation_NSAsyncDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2495_Foundation_NSAsyncDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncDispatcher/__Registrar_Callbacks__.callback_2496_Foundation_NSAsyncDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher..cctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher..ctor(System.Threading.SendOrPostCallback, System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher.Apply()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2484_Foundation_NSAsyncSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSAsyncSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2498_Foundation_NSAsyncSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSComparisonResult
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSComparisonResult Foundation.NSComparisonResult::Ascending
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSComparisonResult Foundation.NSComparisonResult::Descending
@@ -27419,8 +27419,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher..ctor()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher.Apply()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2476_Foundation_NSDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2477_Foundation_NSDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2490_Foundation_NSDispatcher__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSDispatcher/__Registrar_Callbacks__.callback_2491_Foundation_NSDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
@@ -27527,8 +27527,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer.Drain(Foundation.NSObject)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer.ScheduleDrain()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2509_Foundation_NSObject_NSObject_Disposer__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2510_Foundation_NSObject_NSObject_Disposer_Drain(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2523_Foundation_NSObject_NSObject_Disposer__ctor(System.IntPtr, System.IntPtr, System.Byte*, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/NSObject_Disposer/__Registrar_Callbacks__.callback_2524_Foundation_NSObject_NSObject_Disposer_Drain(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags Foundation.NSObject/XamarinGCHandleFlags::HasManagedRef
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSObject/XamarinGCHandleFlags Foundation.NSObject/XamarinGCHandleFlags::InitialSet
@@ -27564,7 +27564,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher..ctor(System.Threading.SendOrPostCallback, System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher.Apply()
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__
-.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2479_Foundation_NSSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSSynchronizationContextDispatcher/__Registrar_Callbacks__.callback_2493_Foundation_NSSynchronizationContextDispatcher_Apply(System.IntPtr, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSValue
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSValue._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:Foundation.NSValue..cctor()

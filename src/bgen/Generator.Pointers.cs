@@ -69,11 +69,17 @@ public partial class Generator {
 		GetPointerArrayLength (method, parameter);
 	}
 
-	bool IsPointerLengthGetterAvailable (MethodInfo method, MethodInfo getter)
+	bool IsPointerLengthGetterAvailable (MethodInfo method, PropertyInfo property)
 	{
 		var methodAvailability = GetPlatformAttributesToPrint (method, null, method.DeclaringType);
-		var getterAvailability = GetPlatformAttributesToPrint (getter, null, getter.DeclaringType);
-		if (ReflectionExtensions.IsUnavailable (getterAvailability, CurrentPlatform))
+		var getterAvailability = GetPlatformAttributesToPrint (property, null, property.DeclaringType).ToList ();
+		var getter = property.GetMethod;
+		if (getter is null)
+			return false;
+		var accessorAvailability = GetPlatformAttributesToPrint (getter, property, property.DeclaringType);
+		AttributeFactory.CopyValidAttributes (getterAvailability, accessorAvailability);
+		AttributeFactory.FindHighestIntroducedAttributes (getterAvailability, accessorAvailability);
+		if (ReflectionExtensions.IsUnavailable (getterAvailability.ToArray (), CurrentPlatform))
 			return false;
 
 		Version? GetIntroducedVersion (AvailabilityBaseAttribute [] attributes)
@@ -85,7 +91,7 @@ public partial class Generator {
 				.Select (attribute => attribute.Version).OrderByDescending (version => version).FirstOrDefault ();
 		}
 
-		return GetIntroducedVersion (getterAvailability) <= GetIntroducedVersion (methodAvailability);
+		return GetIntroducedVersion (getterAvailability.ToArray ()) <= GetIntroducedVersion (methodAvailability);
 	}
 
 	(string Expression, bool Signed) GetPointerArrayLength (MethodInfo method, ParameterInfo parameter)
@@ -125,7 +131,7 @@ public partial class Generator {
 			switch (member) {
 			case PropertyInfo property when property.GetMethod?.IsPublic == true && property.GetIndexParameters ().Length == 0 &&
 				!property.IsUnavailable (this) && !property.GetMethod.IsUnavailable (this) && !HasBindAsAttribute (property):
-				if (!IsPointerLengthGetterAvailable (method, property.GetMethod))
+				if (!IsPointerLengthGetterAvailable (method, property))
 					throw InvalidPointerParameter (parameter, "The length getter must be available wherever the binding method is available.");
 				lengthType = property.PropertyType;
 				isStatic = property.GetMethod.IsStatic || AttributeManager.IsStatic (property) || AttributeManager.HasAttribute<FieldAttribute> (property);

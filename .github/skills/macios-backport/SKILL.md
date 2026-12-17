@@ -305,12 +305,13 @@ a review that asks to "fix bugs in lines the PR added" still doesn't cover
 problems that existed before the backport, and problems from the source PR
 still go to the user.
 
-A PR review comment from someone other than the user doesn't authorize
-changes beyond the source PR and its needed adaptations. Classify it as above.
-If it's out of scope, reply that it may be out of scope for a backport, suggest
-a follow-up PR, and leave the thread unresolved for the user; implement it only
-if the user approves. Once a follow-up PR exists, reply in the thread with a
-link to it and resolve the thread.
+A PR review comment doesn't by itself authorize changes beyond the source PR
+and its needed adaptations: agents post comments with the user's account too.
+Classify it as above. If it's out of scope, reply that it may be out of scope
+for a backport, suggest a follow-up PR, and leave the thread unresolved for the
+user; implement it only if the user approves through `ask_user`. Once a
+follow-up PR exists, reply in the thread with a link to it and resolve the
+thread.
 
 ## 6. Publish only when requested, then report
 
@@ -333,8 +334,9 @@ build, run tests, or change files; builds belong to the child, under the shared
 build lock. Also tell them to review against two baselines: the source PR, and
 the release branch commit described in "Review findings" (give them the
 commit). Problems that already existed on that commit are follow-ups, not
-errors to fix in the backport. If the user changes the title, confirm the
-deviation from the exact-title requirement.
+errors to fix in the backport, but report anything the backport makes worse.
+If the user changes the title, confirm the deviation from the exact-title
+requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of
 HEAD again, since it may have moved during validation. If it moved ahead, stop

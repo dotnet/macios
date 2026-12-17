@@ -97,7 +97,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64, x86_64"), "Source is unchanged");
 			var copiedFlat = Path.Combine (destination, "Flat.framework", "Flat");
 			Assert.That (GetArchitectures (copiedFlat), Is.EqualTo ("ARM64"), "FAT_MAGIC_64");
-			Assert.That (File.GetUnixFileMode (copiedFlat), Is.EqualTo (File.GetUnixFileMode (flat)), "Executable mode");
+			if (OperatingSystem.IsMacOS ())
+				Assert.That (File.GetUnixFileMode (copiedFlat), Is.EqualTo (File.GetUnixFileMode (flat)), "Executable mode");
 			var copiedVersioned = Path.Combine (destination, "Versioned.framework");
 			Assert.That (GetArchitectures (Path.Combine (copiedVersioned, "Versions", "A", "Versioned")), Is.EqualTo ("ARM64"), "Versioned");
 			Assert.That (new FileInfo (Path.Combine (copiedVersioned, "Versioned")).LinkTarget, Is.EqualTo (Path.Combine ("Versions", "Current", "Versioned")), "Versioned symlink");

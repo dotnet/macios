@@ -349,7 +349,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)"
+			TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">

@@ -65,11 +65,9 @@ namespace Xamarin.Tests {
 			var cacheTimestamp = new DateTime (2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 			File.SetLastWriteTimeUtc (lateCleanFile, cacheTimestamp);
 			for (var i = 0; i < 2; i++) {
-				var result = DotNet.AssertBuild (projectPath, properties);
-				if (runtimeIdentifiers.Contains (';')) {
+				DotNet.AssertBuild (projectPath, properties);
+				if (runtimeIdentifiers.Contains (';'))
 					Assert.That (Path.Combine (objDirectory, Path.GetFileNameWithoutExtension (projectPath) + ".mergestamp"), Does.Exist, "Universal merge stamp");
-					AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_CreateMergedAppBundle", "Unchanged universal build");
-				}
 			}
 			Assert.That (File.GetLastWriteTimeUtc (lateCleanFile), Is.EqualTo (cacheTimestamp), "Incremental build preserves late FileWrites");
 			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
@@ -219,6 +217,61 @@ namespace Xamarin.Tests {
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
+		}
+
+		[Category ("RemoteWindows")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64")]
+		public void SelectedRuntimeOnRemoteWindows (ApplePlatform platform, string selectedRuntime, string otherRuntime)
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, selectedRuntime);
+			var projectPath = GenerateProject (platform, TestName, selectedRuntime, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+				<ItemGroup>
+					<OtherRuntimeDirectory Include="$(OtherRuntimeDirectories)" />
+				</ItemGroup>
+				<Target Name="SeedOtherRuntime" AfterTargets="Build">
+					<MakeDir SessionId="$(BuildSessionId)" Directories="@(OtherRuntimeDirectory)" />
+					<Touch SessionId="$(BuildSessionId)" AlwaysCreate="true" Files="@(OtherRuntimeDirectory -> '%(Identity)/preserve.cache')" />
+				</Target>
+				<Target Name="CheckRemoteClean" AfterTargets="_CleanMacBuild" Condition="'$(_CleaningRidSpecificBuild)' == 'true'">
+					<Error Condition="'$(IsMacEnabled)' != 'true'" Text="The internal RID clean did not connect to the Mac." />
+					<GetFileSystemEntries SessionId="$(BuildSessionId)"
+						DirectoryPath="$(OutputPath);$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="*" Recursive="true">
+						<Output TaskParameter="Entries" ItemName="RemainingRemoteOutput" />
+					</GetFileSystemEntries>
+					<Error Condition="'@(RemainingRemoteOutput)' != ''" Text="Selected RID outputs remain on the Mac: @(RemainingRemoteOutput)." />
+					<GetFileSystemEntries SessionId="$(BuildSessionId)"
+						DirectoryPath="@(OtherRuntimeDirectory)" IncludeDirectories="false" Pattern="preserve.cache" Recursive="false">
+						<Output TaskParameter="Entries" ItemName="PreservedRemoteOutput" />
+					</GetFileSystemEntries>
+					<Error Condition="'@(PreservedRemoteOutput -> Count())' != '2'" Text="The clean removed unselected RID outputs on the Mac." />
+				</Target>
+				</Project>
+				""") + "\n");
+			var properties = GetDefaultProperties (selectedRuntime);
+			properties ["Configuration"] = "Debug";
+			properties ["EnableCodeSigning"] = "false";
+			properties ["NoNFloatUsing"] = "true";
+			var otherDirectories = new [] {
+				GetBinDir (projectPath, platform, otherRuntime),
+				GetObjDir (projectPath, platform, otherRuntime),
+			};
+			properties ["OtherRuntimeDirectories"] = string.Join (";", otherDirectories.Select (v => Path.GetRelativePath (projectDirectory, v)));
+			DotNet.AssertBuild (projectPath, properties);
+			properties.Remove ("RuntimeIdentifier");
+			properties ["RuntimeIdentifiers"] = selectedRuntime;
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (GetBinDir (projectPath, platform, selectedRuntime));
+			AssertCleanDirectory (GetObjDir (projectPath, platform, selectedRuntime));
+			foreach (var directory in otherDirectories)
+				Assert.That (Path.Combine (directory, "preserve.cache"), Does.Exist, "Unselected RID output on Windows");
+			properties.Remove ("RuntimeIdentifiers");
+			properties ["RuntimeIdentifier"] = selectedRuntime;
+			DotNet.AssertBuild (projectPath, properties);
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

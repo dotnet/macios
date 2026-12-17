@@ -265,12 +265,11 @@ the evidence:
    happens on the baseline. If it does, the backport didn't cause it, even if
    the source PR touches nearby code. If the backport makes it worse (for
    example, it now affects more platforms), treat the new part as step 2.
-   Don't fix it in the backport unless the user approves. Report it as a
-   possible follow-up and mention it in the PR
-   description if relevant. The follow-up depends on `main`: a new PR against
-   `main` that is backported later, a backport of the existing fix if `main`
-   already fixed it, or a question to the user if only the release branch is
-   affected.
+   Don't fix it in the backport unless the user approves. Use `ask_user` to
+   choose between the applicable options: a separate fix on `main` to backport
+   later, a separate backport of an existing fix, a separate release-only fix,
+   fixing it in this backport, or leaving it unfixed. Do not choose on the
+   user's behalf. Mention the problem in the PR description if relevant.
 2. **If not, where does it come from?** Compare with the source PR and `main`.
    - **From a conflict resolution or adaptation**, including a clean patch that
      breaks because of older code on the target branch: fix it in the backport

@@ -199,9 +199,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
 		}
 
-		[TestCase (true)]
-		[TestCase (false)]
-		public void RetryAfterInterruptedCompilation (bool filterAssemblies)
+		[TestCase (true, false)]
+		[TestCase (false, false)]
+		[TestCase (true, true)]
+		[TestCase (false, true)]
+		public void RetryAfterInterruptedCompilation (bool filterAssemblies, bool incrementalClean)
 		{
 			var tmp = Cache.CreateTemporaryDirectory ();
 			var project = CreateProject (tmp, "true", filterAssemblies.ToString (), true);
@@ -215,7 +217,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			// A future timestamp forces compilation even when the profile contents are unchanged.
 			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (1));
 			project.SetProperty ("InterruptCompilation", "true");
-			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
+			var interrupted = project.CreateProjectInstance ();
+			Assert.That (interrupted.Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
+			if (incrementalClean) {
+				// A later build without ReadyToRun runs IncrementalClean, which deletes the files this build added to FileWrites.
+				foreach (var file in interrupted.GetItems ("FileWrites"))
+					File.Delete (file.EvaluatedInclude);
+				Assert.That (Path.Combine (tmp, "r2r-compilation-in-progress"), Does.Exist, "The incremental clean keeps the in-progress marker");
+			}
 			File.WriteAllText (outputPath, "incomplete");
 			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (-1));
 			// Leave both outputs newer than every input, as they could be after an interruption.

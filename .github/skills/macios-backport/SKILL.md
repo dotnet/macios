@@ -244,34 +244,43 @@ changes and adaptations. For every backport, compare the final diff with the
 source and verify prerequisite order, no unresolved conflicts, and no unrelated
 changes.
 
-### Review findings that also affect main
+### Review findings
 
 Reviews of a backport sometimes find problems that came from the source PR, or
-that already existed on the target branch. For each error or warning, classify
-it by comparing against the target branch before the backport
-(`BACKPORT_BASE`), not against the source PR or `main`. Also fetch `main` and
-inspect the same code, pinned submodule, or dependency; do not assume from the
-source diff alone. Record the evidence.
+that already existed on the target branch. Classify each error or warning in
+two steps, and record the evidence:
 
-- **Already on the target branch before the backport:** not introduced by the
-  backport, even if the source PR touches nearby code. Do not fix it in the
-  backport. Report it as a possible follow-up (a PR against `main`, backported
-  separately), and mention it in the PR description if relevant.
-- **Introduced by a conflict resolution or adaptation, and not on `main`:** fix
-  it in the backport PR.
-- **Came from the source PR and also exists on `main`:** ask the user, as
-  described below.
+1. **Did the problem already exist before the backport?** Check whether it
+   happens on `BACKPORT_BASE` (for a stacked backport, this includes the lower
+   layers). If it does, the backport didn't cause it, even if the source PR
+   touches nearby code. Don't fix it in the backport. Report it as a possible
+   follow-up and mention it in the PR description if relevant. The follow-up
+   depends on `main`: a new PR against `main` that is backported later, a
+   backport of the existing fix if `main` already fixed it, or a question to
+   the user if only the release branch is affected.
+2. **If not, where does it come from?** Compare with the source PR, and fetch
+   `main` to inspect the same code, pinned submodule, or dependency; do not
+   assume from the source diff alone.
+   - **From a conflict resolution or adaptation**, including a clean patch that
+     breaks because of older code on the target branch: fix it in the backport
+     PR.
+   - **From the source PR or an included prerequisite:** ask the user, as
+     described below.
 
-For problems from the source PR, the source PR is already merged, so use
-`ask_user` to let the user choose:
+For problems from the source PR or a prerequisite, use `ask_user` to let the
+user choose:
 
-- **Follow-up PR for main:** fix it on `main` in a separate session, not in the
-  backport child. Give that PR the same `backport-to-*` labels as the source PR
-  so it is backported later too. Continue the backport without the fix and
-  link the follow-up work in the backport PR description. If the problem is in
-  a submodule or external dependency, fix it in that repository, then create
-  the labeled macios PR that updates `main` to use the fix. The follow-up
-  session asks for push/PR approval itself, as described in step 6.
+- **Follow-up PR for main:** if the problem still exists on `main`, fix it on
+  `main` in a separate session, not in the backport child. Give that PR the
+  same `backport-to-*` labels as the source PR so it is backported later too.
+  Continue the backport without the fix and link the follow-up work in the
+  backport PR description. If the problem is in a submodule or external
+  dependency, fix it in that repository, then create the labeled macios PR
+  that updates `main` to use the fix. The follow-up session asks for push/PR
+  approval itself, as described in step 6.
+- **Backport the fix from main:** if a later PR on `main` already fixed the
+  problem, include it as a prerequisite or backport it separately, as described
+  in step 3.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.
@@ -279,14 +288,16 @@ For problems from the source PR, the source PR is already merged, so use
   the PR description and assessment.
 
 Do not choose on the user's behalf. Repeated review rounds don't change this:
-a review that asks to "fix bugs in lines the PR added" still only covers
-problems the backport introduced.
+a review that asks to "fix bugs in lines the PR added" still doesn't cover
+problems that existed before the backport, and problems from the source PR
+still go to the user.
 
-If a PR review comment asks for something beyond the source PR and its needed
-adaptations, don't implement it. Reply that it may be out of scope for a
-backport, suggest a follow-up PR against `main`, and leave the thread unresolved
-for the user. Once a follow-up PR exists, reply in the thread with a link to it
-and resolve the thread.
+A PR review comment alone doesn't authorize changes beyond the source PR and
+its needed adaptations. Classify it as above. If it's out of scope, reply that
+it may be out of scope for a backport, suggest a follow-up PR, and leave the
+thread unresolved for the user; implement it only if the user approves. Once a
+follow-up PR exists, reply in the thread with a link to it and resolve the
+thread.
 
 ## 6. Publish only when requested, then report
 
@@ -307,8 +318,8 @@ confirm or edit the title and description. For all other backports, follow the
 repository's review and editor approval requirements. Tell reviewers not to
 build, run tests, or change files; builds belong to the child, under the shared
 build lock. Also tell them to review against two baselines: the source PR, and
-the target branch before the backport. Problems that already existed on the
-target branch are follow-ups, not errors to fix in the backport. If the user
+`BACKPORT_BASE` (give them the commit). Problems that already existed on
+`BACKPORT_BASE` are follow-ups, not errors to fix in the backport. If the user
 changes the title, confirm the deviation from the exact-title requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of

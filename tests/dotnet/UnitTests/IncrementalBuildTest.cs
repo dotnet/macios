@@ -503,6 +503,33 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void PackageVersionChange (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () { System.Console.WriteLine (Newtonsoft.Json.JsonConvert.True); return 0; } }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<ItemGroup>
+						<PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
+					</ItemGroup>
+				</Project>
+				"""));
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			var assemblyPath = Path.Combine (appPath!, GetRelativeAssemblyDirectory (platform), "Newtonsoft.Json.dll");
+
+			foreach (var version in new [] { "13.0.1", "13.0.4", "13.0.1" }) {
+				properties ["NewtonsoftJsonVersion"] = version;
+				DotNet.AssertBuild (projectPath, properties);
+				Assert.That (System.Diagnostics.FileVersionInfo.GetVersionInfo (assemblyPath).FileVersion, Does.StartWith (version + "."), version);
+				// Make the assembly in the app bundle newer than the one in the next package, like after the package downgrade in https://github.com/dotnet/macios/issues/27044.
+				File.SetLastWriteTimeUtc (assemblyPath, DateTime.UtcNow);
+			}
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		public void FailedBuildAfterBuildInputChange (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);

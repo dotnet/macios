@@ -70,10 +70,11 @@ serialize builds and app-size regeneration on a shared machine.
 A backport contains the source PR plus only the adaptations the target branch
 needs (conflict resolutions, prerequisites, regenerated expected files).
 Anything else, including fixes for gaps that already existed on the target
-branch, needs the user's approval or belongs in a separate PR against `main`
-that is backported later. Keeping backports close to the source avoids release
-branches drifting from `main`, problems that only happen on a release branch,
-and conflicts in later backports to the same code. When in doubt, ask the user.
+branch, needs the user's approval or belongs in a separate follow-up (see
+"Review findings" in step 5). Keeping backports close to the source avoids
+release branches drifting from `main`, problems that only happen on a release
+branch, and conflicts in later backports to the same code. When in doubt, ask
+the user.
 
 Start with a clean child worktree and fetch the target branch and source PR
 from the upstream repository. Use authenticated `gh` commands; do not read token
@@ -247,20 +248,23 @@ changes.
 ### Review findings
 
 Reviews of a backport sometimes find problems that came from the source PR, or
-that already existed on the target branch. Classify each error or warning in
-two steps, and record the evidence:
+that already existed on the target branch. The baseline is the release branch
+commit the backport is based on (`git merge-base HEAD origin/$TARGET_BRANCH`,
+recomputed after any rebase). For a stacked backport, this leaves out the lower
+layers: handle problems they introduced in their own PRs. Fetch `main` and
+inspect the same code, pinned submodule, or dependency; do not assume from the
+source diff alone. Then classify each error or warning in two steps, and record
+the evidence:
 
 1. **Did the problem already exist before the backport?** Check whether it
-   happens on `BACKPORT_BASE` (for a stacked backport, this includes the lower
-   layers). If it does, the backport didn't cause it, even if the source PR
-   touches nearby code. Don't fix it in the backport. Report it as a possible
-   follow-up and mention it in the PR description if relevant. The follow-up
-   depends on `main`: a new PR against `main` that is backported later, a
-   backport of the existing fix if `main` already fixed it, or a question to
-   the user if only the release branch is affected.
-2. **If not, where does it come from?** Compare with the source PR, and fetch
-   `main` to inspect the same code, pinned submodule, or dependency; do not
-   assume from the source diff alone.
+   happens on the baseline. If it does, the backport didn't cause it, even if
+   the source PR touches nearby code. Don't fix it in the backport unless the
+   user approves. Report it as a possible follow-up and mention it in the PR
+   description if relevant. The follow-up depends on `main`: a new PR against
+   `main` that is backported later, a backport of the existing fix if `main`
+   already fixed it, or a question to the user if only the release branch is
+   affected.
+2. **If not, where does it come from?** Compare with the source PR and `main`.
    - **From a conflict resolution or adaptation**, including a clean patch that
      breaks because of older code on the target branch: fix it in the backport
      PR.
@@ -279,8 +283,10 @@ user choose:
   that updates `main` to use the fix. The follow-up session asks for push/PR
   approval itself, as described in step 6.
 - **Backport the fix from main:** if a later PR on `main` already fixed the
-  problem, include it as a prerequisite or backport it separately, as described
-  in step 3.
+  problem, apply it after the source change in this backport, or backport it
+  separately after this one.
+- **Fix the source PR:** if the source PR isn't merged yet, fix it there, then
+  update the backport from it.
 - **Fix only in the backport:** apply a scoped fix in this backport PR and
   explain in its description why it differs from the source. This may be right
   when the problem only matters on the release branch.
@@ -318,9 +324,10 @@ confirm or edit the title and description. For all other backports, follow the
 repository's review and editor approval requirements. Tell reviewers not to
 build, run tests, or change files; builds belong to the child, under the shared
 build lock. Also tell them to review against two baselines: the source PR, and
-`BACKPORT_BASE` (give them the commit). Problems that already existed on
-`BACKPORT_BASE` are follow-ups, not errors to fix in the backport. If the user
-changes the title, confirm the deviation from the exact-title requirement.
+the release branch commit described in "Review findings" (give them the
+commit). Problems that already existed on that commit are follow-ups, not
+errors to fix in the backport. If the user changes the title, confirm the
+deviation from the exact-title requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of
 HEAD again, since it may have moved during validation. If it moved ahead, stop

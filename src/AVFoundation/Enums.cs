@@ -1914,7 +1914,7 @@ namespace AVFoundation {
 	/// <summary>Indicates what kind of audio prompts are appropriate alongside other system audio.</summary>
 	[Native]
 	public enum AVAudioSessionPromptStyle : ulong {
-		/// <summary>Don't play prompts because another session is using the microphone.</summary>
+		/// <summary>Don't play any audio prompts.</summary>
 		None = 0x6e6f6e65, // 1852796517 - 'none'
 		/// <summary>Use brief, preferably nonverbal prompts to minimize disruption to other audio.</summary>
 		Short = 0x73687274, // 1936224884 - 'shrt'

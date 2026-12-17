@@ -249,9 +249,14 @@ changes.
 
 Reviews of a backport sometimes find problems that came from the source PR, or
 that already existed on the target branch. The baseline is the release branch
-commit the backport is based on (`git merge-base HEAD
-"${REMOTE:-origin}/$TARGET_BRANCH"`, recomputed after any rebase). For a stacked backport, this leaves out the lower
-layers: handle problems they introduced in their own PRs. Fetch `main` and
+commit the backport is based on; recompute it after any rebase:
+
+```bash
+git merge-base HEAD "${REMOTE:-origin}/$TARGET_BRANCH"
+```
+
+For a stacked backport, this leaves out the lower layers: handle problems they
+introduced in their own PRs. Fetch `main` and
 inspect the same code, pinned submodule, or dependency; do not assume from the
 source diff alone. Then classify each error or warning in two steps, and record
 the evidence:
@@ -259,8 +264,9 @@ the evidence:
 1. **Did the problem already exist before the backport?** Check whether it
    happens on the baseline. If it does, the backport didn't cause it, even if
    the source PR touches nearby code. If the backport makes it worse (for
-   example, it now affects more platforms), treat the new part as step 2. Don't fix it in the backport unless the
-   user approves. Report it as a possible follow-up and mention it in the PR
+   example, it now affects more platforms), treat the new part as step 2.
+   Don't fix it in the backport unless the user approves. Report it as a
+   possible follow-up and mention it in the PR
    description if relevant. The follow-up depends on `main`: a new PR against
    `main` that is backported later, a backport of the existing fix if `main`
    already fixed it, or a question to the user if only the release branch is

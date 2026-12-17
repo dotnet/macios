@@ -31,6 +31,17 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (messages, Does.Contain ("Added ('' -> ''), Removed ('' -> '')"), "Message");
 		}
 
+		[Test]
+		public void MultiLineValue ()
+		{
+			Assert.That (Compare (new [] { "A=", " a;", " b" }, ("A", "\n a;\n b")).BuildInputsChanged, Is.False, "Unchanged");
+
+			var task = Compare (new [] { "A=", " a;", " b" }, ("A", "\n a;"));
+			Assert.That (task.BuildInputsChanged, Is.True, "Changed");
+			var messages = string.Join ("\n", Engine.Logger.MessageEvents.Select (v => v.Message));
+			Assert.That (messages, Does.Contain ("A ('"), "Message");
+		}
+
 		CompareBuildInputs Compare (string [] savedInputs, params (string Name, string Value) [] currentInputs)
 		{
 			var file = Path.Combine (Cache.CreateTemporaryDirectory (), "build-inputs.txt");

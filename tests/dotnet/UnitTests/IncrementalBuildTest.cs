@@ -540,6 +540,27 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void ResetTurnedOffAndOn (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "None";
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The output can stop matching the saved inputs while resets are turned off.
+			properties ["ResetBuildOnInputChange"] = "false";
+			DotNet.AssertBuild (projectPath, properties);
+
+			properties.Remove ("ResetBuildOnInputChange");
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Turned back on");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		public void XcodeChange (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);

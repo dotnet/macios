@@ -306,7 +306,7 @@
 		<BuildDependsOn>_BuildAppleApplication</BuildDependsOn>
 	</PropertyGroup>
 
-	<Target Name="_BuildAppleApplication" DependsOnTargets="_ResetBuildIfInputsChanged;$(_BuildAppleApplicationDependsOn)">
+	<Target Name="_BuildAppleApplication" DependsOnTargets="_ForgetBuildInputs;_ResetBuildIfInputsChanged;$(_BuildAppleApplicationDependsOn)">
 		<CallTarget Targets="_RecordAppleFileWrites" />
 		<OnError ExecuteTargets="_RecordAppleFileWrites" />
 	</Target>
@@ -327,7 +327,13 @@
 		is one), so they always match the output on disk. A failed build doesn't make the next build start
 		over, unless the inputs change. If a build is cancelled while deleting the output, the inputs aren't
 		saved, so the next build deletes the output again.
+
+		This runs at the start of the build, before the targets in MaciOSPrepareForBuildDependsOn, so that
+		the reset can't delete files those targets create.
 	-->
+	<PropertyGroup>
+		<_BuildInputsFile>$(IntermediateOutputPath)build-inputs.txt</_BuildInputsFile>
+	</PropertyGroup>
 	<ItemGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
 		<_BuildInput Include="SdkVersion" Value="$(_PackageVersion)" />
 		<_BuildInput Include="NETCoreSdkVersion" Value="$(NETCoreSdkVersion)" />
@@ -346,9 +352,6 @@
 	</ItemGroup>
 
 	<Target Name="_ComputeBuildInputs" DependsOnTargets="_DetectSdkLocations">
-		<PropertyGroup>
-			<_BuildInputsFile>$(IntermediateOutputPath)build-inputs.txt</_BuildInputsFile>
-		</PropertyGroup>
 		<GetFileHash Condition="Exists('$(ProjectAssetsFile)')" Files="$(ProjectAssetsFile)">
 			<Output TaskParameter="Hash" PropertyName="_ProjectAssetsFileHash" />
 		</GetFileHash>
@@ -366,7 +369,8 @@
 		</CompareBuildInputs>
 		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
 		     The new instance evaluates the same project file with this build's global properties, so it gets the same RuntimeIdentifier (whether
-		     it's set in the project file, on the command line or by an outer universal build) and uses the same output and intermediate directories. -->
+		     it's set in the project file, on the command line or by an outer universal build) and uses the same output and intermediate directories.
+		     On Windows, EnsureMacConnection connects the new instance to the Mac before the clean targets run. -->
 		<MSBuild
 			Condition="'$(_BuildInputsChanged)' == 'true'"
 			Projects="$(MSBuildProjectFullPath)"
@@ -377,6 +381,11 @@
 		<ItemGroup>
 			<FileWrites Include="$(_BuildInputsFile)" />
 		</ItemGroup>
+	</Target>
+
+	<!-- While resets are turned off, the output can stop matching the saved inputs, so delete them. The next build with resets turned on starts over. -->
+	<Target Name="_ForgetBuildInputs" Condition="'$(ResetBuildOnInputChange)' == 'false'">
+		<Delete Files="$(_BuildInputsFile)" />
 	</Target>
 
 	<Target Name="_RecordProjectAssetsCacheFile" AfterTargets="ResolvePackageAssets">

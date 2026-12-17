@@ -37,41 +37,36 @@ namespace Xamarin.MacDev.Tasks {
 				return true;
 			}
 
-			// The order of the inputs doesn't matter, so sort the lines before comparing them. Compare the lines, not the
-			// parsed values, so that a change on any line of a multi-line value is noticed.
-			var previous = GetSortedLines (File.ReadAllText (buildInputsFile));
-			var current = GetSortedLines (string.Concat (BuildInputs.Select (v => $"{v.ItemSpec}={v.GetMetadata ("Value")}\n")));
-			if (previous.SequenceEqual (current))
+			// The order of the inputs doesn't matter, so compare them by name.
+			var previous = ParseInputs (File.ReadAllText (buildInputsFile));
+			var current = ParseInputs (string.Concat (BuildInputs.Select (v => $"{v.ItemSpec}={v.GetMetadata ("Value")}\n")));
+			var changes = previous.Keys
+				.Union (current.Keys)
+				.OrderBy (name => name, StringComparer.Ordinal)
+				.Where (name => GetValue (previous, name) != GetValue (current, name))
+				.Select (name => $"{name} ('{GetValue (previous, name)}' -> '{GetValue (current, name)}')")
+				.ToArray ();
+			if (changes.Length == 0)
 				return true;
 
-			var previousValues = ParseLines (previous);
-			var currentValues = ParseLines (current);
-			var changes = previousValues.Keys
-				.Union (currentValues.Keys)
-				.OrderBy (name => name, StringComparer.Ordinal)
-				.Where (name => GetValue (previousValues, name) != GetValue (currentValues, name))
-				.Select (name => $"{name} ('{GetValue (previousValues, name)}' -> '{GetValue (currentValues, name)}')");
 			Log.LogMessage (MessageImportance.High, MSBStrings.M7296, string.Join (", ", changes)); // Deleting the app's previous build output, because these build inputs changed since the previous build: {0}
 			BuildInputsChanged = true;
 			return true;
 		}
 
-		static string [] GetSortedLines (string contents)
-		{
-			return contents
-				.Replace ("\r\n", "\n")
-				.Split (new [] { '\n' }, StringSplitOptions.RemoveEmptyEntries)
-				.OrderBy (line => line, StringComparer.Ordinal)
-				.ToArray ();
-		}
-
-		static Dictionary<string, string> ParseLines (IEnumerable<string> lines)
+		// Each input is a 'Name=Value' line. A value can span several lines, so a line without '=' belongs to the input before it.
+		static Dictionary<string, string> ParseInputs (string contents)
 		{
 			var rv = new Dictionary<string, string> (StringComparer.Ordinal);
-			foreach (var line in lines) {
+			string? name = null;
+			foreach (var line in contents.Replace ("\r\n", "\n").Split (new [] { '\n' }, StringSplitOptions.RemoveEmptyEntries)) {
 				var separator = line.IndexOf ('=');
-				if (separator > 0)
-					rv [line.Substring (0, separator)] = line.Substring (separator + 1);
+				if (separator > 0) {
+					name = line.Substring (0, separator);
+					rv [name] = line.Substring (separator + 1);
+				} else if (name is not null) {
+					rv [name] += "\n" + line;
+				}
 			}
 			return rv;
 		}

@@ -1059,6 +1059,10 @@ Example:
 </Target>
 ```
 
+These targets run after Xcode has been located, so they can't change which
+Xcode the build uses. Set [XcodeLocation](#xcodelocation) in a property group
+instead.
+
 This property was introduced in .NET 9.
 
 ## macOSMinimumVersion

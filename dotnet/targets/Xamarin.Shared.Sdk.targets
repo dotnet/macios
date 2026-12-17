@@ -499,6 +499,12 @@
 			Condition="'$(IsMacEnabled)' == 'true'"
 			Directories="@(_MergedAppExtensionsToRemove)"
 		/>
+		<!-- Recreated files can retain source timestamps older than their signing stamps. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_MergedAppExtensionsToRemove)' != ''"
+			Directories="$(DeviceSpecificIntermediateOutputPath)codesign"
+		/>
 		<!-- The merged app is signed separately; ignore signatures left by earlier single-RID builds. -->
 		<MergeAppBundles
 			SessionId="$(BuildSessionId)"

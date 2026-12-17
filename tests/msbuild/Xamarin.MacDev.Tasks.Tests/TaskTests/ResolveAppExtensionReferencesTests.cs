@@ -145,7 +145,7 @@ namespace Xamarin.MacDev.Tasks {
 				      <_AssemblyPublishDirectories>
 				        <SpecificSubDirectory>%(Filename)</SpecificSubDirectory>
 				      </_AssemblyPublishDirectories>
-				      <_AssemblyPublishInputs Include="@(_AssemblyPublishDirectories->'%(Identity)/**/*')" />
+				      <_AssemblyPublishInputs Include="%(_AssemblyPublishDirectories.Identity)/**/*" />
 				    </ItemGroup>
 				  </Target>
 				  <Target Name="Check" DependsOnTargets="$(CreateAppBundleDependsOn);_CollectAdditionalAppExtensionCodesigningData;_StripFrameworkHeaders;_RegisterEmbeddedAppExtensionFileWrites">
@@ -307,8 +307,23 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			var signingStamp = Path.Combine (directory, "obj", "codesign", "Container.app", ".stampfile");
+			var sourceLibrary = Path.Combine (modern.ItemSpec, contents, "identical.dylib");
+			var copiedLibrary = Path.Combine (modernCopy, contents, "identical.dylib");
+			var libraryStamp = Path.Combine (directory, "obj", "codesign", "Container.app", contents, "Extensions", "Modern.appex", contents, "identical.dylib");
 			void Sign ()
 			{
+				if (merged && File.Exists (copiedLibrary)) {
+					var libraryTask = CreateTask<Codesign> ();
+					libraryTask.CodesignAllocate = Path.Combine (Configuration.XcodeLocation, "Toolchains", "XcodeDefault.xctoolchain", "usr", "bin", "codesign_allocate");
+					libraryTask.SigningKey = "-";
+					libraryTask.DisableTimestamp = true;
+					libraryTask.ExtraArgs = "--identifier=com.example.resigned";
+					libraryTask.StampFile = libraryStamp;
+					libraryTask.Resources = new [] { new TaskItem (copiedLibrary) };
+					ExecuteTask (libraryTask);
+					Assert.That (ExecutionHelper.Execute ("/usr/bin/codesign", new [] { "-dvv", copiedLibrary }, out var signature), Is.EqualTo (0), signature.ToString ());
+					Assert.That (signature.ToString (), Does.Contain ("Identifier=com.example.resigned"), "Restored dylib is signed with the containing app's settings");
+				}
 				var task = CreateTask<Codesign> ();
 				task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
 				task.CodesignAllocate = Path.Combine (Configuration.XcodeLocation, "Toolchains", "XcodeDefault.xctoolchain", "usr", "bin", "codesign_allocate");
@@ -321,12 +336,26 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			if (platform == ApplePlatform.MacOSX) {
 				Directory.Delete (Path.Combine (modern.ItemSpec, contents, "Frameworks"), true);
+				if (merged)
+					File.Copy ("/usr/bin/true", sourceLibrary);
 				Build ();
 				CreateExecutable (app, "Container", "APPL");
 				Sign ();
 				var signedTime = File.GetLastWriteTimeUtc (signingStamp);
 				Build ();
 				Assert.That (File.GetLastWriteTimeUtc (signingStamp), Is.EqualTo (signedTime), "No-op build keeps signing stamp");
+				if (merged) {
+					var librarySignedTime = File.GetLastWriteTimeUtc (libraryStamp);
+					var appOnlyInput = Path.Combine (directory, "Inner-arm64e.app", contents, "Resources", "app-only");
+					Directory.CreateDirectory (Path.GetDirectoryName (appOnlyInput) ?? "");
+					File.WriteAllText (appOnlyInput, "changed");
+					Build ();
+					Sign ();
+					Assert.That (File.GetLastWriteTimeUtc (libraryStamp), Is.GreaterThan (librarySignedTime), "Restored identical dylib is signed again");
+					librarySignedTime = File.GetLastWriteTimeUtc (libraryStamp);
+					Build ();
+					Assert.That (File.GetLastWriteTimeUtc (libraryStamp), Is.EqualTo (librarySignedTime), "No-op build keeps per-item signing stamp");
+				}
 			}
 			properties ["RemoveLegacy"] = "true";
 			Build ();

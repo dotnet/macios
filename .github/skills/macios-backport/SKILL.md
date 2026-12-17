@@ -71,7 +71,9 @@ A backport contains the source PR plus only the adaptations the target branch
 needs (conflict resolutions, prerequisites, regenerated expected files).
 Anything else, including fixes for gaps that already existed on the target
 branch, needs the user's approval or belongs in a separate PR against `main`
-that is backported later.
+that is backported later. Keeping backports close to the source avoids release
+branches drifting from `main`, problems that only happen on a release branch,
+and conflicts in later backports to the same code. When in doubt, ask the user.
 
 Start with a clean child worktree and fetch the target branch and source PR
 from the upstream repository. Use authenticated `gh` commands; do not read token
@@ -283,7 +285,8 @@ problems the backport introduced.
 If a PR review comment asks for something beyond the source PR and its needed
 adaptations, don't implement it. Reply that it may be out of scope for a
 backport, suggest a follow-up PR against `main`, and leave the thread unresolved
-for the user.
+for the user. Once a follow-up PR exists, reply in the thread with a link to it
+and resolve the thread.
 
 ## 6. Publish only when requested, then report
 

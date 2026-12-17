@@ -119,9 +119,9 @@ steps:
               Write-Warning "Could not publish HTML report artifact ${reportName}: $_"
             }
           }
-          if ($commentError) {
-            throw $commentError
-          }
+        }
+        if ($commentError) {
+          throw $commentError
         }
       } catch {
         Write-Host "##vso[task.complete result=Failed;]Failed to compute test summaries: $_"

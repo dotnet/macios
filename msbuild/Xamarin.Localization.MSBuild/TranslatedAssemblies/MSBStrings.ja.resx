@@ -413,6 +413,10 @@
   <data name="E0145" xml:space="preserve">
         <value>指定されたプロビジョニング プロファイル '{1}' と一致する {0} 署名 ID がありません。</value>
     </data>
+  <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
   <data name="E0146" xml:space="preserve">
         <value>バンドル識別子 '{0}' は、選ばれている署名 ID '{0}' のどのインストール済みプロビジョニング プロファイルとも一致しません。</value>
     </data>
@@ -566,9 +570,9 @@
         <value>カスタム リンカー引数 '-{0}' を解析できませんでした: {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>NativeResource アイテム '{0}' が存在しません。</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1469,6 +1473,10 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
+  <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
+    </data>
   <data name="E7229" xml:space="preserve">
         <value>CodesignItem のパス '{0}' と FilePattern '{1}' は、'..' セグメントを含まない相対パスである必要があります。</value>
         <comment>{0} - The CodesignItem Include path.
@@ -1508,7 +1516,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {2} - The error message.</comment>
     </data>
   <data name="W7239" xml:space="preserve">
-        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <value>Info.plist の '{0}' の値 '{1}' は、存在しないディレクトリを参照しています。</value>
         <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
 {0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
 {1} - The path to the missing directory.</comment>
@@ -1616,7 +1624,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: exception details, including the stack trace.</comment>
     </data>
   <data name="W7277" xml:space="preserve">
-        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <value>'partial-static' レジストラーを使用している場合、アセンブリ '{0}' のトリミングはサポートされません。このアセンブリのトリミングは無効になりました。</value>
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>

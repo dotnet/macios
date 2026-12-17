@@ -87,10 +87,6 @@ variables:
 - name: MaciosUploadPrefix
   value: ''
 
-# Run Node-based tasks with the agent's Node.js 24 runner.
-- name: AGENT_USE_NODE24
-  value: true
-
 # set the pipeline to debug mode or not
 - name: system.debug
   value: false

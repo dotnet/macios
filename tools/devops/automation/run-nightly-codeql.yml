@@ -122,6 +122,9 @@ stages:
     displayName: Submit the fuzzing drop
     dependsOn: fuzzing_prepare
     timeoutInMinutes: 120
+    variables:
+      # Force Node.js 24 because onefuzz-task@0 only declares a Node.js 20 handler.
+      AGENT_USE_NODE24: true
     pool:
       vmImage: ubuntu-latest
     workspace:

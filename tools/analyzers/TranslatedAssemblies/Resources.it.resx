@@ -13,13 +13,13 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="UIButtonConstructorTitle" xml:space="preserve">
-    <value>Do not use the factory-backed UIButton constructor when subclassing</value>
+    <value>Non usare il costruttore di UIButton basato su una factory quando si crea una sottoclasse</value>
   </data>
   <data name="UIButtonConstructorMessage" xml:space="preserve">
-    <value>UIButton(UIButtonType) cannot initialize a UIButton subclass because it wraps an object returned by a native factory. Use a supported base constructor when subclassing.</value>
+    <value>UIButton(UIButtonType) non può inizializzare una sottoclasse di UIButton perché incapsula un oggetto restituito da una factory nativa. Usare un costruttore della classe base supportato quando si crea una sottoclasse.</value>
   </data>
   <data name="UIButtonConstructorDescription" xml:space="preserve">
-    <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
+    <value>UIButton(UIButtonType) chiama la factory nativa buttonWithType: di UIButton, anziché inizializzare un'istanza nativa della sottoclasse gestita. Per creare sottoclassi, usare il costruttore predefinito o un altro inizializzatore supportato. La costruzione diretta con new UIButton(type) è valida.</value>
   </data>
   <data name="NSCellConstructorTitle" xml:space="preserve">
     <value>Declare a NativeHandle constructor in NSCell subclasses</value>

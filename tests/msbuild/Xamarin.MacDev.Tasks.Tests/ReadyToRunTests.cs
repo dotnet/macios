@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
 using System.IO;
 using System.Linq;
 
@@ -14,14 +15,8 @@ using Xamarin.Tests;
 namespace Xamarin.MacDev.Tasks.Tests {
 	[TestFixture]
 	public class ReadyToRunTests : TestBase {
-		[TestCase ("", "", true, 1)]
-		[TestCase ("false", "", true, 1)]
-		[TestCase ("true", "", true, 3)]
-		[TestCase ("true", "false", true, 0)]
-		[TestCase ("true", "", false, 0)]
-		public void AssemblySelection (string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, int expectedRootCount)
+		Project CreateProject (string tmp, string readyToRunNonUserAssemblies, string filterAssemblies, bool debug)
 		{
-			var tmp = Cache.CreateTemporaryDirectory ();
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			var properties = root.AddPropertyGroup ();
 			properties.AddProperty ("_TaskAssemblyName", typeof (GetCachedFileHash).Assembly.Location);
@@ -33,7 +28,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("MauiReadyToRunNonUserAssemblies", readyToRunNonUserAssemblies);
 			properties.AddProperty ("FilterReadyToRunAssemblies", filterAssemblies);
 			root.AddUsingTask ("Xamarin.MacDev.Tasks.GetCachedFileHash", typeof (GetCachedFileHash).Assembly.Location, "");
-			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch" })
+			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch", "Error" })
 				root.AddUsingTask (task, "", "Microsoft.Build.Tasks.Core");
 			foreach (var name in new [] { "System.Private.CoreLib", "System.Collections", "Package", "App" }) {
 				var path = Path.Combine (tmp, name + ".dll");
@@ -76,9 +71,23 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			compileComponent.SetParameter ("File", "$(IntermediateOutputPath)component.dll");
 			compileComponent.SetParameter ("Lines", "$(CompilerArguments)");
 			compileComponent.SetParameter ("Overwrite", "true");
+			var interrupt = compileTarget.AddTask ("Error");
+			interrupt.Condition = "'$(InterruptCompilation)' == 'true'";
+			interrupt.SetParameter ("Text", "Simulated interruption after writing compiler outputs.");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
-			var project = new Project (root, null, null, Engine.ProjectCollection);
+			return new Project (root, null, null, Engine.ProjectCollection);
+		}
+
+		[TestCase ("", "", true, 1)]
+		[TestCase ("false", "", true, 1)]
+		[TestCase ("true", "", true, 3)]
+		[TestCase ("true", "false", true, 0)]
+		[TestCase ("true", "", false, 0)]
+		public void AssemblySelection (string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, int expectedRootCount)
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var project = CreateProject (tmp, readyToRunNonUserAssemblies, filterAssemblies, debug);
 			var instance = project.CreateProjectInstance ();
 			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
 
@@ -151,10 +160,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), message);
 			}
 
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
 			File.WriteAllText (pgoPath, "changed profile");
 			AssertCompiledAfterStaleOutput ("Changed PGO profile");
 
-			File.WriteAllText (runtimePackPgoPath, "changed runtime profile");
+			File.WriteAllText (Path.Combine (tmp, "runtime.mibc"), "changed runtime profile");
 			AssertCompiledAfterStaleOutput ("Changed runtime pack PGO profile");
 
 			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
@@ -215,6 +225,35 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
+		}
+
+		[TestCase (true)]
+		[TestCase (false)]
+		public void RetryAfterInterruptedCompilation (bool filterAssemblies)
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var project = CreateProject (tmp, "true", filterAssemblies.ToString (), true);
+			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
+			var targets = new [] { "_SelectR2RAssemblies", "_CreateR2RImages" };
+			var outputPath = Path.Combine (tmp, "compiled.r2r");
+			var componentPath = Path.Combine (tmp, "component.dll");
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "Initial compilation");
+
+			// A future timestamp forces compilation even when the profile contents are unchanged.
+			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (1));
+			project.SetProperty ("InterruptCompilation", "true");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
+			File.WriteAllText (outputPath, "incomplete");
+			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (-1));
+			// Leave both outputs newer than every input, as they could be after an interruption.
+			File.SetLastWriteTimeUtc (outputPath, DateTime.UtcNow.AddMinutes (1));
+			File.SetLastWriteTimeUtc (componentPath, DateTime.UtcNow.AddMinutes (1));
+			project.SetProperty ("InterruptCompilation", "false");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "Retried compilation");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("initial"), "Retry replaces the incomplete output");
+			project.SetProperty ("InterruptCompilation", "true");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "An unchanged build skips compilation after a successful retry");
 		}
 	}
 }

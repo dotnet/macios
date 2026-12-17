@@ -40,13 +40,15 @@ namespace PassKit {
 	public enum PKPassType : ulong {
 		/// <summary>The pass is a barcode.</summary>
 		Barcode,
+		/// <summary>A pass that's stored in the device's secure element, such as a payment or transit card.</summary>
 		SecureElement,
-		/// <summary>A payment card.</summary>
+		/// <summary>A payment card. This value is an alias for <see cref="F:PassKit.PKPassType.SecureElement" />.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 4, message: "Use 'SecureElement' instead.")]
 		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'SecureElement' instead.")]
 		Payment = SecureElement,
+		/// <summary>Any type of pass. Use this value to match passes of all types.</summary>
 		Any = ulong.MaxValue,
 	}
 
@@ -139,6 +141,7 @@ namespace PassKit {
 		Credit = 1 << 2,
 		/// <summary>Supports debit cards.</summary>
 		Debit = 1 << 3,
+		/// <summary>Supports Instant Funds Out, which lets recipients receive funds in minutes rather than days.</summary>
 		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
 		InstantFundsOut = 1 << 7,
 	}
@@ -176,6 +179,7 @@ namespace PassKit {
 		WhiteOutline,
 		/// <summary>Black background with white lettering.</summary>
 		Black,
+		/// <summary>Automatically switches between the white and black styles depending on the current user interface style (light or dark mode).</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Automatic = 3,
@@ -198,36 +202,48 @@ namespace PassKit {
 		/// <summary>A button that reads "Donate with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Donate,
+		/// <summary>A button that reads "Check out with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Checkout,
+		/// <summary>A button that reads "Book with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Book,
+		/// <summary>A button that reads "Subscribe with" and the Apple Pay logo.</summary>
 		[MacCatalyst (13, 1)]
 		Subscribe,
+		/// <summary>A button that reads "Reload with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Reload = 8,
+		/// <summary>A button that reads "Add Money with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		AddMoney = 9,
+		/// <summary>A button that reads "Top Up with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		TopUp = 10,
+		/// <summary>A button that reads "Order with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Order = 11,
+		/// <summary>A button that reads "Rent with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Rent = 12,
+		/// <summary>A button that reads "Support with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Support = 13,
+		/// <summary>A button that reads "Contribute with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Contribute = 14,
+		/// <summary>A button that reads "Tip with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
 		[MacCatalyst (14, 0)]
 		Tip = 15,
+		/// <summary>A button that reads "Continue with" and the Apple Pay logo.</summary>
 		[iOS (15, 0)]
 		[MacCatalyst (15, 0)]
 		Continue = 16,
@@ -289,6 +305,7 @@ namespace PassKit {
 		Prepaid,
 		/// <summary>A store card.</summary>
 		Store,
+		/// <summary>An electronic money (e-money) card, such as a stored-value transit or payment card.</summary>
 		EMoney,
 	}
 
@@ -326,10 +343,13 @@ namespace PassKit {
 		BillingContactInvalid,
 		/// <summary>Indicates that the shipping address was not serviceable.</summary>
 		ShippingAddressUnserviceable,
+		/// <summary>Indicates that the coupon code entered by the user is not valid.</summary>
 		CouponCodeInvalid,
+		/// <summary>Indicates that the coupon code entered by the user has expired.</summary>
 		CouponCodeExpired,
 	}
 
+	/// <summary>Enumerates the styles of pass that can be added with a <see cref="PassKit.PKAddPaymentPassRequestConfiguration" />.</summary>
 	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKAddPaymentPassStyle : ulong {

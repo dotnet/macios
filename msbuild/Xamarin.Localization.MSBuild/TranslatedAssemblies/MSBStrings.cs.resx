@@ -566,9 +566,9 @@
         <value>Nepovedlo se parsovat argumenty vlastního linkeru -{0}: {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>Položka NativeResource {0} neexistuje.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1508,7 +1508,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {2} - The error message.</comment>
     </data>
   <data name="W7239" xml:space="preserve">
-        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <value>V souboru Info.plist má klíč {0} hodnotu {1}, která odkazuje na neexistující adresář.</value>
         <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
 {0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
 {1} - The path to the missing directory.</comment>
@@ -1616,7 +1616,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: exception details, including the stack trace.</comment>
     </data>
   <data name="W7277" xml:space="preserve">
-        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <value>Oříznutí '{0}' sestavení se při použití registrátoru partial-static nepodporuje. Oříznutí bylo pro toto sestavení zakázáno.</value>
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>

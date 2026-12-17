@@ -64,11 +64,8 @@ namespace Xamarin.Tests {
 			Assert.That (lateCleanFile, Does.Exist, "Late native output");
 			var cacheTimestamp = new DateTime (2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 			File.SetLastWriteTimeUtc (lateCleanFile, cacheTimestamp);
-			for (var i = 0; i < 2; i++) {
+			for (var i = 0; i < 2; i++)
 				DotNet.AssertBuild (projectPath, properties);
-				if (runtimeIdentifiers.Contains (';'))
-					Assert.That (Path.Combine (objDirectory, Path.GetFileNameWithoutExtension (projectPath) + ".mergestamp"), Does.Exist, "Universal merge stamp");
-			}
 			Assert.That (File.GetLastWriteTimeUtc (lateCleanFile), Is.EqualTo (cacheTimestamp), "Incremental build preserves late FileWrites");
 			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
 			var cleanFile = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
@@ -262,9 +259,12 @@ namespace Xamarin.Tests {
 			};
 			properties ["OtherRuntimeDirectories"] = string.Join (";", otherDirectories.Select (v => Path.GetRelativePath (projectDirectory, v)));
 			DotNet.AssertBuild (projectPath, properties);
+			foreach (var directory in otherDirectories)
+				Assert.That (Path.Combine (directory, "preserve.cache"), Does.Exist, "Unselected RID output before clean");
 			properties.Remove ("RuntimeIdentifier");
 			properties ["RuntimeIdentifiers"] = selectedRuntime;
-			DotNet.Execute ("clean", projectPath, properties);
+			var clean = DotNet.Execute ("clean", projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (clean.BinLogPath), "CheckRemoteClean", "Paired RID cleanup assertions");
 			AssertCleanDirectory (GetBinDir (projectPath, platform, selectedRuntime));
 			AssertCleanDirectory (GetObjDir (projectPath, platform, selectedRuntime));
 			foreach (var directory in otherDirectories)

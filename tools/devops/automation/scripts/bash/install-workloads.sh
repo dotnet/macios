@@ -137,6 +137,31 @@ if test "${var#*=}" -ge 12; then
       unzip -o -q "$nupkg" -d "$DOTNET_DIR/packs/$id/$version"
     done
   done
+
+  # Builds from Windows look for our packages in the Mac's NuGet cache, so install them there (using NuGet's layout).
+  if test -n "${INSTALL_PACKAGES_IN_NUGET_CACHE:-}"; then
+    NUGET_CACHE="${NUGET_PACKAGES:-$HOME/.nuget/packages}"
+    for nupkg in "$DOTNET_NUPKG_DIR"/*.nupkg; do
+      nuspec=$(unzip -p "$nupkg" '*.nuspec')
+      id=$(echo "$nuspec" | sed -n 's|.*<id>\(.*\)</id>.*|\1|p')
+      if ! [[ "$id" =~ ^Microsoft\.(iOS|tvOS|MacCatalyst|macOS)(\.net[0-9.]+(\..*)?)?$ || "$id" == "Microsoft.Tools.Mlaunch" ]]; then
+        continue
+      fi
+      version=$(echo "$nuspec" | sed -n 's|.*<version>\(.*\)</version>.*|\1|p')
+      lid=$(echo "$id" | tr '[:upper:]' '[:lower:]')
+      # NuGet removes build metadata ('+...') from the version in the cache's directory names
+      lversion=$(echo "${version%%+*}" | tr '[:upper:]' '[:lower:]')
+      dir="$NUGET_CACHE/$lid/$lversion"
+      rm -rf "$dir"
+      mkdir -p "$dir"
+      unzip -o -q "$nupkg" -d "$dir"
+      cp "$nupkg" "$dir/$lid.$lversion.nupkg"
+      hash=$(openssl dgst -sha512 -binary "$nupkg" | base64)
+      echo -n "$hash" > "$dir/$lid.$lversion.nupkg.sha512"
+      echo "{\"version\": 2, \"contentHash\": \"$hash\", \"source\": \"$DOTNET_NUPKG_DIR\"}" > "$dir/.nupkg.metadata"
+      echo "Installed $id $version into $dir"
+    done
+  fi
 fi
 
 ls -lR "$DOTNET_DIR"

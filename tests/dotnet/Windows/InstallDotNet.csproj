@@ -124,6 +124,20 @@
 
     <Exec Command="&quot;$(DotNetToolPath)&quot; workload install ios tvos maccatalyst macos --verbosity diag --temp-dir &quot;$(DotNetTempDirectory)&quot; --configfile &quot;$(DotNetTempDirectory)NuGet.config&quot; --from-rollback-file &quot;$(RollbackFile)&quot; --source $(RollbackSource) --skip-sign-check $(NuGetSourceList)" WorkingDirectory="$(MacIosRootDirectory)" />
 
+    <!-- Starting with .NET 12, the workloads don't install our sdk, ref and runtime packs anymore (projects get them from NuGet),
+         but the tests still look for them in the packs directory, so extract them there.
+         The file names are '<id>.<version>.nupkg', where the id ends with '_<major>.<minor>' (for instance 'Microsoft.iOS.Ref.net12.0_27.3'). -->
+    <ItemGroup>
+      <_PackNupkg Include="$(RollbackSource)\Microsoft.*.net*_*.nupkg" Exclude="$(RollbackSource)\*.symbols.nupkg" />
+      <_PackNupkg>
+        <PackId>$([System.Text.RegularExpressions.Regex]::Replace('%(Filename)', '^(.*_\d+\.\d+)\..*$', '$1'))</PackId>
+      </_PackNupkg>
+      <_PackNupkg>
+        <PackVersion>$([System.String]::Copy('%(Filename)').Substring($([MSBuild]::Add($([System.String]::Copy('%(PackId)').Length), 1))))</PackVersion>
+      </_PackNupkg>
+    </ItemGroup>
+    <Unzip Condition="!Exists('$(DotNetPacksDirectory)%(_PackNupkg.PackId)\%(_PackNupkg.PackVersion)')" SourceFiles="@(_PackNupkg)" DestinationFolder="$(DotNetPacksDirectory)%(_PackNupkg.PackId)\%(_PackNupkg.PackVersion)" />
+
   </Target>
 
   <PropertyGroup>

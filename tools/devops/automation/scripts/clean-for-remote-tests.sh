@@ -39,6 +39,8 @@ rm -rf /tmp/com.xamarin.*
 
 # Make sure we don't have stuff from earlier builds.
 rm -rf ~/remote_build_testing
+# Remove our packages from earlier builds from the NuGet cache (install-workloads.sh installs them there)
+rm -rf ~/.nuget/packages/microsoft.{ios,tvos,maccatalyst,macos}*/*-ci.*
 
 # Kill any existing brokers and builders
 ps auxww || true

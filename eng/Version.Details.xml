@@ -1,6 +1,6 @@
 <Dependencies>
   <ProductDependencies>
-    <Dependency Name="Microsoft.NET.Sdk" Version="10.0.406-servicing.26614.124">
+    <Dependency Name="Microsoft.NET.Sdk" Version="10.0.406-servicing.26615.117">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>a956dabc9927156468e21f104ea77fcd2d36941b</Sha>
     </Dependency>
@@ -95,11 +95,11 @@
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
-    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="10.0.0-beta.26614.124">
+    <Dependency Name="Microsoft.DotNet.Build.Tasks.Feed" Version="10.0.0-beta.26615.117">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>a956dabc9927156468e21f104ea77fcd2d36941b</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="10.0.0-beta.26614.124">
+    <Dependency Name="Microsoft.DotNet.SharedFramework.Sdk" Version="10.0.0-beta.26615.117">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>a956dabc9927156468e21f104ea77fcd2d36941b</Sha>
     </Dependency>
@@ -111,7 +111,7 @@
       <Uri>https://github.com/dotnet/xharness</Uri>
       <Sha>f40ec1c86c47f721ced71581e8228b55c20b3eba</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="10.0.0-beta.26614.124">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="10.0.0-beta.26615.117">
       <Uri>https://github.com/dotnet/dotnet</Uri>
       <Sha>a956dabc9927156468e21f104ea77fcd2d36941b</Sha>
       <SourceBuild RepoName="arcade" ManagedOnly="true" />

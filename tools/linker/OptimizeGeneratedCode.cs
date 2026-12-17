@@ -719,11 +719,11 @@ namespace Xamarin.Linker {
 			if (caller.Body.Instructions.Count (v => IsVariableReference (v, variable)) != 2)
 				return false;
 
-			// Find where the address of the struct is loaded ('ldloca V; conv.u'). Only allow loads in between: the handle of
-			// the object is read when the struct is created, so nothing may change it before the handle is read again.
+			// Find where the address of the struct is loaded ('ldloca V; conv.u'). Only allow argument and local loads in between:
+			// the handle of the object is read when the struct is created, so nothing may change it before the handle is read again.
 			var use = last.Next;
 			while (use is not null && !IsLoadLocalAddress (use, variable)) {
-				if (use.OpCode.FlowControl != FlowControl.Next || use.OpCode.StackBehaviourPop != StackBehaviour.Pop0)
+				if (use.OpCode.Code is not (Code.Nop or Code.Ldarg_0 or Code.Ldarg_1 or Code.Ldarg_2 or Code.Ldarg_3 or Code.Ldarg_S or Code.Ldarg or Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc_S or Code.Ldloc))
 					return false;
 				use = use.Next;
 			}

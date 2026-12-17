@@ -126,11 +126,12 @@ namespace GeneratorTests {
 		[TestCase ("", "[Override]", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "non-overridable")]
 		[TestCase ("", "[Static]", "void Method ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]
 		[TestCase ("", "", "NativeHandle Constructor ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]
+		[TestCase ("", "[FactoryMethod]", "NativeHandle Create ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, ref int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, out int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, float count);", "integral type")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, bool count);", "integral type")]
-		public void InvalidArrayContext (string typeAttributes, string methodAttributes, string method, string diagnostic)
+		public void InvalidArrayContext (string typeAttributes, string methodAttributes, string method, string diagnostic, string selector = "method:")
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.macOSMobile.AsPlatform ());
 			var bgen = new BGenTool { Profile = Profile.macOSMobile };
@@ -142,7 +143,7 @@ namespace GeneratorTests {
 					{{typeAttributes}}
 					[BaseType (typeof (NSObject))]
 					interface Binding {
-						[Export ("method:")]
+						[Export ("{{selector}}")]
 						{{methodAttributes}}
 						{{method}}
 						[Export ("count")]

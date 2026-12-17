@@ -113,8 +113,8 @@ public partial class Generator {
 			default:
 				throw InvalidPointerParameter (parameter, "LengthFromMember must name a readable integral property or field.");
 			}
-			if ((AttributeManager.IsStatic (method) || method.Name == "Constructor") && !isStatic)
-				throw InvalidPointerParameter (parameter, "A static method or constructor requires a static length member.");
+			if ((AttributeManager.IsStatic (method) || method.Name == "Constructor" || AttributeManager.HasAttribute<FactoryMethodAttribute> (method)) && !isStatic)
+				throw InvalidPointerParameter (parameter, "A static method or initializer requires a static length member.");
 			if (member is FieldInfo constant && constant.IsLiteral && !lengthType.IsEnum) {
 				expression = Convert.ToString (constant.GetRawConstantValue (), System.Globalization.CultureInfo.InvariantCulture) ??
 					throw InvalidPointerParameter (parameter, "The length field must have an integral value.");

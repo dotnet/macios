@@ -20,7 +20,8 @@ Specify exactly one length source:
 * `LengthFromParameter`: the name of an integral, by-value parameter.
 * `LengthFromMember`: the name of a readable integral property or field. Static
   methods require a static member. Instance members are not available in
-  constructors, and member lengths are not supported on categories.
+  constructors or `[FactoryMethod]` initializers, and member lengths are not
+  supported on categories.
 * `Length`: a nonnegative constant number of elements.
 
 The generated wrapper checks the length before calling native code: negative

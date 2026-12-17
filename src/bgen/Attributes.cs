@@ -86,7 +86,7 @@ public sealed class PointerAsArrayAttribute : Attribute {
 	/// <summary>Gets or sets the name of the member that supplies the native buffer length.</summary>
 	/// <value>The name of a readable integral property or field, or <see langword="null" /> when another length source is used.</value>
 	/// <remarks>
-	///   <para>The member is evaluated once per call. Static methods and constructors require a static member. Member-derived lengths are not supported on categories.</para>
+	///   <para>The member is evaluated once per call. Static methods, constructors, and initializers annotated with <see cref="FactoryMethodAttribute" /> require a static member. Member-derived lengths are not supported on categories.</para>
 	/// </remarks>
 	public string? LengthFromMember { get; set; }
 	/// <summary>Gets or sets a constant native buffer length.</summary>

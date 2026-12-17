@@ -94,6 +94,10 @@ namespace PointerParameters {
 		[Export ("initWithFieldPoints:")]
 		NativeHandle Constructor ([PointerAsArray (LengthFromMember = nameof (FieldCount))] CGPoint [] values);
 
+		[FactoryMethod]
+		[Export ("initWithStaticPoints:")]
+		NativeHandle CreateWithStaticPoints ([PointerAsArray (LengthFromMember = nameof (StaticCount))] CGPoint [] values);
+
 		const uint FixedCount = 2;
 
 		[Export ("constantMember:")]

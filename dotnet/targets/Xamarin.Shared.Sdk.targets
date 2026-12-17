@@ -368,6 +368,9 @@
 		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt') Or Exists('$(_BuildInputsFile)')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
 			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
 		</CompareBuildInputs>
+		<!-- Make sure there's a list of recorded files before deleting the saved inputs, so that the next build starts over too if this reset
+		     doesn't finish, even if the previous build was killed before writing the list. -->
+		<Touch Condition="'$(_BuildInputsChanged)' == 'true' And !Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" AlwaysCreate="true" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
 		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />
 		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
 		     The new instance evaluates the same project file with this build's global properties, so it gets the same RuntimeIdentifier (whether

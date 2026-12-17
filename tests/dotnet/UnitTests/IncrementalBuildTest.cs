@@ -575,6 +575,15 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 
 			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
 			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<Target Name="FailReset" BeforeTargets="_CleanAppleFileWrites" Condition="'$(KillReset)' == 'true'">
+						<Error Text="Intentional failure while resetting the build." />
+					</Target>
+					<Target Name="SkipRecordingFileWrites" BeforeTargets="_RecordAppleFileWrites" Condition="'$(KillReset)' == 'true'">
+						<Error Text="Intentional failure, so that the list of written files isn't recorded, like when a build is killed." />
+					</Target>
+				</Project>
+				"""));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["MtouchLink"] = "None";
 			DotNet.AssertBuild (projectPath, properties);
@@ -584,12 +593,17 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			Assert.That (fileListPath, Does.Exist, "File list");
 			File.Delete (fileListPath);
 
+			// A reset that's killed makes the next build start over, even if the inputs changed back.
 			properties ["MtouchLink"] = "SdkOnly";
+			properties ["KillReset"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+			properties ["MtouchLink"] = "None";
+			properties.Remove ("KillReset");
 			var rv = DotNet.AssertBuild (projectPath, properties);
 			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetExecuted (allTargets, "_ResetAppleBuild", "Link mode change");
+			AssertTargetExecuted (allTargets, "_ResetAppleBuild", "After a killed reset");
 			// The reset deletes the files in the managed build's list too.
-			AssertTargetExecuted (allTargets, "CoreCompile", "Link mode change");
+			AssertTargetExecuted (allTargets, "CoreCompile", "After a killed reset");
 		}
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

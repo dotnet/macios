@@ -33,7 +33,7 @@ namespace Xharness.Jenkins {
 		static IReadOnlySet<string> AllowedFiles = new HashSet<string> (StringComparer.Ordinal) {
 		"index.html",
 		"xharness.css",
-		"xharness.js",
+		"xharness.js", // Older reports link to this script instead of embedding it.
 		"xharness-server.js",
 	};
 

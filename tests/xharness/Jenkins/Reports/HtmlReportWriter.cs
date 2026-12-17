@@ -61,9 +61,9 @@ namespace Xharness.Jenkins.Reports {
 			return Path.Combine (executingDir, resource);
 		}
 
-		void IncludeJavascript (StreamWriter writer, string file)
+		void IncludeJavascript (StreamWriter writer, string file, bool embed)
 		{
-			if (embededResources) {
+			if (embed) {
 				var jsPath = GetResourcePath (file);
 				writer.WriteLine ("<script type='text/javascript'>");
 				using (var reader = new StreamReader (jsPath)) {
@@ -119,9 +119,9 @@ namespace Xharness.Jenkins.Reports {
 			writer.WriteLine ("<meta charset=\"utf-8\"/>");
 			IncludeCss (writer);
 			writer.WriteLine ("<title>Test results</title>");
-			IncludeJavascript (writer, "xharness.js");
+			IncludeJavascript (writer, "xharness.js", embed: true);
 			if (serverMode) {
-				IncludeJavascript (writer, "xharness-server.js");
+				IncludeJavascript (writer, "xharness-server.js", embed: embededResources);
 				writer.WriteLine ("<script type='text/javascript'>");
 				writer.WriteLine ("setTimeout (autorefresh, 1000);");
 				writer.WriteLine ("</script>");

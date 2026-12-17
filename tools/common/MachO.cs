@@ -1146,7 +1146,7 @@ namespace Xamarin {
 				throw new InvalidDataException ();
 
 			var alignment = 1L << align;
-			outputOffset = checked (end + alignment - 1) & -alignment;
+			outputOffset = checked(end + alignment - 1) & -alignment;
 			var bigEndian = Parent.IsBigEndian;
 			void WriteInt (int value) => writer.Write (bigEndian ? MachO.ToBigEndian (value) : value);
 			void WriteLong (long value) => writer.Write (bigEndian ? IPAddress.HostToNetworkOrder (value) : value);
@@ -1163,7 +1163,7 @@ namespace Xamarin {
 			WriteInt (align);
 			if (Parent.Has64BitOffsets)
 				WriteInt (reserved);
-			return checked (outputOffset + size);
+			return checked(outputOffset + size);
 		}
 
 		internal void CopySlice (Stream input, Stream output, byte [] buffer, CancellationToken cancellationToken)

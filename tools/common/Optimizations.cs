@@ -30,6 +30,7 @@ namespace Xamarin.Bundler {
 			"force-rejected-types-removal",
 			"redirect-class-handles",
 			"trim-register-attributes",
+			"fixed-frame-objc-msgsend",
 		};
 
 		static readonly ApplePlatform [] [] valid_platforms = new ApplePlatform [] [] {
@@ -52,6 +53,7 @@ namespace Xamarin.Bundler {
 			/* Opt.ForceRejectedTypesRemoval          */ new ApplePlatform [] { ApplePlatform.iOS,                       ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 			/* Opt.RedirectClassHandles               */ new ApplePlatform [] {                                                                                        },
 			/* Opt.TrimRegisterAttributes             */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
+			/* Opt.FixedFrameObjCMsgSend               */ new ApplePlatform [] { ApplePlatform.iOS, ApplePlatform.MacOSX, ApplePlatform.TVOS, ApplePlatform.MacCatalyst },
 		};
 
 		enum Opt {
@@ -74,9 +76,15 @@ namespace Xamarin.Bundler {
 			ForceRejectedTypesRemoval,
 			RedirectClassHandles,
 			TrimRegisterAttributes,
+			FixedFrameObjCMsgSend,
 		}
 
 		bool? [] values;
+
+		public bool? FixedFrameObjCMsgSend {
+			get { return values [(int) Opt.FixedFrameObjCMsgSend]; }
+			set { values [(int) Opt.FixedFrameObjCMsgSend] = value; }
+		}
 
 		public bool? RemoveUIThreadChecks {
 			get { return values [(int) Opt.RemoveUIThreadChecks]; }
@@ -305,6 +313,8 @@ namespace Xamarin.Bundler {
 
 			if (!TrimRegisterAttributes.HasValue)
 				TrimRegisterAttributes = true;
+			if (!FixedFrameObjCMsgSend.HasValue)
+				FixedFrameObjCMsgSend = app.AreAnyAssembliesTrimmed;
 		}
 
 		public void Parse (ApplePlatform platform, string options, List<ProductException> messages)

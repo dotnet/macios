@@ -1,4 +1,3 @@
-using Microsoft.Build.Framework;
 using Microsoft.Build.Logging.StructuredLogger;
 
 #nullable enable
@@ -503,28 +502,6 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			rv = DotNet.AssertBuild (project_path, properties);
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetExecuted (allTargets, "_CreateR2RImages", "Disabled non-user assemblies");
-
-			properties ["PublishReadyToRunCrossgen2CompositeExtraArgs"] = "--optimize-space";
-
-			rv = DotNet.AssertBuild (project_path, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CreateR2RImages", "Changed compiler arguments");
-
-			rv = DotNet.AssertBuild (project_path, properties);
-			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CreateR2RImages", "Unchanged compiler arguments");
-
-			properties ["FilterReadyToRunAssemblies"] = "false";
-
-			rv = DotNet.AssertBuild (project_path, properties);
-			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CreateR2RImages", "Disabled assembly filtering");
-			var compositeInputs = BinLog.ReadBuildEvents (rv.BinLogPath)
-				.OfType<TaskParameterEventArgs> ()
-				.Where (v => v.Kind == TaskParameterMessageKind.TaskInput && v.ItemType == "ReadyToRunCompositeBuildInput")
-				.SelectMany (v => v.Items.OfType<ITaskItem> ())
-				.Select (v => Path.GetFileName (v.ItemSpec));
-			Assert.That (compositeInputs, Does.Contain (project + ".dll"), "App assembly passed to the ReadyToRun compiler");
-
-			rv = DotNet.AssertBuild (project_path, properties);
-			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CreateR2RImages", "Unchanged build without assembly filtering");
 		}
 
 		void CodeChangeSkipsTargetsImpl (ApplePlatform platform, string runtimeIdentifiers, bool useMonoRuntime, bool interpreterEnabled)

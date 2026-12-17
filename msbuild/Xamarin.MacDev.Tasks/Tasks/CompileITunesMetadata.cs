@@ -39,18 +39,15 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (ITunesMetadata is not null) {
 				if (ITunesMetadata.Length > 1) {
-					Log.LogError (MSBStrings.E0023);
+					Log.LogError (23, null, MSBStrings.E0023); // Cannot have more than 1 iTunesMetadata.plist.
 					return false;
 				}
 
 				var path = ITunesMetadata [0].GetMetadata ("FullPath");
 
-				try {
-					metadata = PDictionary.OpenFile (path);
-				} catch (Exception ex) {
-					Log.LogError (null, null, null, path, 0, 0, 0, 0, MSBStrings.E0010, path, ex.Message);
+				if (!TryOpenPList (path, out var openedMetadata))
 					return false;
-				}
+				metadata = openedMetadata;
 			} else {
 				var displayName = BundleDisplayName;
 				var bundleVersion = BundleVersion;

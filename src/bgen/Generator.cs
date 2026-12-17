@@ -77,6 +77,7 @@ public partial class Generator : IMemberGatherer {
 	}
 	public GeneratedTypes GeneratedTypes;
 	List<Exception> exceptions = new List<Exception> ();
+	readonly HashSet<ICustomAttributeProvider> bindAsNullabilityWarnings = new ();
 
 	Dictionary<Type, IEnumerable<string>> selectors = new Dictionary<Type, IEnumerable<string>> ();
 	Dictionary<Type, bool> need_abstract = new Dictionary<Type, bool> ();
@@ -322,15 +323,38 @@ public partial class Generator : IMemberGatherer {
 			return null;
 
 		var rv = AttributeManager.GetCustomAttribute<BindAsAttribute> (cu);
-		if (rv is not null)
-			return rv;
-
 		var minfo = cu as MethodInfo;
-		rv = AttributeManager.GetCustomAttribute<BindAsAttribute> (minfo?.ReturnParameter);
-		if (rv is not null)
-			return rv;
+		rv ??= AttributeManager.GetCustomAttribute<BindAsAttribute> (minfo?.ReturnParameter);
+		if (rv is null)
+			return null;
 
-		return null;
+#if !XAMCORE_5_0
+		if (!BindThirdPartyLibrary)
+			return rv;
+#endif
+
+		var originalType = rv.OriginalType ?? (cu switch {
+			PropertyInfo property => property.PropertyType,
+			MethodInfo method => method.ReturnType,
+			ParameterInfo parameter => parameter.ParameterType,
+			_ => null,
+		});
+		var nullableProvider = (ICustomAttributeProvider?) minfo?.ReturnParameter ?? cu;
+		var isNullable = AttributeManager.IsNullable (nullableProvider, useNullableContext: true);
+		if (cu is PropertyInfo propertyInfo) {
+			isNullable |= AttributeManager.IsNullable (propertyInfo.GetMethod?.ReturnParameter, useNullableContext: true);
+			isNullable |= AttributeManager.IsNullable (propertyInfo.SetMethod?.GetParameters ().LastOrDefault (), useNullableContext: true);
+		}
+		if ((originalType == TypeCache.NSNumber || originalType == TypeCache.NSValue) &&
+			rv.Type.IsValueType && TypeManager.GetUnderlyingNullableType (rv.Type) is null &&
+			isNullable && bindAsNullabilityWarnings.Add (nullableProvider)) {
+			var target = cu is ParameterInfo parameter
+				? $"{FormatProvider (parameter.Member)} (parameter '{parameter.Name}')"
+				: FormatProvider (cu);
+			exceptions.Add (ErrorHelper.CreateWarning (1136, target, rv.Type));
+		}
+
+		return rv;
 	}
 
 	public BindAsAttribute GetOneBindAsAttribute (ICustomAttributeProvider cu)
@@ -1323,6 +1347,12 @@ public partial class Generator : IMemberGatherer {
 
 	public void Go ()
 	{
+		foreach (var type in api.Types.Concat (api.StrongDictionaries).Distinct ()) {
+			AttributeManager.GetCustomAttributes<AvailabilityBaseAttribute> (type);
+			foreach (var member in type.GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+				AttributeManager.GetCustomAttributes<AvailabilityBaseAttribute> (member);
+		}
+
 		marshalTypes.Load (TypeCache, Frameworks);
 
 		m = GetOutputStream ("ObjCRuntime", "Messaging");
@@ -2454,8 +2484,13 @@ public partial class Generator : IMemberGatherer {
 		return true;
 	}
 
+	readonly Dictionary<PlatformName, HashSet<string>> frameworkListCache = new ();
+
 	HashSet<string> GetFrameworkListForPlatform (PlatformName platform)
 	{
+		if (frameworkListCache.TryGetValue (platform, out var cached))
+			return cached;
+
 		HashSet<string>? frameworkList = null;
 		switch (platform) {
 		case PlatformName.iOS:
@@ -2474,7 +2509,9 @@ public partial class Generator : IMemberGatherer {
 			frameworkList = new HashSet<string> ();
 			break;
 		}
-		return new HashSet<string> (frameworkList.Select (x => x.ToLower (CultureInfo.InvariantCulture)));
+		var rv = new HashSet<string> (frameworkList.Select (x => x.ToLower (CultureInfo.InvariantCulture)));
+		frameworkListCache [platform] = rv;
+		return rv;
 	}
 
 	static string? FindNamespace (MemberInfo item)
@@ -3252,13 +3289,25 @@ public partial class Generator : IMemberGatherer {
 
 	static char [] newlineTab = new char [] { '\n', '\t' };
 
-	void Inject<T> (MethodInfo method) where T : SnippetAttribute
+	void Inject<T> (MemberInfo method) where T : SnippetAttribute
 	{
 		var snippets = AttributeManager.GetCustomAttributes<T> (method);
 		if (snippets.Length == 0)
 			return;
 		foreach (SnippetAttribute snippet in snippets)
 			Inject (snippet);
+	}
+
+	void InjectConstructorSnippet (Type type)
+	{
+		indent++;
+		Inject<ConstructorSnippetAttribute> (type);
+		indent--;
+	}
+
+	bool IsConstructorOptimizable (Type type)
+	{
+		return AttributeManager.GetCustomAttributes<ConstructorSnippetAttribute> (type).All (v => v.Optimizable);
 	}
 
 	void Inject (SnippetAttribute snippet)
@@ -3531,6 +3580,10 @@ public partial class Generator : IMemberGatherer {
 			var cap = propInfo?.SetMethod == mi ? (ICustomAttributeProvider) propInfo : (ICustomAttributeProvider) pi;
 			var bind_as = GetBindAsAttribute (cap);
 			var pit = pi.GetBindingType (mi, bind_as);
+			// Generic invokers are shared across use sites with different string nullability.
+			var allowNullString = null_allowed_override && pit == TypeCache.System_String &&
+				mi.DeclaringType is { IsGenericType: true } declaringType &&
+				declaringType.GetGenericTypeDefinition ().GetMethod (mi.Name)?.GetParameters () [pi.Position].ParameterType.IsGenericParameter == true;
 			if (TypeManager.IsWrappedType (pit) || TypeCache.INativeObject.IsAssignableFrom (pit)) {
 				if (needs_null_check && !null_allowed_override) {
 					print ($"var {safe_name}__handle__ = {safe_name}!.GetNonNullHandle (nameof ({safe_name}));");
@@ -3538,7 +3591,7 @@ public partial class Generator : IMemberGatherer {
 					print ($"var {safe_name}__handle__ = {safe_name}.GetHandle ();");
 				}
 				needsGCKeepAlives = true;
-			} else if (needs_null_check) {
+			} else if (needs_null_check && !allowNullString) {
 				print ("if ({0} is null)", safe_name);
 				print ("\tObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof ({0}));", safe_name);
 			}
@@ -3616,6 +3669,8 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		indent++;
+		if (minfo.is_ctor && !minfo.is_protocol_member)
+			Inject<ConstructorSnippetAttribute> (type);
 		// if the namespace/type needs it and if the member is NOT marked as safe (don't check)
 		// if the namespace/type does NOT need it and if the member is marked as NOT safe (do check)
 		if (type_needs_thread_checks ? (minfo.threadCheck != ThreadCheck.Off) : (minfo.threadCheck == ThreadCheck.On))
@@ -3873,7 +3928,9 @@ public partial class Generator : IMemberGatherer {
 				continue;
 			// skip case where the interface implemented comes from an already built assembly (e.g. monotouch.dll)
 			// e.g. Dispose won't have an [Export] since it's present to satisfy System.IDisposable
-			if (parent.FullName != "System.IDisposable") {
+			if (parent.FullName != "System.IDisposable" &&
+				parent.FullName != "System.Collections.IEnumerable" &&
+				!(parent.IsGenericType && parent.GetGenericTypeDefinition ().FullName == "System.Collections.Generic.IEnumerable`1")) {
 				foreach (var method in parent.GatherMethods (BindingFlags.Public | BindingFlags.Instance, this)) {
 					// Skip methods the interface implements (with a default implementation) unless they have an Export attributes
 					if (!method.IsAbstract) {
@@ -4515,21 +4572,21 @@ public partial class Generator : IMemberGatherer {
 		if (minfo.HasNSError && !tuple) {
 			var var_name = minfo.AsyncCompletionParams.Last ().Name.GetSafeParamName (); ;
 			print ("if ({0}_ is not null)", var_name);
-			print ("\ttcs.SetException (new NSErrorException({0}_));", var_name);
+			print ("\ttcs.TrySetException (new NSErrorException({0}_));", var_name);
 			print ("else");
 			++nesting_level; ++indent;
 		}
 
 		if (minfo.IsVoidAsync)
-			print ("tcs.SetResult (true);");
+			print ("tcs.TrySetResult (true);");
 		else if (tuple) {
 			var cond_name = minfo.AsyncCompletionParams [0].Name;
 			var var_name = minfo.AsyncCompletionParams.Last ().Name;
-			print ("tcs.SetResult (new {2} ({0}_, {1}_));", cond_name, var_name, ttype);
+			print ("tcs.TrySetResult (new {2} ({0}_, {1}_));", cond_name, var_name, ttype);
 		} else if (minfo.IsSingleArgAsync)
-			print ("tcs.SetResult ({0}_!);", minfo.AsyncCompletionParams [0].Name);
+			print ("tcs.TrySetResult ({0}_!);", minfo.AsyncCompletionParams [0].Name);
 		else
-			print ("tcs.SetResult (new {0} ({1}));",
+			print ("tcs.TrySetResult (new {0} ({1}));",
 				GetAsyncTaskType (minfo),
 				GetInvokeParamList (minfo.HasNSError ? minfo.AsyncCompletionParams.DropLast () : minfo.AsyncCompletionParams, true, true));
 		indent -= nesting_level;
@@ -4729,7 +4786,7 @@ public partial class Generator : IMemberGatherer {
 		if (minfo.is_factory_method)
 			mod = minfo.is_ctor ? "internal" : "";
 
-		print_generated_code (optimizable: IsOptimizable (minfo.mi));
+		print_generated_code (optimizable: IsOptimizable (minfo.mi) && (!minfo.is_ctor || IsConstructorOptimizable (minfo.type)));
 		print ("{0} {1}{2}{3}",
 			   mod,
 			   minfo.GetModifiers (),
@@ -4760,7 +4817,9 @@ public partial class Generator : IMemberGatherer {
 				print ($"{ret}_{GetMethodName (minfo, false)}{genericArguments} ({selfCall}{RenderArgs (parameters)});");
 				indent--;
 			} else if (minfo.wrap_method is not null) {
-				if (!minfo.is_ctor) {
+				if (minfo.is_ctor) {
+					InjectConstructorSnippet (minfo.type);
+				} else {
 					indent++;
 
 					var ret = mi.ReturnType == TypeCache.System_Void ? null : "return ";
@@ -5094,6 +5153,59 @@ public partial class Generator : IMemberGatherer {
 		return false;
 	}
 
+	string? GetFastEnumerationElementType (Type type)
+	{
+		var attribute = AttributeManager.GetCustomAttribute<NSFastEnumerationAttribute> (type);
+		if (attribute is null) {
+			foreach (var iface in type.GetInterfaces ()) {
+				if (iface.IsUnavailable (this))
+					continue;
+				attribute = AttributeManager.GetCustomAttribute<NSFastEnumerationAttribute> (iface);
+				if (attribute is not null)
+					break;
+			}
+		}
+		if (attribute is null)
+			return null;
+
+		if (attribute.GenericParameterName is not null) {
+			var definition = type.IsGenericType ? type.GetGenericTypeDefinition () : type;
+			var parameter = definition.GetGenericArguments ().FirstOrDefault (v => v.Name == attribute.GenericParameterName);
+			if (parameter is null)
+				throw new BindingException (1130, true, type.FullName, attribute.GenericParameterName);
+			return TypeManager.FormatType (type, type.GetGenericArguments () [parameter.GenericParameterPosition]);
+		}
+
+		var elementType = attribute.ElementType ?? TypeCache.NSObject;
+		if (elementType.IsValueType || (!IsNSObject (elementType) && !IsProtocolInterface (elementType, false) && !(elementType.IsClass && TypeCache.INativeObject.IsAssignableFrom (elementType))))
+			throw new BindingException (1130, true, type.FullName, elementType.FullName);
+		return TypeManager.FormatType (type, elementType);
+	}
+
+	void GenerateFastEnumeration (string elementType, bool isInterface = false, bool hidesBase = false)
+	{
+		var enumerable = $"global::System.Collections.Generic.IEnumerable<{elementType}>";
+		var enumerator = $"global::System.Collections.Generic.IEnumerator<{elementType}>";
+		var methodName = isInterface ? $"{enumerable}.GetEnumerator" : "GetEnumerator";
+		var modifiers = isInterface ? string.Empty : hidesBase ? "public new " : "public ";
+		if (!isInterface && BindingTouch.SupportsXmlDocumentation) {
+			print ("/// <summary>Returns an enumerator over the objects in this native collection.</summary>");
+			print ("/// <returns>An enumerator that uses the NSFastEnumeration protocol.</returns>");
+			print ("/// <remarks>Enumeration reads the native collection without copying it. Do not modify the collection while enumerating it.</remarks>");
+		}
+		print_generated_code ();
+		print ($"{modifiers}{enumerator} {methodName} ()");
+		print ("{");
+		print ($"\treturn new global::Foundation.NSFastEnumerator<{elementType}> (this);");
+		print ("}");
+		print_generated_code ();
+		print ("global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator ()");
+		print ("{");
+		print ($"\treturn (({enumerable}) this).GetEnumerator ();");
+		print ("}");
+		print ("");
+	}
+
 	void GenerateProtocolTypes (Type type, string class_visibility, string TypeName, string protocol_name, ProtocolAttribute protocolAttribute)
 	{
 		var protocol = AttributeManager.GetOneCustomAttribute<ProtocolAttribute> (type);
@@ -5250,7 +5362,9 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		PrintXpcInterfaceAttribute (type);
-		print ("{0} partial interface I{1} : INativeObject, IDisposable{2}", class_visibility, TypeName, ifaces.Count () > 0 ? ", " : string.Empty);
+		var fastEnumerationElementType = GetFastEnumerationElementType (type);
+		var fastEnumerationInterface = fastEnumerationElementType is null ? string.Empty : $", global::System.Collections.Generic.IEnumerable<{fastEnumerationElementType}>";
+		print ("{0} partial interface I{1} : INativeObject, IDisposable{2}{3}", class_visibility, TypeName, fastEnumerationInterface, ifaces.Count () > 0 ? ", " : string.Empty);
 		indent++;
 		sb.Clear ();
 		foreach (var iface in ifaces) {
@@ -5273,6 +5387,9 @@ public partial class Generator : IMemberGatherer {
 
 		print ("{");
 		indent++;
+
+		if (fastEnumerationElementType is not null)
+			GenerateFastEnumeration (fastEnumerationElementType, isInterface: true);
 
 		foreach (var ctor in allProtocolConstructors) {
 			var minfo = new MemberInformation (this, this, ctor, type, null);
@@ -6159,6 +6276,13 @@ public partial class Generator : IMemberGatherer {
 			// followed by the protocol interface, followed by any other
 			// interfaces in ascending order
 			var implements_list = new List<string> ();
+			var fastEnumerationElementType = GetFastEnumerationElementType (type);
+			var baseFastEnumerationElementType = fastEnumerationElementType is null ? null : GetFastEnumerationElementType (base_type);
+			if (fastEnumerationElementType is not null) {
+				if (is_static_class || is_category_class)
+					throw new BindingException (1131, true, type.FullName);
+				implements_list.Add ($"global::System.Collections.Generic.IEnumerable<{fastEnumerationElementType}>");
+			}
 
 			foreach (var protocolType in type.GetInterfaces ()) {
 				if (!AttributeManager.HasAttribute<ProtocolAttribute> (protocolType)) {
@@ -6274,6 +6398,12 @@ public partial class Generator : IMemberGatherer {
 
 			indent++;
 
+			if (fastEnumerationElementType is not null && fastEnumerationElementType != baseFastEnumerationElementType) {
+				var hidesBaseEnumerator = baseFastEnumerationElementType is not null ||
+					base_type.GetMethods (BindingFlags.Public | BindingFlags.Instance).Any (v => v.Name == "GetEnumerator" && v.GetParameters ().Length == 0);
+				GenerateFastEnumeration (fastEnumerationElementType, hidesBase: hidesBaseEnumerator);
+			}
+
 			if (is_category_class)
 				print ("internal const bool __IsBindingCategory = true;");
 
@@ -6350,13 +6480,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\n\n[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (is_direct_binding_value is not null)
 								sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 							if (debug)
@@ -6370,13 +6501,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (type_needs_thread_checks) {
 								sw.Write ("\t\t\t");
 								GenerateThreadCheck (sw);
@@ -6401,12 +6533,13 @@ public partial class Generator : IMemberGatherer {
 								sw.WriteLine ($"\t\t///   <para>The state of this object can also be serialized by using the <see cref=\"Foundation.INSCoding.EncodeTo\" /> companion method.</para>");
 								sw.WriteLine ($"\t\t/// </remarks>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"initWithCoder:\")]");
 							sw.WriteLine ("\t\t{0} {1} (NSCoder coder) : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (nscoding) {
 								if (debug)
 									sw.WriteLine ("\t\t\tConsole.WriteLine (\"{0}.ctor (NSCoder)\");", TypeName);
@@ -6479,10 +6612,11 @@ public partial class Generator : IMemberGatherer {
 							sw.WriteLine ("\t\t///     </example>");
 							sw.WriteLine ("\t\t/// </remarks>");
 						}
-						GeneratedCode (sw, 2);
+						GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 						sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 						sw.WriteLine ("\t\tprotected {0} (NSObjectFlag t) : base (t)", TypeName);
 						sw.WriteLine ("\t\t{");
+						InjectConstructorSnippet (type);
 						if (is_direct_binding_value is not null)
 							sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 						WriteMarkDirtyIfDerived (sw, type);
@@ -6500,13 +6634,14 @@ public partial class Generator : IMemberGatherer {
 						sw.WriteLine ("\t\t///     </para>");
 						sw.WriteLine ("\t\t/// </remarks>");
 					}
-					GeneratedCode (sw, 2);
+					GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 					sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 					sw.Write ($"\t\t");
 					if (!is_sealed)
 						sw.Write ("protected ");
 					sw.WriteLine ($"internal {TypeName} ({NativeHandleType} handle) : base (handle)");
 					sw.WriteLine ("\t\t{");
+					InjectConstructorSnippet (type);
 					if (is_direct_binding_value is not null)
 						sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 					WriteMarkDirtyIfDerived (sw, type);

@@ -20,16 +20,23 @@ namespace Xamarin.Tests {
 		public static void AssertWarnings (this IEnumerable<BuildLogEvent> actualWarnings, IEnumerable<ExpectedBuildMessage> expectedWarnings)
 		{
 			// Source paths may be full (and local) paths. So make full paths relative to the root folder of xamarin-macios.
-			// We have noticed that in certain bots the SourceRoot property is different to the one we expect, so instead we 
-			// use the fact that we know we are in the macios folder and we can use that to calculate the relative path.
+			// We have noticed that in certain bots the SourceRoot property is different to the one we expect, so if a path
+			// isn't inside SourceRoot, we use the fact that we know we are in the macios folder to calculate the relative path.
+			var sourceRoot = Configuration.SourceRoot + "/";
 			actualWarnings = actualWarnings.Select (w => {
 				var path = w.File ?? string.Empty;
 				var file = w.File;
 				var message = w.Message?.Replace (Configuration.SourceRoot, "<root>");
 				var clone = message != w.Message;
 				if (!string.IsNullOrEmpty (path) && Path.IsPathRooted (path)) {
-					// use the last index of the /macios/ since some paths might contain it more than once
-					file = path.Substring (path.LastIndexOf ("/macios/") + "/macios/".Length);
+					if (path.StartsWith (sourceRoot, StringComparison.Ordinal)) {
+						file = path.Substring (sourceRoot.Length);
+					} else {
+						// use the last index of the /macios/ since some paths might contain it more than once
+						var index = path.LastIndexOf ("/macios/", StringComparison.Ordinal);
+						if (index >= 0)
+							file = path.Substring (index + "/macios/".Length);
+					}
 					clone = true;
 				}
 				if (clone) {

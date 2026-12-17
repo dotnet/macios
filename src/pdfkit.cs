@@ -393,26 +393,39 @@ namespace PdfKit {
 		Push,
 	}
 
+	/// <summary>Enumerates the actions that a PDF document's permissions can allow.</summary>
 	[Native]
 	[iOS (15, 0), MacCatalyst (15, 0)]
 	[TV (18, 2)]
 	public enum PdfAccessPermissions : ulong {
+		/// <summary>Printing at up to 150 DPI is allowed.</summary>
 		LowQualityPrinting = (1uL << 0),
+		/// <summary>Printing at any DPI is allowed.</summary>
 		HighQualityPrinting = (1uL << 1),
+		/// <summary>Modifying the document contents is allowed, except for page management.</summary>
 		DocumentChanges = (1uL << 2),
+		/// <summary>Page management is allowed: inserting, deleting and rotating pages.</summary>
 		DocumentAssembly = (1uL << 3),
+		/// <summary>Extracting content such as text and images is allowed.</summary>
 		ContentCopying = (1uL << 4),
+		/// <summary>Extracting content is allowed, but only for accessibility.</summary>
 		ContentAccessibility = (1uL << 5),
+		/// <summary>Creating or modifying annotations is allowed, including form field entries.</summary>
 		Commenting = (1uL << 6),
+		/// <summary>Modifying form field entries is allowed.</summary>
 		FormFieldEntry = (1uL << 7),
 	}
 
+	/// <summary>Enumerates the granularity at which text selections are created.</summary>
 	[Native]
 	[iOS (18, 0), Mac (15, 0), MacCatalyst (18, 0)]
 	[TV (18, 2)]
 	enum PdfSelectionGranularity : ulong {
+		/// <summary>The selection is made by character.</summary>
 		Character,
+		/// <summary>The selection is made by word.</summary>
 		Word,
+		/// <summary>The selection is made by line.</summary>
 		Line,
 	}
 

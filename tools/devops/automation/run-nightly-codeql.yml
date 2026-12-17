@@ -4,15 +4,28 @@ trigger: none
 pr: none
 
 schedules:
-- cron: "0 5 * * *"
-  displayName: Run daily at 5:00 UTC
+- cron: "0 5 * * 1-6"
+  displayName: Run CodeQL Monday-Saturday at 5:00 UTC
   branches:
     include:
     - main
+  # Required to run on unchanged commits; CodeQL applies its own 72-hour scan cadence.
+  always: true
+- cron: "0 5 * * 0"
+  displayName: Run CodeQL and the weekly jobs on Sunday at 5:00 UTC
+  branches:
+    include:
+    - main
+  always: true
 
 parameters:
+- name: CodeQLSourceBranch
+  displayName: Branch to run CodeQL on (only change this to test changes to this pipeline)
+  type: string
+  default: refs/heads/main
+
 - name: macOSName  # comes from the build agent demand named macOS.Name
-  displayName: Name of the version of macOS to use
+  displayName: Name of the version of macOS to use for the Address Sanitizer run
   type: string
   default: 'Tahoe'
 
@@ -24,20 +37,135 @@ resources:
     ref: refs/heads/main
 
 variables:
-- template: /tools/devops/automation/templates/variables/common.yml
+- template: templates/variables/common.yml
 
 stages:
 - stage: build_nightly
-  displayName: Build Nightly
+  displayName: CodeQL
   dependsOn: []
   jobs:
   - job: build_nightly_codeql
     displayName: CodeQL
-    timeoutInMinutes: 480
+    timeoutInMinutes: 180
     variables:
-      Codeql.Language: csharp,cpp,swift,powershell,actions,python,javascript
+      # CodeQL analyzes the source code without building it, so this job needs neither Xcode nor a Mac.
+      #
+      # Building under CodeQL doesn't work on our Macs: on Apple silicon CodeQL runs the traced build
+      # as x86_64 (using Rosetta 2), and the Xcode we use is arm64 only. CodeQL only supports macOS 26
+      # with Xcode 27 in build mode 'none'.
+      #
+      # All the languages below support build mode 'none'. Swift doesn't (it needs a traced build), so
+      # it's not analyzed.
+      Codeql.BuildMode: none
+      Codeql.Language: csharp,cpp,powershell,actions,python,javascript
     pool:
-      os: macOS
+      vmImage: ubuntu-latest
+    steps:
+    - checkout: self
+      fetchTags: false
+      submodules: recursive
+
+    # CodeQL only runs on the branch in the CodeQLSourceBranch parameter (main by default). Nothing else
+    # stops it from running on other branches: CodeQL 3000 only warns that this can file duplicate bugs,
+    # and the 1ES templates treat every branch of a GitHub repository as its default branch, because
+    # they can't look up the default branch. See https://dev.azure.com/mseng/1ES/_workitems/edit/2479329
+    - task: CodeQL3000Init@0
+      displayName: CodeQL 3000 Init
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], '${{ parameters.CodeQLSourceBranch }}'))
+
+    - task: CodeQL3000Finalize@0
+      displayName: CodeQL 3000 Finalize
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], '${{ parameters.CodeQLSourceBranch }}'))
+
+# Builds the fuzzers in tests/fuzzing and submits them to OneFuzz, which fuzzes
+# them and files Azure DevOps bugs for any crashes or hangs it finds. The current
+# targets are normally build reliability issues; see tests/fuzzing/README.md for
+# the scope and security triage guidance.
+#
+# Fuzzing only needs to run weekly, so scheduled builds skip it except on Sundays.
+# Manual builds always fuzz.
+- stage: fuzzing
+  displayName: Fuzzing
+  dependsOn: []
+  condition: >-
+    or(eq(variables['Build.Reason'], 'Manual'),
+       eq(variables['Build.CronSchedule.DisplayName'],
+          'Run CodeQL and the weekly jobs on Sunday at 5:00 UTC'))
+  jobs:
+  # Builds and publishes the drop. Nothing here talks to the fuzzing service.
+  - job: fuzzing_prepare
+    displayName: Prepare the fuzzing drop
+    timeoutInMinutes: 60
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - checkout: self
+      clean: true
+
+    - bash: ./system-dependencies.sh
+      displayName: Check system dependencies
+
+    - bash: make -C builds dotnet
+      displayName: Download the .NET SDK
+
+    - bash: make -C tests/fuzzing weekly-fuzz FUZZING_DROP_DIR="$(Build.ArtifactStagingDirectory)/fuzzing"
+      displayName: Build the fuzzing drop
+
+    - task: PublishPipelineArtifact@1
+      displayName: Publish the fuzzing drop
+      inputs:
+        path: $(Build.ArtifactStagingDirectory)/fuzzing
+        artifact: fuzzing
+
+  # Runs on a fresh agent: it never builds anything, it only submits the published drop.
+  - job: fuzzing_submit
+    displayName: Submit the fuzzing drop
+    dependsOn: fuzzing_prepare
+    timeoutInMinutes: 120
+    pool:
+      vmImage: ubuntu-latest
+    workspace:
+      clean: all
+    steps:
+    - checkout: none
+
+    - download: current
+      artifact: fuzzing
+      displayName: Download the fuzzing drop
+
+    - task: onefuzz-task@0
+      displayName: Submit the Linux targets for fuzzing
+      inputs:
+        onefuzzOSes: azurelinux3
+      env:
+        onefuzzDropDirectory: $(Pipeline.Workspace)/fuzzing
+        SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+# Builds the macOS and Mac Catalyst SDKs with Address Sanitizer, and runs
+# monotouch-test and introspection with them, to find memory errors in our
+# native code. Address Sanitizer reports (and test runs that don't complete)
+# make the job fail; ordinary test failures are only reported as warnings.
+#
+# Nobody watches this pipeline, so failures are reported by filing (or
+# commenting on) an Azure DevOps work item. Work items are private, which
+# matters because the reports may describe security problems.
+#
+# This only needs to run weekly, so scheduled builds skip it except on Sundays.
+# Manual builds always run it.
+- stage: address_sanitizer
+  displayName: Address Sanitizer
+  dependsOn: []
+  condition: >-
+    or(eq(variables['Build.Reason'], 'Manual'),
+       eq(variables['Build.CronSchedule.DisplayName'],
+          'Run CodeQL and the weekly jobs on Sunday at 5:00 UTC'))
+  jobs:
+  - job: address_sanitizer
+    displayName: Address Sanitizer
+    timeoutInMinutes: 480
+    # Leave time to publish the reports and file the work item if the job times out.
+    cancelTimeoutInMinutes: 15
+    pool:
       name: $(PRBuildPool)
       demands:
       - Agent.OS -equals Darwin
@@ -48,28 +176,42 @@ stages:
     workspace:
       clean: all
     steps:
-    - checkout: self
-      path: s/$(BUILD_REPOSITORY_NAME)
-      clean: true
-      submodules: true
-      
     - template: /tools/devops/automation/templates/build/build.yml
       parameters:
-        vsdropsPrefix: ${{ variables.vsdropsPrefix }}
+        vsdropsPrefix: ''
         keyringPass: $(pass--lab--mac--builder--keychain)
         gitHubToken: $(Github.Token)
         xqaCertPass: $(xqa--certificates--password)
         use1ES: false
-        disableCodeQL: false
         xcodeChannel: $(xcodeChannel)
-        statusContext: "Nightly CodeQL"
+        statusContext: "Weekly Address Sanitizer"
+        # Failures are reported by filing a work item instead (see below).
+        reportBuildResult: false
+        configureArguments: --disable-all-platforms --enable-macos --enable-maccatalyst --enable-address-sanitizer
         buildSteps:
-        - bash: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/build-nugets.sh
-          displayName: 'Build Nugets'
-          timeoutInMinutes: 360
+        - bash: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/run-asan-tests.sh
+          displayName: Run tests with Address Sanitizer
+          timeoutInMinutes: 240
+          env:
+            ASAN_REPORT_DIR: $(Build.ArtifactStagingDirectory)/asan-reports
 
         - task: PublishPipelineArtifact@1
-          displayName: Publish Build Artifacts
+          displayName: Publish Address Sanitizer reports
+          condition: always()
+          continueOnError: true
           inputs:
-            path: $(Build.SourcesDirectory)/package
-            artifact: not-signed-package
+            path: $(Build.ArtifactStagingDirectory)/asan-reports
+            artifact: asan-reports
+
+    # This runs after the build template's teardown steps, so that failures there are reported too.
+    - pwsh: >-
+        $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/file-asan-work-item.ps1
+        -ReportDirectory "$(Build.ArtifactStagingDirectory)/asan-reports"
+      displayName: File a work item about the failure
+      # A job that times out is canceled, so report that too (but only for scheduled runs:
+      # if someone started the run manually, they're watching it, and may have canceled it).
+      condition: >-
+        and(eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+            or(failed(), and(canceled(), eq(variables['Build.Reason'], 'Schedule'))))
+      env:
+        ACCESSTOKEN: $(AzDoBuildAccess.Token)

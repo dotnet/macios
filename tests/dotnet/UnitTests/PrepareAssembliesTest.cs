@@ -264,7 +264,9 @@ class MainClass {
 		[TestCase ("managed-static", null, null, false)]
 		[TestCase ("trimmable-static", "false", null, false)]
 		[TestCase ("trimmable-static", null, "true", false)]
-		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval)
+		[TestCase ("trimmable-static", null, null, true, "-trim-register-attributes")]
+		[TestCase ("trimmable-static", null, null, true, null, "false")]
+		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, string? trimRegisterAttributes = null)
 		{
 			var platform = ApplePlatform.iOS;
 			var runtimeIdentifiers = "iossimulator-arm64";
@@ -277,7 +279,6 @@ class MainClass {
 			Clean (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = configuration;
-			properties ["EnableAssemblyILStripping"] = "true";
 			properties ["MtouchLink"] = registrar == "managed-static" ? "SdkOnly" : "Full";
 			properties ["PublishReadyToRun"] = "false";
 			properties ["Registrar"] = registrar;
@@ -285,20 +286,45 @@ class MainClass {
 				properties ["TrimExportAttributes"] = trimExportAttributes;
 			if (dynamicRegistrationSupported is not null)
 				properties ["DynamicRegistrationSupported"] = dynamicRegistrationSupported;
+			if (optimization is not null)
+				properties ["AppBundleExtraOptions"] = $"--optimize={optimization}";
+			if (trimRegisterAttributes is not null)
+				properties ["TrimRegisterAttributes"] = trimRegisterAttributes;
 
-			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish;_ComputeStripAssemblyIL;_StripAssemblyIL";
-			var assemblyDirectory = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "stripped");
+			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
+			var assemblyDirectory = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "postprocessed-assemblies");
 			DotNet.AssertBuild (projectPath, properties, target: target);
 			var platformAssemblyPath = Path.Combine (assemblyDirectory, Configuration.GetBaseLibraryName (platform));
 			var appAssemblyPath = Path.Combine (assemblyDirectory, project + ".dll");
 
 			AssertExportMetadata (platformAssemblyPath, appAssemblyPath, !expectedRemoval);
+			var expectedRegisterRemoval = registrar == "trimmable-static" && dynamicRegistrationSupported != "true" && optimization != "-trim-register-attributes" && trimRegisterAttributes != "false";
+			AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, !expectedRegisterRemoval);
+
+			if (trimRegisterAttributes == "false") {
+				properties ["TrimRegisterAttributes"] = "true";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, false);
+				properties ["TrimRegisterAttributes"] = "false";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, true);
+			}
 
 			if (expectedRemoval) {
 				properties ["DynamicRegistrationSupported"] = "true";
 				DotNet.AssertBuild (projectPath, properties, target: target);
 				AssertExportMetadata (platformAssemblyPath, appAssemblyPath, true);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, true);
 			}
+		}
+
+		static void AssertRegisterMetadata (string platformAssemblyPath, string appAssemblyPath, bool expectedDirectWrapper)
+		{
+			using var assembly = AssemblyDefinition.ReadAssembly (platformAssemblyPath);
+			AssertAttribute (assembly.MainModule.GetType ("Foundation.NSBundle"), "RegisterAttribute", expectedDirectWrapper, "direct-binding wrapper registration");
+			AssertAttribute (assembly.MainModule.GetType ("Foundation.NSObject"), "RegisterAttribute", true, "wrapper ancestor registration");
+			using var appAssembly = AssemblyDefinition.ReadAssembly (appAssemblyPath);
+			AssertAttribute (appAssembly.MainModule.GetType ("ExportAttributeRemovalApp.ExportMetadataApplicationType"), "RegisterAttribute", true, "application subclass registration");
 		}
 
 		static void AssertExportMetadata (string platformAssemblyPath, string appAssemblyPath, bool expected)

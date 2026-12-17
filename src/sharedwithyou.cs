@@ -21,68 +21,98 @@ using UIMenu = AppKit.NSMenu;
 using UIImage = AppKit.NSImage;
 using ICloudSharingControllerDelegate = AppKit.INSCloudSharingServiceDelegate;
 using UIWindow = AppKit.NSWindow;
+using UIBarButtonItem = Foundation.NSObject;
 #else
 using UIKit;
 using ICloudSharingControllerDelegate = UIKit.IUICloudSharingControllerDelegate;
 using NSMenuItem = Foundation.NSObject;
+using NSToolbarItem = Foundation.NSObject;
 #endif
 
 namespace SharedWithYou {
 
+	/// <summary>Enumerates the background styles of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewBackgroundStyle : long {
+		/// <summary>The default background.</summary>
 		Default = 0,
+		/// <summary>A solid color background.</summary>
 		Color,
+		/// <summary>A material background.</summary>
 		Material,
 	}
 
+	/// <summary>Enumerates the contexts in which an attribution view is displayed.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewDisplayContext : long {
+		/// <summary>The view is displayed in a summary, such as a list.</summary>
 		Summary = 0,
+		/// <summary>The view is displayed in a detailed view.</summary>
 		Detail,
 	}
 
+	/// <summary>Enumerates the horizontal alignments of an attribution view.</summary>
 	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWAttributionViewHorizontalAlignment : long {
+		/// <summary>The default alignment.</summary>
 		Default = 0,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the center.</summary>
 		Center,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
 	}
 
+	/// <summary>Enumerates the errors reported by the highlight center.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightCenterErrorCode : long {
+		/// <summary>There's no error.</summary>
 		NoError = 0,
+		/// <summary>An internal error occurred.</summary>
 		InternalError,
+		/// <summary>The URL is invalid.</summary>
 		InvalidURL,
+		/// <summary>Access was denied.</summary>
 		AccessDenied,
 	}
 
+	/// <summary>Enumerates what triggered a highlight change event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightChangeEventTrigger : long {
+		/// <summary>The content was edited.</summary>
 		Edit = 1,
+		/// <summary>A comment was added.</summary>
 		Comment = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight membership event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightMembershipEventTrigger : long {
+		/// <summary>A collaborator was added.</summary>
 		AddedCollaborator = 1,
+		/// <summary>A collaborator was removed.</summary>
 		RemovedCollaborator = 2,
 	}
 
+	/// <summary>Enumerates what triggered a highlight persistence event.</summary>
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]
 	[Native]
 	public enum SWHighlightPersistenceEventTrigger : long {
+		/// <summary>The content was created.</summary>
 		Created = 1,
+		/// <summary>The content was deleted.</summary>
 		Deleted = 2,
+		/// <summary>The content was renamed.</summary>
 		Renamed = 3,
+		/// <summary>The content was moved.</summary>
 		Moved = 4,
 	}
 
@@ -333,6 +363,114 @@ namespace SharedWithYou {
 
 		[Export ("setShowManageButton:")]
 		void SetShowManageButton (bool showManageButton);
+	}
+
+	/// <summary>A bar button item that presents collaboration details.</summary>
+	[NoTV, NoMac, iOS (27, 3), MacCatalyst (27, 3)]
+	[BaseType (typeof (UIBarButtonItem))]
+	[DisableDefaultCtor]
+	interface SWCollaborationBarButtonItem {
+		/// <summary>Creates a collaboration bar button item for an item provider.</summary>
+		/// <param name="itemProvider">The item provider describing the collaboration.</param>
+		[Export ("initWithItemProvider:")]
+		NativeHandle Constructor (NSItemProvider itemProvider);
+
+		/// <summary>Gets or sets the delegate for the built-in cloud-sharing controller.</summary>
+		/// <remarks>Keep a strong reference to the delegate while it is in use.</remarks>
+		[Wrap ("WeakCloudSharingControllerDelegate")]
+		[NullAllowed]
+		ICloudSharingControllerDelegate CloudSharingControllerDelegate { get; set; }
+
+		/// <summary>Gets or sets the weakly held delegate for the built-in cloud-sharing controller.</summary>
+		[NullAllowed, Export ("cloudSharingControllerDelegate", ArgumentSemantic.Weak)]
+		NSObject WeakCloudSharingControllerDelegate { get; set; }
+
+		/// <summary>Gets or sets the number of active participants.</summary>
+		[Export ("activeParticipantCount")]
+		nint ActiveParticipantCount { get; set; }
+
+		/// <summary>Gets or sets whether the collaboration button displays the participant count.</summary>
+		[Export ("showsParticipantCount")]
+		bool ShowsParticipantCount { get; set; }
+
+		/// <summary>Gets or sets the number of pending access requests.</summary>
+		[Export ("pendingAccessRequestsCount")]
+		nint PendingAccessRequestsCount { get; set; }
+
+		/// <summary>Gets or sets whether the detail view displays the built-in manage-share button.</summary>
+		[Export ("showManageButton")]
+		bool ShowManageButton { get; set; }
+
+		/// <summary>Gets or sets the title of the built-in manage-share button.</summary>
+		[Export ("manageButtonTitle", ArgumentSemantic.Copy)]
+		string ManageButtonTitle { get; set; }
+
+		/// <summary>Gets or sets additional content for the collaboration detail view.</summary>
+		[NullAllowed, Export ("detailViewListContent", ArgumentSemantic.Strong)]
+		UIView DetailViewListContent { get; set; }
+
+		/// <summary>Dismisses the collaboration popover.</summary>
+		/// <param name="animated">Whether to animate the dismissal.</param>
+		/// <param name="completion">An optional handler invoked when dismissal completes.</param>
+		[Async (XmlDocs = """
+			<summary>Asynchronously dismisses the collaboration popover.</summary>
+			<param name="animated">Whether to animate the dismissal.</param>
+			<returns>A task that completes when the popover dismissal finishes.</returns>
+			""")]
+		[Export ("dismissPopoverAnimated:completion:")]
+		void DismissPopover (bool animated, [NullAllowed] Action completion);
+	}
+
+	/// <summary>A toolbar item that presents collaboration details.</summary>
+	[NoTV, NoiOS, NoMacCatalyst, Mac (27, 3)]
+	[BaseType (typeof (NSToolbarItem))]
+	[DisableDefaultCtor]
+	interface SWCollaborationToolbarItem {
+		/// <summary>Creates a collaboration toolbar item with the specified identifier.</summary>
+		/// <param name="itemIdentifier">The toolbar item's identifier.</param>
+		[DesignatedInitializer]
+		[Export ("initWithItemIdentifier:")]
+		NativeHandle Constructor (string itemIdentifier);
+
+		/// <summary>Creates a collaboration toolbar item for an item provider.</summary>
+		/// <param name="itemProvider">The item provider describing the collaboration.</param>
+		[Export ("initWithItemProvider:")]
+		NativeHandle Constructor (NSItemProvider itemProvider);
+
+		/// <summary>Gets or sets the number of active participants.</summary>
+		[Export ("activeParticipantCount")]
+		nint ActiveParticipantCount { get; set; }
+
+		/// <summary>Gets or sets whether the collaboration button displays the participant count.</summary>
+		[Export ("showsParticipantCount")]
+		bool ShowsParticipantCount { get; set; }
+
+		/// <summary>Gets or sets the number of pending access requests.</summary>
+		[Export ("pendingAccessRequestsCount")]
+		nint PendingAccessRequestsCount { get; set; }
+
+		/// <summary>Gets or sets whether the detail view displays the built-in manage-share button.</summary>
+		[Export ("showManageButton")]
+		bool ShowManageButton { get; set; }
+
+		/// <summary>Gets or sets the title of the built-in manage-share button.</summary>
+		[Export ("manageButtonTitle", ArgumentSemantic.Copy)]
+		string ManageButtonTitle { get; set; }
+
+		/// <summary>Gets or sets additional content for the collaboration detail view.</summary>
+		[NullAllowed, Export ("detailViewListContent", ArgumentSemantic.Strong)]
+		UIView DetailViewListContent { get; set; }
+
+		/// <summary>Dismisses the collaboration popover.</summary>
+		/// <param name="animated">Whether to animate the dismissal.</param>
+		/// <param name="completion">An optional handler invoked when dismissal completes.</param>
+		[Async (XmlDocs = """
+			<summary>Asynchronously dismisses the collaboration popover.</summary>
+			<param name="animated">Whether to animate the dismissal.</param>
+			<returns>A task that completes when the popover dismissal finishes.</returns>
+			""")]
+		[Export ("dismissPopoverAnimated:completion:")]
+		void DismissPopover (bool animated, [NullAllowed] Action completion);
 	}
 
 	[NoTV, iOS (16, 0), MacCatalyst (16, 0)]

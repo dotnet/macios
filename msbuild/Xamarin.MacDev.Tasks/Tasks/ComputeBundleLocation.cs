@@ -225,7 +225,7 @@ namespace Xamarin.MacDev.Tasks {
 				var references = document.DocumentElement?.SelectNodes ("NativeReference");
 				var matches = references?.Cast<XmlNode> ().Where (v => v.Attributes? ["Name"]?.Value == name).ToArray ();
 				if (document.DocumentElement?.Name != "BindingAssembly" || matches is null || matches.Length != 1) {
-					Log.LogError (MSBStrings.E7299 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
+					Log.LogError (7299, null, MSBStrings.E7299 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
 					return;
 				}
 				ResolveNativeReferences.ApplyManifestMetadata (Log, item, matches [0], manifest);
@@ -337,10 +337,6 @@ namespace Xamarin.MacDev.Tasks {
 		PublishFolderType ComputePublishFolderType (IList<ITaskItem> items, ITaskItem item)
 		{
 			var filename = item.ItemSpec;
-			var targetPath = item.GetMetadata ("TargetPath");
-			if (!string.IsNullOrEmpty (targetPath))
-				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
-
 			if (filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
 				var path = v.ItemSpec;
 				return (TryGetFrameworkDirectory (path, out _) ||
@@ -352,6 +348,10 @@ namespace Xamarin.MacDev.Tasks {
 					GetNativeLibraryManifestPath (path) == filename;
 			}))
 				return PublishFolderType.None;
+
+			var targetPath = item.GetMetadata ("TargetPath");
+			if (!string.IsNullOrEmpty (targetPath))
+				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
 
 			// Check if the item came from @(BundleResource), @(Content) or @(EmbeddedResource)
 			if (resourceFilesSet.Contains (item.GetMetadata ("FullPath")))

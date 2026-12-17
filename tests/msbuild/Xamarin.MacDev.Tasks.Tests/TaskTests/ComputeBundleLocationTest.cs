@@ -44,7 +44,9 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase ("Test.framework.zip", "CompressedAppleFramework")]
 		[TestCase ("Test.xcframework.zip", "CompressedAppleFramework")]
 		[TestCase ("libtest.a", "StaticLibrary", true)]
-		public void NativeLibraryManifest (string library, string publishFolderType, bool content = false)
+		[TestCase ("libtest.a", "StaticLibrary", true, "metadata.xml")]
+		[TestCase ("libtest.a", "StaticLibrary", true, "renamed.manifest")]
+		public void NativeLibraryManifest (string library, string publishFolderType, bool content = false, string? targetPath = null)
 		{
 			var task = CreateManifestTask (library, $@"<BindingAssembly>
 	<NativeReference Name=""{library}"">
@@ -60,6 +62,8 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (content)
 				task.Content = new ITaskItem [] { new TaskItem (manifest) };
+			if (targetPath is not null)
+				task.ResolvedFileToPublish?.Single (v => v.ItemSpec == manifest).SetMetadata ("TargetPath", targetPath);
 
 			ExecuteTask (task);
 

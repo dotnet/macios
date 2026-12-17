@@ -274,7 +274,7 @@ namespace Xamarin.Tests {
 					{ "SchemeName", xcodeProjName },
 				});
 			File.WriteAllText (appProject, File.ReadAllText (appProject).Replace ("</Project>", """
-				<Target Name="DeleteRemoteXCFramework" DependsOnTargets="_CalculateXcodeProjectOutputPaths">
+				<Target Name="DeleteRemoteXCFramework" DependsOnTargets="_SayHello;_CalculateXcodeProjectOutputPaths">
 				  <RemoveDir
 				      SessionId="$(BuildSessionId)"
 				      Directories="@(XcodeProject->'%(OutputPath)xcframeworks');$(_AppBundlePath)" />

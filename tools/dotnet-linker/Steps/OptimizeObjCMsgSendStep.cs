@@ -28,6 +28,9 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			&& (Configuration.Abi & Abi.ArchMask) == Abi.ARM64
 			&& (App.XamarinRuntime == XamarinRuntime.CoreCLR || App.XamarinRuntime == XamarinRuntime.NativeAOT)
 			&& !App.RequiresPInvokeWrappers
+			// Rewriting makes Runtime.ThrowPendingException public, modifying the platform assembly,
+			// which the partial static registrar needs unmodified.
+			&& App.Registrar != RegistrarMode.PartialStatic
 			&& Annotations.GetAction (assembly) == AssemblyAction.Link;
 	}
 

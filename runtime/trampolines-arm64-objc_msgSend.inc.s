@@ -171,6 +171,9 @@ Lcatchbegin:
 	bl	_xamarin_process_nsexception_with_managed_pending
 	b	Lcatchend
 Ldisabledexception:
+	; The personality routine picked this frame's catch clause, so the search phase of the unwind
+	; ended here. _Unwind_Resume is only valid after a cleanup landing pad, so start a new
+	; unwind by rethrowing the exception instead.
 	mov	x0, x19
 	bl	_objc_begin_catch
 	bl	_objc_exception_rethrow

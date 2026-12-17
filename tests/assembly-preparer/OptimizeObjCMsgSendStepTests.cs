@@ -28,14 +28,15 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "copy", null, false)]
 	[TestCase (XamarinRuntime.CoreCLR, Abi.x86_64, "link", null, false)]
 	[TestCase (XamarinRuntime.MonoVM, Abi.ARM64, "link", null, false)]
-	public void Activation (XamarinRuntime runtime, Abi abi, string trimMode, string? optimization, bool expectRewrite)
+	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "link", null, false, RegistrarMode.PartialStatic)]
+	public void Activation (XamarinRuntime runtime, Abi abi, string trimMode, string? optimization, bool expectRewrite, RegistrarMode registrar = RegistrarMode.Dynamic)
 	{
 		var config = $"""
 			XamarinRuntime={runtime}
 			TargetArchitectures={abi}
 			{(optimization is null ? "" : $"Optimize={optimization}")}
 			""";
-		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, ActivationCode, out var info, extraConfig: config, testAssemblyTrimMode: trimMode);
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = registrar, ActivationCode, out var info, extraConfig: config, testAssemblyTrimMode: trimMode);
 		AssertPrepare (preparer);
 
 		using var assembly = AssemblyDefinition.ReadAssembly (info.OutputPath);

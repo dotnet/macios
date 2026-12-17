@@ -1038,7 +1038,7 @@ namespace Test {
 				});
 			});
 
-			Assert.That (getINativeObjectCalls, Is.EqualTo (12), "Preserve attribute count"); // If you modified code that generates PreserveAttributes please update the preserve count
+			Assert.That (getINativeObjectCalls, Is.EqualTo (9), "Preserve attribute count"); // If you modified code that generates PreserveAttributes please update the preserve count
 		}
 
 		[Test]

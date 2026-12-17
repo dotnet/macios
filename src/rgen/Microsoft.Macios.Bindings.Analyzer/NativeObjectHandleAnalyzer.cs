@@ -28,6 +28,7 @@ namespace Microsoft.Macios.Bindings.Analyzer;
 /// Current shortcommings of the analyzer include:
 /// <list type="bullet">
 /// <item><description>Handles stored inside an array are not tracked</description></item>
+/// <item><description>Only nearest scope is considered when checking if the variable is kept alive</description></item>
 /// </list>
 /// </remarks>
 [DiagnosticAnalyzer (LanguageNames.CSharp)]
@@ -191,25 +192,52 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 					context.SemanticModel.GetSymbolInfo (identifier, context.CancellationToken).Symbol,
 					symbol));
 
-			// Check if the symbol is accessed after the statement in its block, or after any of the
-			// enclosing statements (for example when GC.KeepAlive is called after an enclosing 'if' or
-			// 'unsafe' statement). Stop at the body of a lambda or local function, because the code
-			// after the lambda or local function doesn't run when it runs.
-			SyntaxNode current = statement;
-			while (!accessedAfter) {
-				var containingStatement = current.FirstAncestorOrSelf<StatementSyntax> (v => v.Parent is BlockSyntax);
-				if (containingStatement?.Parent is not BlockSyntax containingBlock)
-					break;
-				var index = containingBlock.Statements.IndexOf (containingStatement);
-				if (index + 1 < containingBlock.Statements.Count) {
-					var df = context.SemanticModel.AnalyzeDataFlow (containingBlock.Statements [index + 1], containingBlock.Statements.Last ());
-					if (df is null)
+			int index = block.Statements.IndexOf (statement);
+
+			// we have to deal with three possible scenarions:
+			// 1. The symbol is accessed in the same block after it was used 
+			// 2. The symbol was used in an outer block and after it was used. This happens when we call the 
+			//    GC.KeepAlive method outside an if statement
+			// 3. The symbol is used inside an 'unsafe' block and accessed after the block. The generated bindings
+			//    do this when calling objc_msgSendSuper.
+
+			// case 1 check in the enclosing block
+			DataFlowAnalysis? df;
+			if (!accessedAfter && index >= 0 && index + 1 < block.Statements.Count) {
+				df = context.SemanticModel.AnalyzeDataFlow (block.Statements [index + 1], block.Statements.Last ());
+				if (df is null)
+					return;
+				accessedAfter = df.ReadInside.Contains (symbol);
+			}
+			// case 2
+			// check if the usage is inside a if statement, only do the check if we did not find a usage in the block
+			var enclosingIfStatement = statement.FirstAncestorOrSelf<IfStatementSyntax> ();
+			if (!accessedAfter && enclosingIfStatement is not null) {
+				// bind the index to the if statement
+				var methodBlock = enclosingIfStatement.FirstAncestorOrSelf<BlockSyntax> ();
+				if (methodBlock is null)
+					return;
+				var ifStatementIndex = methodBlock.Statements.IndexOf (enclosingIfStatement);
+				if (ifStatementIndex >= 0 && ifStatementIndex + 1 < methodBlock.Statements.Count) {
+					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (methodBlock.Statements [ifStatementIndex + 1], methodBlock.Statements.Last ());
+					if (dataFlowAnalysis is null)
 						return;
-					accessedAfter = df.ReadInside.Contains (symbol);
+					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol);
 				}
-				if (containingBlock.Parent is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax)
-					break;
-				current = containingBlock;
+			}
+			// case 3
+			// Only accept this if the code can't leave the 'unsafe' block early, and if the symbol isn't used
+			// in a lambda or a local function inside the 'unsafe' block.
+			var enclosingUnsafeStatement = memberAccess.Ancestors ().FirstOrDefault (v => v is UnsafeStatementSyntax or AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) as UnsafeStatementSyntax;
+			if (!accessedAfter && enclosingUnsafeStatement?.Parent is BlockSyntax unsafeParentBlock) {
+				var controlFlowAnalysis = context.SemanticModel.AnalyzeControlFlow (enclosingUnsafeStatement);
+				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (enclosingUnsafeStatement);
+				if (controlFlowAnalysis is { Succeeded: true, EndPointIsReachable: true } && controlFlowAnalysis.ExitPoints.IsEmpty && unsafeStatementIndex + 1 < unsafeParentBlock.Statements.Count) {
+					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [unsafeStatementIndex + 1], unsafeParentBlock.Statements.Last ());
+					if (dataFlowAnalysis is null)
+						return;
+					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol);
+				}
 			}
 		}
 

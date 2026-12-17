@@ -212,4 +212,42 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 			i.OpCode.Code == Code.Ldc_I4_2);
 		Assert.That (hasDeadCode, Is.False, "Dead code (return 2) should be eliminated");
 	}
+
+	[Test]
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void UnifiedMessageSend (ApplePlatform platform)
+	{
+		// Bindings send messages with 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper. Nothing subclasses
+		// NSDate, so IsDirectBinding is known to be true for NSDate, and the optimizer turns this into a plain objc_msgSend
+		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
+		var code = @"
+		using Foundation;
+
+		class MyUuid : NSUuid {
+		}";
+
+		using var preparer = CreatePreparer (platform, p => {
+			p.Registrar = RegistrarMode.Dynamic;
+			p.Optimizations.InlineIsDirectBinding = true;
+		}, code, out _);
+		AssertPrepare (preparer);
+
+		var platformAssembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == $"Microsoft.{platform.AsString ()}");
+		string [] GetCalls (string typeName, string methodName)
+		{
+			var method = platformAssembly.MainModule.GetType (typeName).Methods.Single (v => v.Name == methodName);
+			return method.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name).ToArray ();
+		}
+
+		var dateCalls = GetCalls ("Foundation.NSDate", "get_SecondsSinceReferenceDate");
+		Assert.That (dateCalls, Does.Contain ("Double_objc_msgSend"), "NSDate");
+		Assert.That (dateCalls, Does.Not.Contain ("Double_objc_msgSendSuper"), "NSDate");
+
+		var uuidCalls = GetCalls ("Foundation.NSUuid", "AsString");
+		Assert.That (uuidCalls, Does.Contain ("NativeHandle_objc_msgSendSuper"), "NSUuid");
+		Assert.That (uuidCalls, Does.Not.Contain ("NativeHandle_objc_msgSend"), "NSUuid");
+	}
 }

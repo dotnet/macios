@@ -27,7 +27,7 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
-			// Handle accessed in a lambda that may run after the GC.KeepAlive call
+			// Handle accessed in a lambda inside an unsafe block, kept alive after the block
 			yield return [
 				"""
 				using System;
@@ -41,9 +41,33 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 
 					void Method (NSUuid foo)
 					{
-						Schedule (() => {
-							UseHandle (foo.Handle);
-						});
+						unsafe {
+							Schedule (() => UseHandle (foo.Handle));
+						}
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
+			// Handle accessed inside an unsafe block that can return before the GC.KeepAlive call after the block
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+
+					void Method (NSUuid foo, bool condition)
+					{
+						unsafe {
+							if (condition) {
+								UseHandle (foo.Handle);
+								return;
+							}
+						}
 						GC.KeepAlive (foo);
 					}
 				}

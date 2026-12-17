@@ -590,6 +590,17 @@ namespace Xamarin.Linker {
 			return variable is null || ins.Operand == variable;
 		}
 
+		static bool IsVariableReference (Instruction ins, VariableDefinition variable)
+		{
+			return ins.OpCode.Code switch {
+				Code.Ldloc_0 or Code.Stloc_0 => variable.Index == 0,
+				Code.Ldloc_1 or Code.Stloc_1 => variable.Index == 1,
+				Code.Ldloc_2 or Code.Stloc_2 => variable.Index == 2,
+				Code.Ldloc_3 or Code.Stloc_3 => variable.Index == 3,
+				_ => ins.Operand == variable,
+			};
+		}
+
 		static MethodDefinition? GetObjCMsgSendSuperPInvoke (Instruction ins)
 		{
 			if (ins.OpCode.Code != Code.Call || ins.Operand is not MethodReference mr)
@@ -649,6 +660,10 @@ namespace Xamarin.Linker {
 				return false;
 			var variable = (VariableDefinition) superAddress.Operand;
 
+			// The struct won't be initialized anymore, so it can't be used anywhere else.
+			if (caller.Body.Instructions.Count (v => IsVariableReference (v, variable)) != 2)
+				return false;
+
 			// Find where the address of the struct is loaded ('ldloca V; conv.u').
 			var use = ins.Next;
 			while (use is not null && !IsLoadLocalAddress (use, variable)) {
@@ -675,26 +690,31 @@ namespace Xamarin.Linker {
 				return false;
 
 			// Find the corresponding P/Invoke to objc_msgSend.
-			var directName = superMethod.Name.Replace ("objc_msgSendSuper", "objc_msgSend");
-			var directEntryPoint = superMethod.PInvokeInfo.EntryPoint.Replace ("objc_msgSendSuper", "objc_msgSend");
-			var directMethod = superMethod.DeclaringType.Methods.FirstOrDefault (v =>
-				v.Name == directName &&
-				v.IsPInvokeImpl &&
-				v.PInvokeInfo.EntryPoint == directEntryPoint &&
-				v.PInvokeInfo.Module.Name == superMethod.PInvokeInfo.Module.Name &&
-				v.ReturnType.FullName == superMethod.ReturnType.FullName &&
-				v.Parameters.Count == superMethod.Parameters.Count &&
-				v.Parameters [0].ParameterType.Is ("System", "IntPtr") &&
-				v.Parameters.Skip (1).Select (p => p.ParameterType.FullName).SequenceEqual (superMethod.Parameters.Skip (1).Select (p => p.ParameterType.FullName)));
+			if (!data.DirectMessageSendDefinitions.TryGetValue (superMethod, out var directMethod)) {
+				var directName = superMethod.Name.Replace ("objc_msgSendSuper", "objc_msgSend");
+				var directEntryPoint = superMethod.PInvokeInfo.EntryPoint.Replace ("objc_msgSendSuper", "objc_msgSend");
+				directMethod = superMethod.DeclaringType.Methods.FirstOrDefault (v =>
+					v.Name == directName &&
+					v.IsPInvokeImpl &&
+					v.PInvokeInfo.EntryPoint == directEntryPoint &&
+					v.PInvokeInfo.Module.Name == superMethod.PInvokeInfo.Module.Name &&
+					v.ReturnType.FullName == superMethod.ReturnType.FullName &&
+					v.Parameters.Count == superMethod.Parameters.Count &&
+					v.Parameters [0].ParameterType.Is ("System", "IntPtr") &&
+					v.Parameters.Skip (1).Select (p => p.ParameterType.FullName).SequenceEqual (superMethod.Parameters.Skip (1).Select (p => p.ParameterType.FullName)));
+				data.DirectMessageSendDefinitions [superMethod] = directMethod;
+			}
 			if (directMethod is null)
 				return false;
 
-			var getHandle = ctor.Parameters [0].ParameterType.Resolve ()?.Methods.FirstOrDefault (v => v.Name == "get_Handle" && v.HasThis && !v.HasParameters);
-			var toIntPtr = getHandle?.ReturnType.Resolve ()?.Methods.FirstOrDefault (v =>
+			data.NSObjectGetHandleDefinition ??= ctor.Parameters [0].ParameterType.Resolve ()?.Methods.FirstOrDefault (v => v.Name == "get_Handle" && v.HasThis && !v.HasParameters);
+			data.NativeHandleToIntPtrDefinition ??= data.NSObjectGetHandleDefinition?.ReturnType.Resolve ()?.Methods.FirstOrDefault (v =>
 				v.Name == "op_Implicit" &&
 				v.ReturnType.Is ("System", "IntPtr") &&
 				v.Parameters.Count == 1 &&
 				v.Parameters [0].ParameterType.Is (Namespaces.ObjCRuntime, "NativeHandle"));
+			var getHandle = data.NSObjectGetHandleDefinition;
+			var toIntPtr = data.NativeHandleToIntPtrDefinition;
 			if (getHandle is null || toIntPtr is null)
 				return false;
 
@@ -1239,6 +1259,10 @@ namespace Xamarin.Linker {
 
 		public MethodDefinition? SetupBlockImplDefinition;
 		public MethodDefinition? BlockCtorDefinition;
+		public MethodDefinition? NSObjectGetHandleDefinition;
+		public MethodDefinition? NativeHandleToIntPtrDefinition;
+		// Maps each objc_msgSendSuper P/Invoke to the corresponding objc_msgSend P/Invoke (or null if there isn't one).
+		public Dictionary<MethodDefinition, MethodDefinition?> DirectMessageSendDefinitions = new ();
 
 		public Application App => LinkContext.App;
 	}

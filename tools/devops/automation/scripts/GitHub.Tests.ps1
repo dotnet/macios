@@ -357,8 +357,24 @@ Describe 'PublishArtifact' {
         Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 0 -Exactly -Scope It
     }
 
-    It 'reports a failed write without retrying' {
-        Mock Invoke-RestMethod { throw "Service unavailable" } -ModuleName 'GitHub'
+    It 'retries a throttled write once after the requested delay' {
+        Mock Invoke-RestMethod {
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::TooManyRequests)
+            $response.Headers.RetryAfter = [System.Net.Http.Headers.RetryConditionHeaderValue]::new([TimeSpan]::FromSeconds(2))
+            throw [Microsoft.PowerShell.Commands.HttpResponseException]::new("Throttled", $response)
+        } -ModuleName 'GitHub'
+        Mock Start-Sleep {} -ModuleName 'GitHub'
+
+        { $githubComments.PublishArtifact("Test results", "generic", "Results", $commitOid) } | Should -Throw "*Throttled*"
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 2 -Exactly -Scope It
+        Assert-MockCalled -CommandName Start-Sleep -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter { $Seconds -eq 2 }
+    }
+
+    It 'reports an uncertain write without retrying' {
+        Mock Invoke-RestMethod {
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::ServiceUnavailable)
+            throw [Microsoft.PowerShell.Commands.HttpResponseException]::new("Service unavailable", $response)
+        } -ModuleName 'GitHub'
         { $githubComments.PublishArtifact("Test results", "generic", "Results", $commitOid) } | Should -Throw "*Service unavailable*"
         Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It
     }

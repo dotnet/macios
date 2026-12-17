@@ -424,7 +424,32 @@ class GitHubComments {
         $url = "https://api.github.com/repos/$($this.Org)/$($this.Repo)/pulls/$($this.PRIds[0])/artifacts/$escapedName"
         $payload = @{ type = $type; body = $body; commit_oid = $commitOid } | ConvertTo-Json -Compress
         $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
-        Invoke-RestMethod -Uri $url -Headers $headers -Method "PUT" -Body $bytes -ContentType 'application/json; charset=utf-8' | Out-Null
+        $request = @{
+            Uri = $url
+            Headers = $headers
+            Method = "PUT"
+            Body = $bytes
+            ContentType = 'application/json; charset=utf-8'
+        }
+        try {
+            Invoke-RestMethod @request | Out-Null
+        } catch {
+            # Retry a rejected write, not a 503 that may have already stored a version.
+            $response = $_.Exception.Response
+            if ($response.StatusCode -ne [System.Net.HttpStatusCode]::TooManyRequests) {
+                throw
+            }
+            $retryAfter = $response.Headers.RetryAfter
+            if ($null -eq $retryAfter) {
+                throw
+            }
+            $delay = if ($null -ne $retryAfter.Delta) { $retryAfter.Delta } else { $retryAfter.Date - [DateTimeOffset]::UtcNow }
+            if ($delay.TotalSeconds -gt 30) {
+                throw
+            }
+            Start-Sleep -Seconds ([Math]::Max(0, $delay.TotalSeconds))
+            Invoke-RestMethod @request | Out-Null
+        }
     }
 
     [string] GetPayload($stringBuilder) {

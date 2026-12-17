@@ -108,8 +108,7 @@ namespace Xamarin.MacDev {
 
 			var stampFile = decompressedResource.TrimEnd ('\\', '/') + ".stamp";
 
-			if (FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false))
-				return true;
+			var upToDate = FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false);
 
 			// We use 'unzip' to extract on !Windows, and System.IO.Compression to extract on Windows.
 			// This is because System.IO.Compression doesn't handle symlinks correctly, so we can only use
@@ -119,7 +118,9 @@ namespace Xamarin.MacDev {
 			// be extracted).
 
 			bool rv;
-			if (Environment.OSVersion.Platform == PlatformID.Win32NT) {
+			if (upToDate) {
+				rv = true;
+			} else if (Environment.OSVersion.Platform == PlatformID.Win32NT) {
 				rv = TryDecompressUsingSystemIOCompression (task, zip, resource, decompressionDir, cancellationToken);
 			} else if (!string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("XAMARIN_USE_SYSTEM_IO_COMPRESSION"))) {
 				rv = TryDecompressUsingSystemIOCompression (task, zip, resource, decompressionDir, cancellationToken);
@@ -128,8 +129,10 @@ namespace Xamarin.MacDev {
 			}
 
 			if (rv) {
-				Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
-				using var touched = new FileStream (stampFile, FileMode.Create, FileAccess.Write);
+				if (!upToDate) {
+					Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
+					using var touched = new FileStream (stampFile, FileMode.Create, FileAccess.Write);
+				}
 				createdFiles.Add (stampFile);
 			}
 

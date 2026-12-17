@@ -614,6 +614,9 @@
 			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
+		<ItemGroup>
+			<FileWrites Include="@(_CreatedFrameworkExecutableFromDylibs -> '%(ReidentifiedPath)');@(_CreatedFrameworkExecutableFromDylibs -> '%(StampFile)')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_UpdateWithCreatedFrameworks">

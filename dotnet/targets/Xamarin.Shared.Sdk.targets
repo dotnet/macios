@@ -1352,6 +1352,10 @@
 			<_TrimmerRootDescriptorFromCustomLinkerSteps Include="@(_AllLinkerItems)" Condition="'%(_AllLinkerItems.SourceFile)' == 'TrimmerRootDescriptor.items'" />
 
 			<TrimmerRootDescriptor Include="@(_TrimmerRootDescriptorFromCustomLinkerSteps)" />
+			<FileWrites Include="$(_LinkerItemsDirectory)/**/*" Condition="'$(_LinkerItemsDirectory)' != ''" />
+			<FileWrites Include="$(_LinkerCacheDirectory)/**/*" Condition="'$(_LinkerCacheDirectory)' != ''" />
+			<FileWrites Include="$(IntermediateLinkDir)**/*" Condition="'$(IntermediateLinkDir)' != ''" />
+			<FileWrites Include="$(_LinkSemaphore);$(_TrimmerFeatureSettingsStamp)" />
 		</ItemGroup>
 
 		<ItemGroup Condition="'$(Registrar)' == 'trimmable-static'">
@@ -1359,16 +1363,6 @@
 			<FileWrites Include="@(_TypeMapAssemblies)" />
 			<FileWrites Include="@(_RegistrarFile)" />
 			<FileWrites Include="@(_RegistrarFile -> '%(AdditionalDependencies)')" />
-		</ItemGroup>
-	</Target>
-
-	<Target Name="_RecordLinkerFileWrites"
-		AfterTargets="_LoadLinkerOutput">
-		<ItemGroup>
-			<FileWrites Include="$(_LinkerItemsDirectory)/**/*" Condition="'$(_LinkerItemsDirectory)' != ''" />
-			<FileWrites Include="$(_LinkerCacheDirectory)/**/*" Condition="'$(_LinkerCacheDirectory)' != ''" />
-			<FileWrites Include="$(IntermediateLinkDir)**/*" Condition="'$(IntermediateLinkDir)' != ''" />
-			<FileWrites Include="$(_LinkSemaphore);$(_TrimmerFeatureSettingsStamp)" />
 		</ItemGroup>
 	</Target>
 

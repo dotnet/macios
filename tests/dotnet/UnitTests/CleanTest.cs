@@ -221,12 +221,13 @@ namespace Xamarin.Tests {
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
 		}
 
-		[TestCase (ApplePlatform.iOS)]
-		[TestCase (ApplePlatform.MacOSX)]
-		public void ResourceFileWrites (ApplePlatform platform)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void ResourceFileWrites (ApplePlatform platform, string runtimeIdentifier)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
-			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
 			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
@@ -237,14 +238,30 @@ namespace Xamarin.Tests {
 				new XElement ("NativeReference",
 					new XAttribute ("Include", Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "XTest.xcframework.zip")),
 					new XAttribute ("Kind", "Framework"))));
+			if (platform == ApplePlatform.iOS) {
+				File.WriteAllText (Path.Combine (projectDirectory, "odr.txt"), "On-demand resource\n");
+				root.Add (new XElement ("ItemGroup",
+					new XElement ("BundleResource", new XAttribute ("Include", "odr.txt"), new XAttribute ("ResourceTags", "CleanTest"))));
+			}
 			project.Save (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Configuration"] = "Release";
 			properties ["EnableCodeSigning"] = "false";
 			properties ["NoNFloatUsing"] = "true";
+			if (runtimeIdentifier == "ios-arm64")
+				properties ["BuildIpa"] = "true";
+			var entitlements = Path.Combine (projectDirectory, "Entitlements.plist");
+			File.WriteAllText (entitlements, "<plist version=\"1.0\"><dict /></plist>\n");
+			properties ["CodesignEntitlements"] = entitlements;
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier, "Release");
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier, "Release");
 			DotNet.AssertBuild (projectPath, properties);
+			if (platform == ApplePlatform.iOS)
+				Assert.That (Directory.GetFiles (Path.Combine (objDirectory, "assetpacks"), "*.plist"), Is.Not.Empty, "Asset-pack manifests before audit");
+			if (runtimeIdentifier == "ios-arm64") {
+				Assert.That (Directory.GetFiles (binDirectory, "*.ipa"), Is.Not.Empty, "IPA package before audit");
+				Assert.That (Directory.GetFiles (Path.Combine (objDirectory, "strip"), "*", SearchOption.AllDirectories), Is.Not.Empty, "Native strip stamps before audit");
+			}
 			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
 			DotNet.AssertBuild (projectPath, properties);
 			AssertRecordedFileWrites (projectPath, binDirectory, objDirectory);
@@ -256,18 +273,24 @@ namespace Xamarin.Tests {
 		static void AssertRecordedFileWrites (string projectPath, string binDirectory, string objDirectory)
 		{
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
-			var recorded = Directory.GetFiles (objDirectory, "*FileListAbsolute.txt", SearchOption.AllDirectories)
+			var cleanFiles = Directory.GetFiles (objDirectory, "*FileListAbsolute.txt", SearchOption.AllDirectories);
+			var recorded = cleanFiles
 				.SelectMany (File.ReadAllLines)
 				.Select (v => Path.GetFullPath (v, projectDirectory))
 				.ToHashSet (OperatingSystem.IsWindows () ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-			var cleanedDirectories = new [] { "actool", "ibtool", "ibtool-manifests", "coremlc", "TextureAtlas" };
+			recorded.UnionWith (cleanFiles);
+			// MSBuild tracks this generated source in Clean rather than FileWrites.
+			recorded.UnionWith (Directory.GetFiles (objDirectory, ".NETCoreApp,Version=*.AssemblyAttributes.cs", SearchOption.AllDirectories));
+			var cleanedDirectories = new [] { "actool", "ibtool", "ibtool-link", "ibtool-manifests", "coremlc", "metal", "optimized", "scntool", "TextureAtlas" };
 			var cleanedFiles = new [] { "codesign.items", "codesign-bundle.items", "postprocessing.items" };
 			var unrecorded = new List<string> ();
 			foreach (var directory in new [] { binDirectory, objDirectory }) {
 				foreach (var file in Directory.GetFiles (directory, "*", SearchOption.AllDirectories)) {
 					var relativePath = Path.GetRelativePath (directory, file);
 					var parts = relativePath.Split (Path.DirectorySeparatorChar);
-					if (parts.Any (v => v.EndsWith (".app", StringComparison.Ordinal) || v.EndsWith (".dSYM", StringComparison.Ordinal) || cleanedDirectories.Contains (v)))
+					if (directory == binDirectory && parts.Any (v => v.EndsWith (".app", StringComparison.Ordinal)))
+						continue;
+					if (parts.Any (v => v.EndsWith (".dSYM", StringComparison.Ordinal) || cleanedDirectories.Contains (v)))
 						continue;
 					if (cleanedFiles.Contains (Path.GetFileName (file)) || Path.GetFileName (file) == Path.GetFileNameWithoutExtension (projectPath) + ".nfloat.g.cs")
 						continue;
@@ -275,7 +298,7 @@ namespace Xamarin.Tests {
 						unrecorded.Add (file);
 				}
 			}
-			Assert.That (unrecorded, Is.Empty, "Build outputs missing from FileWrites");
+			Assert.That (unrecorded, Is.Empty, "Build outputs missing from FileWrites:" + Environment.NewLine + string.Join (Environment.NewLine, unrecorded));
 		}
 
 		static void AssertCleanDirectory (string directory)

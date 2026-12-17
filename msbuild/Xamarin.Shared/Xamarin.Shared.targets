@@ -1295,6 +1295,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		     since that target won't run and we need to the output items that are cached in those files which includes full metadata -->
 		<ReadItemsFromFile File="$(_SceneKitCache)" Condition="Exists('$(_SceneKitCache)')">
 			<Output TaskParameter="Items" ItemName="_BundleResourceWithLogicalName" />
+			<Output TaskParameter="Items" ItemName="FileWrites" />
 		</ReadItemsFromFile>
 	</Target>
 
@@ -1323,6 +1324,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 			<!-- Local items to be persisted to items files -->
 			<Output TaskParameter="BundleResources" ItemName="_SceneKitAssets_BundleResources" />
+			<Output TaskParameter="BundleResources" ItemName="FileWrites" />
 		</CompileSceneKitAssets>
 
 		<WriteItemsToFile Items="@(_SceneKitAssets_BundleResources)" ItemName="_BundleResourceWithLogicalName" File="$(_SceneKitCache)" Overwrite="true" IncludeMetadata="true" />
@@ -1388,6 +1390,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		     since that target won't run and we need to the output items that are cached in those files which includes full metadata -->
 		<ReadItemsFromFile File="$(_ColladaCache)" Condition="Exists('$(_ColladaCache)')">
 			<Output TaskParameter="Items" ItemName="_BundleResourceWithLogicalName" />
+			<Output TaskParameter="Items" ItemName="FileWrites" />
 		</ReadItemsFromFile>
 	</Target>
 
@@ -1560,6 +1563,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 			<Output TaskParameter="BundleResourcesWithOutputPaths" ItemName="_BundleResourceWithOutputPath"/>
 		</ComputeBundleResourceOutputPaths>
+		<ItemGroup>
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)assetpacks/**/*" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CopyResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths"
@@ -1572,6 +1578,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			SourceFiles = "@(_BundleResourceWithOutputPath)"
 			DestinationFiles = "@(_BundleResourceWithOutputPath -> '%(OutputPath)')"
 		/>
+		<ItemGroup Condition="'$(EnableOnDemandResources)' == 'true'">
+			<FileWrites Include="@(_BundleResourceWithOutputPath -> '%(OutputPath)')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CreateAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true' And '$(IsAppDistribution)' != 'true'" DependsOnTargets="$(CreateAppBundleDependsOn)" />
@@ -2540,6 +2549,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Collada Include="@(_CachedUnpackedCollada)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedCollada.BundledInAssembly);'))" />
 			<CoreMLModel Include="@(_CachedUnpackedCoreMLModel)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedCoreMLModel.BundledInAssembly);'))" />
 			<SceneKitAsset Include="@(_CachedUnpackedSceneKitAsset)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedSceneKitAsset.BundledInAssembly);'))" />
+			<FileWrites Include="@(_UnpackedResources)" />
 		</ItemGroup>
 	</Target>
 
@@ -3617,6 +3627,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Files="%(_NativeStripItems.StripStampFile)"
 			AlwaysCreate="true"
 		/>
+		<ItemGroup>
+			<FileWrites Include="%(_NativeStripItems.StripStampFile)" />
+		</ItemGroup>
 
 		<!--
 			Also touch the dSYM Info.plist so that its mtime is newer than the stripped executable,

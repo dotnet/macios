@@ -34,7 +34,6 @@
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="$(MicrosoftBuildUtilitiesCorePackageVersion)" IncludeAssets="$(IncludeMSBuildAssets)" />
     <!-- Checks tasks marked with [MSBuildMultiThreadableTask] for APIs that aren't safe in multithreaded builds -->
     <PackageReference Include="Microsoft.Build.TaskAuthoring.Analyzer" Version="$(MicrosoftBuildTaskAuthoringAnalyzerPackageVersion)" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.NET.ILLink.Tasks" Version="$(MicrosoftNETILLinkTasksPackageVersion)" />
     <PackageReference Include="Microsoft.Apple.Tools.MaciOS" Version="$(MicrosoftAppleToolsMaciOSPackageVersion)" />
     <PackageReference Include="Xamarin.Messaging.Build.Client" Version="$(MessagingVersion)" />
     <!-- Fix transient dependency issue found by component governance 4.7.0 -> 4.7.2 -->
@@ -44,10 +43,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\tools\assembly-preparer\assembly-preparer.csproj" />
-    <!-- We need the net472 implementation, otherwise the Build agent needs to be a net5.0 app -->
-    <Reference Include="ILLink.Tasks">
-      <HintPath>$(PkgMicrosoft_NET_ILLink_Tasks)\tools\netframework\ILLink.Tasks.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <Import Project="$(MSBuildThisFileDirectory)..\ILMerge.targets" Condition="'$(TargetFramework)' != 'net$(BundledNETCoreAppTargetFrameworkVersion)'" />

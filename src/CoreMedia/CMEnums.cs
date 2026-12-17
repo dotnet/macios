@@ -16,7 +16,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify valid types of media.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMMediaType : uint {
 		/// <summary>Video media.</summary>
 		Video = 1986618469, // 'vide'
@@ -36,13 +35,12 @@ namespace CoreMedia {
 		/// <summary>Timed metadata media.</summary>
 		Metadata = 0x6D657461, // 'meta'
 		/// <summary>Media where each sample is a group of tagged buffers, such as the left and right eye images of stereoscopic video.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',
 	}
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify a closed-captioning standard.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMClosedCaptionFormatType : uint {
 		/// <summary>CEA-608 compliant closed-caption samples.</summary>
 		CEA608 = 0x63363038, // 'c608',
@@ -56,7 +54,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify valid types of multiplexed media.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMMuxedStreamType : uint {
 		/// <summary>An MPEG-1 system stream.</summary>
 		MPEG1System = 0x6D703173, // 'mp1s',
@@ -67,7 +64,7 @@ namespace CoreMedia {
 		/// <summary>A DV stream.</summary>
 		DV = 0x64762020, // 'dv  '
 		/// <summary>A screen recording captured on an embedded device, such as an iPhone or iPad.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		EmbeddedDeviceScreenRecording = 0x69737220, // 'isr '
 
 		// any new entries here might need new entries in the CMMediaSubType enum as well
@@ -75,7 +72,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify a subtitling standard.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMSubtitleFormatType : uint {
 		/// <summary>3GPP timed text subtitles.</summary>
 		Text3G = 0x74783367, // 'tx3g'
@@ -87,7 +83,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify types of timed metadata.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMMetadataFormatType : uint {
 		/// <summary>SHOUTcast (ICY) metadata.</summary>
 		ICY = 0x69637920, // 'icy '
@@ -103,7 +98,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify the type of a time code.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMTimeCodeFormatType : uint {
 		/// <summary>A 32-bit time code sample.</summary>
 		TimeCode32 = 0x746D6364, // 'tmcd',
@@ -119,7 +113,6 @@ namespace CoreMedia {
 
 	// uint32_t -> CMTime.h
 	/// <summary>An enumeration whose values specify the rounding method to be used with a <see cref="CoreMedia.CMTime" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMTimeRoundingMethod : uint {
 		/// <summary>Round toward zero if the absolute value of the fraction is less than 0.5, and away from zero otherwise.</summary>
 		RoundHalfAwayFromZero = 1,
@@ -139,7 +132,6 @@ namespace CoreMedia {
 
 	// FourCharCode -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify types of video codecs.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMVideoCodecType : uint {
 		/// <summary>Indicates YCbCR content.</summary>
 		YUV422YpCbCr8 = 0x32767579,
@@ -169,7 +161,6 @@ namespace CoreMedia {
 		Mpeg1Video = 0x6d703176,
 		/// <summary>Indicates VP9 content.</summary>
 		[iOS (14, 0), TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		VP9 = 0x76703039,
 		/// <summary>Indicates DV NTSC content.</summary>
 		DvcNtsc = 0x64766320,
@@ -216,7 +207,6 @@ namespace CoreMedia {
 		/// <summary>Indicates Dolby Vision HEVC content.</summary>
 		[iOS (14, 5)]
 		[TV (14, 5)]
-		[MacCatalyst (14, 5)]
 		DolbyVisionHevc = 0x64766831,
 		/// <summary>Indicates disparity data (16-bit floating point) encoded as 10-bit monochrome HEVC.</summary>
 		DisparityHevc = 0x64697368,
@@ -230,7 +220,6 @@ namespace CoreMedia {
 
 	// UInt32 enum => CMFormatDescription.h
 	/// <summary>Enumerates pixel formats.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMPixelFormat : uint {
 		/// <summary>32-bit ARGB.</summary>
 		AlphaRedGreenBlue32bits = 32,
@@ -270,7 +259,6 @@ namespace CoreMedia {
 
 	/// <summary>Enumerates attachment propagation policies.</summary>
 	///     <remarks>This setting controls whether <see cref="CoreMedia.CMAttachmentBearer.PropagateAttachments(CoreMedia.ICMAttachmentBearer,CoreMedia.ICMAttachmentBearer)" /> will propagate a given attachment.</remarks>
-	[MacCatalyst (13, 1)]
 	public enum CMAttachmentMode : uint {
 		/// <summary>Indicates that the attachment does not propagate.</summary>
 		ShouldNotPropagate = 0,
@@ -280,7 +268,6 @@ namespace CoreMedia {
 
 	// untyped enum (used as OSStatus) -> CMBlockBuffer.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMBlockBuffer" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMBlockBufferError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -307,7 +294,6 @@ namespace CoreMedia {
 	// uint32_t -> CMBlockBuffer.h
 	/// <summary>An enumeration of flags to be used with <see cref="CoreMedia.CMBlockBuffer.CreateEmpty(System.UInt32,CoreMedia.CMBlockBufferFlags,out CoreMedia.CMBlockBufferError)" />.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum CMBlockBufferFlags : uint {
 		/// <summary>Allocate the memory block immediately, instead of when it's first needed.</summary>
 		AssureMemoryNow = (1 << 0),
@@ -321,7 +307,6 @@ namespace CoreMedia {
 
 	// untyped enum (uses as OSStatus) -> CMFormatDescription.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMFormatDescription" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMFormatDescriptionError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -335,7 +320,6 @@ namespace CoreMedia {
 
 	// untyped enum (used as an OSStatus) -> CMSampleBuffer.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMSampleBuffer" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMSampleBufferError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -387,7 +371,6 @@ namespace CoreMedia {
 
 	// untyped enum (used as OSStatus) -> CMSync.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMClock" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMClockError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -405,7 +388,6 @@ namespace CoreMedia {
 
 	// untyped enum (used as OSStatus) -> CMSync.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreMedia.CMTimebase" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMTimebaseError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -423,7 +405,6 @@ namespace CoreMedia {
 
 	// untyped enum (used as OSStatus) -> CMSync.h
 	/// <summary>An enumeration whose values specify errors returned by <see cref="CoreMedia.CMClockOrTimebase.GetRelativeRateAndAnchorTime(CoreMedia.CMClockOrTimebase,CoreMedia.CMClockOrTimebase,out System.Double,out CoreMedia.CMTime,out CoreMedia.CMTime)" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMSyncError : int {
 		/// <summary>No error.</summary>
 		None = 0,
@@ -438,7 +419,6 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the protected audio codec types.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMAudioCodecType : uint {
 		/// <summary>Protected AAC-LC (Low Complexity) audio.</summary>
 		AacLCProtected = 0x70616163, // 'paac'
@@ -449,7 +429,6 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the text format types.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMTextFormatType : uint {
 		/// <summary>QuickTime text.</summary>
 		QTText = 0x74657874, // 'text'
@@ -463,7 +442,6 @@ namespace CoreMedia {
 	// The easiest way to get a list of all the names is to look in /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/lib/swift/CoreMedia.swiftmodule/arm64e-apple-ios.swiftinterface
 	// Then the values are looked up manually using the corresponding Objective-C constant (this involves a lot of searching and guessing)
 	/// <summary>This enum contains most values that can be returned from <see cref="CMFormatDescription.MediaSubType" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CMMediaSubType : uint {
 		/// <summary>This has the same value as <see cref="AudioFormatType.LinearPCM" />.</summary>
 		LinearPcm = (uint) AudioFormatType.LinearPCM,
@@ -654,7 +632,7 @@ namespace CoreMedia {
 		/// <summary>This has the same value as <see cref="CMMuxedStreamType.DV" />.</summary>
 		Dv = (uint) CMMuxedStreamType.DV,
 		/// <summary>This has the same value as <see cref="CMMuxedStreamType.EmbeddedDeviceScreenRecording" />.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		EmbeddedDeviceScreenRecording = (uint) CMMuxedStreamType.EmbeddedDeviceScreenRecording,
 		/// <summary>This has the same value as <see cref="CMClosedCaptionFormatType.CEA608" />.</summary>
 		Cea608 = (uint) CMClosedCaptionFormatType.CEA608,

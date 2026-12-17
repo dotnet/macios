@@ -13,7 +13,7 @@
 namespace SafetyKit {
 
 	/// <summary>Enumerates the states of the user's authorization for the app to use SafetyKit.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum SAAuthorizationStatus : long {
 		/// <summary>The user has not been asked yet.</summary>
@@ -25,7 +25,7 @@ namespace SafetyKit {
 	}
 
 	/// <summary>Enumerates the emergency responses to a crash detection event.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum SACrashDetectionEventResponse : long {
 		/// <summary>An Emergency SOS response to the crash event was attempted.</summary>
@@ -35,7 +35,7 @@ namespace SafetyKit {
 	}
 
 	/// <summary>Enumerates the states of a voice call that was requested from the emergency response manager.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum SAEmergencyResponseManagerVoiceCallStatus : long {
 		/// <summary>The system is dialing the call.</summary>
@@ -49,7 +49,7 @@ namespace SafetyKit {
 	}
 
 	/// <summary>Enumerates the errors that SafetyKit can report.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[iOS (16, 0), NoTV]
 	[ErrorDomain ("SAErrorDomain")]
 	[Native]
 	public enum SAErrorCode : long {

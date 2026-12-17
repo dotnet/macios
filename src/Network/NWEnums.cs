@@ -18,7 +18,6 @@ using OS_nw_txt_record = System.IntPtr;
 namespace Network {
 
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum NWBrowseResultChange : ulong {
 		Invalid = 0x00,
 		Identical = 0x01,
@@ -29,7 +28,6 @@ namespace Network {
 		InterfaceRemoved = 0x10,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWBrowserState {
 		Invalid = 0,
 		Ready = 1,
@@ -37,7 +35,6 @@ namespace Network {
 		Cancelled = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWConnectionState {
 		/// <summary>To be added.</summary>
 		Invalid = 0,
@@ -54,7 +51,6 @@ namespace Network {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum NWConnectionGroupState {
 		Invalid = 0,
 		Waiting = 1,
@@ -63,13 +59,11 @@ namespace Network {
 		Cancelled = 4,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWDataTransferReportState {
 		Collecting = 1,
 		Collected = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWEndpointType {
 		/// <summary>To be added.</summary>
 		Invalid = 0,
@@ -79,11 +73,9 @@ namespace Network {
 		Host = 2,
 		/// <summary>To be added.</summary>
 		BonjourService = 3,
-		[MacCatalyst (13, 1)]
 		Url = 4,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWReportResolutionSource {
 		Query = 1,
 		Cache = 2,
@@ -104,27 +96,23 @@ namespace Network {
 
 	// from System/Library/Frameworks/Network.framework/Headers/framer_options.h:
 	[Flags]
-	[MacCatalyst (13, 1)]
 	public enum NWFramerCreateFlags : uint {
 		Default = 0x00,
 	}
 
 	// from System/Library/Frameworks/Network.framework/Headers/framer_options.h:
-	[MacCatalyst (13, 1)]
 	public enum NWFramerStartResult {
 		Unknown = 0,
 		Ready = 1,
 		WillMarkReady = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWIPLocalAddressPreference {
 		Default = 0,
 		Temporary = 1,
 		Stable = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWIPVersion {
 		/// <summary>To be added.</summary>
 		Any = 0,
@@ -134,7 +122,6 @@ namespace Network {
 		Version6 = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWInterfaceType {
 		/// <summary>To be added.</summary>
 		Other = 0,
@@ -148,7 +135,6 @@ namespace Network {
 		Loopback = 4,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWListenerState {
 		/// <summary>To be added.</summary>
 		Invalid = 0,
@@ -162,7 +148,6 @@ namespace Network {
 		Cancelled = 4,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWMultiPathService {
 		/// <summary>To be added.</summary>
 		Disabled = 0,
@@ -174,7 +159,6 @@ namespace Network {
 		Aggregate = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWParametersExpiredDnsBehavior {
 		/// <summary>To be added.</summary>
 		Default = 0,
@@ -187,7 +171,6 @@ namespace Network {
 	}
 
 	// this maps to `nw_path_status_t` in Network/Headers/path.h (and not the enum from NetworkExtension)
-	[MacCatalyst (13, 1)]
 	public enum NWPathStatus {
 		/// <summary>To be added.</summary>
 		Invalid = 0,
@@ -225,7 +208,6 @@ namespace Network {
 		Ce = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWTxtRecordFindKey {
 		Invalid = 0,
 		NotPresent = 1,
@@ -234,7 +216,6 @@ namespace Network {
 		NonEmptyValue = 4,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWWebSocketOpCode : int {
 		Cont = 0x0,
 		Text = 0x1,
@@ -245,7 +226,6 @@ namespace Network {
 		Invalid = -1,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWWebSocketCloseCode : int {
 		NormalClosure = 1000,
 		GoingAway = 1001,
@@ -262,20 +242,18 @@ namespace Network {
 	}
 
 	// this maps to `nw_ws_version_t` in Network.framework/Headers/ws_options.h (and not the enum from NetworkExtension)
-	[MacCatalyst (13, 1)]
 	public enum NWWebSocketVersion {
 		Invalid = 0,
 		Version13 = 1,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum NWWebSocketResponseStatus {
 		Invalid = 0,
 		Accept = 1,
 		Reject = 2,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	public enum NWReportResolutionProtocol {
 		Unknown = 0,
 		Udp = 1,
@@ -285,14 +263,12 @@ namespace Network {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum NWResolverConfigEndpointType {
 		Https,
 		Tls,
 	}
 
 	[TV (15, 0), iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	public enum NWMultipathVersion {
 		Unspecified = -1,
 		Version0 = 0,
@@ -300,7 +276,6 @@ namespace Network {
 	}
 
 	[TV (15, 0), iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	public enum NWInterfaceRadioType {
 		Unknown = 0,
 		WifiB = 1,
@@ -322,18 +297,17 @@ namespace Network {
 	}
 
 	[TV (15, 0), iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	public enum NWParametersAttribution {
 		Developer = 1,
 		User = 2,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	public enum NWQuicStreamType {
 		Unknown = 0,
 		Bidirectional = 1,
 		Unidirectional = 2,
-		[TV (16, 4), iOS (16, 4), MacCatalyst (16, 4)]
+		[TV (16, 4), iOS (16, 4)]
 		Datagram = 3,
 	}
 

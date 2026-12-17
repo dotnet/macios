@@ -38,7 +38,7 @@ for platform in $DOTNET_PLATFORMS; do
 done
 
 var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=DOTNET_MAJOR_VERSION)
-if test "${var#*=}" = 12; then
+if test "${var#*=}" -ge 12; then
     # Only workloads that use mlaunch depend on the shared Apple tools manifest.
     var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=DOTNET_MOBILE_PLATFORMS)
     if test -n "${var#*=}"; then

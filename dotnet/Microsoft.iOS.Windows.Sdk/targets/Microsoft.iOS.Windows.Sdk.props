@@ -8,7 +8,7 @@
     <_DotNetRootRemoteDirectory Condition="$(_DotNetRootRemoteDirectory) == ''">/usr/local/share/dotnet/</_DotNetRootRemoteDirectory>
     <_NuGetPackageRootRemoteDirectory Condition="'$(UsingApplePackageSdk)' == 'true' And '$(_NuGetPackageRootRemoteDirectory)' == ''">/Users/$(ServerUser)/.nuget/packages</_NuGetPackageRootRemoteDirectory>
     <_XamarinSdkRootDirectoryOnMac Condition="'$(_XamarinSdkRootDirectory)' != ''">$(_XamarinSdkRootDirectory.Replace('$(NetCoreRoot)', '$(_DotNetRootRemoteDirectory)'))</_XamarinSdkRootDirectoryOnMac>
-    <_XamarinSdkRootDirectoryOnMac Condition="'$(UsingApplePackageSdk)' == 'true'">$(_NuGetPackageRootRemoteDirectory)/microsoft.ios.$(_XamarinDotNetVersion)/$(_ShortPackageVersion)/</_XamarinSdkRootDirectoryOnMac>
+    <_XamarinSdkRootDirectoryOnMac Condition="'$(UsingApplePackageSdk)' == 'true'">$(_NuGetPackageRootRemoteDirectory)/microsoft.ios.$(_XamarinDotNetVersion)/$(_ShortPackageVersion.ToLowerInvariant())/</_XamarinSdkRootDirectoryOnMac>
     <MlaunchPath Condition="'$(UsingApplePackageSdk)' == 'true' And '$(MlaunchPath)' == ''">$(_NuGetPackageRootRemoteDirectory)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersion)/mlaunch/bin/mlaunch</MlaunchPath>
     <_MlaunchPath Condition="'$(UsingApplePackageSdk)' == 'true' And '$(_MlaunchPath)' == ''">$(MlaunchPath)</_MlaunchPath>
     <_MlaunchPath Condition="'$(_MlaunchPath)' == ''">$(_XamarinSdkRootDirectoryOnMac)tools/bin/mlaunch</_MlaunchPath>

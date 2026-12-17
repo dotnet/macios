@@ -117,7 +117,7 @@ using (var writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"		<_RequiresILLinkPack Condition=\" '$(_RequiresILLinkPack)' == '' \">true</_RequiresILLinkPack>");
 			writer.WriteLine ($"		<PublishAotUsingRuntimePack Condition=\" '$(PublishAot)' == 'true' \">true</PublishAotUsingRuntimePack>");
 			if (platform != "macOS")
-				writer.WriteLine ($"		<PublishReadyToRun Condition=\" '$(PublishReadyToRun)' == '' And '$(PublishAot)' != 'true' \">true</PublishReadyToRun>");
+				writer.WriteLine ($"		<PublishReadyToRun Condition=\" '$(PublishReadyToRun)' == '' And ('$(PublishAot)' != 'true' Or '$(_IsPublishing)' != 'true') \">true</PublishReadyToRun>");
 			writer.WriteLine ($"	</PropertyGroup>");
 			// The platform package lists the supported versions, but it isn't used if the TargetPlatformVersion is invalid, so list them here too to get the correct error.
 			writer.WriteLine ($"	<ItemGroup Condition=\" '$(TargetPlatformIdentifier)' == '{platform}' And $([MSBuild]::VersionEquals($(TargetFrameworkVersion), '{tfv}')) And '$(UsingApplePackageSdk)' != 'true' \">");

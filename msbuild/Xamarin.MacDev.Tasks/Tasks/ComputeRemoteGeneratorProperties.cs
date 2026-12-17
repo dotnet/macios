@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Tasks;
@@ -22,10 +23,10 @@ namespace Xamarin.MacDev.Tasks {
 		public string TargetFrameworkIdentifier { get; set; } = string.Empty;
 
 		// The version of the Microsoft.<platform> package, when the project gets the platform from NuGet instead of a workload.
-		public string ApplePackageVersion { get; set; } = string.Empty;
+		public string? ApplePackageVersion { get; set; }
 
 		// The NuGet package root on the Mac (where builds from Windows expect the Microsoft.<platform> packages).
-		public string NuGetPackageRoot { get; set; } = string.Empty;
+		public string? NuGetPackageRoot { get; set; }
 
 		public string UseFloatingTargetPlatformVersion { get; set; } = string.Empty;
 
@@ -81,7 +82,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.IsNullOrEmpty (NuGetPackageRoot)) {
 					packageReference += $@"
 	<PropertyGroup>
-		<RestorePackagesPath>{NuGetPackageRoot}</RestorePackagesPath>
+		<RestorePackagesPath>{SecurityElement.Escape (NuGetPackageRoot)}</RestorePackagesPath>
 	</PropertyGroup>";
 				}
 			}

@@ -1,14 +1,14 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'ios' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.iOS'))' == ''">
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'ios' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.iOS'))' == ''">
 		<PackageReference Include="Microsoft.iOS" Version="$(MicrosoftiOSPackageVersion)" />
 	</ItemGroup>
-	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'tvos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.tvOS'))' == ''">
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'tvos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.tvOS'))' == ''">
 		<PackageReference Include="Microsoft.tvOS" Version="$(MicrosofttvOSPackageVersion)" />
 	</ItemGroup>
-	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'macos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.macOS'))' == ''">
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'macos' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.macOS'))' == ''">
 		<PackageReference Include="Microsoft.macOS" Version="$(MicrosoftmacOSPackageVersion)" />
 	</ItemGroup>
-	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'maccatalyst' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.MacCatalyst'))' == ''">
+	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'maccatalyst' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.MacCatalyst'))' == ''">
 		<PackageReference Include="Microsoft.MacCatalyst" Version="$(MicrosoftMacCatalystPackageVersion)" />
 	</ItemGroup>
 	<!-- The platform packages define _PlatformName, but their build files aren't imported during restore, and test projects use _PlatformName in project references -->

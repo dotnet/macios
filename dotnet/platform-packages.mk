@@ -1,4 +1,4 @@
-ifeq ($(DOTNET_MAJOR_VERSION),12)
+ifeq ($(shell test $(DOTNET_MAJOR_VERSION) -ge 12 && echo yes),yes)
 
 # Keep the workload pack staging layout shared with the installers.
 define AppleLibraryPackage
@@ -24,7 +24,7 @@ $(DOTNET_NUPKG_DIR)/$(2).$$($(1)_NUGET_VERSION_NO_METADATA).nupkg: $(DOTNET_DEST
 		$(DOTNET_PACK_VERBOSITY) "/bl:$$@.binlog"
 
 LIBRARY_PACKS_$(1) += $(DOTNET_NUPKG_DIR)/$(2).$$($(1)_NUGET_VERSION_NO_METADATA).nupkg
-LIBRARY_PACKAGE_CACHE_DIRECTORIES += $(TOP)/packages/$(call lowercase,$(2))/$$($(1)_NUGET_VERSION_NO_METADATA)
+LIBRARY_PACKAGE_CACHE_DIRECTORIES += $(TOP)/packages/$(call lowercase,$(2))/$$(call lowercase,$$($(1)_NUGET_VERSION_NO_METADATA))
 endef
 
 $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(call AppleLibraryPackage,$(platform),Microsoft.$(platform).$(DOTNET_TFM),Sdk,props,,$(SDK_PACKS_$(call uppercase,$(platform))))))
@@ -45,14 +45,19 @@ $(DOTNET_NUPKG_DIR)/Microsoft.$(1).$$($(1)_NUGET_VERSION_NO_METADATA).nupkg: $$(
 		$(DOTNET_PACK_VERBOSITY) "/bl:$$@.binlog"
 
 LIBRARY_PACKS += $$(LIBRARY_PACKS_$(1)) $(DOTNET_NUPKG_DIR)/Microsoft.$(1).$$($(1)_NUGET_VERSION_NO_METADATA).nupkg
-LIBRARY_PACKAGE_CACHE_DIRECTORIES += $(TOP)/packages/microsoft.$(call lowercase,$(1))/$$($(1)_NUGET_VERSION_NO_METADATA)
+LIBRARY_PACKAGE_CACHE_DIRECTORIES += $(TOP)/packages/microsoft.$(call lowercase,$(1))/$$(call lowercase,$$($(1)_NUGET_VERSION_NO_METADATA))
 pack-$(call lowercase,$(1)): $(DOTNET_NUPKG_DIR)/Microsoft.$(1).$$($(1)_NUGET_VERSION_NO_METADATA).nupkg
 endef
 $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(call ApplePlatformPackage,$(platform))))
 
 ifneq ($(DOTNET_MOBILE_PLATFORMS),)
+MLAUNCH_CACHED_PACK = $(TOP)/packages/microsoft.tools.mlaunch/$(MLAUNCH_NUGET_VERSION)/microsoft.tools.mlaunch.$(MLAUNCH_NUGET_VERSION).nupkg
+# Remove the download stamp first, in case the package was deleted from the NuGet cache after it was downloaded.
+$(MLAUNCH_CACHED_PACK):
+	$(Q) rm -f $(TOP)/tools/mlaunch/.download-$(MLAUNCH_NUGET_VERSION).stamp
+	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
 MLAUNCH_LIBRARY_PACK = $(DOTNET_NUPKG_DIR)/Microsoft.Tools.Mlaunch.$(MLAUNCH_NUGET_VERSION).nupkg
-$(MLAUNCH_LIBRARY_PACK): $(TOP)/packages/microsoft.tools.mlaunch/$(MLAUNCH_NUGET_VERSION)/microsoft.tools.mlaunch.$(MLAUNCH_NUGET_VERSION).nupkg | $(DOTNET_NUPKG_DIR)
+$(MLAUNCH_LIBRARY_PACK): $(MLAUNCH_CACHED_PACK) | $(DOTNET_NUPKG_DIR)
 	$(Q) $(CP) $< $@
 LIBRARY_PACKS += $(MLAUNCH_LIBRARY_PACK)
 

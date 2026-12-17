@@ -133,6 +133,7 @@ if test "${var#*=}" -ge 12; then
       nuspec=$(unzip -p "$nupkg" '*.nuspec')
       id=$(echo "$nuspec" | sed -n 's|.*<id>\(.*\)</id>.*|\1|p')
       version=$(echo "$nuspec" | sed -n 's|.*<version>\(.*\)</version>.*|\1|p')
+      version=${version%%+*}
       mkdir -p "$DOTNET_DIR/packs/$id/$version"
       unzip -o -q "$nupkg" -d "$DOTNET_DIR/packs/$id/$version"
     done
@@ -154,6 +155,8 @@ if test "${var#*=}" -ge 12; then
       rm -rf "$dir"
       mkdir -p "$dir"
       unzip -o -q "$nupkg" -d "$dir"
+      # Like NuGet, make the extracted files executable by the owner.
+      chmod -R u+x "$dir"
       cp "$nupkg" "$dir/$lid.$lversion.nupkg"
       hash=$(openssl dgst -sha512 -binary "$nupkg" | base64)
       echo -n "$hash" > "$dir/$lid.$lversion.nupkg.sha512"

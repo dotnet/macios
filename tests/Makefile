@@ -52,7 +52,7 @@ endif
 package-tests:
 	$(MAKE) mac-test-package.zip
 
-test.config: Makefile $(TOP)/Make.config $(TOP)/eng/Version.Details.xml
+test.config: Makefile $(TOP)/Make.config $(TOP)/mk/xamarin.mk $(TOP)/eng/Version.Details.xml
 	@rm -f $@
 	@echo "JENKINS_RESULTS_DIRECTORY=$(abspath $(JENKINS_RESULTS_DIRECTORY))" >> $@
 	@echo "XCODE_DEVELOPER_ROOT=$(XCODE_DEVELOPER_ROOT)" >> $@
@@ -159,13 +159,20 @@ else
 	@echo Not enabled
 endif
 
+# In .NET 12+, xharness uses mlaunch from the Microsoft.Tools.Mlaunch package (see MLAUNCH_PATH in test.config).
+ifneq ($(DOTNET_MOBILE_PLATFORMS),)
+ifeq ($(shell test $(DOTNET_MAJOR_VERSION) -ge 12 && echo yes),yes)
+DOWNLOAD_MLAUNCH = $(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
+endif
+endif
+
 jenkins: $(XHARNESS_EXECUTABLE)
-	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
+	$(DOWNLOAD_MLAUNCH)
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT) --markdown-summary=$(abspath $(CURDIR))/TestSummary.md $(TESTS_EXTRA_ARGUMENTS) $(TESTS_PERIODIC_COMMAND)
 
 # This will launch xharness' interactive test runner in the system's default browser
 runner: $(XHARNESS_EXECUTABLE)
-	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
+	$(DOWNLOAD_MLAUNCH)
 	@echo "Running xharness in server mode. Press Ctrl-C to exit (or click Quit / press Q in the browser page)"
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins:server --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT)
 

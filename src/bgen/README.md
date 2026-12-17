@@ -20,8 +20,9 @@ Specify exactly one length source:
 * `LengthFromParameter`: the name of an integral, by-value parameter.
 * `LengthFromMember`: the name of a readable integral property or field. Static
   methods require a static member. Instance members are not available in
-  constructors or `[FactoryMethod]` initializers, and member lengths are not
-  supported on categories.
+  constructors or methods with an Objective-C initializer selector. A property's
+  getter must be available wherever the binding method is available. Fields in
+  the API definition must be constants. Member lengths are not supported on categories.
 * `Length`: a nonnegative constant number of elements.
 
 The generated wrapper checks the length before calling native code: negative
@@ -42,7 +43,7 @@ buffer, such as `NSBezierPath`'s associated points, can instead use `Length = 3`
 This attribute is for synchronous outgoing Objective-C methods and constructors:
 array methods are generated as non-virtual methods. They retain `[Export]`
 selector metadata without supporting managed callback overrides.
-Protocols, models, synthetic types, delegates, property accessors, abstract/override methods and
+Protocols, models, synthetic types, delegates, appearance methods, property accessors, abstract/override methods and
 `[Async]` methods are diagnosed rather than given incorrect callback marshalling.
 Use raw pointers and manual marshalling for those cases.
 

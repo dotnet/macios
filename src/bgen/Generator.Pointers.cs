@@ -60,11 +60,32 @@ public partial class Generator {
 		if (method.DeclaringType.IsSubclassOf (TypeCache.System_Delegate) || IsProtocol (method.DeclaringType) ||
 			AttributeManager.HasAttribute<ModelAttribute> (method.DeclaringType) || AttributeManager.HasAttribute<SyntheticAttribute> (method.DeclaringType))
 			throw InvalidPointerParameter (parameter, "PointerAsArray does not support callbacks, protocols, models, or synthetic types.");
+		if (AttributeManager.HasAttribute<AppearanceAttribute> (method))
+			throw InvalidPointerParameter (parameter, "PointerAsArray does not support appearance methods.");
 		if (method.IsSpecialName || AttributeManager.HasAttribute<AsyncAttribute> (method) ||
 			AttributeManager.HasAttribute<AbstractAttribute> (method) || AttributeManager.HasAttribute<OverrideAttribute> (method))
 			throw InvalidPointerParameter (parameter, "PointerAsArray requires a synchronous, non-overridable method.");
 
 		GetPointerArrayLength (method, parameter);
+	}
+
+	bool IsPointerLengthGetterAvailable (MethodInfo method, MethodInfo getter)
+	{
+		var methodAvailability = GetPlatformAttributesToPrint (method, null, method.DeclaringType);
+		var getterAvailability = GetPlatformAttributesToPrint (getter, null, getter.DeclaringType);
+		if (GeneratorExtensions.IsUnavailable (getterAvailability, CurrentPlatform))
+			return false;
+
+		Version? GetIntroducedVersion (AvailabilityBaseAttribute [] attributes)
+		{
+			var platform = CurrentPlatform;
+			if (platform == PlatformName.MacCatalyst && !attributes.Any (attribute => attribute.Platform == platform))
+				platform = PlatformName.iOS;
+			return attributes.Where (attribute => attribute.Platform == platform && attribute.AvailabilityKind == AvailabilityKind.Introduced)
+				.Select (attribute => attribute.Version).OrderByDescending (version => version).FirstOrDefault ();
+		}
+
+		return GetIntroducedVersion (getterAvailability) <= GetIntroducedVersion (methodAvailability);
 	}
 
 	(string Expression, bool Signed) GetPointerArrayLength (MethodInfo method, ParameterInfo parameter)
@@ -104,17 +125,22 @@ public partial class Generator {
 			switch (member) {
 			case PropertyInfo property when property.GetMethod?.IsPublic == true && property.GetIndexParameters ().Length == 0 &&
 				!property.IsUnavailable (this) && !property.GetMethod.IsUnavailable (this) && !HasBindAsAttribute (property):
+				if (!IsPointerLengthGetterAvailable (method, property.GetMethod))
+					throw InvalidPointerParameter (parameter, "The length getter must be available wherever the binding method is available.");
 				lengthType = property.PropertyType;
 				isStatic = property.GetMethod.IsStatic || AttributeManager.IsStatic (property) || AttributeManager.HasAttribute<FieldAttribute> (property);
 				break;
 			case FieldInfo field:
+				if (!field.IsLiteral && IsApiAssembly (field.Module.Assembly))
+					throw InvalidPointerParameter (parameter, "LengthFromMember cannot reference a non-constant field in the API definition.");
 				lengthType = field.FieldType;
 				isStatic = field.IsStatic;
 				break;
 			default:
 				throw InvalidPointerParameter (parameter, "LengthFromMember must name a readable integral property or field.");
 			}
-			if ((AttributeManager.IsStatic (method) || method.Name == "Constructor" || AttributeManager.HasAttribute<FactoryMethodAttribute> (method)) && !isStatic)
+			if ((AttributeManager.IsStatic (method) || method.Name == "Constructor" || AttributeManager.HasAttribute<FactoryMethodAttribute> (method) ||
+				IsInitSelector (GetExportAttribute (method)?.Selector ?? "")) && !isStatic)
 				throw InvalidPointerParameter (parameter, "A static method or initializer requires a static length member.");
 			if (member is FieldInfo constant && constant.IsLiteral && !lengthType.IsEnum) {
 				expression = Convert.ToString (constant.GetRawConstantValue (), System.Globalization.CultureInfo.InvariantCulture) ??

@@ -69,7 +69,7 @@ public sealed class PointerAsStructAttribute : Attribute {
 ///   <para>Specify exactly one of <see cref="LengthFromParameter" />, <see cref="LengthFromMember" />, or <see cref="Length" /> to determine the number of elements the native method may access.</para>
 ///   <para>The generated wrapper pins the array for the synchronous call and checks that the specified length is nonnegative and does not exceed the array length. A prefix of the array is permitted. Native writes are visible in the managed array, and native code must not retain the pointer after returning.</para>
 ///   <para>Empty arrays are passed as null pointers. An array marked with <see cref="NullAllowedAttribute" /> may be null only when the specified length is zero.</para>
-///   <para>This attribute supports outgoing methods and constructors, not protocols, models, synthetic types, callbacks, property accessors, asynchronous methods, or overridable methods. The element type must be a non-generic struct with sequential or explicit layout and blittable fields.</para>
+///   <para>This attribute supports outgoing methods and constructors, not protocols, models, synthetic types, callbacks, appearance methods, property accessors, asynchronous methods, or overridable methods. The element type must be a non-generic struct with sequential or explicit layout and blittable fields.</para>
 /// </remarks>
 [AttributeUsage (AttributeTargets.Parameter)]
 public sealed class PointerAsArrayAttribute : Attribute {
@@ -86,7 +86,7 @@ public sealed class PointerAsArrayAttribute : Attribute {
 	/// <summary>Gets or sets the name of the member that supplies the native buffer length.</summary>
 	/// <value>The name of a readable integral property or field, or <see langword="null" /> when another length source is used.</value>
 	/// <remarks>
-	///   <para>The member is evaluated once per call. Static methods, constructors, and initializers annotated with <see cref="FactoryMethodAttribute" /> require a static member. Member-derived lengths are not supported on categories.</para>
+	///   <para>The member is evaluated once per call. Static methods, constructors, and methods with an Objective-C initializer selector require a static member. A property's getter must be available wherever the binding method is available. Fields declared in the API definition must be constants. Member-derived lengths are not supported on categories.</para>
 	/// </remarks>
 	public string? LengthFromMember { get; set; }
 	/// <summary>Gets or sets a constant native buffer length.</summary>

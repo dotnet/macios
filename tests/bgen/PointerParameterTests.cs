@@ -133,9 +133,11 @@ namespace GeneratorTests {
 		[TestCase ("[Synthetic]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "synthetic types")]
 		[TestCase ("", "[Abstract]", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "non-overridable")]
 		[TestCase ("", "[Override]", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "non-overridable")]
+		[TestCase ("", "[Appearance]", "void Method ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "appearance methods")]
 		[TestCase ("", "[Static]", "void Method ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]
 		[TestCase ("", "", "NativeHandle Constructor ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]
 		[TestCase ("", "[FactoryMethod]", "NativeHandle Create ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:")]
+		[TestCase ("", "", "NativeHandle Initialize ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, ref int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, out int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, float count);", "integral type")]
@@ -162,6 +164,59 @@ namespace GeneratorTests {
 				""");
 			bgen.AssertExecuteError ("invalid array context");
 			bgen.AssertErrorPattern (1134, $".*{diagnostic}.*");
+		}
+
+		[Test]
+		public void InvalidArrayLengthField ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.macOSMobile.AsPlatform ());
+			var bgen = new BGenTool { Profile = Profile.macOSMobile };
+			bgen.CreateTemporaryBinding ("""
+				using CoreGraphics;
+				using Foundation;
+				namespace PointerErrors {
+					[BaseType (typeof (NSObject))]
+					interface Binding {
+						static readonly int Count = 1;
+						[Export ("method:")]
+						void Method ([PointerAsArray (LengthFromMember = nameof (Count))] CGPoint [] value);
+					}
+				}
+				""");
+			bgen.AssertExecuteError ("non-constant length field");
+			bgen.AssertErrorPattern (1134, ".*non-constant field.*");
+		}
+
+		[TestCase ("", "[Mac (14, 0)]", "[Mac (15, 0)]", "", false)]
+		[TestCase ("", "[Mac (14, 0)]", "", "[Mac (15, 0)]", false)]
+		[TestCase ("", "[Mac (15, 0)]", "[Mac (15, 0)]", "", true)]
+		[TestCase ("[Mac (15, 0)]", "", "[Mac (15, 0)]", "", true)]
+		public void ArrayLengthAvailability (string typeAvailability, string methodAvailability, string propertyAvailability, string getterAvailability, bool valid)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.macOSMobile.AsPlatform ());
+			var bgen = new BGenTool { Profile = Profile.macOSMobile };
+			bgen.CreateTemporaryBinding ($$"""
+				using CoreGraphics;
+				using Foundation;
+				namespace PointerErrors {
+					{{typeAvailability}}
+					[BaseType (typeof (NSObject))]
+					interface Binding {
+						{{propertyAvailability}}
+						[Export ("count")]
+						int Count { {{getterAvailability}} get; }
+						{{methodAvailability}}
+						[Export ("method:")]
+						void Method ([PointerAsArray (LengthFromMember = nameof (Count))] CGPoint [] value);
+					}
+				}
+				""");
+			if (valid) {
+				bgen.AssertExecute ("compatible length availability");
+			} else {
+				bgen.AssertExecuteError ("newer length getter");
+				bgen.AssertErrorPattern (1134, ".*length getter must be available.*");
+			}
 		}
 
 		[Test]

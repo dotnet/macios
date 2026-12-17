@@ -41,8 +41,8 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			if (RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
 				Assert.Ignore ("Fixed-frame message sends require arm64.");
 #if !NATIVEAOT
-			if (!TestRuntime.IsCoreCLR || !TestRuntime.IsLinkAll)
-				Assert.Ignore ("Mixed pending-exception owners require CoreCLR with the test assembly trimmed, or NativeAOT.");
+			if (!TestRuntime.IsLinkAll)
+				Assert.Ignore ("Mixed pending-exception owners require the test assembly to be trimmed, or NativeAOT.");
 #endif
 
 			using var receiver = new ManagedExceptionTest ();

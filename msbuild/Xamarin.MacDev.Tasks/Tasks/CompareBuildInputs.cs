@@ -28,8 +28,8 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			var buildInputsFile = GetFullPath (BuildInputsFile);
-			// The targets only run this task when there's a record of what the previous builds created, but the saved
-			// inputs file is missing if those builds didn't save their inputs: for instance if they used an earlier SDK,
+			// The targets only run this task when there's a record of a previous build, but the saved inputs file is
+			// missing if the previous builds didn't save their inputs: for instance if they used an earlier SDK,
 			// set ResetBuildOnInputChange=false, or ran on Windows without a connection to a Mac.
 			if (!File.Exists (buildInputsFile)) {
 				Log.LogMessage (MessageImportance.High, MSBStrings.M7297); // Deleting the app's previous build output, because there's no record of the build inputs the previous build used.

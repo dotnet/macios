@@ -363,8 +363,9 @@
 	</Target>
 
 	<Target Name="_ResetBuildIfInputsChanged" Condition="'$(ResetBuildOnInputChange)' != 'false' And '$(IsMacEnabled)' == 'true'" DependsOnTargets="_ComputeBuildInputs">
-		<!-- Only reset when there's a record of what the previous builds created, which isn't the case for a new build, after Clean, or after building with an earlier SDK. -->
-		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
+		<!-- Only compare when there's a record of a previous build: the list of files it created, or its saved inputs (if it was killed before
+		     saving the list). There's none for a new build, after Clean, or after building with an earlier SDK. -->
+		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt') Or Exists('$(_BuildInputsFile)')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
 			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
 		</CompareBuildInputs>
 		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />

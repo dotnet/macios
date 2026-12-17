@@ -145,14 +145,13 @@ namespace Xamarin.MacDev.Tasks {
 				Ditto (AppBundleDir.ItemSpec, appDestDir);
 
 				// Archive the main dSYM...
-				ArchiveDSym (DSYMDir, archiveDir);
-				foreach (var symbols in DebugSymbols)
-					ArchiveDSym (symbols.ItemSpec, archiveDir);
+				var debugSymbols = DebugSymbols.Select (v => v.ItemSpec).ToList ();
+				debugSymbols.Add (DSYMDir);
 
 				// for each `.dylib` (file) inside `MonoBundle` there could be a corresponding `.dSYM` - e.g. when using an AOT mode
 				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*", SearchOption.AllDirectories).Where (v => v.EndsWith (".dylib", StringComparison.Ordinal) || v.EndsWith (".so", StringComparison.Ordinal))) {
 					var dsym = Path.Combine (AppBundleDir.ItemSpec, "..", Path.GetFileName (dylib) + ".dSYM");
-					ArchiveDSym (dsym, archiveDir);
+					debugSymbols.Add (dsym);
 				}
 
 				// for each user framework (directory) that is bundled inside the app we must also archive their dSYMs, if available
@@ -160,9 +159,12 @@ namespace Xamarin.MacDev.Tasks {
 				if (Directory.Exists (fks)) {
 					foreach (var fx in Directory.GetDirectories (fks, "*.framework")) {
 						var dsym = Path.Combine (AppBundleDir.ItemSpec, "..", Path.GetFileName (fx) + ".dSYM");
-						ArchiveDSym (dsym, archiveDir);
+						debugSymbols.Add (dsym);
 					}
 				}
+
+				foreach (var symbols in debugSymbols.Select (Path.GetFullPath).Distinct (StringComparer.Ordinal))
+					ArchiveDSym (symbols, archiveDir);
 
 				// Archive the mSYMs...
 				ArchiveMSym (MSYMDir, archiveDir);

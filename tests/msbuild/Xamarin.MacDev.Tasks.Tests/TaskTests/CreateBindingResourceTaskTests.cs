@@ -279,11 +279,80 @@ namespace Xamarin.MacDev.Tasks {
 			archive.OutputPath = outputDirectory;
 			archive.ProjectName = "App";
 			archive.ArchiveDir = Path.Combine (tmpdir, "App.xcarchive");
-			if (renamed)
-				archive.DebugSymbols = File.ReadAllLines (symbolsPath).Select (v => new TaskItem (v)).ToArray ();
+			archive.DebugSymbols = File.ReadAllLines (symbolsPath).Select (v => new TaskItem (v)).ToArray ();
 			ExecuteTask (archive);
 			var archivedSymbol = Path.Combine (archive.ArchiveDir, "dSYMs", symbolName, "Contents", "Resources", "DWARF", "Test");
 			Assert.That (File.ReadAllText (archivedSymbol), Is.EqualTo ("updated vendor debug symbols"), "Archived vendor symbols");
+			var archivedBundle = Path.Combine (archive.ArchiveDir, "dSYMs", symbolName);
+			Assert.That (Engine.Logger.MessageEvents.Count (v => v.Message is not null && v.Message.Contains ("/usr/bin/ditto") && v.Message.Contains (archivedBundle)), Is.EqualTo (1), "Archive each symbol bundle once");
+		}
+
+		[Test]
+		public void ExtensionDylibSymbolPaths ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var extensionDirectory = Path.Combine (tmpdir, "Extension");
+			var symbols = Path.Combine (extensionDirectory, "Native", "libVendor.dylib.dSYM");
+			Directory.CreateDirectory (symbols);
+			File.WriteAllText (Path.Combine (symbols, "symbols"), "extension vendor symbols");
+			var itemsPath = Path.Combine (extensionDirectory, "postprocessing.items");
+			var targets = Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets");
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.AddProperty ("_TaskAssemblyName", typeof (GetFullPaths).Assembly.Location);
+			root.AddImport (targets);
+			var sdkTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"), Engine.ProjectCollection);
+			foreach (var target in sdkTargets.Targets.Where (v => v.Name == "_ComputeDynamicLibrariesToReidentify" || v.Name == "_UpdateWithReidentifiedDynamicLibraries"))
+				root.AddTarget (target.Name).DeepCopyFrom (target);
+			var properties = root.CreatePropertyGroupElement ();
+			root.AppendChild (properties);
+			properties.AddProperty ("IsMacEnabled", "true");
+			properties.AddProperty ("IsAppExtension", "true");
+			properties.AddProperty ("SdkIsMobile", "true");
+			properties.AddProperty ("_AppBundleName", "Extension");
+			properties.AddProperty ("AppBundleExtension", ".appex");
+			properties.AddProperty ("_IntermediateNativeLibraryDir", Path.Combine (extensionDirectory, "obj"));
+			properties.AddProperty ("_MtouchSymbolsList", "symbols.list");
+			properties.AddProperty ("_PostProcessingItemPath", itemsPath);
+			properties.AddProperty ("_CollectItemsForPostProcessingDependsOn", "_ComputeDynamicLibrariesToReidentify;_UpdateWithReidentifiedDynamicLibraries");
+			root.AddItem ("_FileNativeReference", "Native/libVendor.dylib").AddMetadata ("Kind", "Dynamic");
+			root.Save (Path.Combine (extensionDirectory, "extension.proj"));
+			var extension = new Project (root);
+			var currentDirectory = Environment.CurrentDirectory;
+			try {
+				Environment.CurrentDirectory = extensionDirectory;
+				Assert.That (extension.Build ("_StoreCollectedItemsForPostProcessing"), Is.True, "Store extension items");
+			} finally {
+				Environment.CurrentDirectory = currentDirectory;
+			}
+
+			var appDirectory = Path.Combine (tmpdir, "App");
+			Directory.CreateDirectory (appDirectory);
+			var output = Path.Combine (appDirectory, "output");
+			var app = ProjectRootElement.Create (Engine.ProjectCollection);
+			app.AddProperty ("_TaskAssemblyName", typeof (GetFullPaths).Assembly.Location);
+			app.AddProperty ("IsMacEnabled", "true");
+			app.AddProperty ("_PostProcess", "true");
+			app.AddProperty ("_OutputDsymLocation", output + Path.DirectorySeparatorChar);
+			app.AddImport (targets);
+			var appProperties = app.CreatePropertyGroupElement ();
+			app.AppendChild (appProperties);
+			appProperties.AddProperty ("_CollectItemsForPostProcessingDependsOn", "");
+			appProperties.AddProperty ("_AppBundleName", "App");
+			appProperties.AddProperty ("AppBundleExtension", ".app");
+			appProperties.AddProperty ("_AppPlugInsRelativePath", "PlugIns/");
+			appProperties.AddProperty ("_MtouchSymbolsList", "symbols.list");
+			app.AddItem ("_AppExtensionPostProcessingItemsPath", itemsPath);
+			var prepare = app.AddTarget ("_PreparePostProcessing");
+			prepare.DependsOnTargets = "_CollectItemsForPostProcessing";
+			app.Save (Path.Combine (appDirectory, "app.proj"));
+			var project = new Project (app);
+			try {
+				Environment.CurrentDirectory = appDirectory;
+				Assert.That (project.Build ("_CopyXCFrameworkDSyms"), Is.True, "Copy extension symbols from the containing project");
+			} finally {
+				Environment.CurrentDirectory = currentDirectory;
+			}
+			Assert.That (File.ReadAllText (Path.Combine (output, "libVendor.dylib.dSYM", "symbols")), Is.EqualTo ("extension vendor symbols"), "Original extension symbols");
 		}
 
 		[Test]

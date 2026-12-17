@@ -54,9 +54,14 @@ namespace BI1064 {
 
 		[Export ("enumerateMatrices:")]
 		void EnumerateMatrices (MatrixCallback callback);
+
+		[Export ("enumerateNullableMatrices:mutableCallback:")]
+		void EnumerateNullableMatrices (NullableMatrixCallback callback, MutableNullableMatrixCallback mutableCallback);
 	}
 
 	delegate void MatrixCallback (in CGAffineTransform matrix, in bool enabled, ref bool stop);
+	delegate void NullableMatrixCallback (in CGAffineTransform? value);
+	delegate void MutableNullableMatrixCallback (ref CGAffineTransform? value);
 
 	[Protocol]
 	interface ReadonlyProtocol {

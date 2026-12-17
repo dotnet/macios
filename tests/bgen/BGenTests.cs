@@ -1161,6 +1161,15 @@ namespace Test {
 			Assert.That (trampolineSource, Does.Not.Match (@"\*\s*@?enabled\s*="), "No readonly boolean write-back");
 			Assert.That (trampolineSource, Does.Match (@"\*@?stop = __xamarin_bool__2 \? \(byte\) 1 : \(byte\) 0;"), "Mutable boolean write-back");
 
+			var readonlyInvokerStart = trampolineSource.IndexOf ("internal sealed class NIDNullableMatrixCallback", StringComparison.Ordinal);
+			var readonlyInvokerEnd = trampolineSource.IndexOf ("} /* class NIDNullableMatrixCallback */", readonlyInvokerStart, StringComparison.Ordinal);
+			var readonlyInvokerSource = trampolineSource.Substring (readonlyInvokerStart, readonlyInvokerEnd - readonlyInvokerStart);
+			Assert.That (readonlyInvokerSource, Does.Contain ("CGAffineTransform* converted_value = null;"), "Nullable readonly null input");
+			Assert.That (readonlyInvokerSource, Does.Contain ("converted_value_v = value.Value;"), "Nullable readonly value input");
+			Assert.That (readonlyInvokerSource, Does.Contain ("converted_value = &converted_value_v;"), "Nullable readonly pointer");
+			Assert.That (readonlyInvokerSource, Does.Not.Contain ("value = *converted_value;"), "No nullable readonly write-back");
+			Assert.That (trampolineSource, Does.Contain ("value = *converted_value;"), "Nullable mutable block invoker write-back");
+
 			foreach (var typeName in new [] { "IReadonlyProtocol", "ReadonlyProtocolWrapper", "ReadonlyProtocolAdopter", "ReadonlyProtocol_Extensions" }) {
 				var protocolType = bgen.ApiAssembly.MainModule.GetType ("BI1064." + typeName);
 				foreach (var methodName in new [] { "RequiredMatrix", "OptionalMatrix" }) {

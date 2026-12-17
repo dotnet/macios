@@ -3423,8 +3423,10 @@ public partial class Generator : IMemberGatherer {
 						convs.Append ($"\tconverted_{safe_name}_v = {safe_name}.Value;\n");
 						convs.Append ($"\tconverted_{safe_name} = &converted_{safe_name}_v;\n");
 						convs.Append ("}\n");
-						by_ref_processing.AppendLine ($"if ({safe_name}.HasValue)");
-						by_ref_processing.AppendLine ($"\t{safe_name} = *converted_{safe_name};");
+						if (!pi.IsIn) {
+							by_ref_processing.AppendLine ($"if ({safe_name}.HasValue)");
+							by_ref_processing.AppendLine ($"\t{safe_name} = *converted_{safe_name};");
+						}
 					}
 				}
 			}

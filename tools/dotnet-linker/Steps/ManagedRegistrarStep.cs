@@ -1393,11 +1393,13 @@ namespace Xamarin.Linker {
 						managed_to_native = abr.RegistrarHelper_NSObject_managed_to_native;
 						nativeType = new PointerType (abr.System_IntPtr);
 					} else if (StaticRegistrar.IsNativeObject (DerivedLinkContext, elementType)) {
-						var nativeObjType = elementType.Resolve ();
-						if (AppBundleRewriter.FindINativeObjectFactory (nativeObjType) is null)
-							nativeObjType = StaticRegistrar.GetInstantiableType (nativeObjType, exceptions, GetMethodSignature (method));
-						addBeforeNativeToManagedCall = il.Create (OpCodes.Ldtoken, method.Module.ImportReference (nativeObjType)); // implementation type
-						native_to_managed = abr.RegistrarHelper_INativeObject_native_to_managed.CreateGenericInstanceMethod (elementType);
+						if (AppBundleRewriter.FindINativeObjectFactory (elementType) is not null) {
+							native_to_managed = abr.RegistrarHelper_ICreatableNativeObject_native_to_managed.CreateGenericInstanceMethod (elementType);
+						} else {
+							var nativeObjType = StaticRegistrar.GetInstantiableType (elementType.Resolve (), exceptions, GetMethodSignature (method));
+							addBeforeNativeToManagedCall = il.Create (OpCodes.Ldtoken, method.Module.ImportReference (nativeObjType)); // implementation type
+							native_to_managed = abr.RegistrarHelper_INativeObject_native_to_managed.CreateGenericInstanceMethod (elementType);
+						}
 						managed_to_native = abr.RegistrarHelper_INativeObject_managed_to_native;
 						nativeType = new PointerType (abr.System_IntPtr);
 					} else {
@@ -1540,7 +1542,7 @@ namespace Xamarin.Linker {
 						// cast to the generic type to verify that the item is actually of the correct type
 						il.Emit (OpCodes.Unbox_Any, type);
 					} else {
-						var sourceFactory = AppBundleRewriter.FindINativeObjectFactory (type.Resolve ());
+						var sourceFactory = AppBundleRewriter.FindINativeObjectFactory (type);
 						MethodDefinition constructionMethod;
 						if (sourceFactory is null) {
 							StaticRegistrar.GetInstantiableType (type.Resolve (), exceptions, GetMethodSignature (method), out constructionMethod);

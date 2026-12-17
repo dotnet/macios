@@ -456,7 +456,7 @@ static partial class TypeSymbolExtensions {
 			currentType = currentType.BaseType;
 		}
 
-		isNativeObject = interfacesSet.Contains (nativeObjectInterface);
+		isNativeObject = symbol.AllInterfaces.Any (i => i.ToDisplayString () == nativeObjectInterface);
 		parents = parentsBuilder.ToImmutable ();
 		interfaces = [.. interfacesSet];
 	}

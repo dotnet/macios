@@ -35,11 +35,18 @@ public class ManagedRegistrarStepTests : BaseClass {
 				static GenericWrapper<T> ICreatableNativeObject<GenericWrapper<T>>.Create (NativeHandle handle, bool owns) => new GenericWrapper<T> ();
 			}
 
+			public sealed class ClosedSelfWrapper<T> : INativeObject, ICreatableNativeObject<ClosedSelfWrapper<int>> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static ClosedSelfWrapper<int> ICreatableNativeObject<ClosedSelfWrapper<int>>.Create (NativeHandle handle, bool owns) => new ClosedSelfWrapper<int> ();
+			}
+
 			public class Receiver : NSObject {
 				[Export ("scalar:inherited:")]
 				public void Scalar (Wrapper value, InheritedWrapper inherited) { }
 				[Export ("generic:")]
 				public void Generic (GenericWrapper<int> value) { }
+				[Export ("closed:reference:output:")]
+				public void Closed (ClosedSelfWrapper<int> value, ref ClosedSelfWrapper<int> reference, out ClosedSelfWrapper<int> output) { output = value; }
 				[Export ("reference:inherited:")]
 				public void Reference (ref Wrapper value, ref InheritedWrapper inherited) { }
 				[Export ("output:inherited:")]
@@ -58,6 +65,14 @@ public class ManagedRegistrarStepTests : BaseClass {
 		var generic = callbacks.Single (v => v.Target.Name == "Generic").Trampoline;
 		Assert.That (generic.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName).Any (v => v.Contains ("GenericWrapper`1<System.Int32>")),
 			Is.True, "Closed generic exported parameter keeps concrete factory type arguments");
+		var closed = callbacks.Single (v => v.Target.Name == "Closed").Trampoline;
+		Assert.That (closed.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName),
+			Does.Contain ("ClosedSelfWrapper`1<System.Int32>"), "Specialized self factory call");
+		var refFactoryCalls = closed.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => v.Operand).OfType<GenericInstanceMethod> ()
+			.Where (v => v.Name == "ICreatableNativeObject_native_to_managed").ToArray ();
+		Assert.That (refFactoryCalls, Has.Length.EqualTo (1), "Ref uses constrained source-factory conversion; out needs no input conversion");
+		Assert.That (refFactoryCalls.Select (v => v.GenericArguments.Single ().FullName),
+			Is.All.EqualTo ("ClosedSelfWrapper`1<System.Int32>"), "Ref/out factory arguments stay closed");
 	}
 
 	[TestCase (false, false)]

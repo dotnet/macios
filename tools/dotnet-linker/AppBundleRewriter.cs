@@ -926,6 +926,13 @@ namespace Xamarin.Linker {
 			}
 		}
 
+		public MethodReference RegistrarHelper_ICreatableNativeObject_native_to_managed {
+			get {
+				return GetMethodReference (PlatformAssembly, ObjCRuntime_RegistrarHelper, "ICreatableNativeObject_native_to_managed", (v) =>
+						v.IsStatic && v.Parameters.Count == 3 && v.GenericParameters.Count == 1);
+			}
+		}
+
 		public MethodReference RegistrarHelper_INativeObject_native_to_managed {
 			get {
 				return GetMethodReference (PlatformAssembly, ObjCRuntime_RegistrarHelper, "INativeObject_native_to_managed", (v) =>
@@ -2137,11 +2144,15 @@ namespace Xamarin.Linker {
 						&& method.Parameters [1].ParameterType.Is (ns2, cls2));
 		}
 
-		internal static MethodDefinition? FindINativeObjectFactory (TypeDefinition type)
+		internal static MethodDefinition? FindINativeObjectFactory (TypeReference type)
 		{
-			if (type.IsValueType)
+			var requestedDefinition = type.Resolve ();
+			if (requestedDefinition.IsValueType)
 				return null;
 
+			var requestedSelf = type is not GenericInstanceType && requestedDefinition.HasGenericParameters
+				? requestedDefinition.CreateGenericInstanceType (requestedDefinition.GenericParameters.ToArray ())
+				: type;
 			for (TypeReference? current = type; current is not null;) {
 				var definition = current.Resolve ();
 				foreach (var implementation in definition.Interfaces) {
@@ -2153,13 +2164,8 @@ namespace Xamarin.Linker {
 							continue;
 
 						var self = iface.GenericArguments [0];
-						if (self.Resolve () != type)
+						if (self.Resolve () != requestedDefinition || self.FullName != requestedSelf.FullName)
 							continue;
-						if (type.HasGenericParameters) {
-							if (self is not GenericInstanceType genericSelf
-								|| !genericSelf.GenericArguments.SequenceEqual (type.GenericParameters))
-								continue;
-						}
 
 						for (TypeReference? declaringType = current; declaringType is not null;) {
 							var declaringDefinition = declaringType.Resolve ();

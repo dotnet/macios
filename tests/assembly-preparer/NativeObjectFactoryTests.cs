@@ -439,6 +439,19 @@ public class NativeObjectFactoryTests {
 	}
 
 	[Test]
+	public void MatchesFactoryForRequestedClosedSelfType ()
+	{
+		using var module = CreateModule ();
+		var type = AddType (module, "Test", "Wrapper`1");
+		type.GenericParameters.Add (new GenericParameter ("T", type));
+		var closedSelf = type.CreateGenericInstanceType (module.TypeSystem.Int32);
+		var factory = AddFactory (type, closedSelf, AddInterface (type, closedSelf), true);
+
+		Assert.That (AppBundleRewriter.FindINativeObjectFactory (closedSelf), Is.SameAs (factory), "Closed self contract");
+		Assert.That (AppBundleRewriter.FindINativeObjectFactory (type.CreateGenericInstanceType (module.TypeSystem.String)), Is.Null, "Different instantiation");
+	}
+
+	[Test]
 	public void DoesNotMatchFactoryForOtherType ()
 	{
 		using var module = CreateModule ();

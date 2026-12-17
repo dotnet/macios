@@ -214,6 +214,24 @@ public class NativeObjectFactoryTests {
 	}
 
 	[Theory]
+	[InlineData (false)]
+	[InlineData (true)]
+	public void SourceInheritedBaseFactoryKeepsNativeObjectFallback (bool array)
+	{
+		var source = CreateCompilation ("SourceWrapper", wrapperSource,
+			EmitReference (CreateCompilation ("FactoryRuntime", factorySource)));
+		ITypeSymbol symbol = source.GetTypeByMetadataName ("ThirdParty.Inherited")!;
+		if (array)
+			symbol = source.CreateArrayTypeSymbol (symbol);
+		var type = new TypeInfo (symbol);
+		Assert.False (array ? type.ArrayElementIsCreatableNativeObject : type.IsCreatableNativeObject);
+		Assert.True (array ? type.ArrayElementIsINativeObject : type.IsINativeObject);
+		var conversion = ConvertToManaged (new ReturnInfo { Type = type }, IdentifierName ("ptr"));
+		Assert.Contains (array ? "ArrayFromHandle<global::ThirdParty.Inherited>" : "GetINativeObject<global::ThirdParty.Inherited>", Text (conversion!));
+		Assert.DoesNotContain ("GetCreatableNativeObject", Text (conversion!));
+	}
+
+	[Theory]
 	[InlineData (false, false)]
 	[InlineData (false, true)]
 	[InlineData (true, false)]

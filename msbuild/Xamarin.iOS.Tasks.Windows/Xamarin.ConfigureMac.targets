@@ -2,14 +2,14 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<PropertyGroup>
 		<_ConfigureMacTaskFramework Condition="'$(_UseDesktopTaskAssemblies)' == 'true'">netstandard2.0</_ConfigureMacTaskFramework>
-		<_ConfigureMacTaskFramework Condition="'$(_UseDesktopTaskAssemblies)' != 'true'">net12.0</_ConfigureMacTaskFramework>
+		<_ConfigureMacTaskFramework Condition="'$(_UseDesktopTaskAssemblies)' != 'true'">net11.0</_ConfigureMacTaskFramework>
 	</PropertyGroup>
 
 	<PropertyGroup>
 		<!-- 'dotnet run' with ServerAddress set runs the app on the remote Mac through a local proxy (see _ComputeRemoteRunArguments). -->
 		<_UseRemoteRun Condition="'$(_UseRemoteRun)' == '' And '$(ServerAddress)' != '' And '$(SdkIsMobile)' == 'true'">true</_UseRemoteRun>
 		<_ComputeRemoteRunArgumentsDependsOn Condition="'$(_UseRemoteRun)' == 'true'">_ComputeRemoteRunMacBuildPath;_GenerateBundleName;_ComputeRemoteRunArguments</_ComputeRemoteRunArgumentsDependsOn>
-		<_RemoteRunProxyPath>$(MSBuildThisFileDirectory)ConfigureMac/net12.0/Xamarin.Messaging.Remote.Run.dll</_RemoteRunProxyPath>
+		<_RemoteRunProxyPath>$(MSBuildThisFileDirectory)ConfigureMac/net11.0/Xamarin.Messaging.Remote.Run.dll</_RemoteRunProxyPath>
 	</PropertyGroup>
 
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Messaging.GenerateBuildSessionId" AssemblyFile="$(_TaskAssemblyName)" />

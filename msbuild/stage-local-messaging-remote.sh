@@ -59,7 +59,7 @@ if [[ ! "$PACKAGE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)
 	echo "The package '$PACKAGE' must have a normalized three-part version without build metadata: '$PACKAGE_VERSION'." >&2
 	exit 1
 fi
-for TASK_FRAMEWORK in net12.0 netstandard2.0; do
+for TASK_FRAMEWORK in net11.0 netstandard2.0; do
 	if ! unzip -Z1 "$PACKAGE" | grep -Fxq "tools/$TASK_FRAMEWORK/Xamarin.Messaging.Remote.Tasks.dll"; then
 		echo "The package '$PACKAGE' does not contain tools/$TASK_FRAMEWORK/Xamarin.Messaging.Remote.Tasks.dll." >&2
 		exit 1

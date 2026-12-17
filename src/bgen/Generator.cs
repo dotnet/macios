@@ -3810,7 +3810,8 @@ public partial class Generator : IMemberGatherer {
 								   mi.Name == "Constructor" ? is_direct_binding_value : null, // We only need to print the is_direct_binding value in constructors
 											   () => { GenerateNewStyleInvoke (false, mi, minfo, sel, argsArray, needs_temp, category_type); return null; },
 											   () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type); return null; },
-											   CanUseUnifiedMessageSend (mi) ? () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type, unified: true); return null; } : null
+											   CanUseUnifiedMessageSend (mi) ? () => { GenerateNewStyleInvoke (true, mi, minfo, sel, argsArray, needs_temp, category_type, unified: true); return null; }
+				: null
 								  );
 
 				if (null_handle) {

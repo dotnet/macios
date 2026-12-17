@@ -46,7 +46,7 @@ namespace Xamarin.MacDev.Tasks {
 					cached = JsonSerializer.Deserialize<Dictionary<string, CacheEntry>> (File.ReadAllText (cacheFile))
 						?? throw new JsonException (MSBStrings.E7193);
 				} catch (JsonException e) {
-					Log.LogWarning (MSBStrings.W7194, CacheFile, e.Message);
+					Log.LogWarning (7194, null, MSBStrings.W7194, CacheFile, e.Message); // Ignoring invalid R2R input hash cache '{0}': {1}
 					cacheNeedsWriting = true;
 				}
 			}
@@ -56,13 +56,13 @@ namespace Xamarin.MacDev.Tasks {
 			foreach (var file in Files) {
 				var info = new FileInfo (file.GetMetadata ("FullPath"));
 				if (!info.Exists) {
-					Log.LogError (MSBStrings.E7195, file.ItemSpec);
+					Log.LogError (7195, null, MSBStrings.E7195, file.ItemSpec); // R2R input file '{0}' does not exist.
 					return false;
 				}
 
 				if (cached.TryGetValue (info.FullName, out var entry)) {
 					if (entry is null) {
-						Log.LogWarning (MSBStrings.W7196, info.FullName, CacheFile);
+						Log.LogWarning (7196, null, MSBStrings.W7196, info.FullName, CacheFile); // Ignoring invalid R2R input hash for '{0}' in cache '{1}'.
 					} else if (entry.Length == info.Length && entry.LastWriteTimeUtcTicks == info.LastWriteTimeUtc.Ticks) {
 						if (IsValidHash (entry.Hash)) {
 							file.SetMetadata ("FileHash", entry.Hash);
@@ -70,7 +70,7 @@ namespace Xamarin.MacDev.Tasks {
 							current [info.FullName] = entry;
 							continue;
 						}
-						Log.LogWarning (MSBStrings.W7196, info.FullName, CacheFile);
+						Log.LogWarning (7196, null, MSBStrings.W7196, info.FullName, CacheFile); // Ignoring invalid R2R input hash for '{0}' in cache '{1}'.
 					}
 				}
 				filesToHash.Add ((file, info));

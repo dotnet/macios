@@ -78,7 +78,13 @@ steps:
         }
 
         $gihubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $Env:GITHUB_TOKEN -Hash $Env:COMMENT_HASH -Debug
-        $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
+        $commentError = $null
+        try {
+          $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
+        } catch {
+          $commentError = $_
+          Write-Warning "Could not post the test results comment: $_"
+        }
 
         if ($Env:IS_PR -eq "True" -and $gihubComments.IsPR()) {
           $commitOid = $parallelResults.GetTestCommitOid()
@@ -112,6 +118,9 @@ steps:
             } catch {
               Write-Warning "Could not publish HTML report artifact ${reportName}: $_"
             }
+          }
+          if ($commentError) {
+            throw $commentError
           }
         }
       } catch {

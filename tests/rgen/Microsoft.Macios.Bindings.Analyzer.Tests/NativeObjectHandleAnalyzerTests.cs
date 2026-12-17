@@ -96,6 +96,33 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
+			// Handle accessed in a switch statement directly inside an unsafe block, and every path through the access returns
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					bool NativePredicate (NativeHandle handle) => true;
+
+					int Method (NSUuid foo, int mode)
+					{
+						unsafe {
+							switch (mode) {
+							case 0 when NativePredicate (foo.Handle):
+								return 1;
+							case 0:
+								return 2;
+							}
+						}
+						GC.KeepAlive (foo);
+						return 0;
+					}
+				}
+				"""];
+
 			// Handle accessed inside an unsafe block, and the variable is assigned before it's read after the block
 			yield return [
 				"""

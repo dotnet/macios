@@ -2090,7 +2090,7 @@ namespace Test {
 			Assert.That (bgen.Output.ToString (), Does.Not.Contain ("warning CS8602"), "Non-nullable getters");
 			Assert.That (bgen.Output.ToString (), Does.Not.Contain ("warning CS8625"), "Nullable setters");
 			var type = bgen.ApiAssembly.MainModule.GetType ("AllowNullProperties.Properties");
-			foreach (var name in new [] { "Object", "Text", "Objects", "Strings", "Callback", "WrappedObject" }) {
+			foreach (var name in new [] { "Object", "Text", "Objects", "Strings", "Callback", "WrappedObject", "Items" }) {
 				var property = type.Properties.Single (v => v.Name == name);
 				Assert.That (property.SetMethod.Parameters [0].CustomAttributes.Any (v => v.AttributeType.FullName == "System.Diagnostics.CodeAnalysis.AllowNullAttribute"), Is.True, $"{name}: AllowNull");
 				Asserts.DoesNotThrowExceptions (property.SetMethod, $"{name}: setter accepts null");
@@ -2102,6 +2102,7 @@ namespace Test {
 			Assert.That (contents, Does.Contain ("CreateNullableBlock (value)"), "Nullable delegate marshaling");
 			Assert.That (contents, Does.Contain ("value is null ? null : NSArray.FromNSObjects (value)"), "Nullable object array marshaling");
 			Assert.That (contents, Does.Contain ("NSArray.FromNullableStrings (value)"), "Nullable string array marshaling");
+			Assert.That (contents, Does.Contain ("WeakItems = value is null ? null : NSArray.FromNSObjects (value);"), "Wrapped array preserves null");
 			bgen.AssertApiCallsMethod (type.Methods.Single (v => v.Name == "set_Object"), "GetHandle", "AllowNull setter accepts a null object");
 			bgen.AssertApiCallsMethod (type.Methods.Single (v => v.Name == "set_RequiredObject"), "GetNonNullHandle", "Non-nullable setter unchanged");
 

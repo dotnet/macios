@@ -70,6 +70,7 @@ namespace AllowNullProperties {
 			properties.Strings = null;
 			properties.Callback = null;
 			properties.WrappedObject = null;
+			properties.Items = null;
 			protocol.Object = null;
 			protocol.OptionalObject = null;
 			implementation.Object = null;
@@ -80,6 +81,7 @@ namespace AllowNullProperties {
 			properties.Strings.ToString ();
 			properties.Callback ();
 			properties.WrappedObject.ToString ();
+			properties.Items.ToString ();
 			protocol.Object.ToString ();
 			protocol.OptionalObject.ToString ();
 			implementation.Object.ToString ();

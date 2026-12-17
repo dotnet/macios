@@ -34,6 +34,14 @@ namespace AllowNullProperties {
 		[AllowNull]
 		NSObject WrappedObject { get; set; }
 
+		[Export ("weakItems")]
+		[NullAllowed]
+		NSArray WeakItems { get; set; }
+
+		[Wrap ("WeakItems")]
+		[AllowNull]
+		NSObject [] Items { get; set; }
+
 		[Export ("nullableObject")]
 		[NullAllowed]
 		NSObject NullableObject { get; set; }

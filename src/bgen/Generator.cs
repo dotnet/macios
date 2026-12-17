@@ -4230,7 +4230,7 @@ public partial class Generator : IMemberGatherer {
 					print ("{0} = value.GetDictionary ()!;", wrap);
 				else {
 					if (TypeManager.IsArrayOfWrappedType (pi.PropertyType))
-						print ("{0} = NSArray.FromNSObjects (value);", wrap);
+						print ("{0} = {1}NSArray.FromNSObjects (value);", wrap, AttributeManager.AllowsNull (pi) ? "value is null ? null : " : "");
 					else
 						print ("{0} = {1}value;", wrap, is_protocol_wrapper ? "r" : "");
 				}

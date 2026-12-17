@@ -299,7 +299,7 @@
 		</CreateAppBundleDependsOn>
 	</PropertyGroup>
 
-	<!-- Keep native outputs out of IncrementalClean's managed output list. Native targets
+	<!-- Keep late native outputs out of IncrementalClean's managed output list. Native targets
 	     may skip work without returning every output, and signing must be the last bundle change. -->
 	<PropertyGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
 		<_BuildAppleApplicationDependsOn>$(BuildDependsOn)</_BuildAppleApplicationDependsOn>
@@ -309,6 +309,12 @@
 	<Target Name="_BuildAppleApplication" DependsOnTargets="$(_BuildAppleApplicationDependsOn)">
 		<CallTarget Targets="_RecordAppleFileWrites" />
 		<OnError ExecuteTargets="_RecordAppleFileWrites" />
+	</Target>
+
+	<Target Name="_RecordProjectAssetsCacheFile" AfterTargets="ResolvePackageAssets">
+		<ItemGroup>
+			<FileWrites Include="$(ProjectAssetsCacheFile)" />
+		</ItemGroup>
 	</Target>
 
 	<PropertyGroup>
@@ -448,6 +454,7 @@
 			<_RidSpecificSymbolsListPath Include="@(_RuntimeIdentifiersAsItems -> '%(RidSpecificSymbolsListPath)')" />
 			<!-- Create an item group with all the rid-specific user frameworks without debug symbols -->
 			<_RidSpecificUserFrameworksWithoutDebugSymbolsPath Include="@(_RuntimeIdentifiersAsItems -> '%(RidSpecificUserFrameworksWithoutDebugSymbolsPath)')" />
+			<FileWrites Include="@(_RidSpecificCodesignItemsPath);@(_RidSpecificSymbolsListPath);@(_RidSpecificUserFrameworksWithoutDebugSymbolsPath)" />
 		</ItemGroup>
 
 		<!-- Show an error if we're mixing simulator + device RIDs in a single build -->
@@ -502,7 +509,7 @@
 			<_AssemblyPublishDirectories>
 				<SpecificSubDirectory>.xamarin/%(RuntimeIdentifier)</SpecificSubDirectory>
 			</_AssemblyPublishDirectories>
-			<_AssemblyPublishInputs Include="@(_AssemblyPublishDirectories -> '%(Identity)/**')" />
+			<_AssemblyPublishInputs Include="%(_AssemblyPublishDirectories.Identity)/**" />
 		</ItemGroup>
 
 		<!-- We need to these files, so that they don't confuse incremental builds. They're only meant to convey information from an outer universal build to inner rid-specific builds, not between different outer builds. -->
@@ -2078,6 +2085,7 @@
 		<WriteLinesToFile File="$(_MtouchSymbolsList)" Lines="@(_ProcessedReferenceNativeSymbol)" Overwrite="true" />
 
 		<ItemGroup>
+			<FileWrites Include="@(_LinkNativeExecutableOutputs)" />
 			<_AllLinkerFlags Include="@(_AssemblyLinkerFlags);@(_MainLinkerFlags);@(_CustomLinkFlags)" />
 			<_AllLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' != 'true'" Include="@(_ProcessedReferenceNativeSymbol->'-u%(Identity)')" />
 
@@ -2252,6 +2260,9 @@
 			File="$(_MtouchSymbolsList)"
 			Lines="@(_AllExecutableSymbols->DistinctWithCase())"
 			Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_MtouchSymbolsList)" />
+		</ItemGroup>
 	</Target>
 
 	<!-- When we're building a universal app, we need to collect the list of user frameworks we need to run dsymutil on -->

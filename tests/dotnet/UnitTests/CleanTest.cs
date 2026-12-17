@@ -25,11 +25,14 @@ namespace Xamarin.Tests {
 						<FileWrites Include="$(OutputPath)late-clean.cache" />
 					</ItemGroup>
 				</Target>
-				<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'$(CheckCleanHooks)' == 'true'">
-					<Error Condition="!Exists('$(OutputPath)late-clean.cache')" Text="Cleanup ran before BeforeClean." />
+				<ItemGroup>
+					<CleanHookFile Include="$(CleanHookFiles)" />
+				</ItemGroup>
+				<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'$(CleanHookFiles)' != ''">
+					<Error Condition="!Exists('%(CleanHookFile.Identity)')" Text="Cleanup ran before BeforeClean: %(CleanHookFile.Identity)." />
 				</Target>
-				<Target Name="CheckAfterClean" AfterTargets="AfterClean" Condition="'$(CheckCleanHooks)' == 'true'">
-					<Error Condition="Exists('$(OutputPath)late-clean.cache')" Text="AfterClean ran before cleanup finished." />
+				<Target Name="CheckAfterClean" AfterTargets="AfterClean" Condition="'$(CleanHookFiles)' != ''">
+					<Error Condition="Exists('%(CleanHookFile.Identity)')" Text="AfterClean ran before cleanup finished: %(CleanHookFile.Identity)." />
 				</Target>
 				<Target Name="FailNativeBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailNativeBuild)' == 'true'">
 					<Error Text="Intentional native build failure." />
@@ -37,7 +40,9 @@ namespace Xamarin.Tests {
 				</Project>
 				""") + "\n");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = "Debug";
 			properties ["EnableCodeSigning"] = "false";
+			properties ["NoNFloatUsing"] = "true";
 			if (platform == ApplePlatform.MacOSX) {
 				properties ["CreatePackage"] = "true";
 				properties ["EnablePackageSigning"] = "false";
@@ -91,9 +96,14 @@ namespace Xamarin.Tests {
 				File.WriteAllText (file, "Preserve other configurations and target frameworks.\n");
 			}
 
-			properties ["CheckCleanHooks"] = "true";
+			var cleanHookFiles = new List<string> { lateCleanFile };
+			if (runtimeIdentifiers.Contains (';')) {
+				foreach (var runtimeIdentifier in runtimeIdentifiers.Split (';'))
+					cleanHookFiles.Add (Path.Combine (binDirectory, runtimeIdentifier, "late-clean.cache"));
+			}
+			properties ["CleanHookFiles"] = string.Join (";", cleanHookFiles);
 			DotNet.Execute ("clean", projectPath, properties);
-			properties.Remove ("CheckCleanHooks");
+			properties.Remove ("CleanHookFiles");
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
 			foreach (var file in preservedFiles)

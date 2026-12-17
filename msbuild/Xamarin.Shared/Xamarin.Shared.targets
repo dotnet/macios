@@ -293,7 +293,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<PropertyGroup>
 		<_CleanAppleBuildDependsOn>
 			CoreClean;
-			_CleanAppleFileWrites;
+			_ReadAppleFileWrites;
 			_CleanAppBundle;
 			_CleanBindingResourcePackage;
 			_CleanDebugSymbols;
@@ -301,6 +301,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_CleanIntermediateToolOutput;
 			_CleanITunesArtwork;
 			_CleanXcodeProjects;
+			_CleanAppleFileWrites;
 		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
 
@@ -309,6 +310,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!-- Preserve the union across builds: skipped native targets and ordinary builds after
 	     Publish need not return their previous outputs. Only Clean consumes this list. -->
 	<Target Name="_RecordAppleFileWrites">
+		<ItemGroup>
+			<FileWrites Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+		</ItemGroup>
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
 			<Output TaskParameter="Lines" ItemName="_ApplePriorFileWrites" />
 		</ReadLinesFromFile>
@@ -326,10 +330,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			WriteOnlyWhenDifferent="true" />
 	</Target>
 
-	<Target Name="_CleanAppleFileWrites">
+	<Target Name="_ReadAppleFileWrites">
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
 			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
 		</ReadLinesFromFile>
+	</Target>
+
+	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
+		<ConvertToAbsolutePath Paths="@(FileWrites)">
+			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
+		</ConvertToAbsolutePath>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />
 		</FindUnderPath>
@@ -790,6 +800,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			ValidateSceneManifest="$(ValidateSceneManifest)"
 			>
 		</CompileAppManifest>
+		<ItemGroup>
+			<FileWrites Include="$(_TemporaryAppManifest)" />
+		</ItemGroup>
 	</Target>
 
 	<PropertyGroup>
@@ -3777,6 +3790,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetArchitectures="$(TargetArchitectures)"
 		>
 			<Output TaskParameter="CompiledProductDefinition" PropertyName="_CompiledProductDefinition" />
+			<Output TaskParameter="CompiledProductDefinition" ItemName="FileWrites" />
 		</CompileProductDefinition>
 	</Target>
 

@@ -16,63 +16,60 @@ namespace AudioToolbox {
 
 	// untyped enum (used as an OSStatus in the API) -> MusicPlayer.h
 	/// <summary>An enumeration whose values describe the status of a <see cref="AudioToolbox.MusicPlayer" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicPlayerStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation does not support the sequence's time base.</summary>
 		InvalidSequenceType = -10846,
-		/// <summary>To be added.</summary>
+		/// <summary>The track index is out of range.</summary>
 		TrackIndexError = -10859,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested track was not found in the sequence.</summary>
 		TrackNotFound = -10858,
-		/// <summary>To be added.</summary>
+		/// <summary>The event iterator has reached the end of the track.</summary>
 		EndOfTrack = -10857,
-		/// <summary>To be added.</summary>
+		/// <summary>The event iterator has reached the start of the track.</summary>
 		StartOfTrack = -10856,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified playback destination is invalid for the track.</summary>
 		IllegalTrackDestination = -10855,
-		/// <summary>To be added.</summary>
+		/// <summary>No music sequence is assigned to the player.</summary>
 		NoSequence = -10854,
-		/// <summary>To be added.</summary>
+		/// <summary>The event type is invalid for the operation.</summary>
 		InvalidEventType = -10853,
-		/// <summary>To be added.</summary>
+		/// <summary>The player's current state does not allow the operation.</summary>
 		InvalidPlayerState = -10852,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation cannot be performed in the current context.</summary>
 		CannotDoInCurrentContext = -10863,
-		/// <summary>To be added.</summary>
+		/// <summary>No playback destination is assigned to the track.</summary>
 		NoTrackDestination = -66720,
 	}
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration whose values describe various music event types.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicEventType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No event.</summary>
 		Null,
-		/// <summary>To be added.</summary>
+		/// <summary>A non-MIDI note with a variable number of arguments.</summary>
 		ExtendedNote = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A tempo change expressed in beats per minute.</summary>
 		ExtendedTempo = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An event containing application-defined data.</summary>
 		User = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A Standard MIDI File meta-event.</summary>
 		Meta = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI note-on event with a duration that determines when the note ends.</summary>
 		MidiNoteMessage = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A MIDI channel message other than note-on or note-off.</summary>
 		MidiChannelMessage = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Raw MIDI system-exclusive data.</summary>
 		MidiRawData = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>An event specifying a value for an audio unit parameter.</summary>
 		Parameter = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>An event containing an audio unit's user preset dictionary.</summary>
 		AUPreset = 10,
 	}
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration that specifies the <c>loadFlags</c> values in the <see cref="AudioToolbox.MusicSequence.LoadData(Foundation.NSData,AudioToolbox.MusicSequenceFileTypeID,AudioToolbox.MusicSequenceLoadFlags)" /> and <see cref="AudioToolbox.MusicSequence.LoadFile(Foundation.NSUrl,AudioToolbox.MusicSequenceFileTypeID,AudioToolbox.MusicSequenceLoadFlags)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum MusicSequenceLoadFlags {
 		/// <summary>Indicates that the input tracks will be preserved in the output.</summary>
@@ -83,7 +80,6 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration that specifies the type of a music sequence file.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicSequenceFileTypeID : uint {
 		/// <summary>Indicates that the type is not specified.</summary>
 		Any = 0,
@@ -95,7 +91,6 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>Can be used to specify that an existing file should be erased when creating a new file. Used with the <see cref="AudioToolbox.MusicSequence.CreateFile(Foundation.NSUrl,AudioToolbox.MusicSequenceFileTypeID,AudioToolbox.MusicSequenceFileFlags,System.UInt16)" /> method.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum MusicSequenceFileFlags {
 		/// <summary>Indicates that the existing file should not be erased.</summary>

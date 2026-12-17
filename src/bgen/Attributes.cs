@@ -69,7 +69,7 @@ public sealed class PointerAsStructAttribute : Attribute {
 ///   <para>Specify exactly one of <see cref="LengthFromParameter" />, <see cref="LengthFromMember" />, or <see cref="Length" /> to determine the number of elements the native method may access.</para>
 ///   <para>The generated wrapper pins the array for the synchronous call and checks that the specified length is nonnegative and does not exceed the array length. A prefix of the array is permitted. Native writes are visible in the managed array, and native code must not retain the pointer after returning.</para>
 ///   <para>Empty arrays are passed as null pointers. An array marked with <see cref="NullAllowedAttribute" /> may be null only when the specified length is zero.</para>
-///   <para>This attribute supports outgoing methods and constructors, not protocols, models, callbacks, property accessors, asynchronous methods, or overridable methods. The element type must be a non-generic struct with sequential or explicit layout and blittable fields.</para>
+///   <para>This attribute supports outgoing methods and constructors, not protocols, models, synthetic types, callbacks, property accessors, asynchronous methods, or overridable methods. The element type must be a non-generic struct with sequential or explicit layout and blittable fields.</para>
 /// </remarks>
 [AttributeUsage (AttributeTargets.Parameter)]
 public sealed class PointerAsArrayAttribute : Attribute {

@@ -122,6 +122,7 @@ namespace GeneratorTests {
 		[TestCase ("[Protocol]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "protocols")]
 		[TestCase ("[Model]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "models")]
 		[TestCase ("[Model, Synthetic]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "models")]
+		[TestCase ("[Synthetic]", "", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "synthetic types")]
 		[TestCase ("", "[Abstract]", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "non-overridable")]
 		[TestCase ("", "[Override]", "void Method ([PointerAsArray (Length = 1)] CGPoint [] value);", "non-overridable")]
 		[TestCase ("", "[Static]", "void Method ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]

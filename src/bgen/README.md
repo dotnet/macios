@@ -42,7 +42,7 @@ buffer, such as `NSBezierPath`'s associated points, can instead use `Length = 3`
 This attribute is for synchronous outgoing Objective-C methods and constructors:
 array methods are generated as non-virtual methods. They retain `[Export]`
 selector metadata without supporting managed callback overrides.
-Protocols, models, delegates, property accessors, abstract/override methods and
+Protocols, models, synthetic types, delegates, property accessors, abstract/override methods and
 `[Async]` methods are diagnosed rather than given incorrect callback marshalling.
 Use raw pointers and manual marshalling for those cases.
 

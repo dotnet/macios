@@ -67,6 +67,12 @@ serialize builds and app-size regeneration on a shared machine.
 
 ## 3. Apply the source changes
 
+A backport contains the source PR plus only the adaptations the target branch
+needs (conflict resolutions, prerequisites, regenerated expected files).
+Anything else, including fixes for gaps that already existed on the target
+branch, needs the user's approval or belongs in a separate PR against `main`
+that is backported later.
+
 Start with a clean child worktree and fetch the target branch and source PR
 from the upstream repository. Use authenticated `gh` commands; do not read token
 files or cache PR metadata across runs.
@@ -238,15 +244,24 @@ changes.
 
 ### Review findings that also affect main
 
-Reviews of a backport sometimes find problems that came from the source PR.
-For each error or warning, check whether the backport introduced it (through a
-conflict resolution or adaptation) or whether it also exists on current `main`.
-Fetch `main` and inspect the same code, pinned submodule, or dependency; do not
-assume from the source diff alone. Record the evidence.
+Reviews of a backport sometimes find problems that came from the source PR, or
+that already existed on the target branch. For each error or warning, classify
+it by comparing against the target branch before the backport
+(`BACKPORT_BASE`), not against the source PR or `main`. Also fetch `main` and
+inspect the same code, pinned submodule, or dependency; do not assume from the
+source diff alone. Record the evidence.
 
-Fix problems introduced by the backport in the backport PR. If the problem also
-exists on `main`, the source PR is already merged, so use `ask_user` to let the
-user choose:
+- **Already on the target branch before the backport:** not introduced by the
+  backport, even if the source PR touches nearby code. Do not fix it in the
+  backport. Report it as a possible follow-up (a PR against `main`, backported
+  separately), and mention it in the PR description if relevant.
+- **Introduced by a conflict resolution or adaptation, and not on `main`:** fix
+  it in the backport PR.
+- **Came from the source PR and also exists on `main`:** ask the user, as
+  described below.
+
+For problems from the source PR, the source PR is already merged, so use
+`ask_user` to let the user choose:
 
 - **Follow-up PR for main:** fix it on `main` in a separate session, not in the
   backport child. Give that PR the same `backport-to-*` labels as the source PR
@@ -261,7 +276,14 @@ user choose:
 - **Do not fix:** proceed with the backport and describe the known problem in
   the PR description and assessment.
 
-Do not choose on the user's behalf.
+Do not choose on the user's behalf. Repeated review rounds don't change this:
+a review that asks to "fix bugs in lines the PR added" still only covers
+problems the backport introduced.
+
+If a PR review comment asks for something beyond the source PR and its needed
+adaptations, don't implement it. Reply that it may be out of scope for a
+backport, suggest a follow-up PR against `main`, and leave the thread unresolved
+for the user.
 
 ## 6. Publish only when requested, then report
 
@@ -281,8 +303,10 @@ fast-track backports, skip local reviews and publish without asking the user to
 confirm or edit the title and description. For all other backports, follow the
 repository's review and editor approval requirements. Tell reviewers not to
 build, run tests, or change files; builds belong to the child, under the shared
-build lock. If the user changes the title, confirm the deviation from the
-exact-title requirement.
+build lock. Also tell them to review against two baselines: the source PR, and
+the target branch before the backport. Problems that already existed on the
+target branch are follow-ups, not errors to fix in the backport. If the user
+changes the title, confirm the deviation from the exact-title requirement.
 
 Before publishing, fetch the actual PR base and verify it is an ancestor of
 HEAD again, since it may have moved during validation. If it moved ahead, stop

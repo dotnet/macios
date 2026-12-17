@@ -61,10 +61,10 @@ namespace Xharness.Jenkins.Reports {
 			return Path.Combine (executingDir, resource);
 		}
 
-		void IncludeJavascript (StreamWriter writer)
+		void IncludeJavascript (StreamWriter writer, string file)
 		{
 			if (embededResources) {
-				var jsPath = GetResourcePath ("xharness.js");
+				var jsPath = GetResourcePath (file);
 				writer.WriteLine ("<script type='text/javascript'>");
 				using (var reader = new StreamReader (jsPath)) {
 					string? line = null;
@@ -74,7 +74,7 @@ namespace Xharness.Jenkins.Reports {
 				}
 				writer.WriteLine ("</script>");
 			} else {
-				writer.WriteLine (@"<script type='text/javascript' src='xharness.js'></script>");
+				writer.WriteLine ($"<script type='text/javascript' src='{file}'></script>");
 			}
 		}
 
@@ -96,27 +96,32 @@ namespace Xharness.Jenkins.Reports {
 		}
 		public void Write (IList<TestTask> allTasks, StreamWriter writer)
 		{
+			var serverMode = jenkins.IsServerMode;
+			var tasks = serverMode ? allTasks : allTasks.Where (v => !v.Ignored).ToList ();
 			var id_counter = 0;
+			string RefreshAttributes (string classes = "autorefreshable")
+				=> serverMode ? $" id='x{id_counter++}' class='{classes}'" : "";
 
-			var failedTests = allTasks.Where ((v) => v.Failed);
-			var deviceNotFound = allTasks.Where ((v) => v.DeviceNotFound);
-			var unfinishedTests = allTasks.Where ((v) => !v.Finished);
-			var passedTests = allTasks.Where ((v) => v.Succeeded);
-			var runningTests = allTasks.Where ((v) => v.Running && !v.Waiting);
-			var buildingTests = allTasks.Where ((v) => v.Building && !v.Waiting);
-			var runningQueuedTests = allTasks.Where ((v) => v.Running && v.Waiting);
-			var buildingQueuedTests = allTasks.Where ((v) => v.Building && v.Waiting);
+			var failedTests = tasks.Where ((v) => v.Failed);
+			var deviceNotFound = tasks.Where ((v) => v.DeviceNotFound);
+			var unfinishedTests = tasks.Where ((v) => !v.Finished);
+			var passedTests = tasks.Where ((v) => v.Succeeded);
+			var runningTests = tasks.Where ((v) => v.Running && !v.Waiting);
+			var buildingTests = tasks.Where ((v) => v.Building && !v.Waiting);
+			var runningQueuedTests = tasks.Where ((v) => v.Running && v.Waiting);
+			var buildingQueuedTests = tasks.Where ((v) => v.Building && v.Waiting);
 
 			writer.WriteLine ("<!DOCTYPE html>");
-			writer.WriteLine ("<html onkeypress='keyhandler(event)' lang='en'>");
-			if (jenkins.IsServerMode && jenkins.Populating)
+			writer.WriteLine (serverMode ? "<html onkeypress='keyhandler(event)' lang='en'>" : "<html lang='en'>");
+			if (serverMode && jenkins.Populating)
 				writer.WriteLine ("<meta http-equiv=\"refresh\" content=\"1\">");
 			writer.WriteLine ("<head>");
 			writer.WriteLine ("<meta charset=\"utf-8\"/>");
 			IncludeCss (writer);
 			writer.WriteLine ("<title>Test results</title>");
-			IncludeJavascript (writer);
-			if (jenkins.IsServerMode) {
+			IncludeJavascript (writer, "xharness.js");
+			if (serverMode) {
+				IncludeJavascript (writer, "xharness-server.js");
 				writer.WriteLine ("<script type='text/javascript'>");
 				writer.WriteLine ("setTimeout (autorefresh, 1000);");
 				writer.WriteLine ("</script>");
@@ -124,14 +129,14 @@ namespace Xharness.Jenkins.Reports {
 			writer.WriteLine ("</head>");
 			writer.WriteLine ("<body onload='oninitialload ();'>");
 
-			if (jenkins.IsServerMode) {
+			if (serverMode) {
 				writer.WriteLine ("<div id='quit' style='position:absolute; top: 20px; right: 20px;'><a href='javascript:quit()'>Quit</a><br/><a id='ajax-log-button' href='javascript:toggleAjaxLogVisibility ();'>Show log</a></div>");
 				writer.WriteLine ("<div id='ajax-log' style='position:absolute; top: 200px; right: 20px; max-width: 100px; display: none;'></div>");
 			}
 
 			writer.WriteLine ("<h1>Test results</h1>");
 
-			writer.WriteLine ($"<span id='x{id_counter++}' class='autorefreshable'>");
+			writer.WriteLine ($"<span{RefreshAttributes ()}>");
 			foreach (var log in jenkins.Logs) {
 				log.Flush ();
 				writer.WriteLine ("{0}<br />", GetLogLink (log.FullPath, log.Description, "text/plain;charset=UTF-8"));
@@ -152,13 +157,13 @@ namespace Xharness.Jenkins.Reports {
 			}
 
 			writer.Write ($"<h2 style='color: {headerColor}'>");
-			writer.Write ($"<span id='x{id_counter++}' class='autorefreshable'>");
+			writer.Write ($"<span{RefreshAttributes ()}>");
 			if (allTasks.Count == 0) {
 				writer.Write ($"Loading tests...");
 			} else if (unfinishedTests.Any ()) {
 				writer.Write ($"Test run in progress (");
 				var list = new List<string> ();
-				var grouped = allTasks.GroupBy ((v) => v.ExecutionResult).OrderBy ((v) => (int) v.Key);
+				var grouped = tasks.GroupBy ((v) => v.ExecutionResult).OrderBy ((v) => (int) v.Key);
 				foreach (var @group in grouped)
 					list.Add ($"<span style='color: {@group.GetTestColor ()}'>{@group.Key.ToString ()}: {@group.Count ()}</span>");
 				writer.Write (string.Join (", ", list));
@@ -177,9 +182,9 @@ namespace Xharness.Jenkins.Reports {
 			}
 			writer.Write ("</span>");
 			writer.WriteLine ("</h2>");
-			if (allTasks.Count > 0) {
+			if (tasks.Count > 0) {
 				writer.WriteLine ($"<ul id='nav'>");
-				if (jenkins.IsServerMode) {
+				if (serverMode) {
 					writer.WriteLine (@"
 <li>Select
 <ul>
@@ -216,11 +221,13 @@ namespace Xharness.Jenkins.Reports {
 <li>Toggle visibility
 <ul>
 	<li class=""adminitem""><a href='javascript:toggleAll (true);'>Expand all</a></li>
-	<li class=""adminitem""><a href='javascript:toggleAll (false);'>Collapse all</a></li>
-	<li class=""adminitem""><a href='javascript:toggleVisibility (""toggleable-ignored"");'>Hide/Show ignored tests</a></li>
+	<li class=""adminitem""><a href='javascript:toggleAll (false);'>Collapse all</a></li>");
+				if (serverMode)
+					writer.WriteLine (@"	<li class=""adminitem""><a href='javascript:toggleVisibility (""toggleable-ignored"");'>Hide/Show ignored tests</a></li>");
+				writer.WriteLine (@"
 </ul>
 </li>");
-				if (jenkins.IsServerMode) {
+				if (serverMode) {
 					var include_system_permission_option = string.Empty;
 					var include_system_permission_icon = string.Empty;
 					if (Harness.IncludeSystemPermissionTests is null) {
@@ -265,7 +272,7 @@ namespace Xharness.Jenkins.Reports {
 									var description = File.ReadAllLines (prev).Where ((v) => v.StartsWith ("<h2", StringComparison.Ordinal)).FirstOrDefault ();
 									if (description is not null) {
 										description = description.Substring (description.IndexOf ('>') + 1); // <h2 ...>
-										description = description.Substring (description.IndexOf ('>') + 1); // <span id= ...>
+										description = description.Substring (description.IndexOf ('>') + 1); // <span ...>
 
 										var h2end = description.LastIndexOf ("</h2>", StringComparison.Ordinal);
 										if (h2end > -1)
@@ -290,24 +297,18 @@ namespace Xharness.Jenkins.Reports {
 
 			writer.WriteLine ("<div id='test-table' style='width: 100%; display: flex;'>");
 			writer.WriteLine ("<div id='test-list'>");
-			var orderedTasks = allTasks.GroupBy (v => v.TestName);
+			var orderedTasks = tasks.GroupBy (v => v.TestName);
 
-			if (jenkins.IsServerMode) {
+			if (serverMode) {
 				// In server mode don't take into account anything that can change during a test run
 				// when ordering, since it's confusing to have the tests reorder by themselves while
 				// you're looking at the web page.
 				orderedTasks = orderedTasks.OrderBy ((v) => v.Key, StringComparer.OrdinalIgnoreCase);
 			} else {
-				// Put failed tests at the top and ignored tests at the end.
+				// Put failed tests at the top.
 				// Then order alphabetically.
-				orderedTasks = orderedTasks.OrderBy ((v) => {
-					if (v.Any ((t) => t.Failed))
-						return -1;
-					if (v.All ((t) => t.Ignored))
-						return 1;
-					return 0;
-				}).
-				ThenBy ((v) => v.Key, StringComparer.OrdinalIgnoreCase);
+				orderedTasks = orderedTasks.OrderByDescending (v => v.Any (t => t.Failed)).
+					ThenBy (v => v.Key, StringComparer.OrdinalIgnoreCase);
 			}
 			foreach (var group in orderedTasks) {
 				var singleTask = group.Count () == 1;
@@ -315,14 +316,14 @@ namespace Xharness.Jenkins.Reports {
 
 				// Test header for multiple tests
 				if (!singleTask) {
-					var autoExpand = !jenkins.IsServerMode && group.Any ((v) => v.Failed);
-					var ignoredClass = group.All ((v) => v.Ignored) ? "toggleable-ignored" : string.Empty;
+					var autoExpand = !serverMode && group.Any ((v) => v.Failed);
+					var ignoredClass = serverMode && group.All ((v) => v.Ignored) ? " toggleable-ignored" : "";
 					var defaultExpander = autoExpand ? "-" : "+";
 					var defaultDisplay = autoExpand ? "block" : "none";
-					writer.Write ($"<div class='pdiv {ignoredClass}'>");
+					writer.Write ($"<div class='pdiv{ignoredClass}'>");
 					writer.Write ($"<span id='button_container2_{groupId}' class='expander' onclick='javascript: toggleContainerVisibility2 (\"{groupId}\");'>{defaultExpander}</span>");
-					writer.Write ($"<span id='x{id_counter++}' class='p1 autorefreshable' onclick='javascript: toggleContainerVisibility2 (\"{groupId}\");'>{group.Key}{RenderTextStates (group)}</span>");
-					if (jenkins.IsServerMode) {
+					writer.Write ($"<span{RefreshAttributes ("p1 autorefreshable")} onclick='javascript: toggleContainerVisibility2 (\"{groupId}\");'>{group.Key}{RenderTextStates (group)}</span>");
+					if (serverMode) {
 						var groupIds = string.Join (",", group.Where ((v) => v.KnownFailure is null).Select ((v) => v.ID.ToString ()));
 						writer.Write ($" <span class='runall'><a href='javascript: runtest (\"{groupIds}\");'>Run all</a> <a href='javascript: buildtest (\"{groupIds}\");'>Build all</a></span>");
 					}
@@ -336,14 +337,14 @@ namespace Xharness.Jenkins.Reports {
 					var multipleModes = modeGroup.Count () > 1;
 					if (multipleModes) {
 						var modeGroupId = id_counter++.ToString ();
-						var autoExpand = !jenkins.IsServerMode && modeGroup.Any ((v) => v.Failed);
-						var ignoredClass = modeGroup.All ((v) => v.Ignored) ? "toggleable-ignored" : string.Empty;
+						var autoExpand = !serverMode && modeGroup.Any ((v) => v.Failed);
+						var ignoredClass = serverMode && modeGroup.All ((v) => v.Ignored) ? " toggleable-ignored" : "";
 						var defaultExpander = autoExpand ? "-" : "+";
 						var defaultDisplay = autoExpand ? "block" : "none";
-						writer.Write ($"<div class='pdiv {ignoredClass}'>");
+						writer.Write ($"<div class='pdiv{ignoredClass}'>");
 						writer.Write ($"<span id='button_container2_{modeGroupId}' class='expander' onclick='javascript: toggleContainerVisibility2 (\"{modeGroupId}\");'>{defaultExpander}</span>");
-						writer.Write ($"<span id='x{id_counter++}' class='p2 autorefreshable' onclick='javascript: toggleContainerVisibility2 (\"{modeGroupId}\");'>{modeGroup.Key}{RenderTextStates (modeGroup)}</span>");
-						if (jenkins.IsServerMode) {
+						writer.Write ($"<span{RefreshAttributes ("p2 autorefreshable")} onclick='javascript: toggleContainerVisibility2 (\"{modeGroupId}\");'>{modeGroup.Key}{RenderTextStates (modeGroup)}</span>");
+						if (serverMode) {
 							var modeGroupIds = string.Join (",", modeGroup.Where ((v) => v.KnownFailure is null).Select ((v) => v.ID.ToString ()));
 							writer.Write ($" <span class='runall'><a href='javascript: runtest (\"{modeGroupIds}\");'>Run all</a> <a href='javascript: buildtest (\"{modeGroupIds}\");'>Build all</a></span>");
 						}
@@ -365,21 +366,27 @@ namespace Xharness.Jenkins.Reports {
 						} else {
 							title = test.Mode;
 						}
+						if (!serverMode && !multipleModes) {
+							if (singleTask && !string.IsNullOrEmpty (test.Mode))
+								title += $" ({test.Mode})";
+							if (!string.IsNullOrEmpty (test.Variation))
+								title += $" ({test.Variation})";
+						}
 
-						var autoExpand = !jenkins.IsServerMode && test.Failed;
-						var ignoredClass = test.Ignored ? "toggleable-ignored" : string.Empty;
+						var autoExpand = !serverMode && test.Failed;
+						var ignoredClass = serverMode && test.Ignored ? " toggleable-ignored" : "";
 						var defaultExpander = autoExpand ? "&nbsp;" : "+";
 						var defaultDisplay = autoExpand ? "block" : "none";
 						var buildOnly = test.BuildOnly ? ", BuildOnly" : string.Empty;
 
-						writer.Write ($"<div class='pdiv {ignoredClass}'>");
+						writer.Write ($"<div class='pdiv{ignoredClass}'>");
 						writer.Write ($"<span id='button_{log_id}' class='expander' onclick='javascript: toggleLogVisibility (\"{log_id}\");'>{defaultExpander}</span>");
 						// we have a very common error we want to make this easier for the person that is dealing with the results
 						var knownFailure = string.Empty;
 						if (test.KnownFailure is not null)
 							knownFailure = $" <a href='{test.KnownFailure.IssueLink}'>{test.KnownFailure.HumanMessage}</a>";
-						writer.Write ($"<span id='x{id_counter++}' class='p3 autorefreshable' onclick='javascript: toggleLogVisibility (\"{log_id}\");'>{title} (<span style='color: {test.GetTestColor ()}'>{state}{knownFailure}</span>{buildOnly}) </span>");
-						if (jenkins.IsServerMode) {
+						writer.Write ($"<span{RefreshAttributes ("p3 autorefreshable")} onclick='javascript: toggleLogVisibility (\"{log_id}\");'>{title} (<span style='color: {test.GetTestColor ()}'>{state}{knownFailure}</span>{buildOnly}) </span>");
+						if (serverMode) {
 							writer.Write ($" <span id='x{id_counter++}' class='autorefreshable'>");
 							if (test.Waiting) {
 								writer.Write ($" <a class='runall' href='javascript:stoptest ({test.ID})'>Stop</a> ");
@@ -392,7 +399,8 @@ namespace Xharness.Jenkins.Reports {
 							writer.Write ("</span> ");
 						}
 						writer.WriteLine ("</div>");
-						writer.WriteLine ($"<div id='logs_{log_id}' class='autorefreshable logs togglable' data-onautorefresh='{log_id}' style='display: {defaultDisplay};'>");
+						var refreshClass = serverMode ? "autorefreshable " : "";
+						writer.WriteLine ($"<div id='logs_{log_id}' class='{refreshClass}logs togglable' style='display: {defaultDisplay};'>");
 
 						if (test.KnownFailure is not null)
 							writer.WriteLine ($"Known failure: <a href='{test.KnownFailure.IssueLink}'>{test.KnownFailure.HumanMessage}</a> <br />");
@@ -599,7 +607,7 @@ namespace Xharness.Jenkins.Reports {
 					writer.WriteLine ("</div>");
 			}
 			writer.WriteLine ("</div>");
-			if (jenkins.IsServerMode) {
+			if (serverMode) {
 				writer.WriteLine ("<div id='test-status' style='margin-left: 100px;' class='autorefreshable'>");
 				if (failedTests.Count () == 0) {
 					foreach (var group in failedTests.GroupBy ((v) => v.TestName)) {

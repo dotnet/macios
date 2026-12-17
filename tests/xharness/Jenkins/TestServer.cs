@@ -34,6 +34,7 @@ namespace Xharness.Jenkins {
 		"index.html",
 		"xharness.css",
 		"xharness.js",
+		"xharness-server.js",
 	};
 
 

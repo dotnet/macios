@@ -449,6 +449,8 @@ namespace Xharness.Jenkins {
 					foreach (var file in new string [] { "xharness.js", "xharness.css" }) {
 						File.Copy (Path.Combine (dependentFileLocation, file), Path.Combine (LogDirectory, file), true);
 					}
+					if (IsServerMode)
+						File.Copy (Path.Combine (dependentFileLocation, "xharness-server.js"), Path.Combine (LogDirectory, "xharness-server.js"), true);
 					File.Copy (Path.Combine (HarnessConfiguration.RootDirectory, "xharness", "favicon.ico"), Path.Combine (LogDirectory, "favicon.ico"), true);
 				}
 			} catch (Exception e) {

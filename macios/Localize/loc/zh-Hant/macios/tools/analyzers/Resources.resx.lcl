@@ -10,6 +10,60 @@
     <Disp Icon="Expand" Expand="true" Disp="true" LocTbl="false" />
     <Item ItemId=";Strings" ItemType="0" PsrId="211" Leaf="false">
       <Disp Icon="Str" Disp="true" LocTbl="false" />
+      <Item ItemId=";NSCellConstructorDescription" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Native NSCell copying can create an instance without calling a managed constructor. Each concrete managed subclass needs its own NativeHandle constructor; constructors are not inherited.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[複製原生 NSCell 時，可能會在未呼叫受控建構函式的情況下建立執行個體。每個具體的受控子類別都需要自己的 NativeHandle 建構函式；建構函式不會繼承。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";NSCellConstructorMessage" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[NSCell 子類別 '{0}' 沒有接受單一 ObjCRuntime.NativeHandle 引數的建構函式。請新增這個建構函式，讓複製的原生儲存格能夠包裝成受控執行個體。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";NSCellConstructorTitle" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Declare a NativeHandle constructor in NSCell subclasses]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[在 NSCell 子類別中宣告 NativeHandle 建構函式]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";NSCellCopyDescription" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Native NSCell copying does not copy managed fields. Implement or inherit a managed copyWithZone: implementation that copies the required managed state.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[複製原生 NSCell 時，不會複製受控欄位。請實作或繼承受控的 copyWithZone: 實作，以複製必要的受控狀態。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";NSCellCopyMessage" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[NSCell 子類別 '{0}' 未實作 Copy (NSZone)。請覆寫這個方法，以便在複製原生儲存格時複製受控狀態。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";NSCellCopyTitle" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Implement managed copying in NSCell subclasses]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[在 NSCell 子類別中實作受管理的複製功能]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";UIButtonConstructorDescription" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.]]></Val>

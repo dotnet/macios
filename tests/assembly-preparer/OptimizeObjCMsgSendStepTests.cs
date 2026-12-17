@@ -6,7 +6,45 @@ using Xamarin.Linker.Steps;
 
 namespace AssemblyPreparerTests;
 
-public class OptimizeObjCMsgSendStepTests {
+public class OptimizeObjCMsgSendStepTests : BaseClass {
+	const string ActivationCode = """
+		using System;
+		using System.Runtime.InteropServices;
+		using Foundation;
+
+		public static class Imports {
+			[DllImport ("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")]
+			public static extern IntPtr Optimized (IntPtr receiver, IntPtr selector);
+
+			[DllImport ("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")]
+			[Preserve]
+			public static extern IntPtr Canonical (IntPtr receiver, IntPtr selector);
+		}
+		""";
+
+	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "link", null, true)]
+	[TestCase (XamarinRuntime.NativeAOT, Abi.ARM64, "link", null, true)]
+	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "link", "-fixed-frame-objc-msgsend", false)]
+	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "copy", null, false)]
+	[TestCase (XamarinRuntime.CoreCLR, Abi.x86_64, "link", null, false)]
+	[TestCase (XamarinRuntime.MonoVM, Abi.ARM64, "link", null, false)]
+	public void Activation (XamarinRuntime runtime, Abi abi, string trimMode, string? optimization, bool expectRewrite)
+	{
+		var config = $"""
+			XamarinRuntime={runtime}
+			TargetArchitectures={abi}
+			{(optimization is null ? "" : $"Optimize={optimization}")}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, ActivationCode, out var info, extraConfig: config, testAssemblyTrimMode: trimMode);
+		AssertPrepare (preparer);
+
+		using var assembly = AssemblyDefinition.ReadAssembly (info.OutputPath);
+		var type = assembly.MainModule.GetType ("Imports");
+		Assert.That (type.Methods.Single (v => v.Name == "Optimized").IsPInvokeImpl, Is.EqualTo (!expectRewrite), "Optimized import");
+		Assert.That (type.Methods.Single (v => v.Name == "Canonical").PInvokeInfo.Module.Name, Is.EqualTo (OptimizeObjCMsgSendStep.Library), "Canonical import");
+		Assert.That (type.Methods.Count (v => v.PInvokeInfo?.EntryPoint == "xamarin_fixed_objc_msgSend"), Is.EqualTo (expectRewrite ? 1 : 0), "Shared trampoline imports");
+	}
+
 	static MethodDefinition CreateMethod (ModuleDefinition module, params TypeReference [] arguments)
 	{
 		var type = module.Types.FirstOrDefault (v => v.Name == "Messaging");
@@ -189,8 +227,29 @@ public class OptimizeObjCMsgSendStepTests {
 		method.CallingConvention = MethodCallingConvention.VarArg;
 		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (method, out _), Is.False, "Vararg calling convention");
 		method.CallingConvention = MethodCallingConvention.Default;
+		method.ImplAttributes |= MethodImplAttributes.Synchronized;
+		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (method, out _), Is.False, "Synchronized");
+		method.ImplAttributes = MethodImplAttributes.PreserveSig;
 		method.PInvokeInfo.Module.Name = "__Internal";
 		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (method, out _), Is.False, "Other library");
+	}
+
+	[Test]
+	public void ExplicitlySizedAggregatesKeepTheOriginalPath ()
+	{
+		using var module = ModuleDefinition.CreateModule ("Test", ModuleKind.Dll);
+		// CoreCLR passes this as an HFA with four floats, using all eight floating-point registers
+		// for the first two arguments, so the third one goes on the stack.
+		var padded = CreateStruct (module, "PaddedHfa", module.TypeSystem.Single, 3);
+		padded.PackingSize = 0;
+		padded.ClassSize = 16;
+		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (CreateMethod (module, padded, padded, padded), out _), Is.False, "Padded HFA");
+		var outer = CreateStruct (module, "Outer", padded, 1);
+		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (CreateMethod (module, outer), out _), Is.False, "Nested padded HFA");
+		var integers = CreateStruct (module, "PaddedIntegers", module.TypeSystem.Int32, 1);
+		integers.PackingSize = 0;
+		integers.ClassSize = 8;
+		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (CreateMethod (module, integers), out _), Is.False, "Padded integers");
 	}
 
 	[TestCase (false, false)]

@@ -48,7 +48,7 @@ native-exception wrappers, and signatures with unknown native layouts unchanged.
 It supports direct and super sends, arm64 struct returns, and calculated stack
 frames of any supported size. This includes variadic helpers with fixed P/Invoke signatures, such as
 the existing helpers that shuffle variadic arguments into native stack slots.
-True managed varargs, custom marshaling, packed or explicit struct layouts, and
+True managed varargs, custom marshaling, packed, explicit or explicitly sized struct layouts, and
 non-blittable signatures keep their existing paths.
 Imports with a managed-byref receiver also keep their original P/Invoke so the
 runtime can pin the receiver; unsafe pointer receivers remain eligible.

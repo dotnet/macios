@@ -31,14 +31,18 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			&& Annotations.GetAction (assembly) == AssemblyAction.Link;
 	}
 
+	HashSet<string>? methodNames;
+
 	protected override bool ProcessType (TypeDefinition type)
 	{
 		if (type.HasGenericParameters)
 			return false;
 
 		var modified = false;
+		methodNames = null;
 		foreach (var method in type.Methods.ToArray ())
 			modified |= ProcessMethod (method);
+		methodNames = null;
 		return modified;
 	}
 
@@ -48,7 +52,8 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			return false;
 
 		var check = abr.GetMethodReference (abr.PlatformAssembly, abr.ObjCRuntime_Runtime, "ThrowPendingException", v => !v.HasParameters);
-		Rewrite (method, length, check);
+		methodNames ??= new HashSet<string> (method.DeclaringType.Methods.Select (v => v.Name));
+		Rewrite (method, length, check, methodNames);
 		return true;
 	}
 
@@ -59,8 +64,9 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			&& TryComputeFrameLength (method, out length);
 	}
 
-	public static void Rewrite (MethodDefinition method, int length, MethodReference check)
+	public static void Rewrite (MethodDefinition method, int length, MethodReference check, HashSet<string>? methodNames = null)
 	{
+		methodNames ??= new HashSet<string> (method.DeclaringType.Methods.Select (v => v.Name));
 		var module = method.Module;
 		check = module.ImportReference (check);
 		var library = module.ModuleReferences.FirstOrDefault (v => v.Name == "__Internal");
@@ -69,7 +75,7 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			module.ModuleReferences.Add (library);
 		}
 		var name = method.Name + "_Native";
-		while (method.DeclaringType.Methods.Any (v => v.Name == name))
+		while (!methodNames.Add (name))
 			name += "_";
 		var arguments = method.DeclaringType.NestedTypes.FirstOrDefault (v => v.Name == "<ObjCMessageSendArguments>");
 		if (arguments is null) {
@@ -137,7 +143,7 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 		if (method.PInvokeInfo.EntryPoint != "objc_msgSend" && method.PInvokeInfo.EntryPoint != "objc_msgSendSuper")
 			return false;
 		if (!method.IsStatic || method.HasGenericParameters || method.CallingConvention == MethodCallingConvention.VarArg
-			|| !method.IsPreserveSig || method.Parameters.Count < 2
+			|| method.ImplAttributes != MethodImplAttributes.PreserveSig || method.Parameters.Count < 2
 			|| method.CustomAttributes.Any (v => v.AttributeType.FullName != "ObjCRuntime.BindingImplAttribute"))
 			return false;
 		if (!IsPointer (method.Parameters [0].ParameterType) || !IsPointer (method.Parameters [1].ParameterType))
@@ -298,7 +304,11 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			floatSize = fieldLayout.FloatSize;
 			floatCount += fieldLayout.FloatCount;
 		}
-		size = Math.Max (Align (size, alignment), definition.ClassSize);
+		size = Align (size, alignment);
+		// CoreCLR uses the explicit size of a struct when deciding whether it's an HFA, so a padded
+		// struct may be passed differently than computed here. Keep explicitly sized structs on the original path.
+		if (definition.ClassSize > size)
+			return false;
 		if (size <= 0 || size > 65536)
 			return false;
 		homogeneous &= floatCount > 0 && floatCount <= 4 && size == floatCount * floatSize;

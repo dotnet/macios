@@ -118,10 +118,10 @@ public partial class Generator {
 		print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);");
 		print ("h = global::ObjCRuntime.Messaging.{0}_objc_msgSendSuper_{0} (&__objc_super__, Selector.GetHandle (\"initWithCoder:\"), coder.Handle);", NativeHandleType);
 		print ("GC.KeepAlive (this);");
+		print ("GC.KeepAlive (coder);");
 		indent--;
 		print ("}");
 		print ("InitializeHandle (h, \"initWithCoder:\");");
-		print ("GC.KeepAlive (coder);");
 		indent--;
 		print ("}");
 		print ("");

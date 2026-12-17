@@ -194,12 +194,10 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 
 			int index = block.Statements.IndexOf (statement);
 
-			// we have to deal with three possible scenarions:
+			// we have to deal with two possible scenarions:
 			// 1. The symbol is accessed in the same block after it was used 
 			// 2. The symbol was used in an outer block and after it was used. This happens when we call the 
 			//    GC.KeepAlive method outside an if statement
-			// 3. The symbol is used inside an 'unsafe' block and accessed after the block. The generated bindings
-			//    do this when calling objc_msgSendSuper.
 
 			// case 1 check in the enclosing block
 			DataFlowAnalysis? df;
@@ -223,30 +221,6 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 					if (dataFlowAnalysis is null)
 						return;
 					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol);
-				}
-			}
-			// case 3
-			// Only do this when the usage is in a simple statement directly in the 'unsafe' block (like in the generated bindings),
-			// not in a lambda or a local function, and without labels to jump to: then the code after the usage either reaches
-			// the end of the block, or the code after the block isn't reachable (and doesn't read the symbol). Also check that the
-			// value of the symbol is read before the symbol is assigned again.
-			if (!accessedAfter && statement is ExpressionStatementSyntax or LocalDeclarationStatementSyntax
-				&& statement.Parent is BlockSyntax { Parent: UnsafeStatementSyntax unsafeStatement } && unsafeStatement.Parent is BlockSyntax unsafeParentBlock
-				&& !unsafeStatement.DescendantNodes ().Any (v => v is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax or ThrowExpressionSyntax)
-				&& !unsafeParentBlock.DescendantNodes ().Any (v => v is LabeledStatementSyntax)) {
-				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (unsafeStatement);
-				for (var i = unsafeStatementIndex + 1; i < unsafeParentBlock.Statements.Count; i++) {
-					// Find the first statement after the 'unsafe' block that reads the value of the symbol.
-					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [i]);
-					if (dataFlowAnalysis is null)
-						return;
-					if (!dataFlowAnalysis.DataFlowsIn.Contains (symbol))
-						continue;
-					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeStatement, unsafeParentBlock.Statements [i - 1]);
-					if (writeAnalysis is null)
-						return;
-					accessedAfter = !writeAnalysis.WrittenInside.Contains (symbol);
-					break;
 				}
 			}
 		}

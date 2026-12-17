@@ -3169,10 +3169,14 @@ public partial class Generator : IMemberGatherer {
 		string receiver;
 
 		// For super calls on instance methods, emit a stack-allocated ObjCSuper and pass its address.
-		// For unified calls, the ObjCSuper tells the runtime whether to do a normal or a super message send.
+		// For unified calls, the ObjCSuper tells the runtime whether to do a normal or a super message send. Unified calls
+		// don't need an 'unsafe' block (the generated classes are unsafe), and without one the GC.KeepAlive calls for the
+		// arguments after the message send are in the same block, which is what the RBI0014 analyzer looks for.
 		if (supercall && !minfo.is_static) {
-			print ("unsafe {");
-			indent++;
+			if (!unified) {
+				print ("unsafe {");
+				indent++;
+			}
 			print ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper ({0}{1});", target_name, unified ? ", IsDirectBinding" : "");
 			receiver = "&__objc_super__";
 		} else {
@@ -3269,7 +3273,7 @@ public partial class Generator : IMemberGatherer {
 			print ("GC.KeepAlive (this);");
 		}
 
-		if (supercall && !minfo.is_static) {
+		if (supercall && !minfo.is_static && !unified) {
 			indent--;
 			print ("}"); // close unsafe block
 		}
@@ -6538,7 +6542,7 @@ public partial class Generator : IMemberGatherer {
 							WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
 														   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend (this.Handle, global::ObjCRuntime.{0}), \"init\");", initSelector, NamespaceCache.Messaging),
 														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging),
-														   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);\n}}", initSelector, NamespaceCache.Messaging));
+														   () => string.Format ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper (&__objc_super__, global::ObjCRuntime.{0}), \"init\");\nGC.KeepAlive (this);", initSelector, NamespaceCache.Messaging));
 
 							WriteMarkDirtyIfDerived (sw, type);
 							sw.WriteLine ("\t\t}");
@@ -6573,7 +6577,7 @@ public partial class Generator : IMemberGatherer {
 								WriteIsDirectBindingCondition (sw, ref indentation, is_direct_binding, is_direct_binding_value,
 															   () => string.Format ("InitializeHandle (global::{1}.IntPtr_objc_msgSend_IntPtr (this.Handle, {0}, coder.Handle), \"initWithCoder:\");", initWithCoderSelector, NamespaceCache.Messaging),
 															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging),
-															   () => string.Format ("unsafe {{\nvar __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);\n}}", initWithCoderSelector, NamespaceCache.Messaging));
+															   () => string.Format ("var __objc_super__ = new global::ObjCRuntime.ObjCSuper (this, IsDirectBinding);\nInitializeHandle (global::{1}.IntPtr_objc_msgSendSuper_IntPtr (&__objc_super__, {0}, coder.Handle), \"initWithCoder:\");\nGC.KeepAlive (this);", initWithCoderSelector, NamespaceCache.Messaging));
 								WriteMarkDirtyIfDerived (sw, type);
 								sw.WriteLine ("\t\t\tGC.KeepAlive (coder);");
 							} else {

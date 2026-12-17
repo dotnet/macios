@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+#if !__MACOS__
 using UIKit;
 
 public class Button : UIButton {
@@ -8,3 +9,4 @@ public class Button : UIButton {
 	{
 	}
 }
+#endif

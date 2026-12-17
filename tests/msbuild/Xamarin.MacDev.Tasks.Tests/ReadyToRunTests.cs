@@ -15,12 +15,19 @@ using Xamarin.Tests;
 namespace Xamarin.MacDev.Tasks.Tests {
 	[TestFixture]
 	public class ReadyToRunTests : TestBase {
-		Project CreateProject (string tmp, string readyToRunNonUserAssemblies, string filterAssemblies, bool debug)
+		Project CreateProject (string tmp, string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, bool importCommonTargets = false)
 		{
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			// IncrementalClean needs a project file name (for its list of written files) and an output directory.
+			if (importCommonTargets)
+				root.FullPath = Path.Combine (tmp, "App.csproj");
 			var properties = root.AddPropertyGroup ();
 			properties.AddProperty ("_TaskAssemblyName", typeof (GetCachedFileHash).Assembly.Location);
 			properties.AddProperty ("IntermediateOutputPath", tmp + Path.DirectorySeparatorChar);
+			if (importCommonTargets) {
+				properties.AddProperty ("OutputPath", Path.Combine (tmp, "bin") + Path.DirectorySeparatorChar);
+				properties.AddProperty ("TargetFrameworkIdentifier", ".NETCoreApp");
+			}
 			properties.AddProperty ("PublishReadyToRun", "true");
 			properties.AddProperty ("PublishReadyToRunContainerFormat", "macho");
 			properties.AddProperty ("UseMonoRuntime", "false");
@@ -28,7 +35,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("MauiReadyToRunNonUserAssemblies", readyToRunNonUserAssemblies);
 			properties.AddProperty ("FilterReadyToRunAssemblies", filterAssemblies);
 			root.AddUsingTask ("Xamarin.MacDev.Tasks.GetCachedFileHash", typeof (GetCachedFileHash).Assembly.Location, "");
-			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch", "Error" })
+			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch", "Error", "ConvertToAbsolutePath", "FindUnderPath", "RemoveDuplicates" })
 				root.AddUsingTask (task, "", "Microsoft.Build.Tasks.Core");
 			foreach (var name in new [] { "System.Private.CoreLib", "System.Collections", "Package", "App" }) {
 				var path = Path.Combine (tmp, name + ".dll");
@@ -68,6 +75,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			interrupt.Condition = "'$(InterruptCompilation)' == 'true'";
 			interrupt.SetParameter ("Text", "Simulated interruption after writing compiler outputs.");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
+			if (importCommonTargets) {
+				// The in-process MSBuild doesn't ship the common targets, so use the ones from the .NET SDK we build with.
+				var sdkDirectory = Directory.GetDirectories (Path.Combine (Configuration.DOTNET_DIR, "sdk")).Single ();
+				root.AddImport (Path.Combine (sdkDirectory, "Microsoft.Common.CurrentVersion.targets"));
+			}
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
 			return new Project (root, null, null, Engine.ProjectCollection);
 		}
@@ -206,9 +218,12 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		public void RetryAfterInterruptedCompilation (bool filterAssemblies, bool incrementalClean)
 		{
 			var tmp = Cache.CreateTemporaryDirectory ();
-			var project = CreateProject (tmp, "true", filterAssemblies.ToString (), true);
+			var project = CreateProject (tmp, "true", filterAssemblies.ToString (), true, incrementalClean);
 			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
-			var targets = new [] { "_SelectR2RAssemblies", "_CreateR2RImages" };
+			// Like a real build, run IncrementalClean after compiling, so that it records the files each successful build writes.
+			var targets = incrementalClean
+				? new [] { "_SelectR2RAssemblies", "_CreateR2RImages", "IncrementalClean" }
+				: new [] { "_SelectR2RAssemblies", "_CreateR2RImages" };
 			var outputPath = Path.Combine (tmp, "compiled.r2r");
 			var pdbPath = Path.Combine (tmp, "compiled.pdb");
 			var pgoPath = Path.Combine (tmp, "profile.mibc");
@@ -217,13 +232,13 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			// A future timestamp forces compilation even when the profile contents are unchanged.
 			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (1));
 			project.SetProperty ("InterruptCompilation", "true");
-			var interrupted = project.CreateProjectInstance ();
-			Assert.That (interrupted.Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
 			if (incrementalClean) {
-				// A later build without ReadyToRun runs IncrementalClean, which deletes the files this build added to FileWrites.
-				foreach (var file in interrupted.GetItems ("FileWrites"))
-					File.Delete (file.EvaluatedInclude);
-				Assert.That (Path.Combine (tmp, "r2r-compilation-in-progress"), Does.Exist, "The incremental clean keeps the in-progress marker");
+				// A successful build without ReadyToRun deletes the files that earlier builds wrote, but this build doesn't.
+				project.SetProperty ("PublishReadyToRun", "false");
+				Assert.That (project.CreateProjectInstance ().Build ("IncrementalClean", new [] { logger }), Is.True, "Build without ReadyToRun");
+				Assert.That (Path.Combine (tmp, "r2r-compilation-in-progress"), Does.Exist, "The build without ReadyToRun keeps the in-progress marker");
+				project.SetProperty ("PublishReadyToRun", "true");
 			}
 			File.WriteAllText (outputPath, "incomplete");
 			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (-1));

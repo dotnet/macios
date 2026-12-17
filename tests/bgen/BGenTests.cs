@@ -1029,11 +1029,11 @@ namespace Test {
 				.SelectMany (method => method.Body.Instructions).ToArray ();
 			Assert.That (instructions.Count (instruction => instruction.OpCode.Code == Code.Newobj
 				&& instruction.Operand is MethodReference method && method.DeclaringType.FullName == type.FullName),
-				Is.EqualTo (7), "Static, direct, and super return paths construct fresh wrappers");
+				Is.EqualTo (9), "Static, direct, and super return paths construct fresh wrappers");
 			Assert.That (instructions.Any (instruction => instruction.Operand is MethodReference method
 				&& method.Name == "GetNSObject"), Is.False, "No managed object cache lookup");
 			Assert.That (instructions.Count (instruction => instruction.Operand is MethodReference method
-				&& method.Name == "DangerousRelease"), Is.EqualTo (2), "Owned direct and super returns balance the constructor retain");
+				&& method.Name == "DangerousRelease"), Is.EqualTo (4), "Owned methods and getters balance the constructor retain for direct and super returns");
 		}
 
 		[Test]
@@ -2000,17 +2000,25 @@ namespace Test {
 
 			const string nintName = "System.IntPtr";
 			const string nuintName = "System.UIntPtr";
+			const string nfloatName = "System.Runtime.InteropServices.NFloat";
 
 			var testCases = new [] {
 				new { BackingFieldType = "NSNumber", NullableType = "Foundation.NSNumber", RenderedBackingFieldType = "Foundation.NSNumber", SimplifiedNullableType = "Foundation.NSNumber" },
 				new { BackingFieldType = "NSInteger", NullableType = $"System.Nullable`1<{nintName}>", RenderedBackingFieldType = nintName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "NSUInteger", NullableType = $"System.Nullable`1<{nuintName}>", RenderedBackingFieldType = nuintName, SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "NFloat", NullableType = $"System.Nullable`1<{nfloatName}>", RenderedBackingFieldType = nfloatName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int32", NullableType = $"System.Nullable`1<System.Int32>", RenderedBackingFieldType = "System.Int32", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int64", NullableType = $"System.Nullable`1<System.Int64>", RenderedBackingFieldType = "System.Int64", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "UInt32", NullableType = $"System.Nullable`1<System.UInt32>", RenderedBackingFieldType = "System.UInt32", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "UInt64", NullableType = $"System.Nullable`1<System.UInt64>", RenderedBackingFieldType = "System.UInt64", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "NSString", NullableType = $"Foundation.NSString", RenderedBackingFieldType = "Foundation.NSString", SimplifiedNullableType = "Foundation.NSString" },
 			};
+
+			var nfloatExtensions = bgen.ApiAssembly.MainModule.GetType ("BackingField", "NFloatFieldTypeExtensions");
+			Assert.That (nfloatExtensions.Fields, Is.Empty, "Native floating-point constants must not use a mutable value cache");
+			var getter = nfloatExtensions.Methods.Single (v => v.Name == "get_NFloatField");
+			Assert.That (getter.Body.Instructions.Any (instruction => instruction.Operand is MethodReference method
+				&& method.DeclaringType.FullName == "ObjCRuntime.Dlfcn" && method.Name == "GetStruct"), Is.True, "Read the native floating-point constant directly");
 
 			foreach (var tc in testCases) {
 				var getConstant = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "GetConstant");

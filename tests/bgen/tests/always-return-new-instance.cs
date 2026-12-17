@@ -52,6 +52,10 @@ namespace NewInstances {
 		[Export ("newFont")]
 		[return: AlwaysReturnNewInstance, Release]
 		Font CreateOwned ();
+
+		[Export ("newPrinterFont")]
+		[AlwaysReturnNewInstance]
+		Font OwnedPrinterFont { [return: Release] get; }
 	}
 
 #if ABSTRACT_RETURN_TYPE

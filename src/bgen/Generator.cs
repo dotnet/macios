@@ -3090,7 +3090,7 @@ public partial class Generator : IMemberGatherer {
 			var returnType = TypeManager.FormatType (minfo?.type ?? declaringType, mi.ReturnType);
 			// Evaluate the native call once, and balance ownership after the handle constructor retains it.
 			cast_a = $"((Func<NativeHandle, {returnType}?>) (handle => {{ if (handle == NativeHandle.Zero) return null; var result = new {returnType} (handle);";
-			if (owns == "true")
+			if (owns == "true" || AttributeManager.HasAttribute<ReleaseAttribute> (mi.ReturnParameter))
 				cast_a += " result.DangerousRelease ();";
 			cast_a += " return result; })) (";
 			cast_b = ")!";

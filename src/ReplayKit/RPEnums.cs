@@ -7,7 +7,6 @@
 namespace ReplayKit {
 
 	/// <summary>Enumerates errors that can be encountered while recording.</summary>
-	[MacCatalyst (13, 1)]
 	[Native ("RPRecordingErrorCode")]
 	[ErrorDomain ("RPRecordingErrorDomain")]
 	public enum RPRecordingError : long {
@@ -101,21 +100,20 @@ namespace ReplayKit {
 		Share,
 	}
 
+	/// <summary>Enumerates the kinds of sample buffers that a broadcast extension receives.</summary>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum RPSampleBufferType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains video.</summary>
 		Video = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains audio from the app.</summary>
 		AudioApp,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample buffer contains audio from the microphone.</summary>
 		AudioMic,
 	}
 
 	/// <summary>Enumerates camera locations on the device.</summary>
 	[Native]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	public enum RPCameraPosition : long {
 		/// <summary>Indicates that the camera in use is on the front of the device.</summary>
 		Front = 1,

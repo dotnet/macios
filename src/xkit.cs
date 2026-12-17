@@ -417,7 +417,7 @@ namespace UIKit {
 		/// <summary>Creates a font matching a font descriptor.</summary>
 		/// <param name="descriptor">The descriptor to match.</param>
 		/// <param name="pointSize">The font size in points, or zero to use the descriptor's size.</param>
-		/// <returns>An independently disposable wrapper, or <see langword="null" /> if no matching font exists.</returns>
+		/// <returns>An independently disposable wrapper, or <see langword="null" /> on macOS if no matching font exists.</returns>
 		[Static]
 		[Wrap ("_CreateFromDescriptor (descriptor, pointSize)")]
 #if __MACOS__

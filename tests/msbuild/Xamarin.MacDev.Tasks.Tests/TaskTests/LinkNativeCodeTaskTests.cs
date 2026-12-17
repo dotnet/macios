@@ -116,7 +116,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task);
 
-			Assert.That (task.Arguments, Does.Contain ("-Wl,-dead_strip"), "Native reference flags");
+			Assert.That (task.Arguments.Count (flag => flag == "-Wl,-dead_strip"), Is.EqualTo (2), "Native reference and explicit flags");
 			Assert.That (task.Arguments.Skip (task.Arguments.Count - explicitFlags.Length), Is.EqualTo (explicitFlags), "Explicit linker flags");
 		}
 

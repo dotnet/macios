@@ -235,6 +235,58 @@ namespace Xamarin.Tests {
 			AssertTargetNotExecuted (allTargets, "_ForceLinkNativeExecutable", "Unchanged entitlements after update");
 		}
 
+		[Test]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void SmartLinkTriggersNativeLink (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfNotOnMacOS ();
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("Project path has no directory.");
+			var nativeSource = Path.Combine (projectDirectory, "native.c");
+			var nativeObject = Path.Combine (projectDirectory, "native.o");
+			var nativeLibrary = Path.Combine (projectDirectory, "libNative.a");
+			File.WriteAllText (nativeSource, "void smartlink_test (void) {}\n");
+			AssertExecute ("xcrun", "clang", "-arch", "arm64", "-c", nativeSource, "-o", nativeObject);
+			AssertExecute ("xcrun", "ar", "-rcs", nativeLibrary, nativeObject);
+			var nativeLibraryTimestamp = File.GetLastWriteTimeUtc (nativeLibrary);
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<ItemGroup>
+						<NativeReference Include="libNative.a" Kind="Static" SmartLink="$(TestSmartLink)" />
+					</ItemGroup>
+				</Project>
+				"""));
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["PublishReadyToRun"] = "false";
+			foreach (var smartLink in new [] { "true", "false", "true" }) {
+				properties ["TestSmartLink"] = smartLink;
+				var rv = DotNet.AssertBuild (projectPath, properties);
+				var allTargets = BinLog.GetAllTargets (rv.BinLogPath).ToArray ();
+				AssertTargetExecuted (allTargets, "_ForceLinkNativeExecutable", $"SmartLink={smartLink}");
+				AssertTargetExecuted (allTargets, "_LinkNativeExecutable", $"SmartLink={smartLink}");
+
+				var command = BinLog.GetBuildMessages (rv.BinLogPath)
+					.Select (message => message.Message)
+					.OfType<string> ()
+					.Single (message => message.Contains (": xcrun clang++ ", StringComparison.Ordinal));
+				var arguments = StringUtils.ParseArguments (command.Substring (command.IndexOf (": xcrun ", StringComparison.Ordinal) + ": xcrun ".Length));
+				if (smartLink == "true")
+					Assert.That (arguments, Does.Contain ("-dead_strip"), $"SmartLink={smartLink}");
+				else
+					Assert.That (arguments, Does.Not.Contain ("-dead_strip"), $"SmartLink={smartLink}");
+				Assert.That (File.GetLastWriteTimeUtc (nativeLibrary), Is.EqualTo (nativeLibraryTimestamp), "Native library timestamp");
+
+				rv = DotNet.AssertBuild (projectPath, properties);
+				allTargets = BinLog.GetAllTargets (rv.BinLogPath).ToArray ();
+				AssertTargetNotExecuted (allTargets, "_ForceLinkNativeExecutable", $"Unchanged SmartLink={smartLink}");
+				AssertTargetNotExecuted (allTargets, "_LinkNativeExecutable", $"Unchanged SmartLink={smartLink}");
+			}
+		}
+
 		static void WriteEntitlements (string path, string domain)
 		{
 			File.WriteAllText (path, $"""

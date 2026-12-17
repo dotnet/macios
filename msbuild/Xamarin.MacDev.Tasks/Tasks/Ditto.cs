@@ -90,7 +90,8 @@ namespace Xamarin.MacDev.Tasks {
 			}
 
 			if (TargetArchitectures is { Length: > 0 } architectures)
-				return CopyWithThinning (Path.GetFullPath (src), Path.GetFullPath (Destination!.ItemSpec), architectures);
+				// Like ditto, follow a symlink passed as the source, but preserve symlinks inside it.
+				return CopyWithThinning (PathUtils.ResolveSymbolicLinks (Path.GetFullPath (src)), Path.GetFullPath (Destination!.ItemSpec), architectures);
 
 			var executable = string.IsNullOrEmpty (DittoPath) ? "/usr/bin/ditto" : DittoPath!;
 			var args = new List<string> ();

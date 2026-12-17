@@ -113,6 +113,33 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		}
 
 		[Test]
+		public void FollowsSourceSymlinkButNotDestinationSymlinks ()
+		{
+			var temporary = Cache.CreateTemporaryDirectory ();
+			var original = Path.Combine (temporary, "Original.bundle");
+			var binary = Path.Combine (original, "Contents", "MacOS", "Plugin");
+			CreateDylib (binary, "x86_64", "arm64");
+			var source = Path.Combine (temporary, "Plugin.bundle");
+			Directory.CreateSymbolicLink (source, "Original.bundle");
+
+			// A symlink left in the destination must be replaced, not written through.
+			var external = Path.Combine (temporary, "External");
+			Directory.CreateDirectory (Path.Combine (external, "MacOS"));
+			var externalFile = Path.Combine (external, "MacOS", "Plugin");
+			File.WriteAllText (externalFile, "external");
+			var destination = Path.Combine (temporary, "Test.app", "Contents", "PlugIns", "Plugin.bundle");
+			Directory.CreateDirectory (destination);
+			Directory.CreateSymbolicLink (Path.Combine (destination, "Contents"), external);
+
+			Copy (source, destination, "ARM64");
+
+			Assert.That (new DirectoryInfo (destination).LinkTarget, Is.Null, "Destination bundle");
+			Assert.That (new DirectoryInfo (Path.Combine (destination, "Contents")).LinkTarget, Is.Null, "Destination child");
+			Assert.That (GetArchitectures (Path.Combine (destination, "Contents", "MacOS", "Plugin")), Is.EqualTo ("ARM64"), "Thinned");
+			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("external"), "External file");
+		}
+
+		[Test]
 		public void RemovesArm64eFromArm64Binary ()
 		{
 			var directory = Cache.CreateTemporaryDirectory ();

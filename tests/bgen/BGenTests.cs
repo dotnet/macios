@@ -721,7 +721,8 @@ namespace Test {
 		[Test]
 		public void BindAsTests ()
 		{
-			BuildFile (Profile.iOS, "bindastests.cs");
+			var bgen = BuildFile (Profile.iOS, "bindastests.cs");
+			bgen.AssertNoWarnings ();
 		}
 
 		[Test]
@@ -1265,6 +1266,26 @@ namespace Test {
 			var nothing = bgen.ApiAssembly.MainModule.GetType ("NS", "NoSnippet").Methods.First ((v) => v.Name == "Nothing");
 			Assert.That (nothing, Is.Not.Null, "NoSnippet");
 			Assert.That (IsOptimizable (nothing), Is.True, "Nothing/Optimizable");
+		}
+
+		[Test]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.iOS)]
+		public void ConstructorSnippets (Profile profile)
+		{
+			var bgen = BuildFile (profile, "snippet-attributes.cs");
+			var resolver = (BaseAssemblyResolver) bgen.ApiAssembly.MainModule.AssemblyResolver;
+			resolver.AddSearchDirectory (Configuration.GetRefDirectory (profile.AsPlatform ()));
+
+			foreach (var optimizable in new [] { false, true }) {
+				var type = bgen.ApiAssembly.MainModule.GetType ("NS", optimizable ? "ConstructorOptimizable" : "ConstructorNotOptimizable");
+				var constructors = type.Methods.Where (v => v.IsConstructor && !v.IsStatic).ToArray ();
+				Assert.That (constructors.Length, Is.EqualTo (6), type.Name);
+				foreach (var constructor in constructors) {
+					Assert.That (constructor.Body.Instructions.Count (v => v.OpCode == OpCodes.Ldstr && Equals (v.Operand, "Constructor!")), Is.EqualTo (1), constructor.FullName);
+					Assert.That (IsOptimizable (constructor), Is.EqualTo (optimizable), constructor.FullName + "/Optimizable");
+				}
+			}
 		}
 
 		[Test]

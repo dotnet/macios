@@ -60,7 +60,7 @@ namespace Xamarin.MacDev.Tasks {
 			var nonexistent = NativeReferences.Where (v => !(Directory.Exists (v.ItemSpec) || File.Exists (v.ItemSpec)));
 			if (nonexistent.Any ()) {
 				foreach (var nonex in nonexistent)
-					Log.LogError (190, null, MSBStrings.E0190 /* The NativeResource item '{0}' does not exist. */, nonex.ItemSpec);
+					Log.LogError (190, null, MSBStrings.E0190 /* The NativeReference item '{0}' does not exist. */, nonex.ItemSpec);
 				return false;
 			}
 

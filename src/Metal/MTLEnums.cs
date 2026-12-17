@@ -48,16 +48,12 @@ namespace Metal {
 		/// <summary>Uses one minus the alpha of the constant blend color for every component.</summary>
 		OneMinusBlendAlpha = 14,
 		/// <summary>Uses the second source color, component by component, in dual-source blending.</summary>
-		[MacCatalyst (13, 1)]
 		Source1Color = 15,
 		/// <summary>Uses one minus each component of the second source color in dual-source blending.</summary>
-		[MacCatalyst (13, 1)]
 		OneMinusSource1Color = 16,
 		/// <summary>Uses the second source alpha for every component in dual-source blending.</summary>
-		[MacCatalyst (13, 1)]
 		Source1Alpha = 17,
 		/// <summary>Uses one minus the second source alpha for every component in dual-source blending.</summary>
-		[MacCatalyst (13, 1)]
 		OneMinusSource1Alpha = 18,
 		/// <summary>Defers the blend factor to pipeline specialization. Until then, it acts as <see cref="One" /> for source factors and <see cref="Zero" /> for destination factors.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -169,13 +165,10 @@ namespace Metal {
 		/// <summary>Resolves the multisample attachment into its resolve texture without preserving the multisample contents.</summary>
 		MultisampleResolve,
 		/// <summary>Preserves the multisample attachment and resolves it into its resolve texture.</summary>
-		[MacCatalyst (13, 1)]
 		StoreAndMultisampleResolve,
 		/// <summary>Defers the decision to the render command encoder. Set the actual action before ending encoding.</summary>
-		[MacCatalyst (13, 1)]
 		Unknown,
 		/// <summary>Indicates that data will be stored in a way that does not consider the sample position.</summary>
-		[MacCatalyst (13, 1)]
 		CustomSampleDepthStore,
 	}
 
@@ -195,15 +188,12 @@ namespace Metal {
 		/// <summary>A cube texture with six faces.</summary>
 		kCube = 5,
 		/// <summary>An array of cube textures.</summary>
-		[MacCatalyst (13, 1)]
 		kCubeArray = 6,
 		/// <summary>A three-dimensional texture.</summary>
 		k3D = 7,
 		/// <summary>An array of two-dimensional multisample textures.</summary>
-		[MacCatalyst (13, 1)]
 		k2DMultisampleArray = 8,
 		/// <summary>A linear array of texels that a shader accesses using an integer index.</summary>
-		[MacCatalyst (13, 1)]
 		kTextureBuffer = 9,
 	}
 
@@ -234,7 +224,6 @@ namespace Metal {
 		ClampToEdge = 0,
 		/// <summary>Mirrors the texture for coordinates between -1 and 1 and clamps to the edge outside that range.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		MirrorClampToEdge = 1,
 		/// <summary>Wraps coordinates so the texture repeats without mirroring.</summary>
 		Repeat = 2,
@@ -245,7 +234,6 @@ namespace Metal {
 
 		/// <summary>Uses the sampler's configured border color outside the texture.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		ClampToBorderColor = 5,
 	}
 
@@ -350,48 +338,37 @@ namespace Metal {
 		UInt1010102Normalized = 41,
 
 		/// <summary>Four unsigned normalized 8-bit components in BGRA order.</summary>
-		[MacCatalyst (13, 1)]
 		UChar4NormalizedBgra = 42,
 		/// <summary>Indicates a single unsigned 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		UChar = 45,
 		/// <summary>Indicates a single signed 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		Char = 46,
 		/// <summary>One unsigned normalized 8-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UCharNormalized = 47,
 
 		/// <summary>Indicates a single normalized signed 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		CharNormalized = 48,
 		/// <summary>One unsigned 16-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UShort = 49,
 		/// <summary>Indicates a single signed 16-bit two's complement value.</summary>
-		[MacCatalyst (13, 1)]
 		Short = 50,
 		/// <summary>One unsigned normalized 16-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UShortNormalized = 51,
 		/// <summary>One signed normalized 16-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		ShortNormalized = 52,
 
 		/// <summary>Indicates a single half-precision floating point value.</summary>
-		[MacCatalyst (13, 1)]
 		Half = 53,
 
 		/// <summary>A packed unsigned floating-point RGB value with 11 bits each for red and green and 10 bits for blue.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		FloatRG11B10 = 54,
 		/// <summary>A packed unsigned floating-point RGB value with three 9-bit mantissas and a shared 5-bit exponent.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		FloatRgb9E5 = 55,
 	}
 
 	/// <summary>Specifies how a texture stores color, depth, or stencil data.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPixelFormat : ulong {
 		/// <summary>Indicates an invalid pixel format.</summary>
@@ -424,7 +401,6 @@ namespace Metal {
 		/// <summary>Indicates a 2-channel unnormalized signed integer format with 8 bits per channel.</summary>
 		RG8Unorm = 30,
 		/// <summary>Indicates a 2-channel unnormalized signed integer format with 8 bits per channel and sRGB-Linear conversion.</summary>
-		[MacCatalyst (13, 1)]
 		RG8Unorm_sRGB = 31,
 		/// <summary>Indicates a 2-channel normalized signed integer format with 8 bits per channel.</summary>
 		RG8Snorm = 32,
@@ -433,16 +409,12 @@ namespace Metal {
 		/// <summary>Indicates a 2-channel signed integer format with 8 bits per channel.</summary>
 		RG8Sint = 34,
 		/// <summary>Indicates a 5-bit B, 6-bit G, and 5-bit R unsigned, normalized integer format.</summary>
-		[MacCatalyst (13, 1)]
 		B5G6R5Unorm = 40,
 		/// <summary>Indicates the unsigned, normalized integer format.</summary>
-		[MacCatalyst (13, 1)]
 		A1BGR5Unorm = 41,
 		/// <summary>Indicates the unsigned, normalized integer format.</summary>
-		[MacCatalyst (13, 1)]
 		ABGR4Unorm = 42,
 		/// <summary>Indicates a 5-bit B, 6-bit G, 5-bit R, and 1-bit Alpha unnormalized signed integer format.</summary>
-		[MacCatalyst (13, 1)]
 		BGR5A1Unorm = 43,
 		/// <summary>A three-channel, 8-bit-per-channel normalized unsigned integer RGB format for texture buffers without shader-write usage.</summary>
 		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
@@ -495,7 +467,6 @@ namespace Metal {
 		/// <summary>Indicates a format with 9 bits per RGB channel plus a 5-bit shared exponent.</summary>
 		RGB9E5Float = 93,
 		/// <summary>Indicates a 10-bit B, 10-bit G, 10-bit R, and 2-bit Alpha normalized unsigned integer format.</summary>
-		[MacCatalyst (13, 1)]
 		BGR10A2Unorm = 94,
 		/// <summary>A three-channel, 16-bit-per-channel normalized unsigned integer RGB format for texture buffers without shader-write usage.</summary>
 		[Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0), TV (27, 0)]
@@ -752,59 +723,45 @@ namespace Metal {
 
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 4x4-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_4x4_HDR = 222,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 5x4-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_5x4_HDR = 223,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 5x5-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_5x5_HDR = 224,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 6x5-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_6x5_HDR = 225,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 6x6-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_6x6_HDR = 226,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x5-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_8x5_HDR = 228,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x6-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_8x6_HDR = 229,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 8x8-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_8x8_HDR = 230,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x5-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_10x5_HDR = 231,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x6-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_10x6_HDR = 232,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x8-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_10x8_HDR = 233,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 10x10-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_10x10_HDR = 234,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 12x10-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_12x10_HDR = 235,
 		/// <summary>ASTC-compressed high-dynamic-range RGBA in 12x12-texel blocks.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		ASTC_12x12_HDR = 236,
 
 		/// <summary>Indicates a red-green horizontally subsampled format.</summary>
@@ -827,11 +784,9 @@ namespace Metal {
 		Depth24Unorm_Stencil8 = 255,
 
 		/// <summary>A 32-bit floating-point depth value and an 8-bit unsigned stencil value.</summary>
-		[MacCatalyst (13, 1)]
 		Depth32Float_Stencil8 = 260,
 
 		/// <summary>Views the stencil component of <see cref="Depth32Float_Stencil8" /> without exposing the depth component.</summary>
-		[MacCatalyst (13, 1)]
 		X32_Stencil8 = 261,
 
 		/// <summary>Views the stencil component of <see cref="Depth24Unorm_Stencil8" /> without exposing the depth component.</summary>
@@ -841,16 +796,12 @@ namespace Metal {
 		X24_Stencil8 = 262,
 
 		/// <summary>Extended-range, linear BGRA with 10 bits of precision per component.</summary>
-		[MacCatalyst (13, 1)]
 		BGRA10_XR = 552,
 		/// <summary>Extended-range BGRA with 10 bits of precision per component and the sRGB transfer function for color.</summary>
-		[MacCatalyst (13, 1)]
 		BGRA10_XR_sRGB = 553,
 		/// <summary>Extended-range, linear BGR with 10 bits per color component and no alpha channel.</summary>
-		[MacCatalyst (13, 1)]
 		BGR10_XR = 554,
 		/// <summary>Extended-range BGR with 10 bits per color component, the sRGB transfer function, and no alpha channel.</summary>
-		[MacCatalyst (13, 1)]
 		BGR10_XR_sRGB = 555,
 		/// <summary>Defers the attachment's pixel format to render pipeline specialization.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -869,18 +820,16 @@ namespace Metal {
 		/// <summary>A function that shaders can call through a visible function table.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		Visible = 5,
 		/// <summary>A ray-tracing function that tests or filters intersections during traversal.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		Intersection = 6,
 		/// <summary>A mesh shader that generates geometry for rasterization.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Mesh = 7,
 		/// <summary>An object shader that launches mesh shader threadgroups and can pass data to them.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Object = 8,
 	}
 
@@ -1032,7 +981,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the ways in which a <see cref="Metal.IMTLTexture" /> may be used.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MTLTextureUsage : ulong {
@@ -1048,12 +996,11 @@ namespace Metal {
 		PixelFormatView = 0x0010,
 
 		/// <summary>Indicates that shaders can perform atomic operations on the texture.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		ShaderAtomic = 0x20,
 	}
 
 	/// <summary>Holds options used by buffer and texture objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MTLResourceOptions : ulong {
@@ -1063,7 +1010,6 @@ namespace Metal {
 		CpuCacheModeWriteCombined = MTLCpuCacheMode.WriteCombined << 0,
 
 		/// <summary>Indicates that the resource is stored in a location where both the GPU and CPU can access it.</summary>
-		[MacCatalyst (13, 1)]
 		StorageModeShared = MTLStorageMode.Shared << 4,
 		/// <summary>Uses managed storage, which requires explicit synchronization of CPU and GPU changes.</summary>
 		[NoiOS]
@@ -1071,20 +1017,16 @@ namespace Metal {
 		[NoMacCatalyst]
 		StorageModeManaged = MTLStorageMode.Managed << 4,
 		/// <summary>Stores the resource where only the GPU can access it.</summary>
-		[MacCatalyst (13, 1)]
 		StorageModePrivate = MTLStorageMode.Private << 4,
 
 		/// <summary>Indicates that the resource is a temporary render target and is stored only on the tile.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		StorageModeMemoryless = MTLStorageMode.Memoryless << 4,
 
 		/// <summary>Indicates that the developer must track command encoder dependencies with fences.</summary>
-		[MacCatalyst (13, 1)]
 		HazardTrackingModeUntracked = 1 << 8,
 
 		/// <summary>Lets Metal automatically track command encoder dependencies for the resource where automatic hazard tracking is supported.</summary>
-		[MacCatalyst (13, 1)]
 		HazardTrackingModeTracked = 1 << 9,
 	}
 
@@ -1099,10 +1041,8 @@ namespace Metal {
 		/// <summary>Advances the attribute data after the configured number of instances.</summary>
 		PerInstance,
 		/// <summary>Advances the attribute data for each tessellation patch.</summary>
-		[MacCatalyst (13, 1)]
 		PerPatch = 3,
 		/// <summary>Advances the attribute data for each control point of a tessellation patch.</summary>
-		[MacCatalyst (13, 1)]
 		PerPatchControlPoint = 4,
 	}
 
@@ -1241,120 +1181,94 @@ namespace Metal {
 		/// <summary>Indicates vector of four Boolean values</summary>
 		Bool4 = 56,
 		/// <summary>Indicates a texture.</summary>
-		[MacCatalyst (13, 1)]
 
 		Texture = 58,
 		/// <summary>Indicates a sampler.</summary>
-		[MacCatalyst (13, 1)]
 		Sampler = 59,
 		/// <summary>Indicates a pointer.</summary>
-		[MacCatalyst (13, 1)]
 		Pointer = 60,
 		/// <summary>Indicates an unsigned 8-bit normalized integer.</summary>
-		[MacCatalyst (13, 1)]
 
 		[NoMac, TV (14, 5)] R8Unorm = 62,
 		/// <summary>Indicates a signed 8-bit normalized integer.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] R8Snorm = 63,
 		/// <summary>Indicates an unsigned 16-bit normalized integer.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] R16Unorm = 64,
 		/// <summary>Indicates a signed 16-bit normalized integer.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] R16Snorm = 65,
 		/// <summary>Indicates a value that contains two unsigned 8-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rg8Unorm = 66,
 		/// <summary>Indicates a value that contains two signed 8-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rg8Snorm = 67,
 		/// <summary>Indicates a value that contains two unsigned 16-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rg16Unorm = 68,
 		/// <summary>Indicates a value that contains two signed 16-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rg16Snorm = 69,
 		/// <summary>Indicates a value that contains four unsigned 8-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgba8Unorm = 70,
 		/// <summary>Indicates normalized unsigned 8-bit RGBA values, convertible to sRGB.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgba8Unorm_sRgb = 71,
 		/// <summary>Indicates a value that contains four signed 8-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgba8Snorm = 72,
 		/// <summary>Indicates a value that contains four unsigned 16-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgba16Unorm = 73,
 		/// <summary>Indicates a value that contains four signed 16-bit normalized integer components.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgba16Snorm = 74,
 		/// <summary>Indicates a packed RGBA normalized integer value with 10 bits each for RGB and 2 bits for A.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgb10A2Unorm = 75,
 		/// <summary>Indicates a 32-bit packed floating point RGB value with 11 bits for R and G and 10 bits for B.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rg11B10Float = 76,
 		/// <summary>Indicates a packed RGBE normalized floating point value with 9 bits each for R, G, and B, with a 5-bit exponent.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Rgb9E5Float = 77,
 		/// <summary>Indicates a render pipeline state.</summary>
-		[MacCatalyst (13, 1)]
 
 		RenderPipeline = 78,
 		/// <summary>Indicates a compute pipeline state.</summary>
-		[MacCatalyst (13, 1)]
 		ComputePipeline = 79,
 		/// <summary>Indicates an indirect command buffer.</summary>
-		[MacCatalyst (13, 1)]
 		IndirectCommandBuffer = 80,
 
 		/// <summary>Indicates a signed 64-bit integer.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long = 81,
 		/// <summary>Indicates a vector of two signed 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long2 = 82,
 		/// <summary>Indicates a vector of three signed 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long3 = 83,
 		/// <summary>Indicates a vector of four signed 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] Long4 = 84,
 		/// <summary>Indicates an unsigned 64-bit integer.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong = 85,
 		/// <summary>Indicates a vector of two unsigned 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong2 = 86,
 		/// <summary>Indicates a vector of three unsigned 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong3 = 87,
 		/// <summary>Indicates a vector of four unsigned 64-bit integers.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)] ULong4 = 88,
 		/// <summary>Indicates a table of shader-callable functions.</summary>
-		[MacCatalyst (14, 0)]
+		[iOS (15, 0), TV (15, 0)] Long = 81,
+		[iOS (15, 0), TV (15, 0)] Long2 = 82,
+		[iOS (15, 0), TV (15, 0)] Long3 = 83,
+		[iOS (15, 0), TV (15, 0)] Long4 = 84,
+		[iOS (15, 0), TV (15, 0)] ULong = 85,
+		[iOS (15, 0), TV (15, 0)] ULong2 = 86,
+		[iOS (15, 0), TV (15, 0)] ULong3 = 87,
+		[iOS (15, 0), TV (15, 0)] ULong4 = 88,
 
 		[iOS (14, 0), TV (16, 0)]
 		VisibleFunctionTable = 115,
 		/// <summary>Indicates a table of ray-tracing intersection functions.</summary>
-		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		IntersectionFunctionTable = 116,
 		/// <summary>Indicates a ray-tracing acceleration structure built from geometry.</summary>
-		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		PrimitiveAccelerationStructure = 117,
 		/// <summary>Indicates a ray-tracing acceleration structure built from instances.</summary>
-		[MacCatalyst (14, 0)]
 		[iOS (14, 0), TV (16, 0)]
 		InstanceAccelerationStructure = 118,
 
 		/// <summary>Indicates a bfloat16 value.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		BFloat = 121,
 		/// <summary>Indicates a vector of two bfloat16 values.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		BFloat2 = 122,
 		/// <summary>Indicates a vector of three bfloat16 values.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		BFloat3 = 123,
 		/// <summary>Indicates a vector of four bfloat16 values.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		BFloat4 = 124,
 		/// <summary>Indicates a depth and stencil state object.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -1376,32 +1290,26 @@ namespace Metal {
 		/// <summary>The argument binds a sampler state.</summary>
 		Sampler = 3,
 		/// <summary>The argument uses per-pixel imageblock data.</summary>
-		[MacCatalyst (13, 1)]
 
 		[NoMac, TV (14, 5)] ImageblockData = 16,
 		/// <summary>The argument uses an imageblock shared by threads in a tile.</summary>
-		[MacCatalyst (13, 1)]
 		[NoMac, TV (14, 5)] Imageblock = 17,
 
 		/// <summary>The argument binds a table of shader-callable functions.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		VisibleFunctionTable = 24,
 		/// <summary>The argument binds a ray-tracing acceleration structure built from geometry.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		PrimitiveAccelerationStructure = 25,
 		/// <summary>The argument binds a ray-tracing acceleration structure built from instances.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		InstanceAccelerationStructure = 26,
 		/// <summary>The argument binds a table of ray-tracing intersection functions.</summary>
 		[iOS (14, 0)]
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		IntersectionFunctionTable = 27,
 	}
 
@@ -1443,7 +1351,6 @@ namespace Metal {
 		/// <summary>Fails pipeline creation if Metal cannot find a required function in the binary archives instead of compiling it.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		FailOnBinaryArchiveMiss = 4,
 	}
 
@@ -1592,7 +1499,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates Metal shader programming language versions.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLLanguageVersion : ulong {
 		/// <summary>Indicates version 1.0.</summary>
@@ -1602,29 +1508,24 @@ namespace Metal {
 		/// <summary>Indicates version 1.1.</summary>
 		v1_1 = (1 << 16) + 1,
 		/// <summary>Indicates version 1.2.</summary>
-		[MacCatalyst (13, 1)]
 		v1_2 = (1 << 16) + 2,
 		/// <summary>Indicates version 2.0.</summary>
-		[MacCatalyst (13, 1)]
 		v2_0 = (2 << 16),
 		/// <summary>Indicates Metal Shading Language version 2.1.</summary>
-		[MacCatalyst (13, 1)]
 		v2_1 = (2 << 16) + 1,
 		/// <summary>Indicates Metal Shading Language version 2.2.</summary>
-		[MacCatalyst (13, 1)]
 		v2_2 = (2 << 16) + 2,
 		/// <summary>Indicates Metal Shading Language version 2.3.</summary>
 		[iOS (14, 0), TV (14, 0)]
-		[MacCatalyst (14, 0)]
 		v2_3 = (2 << 16) + 3,
 		/// <summary>Indicates Metal Shading Language version 2.4.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		v2_4 = (2uL << 16) + 4,
 		/// <summary>Indicates Metal Shading Language version 3.0.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		v3_0 = (3uL << 16) + 0,
 		/// <summary>Indicates Metal Shading Language version 3.1.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		v3_1 = (3uL << 16) + 1,
 		/// <summary>Indicates Metal Shading Language version 3.2.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
@@ -1638,7 +1539,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates values that indicate whether to clip or clamp depth values.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLDepthClipMode : ulong {
 		/// <summary>Clips primitives against the near and far depth planes.</summary>
@@ -1648,7 +1548,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates blitting options.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum MTLBlitOption : ulong {
@@ -1660,12 +1559,10 @@ namespace Metal {
 		StencilFromDepthStencil = 1 << 1,
 		/// <summary>Indicates that compressed row-major, linearly arranged PVRTC texture data will be blitted.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		RowLinearPvrtc = 1 << 2,
 	}
 
 	/// <summary>Specifies where resource data is stored and how the CPU and GPU can access it.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLStorageMode : ulong {
 		/// <summary>Indicates that both the CPU and GPU can access the location of the resource.</summary>
@@ -1679,7 +1576,6 @@ namespace Metal {
 		Private = 2,
 		/// <summary>Indicates the memory mode for an unbacked temporary render target.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		Memoryless = 3,
 	}
 
@@ -1697,7 +1593,6 @@ namespace Metal {
 	/// <summary>Specifies the color returned for out-of-range coordinates in clamp-to-border-color address mode.</summary>
 	[TV (16, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLSamplerBorderColor : ulong {
 		/// <summary>Returns black with an alpha of zero.</summary>
@@ -1709,7 +1604,6 @@ namespace Metal {
 	}
 
 	/// <summary>Specifies the primitive topology class for a render pipeline.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPrimitiveTopologyClass : ulong {
 		/// <summary>Does not specify a topology class.</summary>
@@ -1723,7 +1617,6 @@ namespace Metal {
 	}
 
 	/// <summary>Controls how the tessellator rounds tessellation factors when dividing a patch.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationPartitionMode : ulong {
 		/// <summary>Rounds the factor up to a power of two.</summary>
@@ -1737,7 +1630,6 @@ namespace Metal {
 	}
 
 	/// <summary>Specifies the numeric representation of values in a tessellation factor buffer.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationFactorFormat : ulong {
 		/// <summary>Stores each factor as a 16-bit half-precision floating-point value.</summary>
@@ -1745,7 +1637,6 @@ namespace Metal {
 	}
 
 	/// <summary>Specifies how the tessellator indexes control points.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationControlPointIndexType : ulong {
 		/// <summary>Uses control points in order without an index buffer.</summary>
@@ -1757,7 +1648,6 @@ namespace Metal {
 	}
 
 	/// <summary>Specifies how tessellation factors are shared across patches and instances.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLTessellationFactorStepFunction : ulong {
 		/// <summary>Uses one set of tessellation factors for all patches and instances.</summary>
@@ -1771,7 +1661,6 @@ namespace Metal {
 	}
 
 	/// <summary>Identifies the type of input patch used by a post-tessellation vertex function.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLPatchType : ulong {
 		/// <summary>The function does not take tessellation patches.</summary>
@@ -1783,7 +1672,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates formats for function attributes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLAttributeFormat : ulong {
 		/// <summary>Indicates an invalid format.</summary>
@@ -1871,45 +1759,34 @@ namespace Metal {
 		/// <summary>Four packed unsigned normalized integers: three 10-bit components and one 2-bit component.</summary>
 		UInt1010102Normalized = 41,
 		/// <summary>Four unsigned normalized 8-bit components in BGRA order.</summary>
-		[MacCatalyst (13, 1)]
 		UChar4Normalized_Bgra = 42,
 		/// <summary>Indicates a single unsigned 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		UChar = 45,
 		/// <summary>Indicates a single signed 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		Char = 46,
 		/// <summary>One unsigned normalized 8-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UCharNormalized = 47,
 		/// <summary>Indicates a single normalized signed 8-bit character.</summary>
-		[MacCatalyst (13, 1)]
 		CharNormalized = 48,
 		/// <summary>One unsigned 16-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UShort = 49,
 		/// <summary>Indicates a single signed 16-bit two's complement value.</summary>
-		[MacCatalyst (13, 1)]
 		Short = 50,
 		/// <summary>One unsigned normalized 16-bit integer.</summary>
-		[MacCatalyst (13, 1)]
 		UShortNormalized = 51,
 		/// <summary>Indicates a single normalized signed 16-bit two's complement value.</summary>
-		[MacCatalyst (13, 1)]
 		ShortNormalized = 52,
 		/// <summary>Indicates a single half-precision floating point value.</summary>
-		[MacCatalyst (13, 1)]
 		Half = 53,
 		/// <summary>A packed unsigned floating-point RGB value with 11 bits each for red and green and 10 bits for blue.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		FloatRG11B10 = 54,
 		/// <summary>A packed unsigned floating-point RGB value with three 9-bit mantissas and a shared 5-bit exponent.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		FloatRGB9E5 = 55,
 	}
 
 	/// <summary>Specifies when a shader fetches new attribute data from a buffer.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLStepFunction : ulong {
 		/// <summary>Uses the same attribute data throughout the draw or dispatch.</summary>
@@ -1933,7 +1810,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the stages of a render pass.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLRenderStages : ulong {
 		/// <summary>The vertex stage.</summary>
@@ -1941,19 +1817,18 @@ namespace Metal {
 		/// <summary>The fragment stage.</summary>
 		Fragment = (1 << 1),
 		/// <summary>The tile stage.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		Tile = (1uL << 2),
 
 		/// <summary>The object stage of a mesh shader pipeline.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Object = (1uL << 3),
 		/// <summary>The mesh stage of a mesh shader pipeline.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Mesh = (1uL << 4),
 	}
 
 	/// <summary>Enumerates resource usage patterns.</summary>
-	[MacCatalyst (13, 1)]
 	[Native, Flags]
 	public enum MTLResourceUsage : ulong {
 		/// <summary>Indicates reading operations.</summary>
@@ -1965,7 +1840,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates buffer mutability descriptions.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLMutability : ulong {
 		/// <summary>Indicates the default mutability of the buffer, by tupe.</summary>
@@ -1977,7 +1851,6 @@ namespace Metal {
 	}
 
 	/// <summary>Identifies which sets of texture formats a device supports for simultaneous shader reads and writes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLReadWriteTextureTier : ulong {
 		/// <summary>The device does not support textures declared with read-write access in shaders.</summary>
@@ -1989,7 +1862,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates argument buffer tiers.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLArgumentBuffersTier : ulong {
 		/// <summary>Indicates tier one.</summary>
@@ -1999,7 +1871,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates store action options.</summary>
-	[MacCatalyst (13, 1)]
 	[Native, Flags]
 	public enum MTLStoreActionOptions : ulong {
 		/// <summary>Indicates no store action modification.</summary>
@@ -2009,7 +1880,6 @@ namespace Metal {
 	}
 
 	/// <summary>Controls whether compute dispatches in a command encoder can overlap.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLDispatchType : ulong {
 		/// <summary>Runs compute dispatches in the order they are encoded, without overlap.</summary>
@@ -2020,7 +1890,6 @@ namespace Metal {
 
 	/// <summary>Specifies which resource accesses a memory barrier orders.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLBarrierScope : ulong {
 		/// <summary>Includes accesses to buffers.</summary>
@@ -2035,7 +1904,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the types of commands that an indirect command buffer can contain.</summary>
 	[Flags]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLIndirectCommandType : ulong {
 		/// <summary>Draw commands.</summary>
@@ -2044,29 +1912,24 @@ namespace Metal {
 		DrawIndexed = 1 << 1,
 		/// <summary>Tessellated patch draw commands.</summary>
 		[TV (14, 5)]
-		[MacCatalyst (13, 1)]
 		DrawPatches = 1 << 2,
 		/// <summary>Indexed tessellated patch draw commands.</summary>
 		[TV (14, 5)]
-		[MacCatalyst (13, 1)]
 		DrawIndexedPatches = 1 << 3,
 		/// <summary>Concurrent compute dispatch commands, specified using threadgroups.</summary>
-		[MacCatalyst (13, 1)]
 		ConcurrentDispatch = 1 << 5,
 		/// <summary>Concurrent compute dispatch commands, specified using threads.</summary>
-		[MacCatalyst (13, 1)]
 		ConcurrentDispatchThreads = 1 << 6,
 		/// <summary>Mesh draw commands, specified using threadgroups.</summary>
-		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
+		[NoMac, iOS (17, 0), TV (18, 1)]
 		DrawMeshThreadgroups = (1uL << 7),
 		/// <summary>Mesh draw commands, specified using threads.</summary>
-		[NoMac, iOS (17, 0), TV (18, 1), MacCatalyst (17, 0)]
+		[NoMac, iOS (17, 0), TV (18, 1)]
 		DrawMeshThreads = (1uL << 8),
 	}
 
 	/// <summary>Specifies which stencil sample to keep when resolving a multisample attachment.</summary>
 	[TV (14, 5)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLMultisampleStencilResolveFilter : ulong {
 		/// <summary>Uses stencil sample zero. This is the default.</summary>
@@ -2078,7 +1941,6 @@ namespace Metal {
 
 	/// <summary>Enumerates how a sparse texture region is aligned to tile boundaries.</summary>
 	[Flags, TV (17, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLSparseTextureRegionAlignmentMode : ulong {
 		/// <summary>The region is expanded to the nearest tile boundaries.</summary>
@@ -2089,7 +1951,6 @@ namespace Metal {
 
 	/// <summary>Enumerates whether a sparse texture region is mapped or unmapped.</summary>
 	[Flags, TV (17, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLSparseTextureMappingMode : ulong {
 		/// <summary>Maps the region to memory.</summary>
@@ -2099,7 +1960,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates how Metal tracks hazards for a resource.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHazardTrackingMode : ulong {
 		/// <summary>Uses the default hazard tracking mode of the resource type.</summary>
@@ -2111,7 +1971,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the errors that can occur when starting a GPU capture.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("MTLCaptureErrorDomain")]
 	public enum MTLCaptureError : long {
@@ -2124,7 +1983,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the families of GPUs that Metal supports.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLGpuFamily : long {
 		/// <summary>The Apple1 GPU family.</summary>
@@ -2139,11 +1997,9 @@ namespace Metal {
 		Apple5 = 1005,
 		/// <summary>The Apple6 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Apple6 = 1006,
 		/// <summary>The Apple7 GPU family.</summary>
 		[NoTV, iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Apple7 = 1007,
 		/// <summary>The Apple8 GPU family.</summary>
 		Apple8 = 1008,
@@ -2171,7 +2027,7 @@ namespace Metal {
 		iOSMac2 = 4002,
 
 		/// <summary>The Metal 3 GPU family.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Metal3 = 5001,
 		/// <summary>The Metal 4 GPU family.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -2179,7 +2035,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates how a heap allocates resources.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLHeapType : long {
 		/// <summary>Metal chooses the placement of resources in the heap.</summary>
@@ -2188,12 +2043,10 @@ namespace Metal {
 		Placement = 1,
 		/// <summary>The heap is for sparse textures and buffers.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (13, 1)]
 		Sparse = 2,
 	}
 
 	/// <summary>Enumerates where a GPU capture is stored.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum MTLCaptureDestination : long {
 		/// <summary>The capture is sent to Xcode's developer tools.</summary>
@@ -2219,7 +2072,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the errors that can occur when creating a counter sample buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("MTLCounterErrorDomain")]
 	public enum MTLCounterSampleBufferError : long {
@@ -2233,7 +2085,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the names of the counters and counter sets that are commonly available on Metal devices.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum MTLCommonCounter {
 		/// <summary>The GPU timestamp.</summary>
 		[Field ("MTLCommonCounterTimestamp")]
@@ -2310,7 +2161,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the options for an instance in an acceleration structure.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum MTLAccelerationStructureInstanceOptions : uint {
 		/// <summary>No options.</summary>
 		None = 0x0,
@@ -2326,7 +2176,6 @@ namespace Metal {
 
 	/// <summary>Enumerates how an acceleration structure will be used, so Metal can optimize it.</summary>
 	[iOS (14, 0), TV (16, 0)]
-	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLAccelerationStructureUsage : ulong {
@@ -2337,7 +2186,7 @@ namespace Metal {
 		/// <summary>Prefers a faster build over faster ray intersection.</summary>
 		PreferFastBuild = (1uL << 1),
 		/// <summary>Allows larger limits on the number of geometries and instances.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+		[iOS (15, 0), TV (16, 0)]
 		ExtendedLimits = (1uL << 2),
 		/// <summary>Prefers faster ray intersection over a faster build.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -2349,7 +2198,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the errors that can occur when using a binary archive.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLBinaryArchiveDomain")]
 	[Native]
 	public enum MTLBinaryArchiveError : ulong {
@@ -2367,7 +2215,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the options for reporting errors from a command buffer.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum MTLCommandBufferErrorOption : ulong {
@@ -2379,7 +2226,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the execution state of a command encoder after an error.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCommandEncoderErrorState : long {
 		/// <summary>The state of the encoder is unknown.</summary>
@@ -2396,7 +2242,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the points in a command encoder where counters can be sampled.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLCounterSamplingPoint : ulong {
 		/// <summary>Counters can be sampled at the start and end of a pass stage.</summary>
@@ -2413,7 +2258,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the errors that can occur when using a Metal dynamic library.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[ErrorDomain ("MTLDynamicLibraryDomain")]
 	[Native]
 	public enum MTLDynamicLibraryError : ulong {
@@ -2433,7 +2277,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the types of messages that a Metal function can log.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionLogType : ulong {
 		/// <summary>A message produced by shader validation.</summary>
@@ -2442,17 +2285,15 @@ namespace Metal {
 
 	/// <summary>Enumerates the options for compiling a Metal function.</summary>
 	[Flags, iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLFunctionOptions : ulong {
 		/// <summary>No options.</summary>
 		None = 0x0,
 		/// <summary>Compiles the function to a binary.</summary>
 		[TV (16, 0)]
-		[MacCatalyst (14, 0)]
 		CompileToBinary = 1uL << 0,
 		/// <summary>Stores the function in a Metal pipelines script. Deprecated; use <see cref="MTLFunctionOptions.StoreFunctionInMetalPipelinesScript" /> instead.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'StoreFunctionInMetalPipelinesScript' instead.")]
@@ -2471,7 +2312,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the capabilities that an intersection function uses, which determine its signature.</summary>
 	[Flags, iOS (14, 0), TV (16, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLIntersectionFunctionSignature : ulong {
 		/// <summary>No capabilities.</summary>
@@ -2483,19 +2323,19 @@ namespace Metal {
 		/// <summary>The function uses world-space origin and direction.</summary>
 		WorldSpaceData = (1uL << 2),
 		/// <summary>The function supports motion in instances.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		InstanceMotion = (1uL << 3),
 		/// <summary>The function supports motion in primitives.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		PrimitiveMotion = (1uL << 4),
 		/// <summary>The function uses the extended limits for geometries and instances.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		ExtendedLimits = (1uL << 5),
 		/// <summary>The function uses the maximum number of acceleration structure levels.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		MaxLevels = (1uL << 6),
 		/// <summary>The function uses curve data.</summary>
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		CurveData = (1uL << 7),
 		/// <summary>The function uses an intersection function buffer.</summary>
 		[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0), TV (26, 0)]
@@ -2507,7 +2347,6 @@ namespace Metal {
 
 	/// <summary>Enumerates the types of Metal libraries.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum MTLLibraryType : long {
 		/// <summary>A library that can be loaded and used directly.</summary>
@@ -2517,7 +2356,6 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the values a texture channel can be mapped to when reading a texture.</summary>
-	[MacCatalyst (13, 1)]
 	public enum MTLTextureSwizzle : byte {
 		/// <summary>The channel reads as 0.</summary>
 		Zero = 0,
@@ -2534,7 +2372,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates what happens to a motion path outside its time range.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
+	[iOS (15, 0), TV (17, 0)]
 	public enum MTLMotionBorderMode : uint {
 		/// <summary>The motion is clamped to the first or last keyframe.</summary>
 		Clamp = 0,
@@ -2543,7 +2381,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the layouts of instance descriptors in an instance acceleration structure.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureInstanceDescriptorType : ulong {
 		/// <summary>The default instance descriptor layout.</summary>
@@ -2553,15 +2391,15 @@ namespace Metal {
 		/// <summary>The descriptor supports motion (animated) instances.</summary>
 		Motion = 2,
 		/// <summary>The descriptor refers to its acceleration structure indirectly, using a resource ID.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		Indirect = 3,
 		/// <summary>The descriptor supports motion and refers to its acceleration structure indirectly.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		IndirectMotion = 4,
 	}
 
 	/// <summary>Enumerates the types of texture compression.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), TV (17, 0)]
+	[iOS (15, 0), TV (17, 0)]
 	[Native]
 	public enum MTLTextureCompressionType : long {
 		/// <summary>Lossless compression, which preserves the texture's contents.</summary>
@@ -2571,7 +2409,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the data that can be updated when refitting an acceleration structure.</summary>
-	[Flags, iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[Flags, iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLAccelerationStructureRefitOptions : ulong {
 		/// <summary>Refits the structure using updated vertex data.</summary>
@@ -2581,7 +2419,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the types of resources that can be bound to a shader.</summary>
-	[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
+	[iOS (14, 0), TV (14, 0)]
 	[Native]
 	public enum MTLBindingType : long {
 		/// <summary>A buffer.</summary>
@@ -2612,7 +2450,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates how an I/O command queue runs its command buffers.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCommandQueueType : long {
 		/// <summary>Command buffers can run at the same time.</summary>
@@ -2622,7 +2460,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the compression methods supported for I/O file handles.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionMethod : long {
 		/// <summary>Zlib compression.</summary>
@@ -2638,7 +2476,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the status of a compression operation.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOCompressionStatus : long {
 		/// <summary>The compression finished successfully.</summary>
@@ -2648,7 +2486,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the errors that can occur with Metal I/O.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	[ErrorDomain ("MTLIOErrorDomain")]
 	[UnsupportedSimulator ("ios")]
@@ -2661,7 +2499,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the priorities of an I/O command queue.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOPriority : long {
 		/// <summary>High priority.</summary>
@@ -2673,7 +2511,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the status of an I/O command buffer.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLIOStatus : long {
 		/// <summary>The commands haven't finished yet.</summary>
@@ -2687,7 +2525,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the optimization levels for compiling a Metal library.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLLibraryOptimizationLevel : long {
 		/// <summary>Optimizes for performance.</summary>
@@ -2697,7 +2535,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the page sizes of sparse resources.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLSparsePageSize : long {
 		/// <summary>Pages are 16 KB.</summary>
@@ -2709,7 +2547,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates how a shader accesses a bound resource.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum MTLBindingAccess : long {
 		/// <summary>The shader can only read the resource.</summary>
@@ -2721,7 +2559,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the cross-section types of a curve.</summary>
-	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveType : long {
 		/// <summary>The curve has a round cross-section.</summary>
@@ -2731,7 +2569,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the basis functions used to define curves in ray tracing.</summary>
-	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveBasis : long {
 		/// <summary>A B-spline curve.</summary>
@@ -2745,7 +2583,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the shapes at the ends of a curve.</summary>
-	[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[Native]
 	public enum MTLCurveEndCaps : long {
 		/// <summary>The curve ends have no caps.</summary>
@@ -2757,7 +2595,7 @@ namespace Metal {
 	}
 
 	/// <summary>Enumerates the visibility of symbols in a compiled Metal library.</summary>
-	[iOS (16, 4), MacCatalyst (16, 4), TV (16, 4)]
+	[iOS (16, 4), TV (16, 4)]
 	[Native]
 	public enum MTLCompileSymbolVisibility : long {
 		/// <summary>Symbols have the default visibility.</summary>

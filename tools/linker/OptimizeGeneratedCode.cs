@@ -662,8 +662,17 @@ namespace Xamarin.Linker {
 		//     <selector and arguments>
 		//     call X_objc_msgSendSuper_Y                   => call X_objc_msgSend_Y
 		//
-		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), and nothing may
-		// branch into the middle of it (the code after the second 'ldloca V' grows), so short branches across it stay in range.
+		// The C# compiler may also create the struct first, and then copy it into the variable:
+		//
+		//     ldarg.0                                      => nop
+		//     nop       // was 'ldarg.0'                   => nop
+		//     ldc.i4.1  // was 'call get_IsDirectBinding'  => nop
+		//     newobj ObjCSuper::.ctor (NSObject, bool)     => nop
+		//     stloc V                                      => nop
+		//
+		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), or the same size
+		// for 'stloc.0' to 'stloc.3', and nothing may branch into the middle of it (the code after the second 'ldloca V' grows),
+		// so short branches across it stay in range.
 		static bool ProcessObjCSuperConstructor (OptimizeGeneratedCodeData data, MethodDefinition caller, Instruction ins)
 		{
 			if (data.Optimizations.InlineIsDirectBinding != true)
@@ -680,17 +689,38 @@ namespace Xamarin.Linker {
 			var isDirectBinding = ins.Previous;
 			var inlinedThis = isDirectBinding?.Previous;
 			var objArgument = inlinedThis?.Previous;
-			var superAddress = objArgument?.Previous;
-			if (isDirectBinding?.OpCode.Code != Code.Ldc_I4_1 || inlinedThis?.OpCode.Code != Code.Nop || objArgument?.OpCode.Code != Code.Ldarg_0 || superAddress is null || !IsLoadLocalAddress (superAddress))
+			if (isDirectBinding?.OpCode.Code != Code.Ldc_I4_1 || inlinedThis?.OpCode.Code != Code.Nop || objArgument is null || objArgument.OpCode.Code != Code.Ldarg_0)
 				return false;
-			var variable = (VariableDefinition) superAddress.Operand;
+
+			// Find the first and the last instruction that creates the struct, and the variable for the struct.
+			Instruction? first;
+			Instruction? last;
+			VariableDefinition? variable;
+			if (ins.OpCode.Code == Code.Newobj) {
+				first = objArgument;
+				last = ins.Next;
+				variable = last?.OpCode.Code switch {
+					Code.Stloc_0 => caller.Body.Variables [0],
+					Code.Stloc_1 => caller.Body.Variables [1],
+					Code.Stloc_2 => caller.Body.Variables [2],
+					Code.Stloc_3 => caller.Body.Variables [3],
+					Code.Stloc or Code.Stloc_S => (VariableDefinition) last.Operand,
+					_ => null,
+				};
+			} else {
+				first = objArgument.Previous;
+				last = ins;
+				variable = first is not null && IsLoadLocalAddress (first) ? (VariableDefinition) first.Operand : null;
+			}
+			if (first is null || last is null || variable is null)
+				return false;
 
 			// The struct won't be initialized anymore, so it can't be used anywhere else.
 			if (caller.Body.Instructions.Count (v => IsVariableReference (v, variable)) != 2)
 				return false;
 
 			// Find where the address of the struct is loaded ('ldloca V; conv.u').
-			var use = ins.Next;
+			var use = last.Next;
 			while (use is not null && !IsLoadLocalAddress (use, variable)) {
 				// Don't try to handle any control flow between creating the struct and using it.
 				if (use.OpCode.FlowControl is not (FlowControl.Next or FlowControl.Call))
@@ -719,7 +749,7 @@ namespace Xamarin.Linker {
 
 			// Don't change anything if there are branches into the middle of the code that's changed (see the comment above).
 			var changedInstructions = new HashSet<Instruction> ();
-			for (var i = superAddress.Next; i is not null && i != msgSend.Next; i = i.Next)
+			for (var i = first.Next; i is not null && i != msgSend.Next; i = i.Next)
 				changedInstructions.Add (i);
 			if (caller.Body.Instructions.Any (v => v.Operand is Instruction target ? changedInstructions.Contains (target) : v.Operand is Instruction [] targets && targets.Any (changedInstructions.Contains)))
 				return false;
@@ -753,10 +783,8 @@ namespace Xamarin.Linker {
 			if (getHandle is null || toIntPtr is null)
 				return false;
 
-			Nop (superAddress);
-			Nop (objArgument);
-			Nop (isDirectBinding);
-			Nop (ins);
+			for (var i = first; i is not null && i != last.Next; i = i.Next)
+				Nop (i);
 			use.OpCode = OpCodes.Ldarg_0;
 			use.Operand = null;
 			convU.OpCode = OpCodes.Call;

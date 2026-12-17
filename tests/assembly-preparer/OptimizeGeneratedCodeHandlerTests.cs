@@ -223,8 +223,9 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		// Bindings send messages with 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper. Nothing subclasses
 		// NSDate, so IsDirectBinding is known to be true for NSDate, and the optimizer turns this into a plain objc_msgSend
 		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
-		// IsDirectBinding is known to be true for MyWrapper too, but its methods use the address of the struct twice, or
-		// branch into the code that would be changed, so they must also stay the same.
+		// IsDirectBinding is known to be true for MyWrapper too: MyWrapper.Copied must be changed like NSDate (even though
+		// the C# compiler creates the struct differently there), but the other methods use the address of the struct twice,
+		// or branch into the code that would be changed, so they must stay the same.
 		var code = @"
 		using System;
 		using System.Runtime.InteropServices;
@@ -260,6 +261,15 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 				} while (--count > 0);
 				return rv;
 			}
+
+			// The C# compiler creates the struct with 'newobj' and copies it into the variable here (because of the 'using' variable).
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr Copied ()
+			{
+				using var disposable = new NSObject ();
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				return IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+			}
 		}";
 
 		using var preparer = CreatePreparer (platform, p => {
@@ -290,5 +300,9 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 			Assert.That (wrapperCalls, Does.Contain (".ctor"), $"MyWrapper.{methodName}: ObjCSuper");
 			Assert.That (wrapperCalls, Does.Not.Contain ("IntPtr_objc_msgSend"), $"MyWrapper.{methodName}");
 		}
+
+		var copiedCalls = GetCalls ("Test", "MyWrapper", "Copied");
+		Assert.That (copiedCalls, Does.Contain ("IntPtr_objc_msgSend"), "MyWrapper.Copied");
+		Assert.That (copiedCalls, Does.Not.Contain ("IntPtr_objc_msgSendSuper"), "MyWrapper.Copied");
 	}
 }

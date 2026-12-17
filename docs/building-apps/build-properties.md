@@ -12,11 +12,13 @@ They're specified within the project file, for example *MyApp.csproj*, within
 an MSBuild PropertyGroup.
 
 > [!IMPORTANT]
-> Runtime-specific Mono properties on this page apply to supported builds targeting
-> .NET 10 or earlier that use the Mono runtime. Starting with .NET 11, CoreCLR
-> is the default runtime for iOS, tvOS, and Mac Catalyst (NativeAOT remains a
-> separate option). Setting `UseMonoRuntime=true` is unsupported on all four
-> platforms. On iOS, tvOS, and Mac Catalyst, the .NET SDK reports `NETSDK1242`.
+> Runtime-specific Mono properties on this page describe .NET 10 and earlier.
+> Starting with .NET 11, CoreCLR is the default runtime on all four platforms
+> (NativeAOT remains a separate option). `UseMonoRuntime=true` is unsupported;
+> the SDK rejects it and may report `NETSDK1242` first (on iOS, tvOS and Mac
+> Catalyst in .NET 11, and on all four platforms in .NET 12 and later).
+> Mono-only settings such as `UseInterpreter` and `EnableSGenConc` have no
+> effect; unsupported Mono AOT settings produce errors or warnings.
 
 ## AltoolPath
 
@@ -318,6 +320,9 @@ Only applicable to macOS and Mac Catalyst apps, but it's recommended to use the 
 ## CodesignProvision
 
 Specifies the provisioning profile to use when signing the app bundle.
+The value can be the profile's name or UUID. If multiple profiles have the same
+name and signing identity detection fails, the error lists their UUIDs. Specify
+the UUID to uniquely identify the intended profile.
 
 ## CodesignResourceRules
 
@@ -729,9 +734,7 @@ Enables the concurrent mode for the SGen garbage collector.
 
 Only applicable to iOS, tvOS and Mac Catalyst (when not using NativeAOT).
 
-This property only has an effect when using the Mono runtime, and a warning
-will be shown if it's set when not using the Mono runtime (for instance when
-using CoreCLR).
+This property has no effect in .NET 11 and later. Setting it to `true` produces a warning.
 
 ## EventSourceSupport
 
@@ -1180,8 +1183,8 @@ has the `[Obsolete]` attribute (which is one of the attributes that are
 removed). This is low enough risk to justify removing these attributes by
 default because of the size savings.
 
-The list of attributes that are removed may change in the future, but at the
-time of this writing (for .NET 10), these are the attributes:
+The list of attributes removed may change in the future. For current supported
+builds, these are the attributes:
 
 * Microsoft.CodeAnalysis.EmbeddedAttribute
 * System.CLSCompliantAttribute
@@ -1225,7 +1228,6 @@ time of this writing (for .NET 10), these are the attributes:
 * System.Runtime.CompilerServices.ExtensionAttribute
 * System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute
 * System.Runtime.CompilerServices.InterpolatedStringHandlerAttribute
-* System.Runtime.CompilerServices.IntrinsicAttribute
 * System.Runtime.CompilerServices.IsReadOnlyAttribute
 * System.Runtime.CompilerServices.IsUnmanagedAttribute
 * System.Runtime.CompilerServices.NativeIntegerAttribute
@@ -1238,7 +1240,6 @@ time of this writing (for .NET 10), these are the attributes:
 * System.Runtime.InteropServices.Marshalling.CustomMarshallerAttribute
 * System.Runtime.InteropServices.Marshalling.MarshalUsingAttribute
 * System.Runtime.InteropServices.Marshalling.NativeMarshallingAttribute
-* System.Runtime.Versioning.NonVersionableAttribute
 * System.Runtime.Versioning.ObsoletedOSPlatformAttribute
 * System.Runtime.Versioning.RequiresPreviewFeaturesAttribute
 * System.Runtime.Versioning.SupportedOSPlatformAttribute
@@ -1306,9 +1307,7 @@ Only applicable to iOS, tvOS and Mac Catalyst when not using NativeAOT.
 
 This property is deprecated, use [EnableSGenConc](#enablesgenconc) instead.
 
-This property only has an effect when using the Mono runtime, and a warning
-will be shown if it's set when not using the Mono runtime (for instance when
-using CoreCLR).
+This property has no effect in .NET 11 and later. Setting it to `true` produces a warning.
 
 ## MtouchExtraArgs
 
@@ -1340,11 +1339,11 @@ Example:
 </PropertyGroup>
 ```
 
-A shorthand for the `MtouchInterpreter` is to set `UseInterpreter=true`, which
-is equivalent to `MtouchInterpreter=all`.
+A shorthand for `MtouchInterpreter` in .NET 10 and earlier is
+`UseInterpreter=true`, which is equivalent to `MtouchInterpreter=all`.
 
-If both `UseInterpreter` and `MtouchInterpreter` are set, then
-`MtouchInterpreter` takes precedence.
+In .NET 10 and earlier, `MtouchInterpreter` takes precedence if both properties
+are set.
 
 Applicable to iOS, tvOS and Mac Catalyst apps (when not using NativeAOT).
 
@@ -1353,12 +1352,10 @@ The default behavior is to not enable the interpreter.
 > [!NOTE]
 > For .NET 10 and earlier, MAUI sets `UseInterpreter=true` for iOS and Mac
 > Catalyst Debug builds that use Mono. MAUI doesn't set this property for
-> supported .NET 11 iOS and Mac Catalyst Debug builds, which use CoreCLR.
+> supported iOS and Mac Catalyst Debug builds in .NET 11 and later, which use CoreCLR.
 
-This property configures the Mono interpreter and doesn't configure the CoreCLR
-interpreter. It only has an effect when using Mono. A warning is shown and the
-property has no effect when using CoreCLR, including in .NET 11 iOS, tvOS, and
-Mac Catalyst projects.
+This property configures only the Mono interpreter, not CoreCLR. In .NET 11 and
+later it has no effect and setting it produces a warning.
 
 ## MtouchLink
 
@@ -1620,11 +1617,10 @@ If this property is not set, the default value is selected as follows:
   * `trimmable-static` otherwise (including release builds and NativeAOT builds).
 * .NET 11:
   * `trimmable-static` when using NativeAOT (`PublishAot=true`).
-  * For CoreCLR builds (`UseMonoRuntime` is not `true`): `partial-static` for
-    simulator builds when no assemblies are trimmed and
-    [MarshalManagedExceptionMode](#marshalmanagedexceptionmode) is `default` (or
-    unset); `trimmable-static` otherwise.
-* .NET 10 and earlier (or when `UseMonoRuntime=true`):
+  * For CoreCLR builds: `partial-static` for simulator builds when no
+    assemblies are trimmed and [MarshalManagedExceptionMode](#marshalmanagedexceptionmode)
+    is `default` (or unset); `trimmable-static` otherwise.
+* .NET 10 and earlier:
   * `managed-static` for NativeAOT builds, iOS and tvOS device builds, and
     macOS and Mac Catalyst release builds.
   * `partial-static` when no assemblies are trimmed and
@@ -2009,7 +2005,7 @@ Exceptions:
 * For iOS and Mac Catalyst Debug builds using Mono, MAUI changes the default
   trim mode to `copy` when [UseInterpreter](#useinterpreter) is enabled. MAUI
   enables `UseInterpreter` by default for these builds in .NET 10 and earlier,
-  but not for supported .NET 11 CoreCLR builds.
+  but not for supported .NET 11 and later CoreCLR builds.
 
 > [!NOTE]
 > The default trim mode may change in the future.
@@ -2059,7 +2055,7 @@ Applicable to macOS and Mac Catalyst projects.
 
 Enables the Mono interpreter (for all assemblies).
 
-This is equivalent to setting `MtouchInterpreter=all`.
+In .NET 10 and earlier, this is equivalent to setting `MtouchInterpreter=all`.
 
 Applicable to iOS, tvOS and Mac Catalyst apps (when not using NativeAOT).
 
@@ -2068,14 +2064,13 @@ The default behavior is to not enable the interpreter.
 > [!NOTE]
 > For .NET 10 and earlier, MAUI sets `UseInterpreter=true` for iOS and Mac
 > Catalyst Debug builds that use Mono. MAUI doesn't set this property for
-> supported .NET 11 iOS and Mac Catalyst Debug builds, which use CoreCLR.
+> supported iOS and Mac Catalyst Debug builds in .NET 11 and later, which use CoreCLR.
 
 See [MtouchInterpreter](#mtouchinterpreter) for more information.
 
-This property configures the Mono interpreter and doesn't configure the CoreCLR
-interpreter. It only has an effect when using Mono. A warning is shown and the
-property has no effect when using CoreCLR, including in .NET 11 iOS, tvOS, and
-Mac Catalyst projects.
+This property configures only the Mono interpreter, not CoreCLR. In .NET 11 and
+later it has no effect and setting it to `true` produces a warning; the SDK no
+longer translates it to `MtouchInterpreter=all`.
 
 ## UseNativeHttpHandler
 

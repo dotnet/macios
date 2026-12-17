@@ -3,7 +3,6 @@
 namespace PassKit {
 	// NSInteger -> PKPass.h
 	/// <summary>An enumeration whose values specify errors relating to the passes and passbook functionality.</summary>
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("PKPassKitErrorDomain")]
 	[Native]
 	public enum PKPassKitErrorCode : long {
@@ -23,7 +22,6 @@ namespace PassKit {
 
 	// NSInteger -> PKPassLibrary.h
 	/// <summary>An enumeration whose values define possible results when passes are added.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPassLibraryAddPassesStatus : long {
 		/// <summary>Passes were successfully added.</summary>
@@ -35,23 +33,22 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumeration of pass types (whether a pass is a barcode or presents a payment card).</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPassType : ulong {
 		/// <summary>The pass is a barcode.</summary>
 		Barcode,
+		/// <summary>A pass that's stored in the device's secure element, such as a payment or transit card.</summary>
 		SecureElement,
-		/// <summary>A payment card.</summary>
+		/// <summary>A payment card. This value is an alias for <see cref="F:PassKit.PKPassType.SecureElement" />.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 4, message: "Use 'SecureElement' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'SecureElement' instead.")]
 		Payment = SecureElement,
+		/// <summary>Any type of pass. Use this value to match passes of all types.</summary>
 		Any = ulong.MaxValue,
 	}
 
 	/// <summary>Enumeration of results of authorization requests.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPaymentAuthorizationStatus : long {
 		/// <summary>The authorization succeeded.</summary>
@@ -62,39 +59,32 @@ namespace PassKit {
 		/// <summary>Developers should not use this deprecated field. Developers should use 'Failure' and 'PKPaymentRequest.CreatePaymentBillingAddressInvalidError'.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 11, 0, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentBillingAddressInvalidError'.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentBillingAddressInvalidError'.")]
 		InvalidBillingPostalAddress,
 
 		/// <summary>Unusable shipping address.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 11, 0, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentShippingAddressInvalidError'.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentShippingAddressInvalidError'.")]
 		InvalidShippingPostalAddress,
 
 		/// <summary>Unusable shipping contact.</summary>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 11, 0, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentContactInvalidError'.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Failure' and 'PKPaymentRequest.CreatePaymentContactInvalidError'.")]
 		InvalidShippingContact,
 
 		/// <summary>Indicates that a PIN is required for the action.</summary>
-		[MacCatalyst (13, 1)]
 		PinRequired,
 		/// <summary>Indicates that an invalid PIN was entered.</summary>
-		[MacCatalyst (13, 1)]
 		PinIncorrect,
 		/// <summary>Indicates that too many incorrect PINs were entered and the user is locked out for PIN transactions.</summary>
-		[MacCatalyst (13, 1)]
 		PinLockout,
 	}
 
 	/// <summary>Enumeration of valid states of a <see cref="PassKit.PKPaymentPass" /> payment card.</summary>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 13, 4, message: "Use 'PKSecureElementPassActivationState' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'PKSecureElementPassActivationState' instead.")]
 	[Native]
 	public enum PKPaymentPassActivationState : ulong {
@@ -112,7 +102,6 @@ namespace PassKit {
 
 	/// <summary>Enumerates the activation states of a secure element pass.</summary>
 	[iOS (13, 4)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKSecureElementPassActivationState : long {
 		/// <summary>The pass is activated.</summary>
@@ -128,7 +117,6 @@ namespace PassKit {
 	}
 
 	/// <summary>Payment processing capabilities of a merchant.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKMerchantCapability : ulong {
 		/// <summary>The 3D Secure payment protocol.</summary>
@@ -139,14 +127,14 @@ namespace PassKit {
 		Credit = 1 << 2,
 		/// <summary>Supports debit cards.</summary>
 		Debit = 1 << 3,
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		/// <summary>Supports Instant Funds Out, which lets recipients receive funds in minutes rather than days.</summary>
+		[iOS (17, 0), NoTV]
 		InstantFundsOut = 1 << 7,
 	}
 
 	/// <summary>Holds address information for billing or shipping purposes.</summary>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 11, 0, message: "Use 'PKContactField' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'PKContactField' instead.")]
 	[Native]
 	[Flags]
@@ -160,14 +148,12 @@ namespace PassKit {
 		/// <summary>The buyer's email.</summary>
 		Email = 1 << 2,
 		/// <summary>The buyer's full name.</summary>
-		[MacCatalyst (13, 1)]
 		Name = 1 << 3,
 		/// <summary>All the fields.</summary>
 		All = PostalAddress | Phone | Email | Name,
 	}
 
 	/// <summary>Enumerates available styles for <see cref="PassKit.PKPaymentButton" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPaymentButtonStyle : long {
 		/// <summary>White background with black lettering.</summary>
@@ -176,13 +162,12 @@ namespace PassKit {
 		WhiteOutline,
 		/// <summary>Black background with white lettering.</summary>
 		Black,
+		/// <summary>Automatically switches between the white and black styles depending on the current user interface style (light or dark mode).</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Automatic = 3,
 	}
 
 	/// <summary>Enumerates the types of <see cref="PassKit.PKPaymentButton" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPaymentButtonType : long {
 		/// <summary>A button with the Apple Pay logo.</summary>
@@ -190,51 +175,47 @@ namespace PassKit {
 		/// <summary>A button reading "Buy with" and the Apple Pay logo.</summary>
 		Buy,
 		/// <summary>A button that prompts the user to set a card up for payment with Apple Pay.</summary>
-		[MacCatalyst (13, 1)]
 		SetUp,
 		/// <summary>A button that reads "Pay with," accompanied by the Apple Pay logo.</summary>
-		[MacCatalyst (13, 1)]
 		InStore,
 		/// <summary>A button that reads "Donate with" and the Apple Pay logo.</summary>
-		[MacCatalyst (13, 1)]
 		Donate,
-		[MacCatalyst (13, 1)]
+		/// <summary>A button that reads "Check out with" and the Apple Pay logo.</summary>
 		Checkout,
-		[MacCatalyst (13, 1)]
+		/// <summary>A button that reads "Book with" and the Apple Pay logo.</summary>
 		Book,
-		[MacCatalyst (13, 1)]
+		/// <summary>A button that reads "Subscribe with" and the Apple Pay logo.</summary>
 		Subscribe,
+		/// <summary>A button that reads "Reload with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Reload = 8,
+		/// <summary>A button that reads "Add Money with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		AddMoney = 9,
+		/// <summary>A button that reads "Top Up with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		TopUp = 10,
+		/// <summary>A button that reads "Order with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Order = 11,
+		/// <summary>A button that reads "Rent with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Rent = 12,
+		/// <summary>A button that reads "Support with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Support = 13,
+		/// <summary>A button that reads "Contribute with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Contribute = 14,
+		/// <summary>A button that reads "Tip with" and the Apple Pay logo.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Tip = 15,
+		/// <summary>A button that reads "Continue with" and the Apple Pay logo.</summary>
 		[iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		Continue = 16,
 	}
 
 	/// <summary>Enumerates shipping methods.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKShippingType : ulong {
 		/// <summary>The product will be delivered by a third-party service (Default).</summary>
@@ -248,7 +229,6 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates error codes relating to PassKit operations.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKAddPaymentPassError : long {
 		/// <summary>The operation is not supported on this device.</summary>
@@ -260,7 +240,6 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates results that are used in calls to <see cref="PassKit.PKPassLibrary.RequestAutomaticPassPresentationSuppression(System.Action{PassKit.PKAutomaticPassPresentationSuppressionResult})" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKAutomaticPassPresentationSuppressionResult : ulong {
 		/// <summary>Suppression is not supported on this device.</summary>
@@ -276,7 +255,6 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the types of cards available to Apple Pay.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPaymentMethodType : ulong {
 		/// <summary>The type of card is unknown.</summary>
@@ -289,11 +267,11 @@ namespace PassKit {
 		Prepaid,
 		/// <summary>A store card.</summary>
 		Store,
+		/// <summary>An electronic money (e-money) card, such as a stored-value transit or payment card.</summary>
 		EMoney,
 	}
 
 	/// <summary>Enumerates whether a payment associated with a <see cref="PassKit.PKShippingMethod" /> is pending or final.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKPaymentSummaryItemType : ulong {
 		/// <summary>The payment is final.</summary>
@@ -304,7 +282,6 @@ namespace PassKit {
 
 	/// <summary>Enumerates Pass Button styles.</summary>
 	[NoMac] // under `#if TARGET_OS_IOS`
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PKAddPassButtonStyle : long {
 		/// <summary>A black "Add Pass" button.</summary>
@@ -314,7 +291,6 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates error conditions for payment operations.</summary>
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("PKPaymentErrorDomain")]
 	[Native]
 	public enum PKPaymentErrorCode : long {
@@ -326,11 +302,13 @@ namespace PassKit {
 		BillingContactInvalid,
 		/// <summary>Indicates that the shipping address was not serviceable.</summary>
 		ShippingAddressUnserviceable,
+		/// <summary>Indicates that the coupon code entered by the user is not valid.</summary>
 		CouponCodeInvalid,
+		/// <summary>Indicates that the coupon code entered by the user has expired.</summary>
 		CouponCodeExpired,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the styles of pass that can be added with a <see cref="PassKit.PKAddPaymentPassRequestConfiguration" />.</summary>
 	[Native]
 	public enum PKAddPaymentPassStyle : ulong {
 		/// <summary>A payment pass style.</summary>
@@ -341,7 +319,6 @@ namespace PassKit {
 
 	/// <summary>Enumerates the errors that can occur when adding a secure element pass.</summary>
 	[iOS (13, 4)]
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("PKAddSecureElementPassErrorDomain")]
 	[Native]
 	public enum PKAddSecureElementPassErrorCode : long {
@@ -370,7 +347,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the labels of an identity button.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PKIdentityButtonLabel : long {
 		/// <summary>The label "Verify Identity".</summary>
@@ -384,7 +361,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the styles of an identity button.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum PKIdentityButtonStyle : long {
 		/// <summary>A black button.</summary>
@@ -394,7 +371,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the errors that can occur when requesting identity information.</summary>
-	[NoTV, NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	[ErrorDomain ("PKIdentityErrorDomain")]
 	public enum PKIdentityError : long {
@@ -419,7 +396,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the errors that can occur when sharing a secure element pass.</summary>
-	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
+	[iOS (16, 0), NoTV]
 	[Native]
 	[ErrorDomain ("PKShareSecureElementPassErrorDomain")]
 	public enum PKShareSecureElementPassErrorCode : long {
@@ -430,7 +407,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the results of sharing a secure element pass.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), NoTV, NoMac]
+	[iOS (16, 0), NoTV, NoMac]
 	[Native]
 	public enum PKShareSecureElementPassResult : long {
 		/// <summary>The user canceled sharing.</summary>
@@ -442,7 +419,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the errors that can occur with a vehicle connection.</summary>
-	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum PKVehicleConnectionErrorCode : long {
 		/// <summary>An unknown error occurred.</summary>
@@ -454,7 +431,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the connection states of a vehicle connection session.</summary>
-	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum PKVehicleConnectionSessionConnectionState : long {
 		/// <summary>The session is disconnected.</summary>
@@ -468,7 +445,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates whether Apple Pay Later is available.</summary>
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	[Native]
 	public enum PKApplePayLaterAvailability : long {
 		/// <summary>Apple Pay Later is available.</summary>
@@ -480,7 +457,7 @@ namespace PassKit {
 	}
 
 	/// <summary>Enumerates the errors that can occur during a disbursement.</summary>
-	[NoTV, Mac (15, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, Mac (15, 0), iOS (17, 0)]
 	[Native]
 	[ErrorDomain ("PKDisbursementErrorDomain")]
 	public enum PKDisbursementErrorCode : long {

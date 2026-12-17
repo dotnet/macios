@@ -283,7 +283,6 @@ namespace CoreFoundation {
 	}
 
 	/// <summary>Enumerates the levels of a log message.</summary>
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	public enum OSLogLevel : byte {
 		// These values must match the os_log_type_t enum in <os/log.h>.
 		/// <summary>The default level.</summary>

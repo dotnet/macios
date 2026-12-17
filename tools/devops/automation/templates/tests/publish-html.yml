@@ -78,6 +78,7 @@ steps:
         }
 
         $gihubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $Env:GITHUB_TOKEN -Hash $Env:COMMENT_HASH -Debug
+        $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
 
         if ($Env:IS_PR -eq "True" -and $gihubComments.IsPR()) {
           $commitOid = $parallelResults.GetTestCommitOid()
@@ -113,7 +114,6 @@ steps:
             }
           }
         }
-        $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
       } catch {
         Write-Host "##vso[task.complete result=Failed;]Failed to compute test summaries: $_"
         New-GitHubComment -Header "Failed to compute test summaries on $Env:CONTEXT" -Emoji ":fire:" -Description "Failed to compute test summaries: $_."

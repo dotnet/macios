@@ -430,6 +430,7 @@ class GitHubComments {
             Method = "PUT"
             Body = $bytes
             ContentType = 'application/json; charset=utf-8'
+            TimeoutSec = 20
         }
         try {
             Invoke-RestMethod @request | Out-Null

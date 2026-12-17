@@ -3,17 +3,12 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 
 using Microsoft.Build.Framework;
-using Microsoft.Build.Utilities;
 using Microsoft.Build.Tasks;
 
 using Xamarin.Utils;
-using Xamarin.Messaging;
-using Xamarin.Messaging.Build.Client;
 
 #nullable enable
 
@@ -21,15 +16,11 @@ namespace Xamarin.MacDev.Tasks {
 	public class BGen : XamarinTask, ICancelableTask {
 		CancellationTokenSource? cancellationTokenSource;
 
-		public string OutputPath { get; set; } = string.Empty;
-
 		[Required]
 		public string BGenToolPath { get; set; } = string.Empty;
 
 		[Required]
 		public string BGenToolExe { get; set; } = string.Empty;
-
-		public ITaskItem [] ObjectiveCLibraries { get; set; } = Array.Empty<ITaskItem> ();
 
 		public ITaskItem [] AdditionalLibPaths { get; set; } = Array.Empty<ITaskItem> ();
 
@@ -135,20 +126,9 @@ namespace Xamarin.MacDev.Tasks {
 			if (!string.IsNullOrEmpty (ExtraArgs)) {
 				var extraArgs = StringUtils.ParseArguments (ExtraArgs);
 				var target = OutputAssembly;
-				string projectDir;
-
-				if (ProjectDir.StartsWith ("~/", StringComparison.Ordinal)) {
-					// Note: Since the Visual Studio plugin doesn't know the user's home directory on the Mac build host,
-					// it simply uses paths relative to "~/". Expand these paths to their full path equivalents.
-					var home = Environment.GetFolderPath (Environment.SpecialFolder.UserProfile);
-
-					projectDir = Path.Combine (home, ProjectDir.Substring (2));
-				} else {
-					projectDir = ProjectDir;
-				}
 
 				var customTags = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase) {
-					{ "projectdir",   projectDir },
+					{ "projectdir",   ProjectDir },
 					// Apparently msbuild doesn't propagate the solution path, so we can't get it.
 					// { "solutiondir",  proj.ParentSolution is not null ? proj.ParentSolution.BaseDirectory : proj.BaseDirectory },
 				};
@@ -185,36 +165,6 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			if (ShouldExecuteRemotely ()) {
-				try {
-					BGenToolPath = PlatformPath.GetPathForCurrentPlatform (BGenToolPath);
-					BaseLibDll = PlatformPath.GetPathForCurrentPlatform (BaseLibDll);
-
-					TaskItemFixer.FixItemSpecs (Log, item => OutputPath, References.Where (x => !x.IsFrameworkItem ()).ToArray ());
-					TaskItemFixer.FixItemSpecs (Log, item => OutputPath, new [] { compiledApiDefinitionAssembly });
-
-					if (ExecuteRemotely (out var taskRunner)) {
-						GetGeneratedSourcesAsync (taskRunner).Wait ();
-						return true;
-					}
-
-					return false;
-				} catch (Exception ex) {
-					Log.LogErrorFromException (ex);
-
-					return false;
-				}
-			}
-
-			AttributeAssembly = PathUtils.ConvertToMacPath (AttributeAssembly);
-			BaseLibDll = PathUtils.ConvertToMacPath (BaseLibDll);
-
-			if (!string.IsNullOrEmpty (SessionId) &&
-				!string.IsNullOrEmpty (GeneratedSourcesDir) &&
-				!Directory.Exists (GeneratedSourcesDir)) {
-				Directory.CreateDirectory (GeneratedSourcesDir);
-			}
-
 			var args = GenerateCommandLineArguments ();
 			if (Log.HasLoggedErrors)
 				return false;
@@ -225,9 +175,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.IsNullOrEmpty (customHome))
 					env ["HOME"] = customHome;
 
-				var bgenPath = PathUtils.ConvertToMacPath (BGenToolPath);
-				var bgenExe = PathUtils.ConvertToMacPath (BGenToolExe);
-				args.Insert (0, Path.Combine (bgenPath, bgenExe));
+				args.Insert (0, Path.Combine (BGenToolPath, BGenToolExe));
 				var executable = this.GetDotNetPath ();
 
 				cancellationTokenSource = new CancellationTokenSource ();
@@ -248,68 +196,9 @@ namespace Xamarin.MacDev.Tasks {
 			return BindingTouch.Run (args.ToArray (), this);
 		}
 
-		public bool ShouldCopyToBuildServer (ITaskItem item) => !item.IsFrameworkItem ();
-
-		public bool ShouldCreateOutputFile (ITaskItem item) => false;
-
-		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()
-		{
-			var compiledApiDefinitionAssembly = CompiledApiDefinitionAssembly?.ItemSpec;
-			if (!string.IsNullOrEmpty (compiledApiDefinitionAssembly)) {
-				var documentationFile = Path.ChangeExtension (compiledApiDefinitionAssembly, ".xml");
-				if (File.Exists (documentationFile))
-					yield return new TaskItem (documentationFile);
-			}
-
-			if (ObjectiveCLibraries is null)
-				yield break;
-
-			foreach (var item in ObjectiveCLibraries) {
-				var linkWithFileName = String.Concat (Path.GetFileNameWithoutExtension (item.ItemSpec), ".linkwith.cs");
-				yield return new TaskItem (linkWithFileName);
-			}
-		}
-
 		public void Cancel ()
 		{
-			if (ShouldExecuteRemotely ()) {
-				BuildConnection.CancelAsync (BuildEngine4).Wait ();
-			} else {
-				cancellationTokenSource?.Cancel ();
-			}
-		}
-
-		async System.Threading.Tasks.Task GetGeneratedSourcesAsync (TaskRunner taskRunner)
-		{
-			await taskRunner.GetFileAsync (this, GeneratedSourcesFileList).ConfigureAwait (continueOnCapturedContext: false);
-
-			var localGeneratedSourcesFileNames = new List<string> ();
-			var generatedSourcesFileNames = File.ReadAllLines (GeneratedSourcesFileList);
-
-			foreach (var generatedSourcesFileName in generatedSourcesFileNames) {
-				var localRelativePath = GetLocalRelativePath (generatedSourcesFileName);
-
-				await taskRunner.GetFileAsync (this, localRelativePath).ConfigureAwait (continueOnCapturedContext: false);
-
-				var localGeneratedSourcesFileName = PlatformPath.GetPathForCurrentPlatform (localRelativePath);
-
-				localGeneratedSourcesFileNames.Add (localGeneratedSourcesFileName);
-			}
-
-			File.WriteAllLines (GeneratedSourcesFileList, localGeneratedSourcesFileNames);
-		}
-
-		string GetLocalRelativePath (string path)
-		{
-			// convert mac full path in windows relative path
-			// must remove \users\{user}\Library\Caches\Xamarin\mtbs\builds\{appname}\{sessionid}\
-			if (path.Contains (SessionId)) {
-				var start = path.IndexOf (SessionId) + SessionId.Length + 1;
-
-				return path.Substring (start);
-			} else {
-				return path;
-			}
+			cancellationTokenSource?.Cancel ();
 		}
 	}
 }

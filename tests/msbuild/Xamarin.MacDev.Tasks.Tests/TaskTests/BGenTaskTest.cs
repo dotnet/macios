@@ -43,20 +43,6 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
-		public void CompiledApiDocumentationIsCopied ()
-		{
-			var directory = Cache.CreateTemporaryDirectory ();
-			var compiledApiDefinitionAssembly = Path.Combine (directory, "compiled-api-definitions.dll");
-			var documentationFile = Path.ChangeExtension (compiledApiDefinitionAssembly, ".xml");
-			File.WriteAllText (documentationFile, "");
-
-			var task = CreateTask<BGen> ();
-			task.CompiledApiDefinitionAssembly = new TaskItem (compiledApiDefinitionAssembly);
-
-			Assert.That (task.GetAdditionalItemsToBeCopied ().Select (item => item.ItemSpec), Does.Contain (documentationFile));
-		}
-
-		[Test]
 		public void Bug656983 ()
 		{
 			var task = CreateTask<BGen> ();

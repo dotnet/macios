@@ -73,7 +73,7 @@ public partial class Generator {
 	{
 		var methodAvailability = GetPlatformAttributesToPrint (method, null, method.DeclaringType);
 		var getterAvailability = GetPlatformAttributesToPrint (getter, null, getter.DeclaringType);
-		if (GeneratorExtensions.IsUnavailable (getterAvailability, CurrentPlatform))
+		if (ReflectionExtensions.IsUnavailable (getterAvailability, CurrentPlatform))
 			return false;
 
 		Version? GetIntroducedVersion (AvailabilityBaseAttribute [] attributes)

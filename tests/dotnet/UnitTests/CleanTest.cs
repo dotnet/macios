@@ -25,6 +25,15 @@ namespace Xamarin.Tests {
 						<FileWrites Include="$(OutputPath)late-clean.cache" />
 					</ItemGroup>
 				</Target>
+				<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'$(CheckCleanHooks)' == 'true'">
+					<Error Condition="!Exists('$(OutputPath)late-clean.cache')" Text="Cleanup ran before BeforeClean." />
+				</Target>
+				<Target Name="CheckAfterClean" AfterTargets="AfterClean" Condition="'$(CheckCleanHooks)' == 'true'">
+					<Error Condition="Exists('$(OutputPath)late-clean.cache')" Text="AfterClean ran before cleanup finished." />
+				</Target>
+				<Target Name="FailNativeBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailNativeBuild)' == 'true'">
+					<Error Text="Intentional native build failure." />
+				</Target>
 				</Project>
 				""") + "\n");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
@@ -47,10 +56,28 @@ namespace Xamarin.Tests {
 			Assert.That (lateCleanFile, Does.Exist, "Late native output");
 			var cacheTimestamp = new DateTime (2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 			File.SetLastWriteTimeUtc (lateCleanFile, cacheTimestamp);
-			DotNet.AssertBuild (projectPath, properties);
+			for (var i = 0; i < 2; i++) {
+				var result = DotNet.AssertBuild (projectPath, properties);
+				if (runtimeIdentifiers.Contains (';')) {
+					Assert.That (Path.Combine (objDirectory, Path.GetFileNameWithoutExtension (projectPath) + ".mergestamp"), Does.Exist, "Universal merge stamp");
+					AssertTargetNotExecuted (BinLog.GetAllTargets (result.BinLogPath), "_CreateMergedAppBundle", "Unchanged universal build");
+				}
+			}
 			Assert.That (File.GetLastWriteTimeUtc (lateCleanFile), Is.EqualTo (cacheTimestamp), "Incremental build preserves late FileWrites");
-			var cleanFile = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".FileListAbsolute.txt");
+			var cleanFile = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
 			Assert.That (File.ReadAllLines (cleanFile), Does.Contain (lateCleanFile), "Late FileWrites are recorded for clean");
+			if (platform == ApplePlatform.MacOSX) {
+				var publishDirectory = Path.Combine (binDirectory, "publish");
+				properties ["PublishDir"] = publishDirectory + Path.DirectorySeparatorChar;
+				DotNet.Execute ("publish", projectPath, properties);
+				var publishedPackages = Directory.GetFiles (publishDirectory, "*.pkg");
+				Assert.That (publishedPackages, Is.Not.Empty, "Published installer");
+				properties.Remove ("PublishDir");
+				properties.Remove ("CreatePackage");
+				DotNet.AssertBuild (projectPath, properties);
+				foreach (var package in publishedPackages)
+					Assert.That (package, Does.Exist, "Ordinary build preserves published installer");
+			}
 
 			var preservedFiles = new [] {
 				Path.Combine (projectDirectory, "obj", "project.assets.json"),
@@ -64,12 +91,21 @@ namespace Xamarin.Tests {
 				File.WriteAllText (file, "Preserve other configurations and target frameworks.\n");
 			}
 
+			properties ["CheckCleanHooks"] = "true";
 			DotNet.Execute ("clean", projectPath, properties);
+			properties.Remove ("CheckCleanHooks");
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
 			foreach (var file in preservedFiles)
 				Assert.That (file, Does.Exist, "Clean preserves " + file);
 
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (binDirectory);
+			AssertCleanDirectory (objDirectory);
+			properties ["FailNativeBuild"] = "true";
+			var failure = DotNet.AssertBuildFailure (projectPath, properties);
+			Assert.That (BinLog.GetBuildLogErrors (failure.BinLogPath).Select (v => v.Message), Does.Contain ("Intentional native build failure."));
+			properties.Remove ("FailNativeBuild");
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
@@ -123,12 +159,6 @@ namespace Xamarin.Tests {
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
 			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
-			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
-				<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'$(_CleaningRidSpecificBuild)' != 'true'">
-					<Error Condition="!Exists('$(CleanRegressionOutputFile)')" Text="RID-specific cleanup ran before BeforeClean." />
-				</Target>
-				</Project>
-				""") + "\n");
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier);
@@ -136,7 +166,6 @@ namespace Xamarin.Tests {
 			Directory.CreateDirectory (objDirectory);
 			var outputFile = Path.Combine (binDirectory, "native-output.cache");
 			var intermediateFile = Path.Combine (objDirectory, "native-object.o");
-			properties ["CleanRegressionOutputFile"] = outputFile;
 			File.WriteAllText (outputFile, "Native output\n");
 			File.WriteAllText (intermediateFile, "Native intermediate\n");
 			File.WriteAllText (Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".FileListAbsolute.txt"), outputFile + "\n" + intermediateFile + "\n");
@@ -161,6 +190,11 @@ namespace Xamarin.Tests {
 			DotNet.Execute ("clean", projectPath, properties);
 			Assert.That (outputFile, Does.Exist, "Default RID clean preserves other runtime outputs");
 			Assert.That (intermediateFile, Does.Exist, "Default RID clean preserves other runtime intermediates");
+			properties ["RuntimeIdentifiers"] = GetDefaultRuntimeIdentifier (platform);
+			DotNet.Execute ("clean", projectPath, properties);
+			Assert.That (outputFile, Does.Exist, "RuntimeIdentifiers clean preserves unselected outputs");
+			Assert.That (intermediateFile, Does.Exist, "RuntimeIdentifiers clean preserves unselected intermediates");
+			properties.Remove ("RuntimeIdentifiers");
 			properties ["RuntimeIdentifier"] = runtimeIdentifier;
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);

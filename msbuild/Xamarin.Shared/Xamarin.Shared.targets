@@ -210,6 +210,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<FileWrites Include="$(BindingResourcePath).zip" Condition="Exists('$(BindingResourcePath).zip')" />
+			<FileWrites Include="$(BindingResourcePath).stamp" />
 		</ItemGroup>
 
 		<MakeDir
@@ -290,8 +291,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<!-- Cleaning via FileWrites leaves empty framework directories on disk, so remove via RemoveDir -->
 	<PropertyGroup>
-		<CleanDependsOn>
-			$(CleanDependsOn);
+		<_CleanAppleBuildDependsOn>
+			CoreClean;
+			_CleanAppleFileWrites;
 			_CleanAppBundle;
 			_CleanBindingResourcePackage;
 			_CleanDebugSymbols;
@@ -299,8 +301,46 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_CleanIntermediateToolOutput;
 			_CleanITunesArtwork;
 			_CleanXcodeProjects;
-		</CleanDependsOn>
+		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_CleanAppleBuild" BeforeTargets="AfterClean" DependsOnTargets="$(_CleanAppleBuildDependsOn)" />
+
+	<!-- Preserve the union across builds: skipped native targets and ordinary builds after
+	     Publish need not return their previous outputs. Only Clean consumes this list. -->
+	<Target Name="_RecordAppleFileWrites">
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
+			<Output TaskParameter="Lines" ItemName="_ApplePriorFileWrites" />
+		</ReadLinesFromFile>
+		<ConvertToAbsolutePath Paths="@(FileWrites)">
+			<Output TaskParameter="AbsolutePaths" ItemName="_AppleCurrentFileWrites" />
+		</ConvertToAbsolutePath>
+		<RemoveDuplicates Inputs="@(_ApplePriorFileWrites);@(_AppleCurrentFileWrites)">
+			<Output TaskParameter="Filtered" ItemName="_AppleFileWrites" />
+		</RemoveDuplicates>
+		<MakeDir Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile
+			File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt"
+			Lines="@(_AppleFileWrites)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+	</Target>
+
+	<Target Name="_CleanAppleFileWrites">
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
+			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
+		</ReadLinesFromFile>
+		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
+			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />
+		</FindUnderPath>
+		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(IntermediateOutputPath)">
+			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInIntermediate" />
+		</FindUnderPath>
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(_AppBundlePath)" />
@@ -406,8 +446,13 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 					$(DeviceSpecificIntermediateOutputPath)optimized;
 					$(DeviceSpecificIntermediateOutputPath)scntool;
 					$(DeviceSpecificIntermediateOutputPath)TextureAtlas;
-					$(DeviceSpecificIntermediateOutputPath)mtouch-cache;
-					$(DeviceSpecificIntermediateOutputPath)" />
+					$(DeviceSpecificIntermediateOutputPath)mtouch-cache" />
+
+		<!-- The outer universal build shares its intermediate directory with every RID. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == ''"
+			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 
 		<ItemGroup>
 			<_IpaPackageFile Include="$(DeviceSpecificOutputPath)*.ipa" />

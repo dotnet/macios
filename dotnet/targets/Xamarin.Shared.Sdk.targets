@@ -299,13 +299,17 @@
 		</CreateAppBundleDependsOn>
 	</PropertyGroup>
 
-	<!-- Native build targets add FileWrites after CoreBuild. Record them only after bundling,
-	     so Clean can delete them and subsequent incremental builds don't consider them orphaned.
-	     Unescape preserves the target-list separators after Replace. -->
+	<!-- Keep native outputs out of IncrementalClean's managed output list. Native targets
+	     may skip work without returning every output, and signing must be the last bundle change. -->
 	<PropertyGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
-		<CoreBuildDependsOn>$([MSBuild]::Unescape($([System.Text.RegularExpressions.Regex]::Replace('$(CoreBuildDependsOn)', '(^|;)\s*IncrementalClean\s*(?=;|$)', '$1'))))</CoreBuildDependsOn>
-		<BuildDependsOn>$(BuildDependsOn);IncrementalClean</BuildDependsOn>
+		<_BuildAppleApplicationDependsOn>$(BuildDependsOn)</_BuildAppleApplicationDependsOn>
+		<BuildDependsOn>_BuildAppleApplication</BuildDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_BuildAppleApplication" DependsOnTargets="$(_BuildAppleApplicationDependsOn)">
+		<CallTarget Targets="_RecordAppleFileWrites" />
+		<OnError ExecuteTargets="_RecordAppleFileWrites" />
+	</Target>
 
 	<PropertyGroup>
 		<CoreCleanDependsOn>
@@ -321,7 +325,6 @@
 		</ItemGroup>
 		<MSBuild
 			Projects="$(MSBuildProjectFullPath)"
-			Targets="Clean"
 			Properties="
 				BuildSessionId=$(BuildSessionId);
 				BuildAppName=$(BuildAppName);
@@ -331,6 +334,7 @@
 				BuildProjectReferences=false;
 				_CleaningRidSpecificBuild=true;
 			"
+			Targets="_CleanAppleBuild"
 		/>
 	</Target>
 

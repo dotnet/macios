@@ -19,7 +19,6 @@
 !missing-enum! ARGeoTrackingAccuracy not bound
 !missing-enum! ARGeoTrackingState not bound
 !missing-enum! ARGeoTrackingStateReason not bound
-!missing-enum! ARHitTestResultType not bound
 !missing-enum! ARMatteResolution not bound
 !missing-enum! ARMeshClassification not bound
 !missing-enum! ARPlaneAnchorAlignment not bound

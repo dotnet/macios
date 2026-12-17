@@ -635,6 +635,9 @@ COREMIDI_CORE_SOURCES = \
 
 COREMIDI_SOURCES = \
 	CoreMidi/MidiBluetoothDriver.cs \
+	CoreMidi/MidiEventList.cs \
+	CoreMidi/MidiEventPacket.cs \
+	CoreMidi/MidiUniversalMessage.cs \
 
 # CoreML
 
@@ -957,7 +960,6 @@ GAMECONTROLLER_SOURCES = \
 	GameController/GCInput.cs \
 	GameController/GCMicroGamepadSnapshot.cs \
 	GameController/GCMouse.cs \
-	GameController/GCPhysicalInputElementCollection.cs \
 
 # GameKit
 
@@ -1885,6 +1887,8 @@ WEBKIT_SOURCES = \
 	WebKit/WKContentRuleListStore.cs \
 	WebKit/WKNavigationResponse.cs \
 	WebKit/WKPreferences.cs \
+	WebKit/WKWebView.cs \
+	WebKit/WKMediaPlaybackStateExtensions.cs \
 	WebKit/WKWindowFeatures.cs \
 
 #

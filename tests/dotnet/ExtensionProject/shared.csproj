@@ -9,4 +9,10 @@
 	<ItemGroup>
 		<Compile Include="../*.cs" />
 	</ItemGroup>
+
+	<ItemGroup Condition="'$(TestNestedExtension)' == 'true'">
+		<ProjectReference Include="..\..\ExtensionProjectWithFrameworks\$(_PlatformName)\ExtensionProjectWithFrameworks.csproj">
+			<IsAppExtension>true</IsAppExtension>
+		</ProjectReference>
+	</ItemGroup>
 </Project>

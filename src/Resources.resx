@@ -650,4 +650,8 @@
 	<data name="BI1131" xml:space="preserve">
 		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
 	</data>
+
+	<data name="BI1136" xml:space="preserve">
+		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+	</data>
 </root>

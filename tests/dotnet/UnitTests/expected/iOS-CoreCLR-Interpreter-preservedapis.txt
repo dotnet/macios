@@ -2643,7 +2643,7 @@ System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperat
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetResult(System.Int16)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetStatus(System.Int16)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperationCore()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9
@@ -2663,7 +2663,7 @@ System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOpera
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(System.Int16)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetStatus(System.Int16)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation()
+System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperationCore()
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c
 System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9
@@ -3603,8 +3603,6 @@ System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo::Invariant()
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::_noDaylightTransitions
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::HasDaylightSaving()
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::NoDaylightTransitions()
-System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::<DaylightSavingOn>k__BackingField
-System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::DaylightSavingOn()
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::<DaylightSavingOn>k__BackingField
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::DaylightSavingOn()
 System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TransitionTime::_isFixedDateRule
@@ -3866,6 +3864,7 @@ System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.MatchOffset(System.Ch
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.ProbabilisticIndexOfAny(System.Char&, System.Int32, System.Char&, System.Int32)
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.SetCharBit(System.UInt32&, System.Byte)
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.ShouldUseSimpleLoop(System.Int32, System.Int32)
+System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.TryFindMatch`1(System.Char&, System.UInt32, System.Buffers.ProbabilisticMapState&, out System.Int32&)
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState System.Buffers.ProbabilisticCharSearchValues::_map
 System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState System.Buffers.ProbabilisticWithAsciiCharSearchValues`1::_map
@@ -3957,8 +3956,8 @@ System.Private.CoreLib.dll:System.Buffers.SpanAction`2<System.Char,System.TimeOn
 System.Private.CoreLib.dll:System.Buffers.SpanFunc`5
 System.Private.CoreLib.dll:System.Buffers.SpanFunc`5..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Buffers.SpanFunc`5.Invoke(System.Span`1<TSpan>, T1, T2, T3)
-System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__222_0
-System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__222_1
+System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__218_0
+System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__218_1
 System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers
 System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDecimalTrailingZeros(System.UInt32, out System.UInt32&)
 System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDigits(System.UInt128)
@@ -4886,7 +4885,6 @@ System.Private.CoreLib.dll:System.ComAwareWeakReference/ComInfo.ResolveTarget()
 System.Private.CoreLib.dll:System.Comparison`1
 System.Private.CoreLib.dll:System.Comparison`1..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Comparison`1.Invoke(T, T)
-System.Private.CoreLib.dll:System.Comparison`1<System.TimeZoneInfo/RecurringRuleChange> System.TimeZoneInfo/<>c::<>9__126_0
 System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm
 System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::MD5
 System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::None
@@ -6585,11 +6583,11 @@ System.Private.CoreLib.dll:System.Func`1<System.Boolean> System.Gen2GcCallback::
 System.Private.CoreLib.dll:System.Func`2
 System.Private.CoreLib.dll:System.Func`2..ctor(System.Object, System.IntPtr)
 System.Private.CoreLib.dll:System.Func`2.Invoke(T)
+System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_0
+System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_1
 System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_0
-System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_1
-System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__173_0
+System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__174_0
 System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__175_0
-System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__176_0
 System.Private.CoreLib.dll:System.Func`2<System.Exception,System.Boolean> System.Runtime.ExceptionServices.ExceptionHandling::s_handler
 System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Buffers.SharedArrayPool`1/<>c::<>9__11_0
 System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Gen2GcCallback::_callback1
@@ -9301,10 +9299,6 @@ System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.Unmanaged
 System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.VarEnum::value__
 System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::Alignment()
 System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::ElementCount()
-System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_current
-System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::Current()
-System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_current
-System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::Current()
 System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::Count()
 System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.Alignment()
 System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.ElementCount()
@@ -9756,8 +9750,6 @@ System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_d
 System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_dtsAmbiguousOffsetStart
 System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nextUtcNowTransitionTicks
 System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nowUtcOffsetTicks
-System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::<Ticks>k__BackingField
-System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::Ticks()
 System.Private.CoreLib.dll:System.Int64.CompareTo(System.Int64)
 System.Private.CoreLib.dll:System.Int64.CompareTo(System.Object)
 System.Private.CoreLib.dll:System.Int64.CreateChecked`1(TOther)
@@ -10936,7 +10928,6 @@ System.Private.CoreLib.dll:System.MemoryExtensions.MinMaxInteger`3(System.ReadOn
 System.Private.CoreLib.dll:System.MemoryExtensions.Overlaps`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 System.Private.CoreLib.dll:System.MemoryExtensions.SequenceCompareTo`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 System.Private.CoreLib.dll:System.MemoryExtensions.SequenceEqual`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
-System.Private.CoreLib.dll:System.MemoryExtensions.Sort`1(System.Span`1<T>, System.Comparison`1<T>)
 System.Private.CoreLib.dll:System.MemoryExtensions.Split(System.ReadOnlySpan`1<System.Char>, System.Span`1<System.Range>, System.Char, System.StringSplitOptions)
 System.Private.CoreLib.dll:System.MemoryExtensions.SplitCore(System.ReadOnlySpan`1<System.Char>, System.Span`1<System.Range>, System.ReadOnlySpan`1<System.Char>, System.ReadOnlySpan`1<System.String>, System.Boolean, System.StringSplitOptions)
 System.Private.CoreLib.dll:System.MemoryExtensions.StartsWith(System.ReadOnlySpan`1<System.Char>, System.ReadOnlySpan`1<System.Char>, System.StringComparison)
@@ -11087,7 +11078,7 @@ System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.Runtime.Se
 System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String, System.Exception)
 System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String)
 System.Private.CoreLib.dll:System.Number
-System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|575_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
+System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|574_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
 System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalInfinityCompare|3_1`2(TValue, TValue)
 System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalUnsignedCompare|3_0`2(System.Number/DecodedDecimalIeee754`1<TValue>, System.Number/DecodedDecimalIeee754`1<TValue>)
 System.Private.CoreLib.dll:System.Number.<ConvertFloatToDecimalIeee754>g__MaterializePreferredZeros|85_0`3(System.Number/NumberBuffer&, System.Span`1<System.Byte>)
@@ -11099,7 +11090,7 @@ System.Private.CoreLib.dll:System.Number.<FormatUInt32>g__FormatUInt32Slow|420_0
 System.Private.CoreLib.dll:System.Number.<FormatUInt64>g__FormatUInt64Slow|424_0(System.UInt64, System.String, System.IFormatProvider)
 System.Private.CoreLib.dll:System.Number.<GetFloatingPointMaxDigitsAndPrecision>g__Slow|411_0(System.Char, System.Int32&, System.Globalization.NumberFormatInfo, out System.Boolean&)
 System.Private.CoreLib.dll:System.Number.<NumberToDecimalIeee754Bits>g__ClampExponentOverflow|9_0`2(System.Number/NumberBuffer&, System.Int32)
-System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|582_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
+System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|581_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
 System.Private.CoreLib.dll:System.Number.<TryFormatInt128>g__TryFormatInt128Slow|427_0`1(System.Int128, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 System.Private.CoreLib.dll:System.Number.<TryFormatInt32>g__TryFormatInt32Slow|419_0`1(System.Int32, System.Int32, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 System.Private.CoreLib.dll:System.Number.<TryFormatInt64>g__TryFormatInt64Slow|423_0`1(System.Int64, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
@@ -11245,7 +11236,6 @@ System.Private.CoreLib.dll:System.Number.ThrowDecimalOverflowException()
 System.Private.CoreLib.dll:System.Number.ThrowFormatException`1(System.ReadOnlySpan`1<TChar>)
 System.Private.CoreLib.dll:System.Number.ThrowOverflowException`1()
 System.Private.CoreLib.dll:System.Number.ThrowOverflowOrFormatException`2(System.Number/ParsingStatus, System.ReadOnlySpan`1<TChar>)
-System.Private.CoreLib.dll:System.Number.TrimTrailingFractionalZeros(System.Number/NumberBuffer&)
 System.Private.CoreLib.dll:System.Number.TryCopyTo`1(System.String, System.Span`1<TChar>, out System.Int32&)
 System.Private.CoreLib.dll:System.Number.TryFloatingPointBitsFromMantissa`1(System.UInt64, System.Int32, out System.UInt64&)
 System.Private.CoreLib.dll:System.Number.TryFormatDecimal`1(System.Decimal, System.ReadOnlySpan`1<System.Char>, System.Globalization.NumberFormatInfo, System.Span`1<TChar>, out System.Int32&)
@@ -11447,6 +11437,7 @@ System.Private.CoreLib.dll:System.Numerics.BigIntegerCalculator.SubWithBorrow(Sy
 System.Private.CoreLib.dll:System.Numerics.BitOperations
 System.Private.CoreLib.dll:System.Numerics.BitOperations.<PopCount>g__SoftwareFallback|22_0(System.UInt32)
 System.Private.CoreLib.dll:System.Numerics.BitOperations.<PopCount>g__SoftwareFallback|23_0(System.UInt64)
+System.Private.CoreLib.dll:System.Numerics.BitOperations.FlipBit(System.UInt32, System.Int32)
 System.Private.CoreLib.dll:System.Numerics.BitOperations.get_Log2DeBruijn()
 System.Private.CoreLib.dll:System.Numerics.BitOperations.get_TrailingZeroCountDeBruijn()
 System.Private.CoreLib.dll:System.Numerics.BitOperations.IsPow2(System.Int32)
@@ -12135,6 +12126,8 @@ System.Private.CoreLib.dll:System.Object System.Threading.Thread/StartHelper::_s
 System.Private.CoreLib.dll:System.Object System.Threading.ThreadBlockingInfo/Scope::_object
 System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_notifyWhenNoCallbacksRunning
 System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_state
+System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/LockToken::_lockObject
+System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 System.Private.CoreLib.dll:System.Object System.Type::Missing
 System.Private.CoreLib.dll:System.Object System.UnhandledExceptionEventArgs::_exception
 System.Private.CoreLib.dll:System.Object..ctor()
@@ -17292,6 +17285,7 @@ System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.NotInitiali
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.ReleasePointer()
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.StubHelpers.SafeHandleCleanupWorkListElement::m_handle
+System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::<Handle>k__BackingField
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::Handle()
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle..ctor(System.IntPtr, System.Boolean)
 System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle.Close()
@@ -17633,8 +17627,6 @@ System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsaf
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt32)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt64)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe`1(T)
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatches`1(System.Runtime.Intrinsics.Vector128`1<T>)
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatchesReverse`1(System.Runtime.Intrinsics.Vector128`1<T>)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.Equals`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EqualsAny`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.ExtractMostSignificantBits`1(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -17687,16 +17679,6 @@ System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.Widen(System.Runt
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenLower(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenUpper(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WithUpper`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector64`1<T>)
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.get_Current()
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.GetEnumerator()
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.MoveNext()
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.get_Current()
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.GetEnumerator()
-System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.MoveNext()
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Object)
 System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -20908,7 +20890,6 @@ System.Private.CoreLib.dll:System.Threading.Lock System.Threading.ManualResetEve
 System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::<SharedLock>k__BackingField
 System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::s_timerEventLock
 System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::SharedLock()
-System.Private.CoreLib.dll:System.Threading.Lock System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 System.Private.CoreLib.dll:System.Threading.Lock..ctor()
 System.Private.CoreLib.dll:System.Threading.Lock.CreateWaitEvent(System.Boolean)
 System.Private.CoreLib.dll:System.Threading.Lock.DetermineMaxSpinCount()
@@ -22258,6 +22239,7 @@ System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessInline
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessRead(System.Threading.UnixHandleAsyncContext/Operation)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessWrite(System.Threading.UnixHandleAsyncContext/Operation)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Register(System.Threading.UnixHandleAsyncContext/Operation)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_Handle(System.Runtime.InteropServices.SafeHandle)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_IsRegistered(System.Boolean)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncRead(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncWrite(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
@@ -22268,6 +22250,9 @@ System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Aborted
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Completed
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Pending
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken..ctor(System.Object)
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken.Dispose()
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Aborted
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Canceled
@@ -22288,7 +22273,7 @@ System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.Pro
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ResetForReuse()
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.System.Threading.IThreadPoolWorkItem.Execute()
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCancel(System.Boolean)
-System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation()
+System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryExecute()
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c
 System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c System.Threading.UnixHandleAsyncContext/Operation/<>c::<>9
@@ -22679,7 +22664,6 @@ System.Private.CoreLib.dll:System.TimeZoneInfo System.TimeZoneInfo/CachedData::L
 System.Private.CoreLib.dll:System.TimeZoneInfo..cctor()
 System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.Byte[], System.String, System.Boolean)
 System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.String, System.TimeSpan, System.String, System.String, System.String, System.TimeZoneInfo/AdjustmentRule[], System.Boolean, System.Boolean)
-System.Private.CoreLib.dll:System.TimeZoneInfo.AddRecurringRuleTransitions(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/AdjustmentRule, System.DateTime)
 System.Private.CoreLib.dll:System.TimeZoneInfo.AddTransition(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/TimeTransition)
 System.Private.CoreLib.dll:System.TimeZoneInfo.ArrayPoolGrow`1(T[]&, System.Int32)
 System.Private.CoreLib.dll:System.TimeZoneInfo.CacheTransitions(System.TimeZoneInfo/TimeTransition[], System.Int32, System.Int32)
@@ -22738,6 +22722,7 @@ System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcFullDisplayName(System.Stri
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions, System.TimeZoneInfo/CachedData)
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions)
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime)
+System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.TimeSpan, System.TimeZoneInfo/AdjustmentRule)
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&, out System.Boolean&)
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&)
 System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo)
@@ -22791,14 +22776,13 @@ System.Private.CoreLib.dll:System.TimeZoneInfo/<>c
 System.Private.CoreLib.dll:System.TimeZoneInfo/<>c System.TimeZoneInfo/<>c::<>9
 System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..cctor()
 System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..ctor()
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<AddRecurringRuleTransitions>b__126_0(System.TimeZoneInfo/RecurringRuleChange, System.TimeZoneInfo/RecurringRuleChange)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__222_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__222_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__175_0(System.Char)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_0(System.Char)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_1(System.Char)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__173_0(System.Char)
-System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__176_0(System.Char)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__218_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__218_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__174_0(System.Char)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_0(System.Char)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_1(System.Char)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__172_0(System.Char)
+System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__175_0(System.Char)
 System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule
 System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.TimeZoneInfo/TransitionTime, System.TimeZoneInfo/TransitionTime, System.TimeSpan, System.Boolean)
 System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule.AdjustDaylightDeltaToExpectedRange(System.TimeSpan&, System.TimeSpan&)
@@ -22830,15 +22814,6 @@ System.Private.CoreLib.dll:System.TimeZoneInfo/CachedData.GetLocalDateTimeNowTic
 System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache
 System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache modreq(System.Runtime.CompilerServices.IsVolatile) System.TimeZoneInfo/CachedData::_dateTimeNowCache
 System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache..ctor()
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange..ctor(System.Int64, System.Boolean)
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.Object)
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.TimeZoneInfo/RecurringRuleChange)
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_DaylightSavingOn()
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_Ticks()
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.GetHashCode()
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.PrintMembers(System.Text.StringBuilder)
-System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.ToString()
 System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition
 System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.Boolean)
 System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition.Equals(System.Object)
@@ -23591,8 +23566,6 @@ System.Private.CoreLib.dll:System.UInt32 System.Runtime.GCFrameRegistration::_nu
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/ClipboardData::_size
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui4
 System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_uint
-System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask32
-System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask32
 System.Private.CoreLib.dll:System.UInt32 System.RuntimeType/BoxCache::_valueTypeSize
 System.Private.CoreLib.dll:System.UInt32 System.Text.Rune::_value
 System.Private.CoreLib.dll:System.UInt32 System.Threading.Lock::_recursionCount
@@ -23699,6 +23672,7 @@ System.Private.CoreLib.dll:System.UInt32.System.Numerics.IUnaryNegationOperators
 System.Private.CoreLib.dll:System.UInt32.ToString()
 System.Private.CoreLib.dll:System.UInt32.ToString(System.IFormatProvider)
 System.Private.CoreLib.dll:System.UInt32.ToString(System.String, System.IFormatProvider)
+System.Private.CoreLib.dll:System.UInt32.TrailingZeroCount(System.UInt32)
 System.Private.CoreLib.dll:System.UInt32.TryConvertFromChecked`1(TOther, out System.UInt32&)
 System.Private.CoreLib.dll:System.UInt32.TryConvertFromSaturating`1(TOther, out System.UInt32&)
 System.Private.CoreLib.dll:System.UInt32.TryConvertFromTruncating`1(TOther, out System.UInt32&)
@@ -23787,8 +23761,6 @@ System.Private.CoreLib.dll:System.UInt64 System.Runtime.CompilerServices.AsyncPr
 System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.ComWrappers/ManagedObjectWrapper::RefCount
 System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui8
 System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.SafeBuffer::ByteLength()
-System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask
-System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask
 System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector64`1::_00
 System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.DenormalMantissaMask()
 System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.InfinityBits()
@@ -24101,12 +24073,10 @@ System.Private.CoreLib.dll:System.Void** System.Runtime.GCFrameRegistration::_pO
 System.Private.CoreLib.dll:System.WeakReference
 System.Private.CoreLib.dll:System.WeakReference`1
 System.Private.CoreLib.dll:System.WeakReference`1..ctor(T, System.Boolean)
-System.Private.CoreLib.dll:System.WeakReference`1..ctor(T)
 System.Private.CoreLib.dll:System.WeakReference`1.Create(T, System.Boolean)
 System.Private.CoreLib.dll:System.WeakReference`1.Finalize()
 System.Private.CoreLib.dll:System.WeakReference`1.get_Target()
 System.Private.CoreLib.dll:System.WeakReference`1.TryGetTarget(out T&)
-System.Private.CoreLib.dll:System.WeakReference`1<System.Runtime.InteropServices.SafeHandle> System.Threading.UnixHandleAsyncContext::_weakHandle
 System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IList<T>.Item(System.Int32)
 System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IReadOnlyList<T>.Item(System.Int32)
 System.Private.CoreLib.dll:T System.ArraySegment`1/Enumerator::Current()

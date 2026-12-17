@@ -44,6 +44,7 @@ Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib [ARM64]: 
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftDispatch.dylib
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftIOKit.dylib
 Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftObjectiveC.dylib
+Contents/MonoBundle/libSystem.Security.Cryptography.Native.Apple.dylib [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftXPC.dylib
 Contents/MonoBundle/libcoreclr.dylib [ARM64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
 Contents/MonoBundle/libcoreclr.dylib [ARM64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
 Contents/MonoBundle/libcoreclr.dylib [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib

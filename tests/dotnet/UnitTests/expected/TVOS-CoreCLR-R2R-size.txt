@@ -1,4 +1,4 @@
-AppBundleSize: 11,162,337 bytes (10,900.7 KB = 10.6 MB)
+AppBundleSize: 11,143,609 bytes (10,882.4 KB = 10.6 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 _Microsoft.tvOS.TypeMap.dll:
     16,384 bytes (16.0 KB = 0.0 MB)
@@ -9,7 +9,7 @@ _SizeTestApp.TypeMap.dll:
 Frameworks/libcoreclr.framework/Info.plist:
     813 bytes (0.8 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/libcoreclr:
-    4,088,528 bytes (3,992.7 KB = 3.9 MB)
+    4,088,464 bytes (3,992.6 KB = 3.9 MB)
 Frameworks/libSystem.Globalization.Native.framework/Info.plist:
     855 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Native:
@@ -17,19 +17,19 @@ Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Nati
 Frameworks/libSystem.IO.Compression.Native.framework/Info.plist:
     857 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native:
-    1,454,448 bytes (1,420.4 KB = 1.4 MB)
+    1,437,952 bytes (1,404.2 KB = 1.4 MB)
 Frameworks/libSystem.Native.framework/Info.plist:
     827 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Native.framework/libSystem.Native:
-    161,072 bytes (157.3 KB = 0.2 MB)
+    161,552 bytes (157.8 KB = 0.2 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/Info.plist:
     883 bytes (0.9 KB = 0.0 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple:
-    218,208 bytes (213.1 KB = 0.2 MB)
+    217,648 bytes (212.5 KB = 0.2 MB)
 Frameworks/SizeTestApp.r2r.framework/Info.plist:
     825 bytes (0.8 KB = 0.0 MB)
 Frameworks/SizeTestApp.r2r.framework/SizeTestApp.r2r:
-    3,412,744 bytes (3,332.8 KB = 3.3 MB)
+    3,412,704 bytes (3,332.7 KB = 3.3 MB)
 Info.plist:
     1,141 bytes (1.1 KB = 0.0 MB)
 Microsoft.tvOS.dll:
@@ -49,7 +49,7 @@ System.IO.Compression.dll:
 System.IO.MemoryMappedFiles.dll:
     16,896 bytes (16.5 KB = 0.0 MB)
 System.Private.CoreLib.dll:
-    1,364,480 bytes (1,332.5 KB = 1.3 MB)
+    1,362,432 bytes (1,330.5 KB = 1.3 MB)
 System.Reflection.Metadata.dll:
     56,832 bytes (55.5 KB = 0.1 MB)
 System.Runtime.dll:

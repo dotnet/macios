@@ -3825,7 +3825,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetResult(System.Int16)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetStatus(System.Int16)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation()
+.xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperationCore()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9
@@ -3845,7 +3845,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(System.Int16)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetStatus(System.Int16)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation()
+.xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperationCore()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c
 .xamarin/osx-arm64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9
@@ -4791,8 +4791,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::_noDaylightTransitions
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::HasDaylightSaving()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::NoDaylightTransitions()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::<DaylightSavingOn>k__BackingField
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::DaylightSavingOn()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::<DaylightSavingOn>k__BackingField
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::DaylightSavingOn()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TransitionTime::_isFixedDateRule
@@ -5054,6 +5052,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.ProbabilisticIndexOfAny(System.Char&, System.Int32, System.Char&, System.Int32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.SetCharBit(System.UInt32&, System.Byte)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.ShouldUseSimpleLoop(System.Int32, System.Int32)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMap.TryFindMatch`1(System.Char&, System.UInt32, System.Buffers.ProbabilisticMapState&, out System.Int32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState System.Buffers.ProbabilisticCharSearchValues::_map
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.ProbabilisticMapState System.Buffers.ProbabilisticWithAsciiCharSearchValues`1::_map
@@ -5150,8 +5149,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5..ctor(System.Object, System.IntPtr)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5.Invoke(System.Span`1<TSpan>, T1, T2, T3)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.Globalization.CalendarId,System.Globalization.CalendarDataType,Interop/Globalization/ResultCode> System.Globalization.CalendarData/<>c::<>9__32_0
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__224_0
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__224_1
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__220_0
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__220_1
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDecimalTrailingZeros(System.UInt32, out System.UInt32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDigits(System.UInt128)
@@ -6106,7 +6105,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Comparison`1
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Comparison`1..ctor(System.Object, System.IntPtr)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Comparison`1.Invoke(T, T)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Comparison`1<System.TimeZoneInfo/RecurringRuleChange> System.TimeZoneInfo/<>c::<>9__126_0
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::MD5
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::None
@@ -7804,11 +7802,11 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2..ctor(System.Object, System.IntPtr)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2.Invoke(T)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_0
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_1
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_0
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_1
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__173_0
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__174_0
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__175_0
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__176_0
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Exception,System.Boolean> System.Runtime.ExceptionServices.ExceptionHandling::s_handler
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Buffers.SharedArrayPool`1/<>c::<>9__11_0
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Gen2GcCallback::_callback1
@@ -10562,10 +10560,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.VarEnum::value__
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::Alignment()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::ElementCount()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_current
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::Current()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_current
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::Current()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::Count()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.Alignment()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.ElementCount()
@@ -11015,8 +11009,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_dtsAmbiguousOffsetStart
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nextUtcNowTransitionTicks
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nowUtcOffsetTicks
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::<Ticks>k__BackingField
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::Ticks()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64.CompareTo(System.Int64)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64.CompareTo(System.Object)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Int64.CreateChecked`1(TOther)
@@ -12200,7 +12192,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.Overlaps`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.SequenceCompareTo`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.SequenceEqual`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.Sort`1(System.Span`1<T>, System.Comparison`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.Split(System.ReadOnlySpan`1<System.Char>, System.Span`1<System.Range>, System.Char, System.StringSplitOptions)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.SplitCore(System.ReadOnlySpan`1<System.Char>, System.Span`1<System.Range>, System.ReadOnlySpan`1<System.Char>, System.ReadOnlySpan`1<System.String>, System.Boolean, System.StringSplitOptions)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.MemoryExtensions.StartsWith(System.ReadOnlySpan`1<System.Char>, System.ReadOnlySpan`1<System.Char>, System.StringComparison)
@@ -12353,7 +12344,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String, System.Exception)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|575_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|574_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalInfinityCompare|3_1`2(TValue, TValue)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalUnsignedCompare|3_0`2(System.Number/DecodedDecimalIeee754`1<TValue>, System.Number/DecodedDecimalIeee754`1<TValue>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<ConvertFloatToDecimalIeee754>g__MaterializePreferredZeros|85_0`3(System.Number/NumberBuffer&, System.Span`1<System.Byte>)
@@ -12365,7 +12356,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<FormatUInt64>g__FormatUInt64Slow|424_0(System.UInt64, System.String, System.IFormatProvider)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<GetFloatingPointMaxDigitsAndPrecision>g__Slow|411_0(System.Char, System.Int32&, System.Globalization.NumberFormatInfo, out System.Boolean&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<NumberToDecimalIeee754Bits>g__ClampExponentOverflow|9_0`2(System.Number/NumberBuffer&, System.Int32)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|582_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|581_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<TryFormatInt128>g__TryFormatInt128Slow|427_0`1(System.Int128, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<TryFormatInt32>g__TryFormatInt32Slow|419_0`1(System.Int32, System.Int32, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.<TryFormatInt64>g__TryFormatInt64Slow|423_0`1(System.Int64, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
@@ -12512,7 +12503,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.ThrowFormatException`1(System.ReadOnlySpan`1<TChar>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.ThrowOverflowException`1()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.ThrowOverflowOrFormatException`2(System.Number/ParsingStatus, System.ReadOnlySpan`1<TChar>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.TrimTrailingFractionalZeros(System.Number/NumberBuffer&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.TryCopyTo`1(System.String, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.TryFloatingPointBitsFromMantissa`1(System.UInt64, System.Int32, out System.UInt64&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Number.TryFormatDecimal`1(System.Decimal, System.ReadOnlySpan`1<System.Char>, System.Globalization.NumberFormatInfo, System.Span`1<TChar>, out System.Int32&)
@@ -12714,6 +12704,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.<PopCount>g__SoftwareFallback|22_0(System.UInt32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.<PopCount>g__SoftwareFallback|23_0(System.UInt64)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.FlipBit(System.UInt32, System.Int32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.get_Log2DeBruijn()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.get_TrailingZeroCountDeBruijn()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Numerics.BitOperations.IsPow2(System.Int32)
@@ -13402,6 +13393,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Threading.ThreadBlockingInfo/Scope::_object
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_notifyWhenNoCallbacksRunning
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_state
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/LockToken::_lockObject
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.Type::Missing
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object System.UnhandledExceptionEventArgs::_exception
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Object..ctor()
@@ -18471,6 +18464,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.ReleasePointer()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.StubHelpers.SafeHandleCleanupWorkListElement::m_handle
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::<Handle>k__BackingField
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::Handle()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle..ctor(System.IntPtr, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle.Close()
@@ -18812,8 +18806,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt64)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe`1(T)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatches`1(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatchesReverse`1(System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.Equals`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EqualsAny`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.ExtractMostSignificantBits`1(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -18866,16 +18858,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenLower(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenUpper(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WithUpper`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector64`1<T>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.get_Current()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.GetEnumerator()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.MoveNext()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.get_Current()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.GetEnumerator()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.MoveNext()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Object)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -22085,7 +22067,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::<SharedLock>k__BackingField
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::s_timerEventLock
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::SharedLock()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock..ctor()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock.CreateWaitEvent(System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.Lock.DetermineMaxSpinCount()
@@ -23438,6 +23419,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessRead(System.Threading.UnixHandleAsyncContext/Operation)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessWrite(System.Threading.UnixHandleAsyncContext/Operation)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Register(System.Threading.UnixHandleAsyncContext/Operation)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_Handle(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_IsRegistered(System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncRead(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncWrite(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
@@ -23448,6 +23430,9 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Aborted
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Completed
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Pending
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken..ctor(System.Object)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken.Dispose()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Aborted
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Canceled
@@ -23468,7 +23453,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ResetForReuse()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.System.Threading.IThreadPoolWorkItem.Execute()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCancel(System.Boolean)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation()
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryExecute()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c System.Threading.UnixHandleAsyncContext/Operation/<>c::<>9
@@ -23862,7 +23847,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo..cctor()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.Byte[], System.String, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.String, System.TimeSpan, System.String, System.String, System.String, System.TimeZoneInfo/AdjustmentRule[], System.Boolean, System.Boolean)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.AddRecurringRuleTransitions(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/AdjustmentRule, System.DateTime)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.AddTransition(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/TimeTransition)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.ArrayPoolGrow`1(T[]&, System.Int32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.CacheTransitions(System.TimeZoneInfo/TimeTransition[], System.Int32, System.Int32)
@@ -23922,6 +23906,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions, System.TimeZoneInfo/CachedData)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.TimeSpan, System.TimeZoneInfo/AdjustmentRule)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&, out System.Boolean&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo)
@@ -23976,14 +23961,13 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c System.TimeZoneInfo/<>c::<>9
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..cctor()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..ctor()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<AddRecurringRuleTransitions>b__126_0(System.TimeZoneInfo/RecurringRuleChange, System.TimeZoneInfo/RecurringRuleChange)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__224_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__224_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__175_0(System.Char)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_0(System.Char)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_1(System.Char)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__173_0(System.Char)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__176_0(System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__220_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__220_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__174_0(System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_0(System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_1(System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__172_0(System.Char)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__175_0(System.Char)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.TimeZoneInfo/TransitionTime, System.TimeZoneInfo/TransitionTime, System.TimeSpan, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule.AdjustDaylightDeltaToExpectedRange(System.TimeSpan&, System.TimeSpan&)
@@ -24015,15 +23999,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache modreq(System.Runtime.CompilerServices.IsVolatile) System.TimeZoneInfo/CachedData::_dateTimeNowCache
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache..ctor()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange..ctor(System.Int64, System.Boolean)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.Object)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.TimeZoneInfo/RecurringRuleChange)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_DaylightSavingOn()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_Ticks()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.GetHashCode()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.PrintMembers(System.Text.StringBuilder)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.ToString()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition.Equals(System.Object)
@@ -24784,8 +24759,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/ClipboardData::_size
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui4
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_uint
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask32
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask32
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.RuntimeType/BoxCache::_valueTypeSize
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Text.Rune::_value
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32 System.Threading.Lock::_recursionCount
@@ -24892,6 +24865,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.ToString()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.ToString(System.IFormatProvider)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.ToString(System.String, System.IFormatProvider)
+.xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.TrailingZeroCount(System.UInt32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.TryConvertFromChecked`1(TOther, out System.UInt32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.TryConvertFromSaturating`1(TOther, out System.UInt32&)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt32.TryConvertFromTruncating`1(TOther, out System.UInt32&)
@@ -24980,8 +24954,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.ComWrappers/ManagedObjectWrapper::RefCount
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui8
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.SafeBuffer::ByteLength()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector64`1::_00
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.DenormalMantissaMask()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.InfinityBits()
@@ -25293,12 +25265,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1..ctor(T, System.Boolean)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1..ctor(T)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1.Create(T, System.Boolean)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1.Finalize()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1.get_Target()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1.TryGetTarget(out T&)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.WeakReference`1<System.Runtime.InteropServices.SafeHandle> System.Threading.UnixHandleAsyncContext::_weakHandle
 .xamarin/osx-arm64/System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IList<T>.Item(System.Int32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IReadOnlyList<T>.Item(System.Int32)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:T System.ArraySegment`1/Enumerator::Current()
@@ -30928,7 +30898,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetResult(System.Int16)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.GetStatus(System.Int16)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.System.Threading.Tasks.Sources.IValueTaskSource<System.Int64>.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-.xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation()
+.xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation.TryCompleteOperationCore()
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/ReadOperation/<>c::<>9
@@ -30948,7 +30918,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(System.Int16)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.GetStatus(System.Int16)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.System.Threading.Tasks.Sources.IValueTaskSource.OnCompleted(System.Action`1<System.Object>, System.Object, System.Int16, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags)
-.xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation()
+.xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation.TryCompleteOperationCore()
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c
 .xamarin/osx-x64/System.Private.CoreLib.dll:Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c Microsoft.Win32.SafeHandles.SafeFileHandle/WriteOperation/<>c::<>9
@@ -31909,8 +31879,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::_noDaylightTransitions
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::HasDaylightSaving()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/AdjustmentRule::NoDaylightTransitions()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::<DaylightSavingOn>k__BackingField
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/RecurringRuleChange::DaylightSavingOn()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::<DaylightSavingOn>k__BackingField
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TimeTransition::DaylightSavingOn()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.TimeZoneInfo/TransitionTime::_isFixedDateRule
@@ -32322,8 +32290,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5..ctor(System.Object, System.IntPtr)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5.Invoke(System.Span`1<TSpan>, T1, T2, T3)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.Globalization.CalendarId,System.Globalization.CalendarDataType,Interop/Globalization/ResultCode> System.Globalization.CalendarData/<>c::<>9__32_0
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__224_0
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__224_1
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__220_0
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.SpanFunc`5<System.Char,System.String,System.String,Interop/Globalization/TimeZoneDisplayNameType,Interop/Globalization/ResultCode> System.TimeZoneInfo/<>c::<>9__220_1
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDecimalTrailingZeros(System.UInt32, out System.UInt32&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Buffers.Text.FormattingHelpers.CountDigits(System.UInt128)
@@ -33297,7 +33265,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Comparison`1
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Comparison`1..ctor(System.Object, System.IntPtr)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Comparison`1.Invoke(T, T)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Comparison`1<System.TimeZoneInfo/RecurringRuleChange> System.TimeZoneInfo/<>c::<>9__126_0
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::MD5
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Configuration.Assemblies.AssemblyHashAlgorithm System.Configuration.Assemblies.AssemblyHashAlgorithm::None
@@ -34993,11 +34960,11 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2..ctor(System.Object, System.IntPtr)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2.Invoke(T)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_0
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__171_1
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_0
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__172_1
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__173_0
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__174_0
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__175_0
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Char,System.Boolean> System.TimeZoneInfo/<>c::<>9__176_0
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Exception,System.Boolean> System.Runtime.ExceptionServices.ExceptionHandling::s_handler
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Buffers.SharedArrayPool`1/<>c::<>9__11_0
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Func`2<System.Object,System.Boolean> System.Gen2GcCallback::_callback1
@@ -37751,10 +37718,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.InteropServices.VarEnum::value__
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::Alignment()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.ISimdVector`2::ElementCount()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_current
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::Current()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_current
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::Current()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::Count()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.Alignment()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int32 System.Runtime.Intrinsics.Vector128`1::System.Runtime.Intrinsics.ISimdVector<System.Runtime.Intrinsics.Vector128<T>,T>.ElementCount()
@@ -38204,8 +38167,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_dtsAmbiguousOffsetStart
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nextUtcNowTransitionTicks
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/DateTimeNowCache::_nowUtcOffsetTicks
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::<Ticks>k__BackingField
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64 System.TimeZoneInfo/RecurringRuleChange::Ticks()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64.CompareTo(System.Int64)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64.CompareTo(System.Object)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Int64.CreateChecked`1(TOther)
@@ -39389,7 +39350,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.Overlaps`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.SequenceCompareTo`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.SequenceEqual`1(System.ReadOnlySpan`1<T>, System.ReadOnlySpan`1<T>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.Sort`1(System.Span`1<T>, System.Comparison`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.Sort`1(System.Span`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.Sort`2(System.Span`1<T>, TComparer)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.MemoryExtensions.Split(System.ReadOnlySpan`1<System.Char>, System.Span`1<System.Range>, System.Char, System.StringSplitOptions)
@@ -39550,7 +39510,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String, System.Exception)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.NullReferenceException..ctor(System.String)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|575_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<AppendUnknownChar>g__AppendNonAsciiBytes|574_0`1(System.Collections.Generic.ValueListBuilder`1<TChar>&, System.Char)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalInfinityCompare|3_1`2(TValue, TValue)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<CompareDecimalIeee754>g__InternalUnsignedCompare|3_0`2(System.Number/DecodedDecimalIeee754`1<TValue>, System.Number/DecodedDecimalIeee754`1<TValue>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<ConvertFloatToDecimalIeee754>g__MaterializePreferredZeros|85_0`3(System.Number/NumberBuffer&, System.Span`1<System.Byte>)
@@ -39562,7 +39522,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<FormatUInt64>g__FormatUInt64Slow|424_0(System.UInt64, System.String, System.IFormatProvider)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<GetFloatingPointMaxDigitsAndPrecision>g__Slow|411_0(System.Char, System.Int32&, System.Globalization.NumberFormatInfo, out System.Boolean&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<NumberToDecimalIeee754Bits>g__ClampExponentOverflow|9_0`2(System.Number/NumberBuffer&, System.Int32)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|582_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<RoundNumber>g__ShouldRoundUp|581_0(System.ReadOnlySpan`1<System.Byte>, System.Int32, System.Number/NumberBufferKind, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<TryFormatInt128>g__TryFormatInt128Slow|427_0`1(System.Int128, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<TryFormatInt32>g__TryFormatInt32Slow|419_0`1(System.Int32, System.Int32, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.<TryFormatInt64>g__TryFormatInt64Slow|423_0`1(System.Int64, System.ReadOnlySpan`1<System.Char>, System.IFormatProvider, System.Span`1<TChar>, out System.Int32&)
@@ -39709,7 +39669,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.ThrowFormatException`1(System.ReadOnlySpan`1<TChar>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.ThrowOverflowException`1()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.ThrowOverflowOrFormatException`2(System.Number/ParsingStatus, System.ReadOnlySpan`1<TChar>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.TrimTrailingFractionalZeros(System.Number/NumberBuffer&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.TryCopyTo`1(System.String, System.Span`1<TChar>, out System.Int32&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.TryFloatingPointBitsFromMantissa`1(System.UInt64, System.Int32, out System.UInt64&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Number.TryFormatDecimal`1(System.Decimal, System.ReadOnlySpan`1<System.Char>, System.Globalization.NumberFormatInfo, System.Span`1<TChar>, out System.Int32&)
@@ -40598,6 +40557,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Threading.ThreadBlockingInfo/Scope::_object
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_notifyWhenNoCallbacksRunning
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Threading.TimerQueueTimer::_state
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/LockToken::_lockObject
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.Type::Missing
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object System.UnhandledExceptionEventArgs::_exception
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Object..ctor()
@@ -45720,6 +45681,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeBuffer.ReleasePointer()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.StubHelpers.SafeHandleCleanupWorkListElement::m_handle
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::<Handle>k__BackingField
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle System.Threading.UnixHandleAsyncContext::Handle()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle..ctor(System.IntPtr, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.InteropServices.SafeHandle.Close()
@@ -46024,8 +45986,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt32)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe(System.UInt64)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.CreateScalarUnsafe`1(T)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatches`1(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EnumerateMatchesReverse`1(System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.Equals`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.EqualsAny`1(System.Runtime.Intrinsics.Vector128`1<T>, System.Runtime.Intrinsics.Vector128`1<T>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.ExtractMostSignificantBits`1(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -46078,16 +46038,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.Widen(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenLower(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128.WidenUpper(System.Runtime.Intrinsics.Vector128`1<System.Byte>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.get_Current()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.GetEnumerator()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/MatchEnumerator`1.MoveNext()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1..ctor(System.Runtime.Intrinsics.Vector128`1<T>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.get_Current()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.GetEnumerator()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1.MoveNext()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Object)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.Intrinsics.Vector128`1.Equals(System.Runtime.Intrinsics.Vector128`1<T>)
@@ -49444,7 +49394,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::<SharedLock>k__BackingField
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::s_timerEventLock
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.TimerQueue::SharedLock()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock System.Threading.UnixHandleAsyncContext/OperationQueue::_queueLock
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock..ctor()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock.CreateWaitEvent(System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.Lock.DetermineMaxSpinCount()
@@ -50797,6 +50746,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessRead(System.Threading.UnixHandleAsyncContext/Operation)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.ProcessWrite(System.Threading.UnixHandleAsyncContext/Operation)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.Register(System.Threading.UnixHandleAsyncContext/Operation)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_Handle(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.set_IsRegistered(System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncRead(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext.StartAsyncWrite(System.Threading.UnixHandleAsyncContext/Operation, System.Int32, System.Threading.CancellationToken)
@@ -50807,6 +50757,9 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Aborted
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Completed
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/AsyncResult System.Threading.UnixHandleAsyncContext/AsyncResult::Pending
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken..ctor(System.Object)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/LockToken.Dispose()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Aborted
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/OnCompletedResult System.Threading.UnixHandleAsyncContext/OnCompletedResult::Canceled
@@ -50827,7 +50780,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.ResetForReuse()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.System.Threading.IThreadPoolWorkItem.Execute()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCancel(System.Boolean)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation()
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryCompleteOperation(System.Runtime.InteropServices.SafeHandle)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation.TryExecute()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Threading.UnixHandleAsyncContext/Operation/<>c System.Threading.UnixHandleAsyncContext/Operation/<>c::<>9
@@ -51221,7 +51174,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo..cctor()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.Byte[], System.String, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo..ctor(System.String, System.TimeSpan, System.String, System.String, System.String, System.TimeZoneInfo/AdjustmentRule[], System.Boolean, System.Boolean)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.AddRecurringRuleTransitions(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/AdjustmentRule, System.DateTime)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.AddTransition(System.TimeZoneInfo/TimeTransition[]&, System.Int32&, System.TimeZoneInfo/TimeTransition)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.ArrayPoolGrow`1(T[]&, System.Int32)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.CacheTransitions(System.TimeZoneInfo/TimeTransition[], System.Int32, System.Int32)
@@ -51281,6 +51233,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions, System.TimeZoneInfo/CachedData)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime, System.TimeZoneInfoOptions)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.DateTime)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffset(System.TimeSpan, System.TimeZoneInfo/AdjustmentRule)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&, out System.Boolean&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo, out System.Boolean&)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo.GetUtcOffsetFromUtc(System.DateTime, System.TimeZoneInfo)
@@ -51335,14 +51288,13 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c System.TimeZoneInfo/<>c::<>9
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..cctor()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c..ctor()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<AddRecurringRuleTransitions>b__126_0(System.TimeZoneInfo/RecurringRuleChange, System.TimeZoneInfo/RecurringRuleChange)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__224_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__224_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__175_0(System.Char)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_0(System.Char)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__172_1(System.Char)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__173_0(System.Char)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__176_0(System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__220_0(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<GetDisplayName>b__220_1(System.Span`1<System.Char>, System.String, System.String, Interop/Globalization/TimeZoneDisplayNameType)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixDate>b__174_0(System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_0(System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixName>b__171_1(System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixOffset>b__172_0(System.Char)
+.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/<>c.<TZif_ParsePosixTime>b__175_0(System.Char)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.TimeZoneInfo/TransitionTime, System.TimeZoneInfo/TransitionTime, System.TimeSpan, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/AdjustmentRule.AdjustDaylightDeltaToExpectedRange(System.TimeSpan&, System.TimeSpan&)
@@ -51374,15 +51326,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache modreq(System.Runtime.CompilerServices.IsVolatile) System.TimeZoneInfo/CachedData::_dateTimeNowCache
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/DateTimeNowCache..ctor()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange..ctor(System.Int64, System.Boolean)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.Object)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.Equals(System.TimeZoneInfo/RecurringRuleChange)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_DaylightSavingOn()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.get_Ticks()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.GetHashCode()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.PrintMembers(System.Text.StringBuilder)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/RecurringRuleChange.ToString()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition..ctor(System.DateTime, System.DateTime, System.TimeSpan, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.TimeZoneInfo/TimeTransition.Equals(System.Object)
@@ -52146,8 +52089,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/ClipboardData::_size
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui4
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_uint
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask32
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask32
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.RuntimeType/BoxCache::_valueTypeSize
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Text.Rune::_value
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt32 System.Threading.Lock::_recursionCount
@@ -52344,8 +52285,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.ComWrappers/ManagedObjectWrapper::RefCount
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.Marshalling.ComVariant/UnionTypes::_ui8
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.InteropServices.SafeBuffer::ByteLength()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/MatchEnumerator`1::_mask
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector128/ReverseMatchEnumerator`1::_mask
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Runtime.Intrinsics.Vector64`1::_00
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.DenormalMantissaMask()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.UInt64 System.Single::System.IBinaryFloatParseAndFormatInfo<System.Single>.InfinityBits()
@@ -52658,12 +52597,10 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1..ctor(T, System.Boolean)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1..ctor(T)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1.Create(T, System.Boolean)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1.Finalize()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1.get_Target()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1.TryGetTarget(out T&)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.WeakReference`1<System.Runtime.InteropServices.SafeHandle> System.Threading.UnixHandleAsyncContext::_weakHandle
 .xamarin/osx-x64/System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IList<T>.Item(System.Int32)
 .xamarin/osx-x64/System.Private.CoreLib.dll:T System.ArraySegment`1::System.Collections.Generic.IReadOnlyList<T>.Item(System.Int32)
 .xamarin/osx-x64/System.Private.CoreLib.dll:T System.ArraySegment`1/Enumerator::Current()

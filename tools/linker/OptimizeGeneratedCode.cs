@@ -639,6 +639,9 @@ namespace Xamarin.Linker {
 		//                                                     call NativeHandle::op_Implicit (NativeHandle)
 		//     <selector and arguments>
 		//     call X_objc_msgSendSuper_Y                   => call X_objc_msgSend_Y
+		//
+		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), and
+		// generated code doesn't branch into the middle of it, so short branches across it can't go out of range.
 		static bool ProcessObjCSuperConstructor (OptimizeGeneratedCodeData data, MethodDefinition caller, Instruction ins)
 		{
 			if (data.Optimizations.InlineIsDirectBinding != true)

@@ -71,7 +71,6 @@ namespace ImageIO {
 	// untyped enum / #defines
 	// used with kCGImagePropertyPNGCompressionFilter
 	/// <summary>Enumerates the style of a PNG compression filter.</summary>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum CGImagePropertyPngFilters {
 		/// <summary>To be added.</summary>
@@ -89,7 +88,6 @@ namespace ImageIO {
 	}
 
 	/// <summary>Enumerates the status codes of an image animation.</summary>
-	[MacCatalyst (13, 1)]
 	public enum CGImageAnimationStatus {
 		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
@@ -108,7 +106,6 @@ namespace ImageIO {
 	// Yes, no [Native] here
 	/// <summary>Enumerates the compression methods of a TGA image.</summary>
 	[iOS (14, 1), TV (14, 2)]
-	[MacCatalyst (14, 1)]
 	public enum CGImagePropertyTgaCompression : uint {
 		/// <summary>The image isn't compressed.</summary>
 		None = 0,

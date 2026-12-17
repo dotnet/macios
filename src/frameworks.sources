@@ -1889,6 +1889,7 @@ WEBKIT_SOURCES = \
 	WebKit/WKContentRuleListStore.cs \
 	WebKit/WKNavigationResponse.cs \
 	WebKit/WKPreferences.cs \
+	WebKit/WKWebView.cs \
 	WebKit/WKMediaPlaybackStateExtensions.cs \
 	WebKit/WKWindowFeatures.cs \
 

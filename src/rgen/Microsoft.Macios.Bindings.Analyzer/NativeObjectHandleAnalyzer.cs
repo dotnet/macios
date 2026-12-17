@@ -226,17 +226,20 @@ public class NativeObjectHandleAnalyzer : DiagnosticAnalyzer {
 				}
 			}
 			// case 3
-			// Only accept this if the code can't leave the 'unsafe' block early, and if the symbol isn't used
-			// in a lambda or a local function inside the 'unsafe' block.
+			// Only accept this if the code can't leave the 'unsafe' block early (by returning, jumping or throwing), if the
+			// symbol isn't used in a lambda or a local function inside the 'unsafe' block, and if the symbol isn't assigned
+			// in or after the 'unsafe' block.
 			var enclosingUnsafeStatement = memberAccess.Ancestors ().FirstOrDefault (v => v is UnsafeStatementSyntax or AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) as UnsafeStatementSyntax;
 			if (!accessedAfter && enclosingUnsafeStatement?.Parent is BlockSyntax unsafeParentBlock) {
 				var controlFlowAnalysis = context.SemanticModel.AnalyzeControlFlow (enclosingUnsafeStatement);
+				var canLeaveEarly = controlFlowAnalysis is not { Succeeded: true, EndPointIsReachable: true } || !controlFlowAnalysis.ExitPoints.IsEmpty || enclosingUnsafeStatement.DescendantNodes ().Any (v => v is ThrowStatementSyntax or ThrowExpressionSyntax);
 				var unsafeStatementIndex = unsafeParentBlock.Statements.IndexOf (enclosingUnsafeStatement);
-				if (controlFlowAnalysis is { Succeeded: true, EndPointIsReachable: true } && controlFlowAnalysis.ExitPoints.IsEmpty && unsafeStatementIndex + 1 < unsafeParentBlock.Statements.Count) {
+				if (!canLeaveEarly && unsafeStatementIndex + 1 < unsafeParentBlock.Statements.Count) {
 					var dataFlowAnalysis = context.SemanticModel.AnalyzeDataFlow (unsafeParentBlock.Statements [unsafeStatementIndex + 1], unsafeParentBlock.Statements.Last ());
-					if (dataFlowAnalysis is null)
+					var writeAnalysis = context.SemanticModel.AnalyzeDataFlow (enclosingUnsafeStatement, unsafeParentBlock.Statements.Last ());
+					if (dataFlowAnalysis is null || writeAnalysis is null)
 						return;
-					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol);
+					accessedAfter = dataFlowAnalysis.ReadInside.Contains (symbol) && !writeAnalysis.WrittenInside.Contains (symbol);
 				}
 			}
 		}

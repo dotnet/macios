@@ -223,31 +223,59 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 		// Bindings send messages with 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper. Nothing subclasses
 		// NSDate, so IsDirectBinding is known to be true for NSDate, and the optimizer turns this into a plain objc_msgSend
 		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
+		// IsDirectBinding is known to be true for MyWrapper too, but its method uses the address of the struct twice,
+		// so it must also stay the same.
 		var code = @"
+		using System;
+		using System.Runtime.InteropServices;
 		using Foundation;
+		using ObjCRuntime;
 
 		class MyUuid : NSUuid {
+		}
+
+		[Register (""MyWrapper"", true)]
+		class MyWrapper : NSObject {
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSend"")]
+			static extern IntPtr IntPtr_objc_msgSend (IntPtr receiver, IntPtr selector);
+
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSendSuper"")]
+			static extern unsafe IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiver, IntPtr selector);
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr ReusedAddress ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				var address = &objcSuper;
+				return IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""a"")) + IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""b""));
+			}
 		}";
 
 		using var preparer = CreatePreparer (platform, p => {
 			p.Registrar = RegistrarMode.Dynamic;
 			p.Optimizations.InlineIsDirectBinding = true;
-		}, code, out _);
+		}, code, out _, extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
 		AssertPrepare (preparer);
 
-		var platformAssembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == $"Microsoft.{platform.AsString ()}");
-		string [] GetCalls (string typeName, string methodName)
+		var assemblies = preparer.Configuration.DerivedLinkContext.GetAssemblies ();
+		string [] GetCalls (string assemblyName, string typeName, string methodName)
 		{
-			var method = platformAssembly.MainModule.GetType (typeName).Methods.Single (v => v.Name == methodName);
+			var method = assemblies.Single (v => v.Name.Name == assemblyName).MainModule.GetType (typeName).Methods.Single (v => v.Name == methodName);
 			return method.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name).ToArray ();
 		}
 
-		var dateCalls = GetCalls ("Foundation.NSDate", "get_SecondsSinceReferenceDate");
+		var platformAssemblyName = $"Microsoft.{platform.AsString ()}";
+		var dateCalls = GetCalls (platformAssemblyName, "Foundation.NSDate", "get_SecondsSinceReferenceDate");
 		Assert.That (dateCalls, Does.Contain ("Double_objc_msgSend"), "NSDate");
 		Assert.That (dateCalls, Does.Not.Contain ("Double_objc_msgSendSuper"), "NSDate");
 
-		var uuidCalls = GetCalls ("Foundation.NSUuid", "AsString");
+		var uuidCalls = GetCalls (platformAssemblyName, "Foundation.NSUuid", "AsString");
 		Assert.That (uuidCalls, Does.Contain ("NativeHandle_objc_msgSendSuper"), "NSUuid");
 		Assert.That (uuidCalls, Does.Not.Contain ("NativeHandle_objc_msgSend"), "NSUuid");
+
+		var wrapperCalls = GetCalls ("Test", "MyWrapper", "ReusedAddress");
+		Assert.That (wrapperCalls, Does.Not.Contain ("get_IsDirectBinding"), "MyWrapper: IsDirectBinding inlined");
+		Assert.That (wrapperCalls, Does.Contain (".ctor"), "MyWrapper: ObjCSuper");
+		Assert.That (wrapperCalls, Does.Not.Contain ("IntPtr_objc_msgSend"), "MyWrapper");
 	}
 }

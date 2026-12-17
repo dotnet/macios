@@ -615,6 +615,28 @@ namespace Xamarin.Linker {
 			return md;
 		}
 
+		// Gets the number of values a (non-branching) instruction pops from and pushes onto the stack.
+		// Returns false for instructions that generated code doesn't use for message send arguments.
+		static bool TryGetStackChange (Instruction ins, out int popped, out int pushed)
+		{
+			var method = ins.OpCode.Code is Code.Call or Code.Callvirt ? ins.Operand as MethodReference : null;
+			popped = ins.OpCode.StackBehaviourPop switch {
+				StackBehaviour.Pop0 => 0,
+				StackBehaviour.Pop1 or StackBehaviour.Popi or StackBehaviour.Popref => 1,
+				StackBehaviour.Pop1_pop1 or StackBehaviour.Popi_pop1 or StackBehaviour.Popi_popi or StackBehaviour.Popref_pop1 or StackBehaviour.Popref_popi => 2,
+				StackBehaviour.Varpop when method is not null => method.Parameters.Count + (method.HasThis ? 1 : 0),
+				_ => -1,
+			};
+			pushed = ins.OpCode.StackBehaviourPush switch {
+				StackBehaviour.Push0 => 0,
+				StackBehaviour.Push1_push1 => 2,
+				StackBehaviour.Varpush when method is not null => method.ReturnType.Is ("System", "Void") ? 0 : 1,
+				StackBehaviour.Varpush => -1,
+				_ => 1,
+			};
+			return popped >= 0 && pushed >= 0;
+		}
+
 		// Generated bindings use a single message send when they don't know whether the object is a direct
 		// binding or not (because a super call is needed for subclasses):
 		//
@@ -679,17 +701,20 @@ namespace Xamarin.Linker {
 			if (use is null || convU?.OpCode.Code != Code.Conv_U)
 				return false;
 
-			// Find the call to objc_msgSendSuper.
+			// Find the call to objc_msgSendSuper, and check that the address of the struct is only used as its first
+			// argument: the instructions in between must only push the other arguments.
 			MethodDefinition? superMethod = null;
+			var stackDepth = 0; // the number of values on the stack on top of the address of the struct
 			var msgSend = convU.Next;
 			for (; msgSend is not null; msgSend = msgSend.Next) {
 				superMethod = GetObjCMsgSendSuperPInvoke (msgSend);
 				if (superMethod is not null)
 					break;
-				if (msgSend.OpCode.FlowControl is FlowControl.Return or FlowControl.Throw)
+				if (msgSend.OpCode.FlowControl is not (FlowControl.Next or FlowControl.Call) || !TryGetStackChange (msgSend, out var popped, out var pushed) || popped > stackDepth)
 					return false;
+				stackDepth += pushed - popped;
 			}
-			if (msgSend is null || superMethod is null)
+			if (msgSend is null || superMethod is null || stackDepth != superMethod.Parameters.Count - 1)
 				return false;
 
 			// Find the corresponding P/Invoke to objc_msgSend.

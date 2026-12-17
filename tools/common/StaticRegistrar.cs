@@ -5638,7 +5638,8 @@ namespace Registrar {
 			string native_return_type;
 			int first_parameter = 0;
 
-			if (is_stret) {
+			if (is_stret && isVoid) {
+				// The struct is returned using an 'out' parameter as the first parameter.
 				native_return_type = ToObjCParameterType (method.Parameters [0].ParameterType.GetElementType (), descriptiveMethodName, exceptions, method);
 				first_parameter = 1;
 			} else {
@@ -5703,15 +5704,18 @@ namespace Registrar {
 					sb.StringBuilder.AppendLine ("#else");
 				}
 				sb.WriteLine ("@try {");
-				if (!isVoid || is_stret)
-					sb.Write ("return ");
-				sb.Write ("((func_{0}) {1}) (", name, pinfo.EntryPoint);
-				for (int i = first_parameter; i < method.Parameters.Count; i++) {
-					if (i > first_parameter)
-						sb.Write (", ");
-					sb.Write (GetParamName (method, i));
+				if (pinfo.EntryPoint is "objc_msgSendSuper" or "objc_msgSendSuper_stret") {
+					// A zero class means that the message is sent to the receiver itself (see the ObjCSuper (NSObject, bool) constructor).
+					var objcSuper = $"((struct objc_super *) {GetParamName (method, first_parameter)})";
+					var receiverType = ToObjCParameterType (method.Parameters [first_parameter].ParameterType, descriptiveMethodName, exceptions, method);
+					sb.WriteLine ($"if ({objcSuper}->super_class == nil) {{");
+					WriteCall (pinfo.EntryPoint.Replace ("objc_msgSendSuper", "objc_msgSend"), $"({receiverType}) {objcSuper}->receiver");
+					sb.WriteLine ("} else {");
+					WriteCall (pinfo.EntryPoint, null);
+					sb.WriteLine ("}");
+				} else {
+					WriteCall (pinfo.EntryPoint, null);
 				}
-				sb.WriteLine (");");
 				sb.WriteLine ("} @catch (NSException *exc) {");
 				sb.WriteLine ("xamarin_process_nsexception (exc);");
 				sb.WriteLine ("}");
@@ -5719,6 +5723,19 @@ namespace Registrar {
 					sb.StringBuilder.AppendLine ("#endif /* defined (__arm64__) */");
 				sb.WriteLine ("}");
 				sb.WriteLine ();
+
+				void WriteCall (string entryPoint, string? firstArgument)
+				{
+					if (!isVoid || is_stret)
+						sb.Write ("return ");
+					sb.Write ("((func_{0}) {1}) (", name, entryPoint);
+					for (int i = first_parameter; i < method.Parameters.Count; i++) {
+						if (i > first_parameter)
+							sb.Write (", ");
+						sb.Write (i == first_parameter && firstArgument is not null ? firstArgument : GetParamName (method, i));
+					}
+					sb.WriteLine (");");
+				}
 			} else {
 				// App.Log ("Signature already processed: {0} for {1}.{2}", signature.ToString (), method.DeclaringType.FullName, method.Name);
 			}

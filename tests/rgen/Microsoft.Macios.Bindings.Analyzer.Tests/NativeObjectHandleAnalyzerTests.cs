@@ -73,6 +73,52 @@ public class NativeObjectHandleAnalyzerTests : BaseGeneratorWithAnalyzerTestClas
 				}
 				"""];
 
+			// Handle accessed inside an unsafe block that can throw before the GC.KeepAlive call after the block
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+
+					void Method (NSUuid foo, bool condition)
+					{
+						unsafe {
+							if (condition) {
+								UseHandle (foo.Handle);
+								throw new InvalidOperationException ();
+							}
+						}
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
+			// Handle accessed inside an unsafe block, and the variable is assigned before the GC.KeepAlive call after the block
+			yield return [
+				"""
+				using System;
+				using ObjCRuntime;
+				using Foundation;
+
+				class Test
+				{
+					void UseHandle (NativeHandle handle) { }
+
+					void Method (NSUuid foo)
+					{
+						unsafe {
+							UseHandle (foo.Handle);
+						}
+						foo = new NSUuid ();
+						GC.KeepAlive (foo);
+					}
+				}
+				"""];
+
 			// Method with misuse of INativeObject itself
 			yield return [
 				"""

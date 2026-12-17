@@ -1663,6 +1663,31 @@ only scan libraries with the `[LinkWith]` attribute for Objective-C classes:
 </PropertyGroup>
 ```
 
+## ResetBuildOnInputChange
+
+Some build inputs change how an app is built in ways that incremental builds
+can't track well. When one of these inputs is different from the last
+successful build, the build deletes the app's previous build output (except the
+output from compiling the managed code) and builds it again. These inputs are:
+
+* NuGet packages and project references (any change to the restore output in
+  `project.assets.json`).
+* The version of the .NET SDK, the .NET runtime pack and this SDK.
+* The version and location of Xcode.
+* These properties: `RuntimeIdentifier`, `RuntimeIdentifiers`, `LinkMode`,
+  `MtouchLink`, `TrimMode`, `PublishAot`, `PublishReadyToRun`,
+  `PublishReadyToRunComposite`, `InvariantGlobalization`, `OptimizePNGs`,
+  `OptimizePropertyLists` and `SupportedOSPlatformVersion`.
+
+The build log shows which inputs changed. Set this property to `false` to turn
+this off:
+
+```xml
+<PropertyGroup>
+  <ResetBuildOnInputChange>false</ResetBuildOnInputChange>
+</PropertyGroup>
+```
+
 ## ResolveResourceItemsRelativeToProject
 
 This property determines whether Content and BundleResource items have their

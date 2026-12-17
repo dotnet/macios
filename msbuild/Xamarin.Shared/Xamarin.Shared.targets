@@ -39,6 +39,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CollectITunesArtwork" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CollectITunesSourceFiles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CollectPackLibraryResources" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CompareBuildInputs" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CompileAppManifest" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CompileEntitlements" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CompileITunesMetadata" AssemblyFile="$(_TaskAssemblyName)" />
@@ -292,21 +293,29 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<!-- Cleaning via FileWrites leaves empty framework directories on disk, so remove via RemoveDir -->
 	<PropertyGroup>
-		<_CleanAppleBuildDependsOn>
-			CoreClean;
+		<!-- A build reset (_ResetBuildIfInputsChanged) deletes the app bundle and the files the Apple build recorded after the managed build.
+		     It keeps everything created before or by the managed build (which Clean deletes), because those targets keep their caches next to their output. -->
+		<_ResetAppleBuildDependsOn>
 			_ReadAppleFileWrites;
 			_CleanAppBundle;
-			_CleanBindingResourcePackage;
 			_CleanDebugSymbols;
+			_CleanAppleFileWrites;
+		</_ResetAppleBuildDependsOn>
+		<_CleanAppleBuildDependsOn>
+			CoreClean;
+			$(_ResetAppleBuildDependsOn);
+			_CleanBindingResourcePackage;
 			_CleanDeviceSpecificOutput;
 			_CleanIntermediateToolOutput;
 			_CleanITunesArtwork;
 			_CleanXcodeProjects;
-			_CleanAppleFileWrites;
+			_CleanIntermediateDirectory;
 		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
 
 	<Target Name="_CleanAppleBuild" BeforeTargets="AfterClean" DependsOnTargets="$(_CleanAppleBuildDependsOn)" />
+
+	<Target Name="_ResetAppleBuild" DependsOnTargets="$(_ResetAppleBuildDependsOn)" />
 
 	<!-- Preserve the union across builds: skipped native targets and ordinary builds after
 	     Publish need not return their previous outputs. Only Clean consumes this list. -->
@@ -337,10 +346,17 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ReadLinesFromFile>
 	</Target>
 
+	<!-- Managed outputs are still listed in $(CleanFile) when resetting a build, which keeps them. Clean has already deleted them (in CoreClean). -->
 	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
+			<Output TaskParameter="Lines" ItemName="_ManagedFileWrites" />
+		</ReadLinesFromFile>
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
+		<ItemGroup>
+			<_AppleFileWritesToClean Remove="@(_ManagedFileWrites)" />
+		</ItemGroup>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />
 		</FindUnderPath>
@@ -349,7 +365,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+	</Target>
+
+	<Target Name="_CleanIntermediateDirectory">
+		<Delete SessionId="$(BuildSessionId)" Files="$(IntermediateOutputPath)$(CleanFile)" />
+		<!-- The outer universal build shares its intermediate directory with every RID. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
+			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
@@ -457,12 +482,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 					$(DeviceSpecificIntermediateOutputPath)scntool;
 					$(DeviceSpecificIntermediateOutputPath)TextureAtlas;
 					$(DeviceSpecificIntermediateOutputPath)mtouch-cache" />
-
-		<!-- The outer universal build shares its intermediate directory with every RID. -->
-		<RemoveDir
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
-			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 
 		<ItemGroup>
 			<_IpaPackageFile Include="$(DeviceSpecificOutputPath)*.ipa" />

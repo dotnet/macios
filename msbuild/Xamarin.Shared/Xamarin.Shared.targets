@@ -2121,10 +2121,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<MakeDir SessionId="$(BindingProjectBuildSessionId)" Directories="$(GeneratedSourcesDir)" />
 
 		<!-- Compute some variables on the mac: this task is only executed when building on Windows -->
+		<PropertyGroup>
+			<_RemoteGeneratorApplePackageVersion Condition="'$(UsingApplePackageSdk)' == 'true'">$(_ShortPackageVersion)</_RemoteGeneratorApplePackageVersion>
+		</PropertyGroup>
 		<ComputeRemoteGeneratorProperties
 			SessionId="$(BindingProjectBuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '$(BindingProjectBuildSessionId)' != ''"
+			ApplePackageVersion="$(_RemoteGeneratorApplePackageVersion)"
 			IntermediateOutputPath="$(IntermediateOutputPath)"
+			NuGetPackageRoot="$(_NuGetPackageRootRemoteDirectory)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			UseFloatingTargetPlatformVersion="$(UseFloatingTargetPlatformVersion)"
 		>

@@ -21,6 +21,12 @@ namespace Xamarin.MacDev.Tasks {
 
 		public string TargetFrameworkIdentifier { get; set; } = string.Empty;
 
+		// The version of the Microsoft.<platform> package, when the project gets the platform from NuGet instead of a workload.
+		public string ApplePackageVersion { get; set; } = string.Empty;
+
+		// The NuGet package root on the Mac (where builds from Windows expect the Microsoft.<platform> packages).
+		public string NuGetPackageRoot { get; set; } = string.Empty;
+
 		public string UseFloatingTargetPlatformVersion { get; set; } = string.Empty;
 
 		// Outputs
@@ -63,12 +69,26 @@ namespace Xamarin.MacDev.Tasks {
 				Directory.Delete (projectDir, true);
 			Directory.CreateDirectory (projectDir);
 
+			var packageReference = "";
+			if (!string.IsNullOrEmpty (ApplePackageVersion)) {
+				packageReference = $@"
+	<ItemGroup>
+		<PackageReference Include=""Microsoft.{PlatformName}"" Version=""{ApplePackageVersion}"" />
+	</ItemGroup>";
+				if (!string.IsNullOrEmpty (NuGetPackageRoot)) {
+					packageReference += $@"
+	<PropertyGroup>
+		<RestorePackagesPath>{NuGetPackageRoot}</RestorePackagesPath>
+	</PropertyGroup>";
+				}
+			}
+
 			csproj = $@"<?xml version=""1.0"" encoding=""utf-8""?>
 <Project Sdk=""Microsoft.NET.Sdk"">
 	<PropertyGroup>
 		<TargetFramework>net{TargetFramework.Version}-{PlatformName.ToLower ()}</TargetFramework>
 		<IsBindingProject>true</IsBindingProject>
-	</PropertyGroup>
+	</PropertyGroup>{packageReference}
 </Project>";
 
 			File.WriteAllText (projectPath, csproj);

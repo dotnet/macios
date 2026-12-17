@@ -1,0 +1,28 @@
+parameters:
+- name: sourceDirectory
+  type: string
+  default: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
+
+- name: artifact
+  type: string
+
+steps:
+- bash: |
+    set -e
+    mkdir -p "$BINLOG_DIRECTORY"
+    rsync -am --include '*/' --include '*.binlog' --exclude '*' "$SOURCE_DIRECTORY" "$BINLOG_DIRECTORY/"
+  displayName: Copy build binlogs
+  condition: succeededOrFailed()
+  continueOnError: true
+  env:
+    SOURCE_DIRECTORY: ${{ parameters.sourceDirectory }}
+    BINLOG_DIRECTORY: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
+
+- template: publish-pipeline-artifact.yml
+  parameters:
+    use1ES: false
+    displayName: Publish build binlogs
+    path: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
+    artifact: ${{ parameters.artifact }}-$(System.StageAttempt)-$(System.JobAttempt)
+    condition: succeededOrFailed()
+    continueOnError: true

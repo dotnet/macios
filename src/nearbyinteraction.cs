@@ -23,13 +23,11 @@ using MatrixFloat4x4 = global::CoreGraphics.NMatrix4;
 namespace NearbyInteraction {
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NIConfiguration : NSCopying, NSSecureCoding { }
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NIDiscoveryToken : NSCopying, NSSecureCoding {
@@ -39,7 +37,6 @@ namespace NearbyInteraction {
 	}
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NIConfiguration))]
 	[DisableDefaultCtor]
 	interface NINearbyPeerConfiguration {
@@ -59,7 +56,6 @@ namespace NearbyInteraction {
 	}
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	partial interface NINearbyObject : NSCopying, NSSecureCoding {
@@ -92,7 +88,6 @@ namespace NearbyInteraction {
 	}
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface NISession {
 		[Static]
@@ -147,7 +142,6 @@ namespace NearbyInteraction {
 	interface INISessionDelegate { }
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NISessionDelegate {
@@ -166,7 +160,7 @@ namespace NearbyInteraction {
 		[Export ("session:didInvalidateWithError:")]
 		void DidSessionInvalidate (NISession session, NSError error);
 
-		[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+		[NoTV, NoMac, iOS (15, 0)]
 		[Export ("session:didGenerateShareableConfigurationData:forObject:")]
 		void DidGenerateShareableConfigurationData (NISession session, NSData shareableConfigurationData, NINearbyObject @object);
 
@@ -183,7 +177,7 @@ namespace NearbyInteraction {
 		void DidUpdateDlTdoaMeasurements (NISession session, NIDlTdoaMeasurement [] measurements);
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[BaseType (typeof (NIConfiguration))]
 	[DisableDefaultCtor]
 	interface NINearbyAccessoryConfiguration {

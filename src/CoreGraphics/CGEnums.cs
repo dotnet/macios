@@ -170,7 +170,6 @@ namespace CoreGraphics {
 		PlusLighter,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum CGPdfTagType /* int32_t */ {
 		Document = 100,
 		Part,
@@ -256,7 +255,6 @@ namespace CoreGraphics {
 		Stream,
 	};
 
-	[MacCatalyst (13, 1)]
 	public enum CGPDFAccessPermissions : uint {
 		/// <summary>To be added.</summary>
 		AllowsLowQualityPrinting = (1 << 0),
@@ -277,7 +275,6 @@ namespace CoreGraphics {
 	}
 
 	// uint32_t enum -> CGColorConversionInfo.h
-	[MacCatalyst (13, 1)]
 	public enum CGColorConversionInfoTransformType : uint {
 		/// <summary>To be added.</summary>
 		FromSpace = 0,

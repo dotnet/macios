@@ -131,7 +131,6 @@ namespace SharedWithYou {
 	interface SWHighlight : NSSecureCoding, NSCopying {
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Field ("SWCollaborationMetadataTypeIdentifier")]
 		NSString MetadataTypeIdentifier { get; }
 
@@ -184,19 +183,16 @@ namespace SharedWithYou {
 		void GetHighlight (NSUrl urL, Action<SWHighlight, NSError> completionHandler);
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("collaborationHighlightForIdentifier:error:")]
 		[return: NullAllowed]
 		SWCollaborationHighlight GetCollaborationHighlight (string collaborationIdentifier, [NullAllowed] out NSError error);
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Async]
 		[Export ("getCollaborationHighlightForURL:completionHandler:")]
 		void GetCollaborationHighlight (NSUrl url, Action<SWCollaborationHighlight, NSError> completionHandler);
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("postNoticeForHighlightEvent:")]
 		void PostNotice (ISWHighlightEvent @event);
 
@@ -206,7 +202,6 @@ namespace SharedWithYou {
 		void ClearNotices (SWCollaborationHighlight highlight);
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Async]
 		[Export ("getSignedIdentityProofForCollaborationHighlight:usingData:completionHandler:")]
 		void GetSignedIdentityProof (SWCollaborationHighlight collaborationHighlight, NSData data, Action<SWSignedPersonIdentityProof, NSError> completionHandler);
@@ -308,13 +303,11 @@ namespace SharedWithYou {
 		NSMenuItem MenuFormRepresentation { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Wrap ("WeakCloudSharingControllerDelegate")]
 		[NullAllowed]
 		ICloudSharingControllerDelegate CloudSharingControllerDelegate { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("cloudSharingControllerDelegate", ArgumentSemantic.Weak)]
 		NSObject WeakCloudSharingControllerDelegate { get; set; }
 

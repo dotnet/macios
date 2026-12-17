@@ -16,7 +16,6 @@ namespace NearbyInteraction {
 #else
 	[NoTV, Mac (12, 0), iOS (14, 0)]
 #endif
-	[MacCatalyst (14, 0)]
 #if !__MACOS__
 	[ErrorDomain ("NIErrorDomain")]
 #endif
@@ -39,7 +38,6 @@ namespace NearbyInteraction {
 	}
 
 	[NoTV, Mac (13, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NINearbyObjectRemovalReason : long {
 		Timeout,
@@ -64,7 +62,7 @@ namespace NearbyInteraction {
 		AboveOrBelow = 4,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum NIMotionActivityState : long {
 		Unknown = 0,

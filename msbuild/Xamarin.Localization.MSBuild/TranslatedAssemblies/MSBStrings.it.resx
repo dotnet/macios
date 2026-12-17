@@ -566,9 +566,9 @@
         <value>Non è stato possibile analizzare gli argomenti del linker personalizzati '-{0}': {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>L'elemento NativeResource "{0}" non esiste.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1468,6 +1468,10 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+  <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
         <value>Il percorso CodesignItem '{0}' e FilePattern '{1}' devono essere percorsi relativi senza segmenti '..'.</value>

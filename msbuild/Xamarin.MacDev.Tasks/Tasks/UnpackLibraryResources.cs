@@ -103,6 +103,7 @@ namespace Xamarin.MacDev.Tasks {
 				} else {
 					var perAssemblyOutputPath = Path.Combine (IntermediateOutputPath, "unpack", asm.GetMetadata ("Filename"));
 					var extracted = ExtractContentAssembly (asm.ItemSpec, perAssemblyOutputPath);
+					unpackedResources.AddRange (extracted.Select (v => v.Item));
 
 					foreach (var tuple in extracted) {
 						var resourceType = tuple.Type;
@@ -134,7 +135,7 @@ namespace Xamarin.MacDev.Tasks {
 							sceneKitAssets.Add (item);
 							break;
 						default:
-							Log.LogError (MSBStrings.E7135 /* Unknown resource type: {1}. */, resourceType);
+							Log.LogError (7135, null, MSBStrings.E7135 /* Unknown resource type: {1}. */, resourceType);
 							break;
 						}
 					}
@@ -176,11 +177,13 @@ namespace Xamarin.MacDev.Tasks {
 			ResourceExtractor Extractor;
 			public ManifestResource ManifestResource;
 			public string Name;
-			public AssemblyResource (ResourceExtractor extractor, ManifestResource manifestResource, string name)
+			public Guid ModuleVersionId;
+			public AssemblyResource (ResourceExtractor extractor, ManifestResource manifestResource, string name, Guid moduleVersionId)
 			{
 				Extractor = extractor;
 				ManifestResource = manifestResource;
 				Name = name;
+				ModuleVersionId = moduleVersionId;
 			}
 		}
 
@@ -263,7 +266,7 @@ namespace Xamarin.MacDev.Tasks {
 					if (string.IsNullOrEmpty (name))
 						continue;
 
-					yield return new AssemblyResource (this, manifestResource, name);
+					yield return new AssemblyResource (this, manifestResource, name, metadataReader.GetGuid (metadataReader.GetModuleDefinition ().Mvid));
 				}
 			}
 		}
@@ -365,13 +368,15 @@ namespace Xamarin.MacDev.Tasks {
 					var extractionDirectory = Path.Combine (intermediatePath, itemType);
 					var path = Path.Combine (extractionDirectory, rpath);
 					if (!PathUtils.IsPathContained (extractionDirectory, path)) {
-						Log.LogError (MSBStrings.E7183 /* The resource '{0}' in assembly '{1}' would extract to '{2}' which is outside of the target directory '{3}'. */, resourceName, assembly, path, extractionDirectory);
+						Log.LogError (7183, null, MSBStrings.E7183 /* The resource '{0}' in assembly '{1}' would extract to '{2}' which is outside of the target directory '{3}'. */, resourceName, assembly, path, extractionDirectory);
 						continue;
 					}
 					var file = new FileInfo (path);
 
 					var item = new TaskItem (path);
 					item.SetMetadata ("LogicalName", rpath);
+					item.SetMetadata ("EmbeddedResourceName", resourceName);
+					item.SetMetadata ("BundledInModule", embedded.ModuleVersionId.ToString ());
 					item.SetMetadata ("Optimize", "false");
 					// Original BundleResource items are embedded without processing. Mark them so that
 					// the consuming app can apply its own optimization settings after unpacking them,
@@ -384,7 +389,6 @@ namespace Xamarin.MacDev.Tasks {
 						Log.LogMessage ($"    Up to date (contentType: {contentType} resourceType: {resourceType} resourceName: {resourceName}): {path}");
 					} else {
 						extractor.WriteResourceTo (embedded, path);
-						unpackedResources.Add (item);
 						Log.LogMessage ($"    Unpacked (contentType: {contentType} resourceType: {resourceType}  resourceName: {resourceName}): {path}");
 					}
 					rv.Add (new AssemblyContentResource (resourceType, item));

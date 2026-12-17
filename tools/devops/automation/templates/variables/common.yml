@@ -87,6 +87,16 @@ variables:
 - name: MaciosUploadPrefix
   value: ''
 
+# Run older extension tasks with the agent's Node.js 20 runner.
+- name: AGENT_USE_NODE20_1
+  value: true
+
+# Agent 5.283+ doesn't include Node.js 20, and AGENT_USE_NODE20_1 then prevents Node 24 tasks
+# (such as AzureKeyVault in the signing job) from running. AGENT_USE_NODE24 takes precedence
+# and runs all Node-based tasks on Node.js 24.
+- name: AGENT_USE_NODE24
+  value: true
+
 # set the pipeline to debug mode or not
 - name: system.debug
   value: false

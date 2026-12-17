@@ -353,6 +353,52 @@ and rename the binding method if a different factory method name is desired.
 
 ### <a name='BI1129'/>BI1129: The selector '\*' on '\*' contains invalid characters.
 
+### <a name='BI1130'/>BI1130: The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
+
+Use a native object type, a bound protocol interface, or the name of a generic
+type parameter declared by the binding.
+
+### <a name='BI1131'/>BI1131: The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+
+Fast enumeration requires an instance of a native collection. Apply the
+attribute to the collection's class or protocol binding instead.
+
+### <a name='BI1135'/>BI1135: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
+
+A binding type or member cannot be both introduced and unavailable on the same
+platform. For example, `[TV (14, 0)]` and `[NoTV]` contradict each other.
+Remove the incorrect attribute.
+
+This error only applies to attributes declared on the same type or member.
+Availability inherited from a containing type or an inlined protocol is handled
+separately. Members and accessors are validated even when their containing type
+or property is unavailable on the target platform.
+
+The .NET `[SupportedOSPlatform]` and `[UnsupportedOSPlatform]` attributes can
+describe valid support ranges. For example, `[UnsupportedOSPlatform ("tvos")]`
+and `[SupportedOSPlatform ("tvos14.0")]` mean that support starts at tvOS 14.
+These combinations do not cause BI1135, regardless of attribute order.
+
+### <a name='BI1136'/>BI1136: The nullable binding '\*' uses the non-nullable [BindAs] type '\*'. Use a nullable type in [BindAs] to preserve null values.
+
+A property, parameter, or return value of type `NSNumber` or `NSValue` allows
+null, but its `[BindAs]` attribute specifies a non-nullable value type. The
+generated binding cannot represent a native null value using that type.
+
+Use a nullable value type in `[BindAs]`, for example:
+
+```csharp
+[NullAllowed]
+[BindAs (typeof (int?))]
+[Export ("value")]
+NSNumber Value { get; set; }
+```
+
+If the native value cannot be null, remove the incorrect nullability annotation
+instead. Arrays and other reference types used in `[BindAs]` do not need a
+nullable value type. String-backed smart enums are also excluded because enum
+constants can represent native null values.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

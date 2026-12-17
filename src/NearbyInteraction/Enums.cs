@@ -17,7 +17,6 @@ namespace NearbyInteraction {
 #else
 	[NoTV, iOS (14, 0)]
 #endif
-	[MacCatalyst (14, 0)]
 #if !__MACOS__
 	[ErrorDomain ("NIErrorDomain")]
 #endif
@@ -51,7 +50,6 @@ namespace NearbyInteraction {
 
 	/// <summary>Enumerates the reasons why a nearby object was removed.</summary>
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum NINearbyObjectRemovalReason : long {
 		/// <summary>The object timed out.</summary>
@@ -61,7 +59,7 @@ namespace NearbyInteraction {
 	}
 
 	/// <summary>Enumerates whether the nearby interaction algorithm has converged.</summary>
-	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum NIAlgorithmConvergenceStatus : long {
 		/// <summary>The convergence status is unknown.</summary>
@@ -73,7 +71,7 @@ namespace NearbyInteraction {
 	}
 
 	/// <summary>Enumerates the estimates of the vertical direction of a nearby object relative to the device.</summary>
-	[iOS (16, 0), NoTV, MacCatalyst (16, 0)]
+	[iOS (16, 0), NoTV]
 	[Native]
 	public enum NINearbyObjectVerticalDirectionEstimate : long {
 		/// <summary>The vertical direction is unknown.</summary>
@@ -89,7 +87,7 @@ namespace NearbyInteraction {
 	}
 
 	/// <summary>Enumerates the motion states of a nearby object.</summary>
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum NIMotionActivityState : long {
 		/// <summary>The state is unknown.</summary>

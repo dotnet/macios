@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Non usare il costruttore di UIButton basato su una factory quando si crea una sottoclasse</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) non può inizializzare una sottoclasse di UIButton perché incapsula un oggetto restituito da una factory nativa. Usare un costruttore della classe base supportato quando si crea una sottoclasse.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) chiama la factory nativa buttonWithType: di UIButton, anziché inizializzare un'istanza nativa della sottoclasse gestita. Per creare sottoclassi, usare il costruttore predefinito o un altro inizializzatore supportato. La costruzione diretta con new UIButton(type) è valida.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Declare a NativeHandle constructor in NSCell subclasses</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>Native NSCell copying can create an instance without calling a managed constructor. Each concrete managed subclass needs its own NativeHandle constructor; constructors are not inherited.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implement managed copying in NSCell subclasses</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>Native NSCell copying does not copy managed fields. Implement or inherit a managed copyWithZone: implementation that copies the required managed state.</value>
+  </data>
+</root>

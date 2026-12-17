@@ -223,6 +223,160 @@ namespace CoreMedia {
 		DV420,
 	}
 
+	/// <summary>Provides vendor identifiers for media format descriptions.</summary>
+	[Static]
+	interface CMFormatDescriptionVendor {
+		[Field ("kCMFormatDescriptionVendor_Apple")]
+		NSString Apple { get; }
+	}
+
+	/// <summary>Provides keys for color components in text format description dictionaries.</summary>
+	[Static]
+	interface CMTextFormatDescriptionColor {
+		[Field ("kCMTextFormatDescriptionColor_Red")]
+		NSString Red { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Green")]
+		NSString Green { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Blue")]
+		NSString Blue { get; }
+
+		[Field ("kCMTextFormatDescriptionColor_Alpha")]
+		NSString Alpha { get; }
+	}
+
+	/// <summary>Provides keys for the edges of a text format description's default text box.</summary>
+	[Static]
+	interface CMTextFormatDescriptionRect {
+		[Field ("kCMTextFormatDescriptionRect_Top")]
+		NSString Top { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Left")]
+		NSString Left { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Bottom")]
+		NSString Bottom { get; }
+
+		[Field ("kCMTextFormatDescriptionRect_Right")]
+		NSString Right { get; }
+	}
+
+	/// <summary>Provides keys for default text styles in text format descriptions.</summary>
+	[Static]
+	interface CMTextFormatDescriptionStyle {
+		[Field ("kCMTextFormatDescriptionStyle_StartChar")]
+		NSString StartChar { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Font")]
+		NSString Font { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_FontFace")]
+		NSString FontFace { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_ForegroundColor")]
+		NSString ForegroundColor { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_FontSize")]
+		NSString FontSize { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_EndChar")]
+		NSString EndChar { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Height")]
+		NSString Height { get; }
+
+		[Field ("kCMTextFormatDescriptionStyle_Ascent")]
+		NSString Ascent { get; }
+	}
+
+	/// <summary>Provides extension keys for QuickTime and 3GPP text format descriptions.</summary>
+	[Static]
+	interface CMTextFormatDescriptionExtension {
+		[Field ("kCMTextFormatDescriptionExtension_DisplayFlags")]
+		NSString DisplayFlags { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_BackgroundColor")]
+		NSString BackgroundColor { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultTextBox")]
+		NSString DefaultTextBox { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultStyle")]
+		NSString DefaultStyle { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_HorizontalJustification")]
+		NSString HorizontalJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_VerticalJustification")]
+		NSString VerticalJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_FontTable")]
+		NSString FontTable { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_TextJustification")]
+		NSString TextJustification { get; }
+
+		[Field ("kCMTextFormatDescriptionExtension_DefaultFontName")]
+		NSString DefaultFontName { get; }
+	}
+
+	/// <summary>Provides extension keys for time-code format descriptions.</summary>
+	[Static]
+	interface CMTimeCodeFormatDescriptionExtension {
+		[Field ("kCMTimeCodeFormatDescriptionExtension_SourceReferenceName")]
+		NSString SourceReferenceName { get; }
+	}
+
+	/// <summary>Provides keys for a time-code format description's source reference name dictionary.</summary>
+	[Static]
+	interface CMTimeCodeFormatDescriptionKeys {
+		[Field ("kCMTimeCodeFormatDescriptionKey_Value")]
+		NSString Value { get; }
+
+		[Field ("kCMTimeCodeFormatDescriptionKey_LangCode")]
+		NSString LangCode { get; }
+	}
+
+	/// <summary>Specifies the serialization format for image descriptions.</summary>
+	enum CMImageDescriptionFlavor {
+		/// <summary>The QuickTime Movie image description format.</summary>
+		[Field ("kCMImageDescriptionFlavor_QuickTimeMovie")]
+		QuickTimeMovie,
+
+		/// <summary>The ISO family sample description format used in MP4 files.</summary>
+		[Field ("kCMImageDescriptionFlavor_ISOFamily")]
+		IsoFamily,
+
+		/// <summary>The ISO family sample description format with additional rules for 3GPP files.</summary>
+		[Field ("kCMImageDescriptionFlavor_3GPFamily")]
+		ThreeGPFamily,
+
+		/// <summary>The ISO family sample description format with Apple extensions for M4A, M4B, and M4V files.</summary>
+		[iOS (16, 0), TV (16, 0)]
+		[Field ("kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions")]
+		IsoFamilyWithAppleExtensions,
+	}
+
+	/// <summary>Specifies the serialization format for sound descriptions.</summary>
+	enum CMSoundDescriptionFlavor {
+		/// <summary>The most backward-compatible QuickTime Movie sound description format, using version 1 where possible.</summary>
+		[Field ("kCMSoundDescriptionFlavor_QuickTimeMovie")]
+		QuickTimeMovie,
+
+		/// <summary>The QuickTime Movie version 2 sound description format, without the legacy constant-bit-rate layout.</summary>
+		[Field ("kCMSoundDescriptionFlavor_QuickTimeMovieV2")]
+		QuickTimeMovieV2,
+
+		/// <summary>The ISO family sample description format used in MP4 and M4A files.</summary>
+		[Field ("kCMSoundDescriptionFlavor_ISOFamily")]
+		IsoFamily,
+
+		/// <summary>The ISO family sample description format with additional rules for 3GPP files.</summary>
+		[Field ("kCMSoundDescriptionFlavor_3GPFamily")]
+		ThreeGPFamily,
+	}
+
 	/// <summary>Enumerates the MPEG-2 video profiles, such as HDV and XDCAM.</summary>
 	enum CMMPEG2VideoProfile : int {
 		/// <summary>HDV 720p at 30 frames per second.</summary>
@@ -328,7 +482,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the hero eye of stereoscopic video, the eye whose view is used for monoscopic display.</summary>
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	enum CMFormatDescriptionHeroEye {
 		/// <summary>The left eye.</summary>
 		[Field ("kCMFormatDescriptionHeroEye_Left")]
@@ -503,7 +657,7 @@ namespace CoreMedia {
 		[Field ("kCMFormatDescriptionExtensionKey_MetadataKeyTable")]
 		NSString MetadataKeyTable { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_ContentColorVolume")]
 		NSString ContentColorVolume { get; }
 
@@ -535,27 +689,27 @@ namespace CoreMedia {
 		[Field ("kCMFormatDescriptionExtension_LogTransferFunction")]
 		NSString LogTransferFunction { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_HeroEye")]
 		NSString HeroEye { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_StereoCameraBaseline")]
 		NSString StereoCameraBaseline { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_HorizontalDisparityAdjustment")]
 		NSString HorizontalDisparityAdjustment { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_HasLeftStereoEyeView")]
 		NSString HasLeftStereoEyeView { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_HasRightStereoEyeView")]
 		NSString HasRightStereoEyeView { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCMFormatDescriptionExtension_HasAdditionalViews")]
 		NSString HasAdditionalViews { get; }
 
@@ -636,7 +790,7 @@ namespace CoreMedia {
 
 		CMMetadataFormatDescription MetadataKeyTable { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		NSData ContentColorVolume { get; set; }
 
 		// not strongly typed to CMFormatDescriptionTransferFunction_ because other values are allowed as well
@@ -661,22 +815,22 @@ namespace CoreMedia {
 		// not strongly typed to CMFormatDescriptionLogTransferFunction because other values are allowed as well
 		NSString LogTransferFunction { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		CMFormatDescriptionHeroEye HeroEye { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		uint StereoCameraBaseline { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		int HorizontalDisparityAdjustment { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		bool HasLeftStereoEyeView { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		bool HasRightStereoEyeView { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		bool HasAdditionalViews { get; set; }
 
 		[iOS (18, 0), NoTV, Mac (15, 0), MacCatalyst (18, 0)]
@@ -808,7 +962,6 @@ namespace CoreMedia {
 	/// <summary>Class that manages the repetitive allocation and deallocation of large blocks of memory.</summary>
 	///     
 	///     <!-- TODO: No Apple documentation on this as of 2013-05-01 -->
-	[MacCatalyst (13, 1)]
 	[Partial]
 	interface CMMemoryPool {
 
@@ -874,7 +1027,6 @@ namespace CoreMedia {
 
 	[Static]
 	[Internal]
-	[MacCatalyst (13, 1)]
 	interface CMTextMarkupAttributesKeys {
 		[Internal]
 		[Field ("kCMTextMarkupAttribute_ForegroundColorARGB")]
@@ -911,7 +1063,6 @@ namespace CoreMedia {
 
 	[Static]
 	[Internal]
-	[MacCatalyst (13, 1)]
 	interface CMSampleAttachmentKey {
 		[Field ("kCMSampleAttachmentKey_NotSync")]
 		NSString NotSync { get; }
@@ -989,70 +1140,60 @@ namespace CoreMedia {
 		NSString GradualDecoderRefreshKey { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_DroppedFrameReason")]
 		NSString DroppedFrameReason { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo")]
 		NSString StillImageLensStabilizationInfo { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferLensStabilizationInfo_Active")]
 		NSString BufferLensStabilizationInfo_Active { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferLensStabilizationInfo_OutOfRange")]
 		NSString BufferLensStabilizationInfo_OutOfRange { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferLensStabilizationInfo_Unavailable")]
 		NSString BufferLensStabilizationInfo_Unavailable { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferLensStabilizationInfo_Off")]
 		NSString BufferLensStabilizationInfo_Off { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCTemporalLevelInfo")]
 		NSString HevcTemporalLevelInfoKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess")]
 		NSString HevcTemporalSubLayerAccessKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess")]
 		NSString HevcStepwiseTemporalSubLayerAccessKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType")]
 		NSString HevcSyncSampleNalUnitTypeKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix")]
 		NSString CameraIntrinsicMatrixKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount")]
 		NSString AudioIndependentSampleDecoderRefreshCountKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_ForceKeyFrame")]
 		NSString ForceKeyFrameKey { get; }
 
 		[TV (16, 0), iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		// Declared available at iOS/tvOS 16.0 but only added to the simulator runtimes in a later release.
 		[SupportedSimulator ("ios16.1")]
 		[SupportedSimulator ("tvos16.1")]
 		[Field ("kCMSampleAttachmentKey_HDR10PlusPerFrameData")]
 		NSString Hdr10PlusPerFrameDataKey { get; }
+
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Field ("kCMSampleAttachmentKey_SMPTE_ST_2094_50Data")]
+		NSString SmpteSt209450DataKey { get; }
 
 		[NoTV, NoiOS, NoMacCatalyst, Mac (15, 0)]
 		[Field ("kCMSampleAttachmentKey_PostDecodeProcessingMetadata")]
@@ -1060,7 +1201,6 @@ namespace CoreMedia {
 	}
 
 	/// <summary>The keys for <see cref="CoreMedia.CMSampleBuffer" /> attachments.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CMSampleAttachmentKey")]
 	interface CMSampleBufferAttachmentSettings {
 
@@ -1104,50 +1244,45 @@ namespace CoreMedia {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[StrongDictionary]
 		CMHevcTemporalLevelInfoSettings HevcTemporalLevelInfo { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		bool HevcTemporalSubLayerAccess { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		bool HevcStepwiseTemporalSubLayerAccess { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		int HevcSyncSampleNalUnitType { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		NSData CameraIntrinsicMatrix { get; set; }
 
-		[MacCatalyst (13, 1)]
 		nint AudioIndependentSampleDecoderRefreshCount { get; set; }
 
-		[MacCatalyst (13, 1)]
 		bool ForceKeyFrame { get; set; }
 
 		[TV (16, 0), iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		NSData Hdr10PlusPerFrameData { get; set; } // it is a CFData, but that is a toll-free bridged
+
+		/// <summary>Gets or sets the SMPTE ST 2094-50 per-frame metadata.</summary>
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		NSData SmpteSt209450Data { get; set; }
 
 		[NoTV, NoiOS, NoMacCatalyst, Mac (15, 0)]
 		NSDictionary PostDecodeProcessingMetadata { get; set; } // it is a CFDictionary, but that is a toll-free bridged
 	}
 
 	[Internal]
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface CMHevcTemporalLevelInfoKeys {
 
@@ -1173,7 +1308,6 @@ namespace CoreMedia {
 		NSString LevelIndexKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CMHevcTemporalLevelInfoKeys")]
 	interface CMHevcTemporalLevelInfoSettings {
 
@@ -1250,7 +1384,7 @@ namespace CoreMedia {
 
 	/// <summary>Enumerates the views of stereoscopic video.</summary>
 	[Flags]
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMStereoViewComponents : ulong {
 		/// <summary>No views.</summary>
 		None = 0x0,
@@ -1262,7 +1396,7 @@ namespace CoreMedia {
 
 	/// <summary>Enumerates the options for interpreting the views of stereoscopic video.</summary>
 	[Flags]
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMStereoViewInterpretationOptions : ulong {
 		/// <summary>The default interpretation.</summary>
 		Default = 0,
@@ -1273,7 +1407,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the errors of tag collection operations.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTagCollectionError {
 		/// <summary>The operation succeeded.</summary>
 		Success = 0,
@@ -1300,7 +1434,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the errors of tagged buffer group operations.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTaggedBufferGroupError {
 		/// <summary>The operation succeeded.</summary>
 		Success = 0,
@@ -1313,7 +1447,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the errors of tag operations.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTagError {
 		/// <summary>The operation succeeded.</summary>
 		Success = 0,
@@ -1324,7 +1458,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the categories of a tag.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTagCategory : uint {
 		/// <summary>The category isn't defined.</summary>
 		Undefined = 0,
@@ -1351,7 +1485,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the data types of a tag value.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTagDataType : uint {
 		/// <summary>The data type is invalid.</summary>
 		Invalid = 0,
@@ -1368,14 +1502,14 @@ namespace CoreMedia {
 	[Internal]
 	[Partial]
 	interface CMTagCollectionConstants {
-		[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kCMTagCollectionTagsArrayKey")]
 		NSString ArrayKey { get; }
 	}
 
 	[Internal]
 	[Partial]
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	interface CMTagConstants {
 		[Field ("kCMTagInvalid")]
 		CMTag Invalid { get; }
@@ -1444,7 +1578,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the projections of video.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMProjectionType : ulong {
 		/// <summary>Standard rectangular (flat) projection.</summary>
 		Rectangular = ('r' << 24) + ('e' << 16) + ('c' << 8) + 't', // 'rect',
@@ -1459,7 +1593,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates how the views of stereoscopic video are packed into a frame.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMPackingType : ulong {
 		/// <summary>The views aren't packed.</summary>
 		None = ('n' << 24) + ('o' << 16) + ('n' << 8) + 'e', // 'none',
@@ -1470,7 +1604,7 @@ namespace CoreMedia {
 	}
 
 	/// <summary>Enumerates the format types of tagged buffer groups.</summary>
-	[MacCatalyst (17, 0), TV (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	public enum CMTaggedBufferGroupFormatType {
 		/// <summary>A tagged buffer group.</summary>
 		TaggedBufferGroup = ('t' << 24) + ('b' << 16) + ('g' << 8) + 'r', // 'tbgr',

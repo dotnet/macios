@@ -4,7 +4,6 @@
 namespace CoreMedia {
 	/// <summary>Enumerates the keys of the attachments of a sample buffer.</summary>
 	// keys names got changed at some point, but they all refer to a CMSampleBuffer (there is not CMSample obj)
-	[MacCatalyst (13, 1)]
 	enum CMSampleBufferAttachmentKey {
 		/// <summary>Whether the sample isn't a sync sample.</summary>
 		[Field ("kCMSampleAttachmentKey_NotSync")]
@@ -31,19 +30,15 @@ namespace CoreMedia {
 		[Field ("kCMSampleAttachmentKey_DoNotDisplay")]
 		DoNotDisplay,
 		/// <summary>The HEVC temporal level information of the sample.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCTemporalLevelInfo")]
 		HevcTemporalLevelInfo,
 		/// <summary>Whether the sample is an HEVC temporal sub-layer access sample.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess")]
 		HevcTemporalSubLayerAccess,
 		/// <summary>Whether the sample is an HEVC stepwise temporal sub-layer access sample.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess")]
 		HevcStepwiseTemporalSubLayerAccess,
 		/// <summary>The NAL unit type of an HEVC sync sample.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType")]
 		HevcSyncSampleNalUnitType,
 		/// <summary>Whether the decoder should be reset before decoding the buffer.</summary>
@@ -98,32 +93,31 @@ namespace CoreMedia {
 		[Field ("kCMSampleBufferAttachmentKey_GradualDecoderRefresh")]
 		GradualDecoderRefresh,
 		/// <summary>The reason a frame was dropped.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_DroppedFrameReason")]
 		DroppedFrameReason,
 		/// <summary>Information about lens stabilization of a still image.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo")]
 		StillImageLensStabilizationInfo,
 		/// <summary>The camera intrinsic matrix of the sample.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix")]
 		CameraIntrinsicMatrix,
 		/// <summary>Additional information about why a frame was dropped.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo")]
 		DroppedFrameReasonInfo,
 		/// <summary>Whether the encoder should encode the sample as a key frame.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kCMSampleBufferAttachmentKey_ForceKeyFrame")]
 		ForceKeyFrame,
 		/// <summary>The HDR10+ per-frame metadata of the sample.</summary>
 		[TV (16, 0), iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		// Declared available at iOS/tvOS 16.0 but only added to the simulator runtimes in a later release.
 		[SupportedSimulator ("ios16.1")]
 		[SupportedSimulator ("tvos16.1")]
 		[Field ("kCMSampleAttachmentKey_HDR10PlusPerFrameData")]
 		Hdr10PlusPerFrameData,
+
+		/// <summary>Identifies the SMPTE ST 2094-50 per-frame metadata attachment.</summary>
+		[TV (27, 3), Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Field ("kCMSampleAttachmentKey_SMPTE_ST_2094_50Data")]
+		SmpteSt209450Data,
 	}
 }

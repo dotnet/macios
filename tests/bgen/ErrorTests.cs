@@ -76,6 +76,110 @@ namespace GeneratorTests {
 			bgen.AssertError (86, "A target framework (--target-framework) must be specified.");
 		}
 
+		[TestCase ("iOS (14, 0)", "NoiOS", "iOS")]
+		[TestCase ("TV (14, 0)", "NoTV", "TvOS")]
+		[TestCase ("Mac (14, 0)", "NoMac", "MacOSX")]
+		[TestCase ("MacCatalyst (14, 0)", "NoMacCatalyst", "MacCatalyst")]
+		[TestCase ("Watch (7, 0)", "NoWatch", "WatchOS")]
+		[TestCase ("Introduced (PlatformName.iOS, 14, 0)", "Unavailable (PlatformName.iOS)", "iOS")]
+		[TestCase ("Introduced (PlatformName.TvOS, 14, 0)", "Unavailable (PlatformName.TvOS)", "TvOS")]
+		[TestCase ("Introduced (PlatformName.MacOSX, 14, 0)", "Unavailable (PlatformName.MacOSX)", "MacOSX")]
+		[TestCase ("Introduced (PlatformName.MacCatalyst, 14, 0)", "Unavailable (PlatformName.MacCatalyst)", "MacCatalyst")]
+		[TestCase ("Introduced (PlatformName.WatchOS, 7, 0)", "Unavailable (PlatformName.WatchOS)", "WatchOS")]
+		[TestCase ("iOS (14, 0)", "Unavailable (PlatformName.iOS)", "iOS")]
+		[TestCase ("Introduced (PlatformName.TvOS, 14, 0)", "NoTV", "TvOS")]
+		[TestCase ("SupportedOSPlatform (\"ios14.0\")", "NoiOS", "iOS")]
+		[TestCase ("iOS (14, 0)", "UnsupportedOSPlatform (\"ios\")", "iOS")]
+		public void ConflictingAvailability (string introduced, string unavailable, string platform)
+		{
+			foreach (var attributes in new [] { $"[{introduced}] [{unavailable}]", $"[{unavailable}] [{introduced}]" })
+				AssertConflictingAvailability (attributes, "ATTRIBUTES [Native] public enum Conflict : long { Value }", platform, "Conflict");
+		}
+
+		[TestCase ("ATTRIBUTES [BaseType (typeof (NSObject))] interface Conflict {}", "Conflict")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"method\")] void Method (); }", "Conflict.Method")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"value\")] int Value { get; set; } }", "Conflict.Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { get; ATTRIBUTES set; } }", "Conflict.set_Value")]
+		[TestCase ("[Native] public enum Conflict : long { ATTRIBUTES Value }", "Conflict.Value")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"method\")] void Method (); }", "Conflict.Method")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { ATTRIBUTES [Export (\"value\")] int Value { get; set; } }", "Conflict.Value")]
+		[TestCase ("[NoiOS] [BaseType (typeof (NSObject))] interface Conflict { [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [NoiOS] [Export (\"value\")] int Value { ATTRIBUTES get; set; } }", "Conflict.get_Value")]
+		[TestCase ("[BaseType (typeof (NSObject))] interface Conflict { [NoiOS] [Export (\"value\")] int Value { get; ATTRIBUTES set; } }", "Conflict.set_Value")]
+		[TestCase ("[NoiOS] [Native] public enum Conflict : long { ATTRIBUTES Value }", "Conflict.Value")]
+		public void ConflictingAvailabilityOnMembers (string declaration, string member)
+		{
+			AssertConflictingAvailability ("[NoTV] [TV (14, 0)]", declaration, "TvOS", member);
+		}
+
+		static void AssertConflictingAvailability (string attributes, string declaration, string platform, string member)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+				ProcessEnums = true,
+			};
+			bgen.CreateTemporaryBinding ("using Foundation; using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS { " + declaration.Replace ("ATTRIBUTES", attributes) + " }");
+			bgen.AssertExecuteError ("conflicting availability");
+			bgen.AssertError (1135, $"The availability attributes on 'NS.{member}' are contradictory: it is both introduced and unavailable on '{platform}'. Remove one of the conflicting attributes.");
+		}
+
+		[TestCase ("[iOS (14, 0)] [NoTV]")]
+		[TestCase ("[NoiOS] [TV (14, 0)]")]
+		[TestCase ("[SupportedOSPlatform (\"ios13.0\")] [UnsupportedOSPlatform (\"ios14.0\")]")]
+		[TestCase ("[UnsupportedOSPlatform (\"ios14.0\")] [SupportedOSPlatform (\"ios15.0\")]")]
+		[TestCase ("[iOS (14, 0)] [Deprecated (PlatformName.iOS, 15, 0)] [Obsoleted (PlatformName.iOS, 16, 0)]")]
+		public void NonConflictingAvailability (string attributes)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+				ProcessEnums = true,
+			};
+			bgen.CreateTemporaryBinding ($"using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} }}");
+			bgen.AssertExecute ("non-conflicting availability");
+			bgen.AssertNoWarnings ();
+		}
+
+		[TestCase ("ios", "ios")]
+		[TestCase ("ios14.0", "ios")]
+		[TestCase ("tvos14.0", "tvos")]
+		[TestCase ("macos14.0", "macos")]
+		[TestCase ("maccatalyst14.0", "maccatalyst")]
+		[TestCase ("watchos7.0", "watchos")]
+		public void NonConflictingPlatformRanges (string supported, string unsupported)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			foreach (var attributes in new [] {
+				$"[SupportedOSPlatform (\"{supported}\")] [UnsupportedOSPlatform (\"{unsupported}\")]",
+				$"[UnsupportedOSPlatform (\"{unsupported}\")] [SupportedOSPlatform (\"{supported}\")]",
+			}) {
+				var bgen = new BGenTool {
+					Profile = Profile.iOS,
+					ProcessEnums = true,
+				};
+				bgen.CreateTemporaryBinding ($"using Foundation; using ObjCRuntime; using System.Runtime.Versioning;\nnamespace NS {{ {attributes} [Native] public enum Valid : long {{ Value }} [BaseType (typeof (NSObject))] interface ValidMethods {{ {attributes} [Export (\"method\")] void Method (); }} }}");
+				bgen.AssertExecute ("platform support range");
+				bgen.AssertNoWarnings ();
+				Assert.That (bgen.ApiAssembly.MainModule.GetType ("NS.Valid"), Is.Not.Null, "Range must not exclude the type");
+				Assert.That (bgen.ApiAssembly.MainModule.GetType ("NS.ValidMethods").Methods, Has.Some.Property ("Name").EqualTo ("Method"), "Range must not exclude the method");
+			}
+		}
+
+		[TestCase ("[TV (14, 0)]", "[NoTV]")]
+		[TestCase ("[NoTV]", "[TV (14, 0)]")]
+		public void NonConflictingInheritedAvailability (string typeAttributes, string memberAttributes)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+			};
+			bgen.CreateTemporaryBinding ($"using Foundation; using ObjCRuntime;\nnamespace NS {{ {typeAttributes} [BaseType (typeof (NSObject))] interface Valid {{ {memberAttributes} [Export (\"method\")] void Method (); }} }}");
+			bgen.AssertExecute ("inherited availability");
+			bgen.AssertNoWarnings ();
+		}
+
 		[Test]
 		[TestCase (Profile.iOS)]
 		public void InvalidSelectorDoesNotExitProcess (Profile profile)
@@ -269,6 +373,136 @@ namespace GeneratorTests {
 			bgen.CreateTemporaryBinding (File.ReadAllText (Path.Combine (Configuration.SourceRoot, "tests", "bgen", "tests", "bindas1050protocolerror.cs")));
 			bgen.AssertExecuteError ("build");
 			bgen.AssertError (1050, "[BindAs] cannot be used on properties or return values inside Protocol or Model types. Type: MyFooClass");
+		}
+
+		[TestCase ("int", "NSNumber", "System.Int32", true)]
+		[TestCase ("int?", "NSNumber", null, false)]
+		[TestCase ("CGRect", "NSValue", "CoreGraphics.CGRect", true)]
+		[TestCase ("CGRect?", "NSValue", null, false)]
+		[TestCase ("CAScroll", "NSNumber", "CoreAnimation.CAScroll", true)]
+		[TestCase ("CAScroll", "NSString", null, false)]
+		[TestCase ("CAScroll?", "NSString", null, false)]
+		[TestCase ("int []", "NSNumber []", null, false)]
+		public void BI1136 (string bindAsType, string nativeType, string diagnosticType, bool expectWarning)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			foreach (var memberKind in new [] { "Property", "ReadOnlyProperty", "Getter", "Setter", "PropertyAndGetter", "PropertyAndSetter", "Return", "Parameter" }) {
+				var member = memberKind switch {
+					"Property" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; set; }}",
+					"ReadOnlyProperty" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; }}",
+					"Getter" => $"[BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
+					"Setter" => $"[BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; [param: NullAllowed] set; }}",
+					"PropertyAndGetter" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ [return: NullAllowed] get; set; }}",
+					"PropertyAndSetter" => $"[NullAllowed, BindAs (typeof ({bindAsType})), Export (\"value\")] {nativeType} Value {{ get; [param: NullAllowed] set; }}",
+					"Return" => $"[return: NullAllowed, BindAs (typeof ({bindAsType}))] [Export (\"value\")] {nativeType} Value ();",
+					"Parameter" => $"[Export (\"setValue:\")] void Value ([NullAllowed, BindAs (typeof ({bindAsType}))] {nativeType} value);",
+					_ => throw new ArgumentException (nameof (memberKind)),
+				};
+				var bgen = new BGenTool { Profile = Profile.iOS };
+				bgen.CreateTemporaryBinding ($@"
+using Foundation;
+using ObjCRuntime;
+using CoreGraphics;
+using CoreAnimation;
+
+namespace BindAsNullability {{
+	[BaseType (typeof (NSObject))]
+	interface TestClass {{
+		{member}
+	}}
+}}");
+				bgen.AssertExecute (memberKind);
+				if (expectWarning) {
+					var target = "BindAsNullability.TestClass.Value";
+					if (memberKind == "Parameter")
+						target += " (parameter 'value')";
+					bgen.AssertWarning (1136, $"The nullable binding '{target}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
+					bgen.AssertWarningCount (1);
+				} else {
+					bgen.AssertNoWarnings ();
+				}
+			}
+		}
+
+		[TestCase ("NSNumber", "int", "System.Int32", false)]
+		[TestCase ("NSNumber", "int", "System.Int32", true)]
+		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", false)]
+		[TestCase ("NSValue", "CoreGraphics.CGRect", "CoreGraphics.CGRect", true)]
+		public void BI1136_NullableContext (string nativeType, string bindAsType, string diagnosticType, bool includeNonNullableMembers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool { Profile = Profile.iOS };
+			var nonNullableMembers = includeNonNullableMembers ? $@"
+		[BindAs (typeof ({bindAsType})), Export (""requiredValue"")]
+		{nativeType} RequiredValue {{ get; set; }}
+
+		[return: BindAs (typeof ({bindAsType}))]
+		[Export (""getRequiredValue"")]
+		{nativeType} GetRequiredValue ();
+
+		[Export (""setRequiredValue:"")]
+		void SetRequiredValue ([BindAs (typeof ({bindAsType}))] {nativeType} value);
+" : "";
+			bgen.CreateTemporaryBinding ($@"
+#nullable enable
+using Foundation;
+using ObjCRuntime;
+
+namespace BindAsNullability {{
+	[BaseType (typeof (NSObject))]
+	interface TestClass {{
+		[BindAs (typeof ({bindAsType})), Export (""value"")]
+		{nativeType}? Value {{ get; set; }}
+
+		[return: BindAs (typeof ({bindAsType}))]
+		[Export (""getValue"")]
+		{nativeType}? GetValue ();
+
+		[Export (""setValue:"")]
+		void SetValue ([BindAs (typeof ({bindAsType}))] {nativeType}? value);
+		{nonNullableMembers}
+	}}
+}}");
+			bgen.AssertExecute ("nullable context");
+			foreach (var member in new [] { "Value", "GetValue", "SetValue (parameter 'value')" })
+				bgen.AssertWarning (1136, $"The nullable binding 'BindAsNullability.TestClass.{member}' uses the non-nullable [BindAs] type '{diagnosticType}'. Use a nullable type in [BindAs] to preserve null values.");
+			bgen.AssertWarningCount (3);
+		}
+
+		[TestCase (true)]
+		[TestCase (false)]
+		public void BI1136_WarningLevel (bool suppress)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			if (!suppress && !Configuration.XcodeIsStable)
+				Assert.Ignore ("This case requires global -nowarn, which the preview Xcode warning opt-in replaces.");
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+				NoWarn = suppress ? "1136" : "",
+				WarnAsError = suppress ? "" : "1136",
+			};
+			if (!suppress)
+				bgen.AddTestApiDefinition ("warnaserror.cs");
+			bgen.CreateTemporaryBinding (@"
+using Foundation;
+using ObjCRuntime;
+
+namespace BindAsNullability {
+	[BaseType (typeof (NSObject))]
+	interface TestClass {
+		[NullAllowed, BindAs (typeof (int)), Export (""value"")]
+		NSNumber Value { get; set; }
+	}
+}");
+			if (suppress) {
+				bgen.AssertExecute ("suppressed warning");
+				bgen.AssertNoWarnings ();
+			} else {
+				bgen.AssertExecuteError ("warning as error");
+				bgen.AssertError (1136, "The nullable binding 'BindAsNullability.TestClass.Value' uses the non-nullable [BindAs] type 'System.Int32'. Use a nullable type in [BindAs] to preserve null values.");
+				bgen.AssertErrorCount (1);
+				bgen.AssertNoWarnings ();
+			}
 		}
 
 		[Test]

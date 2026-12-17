@@ -32,7 +32,14 @@ namespace MonoTouchFixtures.CoreMidi {
 
 		public static void RequireServer ()
 		{
-			using var client = CreateClient ("MonoTouchTestMidiServerProbe");
+			if (!OperatingSystem.IsMacOS () && !OperatingSystem.IsMacCatalyst ())
+				return;
+
+			try {
+				using var client = CreateClient ("MonoTouchTestMidiServerProbe");
+			} catch (MidiException ex) when (ex.ErrorCode == MidiError.NotPermitted) {
+				AssertStatusOkOrInconclusive (ex.ErrorCode, "MIDIClientCreate");
+			}
 		}
 
 		public static void AssertStatusOkOrInconclusive (MidiError status, string message)

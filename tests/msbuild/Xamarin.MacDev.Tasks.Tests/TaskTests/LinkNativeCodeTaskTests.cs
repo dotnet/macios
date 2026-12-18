@@ -2,11 +2,15 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
+using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
+
+using Xamarin.Utils;
 
 #nullable enable
 
@@ -48,6 +52,100 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "Errors");
 			Assert.That (options.Frameworks, Is.EquivalentTo (new [] { expectedFramework }), "Frameworks");
+		}
+
+		public class LinkerArgumentsTask : LinkNativeCode {
+			public List<string> Arguments { get; private set; } = [];
+
+			public override bool Execute ()
+			{
+				var result = TryGenerateCommandLineArguments (out var arguments);
+				Arguments = arguments;
+				return result && !Log.HasLoggedErrors;
+			}
+		}
+
+		[TestCase ("Static", null, true)]
+		[TestCase ("Static", "True", true)]
+		[TestCase ("Static", "False", false)]
+		[TestCase ("Framework", "false", false)]
+		[TestCase ("Dynamic", "FALSE", false)]
+		public void SmartLink (string kind, string? smartLink, bool expectedDeadStrip)
+		{
+			var path = kind == "Framework" ? "Native.framework/Native" : kind == "Dynamic" ? "libNative.dylib" : "libNative.a";
+			var reference = new TaskItem (path);
+			reference.SetMetadata ("Kind", kind);
+			if (smartLink is not null)
+				reference.SetMetadata ("SmartLink", smartLink);
+
+			AssertDeadStrip ([reference], expectedDeadStrip);
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void MixedSmartLink (bool reverse)
+		{
+			var references = new [] { new TaskItem ("libFirst.a"), new TaskItem ("libSecond.a"), new TaskItem ("libThird.a") };
+			foreach (var reference in references)
+				reference.SetMetadata ("Kind", "Static");
+			references [0].SetMetadata ("SmartLink", "False");
+			references [1].SetMetadata ("SmartLink", "True");
+			if (reverse)
+				Array.Reverse (references);
+
+			AssertDeadStrip (references, false);
+		}
+
+		[Test]
+		public void NoNativeReferences ()
+		{
+			AssertDeadStrip ([], true);
+		}
+
+		[Test]
+		public void ExplicitDeadStrip ()
+		{
+			var reference = new TaskItem ("libNative.a");
+			reference.SetMetadata ("Kind", "Static");
+			reference.SetMetadata ("SmartLink", "False");
+			reference.SetMetadata ("LinkerFlags", "-Wl,-dead_strip");
+
+			var task = CreateLinkerArgumentsTask ([reference]);
+			var explicitFlags = new [] { "-dead_strip", "-Xlinker", "-dead_strip", "-Wl,-dead_strip", "-lc++" };
+			task.LinkerFlags = [task.LinkerFlags [0], .. explicitFlags.Select (flag => new TaskItem (flag))];
+
+			ExecuteTask (task);
+
+			Assert.That (task.Arguments.Count (flag => flag == "-Wl,-dead_strip"), Is.EqualTo (2), "Native reference and explicit flags");
+			Assert.That (task.Arguments.Skip (task.Arguments.Count - explicitFlags.Length), Is.EqualTo (explicitFlags), "Explicit linker flags");
+		}
+
+		void AssertDeadStrip (ITaskItem [] references, bool expectedDeadStrip)
+		{
+			var task = CreateLinkerArgumentsTask (references);
+
+			ExecuteTask (task);
+
+			if (expectedDeadStrip)
+				Assert.That (task.Arguments, Does.Contain ("-dead_strip"), "Dead stripping");
+			else
+				Assert.That (task.Arguments, Does.Not.Contain ("-dead_strip"), "Dead stripping");
+			Assert.That (task.Arguments, Does.Contain ("-lc++"), "Other linker flags");
+		}
+
+		LinkerArgumentsTask CreateLinkerArgumentsTask (ITaskItem [] references)
+		{
+			var task = CreateTask<LinkerArgumentsTask> ();
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_macOS_String;
+			task.TargetArchitectures = "ARM64";
+			task.MinimumOSVersion = "14.0";
+			task.SdkRoot = "/sdk";
+			task.OutputFile = new TaskItem ("app");
+			task.NativeReferences = references;
+			var automaticDeadStrip = new TaskItem ("-dead_strip");
+			automaticDeadStrip.SetMetadata ("IsAutomatic", "true");
+			task.LinkerFlags = [automaticDeadStrip, new TaskItem ("-lc++")];
+			return task;
 		}
 
 		public class LinkerOutputTask : LinkNativeCode {

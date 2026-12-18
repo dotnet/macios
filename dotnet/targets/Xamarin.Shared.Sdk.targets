@@ -2061,7 +2061,7 @@
 			<_LinkNativeExecutableCache Include="@(_NativeExecutableFrameworks)" />
 			<_LinkNativeExecutableCache Include="@(_MainLinkerFlags)" />
 			<_LinkNativeExecutableCache Include="@(_LinkNativeExecutableInputs)" />
-			<_LinkNativeExecutableCache Include="@(_NativeReferences)" />
+			<_LinkNativeExecutableCache Include="@(_NativeReferences->'%(Identity):%(SmartLink)')" />
 			<_LinkNativeExecutableCache Include="@(_ProcessedReferenceNativeSymbol)" />
 			<_LinkNativeExecutableCache Include="@(_UseClassicLinker)" />
 			<_LinkNativeExecutableCache Include="@(_AllLinkerFlags)" />

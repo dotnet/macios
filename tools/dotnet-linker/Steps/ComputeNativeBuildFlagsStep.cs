@@ -36,7 +36,9 @@ namespace Xamarin.Linker {
 
 			var mainLinkerFlags = new List<MSBuildItem> ();
 			if (Configuration.Application.DeadStrip) {
-				mainLinkerFlags.Add (new MSBuildItem ("-dead_strip"));
+				mainLinkerFlags.Add (new MSBuildItem ("-dead_strip", new Dictionary<string, string> {
+					{ "IsAutomatic", "true" },
+				}));
 			}
 			Configuration.WriteOutputForMSBuild ("_AssemblyLinkerFlags", mainLinkerFlags);
 

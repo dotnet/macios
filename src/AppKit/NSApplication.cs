@@ -94,8 +94,6 @@ namespace AppKit {
 		public static void Main (string [] args)
 #endif
 		{
-			InitializeApplication ();
-
 			var argsPtr = TransientString.AllocStringArray (args);
 			try {
 #if XAMCORE_5_0

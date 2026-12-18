@@ -55,7 +55,6 @@ namespace CoreAnimation {
 	}
 
 	/// <summary>Specifies which corners of a <see cref="CALayer" /> are rounded.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum CACornerMask : ulong {
@@ -75,7 +74,6 @@ namespace CoreAnimation {
 	[Flags]
 	[NoiOS]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	public enum CAAutoresizingMask : uint {
 		/// <summary>Does not automatically resize the layer or adjust its margins.</summary>
 		NotSizable = 0,
@@ -97,7 +95,6 @@ namespace CoreAnimation {
 	/// <summary>Specifies the geometric attribute of a layer used in a <see cref="CAConstraint" />.</summary>
 	[NoiOS]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	public enum CAConstraintAttribute {
 		/// <summary>Specifies the minimum x-coordinate of a layer's frame.</summary>
 		MinX,

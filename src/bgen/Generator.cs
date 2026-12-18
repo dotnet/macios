@@ -503,16 +503,14 @@ public partial class Generator : IMemberGatherer {
 		var originalReturnType = attrib.OriginalType ?? method?.ReturnType ?? property?.PropertyType;
 
 		if (originalReturnType == TypeCache.NSNumber) {
-			if (!TypeManager.NSNumberReturnMap.TryGetValue (retType, out append)) {
+			if (!TypeManager.NSNumberToValueMap.TryGetValue (retType, out append)) {
 				if (retType.IsEnum) {
 					var enumType = retType.GetEnumUnderlyingType ();
-					if (!TypeManager.NSNumberReturnMap.TryGetValue (enumType, out append))
+					if (!TypeManager.NSNumberToValueMap.TryGetValue (enumType, out append))
 						throw GetBindAsException ("unbox", retType.Name, originalReturnType.Name, "container", minfo.mi);
 				} else
 					throw GetBindAsException ("unbox", retType.Name, originalReturnType.Name, "container", minfo.mi);
 			}
-			if (isNullable)
-				append = $"?{append}";
 		} else if (originalReturnType == TypeCache.NSValue) {
 			if (TypeManager.NSValueReturnMap.TryGetValue (retType, out append)) {
 				if (isNullable)
@@ -1347,6 +1345,12 @@ public partial class Generator : IMemberGatherer {
 
 	public void Go ()
 	{
+		foreach (var type in api.Types.Concat (api.StrongDictionaries).Distinct ()) {
+			AttributeManager.GetCustomAttributes<AvailabilityBaseAttribute> (type);
+			foreach (var member in type.GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+				AttributeManager.GetCustomAttributes<AvailabilityBaseAttribute> (member);
+		}
+
 		marshalTypes.Load (TypeCache, Frameworks);
 
 		m = GetOutputStream ("ObjCRuntime", "Messaging");
@@ -1595,7 +1599,7 @@ public partial class Generator : IMemberGatherer {
 
 	static string GenerateNSNumber (string cast, string propertyToCall)
 	{
-		return "using (var nsn = Runtime.GetNSObject<NSNumber> (value)!)\n\treturn " + cast + "nsn." + propertyToCall + ";";
+		return "return " + cast + "NSNumber.To" + propertyToCall.Substring (0, propertyToCall.Length - "Value".Length) + " (value);";
 	}
 
 	void GenerateIndirectDelegateFile ()
@@ -2663,17 +2667,6 @@ public partial class Generator : IMemberGatherer {
 		return printed;
 	}
 
-	static bool IsUnavailable (IEnumerable<AvailabilityBaseAttribute> customAttributes, PlatformName platform)
-	{
-		if (customAttributes is null)
-			return false;
-		foreach (var ca in customAttributes) {
-			if ((platform == ca.Platform) && (ca.AvailabilityKind == AvailabilityKind.Unavailable))
-				return true;
-		}
-		return false;
-	}
-
 	static bool HasAvailability (IEnumerable<AvailabilityBaseAttribute> customAttributes, PlatformName platform)
 	{
 		if (customAttributes is null)
@@ -2699,7 +2692,7 @@ public partial class Generator : IMemberGatherer {
 				if (HasAvailability (inlined_ca, availability.Platform))
 					continue;
 				// not available, skip
-				if (IsUnavailable (inlined_ca, availability.Platform))
+				if (inlined_ca.IsUnavailable (availability.Platform))
 					continue;
 				// this type-level custom attribute has meaning and not covered by the method
 				inlined_ca.Add (availability);
@@ -3094,6 +3087,14 @@ public partial class Generator : IMemberGatherer {
 				if (mi.ReturnType == TypeCache.NSString) {
 					cast_a = $"{wrapper}";
 					cast_b = $"{suffix}";
+				} else if (mi.ReturnType == TypeCache.NSNumber) {
+					var enumCast = bindAsType.IsEnum ? $"({formattedBindAsType}) " : string.Empty;
+					if (owns == "true")
+						print ("NativeHandle __number;");
+					if (isNullable)
+						wrapper = wrapper.Replace ("To", "ToNullable");
+					cast_a = $"{enumCast}NSNumber.{wrapper} (" + (owns == "true" ? "__number = " : "");
+					cast_b = ")";
 				} else {
 					var enumCast = (bindAsType.IsEnum && !minfo.type.IsArray) ? $"({formattedBindAsType}) " : string.Empty;
 					cast_a = $"{enumCast}Runtime.GetNSObject<{formattedReturnType}> (";
@@ -3226,6 +3227,13 @@ public partial class Generator : IMemberGatherer {
 				cast_b = ", \"" + selector + "\"" + (minfo.is_factory_method && minfo.is_factory_method_nullable ? ", false" : "") + ")";
 			}
 
+			var releaseNumber = returns && minfo.is_bindAs && !minfo.is_forced && mi.ReturnType == TypeCache.NSNumber && minfo.is_return_release;
+			if (releaseNumber) {
+				print ("__number = NativeHandle.Zero;");
+				print ("try {");
+				indent++;
+			}
+
 			if (minfo.is_static)
 				print ("{0}{1}{2} (class_ptr, {5}{6}){7};",
 					   returns ? "ret = " : "",
@@ -3238,6 +3246,20 @@ public partial class Generator : IMemberGatherer {
 					   returns ? "ret = " : "",
 					   cast_a, sig, rcv,
 					   selector_field, args, cast_b);
+			}
+
+			if (releaseNumber) {
+				indent--;
+				print ("} finally {");
+				indent++;
+				print ($"global::{NamespaceCache.Messaging}.void_objc_msgSend (__number, Selector.GetHandle (\"release\"));");
+				indent--;
+				print ("}");
+				if (!send_methods.ContainsKey ("void_objc_msgSend")) {
+					print (m, "[DllImport (LIBOBJC_DYLIB, EntryPoint=\"objc_msgSend\")]");
+					print (m, "public extern static void void_objc_msgSend (IntPtr receiver, IntPtr selector);");
+					RegisterMethodName ("void_objc_msgSend");
+				}
 			}
 
 			if (postproc.Length > 0)
@@ -3283,13 +3305,25 @@ public partial class Generator : IMemberGatherer {
 
 	static char [] newlineTab = new char [] { '\n', '\t' };
 
-	void Inject<T> (MethodInfo method) where T : SnippetAttribute
+	void Inject<T> (MemberInfo method) where T : SnippetAttribute
 	{
 		var snippets = AttributeManager.GetCustomAttributes<T> (method);
 		if (snippets.Length == 0)
 			return;
 		foreach (SnippetAttribute snippet in snippets)
 			Inject (snippet);
+	}
+
+	void InjectConstructorSnippet (Type type)
+	{
+		indent++;
+		Inject<ConstructorSnippetAttribute> (type);
+		indent--;
+	}
+
+	bool IsConstructorOptimizable (Type type)
+	{
+		return AttributeManager.GetCustomAttributes<ConstructorSnippetAttribute> (type).All (v => v.Optimizable);
 	}
 
 	void Inject (SnippetAttribute snippet)
@@ -3651,6 +3685,8 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		indent++;
+		if (minfo.is_ctor && !minfo.is_protocol_member)
+			Inject<ConstructorSnippetAttribute> (type);
 		// if the namespace/type needs it and if the member is NOT marked as safe (don't check)
 		// if the namespace/type does NOT need it and if the member is marked as NOT safe (do check)
 		if (type_needs_thread_checks ? (minfo.threadCheck != ThreadCheck.Off) : (minfo.threadCheck == ThreadCheck.On))
@@ -4766,7 +4802,7 @@ public partial class Generator : IMemberGatherer {
 		if (minfo.is_factory_method)
 			mod = minfo.is_ctor ? "internal" : "";
 
-		print_generated_code (optimizable: IsOptimizable (minfo.mi));
+		print_generated_code (optimizable: IsOptimizable (minfo.mi) && (!minfo.is_ctor || IsConstructorOptimizable (minfo.type)));
 		print ("{0} {1}{2}{3}",
 			   mod,
 			   minfo.GetModifiers (),
@@ -4797,7 +4833,9 @@ public partial class Generator : IMemberGatherer {
 				print ($"{ret}_{GetMethodName (minfo, false)}{genericArguments} ({selfCall}{RenderArgs (parameters)});");
 				indent--;
 			} else if (minfo.wrap_method is not null) {
-				if (!minfo.is_ctor) {
+				if (minfo.is_ctor) {
+					InjectConstructorSnippet (minfo.type);
+				} else {
 					indent++;
 
 					var ret = mi.ReturnType == TypeCache.System_Void ? null : "return ";
@@ -6024,40 +6062,29 @@ public partial class Generator : IMemberGatherer {
 		print ($"/// <summary>Appearance proxy for the <c>{memberName}</c> member of <see cref=\"global::{type.FullName}\" />.</summary>");
 	}
 
+	/// <summary>Computes and records the native library used by a field binding.</summary>
+	/// <param name="attributeLibraryName">The library name or path specified by the field attribute, if any.</param>
+	/// <param name="type">The declaring type, whose namespace is used when no library is specified.</param>
+	/// <param name="library_name">The generated library identifier, or <see langword="null" /> if no library can be determined.</param>
+	/// <param name="library_path">The specified library name or path, or <see langword="null" /> when using the namespace.</param>
+	/// <returns><see langword="false" /> if a third-party binding does not specify a library; otherwise, <see langword="true" />.</returns>
 	public bool TryComputeLibraryName (string? attributeLibraryName, Type type, [NotNullWhen (true)] out string? library_name, out string? library_path)
 	{
-		// Keep the pseudo-library mappings in sync with Frameworks.GetFrameworkFromLibraryName.
 		library_path = null;
 
 		if (attributeLibraryName is not null) {
-			// Remapped
 			library_name = attributeLibraryName;
-			if (library_name [0] == '+') {
-				switch (library_name) {
-				case "+CoreImage":
-					library_name = CurrentPlatform.GetCoreImageMap ();
-					break;
-				case "+CoreServices":
-					library_name = CurrentPlatform.GetCoreServicesMap ();
-					break;
-				case "+PDFKit":
-					library_name = "PdfKit";
-					library_path = CurrentPlatform.GetPDFKitMap ();
-					break;
-				}
+			// we get something in LibraryName from FieldAttribute so we asume
+			// it is a path to a library, so we save the path and change library name
+			// to a valid identifier if needed
+			library_path = library_name;
+			if (BindThirdPartyLibrary /* without extension makes more sense, but we can't change it since it breaks compat */) {
+				library_name = Path.GetFileName (library_name);
 			} else {
-				// we get something in LibraryName from FieldAttribute so we asume
-				// it is a path to a library, so we save the path and change library name
-				// to a valid identifier if needed
-				library_path = library_name;
-				if (BindThirdPartyLibrary /* without extension makes more sense, but we can't change it since it breaks compat */) {
-					library_name = Path.GetFileName (library_name);
-				} else {
-					library_name = Path.GetFileNameWithoutExtension (library_name);
-				}
-				if (library_name.Contains ('.'))
-					library_name = library_name.Replace (".", string.Empty);
+				library_name = Path.GetFileNameWithoutExtension (library_name);
 			}
+			if (library_name.Contains ('.'))
+				library_name = library_name.Replace (".", string.Empty);
 		} else if (BindThirdPartyLibrary) {
 			// User should provide a LibraryName
 			library_name = null;
@@ -6458,13 +6485,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\n\n[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (is_direct_binding_value is not null)
 								sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 							if (debug)
@@ -6478,13 +6506,14 @@ public partial class Generator : IMemberGatherer {
 							if (BindingTouch.SupportsXmlDocumentation) {
 								sw.WriteLine ($"\t\t/// <summary>Creates a new <see cref=\"{class_name.Replace ('<', '{').Replace ('>', '}')}\" /> with default values.</summary>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							if (AttributeManager.HasAttribute<DesignatedDefaultCtorAttribute> (type))
 								sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"init\")]");
 							sw.WriteLine ("\t\t{0} {1} () : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (type_needs_thread_checks) {
 								sw.Write ("\t\t\t");
 								GenerateThreadCheck (sw);
@@ -6509,12 +6538,13 @@ public partial class Generator : IMemberGatherer {
 								sw.WriteLine ($"\t\t///   <para>The state of this object can also be serialized by using the <see cref=\"Foundation.INSCoding.EncodeTo\" /> companion method.</para>");
 								sw.WriteLine ($"\t\t/// </remarks>");
 							}
-							GeneratedCode (sw, 2);
+							GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 							sw.WriteLine ("\t\t[DesignatedInitializer]");
 							sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 							sw.WriteLine ("\t\t[Export (\"initWithCoder:\")]");
 							sw.WriteLine ("\t\t{0} {1} (NSCoder coder) : base (NSObjectFlag.Empty)", v, TypeName);
 							sw.WriteLine ("\t\t{");
+							InjectConstructorSnippet (type);
 							if (nscoding) {
 								if (debug)
 									sw.WriteLine ("\t\t\tConsole.WriteLine (\"{0}.ctor (NSCoder)\");", TypeName);
@@ -6587,10 +6617,11 @@ public partial class Generator : IMemberGatherer {
 							sw.WriteLine ("\t\t///     </example>");
 							sw.WriteLine ("\t\t/// </remarks>");
 						}
-						GeneratedCode (sw, 2);
+						GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 						sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 						sw.WriteLine ("\t\tprotected {0} (NSObjectFlag t) : base (t)", TypeName);
 						sw.WriteLine ("\t\t{");
+						InjectConstructorSnippet (type);
 						if (is_direct_binding_value is not null)
 							sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 						WriteMarkDirtyIfDerived (sw, type);
@@ -6608,13 +6639,14 @@ public partial class Generator : IMemberGatherer {
 						sw.WriteLine ("\t\t///     </para>");
 						sw.WriteLine ("\t\t/// </remarks>");
 					}
-					GeneratedCode (sw, 2);
+					GeneratedCode (sw, 2, optimizable: IsConstructorOptimizable (type));
 					sw.WriteLine ("\t\t[EditorBrowsable (EditorBrowsableState.Advanced)]");
 					sw.Write ($"\t\t");
 					if (!is_sealed)
 						sw.Write ("protected ");
 					sw.WriteLine ($"internal {TypeName} ({NativeHandleType} handle) : base (handle)");
 					sw.WriteLine ("\t\t{");
+					InjectConstructorSnippet (type);
 					if (is_direct_binding_value is not null)
 						sw.WriteLine ("\t\t\tIsDirectBinding = {0};", is_direct_binding_value);
 					WriteMarkDirtyIfDerived (sw, type);

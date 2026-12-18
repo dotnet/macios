@@ -59,6 +59,11 @@ check times out, it collects the same diagnostics and, on CI, restarts the
 service and retries the launch once. This shares the retry limit with the
 SpringBoard recovery below. A timeout after the app starts isn't retried.
 
+If a sample shows that CoreSimulator is stuck in the GPU driver, xharness
+skips the restart and fails the remaining simulator tasks immediately. On CI
+it also attempts one system-wide `spindump` per xharness run, using
+passwordless `sudo`, to capture kernel stacks in `simulator-spindump-*.txt`.
+
 # Relaunching after a SpringBoard crash
 
 Sometimes SpringBoard crashes in the simulator right after xharness launches

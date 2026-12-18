@@ -7,7 +7,29 @@ parameters:
 - name: artifactName
   type: string
 
+- name: isPR
+  type: boolean
+  default: false
+
 steps:
+
+# Pass just the HTML index to the GitHub publishing job so it doesn't have to download the
+# full report ZIP, which includes test logs and binlogs.
+- ${{ if parameters.isPR }}:
+  - pwsh: |
+      if (Test-Path '${{ parameters.rootFolder }}/tests/vsdrops_index.html' -PathType Leaf) {
+        Write-Host "##vso[task.setvariable variable=HAS_PR_HTML_REPORT]true"
+      }
+    displayName: 'Check for HtmlReport index'
+    condition: succeededOrFailed()
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish Artifact: HtmlReport index'
+    inputs:
+      targetPath: '${{ parameters.rootFolder }}/tests/vsdrops_index.html'
+      artifactName: '${{ parameters.artifactName }}-index'
+    continueOnError: true
+    condition: and(succeededOrFailed(), eq(variables['HAS_PR_HTML_REPORT'], 'true'))
 
 # Remove empty directories before archiving.
 - pwsh: |

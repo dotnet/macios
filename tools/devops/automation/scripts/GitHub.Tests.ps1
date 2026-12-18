@@ -332,6 +332,54 @@ Describe 'IsCurrentCommitLatestInPR' {
     }
 }
 
+Describe 'PublishArtifact' {
+    BeforeEach {
+        $githubComments = New-GitHubCommentsObject -Org "testorg" -Repo "testrepo" -Token "test-token"
+        $githubComments.PRIds = @("123")
+        $commitOid = "a" * 40
+        Mock Invoke-RestMethod {} -ModuleName 'GitHub'
+    }
+
+    It 'publishes UTF-8 HTML with its type and checkout commit' {
+        $githubComments.PublishArtifact("Test report iOS", "embedded_html", "<p>résultat</p>", $commitOid)
+
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter {
+            $payload = [System.Text.Encoding]::UTF8.GetString($Body) | ConvertFrom-Json
+            $Uri -eq "https://api.github.com/repos/testorg/testrepo/pulls/123/artifacts/Test%20report%20iOS" -and
+                $Method -eq "PUT" -and $Headers["X-GitHub-Api-Version"] -eq "2026-03-10" -and
+                $payload.type -eq "embedded_html" -and $payload.body -eq "<p>résultat</p>" -and
+                $payload.commit_oid -eq ("a" * 40)
+        }
+    }
+
+    It 'rejects oversized UTF-8 content before making a request' {
+        { $githubComments.PublishArtifact("Test results", "generic", ("é" * (3MB / 2 + 1)), $commitOid) } | Should -Throw "*3 MiB*"
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 0 -Exactly -Scope It
+    }
+
+    It 'retries a throttled write once after the requested delay' {
+        Mock Invoke-RestMethod {
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::TooManyRequests)
+            $response.Headers.RetryAfter = [System.Net.Http.Headers.RetryConditionHeaderValue]::new([TimeSpan]::FromSeconds(2))
+            throw [Microsoft.PowerShell.Commands.HttpResponseException]::new("Throttled", $response)
+        } -ModuleName 'GitHub'
+        Mock Start-Sleep {} -ModuleName 'GitHub'
+
+        { $githubComments.PublishArtifact("Test results", "generic", "Results", $commitOid) } | Should -Throw "*Throttled*"
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 2 -Exactly -Scope It
+        Assert-MockCalled -CommandName Start-Sleep -ModuleName 'GitHub' -Times 1 -Exactly -Scope It -ParameterFilter { $Seconds -eq 2 }
+    }
+
+    It 'reports an uncertain write without retrying' {
+        Mock Invoke-RestMethod {
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::ServiceUnavailable)
+            throw [Microsoft.PowerShell.Commands.HttpResponseException]::new("Service unavailable", $response)
+        } -ModuleName 'GitHub'
+        { $githubComments.PublishArtifact("Test results", "generic", "Results", $commitOid) } | Should -Throw "*Service unavailable*"
+        Assert-MockCalled -CommandName Invoke-RestMethod -ModuleName 'GitHub' -Times 1 -Exactly -Scope It
+    }
+}
+
 Describe 'HideComments' {
     It 'hides matching CI comments from both bot accounts but leaves other comments alone' {
         $githubComments = New-GitHubCommentsObject -Org "testorg" -Repo "testrepo" -Token "test-token"

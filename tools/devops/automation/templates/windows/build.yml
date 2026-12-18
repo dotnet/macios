@@ -377,6 +377,7 @@ steps:
   parameters:
     rootFolder: '$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/jenkins-results'
     artifactName: '${{ parameters.uploadPrefix }}HtmlReport-windows_integrationwindows-$(System.JobAttempt)'
+    isPR: ${{ parameters.isPR }}
 
 - pwsh: |
     Write-Host "Run windows tests."

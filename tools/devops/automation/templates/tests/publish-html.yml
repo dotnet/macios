@@ -45,6 +45,8 @@ steps:
     commit: ${{ parameters.commit }}
 
 - template: download-artifacts.yml
+  parameters:
+    isPR: ${{ parameters.isPR }}
 
 - pwsh: '& "$Env:SYSTEM_DEFAULTWORKINGDIRECTORY/$Env:BUILD_REPOSITORY_TITLE/tools/devops/automation/scripts/show_bot_info.ps1"'
   displayName: 'Show Bot Info'
@@ -76,7 +78,51 @@ steps:
         }
 
         $gihubComments = New-GitHubCommentsObjectFromUrl -Url "$(Build.Repository.Uri)" -Token $Env:GITHUB_TOKEN -Hash $Env:COMMENT_HASH -Debug
-        $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
+        $commentError = $null
+        try {
+          $result = $gihubComments.NewCommentFromObject("Test results", $emoji, $parallelResults, "test results")
+        } catch {
+          $commentError = $_
+          Write-Warning "Could not post the test results comment: $_"
+        }
+
+        if ($Env:IS_PR -eq "True" -and $gihubComments.IsPR()) {
+          $commitOid = $parallelResults.GetTestCommitOid()
+          if ($commitOid) {
+            $summary = [System.Text.StringBuilder]::new()
+            $parallelResults.WriteComment($summary)
+            $summary.AppendLine() | Out-Null
+            $summary.AppendLine("[Pipeline]($Env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI$Env:SYSTEM_TEAMPROJECT/_build/results?buildId=$Env:BUILD_BUILDID)") | Out-Null
+            try {
+              $gihubComments.PublishArtifact("Test results", "generic", $summary.ToString(), $commitOid)
+            } catch {
+              Write-Warning "Could not publish test summary artifact: $_"
+            }
+          } else {
+            Write-Warning "Skipping the test summary artifact: test jobs did not report a single checkout commit."
+          }
+
+          foreach ($testResult in $parallelResults.Results) {
+            if ($testResult.Attempt -lt 1) {
+              continue
+            }
+            $reportName = "$($testResult.TestStage)$($testResult.Title.Replace('-', '_'))-$($testResult.Attempt)"
+            $reportPath = Join-Path "$Env:SYSTEM_DEFAULTWORKINGDIRECTORY\Reports" "${{ parameters.uploadPrefix }}HtmlReport-$reportName-index" "vsdrops_index.html"
+            if (-not (Test-Path $reportPath -PathType Leaf)) {
+              Write-Warning "HTML report not found: $reportPath"
+              continue
+            }
+            try {
+              $artifactName = "Test report $($testResult.TestStage) $($testResult.Title)" -replace '[^a-zA-Z0-9._ -]', '_'
+              $gihubComments.PublishArtifact($artifactName, "embedded_html", (Get-Content -Path $reportPath -Raw), $testResult.CommitOid)
+            } catch {
+              Write-Warning "Could not publish HTML report artifact ${reportName}: $_"
+            }
+          }
+        }
+        if ($commentError) {
+          throw $commentError
+        }
       } catch {
         Write-Host "##vso[task.complete result=Failed;]Failed to compute test summaries: $_"
         New-GitHubComment -Header "Failed to compute test summaries on $Env:CONTEXT" -Emoji ":fire:" -Description "Failed to compute test summaries: $_."

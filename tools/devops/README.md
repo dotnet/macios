@@ -88,6 +88,13 @@ These pipelines are triggered after the main build completes:
 | `run-post-pr-build-api-scan.yml` | Disabled | PR APIScan pipeline |
 | `run-post-ci-build-vs-insertion.yml` | CI build | Sign and prepare for VS insertion |
 
+PR test runs also publish HTML reports as pull request artifacts, tied to the
+commit each test job checked out. The combined summary is published only when
+all test jobs that reported an attempt agree on the commit. The publishing job
+downloads just the HTML indexes from Azure DevOps, not the full report ZIPs.
+Reports larger than 3 MiB are skipped; the existing comment still links to the
+full reports. GitHub has not documented an artifact body size limit.
+
 ### 4. VS Insertion Pipeline (`vs-insertion.yml`)
 
 Creates Visual Studio insertion drops and opens PRs.

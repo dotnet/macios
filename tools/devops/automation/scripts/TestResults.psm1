@@ -51,6 +51,7 @@ class TestConfiguration {
 
 class TestResult {
     [string] $ResultsPath # path to the file with the results
+    [string] $CommitOid
     [string] $TestsJobStatus # the value of the env var that lets us know if the tests passed or not can be null or empty
     [TestConfiguration] $TestConfiguration
     [int] $Attempt
@@ -290,6 +291,14 @@ class ParallelTestsResults {
         [string] $buildFailureMessage
     ) {
         $this.BuildFailureMessage = $buildFailureMessage
+    }
+
+    [string] GetTestCommitOid() {
+        $commits = @($this.Results | Where-Object { $_.Attempt -gt 0 } | Select-Object -ExpandProperty CommitOid -Unique)
+        if ($commits.Count -eq 1) {
+            return $commits[0]
+        }
+        return ""
     }
 
     [object] GetFailingTests() {
@@ -606,6 +615,7 @@ class ParallelTestsResults {
                     $dotCount = $name.Split('.').Length - 1
                     if ($dotCount -eq 1) {
                         $jobName = $testStage
+                        $commitKey = "fix_commit.GIT_HASH"
                         $statusKey = $outputs.Keys | Where-Object { $_.EndsWith(".TESTS_JOBSTATUS") } | Sort-Object | Select-Object -Last 1
                         $botKey = $outputs.Keys | Where-Object { $_.EndsWith(".TESTS_BOT") }
                         $platformKey = $outputs.Keys | Where-Object { $_.EndsWith(".TESTS_PLATFORM") }
@@ -615,6 +625,7 @@ class ParallelTestsResults {
                     } else {
                         # matrix job
                         $jobName = $name.Substring(0, $name.IndexOf('.'))
+                        $commitKey = "$jobName.fix_commit.GIT_HASH"
                         $statusKey = $outputs.Keys | Where-Object { $_.StartsWith($jobName + ".") -and $_.EndsWith(".TESTS_JOBSTATUS") } | Sort-Object | Select-Object -Last 1
                         $botKey = $outputs.Keys | Where-Object { $_.StartsWith($jobName + ".") -and $_.EndsWith(".TESTS_BOT") }
                         $platformKey = $outputs.Keys | Where-Object { $_.StartsWith($jobName + ".") -and $_.EndsWith(".TESTS_PLATFORM") }
@@ -644,6 +655,7 @@ class ParallelTestsResults {
                         Platform = $platform
                         Attempt = $attempt
                         TestStage = $testStage
+                        CommitOid = $outputs[$commitKey]
                         VSDropsPublished = $vsdropsPublished
                     }
                     if ($tests.Contains($label)) {
@@ -701,6 +713,7 @@ class ParallelTestsResults {
                     }
 
                     $result = [TestResult]::new($testSummaryPath, $status, $testConfig, $testAttempt)
+                    $result.CommitOid = $testResult.CommitOid
                     $result.VSDropsPublishFailed = ($testResult.VSDropsPublished -eq "Failed")
                 }
 

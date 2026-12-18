@@ -206,19 +206,21 @@ static class C {
 		managed.AppendLine ("namespace Introspection {");
 		managed.AppendLine ("\tpublic partial class ApiStructSizeTest {");
 
-		void Add (string ns, string [] types, StructPlatforms platforms, string? ignoreReason = null, bool isInternal = false)
+		var emittedNativeChecks = new HashSet<(StructPlatforms Platforms, string NativeName)> ();
+		void Add (string ns, string [] types, StructPlatforms platforms, string? ignoreReason = null, bool isInternal = false, string? managedCondition = null)
 		{
 			if (platforms == 0 || (platforms & ~StructPlatforms.All) != 0)
 				throw new ArgumentOutOfRangeException (nameof (platforms));
 			var conditions = platformConditions.Where (condition => (platforms & condition.Platform) != 0).ToArray ();
-			var managedCondition = string.Join (" || ", conditions.Select (condition => condition.Managed));
+			var platformCondition = string.Join (" || ", conditions.Select (condition => condition.Managed));
+			var fullManagedCondition = managedCondition is null ? platformCondition : $"({platformCondition}) && ({managedCondition})";
 			var nativeCondition = string.Join (" || ", conditions.Select (condition => condition.Native));
-			managed.AppendLine ($"#if {managedCondition}");
+			managed.AppendLine ($"#if {fullManagedCondition}");
 			if (isInternal)
-				testedInternalStructs.AppendLine ($"#if {managedCondition}");
+				testedInternalStructs.AppendLine ($"#if {fullManagedCondition}");
 			else
-				testedStructs.AppendLine ($"#if {managedCondition}");
-			unavailableStructs.AppendLine ($"#if !({managedCondition})");
+				testedStructs.AppendLine ($"#if {fullManagedCondition}");
+			unavailableStructs.AppendLine ($"#if !({platformCondition}){(managedCondition is null ? "" : $" && ({managedCondition})")}");
 			native.AppendLine ($"#if {nativeCondition}");
 
 			foreach (var type in types) {
@@ -231,7 +233,8 @@ static class C {
 				else
 					testedStructs.AppendLine ($"\t\t\ttypeof ({ns}.{managedName}),");
 				unavailableStructs.AppendLine ($"\t\t\t\"{fullManagedName}\",");
-				native.AppendLine ($"CHECK_SIZE ({nativeName});");
+				if (emittedNativeChecks.Add ((platforms, nativeName)))
+					native.AppendLine ($"CHECK_SIZE ({nativeName});");
 				managed.AppendLine ("\t\t[Test]");
 				if (ignoreReason is not null)
 					managed.AppendLine ($"\t\t[Ignore (\"{ignoreReason}\")]");
@@ -254,10 +257,14 @@ static class C {
 			native.AppendLine ("#endif");
 		}
 
-		void Exclude (string ns, string [] types, string reason)
+		void Exclude (string ns, string [] types, string reason, string? managedCondition = null)
 		{
+			if (managedCondition is not null)
+				excludedStructs.AppendLine ($"#if {managedCondition}");
 			foreach (var type in types)
 				excludedStructs.AppendLine ($"\t\t\t{{ \"{ns}.{type}\", \"{reason}\" }},");
+			if (managedCondition is not null)
+				excludedStructs.AppendLine ("#endif");
 		}
 
 		Add ("AVFoundation", [
@@ -287,12 +294,17 @@ static class C {
 		], StructPlatforms.All);
 		Add ("AVFoundation", [
 			"AVSampleCursorAudioDependencyInfo_Blittable:AVSampleCursorAudioDependencyInfo",
-		], StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
+		], StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true, managedCondition: "!XAMCORE_5_0");
+		Add ("AVFoundation", [
+			"AVSampleCursorChunkInfo",
+			"AVSampleCursorDependencyInfo",
+			"AVSampleCursorSyncInfo",
+		], StructPlatforms.All, managedCondition: "XAMCORE_5_0");
 		Add ("AVFoundation", [
 			"AVSampleCursorChunkInfo_Blittable:AVSampleCursorChunkInfo",
 			"AVSampleCursorDependencyInfo_Blittable:AVSampleCursorDependencyInfo",
 			"AVSampleCursorSyncInfo_Blittable:AVSampleCursorSyncInfo",
-		], StructPlatforms.All, isInternal: true);
+		], StructPlatforms.All, isInternal: true, managedCondition: "!XAMCORE_5_0");
 		Add ("AVKit", [
 			"AVLegibleMediaOptionsMenuState",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
@@ -419,6 +431,8 @@ static class C {
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("CoreMidi", [
 			"MidiCIDeviceIdentification_Blittable:MIDICIDeviceIdentification",
+		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true, managedCondition: "!XAMCORE_5_0");
+		Add ("CoreMidi", [
 			"MidiThruConnectionParamsStruct:MIDIThruConnectionParams",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
 		Add ("CoreMotion", [
@@ -431,7 +445,13 @@ static class C {
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		// CVPlanarPixelBufferInfo wraps a variable-length array, not a fixed native layout.
 		Add ("CoreVideo", [
+			"CVFillExtendedPixelsCallBackData",
+			"CVTime",
+		], StructPlatforms.All, managedCondition: "XAMCORE_5_0");
+		Add ("CoreVideo", [
 			"CVFillExtendedPixelsCallBackDataStruct:CVFillExtendedPixelsCallBackData",
+		], StructPlatforms.All, managedCondition: "!XAMCORE_5_0");
+		Add ("CoreVideo", [
 			"CVPlanarComponentInfo",
 			"CVPlanarPixelBufferInfo_YCbCrBiPlanar",
 			"CVPlanarPixelBufferInfo_YCbCrPlanar",
@@ -439,8 +459,8 @@ static class C {
 			"CVTimeStamp",
 		], StructPlatforms.All);
 		Add ("CoreVideo", [
-			"CVTime",
-		], StructPlatforms.All, ignoreReason: "CVTime.TimeScale is a long, but native timeScale is int32_t. Fixing the layout requires an API-breaking change.");
+			"CVTime2:CVTime",
+		], StructPlatforms.All, isInternal: true, managedCondition: "!XAMCORE_5_0");
 		Add ("Darwin", [
 			"KernelEvent:struct kevent",
 			"TimeSpec:struct timespec",
@@ -454,8 +474,11 @@ static class C {
 			"NSRange",
 		], StructPlatforms.All);
 		Add ("GLKit", [
+			"GLKVertexAttributeParameters",
+		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.macOS, managedCondition: "XAMCORE_5_0");
+		Add ("GLKit", [
 			"GLKVertexAttributeParametersInternal:GLKVertexAttributeParameters",
-		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.macOS, isInternal: true);
+		], StructPlatforms.iOS | StructPlatforms.tvOS | StructPlatforms.macOS, isInternal: true, managedCondition: "!XAMCORE_5_0");
 		Add ("GameController", [
 			"GCAcceleration",
 			"GCDualSenseAdaptiveTriggerPositionalAmplitudes",
@@ -472,7 +495,10 @@ static class C {
 			"GCDualSenseAdaptiveTriggerPositionalAmplitudes_Blittable:GCDualSenseAdaptiveTriggerPositionalAmplitudes",
 			"GCDualSenseAdaptiveTriggerPositionalResistiveStrengths_Blittable:GCDualSenseAdaptiveTriggerPositionalResistiveStrengths",
 			"GCExtendedGamepadSnapshotData_Blittable:GCExtendedGamepadSnapshotData",
-		], StructPlatforms.All, isInternal: true);
+		], StructPlatforms.All, isInternal: true, managedCondition: "!XAMCORE_5_0");
+		Add ("GameController", [
+			"GCExtendedGamepadSnapshotData",
+		], StructPlatforms.All, managedCondition: "XAMCORE_5_0");
 		Add ("GameplayKit", [
 			"GKQuad",
 		], StructPlatforms.All);
@@ -567,7 +593,7 @@ static class C {
 			"AVSampleCursorChunkInfo",
 			"AVSampleCursorDependencyInfo",
 			"AVSampleCursorSyncInfo",
-		], "Boolean fields use a separate blittable representation for native calls.");
+		], "Boolean fields use a separate blittable representation for native calls.", managedCondition: "!XAMCORE_5_0");
 		Exclude ("AddressBook", [
 			"ABMultiValueEntry`1",
 		], "Generic managed entry wrapper, not a native structure.");
@@ -661,10 +687,13 @@ static class C {
 		], "Internal native-call implementation detail.");
 		Exclude ("CoreVideo", [
 			"CVFillExtendedPixelsCallBackData",
-		], "Managed callback converted to CVFillExtendedPixelsCallBackDataStruct.");
+		], "Managed callback converted to CVFillExtendedPixelsCallBackDataStruct.", managedCondition: "!XAMCORE_5_0");
 		Exclude ("CoreVideo", [
 			"CVPlanarPixelBufferInfo",
 		], "Managed wrapper for a variable-length native array.");
+		Exclude ("CoreVideo", [
+			"CVTime",
+		], "Managed structure with a 64-bit TimeScale field converted to CVTime2 for native calls.", managedCondition: "!XAMCORE_5_0");
 		Exclude ("Foundation", [
 			"NSFastEnumerationState",
 			"NSObject+objc_super",
@@ -672,10 +701,10 @@ static class C {
 		], "Runtime implementation detail, not an Apple SDK structure binding.");
 		Exclude ("GLKit", [
 			"GLKVertexAttributeParameters",
-		], "Uses a separate blittable representation for native calls.");
+		], "Uses a separate blittable representation for native calls.", managedCondition: "!XAMCORE_5_0");
 		Exclude ("GameController", [
 			"GCExtendedGamepadSnapshotData",
-		], "Uses a separate blittable representation for native calls.");
+		], "Uses a separate blittable representation for native calls.", managedCondition: "!XAMCORE_5_0");
 		Exclude ("GameplayKit", [
 			"GKBox",
 			"GKTriangle",

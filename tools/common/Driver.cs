@@ -57,8 +57,8 @@ namespace Xamarin.Bundler {
 					app.RegistrarOutputLibrary = v;
 				}
 			);
-			options.Add ("xamarin-runtime=", "Which runtime to use (MonoVM or CoreCLR).", v => {
-				if (!Enum.TryParse<XamarinRuntime> (v, out var rv))
+			options.Add ("xamarin-runtime=", "Which runtime to use (CoreCLR or NativeAOT).", v => {
+				if (!Enum.TryParse<XamarinRuntime> (v, out var rv) || Enum.GetName (typeof (XamarinRuntime), rv) != v)
 					throw new InvalidOperationException ($"Invalid XamarinRuntime '{v}'");
 				app.XamarinRuntime = rv;
 			});

@@ -71,11 +71,7 @@ So we do the following:
 ## Runtime library P/Invokes
 
 `ListExportedSymbols` also preserves P/Invoke symbols from the runtime libraries
-we link with. For MonoVM, this includes `System.Globalization.Native`, whose
-symbols are provided by `libmonosgen-2.0` instead of a separate library. This
-exception must not apply to NativeAOT: its compiler creates direct native
-references, and its build targets omit the globalization library when
-`InvariantGlobalization` is `true`.
+we link with.
 
 When no native symbols need exporting, the native linker uses `/dev/null` as
 the export list. Remote builds skip transferring empty files, so referencing

@@ -1,4 +1,4 @@
-AppBundleSize: 11,283,462 bytes (11,019.0 KB = 10.8 MB)
+AppBundleSize: 11,065,302 bytes (10,806.0 KB = 10.6 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 _Microsoft.iOS.TypeMap.dll:
     16,384 bytes (16.0 KB = 0.0 MB)
@@ -7,35 +7,35 @@ _Microsoft.iOS.TypeMaps.dll:
 _SizeTestApp.TypeMap.dll:
     2,560 bytes (2.5 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/Info.plist:
-    838 bytes (0.8 KB = 0.0 MB)
+    836 bytes (0.8 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/libcoreclr:
-    4,106,512 bytes (4,010.3 KB = 3.9 MB)
+    4,051,080 bytes (3,956.1 KB = 3.9 MB)
 Frameworks/libSystem.Globalization.Native.framework/Info.plist:
-    880 bytes (0.9 KB = 0.0 MB)
-Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Native:
-    124,512 bytes (121.6 KB = 0.1 MB)
-Frameworks/libSystem.IO.Compression.Native.framework/Info.plist:
-    882 bytes (0.9 KB = 0.0 MB)
-Frameworks/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native:
-    1,437,952 bytes (1,404.2 KB = 1.4 MB)
-Frameworks/libSystem.Native.framework/Info.plist:
-    852 bytes (0.8 KB = 0.0 MB)
-Frameworks/libSystem.Native.framework/libSystem.Native:
-    178,640 bytes (174.5 KB = 0.2 MB)
-Frameworks/libSystem.Net.Security.Native.framework/Info.plist:
     878 bytes (0.9 KB = 0.0 MB)
-Frameworks/libSystem.Net.Security.Native.framework/libSystem.Net.Security.Native:
-    103,232 bytes (100.8 KB = 0.1 MB)
-Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/Info.plist:
-    908 bytes (0.9 KB = 0.0 MB)
-Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple:
-    218,080 bytes (213.0 KB = 0.2 MB)
-Frameworks/SizeTestApp.r2r.framework/Info.plist:
+Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Native:
+    90,576 bytes (88.5 KB = 0.1 MB)
+Frameworks/libSystem.IO.Compression.Native.framework/Info.plist:
+    880 bytes (0.9 KB = 0.0 MB)
+Frameworks/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native:
+    1,410,016 bytes (1,377.0 KB = 1.3 MB)
+Frameworks/libSystem.Native.framework/Info.plist:
     850 bytes (0.8 KB = 0.0 MB)
+Frameworks/libSystem.Native.framework/libSystem.Native:
+    143,848 bytes (140.5 KB = 0.1 MB)
+Frameworks/libSystem.Net.Security.Native.framework/Info.plist:
+    876 bytes (0.9 KB = 0.0 MB)
+Frameworks/libSystem.Net.Security.Native.framework/libSystem.Net.Security.Native:
+    69,488 bytes (67.9 KB = 0.1 MB)
+Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/Info.plist:
+    906 bytes (0.9 KB = 0.0 MB)
+Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple:
+    183,688 bytes (179.4 KB = 0.2 MB)
+Frameworks/SizeTestApp.r2r.framework/Info.plist:
+    848 bytes (0.8 KB = 0.0 MB)
 Frameworks/SizeTestApp.r2r.framework/SizeTestApp.r2r:
-    3,412,704 bytes (3,332.7 KB = 3.3 MB)
+    3,412,744 bytes (3,332.8 KB = 3.3 MB)
 Info.plist:
-    1,166 bytes (1.1 KB = 0.0 MB)
+    1,164 bytes (1.1 KB = 0.0 MB)
 Microsoft.iOS.dll:
     64,000 bytes (62.5 KB = 0.1 MB)
 PkgInfo:
@@ -53,7 +53,7 @@ System.IO.Compression.dll:
 System.IO.MemoryMappedFiles.dll:
     16,896 bytes (16.5 KB = 0.0 MB)
 System.Private.CoreLib.dll:
-    1,362,432 bytes (1,330.5 KB = 1.3 MB)
+    1,364,480 bytes (1,332.5 KB = 1.3 MB)
 System.Reflection.Metadata.dll:
     56,832 bytes (55.5 KB = 0.1 MB)
 System.Runtime.dll:

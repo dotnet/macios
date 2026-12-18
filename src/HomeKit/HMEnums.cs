@@ -198,7 +198,7 @@ namespace HomeKit {
 		/// <summary>The network was not compatible.</summary>
 		IncompatibleNetwork = 90,
 		// iOS 11
-		/// <summary>No compatible hub could be found.</summary>
+		/// <summary>No home hub was available.</summary>
 		NoHomeHub = 91,
 		/// <summary>The hub was not compatible.</summary>
 		IncompatibleHomeHub = 92, // HMErrorCodeNoCompatibleHomeHub introduced and deprecated on iOS 11. HMErrorCodeIncompatibleHomeHub = HMErrorCodeNoCompatibleHomeHub.

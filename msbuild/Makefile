@@ -30,6 +30,10 @@ ALL_SOURCES:= \
 	$(shell git ls-files | sed 's/ /\\ /g') \
 	$(TOP)/Directory.Build.props \
 	$(TOP)/eng/Version.Details.props \
+	$(TOP)/src/bgen/LocalizedResources.targets \
+	$(TOP)/src/bgen/FilterLocalizedResources.xslt \
+	$(TOP)/src/TranslatedAssemblies \
+	$(wildcard $(TOP)/src/TranslatedAssemblies/Resources.*.resx) \
 	Versions.g.cs \
 	$(wildcard $(TOP)/tools/common/*.cs) \
 

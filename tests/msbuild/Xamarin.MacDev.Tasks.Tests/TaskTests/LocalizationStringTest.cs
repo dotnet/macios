@@ -11,11 +11,54 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
+using System.Xml.Xsl;
+using System.Resources;
 using Xamarin.Tests;
 
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
 	public class LocalizationStringTest : TestBase {
+		[TestCase ("cs", "cs-CZ")]
+		[TestCase ("de", "de-DE")]
+		[TestCase ("es", "es-ES")]
+		[TestCase ("fr", "fr-FR")]
+		[TestCase ("it", "it-IT")]
+		[TestCase ("ja", "ja-JP")]
+		[TestCase ("ko", "ko-KR")]
+		[TestCase ("pl", "pl-PL")]
+		[TestCase ("pt-BR", "pt-BR")]
+		[TestCase ("ru", "ru-RU")]
+		[TestCase ("tr", "tr-TR")]
+		[TestCase ("zh-Hans", "zh-CN")]
+		[TestCase ("zh-Hant", "zh-TW")]
+		public void InProcessBindingGeneratorResources (string language, string cultureName)
+		{
+			var sourceDirectory = Path.Combine (Configuration.SourceRoot, "src");
+			var transform = new XslCompiledTransform ();
+			transform.Load (Path.Combine (sourceDirectory, "bgen", "FilterLocalizedResources.xslt"));
+			var translated = new XDocument ();
+			using (var reader = System.Xml.XmlReader.Create (Path.Combine (sourceDirectory, "TranslatedAssemblies", $"Resources.{language}.resx")))
+			using (var writer = translated.CreateWriter ())
+				transform.Transform (reader, writer);
+			var entries = translated.Descendants ("data").ToDictionary (
+				v => v.Attribute ("name")?.Value ?? throw new InvalidOperationException ("Missing resource name."),
+				v => v.Element ("value")?.Value ?? throw new InvalidOperationException ("Missing resource value."));
+			var manager = new ResourceManager ("bgen.Resources", typeof (BGen).Assembly);
+			var culture = CultureInfo.GetCultureInfo (cultureName);
+			using var resources = manager.GetResourceSet (CultureInfo.GetCultureInfo (language), true, false)
+				?? throw new InvalidOperationException ($"Missing task satellite resources for {language}.");
+
+			foreach (var entry in entries) {
+				Assert.That (resources.GetString (entry.Key), Is.EqualTo (entry.Value), $"{language}: {entry.Key}");
+				Assert.That (manager.GetString (entry.Key, culture), Is.EqualTo (entry.Value), $"{cultureName}: {entry.Key}");
+			}
+			foreach (var entry in XDocument.Load (Path.Combine (sourceDirectory, "Resources.resx")).Descendants ("data")) {
+				var key = entry.Attribute ("name")?.Value ?? throw new InvalidOperationException ("Missing resource name.");
+				if (!entries.ContainsKey (key))
+					Assert.That (manager.GetString (key, culture), Is.EqualTo (entry.Element ("value")?.Value), $"English fallback: {cultureName}: {key}");
+			}
+		}
+
 		[TestCase ("cs-CZ", "došlo k chybě: neznámý formát image")]
 		[TestCase ("de-DE", "Unbekanntes Imageformat.")]
 		[TestCase ("en-US", "Unknown image format.")]

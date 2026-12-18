@@ -56,12 +56,16 @@ namespace Foundation {
 		OpenDocuments = 1868853091, // 'odoc'
 #if !XAMCORE_5_0
 		/// <summary>The legacy print-documents value. Use <see cref="PrintDocumentsEvent" /> to match native events.</summary>
-		[Obsolete ("Use 'PrintDocumentsEvent' instead.")]
+		[Obsolete ("This value is incorrect. Use 'PrintDocumentsEvent' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		PrintDocuments = 188563030,
 #endif
 		/// <summary>The Apple event that asks an application to print a list of documents.</summary>
+#if XAMCORE_5_0
+		PrintDocuments = 1885630307, // 'pdoc'
+#else
 		PrintDocumentsEvent = 1885630307, // 'pdoc'
+#endif
 		/// <summary>To be added.</summary>
 		OpenContents = 1868787566, // 'ocon'
 		/// <summary>To be added.</summary>

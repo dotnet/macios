@@ -505,74 +505,46 @@ namespace Metal {
 		/// <summary>Indicates a format with 4 32-bit floating point channels.</summary>
 		RGBA32Float = 125,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC1RGBA = 130,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC1_RGBA_sRGB = 131,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC2RGBA = 132,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC2_RGBA_sRGB = 133,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC3RGBA = 134,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC3_RGBA_sRGB = 135,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC4_RUnorm = 140,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC4_RSnorm = 141,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC5_RGUnorm = 142,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC5_RGSnorm = 143,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC6H_RGBFloat = 150,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC6H_RGBUFloat = 151,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC7_RGBAUnorm = 152,
 		/// <summary>To be added.</summary>
-		[NoTV]
-		[NoiOS]
-		[NoMacCatalyst]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC7_RGBAUnorm_sRGB = 153,
 
 		/// <summary>Indicatea a 2bpp PVRTC RGB format.</summary>
@@ -977,15 +949,13 @@ namespace Metal {
 		/// <summary>Indicates that the resource is stored in a location where both the GPU and CPU can access it.</summary>
 		StorageModeShared = MTLStorageMode.Shared << 4,
 		/// <summary>To be added.</summary>
-		[NoiOS]
-		[NoTV]
-		[NoMacCatalyst]
+		[Mac (10, 11), MacCatalyst (13, 0), NoiOS, NoTV]
 		StorageModeManaged = MTLStorageMode.Managed << 4,
 		/// <summary>Indicates that the resource is stored in a location where only the GPU can acces it.</summary>
 		StorageModePrivate = MTLStorageMode.Private << 4,
 
 		/// <summary>Indicates that the resource is a temporary render target and is stored only on the tile.</summary>
-		[NoMac]
+		[Mac (11, 0), iOS (10, 0), MacCatalyst (14, 0), TV (10, 0)]
 		StorageModeMemoryless = MTLStorageMode.Memoryless << 4,
 
 		/// <summary>Indicates that the developer must track command encoder dependencies with fences.</summary>
@@ -1495,14 +1465,12 @@ namespace Metal {
 		/// <summary>Indicates that both the CPU and GPU can access the location of the resource.</summary>
 		Shared = 0,
 		/// <summary>To be added.</summary>
-		[NoiOS]
-		[NoTV]
-		[NoMacCatalyst]
+		[Mac (10, 11), MacCatalyst (13, 0), NoiOS, NoTV]
 		Managed = 1,
 		/// <summary>Indicates that only the GPU can access the location of the resource.</summary>
 		Private = 2,
 		/// <summary>Indicates the memory mode for an unbacked temporary render target.</summary>
-		[NoMac]
+		[Mac (11, 0), iOS (10, 0), MacCatalyst (14, 0), TV (10, 0)]
 		Memoryless = 3,
 	}
 
@@ -1811,8 +1779,7 @@ namespace Metal {
 		/// <summary>To be added.</summary>
 		Textures = 1 << 1,
 		/// <summary>To be added.</summary>
-		[NoiOS, NoTV]
-		[NoMacCatalyst]
+		[Mac (10, 14), MacCatalyst (13, 0), NoiOS, NoTV]
 		RenderTargets = 1 << 2,
 	}
 

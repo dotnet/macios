@@ -1626,12 +1626,12 @@ namespace HomeKit {
 		Active,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a fan.</summary>
+	/// <summary>Specifies how the fan is controlled.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetFanState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user controls the fan's operation.</summary>
 		Manual = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan adjusts its operation automatically.</summary>
 		Automatic,
 	}
 

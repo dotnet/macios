@@ -283,9 +283,26 @@ namespace Xharness {
 				if (!File.Exists (path))
 					return false;
 				// CoreSimulator checks for Metal support, and the paravirtual GPU driver never answers.
-				var stacks = File.ReadAllText (path);
-				return stacks.Contains ("MTLCopyAllDevices", StringComparison.Ordinal) &&
-					stacks.Contains ("(in AppleParavirtGPUMetalIOGPUFamily)", StringComparison.Ordinal);
+				// Look for a thread that was in MTLCopyAllDevices, inside that driver, for the whole sample.
+				// Call graph lines look like "+   208 MTLCopyAllDevices  (in Metal) + 24  [0x198bde840]".
+				var threadSamples = 0;
+				var inMetal = false;
+				foreach (var line in File.ReadLines (path)) {
+					var text = line.TrimStart (' ', '+', '!', ':', '|');
+					var space = text.IndexOf (' ');
+					if (space <= 0 || !int.TryParse (text.AsSpan (0, space), out var samples))
+						continue;
+					var frame = text.Substring (space + 1);
+					if (frame.StartsWith ("Thread_", StringComparison.Ordinal)) {
+						threadSamples = samples;
+						inMetal = false;
+					} else if (frame.StartsWith ("MTLCopyAllDevices ", StringComparison.Ordinal)) {
+						inMetal = samples == threadSamples;
+					} else if (inMetal && samples == threadSamples && frame.Contains ("(in AppleParavirtGPUMetalIOGPUFamily)", StringComparison.Ordinal)) {
+						return true;
+					}
+				}
+				return false;
 			} catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) {
 				log.WriteLine ($"Could not read {path}: {ex.Message}");
 				return false;

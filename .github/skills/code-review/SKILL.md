@@ -19,13 +19,13 @@ Flag severity clearly in every comment:
 - ⚠️ **warning** — Should fix. Performance issues, missing validation, inconsistency with patterns.
 - 💡 **suggestion** — Consider changing. Style, readability, optional improvements.
 
-**Every eligible review should produce at least one inline comment.** Even clean PRs have opportunities for improvement — code consolidation, missing edge-case tests, documentation gaps, or binding improvements. Use 💡 suggestions for these. Only omit inline comments if the PR is truly trivial (e.g., a 1-line typo fix or dependency bump).
+**Every eligible review should produce at least one inline comment.** Even clean PRs have opportunities for improvement — code consolidation, missing edge-case tests, documentation gaps, or binding improvements. Use 💡 suggestions for these. Only omit inline comments if the PR is truly trivial (e.g., a 1-line typo fix or dependency bump), or if every finding had to go in the review summary.
 
 ### Better, not perfect
 
 A PR should make the code better, not perfect. Holding a PR to perfection leads to nitpicking, and the PR gets stuck fixing an endless list of problems it never tried to fix.
 
-- **Pre-existing problems don't block a PR.** If a problem was already in the code before the PR, label it 🕰️ **pre-existing** and give it at most 💡 severity, even if it would otherwise be an error. Suggest fixing it in a follow-up PR or filing an issue. To check, see whether the diff added the problem, or read the file on the target branch (for example with `git show origin/main:path/to/file`, or the GitHub API with the base branch as the ref).
+- **Pre-existing problems don't block a PR.** If a problem was already in the code before the PR, label it 🕰️ **pre-existing** and give it at most 💡 severity, even if it would otherwise be an error. Suggest fixing it in a follow-up PR or filing an issue. To check, see whether the diff added the problem, or read the file as it was at the PR's merge base (for example with `git show $(git merge-base origin/main HEAD):path/to/file`, or the GitHub API with the PR's base commit as the ref).
 - **Exception:** if the PR is clearly trying to fix that problem and doesn't (fully) fix it, it's not pre-existing: flag it with normal severity, and count it in the verdict.
 - New code that copies or spreads a bad existing pattern is not pre-existing: review it like any other new code.
 - "This will be handled in a follow-up PR" is a perfectly acceptable answer to any non-blocking finding. Don't raise it again in later reviews of the same PR, and feel free to suggest this yourself.

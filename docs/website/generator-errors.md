@@ -363,6 +363,15 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
+### <a name='BI1134'/>BI1134: Invalid pointer binding for parameter '\*' in '\*.\*': \*
+
+The parameter's `[PointerAsStruct]` or `[PointerAsArray]` declaration is invalid.
+The message explains the unsupported type, length source, or marshalling context.
+Only blittable structs are supported. Arrays require exactly one integral length
+source and are limited to synchronous outgoing calls. See
+[Struct pointer parameters](../../src/bgen/README.md#struct-pointer-parameters)
+for supported declarations and lifetime requirements.
+
 ### <a name='BI1135'/>BI1135: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
 
 A binding type or member cannot be both introduced and unavailable on the same

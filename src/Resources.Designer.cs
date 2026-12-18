@@ -1228,6 +1228,15 @@ namespace bgen {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid pointer binding for parameter &apos;{0}&apos; in &apos;{1}.{2}&apos;: {3}.
+        /// </summary>
+        internal static string BI1134 {
+            get {
+                return ResourceManager.GetString("BI1134", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The availability attributes on &apos;{0}&apos; are contradictory: it is both introduced and unavailable on &apos;{1}&apos;. Remove one of the conflicting attributes..
         /// </summary>
         internal static string BI1135 {

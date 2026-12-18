@@ -20,9 +20,15 @@ namespace Xharness {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
+		// CI simulator runs hold the exclusive desktop resource.
+		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
+			if (verboseLoggingEnabled.Contains (udid))
+				return;
+
+			log.WriteLine ("Enabling verbose logging");
 			await RetryOnTimeoutAsync (async () => {
 				using var process = new Process ();
 				var args = new MlaunchArguments {
@@ -37,15 +43,8 @@ namespace Xharness {
 				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
 				await ShutdownAsync ();
 			});
-		}
-
-		public async Task DisableVerboseLoggingAsync ()
-		{
-			try {
-				await RetryOnTimeoutAsync (() => RunSimctlAsync (log, queryTimeout, "logverbose", udid, "disable"));
-			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception) {
-				log.WriteLine ($"Could not disable verbose simulator logging: {ex.Message}");
-			}
+			verboseLoggingEnabled.Add (udid);
+			log.WriteLine ("Enabled verbose logging");
 		}
 
 		public async Task<bool> IsServiceUnresponsiveAsync (Process mlaunch)

@@ -294,9 +294,7 @@ namespace Xharness {
 				}
 
 				try {
-					MainLog.WriteLine ("Enabling verbose logging");
 					await recovery.EnableVerboseLoggingAsync ();
-					MainLog.WriteLine ("Enabled verbose logging");
 					MainLog.WriteLine ("Starting test run");
 
 					var (finalAttempt, reason, attempts) = await SimulatorAttemptController.RunAsync (
@@ -315,9 +313,6 @@ namespace Xharness {
 				} finally {
 					foreach (var log in systemLogs)
 						log.StopCapture ();
-
-					MainLog.WriteLine ("Disabling verbose logging");
-					await recovery.DisableVerboseLoggingAsync ();
 				}
 			} else {
 				attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);

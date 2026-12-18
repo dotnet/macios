@@ -45,8 +45,9 @@ xharness collects crash reports, but these tools cannot inspect the app process.
 
 # Recovering from a simulator hang
 
-After enabling verbose logging, xharness waits for `simctl` to report the
-selected simulator as `Shutdown` before starting the test. If a setup
+Xharness enables verbose logging once per simulator per process and leaves it
+enabled. During first-time setup, xharness waits for `simctl` to report the
+simulator as `Shutdown` so the next boot picks up the logging change. If a setup
 command times out or the simulator doesn't finish shutting down, xharness
 collects three-second `sample` call graphs in `simulator-stacks-*.txt`.
 These include CoreSimulatorService and any hung `simctl` or `mlaunch` process

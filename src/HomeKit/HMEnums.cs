@@ -1683,12 +1683,12 @@ namespace HomeKit {
 		Dehumidify,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describe a swing that can be enabled or disabled.</summary>
+	/// <summary>Indicates whether an accessory's automatic swing is enabled.</summary>
 	[Native]
 	public enum HMCharacteristicValueSwingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Automatic swinging is disabled.</summary>
 		Disabled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Automatic swinging is enabled.</summary>
 		Enabled,
 	}
 

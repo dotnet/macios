@@ -1606,12 +1606,12 @@ namespace HomeKit {
 		Vertical,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a filter that must be periodically changed.</summary>
+	/// <summary>Indicates whether a filter needs replacing.</summary>
 	[Native]
 	public enum HMCharacteristicValueFilterChange : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The filter does not need replacing.</summary>
 		NotNeeded = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The filter needs replacing.</summary>
 		Needed,
 	}
 

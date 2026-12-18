@@ -422,36 +422,78 @@ namespace AudioToolbox {
 		CAFProgramEnd = 0x70656e64, // 'pend'
 		/// <summary>The start of a track.</summary>
 		CAFTrackStart = 0x74626567, // 'tbeg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of a track.</summary>
+		[Obsolete ("Use 'CAFEndOfTrack' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFTrackEnd = 0x74656e54,
+#endif
 		/// <summary>The end of a track.</summary>
-		CAFTrackEnd = 0x74656e64,   // 'tend'
+		CAFEndOfTrack = 0x74656e64,   // 'tend'
 		/// <summary>An index point within a track.</summary>
 		CAFIndex = 0x696e6478,  // 'indx'
 		/// <summary>The start of an audio region.</summary>
 		CAFRegionStart = 0x72626567,    // 'rbeg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of an audio region.</summary>
+		[Obsolete ("Use 'CAFEndOfRegion' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFRegionEnd = 0x72626567,
+#endif
 		/// <summary>The end of an audio region.</summary>
-		CAFRegionEnd = 0x72656e64,  // 'rend'
+		CAFEndOfRegion = 0x72656e64,  // 'rend'
 		/// <summary>A point within a region used to align it with other audio.</summary>
 		CAFRegionSyncPoint = 0x72737963,    // 'rsyc'
 		/// <summary>The start of an audio selection.</summary>
 		CAFSelectionStart = 0x73626567, // 'sbeg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of an audio selection.</summary>
+		[Obsolete ("Use 'CAFEndOfSelection' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFSelectionEnd = 0x73626567,
+#endif
 		/// <summary>The end of an audio selection.</summary>
-		CAFSelectionEnd = 0x73656e64,   // 'send'
+		CAFEndOfSelection = 0x73656e64,   // 'send'
 		/// <summary>The start of the source range for an edit.</summary>
 		CAFEditSourceBegin = 0x63626567,    // 'cbeg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of the source range for an edit.</summary>
+		[Obsolete ("Use 'CAFEndOfEditSource' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFEditSourceEnd = 0x63626567,
+#endif
 		/// <summary>The end of the source range for an edit.</summary>
-		CAFEditSourceEnd = 0x63656e64,  // 'cend'
+		CAFEndOfEditSource = 0x63656e64,  // 'cend'
 		/// <summary>The start of the destination range for an edit.</summary>
 		CAFEditDestinationBegin = 0x64626567,   // 'dbeg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of the destination range for an edit.</summary>
+		[Obsolete ("Use 'CAFEndOfEditDestination' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFEditDestinationEnd = 0x64626567,
+#endif
 		/// <summary>The end of the destination range for an edit.</summary>
-		CAFEditDestinationEnd = 0x64656e64, // 'dend'
+		CAFEndOfEditDestination = 0x64656e64, // 'dend'
 		/// <summary>The start of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopStart = 0x736c6267,   // 'slbg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of the sustain loop.</summary>
+		[Obsolete ("Use 'CAFEndOfSustainLoop' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFSustainLoopEnd = 0x736c6265,
+#endif
 		/// <summary>The end of the loop used while an instrument note is held.</summary>
-		CAFSustainLoopEnd = 0x736c656e, // 'slen'
+		CAFEndOfSustainLoop = 0x736c656e, // 'slen'
 		/// <summary>The start of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopStart = 0x726c6267,   // 'rlbg'
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for the end of the release loop.</summary>
+		[Obsolete ("Use 'CAFEndOfReleaseLoop' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		CAFReleaseLoopEnd = 0x726c6265,
+#endif
 		/// <summary>The end of the loop used after an instrument note is released.</summary>
-		CAFReleaseLoopEnd = 0x726c656e, // 'rlen'
+		CAFEndOfReleaseLoop = 0x726c656e, // 'rlen'
 		/// <summary>A saved playback position.</summary>
 		CAFSavedPlayPosition = 0x73706c79,  // 'sply'
 		/// <summary>A position where a musical tempo is set.</summary>

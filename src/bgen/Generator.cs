@@ -5510,7 +5510,10 @@ public partial class Generator : IMemberGatherer {
 				print ($"///   <para>The extension methods for <see cref=\"I{TypeName}\" /> interface allow developers to treat instances of the interface as having all the optional methods of the original {protocol_name} protocol. Since the interface only contains the required members, these extension methods allow developers to call the optional members of the protocol.</para>");
 				print ($"/// </remarks>");
 			}
-			PrintAttributes (type, platform: true, preserve: true, advice: true);
+			PrintAttributes (type, preserve: true, advice: true);
+			// Extension methods without availability attributes of their own don't get any from the protocol, so make sure they're at least obsoleted when the protocol is.
+			foreach (var availability in GetPlatformAttributesToPrint (type, null, null).Where (v => v.AvailabilityKind == AvailabilityKind.Deprecated))
+				print (availability.ToString ());
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);
 			indent++;
 			foreach (var mi in extensionMethods)

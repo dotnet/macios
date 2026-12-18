@@ -507,10 +507,7 @@ namespace Test {
 			var preserves = allSupportedAttributes.Count ();
 			var renderedAttributes = "\t" + string.Join ("\n\t", renderedSupportedAttributes.OrderBy (v => v)) + "\n";
 			string expectedAttributes =
-@"	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""ios"")]
-	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""maccatalyst18.2"")]
-	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""macos26.2"")]
-	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
+@"	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""maccatalyst18.2"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""macos26.2"")]
 	UIKit.UIView Bug35176.BarObject::BarView(): [SupportedOSPlatform(""ios"")]
@@ -558,11 +555,7 @@ namespace Test {
 @"[ObsoletedOSPlatform(""ios18.0"")]
 [ObsoletedOSPlatform(""maccatalyst18.0"")]
 [ObsoletedOSPlatform(""macos15.0"")]
-[ObsoletedOSPlatform(""tvos18.0"")]
-[SupportedOSPlatform(""ios"")]
-[SupportedOSPlatform(""maccatalyst"")]
-[SupportedOSPlatform(""macos"")]
-[SupportedOSPlatform(""tvos17.0"")]";
+[ObsoletedOSPlatform(""tvos18.0"")]";
 			Assert.That (RenderSupportedOSPlatformAttributes (type), Is.EqualTo (expectedAttributes.Replace ("\r", string.Empty)), "MyProtocol_Extensions");
 		}
 

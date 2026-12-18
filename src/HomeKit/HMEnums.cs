@@ -985,58 +985,62 @@ namespace HomeKit {
 		[Field ("HMServiceTypeDoorbell")]
 		Doorbell,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls an air purifier and reports its operating state.</summary>
 		[Field ("HMServiceTypeAirPurifier")]
 		AirPurifier,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls a fan that circulates or exhausts air.</summary>
 		[Field ("HMServiceTypeVentilationFan")]
 		VentilationFan,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Reports filter life and whether the filter needs replacing.</summary>
 		[Field ("HMServiceTypeFilterMaintenance")]
 		FilterMaintenance,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls heating and cooling and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHeaterCooler")]
 		HeaterCooler,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls humidification and dehumidification and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHumidifierDehumidifier")]
 		HumidifierDehumidifier,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls adjustable slats and reports their state.</summary>
 		[Field ("HMServiceTypeSlats")]
 		Slats,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Defines how to label multiple services of the same type on one accessory.</summary>
 		[Field ("HMServiceTypeLabel")]
 		Label,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls watering and reports the irrigation system's status.</summary>
 		[Field ("HMServiceTypeIrrigationSystem")]
 		IrrigationSystem,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls a valve and reports whether it is in use.</summary>
 		[Field ("HMServiceTypeValve")]
 		Valve,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Controls water delivery from a faucet.</summary>
 		[Field ("HMServiceTypeFaucet")]
 		Faucet,
 
+		/// <summary>Controls a television's playback, picture settings, and input selection.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeTelevision")]
 		Television,
 
+		/// <summary>Describes a selectable television input and its visibility.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeInputSource")]
 		InputSource,
 
+		/// <summary>Represents a Wi-Fi router and reports its HomeKit configuration status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiRouter")]
 		WiFiRouter,
 
+		/// <summary>Represents a Wi-Fi satellite and reports its connection status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiSatellite")]
 		WiFiSatellite,

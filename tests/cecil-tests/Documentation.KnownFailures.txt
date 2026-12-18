@@ -532,10 +532,6 @@ F:HomeKit.HMAccessoryCategoryType.Television
 F:HomeKit.HMAccessoryCategoryType.TelevisionSetTopBox
 F:HomeKit.HMAccessoryCategoryType.TelevisionStreamingStick
 F:HomeKit.HMAccessoryCategoryType.WiFiRouter
-F:HomeKit.HMServiceType.InputSource
-F:HomeKit.HMServiceType.Television
-F:HomeKit.HMServiceType.WiFiRouter
-F:HomeKit.HMServiceType.WiFiSatellite
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
 F:Intents.INCallDestinationType.CallBack

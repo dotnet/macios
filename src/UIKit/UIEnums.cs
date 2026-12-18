@@ -3421,7 +3421,7 @@ namespace UIKit {
 	public enum UIGraphicsImageRendererFormatRange : long {
 		/// <summary>Does not specify a color range for the drawing context.</summary>
 		Unspecified = -1,
-		/// <summary>Lets the system choose the pixel format based on the content's color range.</summary>
+		/// <summary>Lets the system choose the appropriate color range for the drawing context.</summary>
 		Automatic = 0,
 		/// <summary>Uses a drawing context that supports an extended color range.</summary>
 		Extended,

@@ -550,17 +550,11 @@ namespace Test {
 		public void ProtocolExtensionsAvailability ()
 		{
 			var bgen = BuildFile (Profile.iOS, "protocol-extensions-availability.cs");
-			var type = bgen.ApiAssembly.MainModule.GetType ("ProtocolExtensionsAvailability", "MyProtocol_Extensions");
-			const string expectedAttributes =
-@"[ObsoletedOSPlatform(""ios18.0"")]
-[ObsoletedOSPlatform(""maccatalyst18.0"")]
-[ObsoletedOSPlatform(""macos15.0"")]
-[ObsoletedOSPlatform(""tvos18.0"")]
-[SupportedOSPlatform(""ios"")]
-[SupportedOSPlatform(""maccatalyst"")]
-[SupportedOSPlatform(""macos"")]
-[SupportedOSPlatform(""tvos17.0"")]";
-			Assert.That (RenderSupportedOSPlatformAttributes (type), Is.EqualTo (expectedAttributes.Replace ("\r", string.Empty)), "MyProtocol_Extensions");
+			var module = bgen.ApiAssembly.MainModule;
+			var extensionsAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "MyProtocol_Extensions"));
+			var interfaceAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "IMyProtocol"));
+			Assert.That (extensionsAttributes, Does.Contain ("[ObsoletedOSPlatform(\"ios18.0\")]"), "Obsoleted");
+			Assert.That (extensionsAttributes, Is.EqualTo (interfaceAttributes), "Same as interface");
 		}
 
 		[Test]

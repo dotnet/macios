@@ -9,7 +9,6 @@ namespace ProtocolExtensionsAvailability {
 	[Deprecated (PlatformName.MacOSX, 15, 0)]
 	[Deprecated (PlatformName.TvOS, 18, 0)]
 	[Protocol]
-	[BaseType (typeof (NSObject))]
 	interface MyProtocol {
 		[Export ("optionalMethod")]
 		void OptionalMethod ();

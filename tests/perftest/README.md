@@ -1,18 +1,16 @@
 # Benchmarks
 
-This folder contains a test suite to test performance in Xamarin.iOS/Xamarin.Mac.
+This folder contains a test suite to test performance in .NET for Apple platforms.
 
-There are three variations of the test suite:
+There are two variations of the test suite:
 
 * Legacy mode (Xamarin).
-
-* .NET Mode (Mono): runs tests in .NET, with MonoVM.
 
 * .NET Mode (CoreCLR): runs tests using .NET, with CoreCLR.
 
 ## Running the benchmarks
 
-Run all three variations of the test suite:
+Run both variations of the test suite:
 
 ```shell
 make run-perftest
@@ -24,12 +22,6 @@ Run each variation:
 
 ```shell
 make run-perftest-with-legacy
-```
-
-### .NET Mode (Mono)
-
-```shell
-make run-perftest-with-mono
 ```
 
 ### .NET Mode (CoreCLR)

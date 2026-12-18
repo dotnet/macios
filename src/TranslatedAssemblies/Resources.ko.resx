@@ -514,15 +514,15 @@
 		<value>선택자 '{1}'에 있는 '{0}'에 유효하지 않은 문자가 포함되어 있습니다.</value>
 	</data>
   <data name="BI1130" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.</value>
+		<value>'{0}'의 [NSFastEnumeration] 특성이 잘못된 요소 유형 '{1}'를 지정합니다. 네이티브 개체 형식, 프로토콜 형식 또는 제네릭 형식 매개 변수의 이름을 사용하십시오.</value>
 	</data>
   <data name="BI1131" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
+		<value>정적 바인딩 또는 범주에는 '{0}'의 [NSFastEnumeration] 특성을 사용할 수 없습니다.</value>
 	</data>
   <data name="BI1135" xml:space="preserve">
 		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
 	</data>
   <data name="BI1136" xml:space="preserve">
-		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+		<value>null 허용 바인딩 '{0}'에서 null을 허용하지 않는 [BindAs] 형식 '{1}'을(를) 사용합니다. null 값을 유지하려면 [BindAs]에서 null 허용 형식을 사용하세요.</value>
 	</data>
 </root>

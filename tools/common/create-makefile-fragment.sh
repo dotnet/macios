@@ -43,6 +43,7 @@ fi
 FRAGMENT_PATH="$FINAL_FRAGMENT_PATH.$$.tmp"
 
 BUILD_EXECUTABLE="dotnet build"
+export DOTNET_NOLOGO=1
 
 if ! dotnet --version >& /dev/null; then
 	# if we don't have a working .NET version, then we can't do anything here.
@@ -50,7 +51,11 @@ if ! dotnet --version >& /dev/null; then
 fi
 
 if test -z "$BUILD_VERBOSITY"; then
-	BUILD_VERBOSITY=/verbosity:diag
+	if test -n "$V"; then
+		BUILD_VERBOSITY=/verbosity:diag
+	else
+		BUILD_VERBOSITY="/noconsolelogger /tl:off"
+	fi
 fi
 
 # ProjectInspector.csproj is an MSBuild file with a target
@@ -66,7 +71,8 @@ fi
 	trap upon_exit EXIT
 	cp ProjectInspector.csproj "$PROJECT_DIR"
 	cd "$PROJECT_DIR"
-	$BUILD_EXECUTABLE ProjectInspector.csproj "/t:WriteProjectReferences" "/p:ProjectFile=$PROJECT_FILE" "/p:ReferenceListPath=$REFERENCES_PATH" $BUILD_VERBOSITY /nologo
+	if test -z "$V"; then echo "BUILD    $PROJECT.csproj references"; fi
+	$BUILD_EXECUTABLE ProjectInspector.csproj "/bl:$PROJECT_FILE.references.binlog" "/t:WriteProjectReferences" "/p:ProjectFile=$PROJECT_FILE" "/p:ReferenceListPath=$REFERENCES_PATH" $BUILD_VERBOSITY /nologo
 )
 
 # Now we have a list of all the project referenced by the input project. The
@@ -113,7 +119,8 @@ for proj in $(sort "$REFERENCES_PATH" | uniq); do
 
 	(
 	cd "$(dirname "$proj")"
-	$BUILD_EXECUTABLE "$TMPPROJ" "/t:WriteInputs" "/p:ProjectFile=$proj" "/p:InputsPath=$inputs_path" $BUILD_VERBOSITY /nologo
+	if test -z "$V"; then echo "BUILD    $proj_name inputs ($PROJECT)"; fi
+	$BUILD_EXECUTABLE "$TMPPROJ" "/bl:$PROJECT_FILE.$proj_name.inputs.binlog" "/t:WriteInputs" "/p:ProjectFile=$proj" "/p:InputsPath=$inputs_path" $BUILD_VERBOSITY /nologo
 	)
 
 	# The output contains relative paths, relative to the csproj directory

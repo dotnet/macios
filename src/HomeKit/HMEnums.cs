@@ -1750,17 +1750,17 @@ namespace HomeKit {
 	/// <summary>Enumerates the type of change in presence that the <see cref="HomeKit.HMPresenceEvent" /> represents.</summary>
 	[Native]
 	public enum HMPresenceEventType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs each time a monitored user arrives home. This value cannot be used in a predicate.</summary>
 		EveryEntry = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs each time a monitored user leaves home. This value cannot be used in a predicate.</summary>
 		EveryExit = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs when a monitored user arrives and none of the monitored users were home.</summary>
 		FirstEntry = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs when the last monitored user leaves home.</summary>
 		LastExit = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An alias for <see cref="FirstEntry" /> used in a predicate to check whether a monitored user is home.</summary>
 		AtHome = FirstEntry,
-		/// <summary>To be added.</summary>
+		/// <summary>An alias for <see cref="LastExit" /> used in a predicate to check whether no monitored users are home.</summary>
 		NotAtHome = LastExit,
 	}
 

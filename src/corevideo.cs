@@ -855,7 +855,8 @@ namespace CoreVideo {
 
 	[StrongDictionary ("CVMetalBufferCacheAttributeKeys")]
 	interface CVMetalBufferCacheAttributes {
-		double MaximumBufferAge { get; }
+		/// <summary>Gets or sets the maximum age, in seconds, of unused buffers in the Metal buffer cache.</summary>
+		double MaximumBufferAge { get; set; }
 	}
 
 	[Partial]
@@ -1126,13 +1127,21 @@ namespace CoreVideo {
 	[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 	[StrongDictionary ("CVImageBufferDisplayMaskRectangleKeys")]
 	interface CVImageBufferDisplayMaskRectangle {
-		ushort ReferenceRasterWidth { get; }
-		ushort ReferenceRasterHeight { get; }
-		ushort RectangleLeft { get; }
-		ushort RectangleWidth { get; }
-		ushort RectangleTop { get; }
-		ushort RectangleHeight { get; }
-		ushort [] LeftEdgePoints { get; }
-		ushort [] RightEdgePoints { get; }
+		/// <summary>Gets or sets the width, in pixels, of the reference raster containing the display mask.</summary>
+		ushort ReferenceRasterWidth { get; set; }
+		/// <summary>Gets or sets the height, in pixels, of the reference raster containing the display mask.</summary>
+		ushort ReferenceRasterHeight { get; set; }
+		/// <summary>Gets or sets the rectangle's horizontal pixel offset from the left edge of the reference raster.</summary>
+		ushort RectangleLeft { get; set; }
+		/// <summary>Gets or sets the width, in pixels, of the display mask rectangle.</summary>
+		ushort RectangleWidth { get; set; }
+		/// <summary>Gets or sets the rectangle's vertical pixel offset from the top edge of the reference raster.</summary>
+		ushort RectangleTop { get; set; }
+		/// <summary>Gets or sets the height, in pixels, of the display mask rectangle.</summary>
+		ushort RectangleHeight { get; set; }
+		/// <summary>Gets or sets the alternating X and Y offsets defining inset points along the rectangle's left edge.</summary>
+		ushort [] LeftEdgePoints { get; set; }
+		/// <summary>Gets or sets the alternating X and Y offsets defining inset points along the rectangle's right edge.</summary>
+		ushort [] RightEdgePoints { get; set; }
 	}
 }

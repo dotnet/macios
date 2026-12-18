@@ -699,26 +699,28 @@ namespace CoreImage {
 		bool CacheIntermediates { get; set; }
 
 #if !XAMCORE_6_0
-#if __MACOS__
-		/// <include file="../docs/api/CoreImage/CIContextOptions.xml" path="/Documentation/Docs[@DocId='macOS:P:CoreImage.CIContextOptions.UseSoftwareRenderer']/*" />
-#else
-		/// <include file="../docs/api/CoreImage/CIContextOptions.xml" path="/Documentation/Docs[@DocId='P:CoreImage.CIContextOptions.UseSoftwareRenderer']/*" />
-#endif
+		/// <summary>Gets or sets whether to use the CPU software renderer instead of the GPU.</summary>
+		/// <remarks>
+		///   The software renderer can keep working while the app is in the background. Its image size limits differ from the GPU renderer's.
+		///   Check <see cref="CoreImage.CIContext.InputImageMaximumSize" /> and
+		///   <see cref="CoreImage.CIContext.OutputImageMaximumSize" /> for the context's limits.
+		/// </remarks>
 		[Export ("UseSoftwareRenderer")]
 #if XAMCORE_5_0
 		[Obsolete ("Use 'UseSoftwareRenderer' instead.")]
 #endif
-		bool NullableUseSoftwareRenderer { get; }
+		bool NullableUseSoftwareRenderer { get; set; }
 #endif // !XAMCORE_6_0
 
 #if XAMCORE_5_0
-#if __MACOS__
-		/// <include file="../docs/api/CoreImage/CIContextOptions.xml" path="/Documentation/Docs[@DocId='macOS:P:CoreImage.CIContextOptions.UseSoftwareRenderer']/*" />
-#else
-		/// <include file="../docs/api/CoreImage/CIContextOptions.xml" path="/Documentation/Docs[@DocId='P:CoreImage.CIContextOptions.UseSoftwareRenderer']/*" />
-#endif
+		/// <summary>Gets or sets whether to use the CPU software renderer instead of the GPU.</summary>
+		/// <remarks>
+		///   The software renderer can keep working while the app is in the background. Its image size limits differ from the GPU renderer's.
+		///   Check <see cref="CoreImage.CIContext.InputImageMaximumSize" /> and
+		///   <see cref="CoreImage.CIContext.OutputImageMaximumSize" /> for the context's limits.
+		/// </remarks>
 		[Export ("UseSoftwareRenderer")]
-		bool UseSoftwareRenderer { get; }
+		bool UseSoftwareRenderer { get; set; }
 #endif // XAMCORE_5_0
 
 		/// <summary>Gets or sets whether to request low priority from the GPU.</summary>
@@ -729,13 +731,15 @@ namespace CoreImage {
 		[iOS (14, 0), TV (14, 0)]
 		string Name { get; set; }
 
+		/// <summary>Gets or sets the string stored for the context memory-limit option.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("kCIContextMemoryLimit")]
-		NSString MemoryLimit { get; }
+		NSString MemoryLimit { get; set; }
 
+		/// <summary>Gets or sets the string stored for the context's Core Video Metal texture cache option.</summary>
 		[MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0), TV (26, 0)]
 		[Field ("kCIContextCVMetalTextureCache")]
-		NSString CVMetalTextureCache { get; }
+		NSString CVMetalTextureCache { get; set; }
 	}
 	/// <summary>Extension methods for <see cref="CoreImage.CIContext" /> that can generate common image formats.</summary>
 	[Category]
@@ -1780,10 +1784,8 @@ namespace CoreImage {
 		///         <remarks>To be added.</remarks>
 		CIVector OutputNativeSize { get; set; }
 
-		/// <summary>The set of input keys that are available for use on the input image.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSSet ActiveKeys { get; }
+		/// <summary>Gets or sets the set of input keys available for the RAW input image.</summary>
+		NSSet ActiveKeys { get; set; }
 	}
 
 	/// <summary>Keys that can be used to get output results out of a CIFilter.</summary>
@@ -2539,20 +2541,25 @@ namespace CoreImage {
 		[TV (14, 2)]
 		bool ToneMapHdrToSdr { get; set; }
 
+		/// <summary>Gets or sets whether to decode and cache the image immediately when it is created.</summary>
 		[iOS (17, 0), TV (17, 0)]
-		bool CacheImmediately { get; }
+		bool CacheImmediately { get; set; }
 
+		/// <summary>Gets or sets whether to expand the image to an HDR color space when supported.</summary>
 		[iOS (17, 0), TV (17, 0)]
-		bool ExpandToHdr { get; }
+		bool ExpandToHdr { get; set; }
 
+		/// <summary>Gets or sets the content headroom override for the image.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		float ContentHeadroom { get; }
+		float ContentHeadroom { get; set; }
 
+		/// <summary>Gets or sets the content average light level override for the image.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
-		float ContentAverageLightLevel { get; }
+		float ContentAverageLightLevel { get; set; }
 
+		/// <summary>Gets or sets whether to crop and offset an image created from a pixel buffer or IOSurface using its clean aperture attachments.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
-		bool ApplyCleanAperture { get; }
+		bool ApplyCleanAperture { get; set; }
 
 		/// <summary>Gets or sets the factor by which image data is downsampled while decoding.</summary>
 		/// <value>The integer value 2, 4, or 8.</value>
@@ -8508,21 +8515,26 @@ namespace CoreImage {
 
 		CIImage SemanticSegmentationTeethMatteImage { get; set; }
 
+		/// <summary>Gets or sets the glasses semantic segmentation matte image to include in the image representation.</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		CIImage SemanticSegmentationGlassesMatteImage { get; }
+		CIImage SemanticSegmentationGlassesMatteImage { get; set; }
 
+		/// <summary>Gets or sets the sky semantic segmentation matte image to include in the image representation.</summary>
 		[iOS (14, 3), TV (14, 3)]
-		CIImage SemanticSegmentationSkyMatteImage { get; }
+		CIImage SemanticSegmentationSkyMatteImage { get; set; }
 
+		/// <summary>Gets or sets the HDR image used with the primary SDR image to calculate a gain map for the image representation.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		CIImage HdrImage { get; }
+		CIImage HdrImage { get; set; }
 
+		/// <summary>Gets or sets the HDR gain map image to include as an auxiliary image in the image representation.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		CIImage HdrGainMapImage { get; }
+		CIImage HdrGainMapImage { get; set; }
 
+		/// <summary>Gets or sets whether to calculate an RGB gain map instead of a monochrome gain map.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
-		bool RepresentationHdrGainMapAsRgb { get; }
+		bool RepresentationHdrGainMapAsRgb { get; set; }
 	}
 
 	[iOS (14, 0)]
@@ -12384,26 +12396,17 @@ namespace CoreImage {
 		CIImage InputImage { get; set; }
 	}
 
-	// LabToRGBFilter and RGBtoLabFilter are names for filter API but return the same type CIConvertLab
-	// Enabling these cause a large number of introspection errors
-	// https://github.com/dotnet/macios/issues/15662
-#if false
 	[CoreImageFilter]
-	[iOS (16,0), TV (16,0)]
-	[BaseType (typeof (CIFilter), Name = "CIConvertLab")]
-	interface LabToRGBFilter : CIConvertLabProtocol
-	{
-
+	[iOS (16, 0), TV (16, 0), Mac (13, 0)]
+	[BaseType (typeof (CIFilter))]
+	interface CIConvertLabToRGB : CIConvertLabProtocol {
 	}
 
 	[CoreImageFilter]
-	[iOS (16,0), TV (16,0)]
-	[BaseType (typeof (CIFilter), Name = "CIConvertLab")]
-	interface RGBtoLabFilter : CIConvertLabProtocol
-	{
-
+	[iOS (16, 0), TV (16, 0), Mac (13, 0)]
+	[BaseType (typeof (CIFilter))]
+	interface CIConvertRGBtoLab : CIConvertLabProtocol {
 	}
-#endif
 
 	[CoreImageFilter]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]

@@ -3220,6 +3220,14 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_WatchAppPostProcessingItemPath Include="@(_ResolvedWatchAppReferences -> '%(Identity)\..\postprocessing.items')" Condition="Exists('%(Identity)\..\postprocessing.items')"/>
 			<_RuntimeIdentifierPostProcessingItemsFile Include="@(_RuntimeIdentifiersAsItems->'%(Identity)\postprocessing.items')" />
 		</ItemGroup>
+		<ItemGroup>
+			<!-- The inner builds of a multi-RID build return where they stored their post-processing items,
+			     so that we don't have to know how their output paths are computed. -->
+			<_AppPostProcessingItemsPathFromRuntimeIdentifiers Include="@(_AssemblyPublishDirectories->'%(PostProcessingItemsPath)')" Condition="'$(OutputType)' == 'Exe' And '%(_AssemblyPublishDirectories.PostProcessingItemsPath)' != '' And Exists('%(_AssemblyPublishDirectories.PostProcessingItemsPath)')" />
+		</ItemGroup>
+		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiers->Count())' != '0'">
+			<Output TaskParameter="Items" ItemName="_AppPostProcessingItemsFromRuntimeIdentifiers" />
+		</ReadItemsFromFile>
 		<CombinePath BasePath="%(_ResolvedAppExtensionReferences.Identity)\.." Paths="@(_RuntimeIdentifierPostProcessingItemsFile)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0'">
 			<Output TaskParameter="CombinedPaths" ItemName="_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers" />
 		</CombinePath>
@@ -3271,6 +3279,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<PropertyGroup>
 			<_AppContentsRelativePathForPostProcessing Condition="'$(_AppContentsRelativePath)' != ''">$(_AppContentsRelativePath)/</_AppContentsRelativePathForPostProcessing>
+			<_AppFrameworksRelativePathForPostProcessing>$([System.String]::Copy('$(_AppFrameworksRelativePath)').Replace('\', '/'))</_AppFrameworksRelativePathForPostProcessing>
 		</PropertyGroup>
 
 		<ItemGroup>
@@ -3320,6 +3329,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<dSYMSourcePath>$(_AppContainerDir)%(_PostProcessingItem.Identity).dSYM</dSYMSourcePath>
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
+			<!-- Inner multi-RID builds have the original framework items and their dSYM source paths.
+			     Reuse those entries in the outer build, where _FilteredFrameworkToPublish is empty. -->
+			<_MultiRidFrameworkPostProcessingItem Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Framework' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != '' And $([System.String]::Copy('%(_AppPostProcessingItemsFromRuntimeIdentifiers.Identity)').Replace('\', '/').StartsWith('$(_AppBundleName)$(AppBundleExtension)/$(_AppFrameworksRelativePathForPostProcessing)'))" />
 			<_PostProcessingItem Include="$([System.IO.Path]::GetFileName('$(AppBundleDir)'))/$(_NativeExecutableRelativePath)" Condition="'$(IsWatchApp)' != 'true'">
 				<SymbolFile>$(_SymbolsListFullPath)</SymbolFile>
 				<SymbolFileLocalPath>$(_MtouchSymbolsList)</SymbolFileLocalPath>
@@ -3327,7 +3340,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<IsXPCService>$(IsXpcService)</IsXPCService>
 				<IsAppExtension>$(IsAppExtension)</IsAppExtension>
 			</_PostProcessingItem>
+		</ItemGroup>
 
+		<RemoveDuplicates Inputs="@(_MultiRidFrameworkPostProcessingItem)">
+			<Output TaskParameter="Filtered" ItemName="_UniqueMultiRidFrameworkPostProcessingItem" />
+		</RemoveDuplicates>
+		<ItemGroup>
+			<_PostProcessingItem Include="@(_UniqueMultiRidFrameworkPostProcessingItem)" />
+		</ItemGroup>
+
+		<ItemGroup>
 			<!-- Compute a few default values that are applicable to all _PostProcessingItem -->
 			<_PostProcessingItem>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->

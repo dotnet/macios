@@ -1,3 +1,9 @@
+# HTML reports
+
+Static HTML reports omit ignored tests and test variations. They still include
+logs and failure details for selected tests. In web server mode
+(`--jenkins:server`), ignored tests stay visible so you can select and run them.
+
 # Hung test diagnostics
 
 The timeout covers the whole test run. It is not an inactivity timeout.

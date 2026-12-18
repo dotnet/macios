@@ -2,6 +2,8 @@
 
 Even with the huge variety of tests that we have there's still a few things that are hard to test properly. Some of them can be tested by analyzing the assemblies (IL or metadata). So here we are...
 
+`ApiTest.StrongDictionaryPropertiesHaveGettersAndSetters` checks that public instance properties declared by `DictionaryContainer` subclasses have public getters and setters. It checks both reference and implementation assemblies for each enabled platform, including handwritten dictionary wrappers, without requiring a simulator or device.
+
 `Test.NoSystemLinqReference` checks the platform implementation assemblies for references to LINQ types, keeping LINQ out of the runtime bindings.
 
 `ApiTest.TypeNamesDifferingOnlyByCase` checks full type names (including namespaces and nested types) across the iOS, tvOS, macOS, and Mac Catalyst reference assemblies using ordinal, case-insensitive comparison. Identical full names shared by platforms are allowed, as are identical type names in different namespaces. Existing collisions are tracked in `ApiTest.KnownFailures.cs` using `Helper.AssertFailures`.

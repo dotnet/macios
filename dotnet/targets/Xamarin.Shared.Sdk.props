@@ -17,6 +17,16 @@
 
 	<!-- Imports the .mobile.props file if exists and the build is from VS/VSCode -->
 	<Import Project="$(_MobilePropsPath)" Condition="Exists('$(_MobilePropsPath)') And ('$(BuildingInsideVisualStudio)' == 'true' Or '$(DesignTimeBuild)' == 'true')" />
+
+	<!--
+		If both RuntimeIdentifier and RuntimeIdentifiers are set, we clear RuntimeIdentifier in Xamarin.Shared.Sdk.DefaultItems.targets.
+		However, that's too late for the .NET SDK, which computes properties from RuntimeIdentifier in Microsoft.NET.RuntimeIdentifierInference.targets, so clear it here too.
+		Otherwise the outer build of a multi-RID build would use the output and intermediate directories for RuntimeIdentifier,
+		which collide with those of the inner build for that RuntimeIdentifier.
+	-->
+	<PropertyGroup>
+		<RuntimeIdentifier Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' != ''" />
+	</PropertyGroup>
 	
 	<PropertyGroup>
 		<!-- Keep using the desktop (netstandard2.0) MSBuild task assemblies when building from within Visual Studio (on Windows), instead of the net assemblies that require a .NET task host (which doesn't work reliably, in particular on Windows ARM64). The iOS Sdk.props sets this earlier because it also drives CoreiOSSdkDirectory; the condition below makes it apply to the other platforms (MacCatalyst, macOS, tvOS) too. -->

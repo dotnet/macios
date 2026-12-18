@@ -1721,18 +1721,18 @@ namespace HomeKit {
 		Numeral,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMEventTrigger" /> including reasons why it might not be enabled.</summary>
+	/// <summary>Describes whether an event trigger is active and, if not, why.</summary>
 	[Native]
 	public enum HMEventTriggerActivationState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because it is disabled.</summary>
 		Disabled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the home has no hub.</summary>
 		DisabledNoHomeHub = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the home has no compatible hub.</summary>
 		DisabledNoCompatibleHomeHub = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the user has not authorized location services.</summary>
 		DisabledNoLocationServicesAuthorization = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is active.</summary>
 		Enabled = 4,
 	}
 

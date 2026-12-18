@@ -56,6 +56,32 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[NonParallelizable] // this changes where the shared test project is restored to
+		public void MlaunchPathInFallbackFolder (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+
+			// Use the current package folders as fallback folders, and restore into an empty global packages folder.
+			// This way NuGet restores every package, including Microsoft.Tools.Mlaunch, from a fallback folder.
+			var packageFolders = DotNet.GetProperty (project_path, "NuGetPackageFolders", properties).Split (';').Where (Directory.Exists);
+			var restoreFolder = Cache.CreateTemporaryDirectory ();
+			properties ["RestoreFallbackFolders"] = string.Join (";", packageFolders);
+			properties ["RestorePackagesPath"] = restoreFolder;
+
+			var rv = DotNet.Execute ("build", project_path, properties, target: "_ResolveMlaunchPath");
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath))
+				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
+			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
+			Assert.That (mlaunchPath, Does.Not.StartWith (restoreFolder), "mlaunch in a fallback folder");
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "--installdev", "", "")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "--installdev", "explicit-device", "--devname explicit-device")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "--installsim", "", "")]

@@ -30,7 +30,6 @@ namespace UIKit {
 
 	// NSInteger -> UIActivityIndicatorView.h
 	/// <summary>The visual style for a <see cref="UIKit.UIActivityIndicatorView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIActivityIndicatorView" />
 	/// <altmember cref="UIKit.UIActivityIndicatorView.UIActivityIndicatorViewAppearance" />
 	[Native]
@@ -51,7 +50,9 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'Medium' instead.")]
 		Gray,
 
+		/// <summary>A medium-sized activity indicator. This is the default style.</summary>
 		Medium = 100,
+		/// <summary>A large activity indicator.</summary>
 		Large = 101,
 	}
 
@@ -77,7 +78,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarButtonItem.h
 	/// <summary>The visual style of a <see cref="UIKit.UIBarButtonItem" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIBarButtonItemStyle : long {
 		/// <summary>Plain style, will glow when tapped.</summary>
@@ -102,7 +102,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarButtonItem.h
 	/// <summary>An enumeration of the predefined <see cref="UIKit.UIBarButtonItem" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIBarButtonSystemItem : long {
 		/// <summary>Done text, localized.</summary>
@@ -156,8 +155,10 @@ namespace UIKit {
 		[Deprecated (PlatformName.TvOS, 11, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		PageCurl,
+		/// <summary>The system Close button.</summary>
 		[NoTV]
 		Close,
+		/// <summary>The system button for opening Writing Tools.</summary>
 		[iOS (18, 2), NoTV, MacCatalyst (18, 2)]
 		WritingTools,
 	}
@@ -189,8 +190,9 @@ namespace UIKit {
 
 		/// <summary>The value changed, emitted by various controls.</summary>
 		ValueChanged = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The user triggers the control's primary action.</summary>
 		PrimaryActionTriggered = 1 << 13,
+		/// <summary>The user performs the menu gesture, but the menu hasn't appeared yet.</summary>
 		[iOS (14, 0), TV (14, 0)]
 		MenuActionTriggered = 1 << 14,
 
@@ -217,7 +219,6 @@ namespace UIKit {
 
 	// NSInteger -> UIEvent.h
 	/// <summary>An enumeration of event types.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIEventType : long {
 		/// <summary>The event relates to touches to the screen.</summary>
@@ -228,17 +229,19 @@ namespace UIKit {
 		RemoteControl,
 		/// <summary>Indicates that a physical button was pressed.</summary>
 		Presses,
+		/// <summary>An event that reports scrolling from an indirect input device.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		Scroll = 10,
+		/// <summary>An event that reports an indirect pointer moving over an interface element.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		Hover = 11,
+		/// <summary>An event that reports an indirect pointer transforming an interface element, such as by scaling, rotating, or moving it.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		Transform = 14,
 	}
 
 	// NSInteger -> UIEvent.h
 	/// <summary>An enumeration of event subtypes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIEventSubtype : long {
 		/// <summary>The event has no subtype.</summary>
@@ -326,7 +329,6 @@ namespace UIKit {
 
 	// NSInteger -> UIImage.h
 	/// <summary>An enumeration of values used to specify the orientation of a <see cref="UIKit.UIImage" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIImageOrientation : long {
 		/// <summary>Default orientation. <img href="~/xml/UIKit/_images/UIKit.UIImageOrientation_Up.png" alt="Image showing the specified image orientation." /></summary>
@@ -349,7 +351,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration indicating the resizing style for <see cref="UIKit.UIView" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIViewAutoresizing : ulong {
@@ -377,7 +378,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration of animation curve styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewAnimationCurve : long {
 		/// <summary>The animatione begins and ends slowly. This is the default for most animations.</summary>
@@ -424,7 +424,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration of predefined animated transitions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewAnimationTransition : long {
 		/// <summary>The option for indicating that no transition is specified.</summary>
@@ -441,7 +440,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarCommon.h
 	/// <summary>Enumerates layout bar metrics.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!-- TODO:  How does this behave with an iPad app? -->
 	[Native]
 	public enum UIBarMetrics : long {
@@ -488,6 +486,7 @@ namespace UIKit {
 		[NoiOS]
 		[NoMacCatalyst]
 		Plain,
+		/// <summary>A system-styled button for closing content.</summary>
 		[NoTV]
 		Close,
 		/// <summary>Added in iOS 7, this is the preferred default style. It lacks visible edges, background, etc.</summary>
@@ -496,7 +495,6 @@ namespace UIKit {
 
 	// NSInteger -> UIStringDrawing.h
 	/// <summary>An enumeration of values used to specify line break mode.</summary>
-	/// <remarks>To be added.</remarks>
 	[NativeName ("NSLineBreakMode")]
 	[Native]
 	// note: __TVOS_PROHIBITED -> because it uses NSLineBreakMode (but we need this because we don't expose the later)
@@ -517,7 +515,6 @@ namespace UIKit {
 
 	// NSInteger -> UIStringDrawing.h
 	/// <summary>An enumeration that specifies text baseline alignment.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIBaselineAdjustment : long {
 		/// <summary>Aligns using the font baselines.</summary>
@@ -542,6 +539,7 @@ namespace UIKit {
 		DateAndTime,
 		/// <summary>A count-down timer.</summary>
 		CountDownTimer,
+		/// <summary>Shows the year and month in the locale's order. This mode is only supported by the wheel style.</summary>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		YearAndMonth,
 	}
@@ -720,7 +718,6 @@ namespace UIKit {
 
 	// NSInteger -> UIProgressView.h
 	/// <summary>The visual style for a <see cref="UIKit.UIProgressView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIProgressViewStyle : long {
 		/// <summary>The standard progress-view style. Default value.</summary>
@@ -744,7 +741,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of auto-capitalization styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextAutocapitalizationType : long {
 		/// <summary>No text is capitalized automatically.</summary>
@@ -759,7 +755,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of auto-correction types.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!-- Bummed <del>typos</del> didn't render -->
 	[Native]
 	public enum UITextAutocorrectionType : long {
@@ -841,7 +836,6 @@ namespace UIKit {
 
 	// NSInteger -> UITabBarItem.h
 	/// <summary>An enumeration of predefined <see cref="UIKit.UITabBarSystemItem" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITabBarSystemItem : long {
 		/// <summary>The "more" system item.</summary>
@@ -879,6 +873,7 @@ namespace UIKit {
 		Plain,
 		/// <summary>Table style where each section is grouped into a rounded-rectangle. The table view's background can be see behind the rounded-rectangle groupings. Section headers and footers do not 'float' while scrolling.</summary>
 		Grouped,
+		/// <summary>Groups sections and insets them from the table edges, with rounded corners.</summary>
 		[NoTV]
 		InsetGrouped,
 	}
@@ -937,7 +932,6 @@ namespace UIKit {
 
 	// NSInteger -> UITouch.h
 	/// <summary>An enumeration of phases associated with a <see cref="UIKit.UITouch" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITouchPhase : long {
 		/// <summary>The touch has begun.</summary>
@@ -950,16 +944,18 @@ namespace UIKit {
 		Ended,
 		/// <summary>The touch has been cancelled.</summary>
 		Cancelled,
+		/// <summary>A touch enters a user interface region.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		RegionEntered,
+		/// <summary>The pointer moves within a user interface region without making contact.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		RegionMoved,
+		/// <summary>A touch leaves a user interface region.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		RegionExited,
 	}
 
 	/// <summary>Enumerates different kinds of <see cref="UIKit.UITouch" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITouchType : long {
 		/// <summary>A direct touch caused by a finger on the screen.</summary>
@@ -968,6 +964,7 @@ namespace UIKit {
 		Indirect,
 		/// <summary>A touch that was caused by a stylus (e.g., the Apple Pencil).</summary>
 		Stylus,
+		/// <summary>A touch from a button-based pointing device, from button press through release.</summary>
 		[iOS (13, 4), TV (13, 4)]
 		IndirectPointer,
 	}
@@ -987,6 +984,7 @@ namespace UIKit {
 		Altitude = (1 << 2),
 		/// <summary>The device allows for the possibility that the <see cref="UIKit.UITouch.LocationInView(UIKit.UIView)" /> will vary over the course of a touch.</summary>
 		Location = (1 << 3),
+		/// <summary>The device can vary the <see cref="UIKit.UITouch.RollAngle" /> over the course of a touch.</summary>
 		[iOS (17, 5), MacCatalyst (17, 5), NoTV]
 		Roll = (1L << 4),
 	}
@@ -999,9 +997,8 @@ namespace UIKit {
 	// note: __TVOS_PROHIBITED -> because it uses NSLineBreakMode (but we need this because we don't expose the later)
 	//
 	// NSInteger -> UIStringDrawing.h
-#if __MACCATALYST__
 	/// <summary>An enumeration of text alignments.</summary>
-	/// <remarks>To be added.</remarks>
+#if __MACCATALYST__
 	[Native (ConvertToNative = "UITextAlignmentExtensions.ToNative", ConvertToManaged = "UITextAlignmentExtensions.ToManaged")]
 #else
 	[Native]
@@ -1104,7 +1101,6 @@ namespace UIKit {
 
 	// NSUInteger -> UITableViewCell.h
 	/// <summary>An enumeration of states for a <see cref="UIKit.UITableViewCell" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native ("UITableViewCellStateMask")]
 	[Flags]
 	public enum UITableViewCellState : ulong {
@@ -1118,7 +1114,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextField.h
 	/// <summary>An enumeration of visual styles for text borders.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextBorderStyle : long {
 		/// <summary>The text field does not have a visible border.</summary>
@@ -1133,7 +1128,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextField.h
 	/// <summary>An enumeration indicating the behavior of the clear button on a <see cref="UIKit.UITextField" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextFieldViewMode : long {
 		/// <summary>The overlay view never appears.</summary>
@@ -1148,7 +1142,6 @@ namespace UIKit {
 
 	// NSInteger -> UIViewController.h
 	/// <summary> An enumeration of values used to specify the transition style of presented <see cref="UIKit.UIViewController" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIModalTransitionStyle : long {
 		/// <summary>Slides up from the bottom of the screen.</summary>
@@ -1251,8 +1244,10 @@ namespace UIKit {
 		FlightNumber = 1 << 5,
 		/// <summary>A word or phrase that may be the intended final value.</summary>
 		LookupSuggestion = 1 << 6,
+		/// <summary>Detects amounts of money.</summary>
 		[NoTV, iOS (16, 0)]
 		Money = 1 << 7,
+		/// <summary>Detects measurements such as lengths and temperatures.</summary>
 		[NoTV, iOS (16, 0)]
 		PhysicalValue = 1uL << 8,
 
@@ -1310,6 +1305,7 @@ namespace UIKit {
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'LightContent' instead.")]
 		BlackOpaque = 2,
 
+		/// <summary>Dark status bar content for use on a light background.</summary>
 		DarkContent = 3,
 	}
 
@@ -1381,7 +1377,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>The keyboard appearance.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIKeyboardAppearance : long {
 		/// <summary>The normal keyboard appearance.</summary>
@@ -1396,7 +1391,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration of styles used for rendering the return key.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIReturnKeyType : long {
 		/// <summary>The return key is labeled "Return"</summary>
@@ -1432,6 +1426,7 @@ namespace UIKit {
 	public enum UIModalPresentationStyle : long {
 		/// <summary>A non-modal presentation or dismissal.</summary>
 		None = -1,
+		/// <summary>Lets UIKit choose the presentation style for the view controller.</summary>
 		Automatic = -2,
 		/// <summary>A UIModalPresentationStyle that encompasses the whole screen.</summary>
 		FullScreen = 0,
@@ -1461,7 +1456,6 @@ namespace UIKit {
 
 	// NSUInteger -> UISwipeGestureRecognizer.h
 	/// <summary>An enumeration of values specifying the directin of a swipe gesture .</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UISwipeGestureRecognizerDirection : ulong {
@@ -1477,7 +1471,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIPopoverController.h
 	/// <summary>An enumeration indicating the direction of the arrow attached to a <see cref="UIKit.UIPopoverController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIPopoverArrowDirection : ulong {
@@ -1514,7 +1507,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIPopoverController.h
 	/// <summary>An enumeration of the corners of a rectangle.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIRectCorner : ulong {
@@ -1532,7 +1524,6 @@ namespace UIKit {
 
 	// NSInteger -> UIApplication.h
 	/// <summary>An enumeration of values specifying the layout direction of the UI.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIUserInterfaceLayoutDirection : long {
 		/// <summary>Indicates a left-to-right layout.</summary>
@@ -1557,8 +1548,10 @@ namespace UIKit {
 		TV,
 		/// <summary>The UI should be designed for CarPlay.</summary>
 		CarPlay,
+		/// <summary>The interface is optimized for Mac.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		Mac = 5,
+		/// <summary>The interface is optimized for Apple Vision Pro.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		Vision = 6,
 	}
@@ -1717,7 +1710,6 @@ namespace UIKit {
 
 	// NSInteger -> UIScreen.h
 	/// <summary>An enumeration of strategies for dealing with pixels lost at the edge of the screen.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIScreen.OverscanCompensation" />
 	[Native]
 	public enum UIScreenOverscanCompensation : long {
@@ -1734,7 +1726,6 @@ namespace UIKit {
 
 	// NSInteger -> UISegmentedControl.h
 	/// <summary>An enumeration of locations in a <see cref="UIKit.UISegmentedControl" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISegmentedControlSegment : long {
 		/// <summary>Any segment.</summary>
@@ -1751,7 +1742,6 @@ namespace UIKit {
 
 	// NSInteger -> UISearchBar.h
 	/// <summary>An enumeration indicating icons available for the search bar.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISearchBarIcon : long {
 		/// <summary>The search icon.</summary>
@@ -1769,7 +1759,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the orientation of <see cref="UIKit.UIPageViewController" /> page turns.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPageViewControllerNavigationOrientation : long {
 		/// <summary>Horizontal orientation.</summary>
@@ -1780,7 +1769,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the location of the spine around which the <see cref="UIKit.UIPageViewController" /> transitions occur.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPageViewControllerSpineLocation : long {
 		/// <summary>No spine.</summary>
@@ -1795,7 +1783,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the direction of <see cref="UIKit.UIPageViewController" /> page turns.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPageViewControllerNavigationDirection : long {
 		/// <summary>Navigation forward.</summary>
@@ -1806,7 +1793,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPageViewController.h
 	/// <summary>An enumeration indicating the transition style of a <see cref="UIKit.UIPageViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPageViewControllerTransitionStyle : long {
 		/// <summary>A transition in which the page curls up.</summary>
@@ -1817,7 +1803,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInputTraits.h
 	/// <summary>An enumeration specifying whether spell-checking is on or off.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextSpellCheckingType : long {
 		/// <summary>The default behavior: spell-checking is enabled when auto-correction is enabled.</summary>
@@ -1830,7 +1815,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeation indicating the direction in which text is stored.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextField" />
 	/// <altmember cref="UIKit.UITextView" />
 	[Native]
@@ -1843,7 +1827,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration indicating the direction of text layout.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextLayoutDirection : long {
 		/// <summary>The text is laid out from left-to-right.</summary>
@@ -1859,7 +1842,6 @@ namespace UIKit {
 	// Sum of UITextStorageDirection and UITextLayoutDirection 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration of values that specify text direction.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextStorageDirection" />
 	/// <altmember cref="UIKit.UITextLayoutDirection" />
 	[Native]
@@ -1880,7 +1862,6 @@ namespace UIKit {
 
 	// NSInteger -> UITextInput.h
 	/// <summary>An enumeration of values that specify the granularity of a text range .</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITextInputStringTokenizer" />
 	/// <altmember cref="UIKit.UITextInputTokenizer" />
 	[Native]
@@ -1915,14 +1896,16 @@ namespace UIKit {
 		DefaultLow = 250,
 		/// <summary>Generally not used; the priority at which a view wants to conform to the value of UIView.SystemLayoutSizeFitting.</summary>
 		FittingSizeLevel = 50,
+		/// <summary>The priority for a drag that may resize the window's scene.</summary>
 		DragThatCanResizeScene = 510,
+		/// <summary>The priority at which the window's scene prefers to keep its current size. Set constraints above or below this priority rather than matching it.</summary>
 		SceneSizeStayPut = 500,
+		/// <summary>The priority for a drag that must not resize the window's scene, such as dragging a split view divider.</summary>
 		DragThatCannotResizeScene = 490,
 	}
 
 	// NSInteger -> NSLayoutConstraint.h
 	/// <summary>An enumeration of valid <see cref="UIKit.UICollectionViewUpdateItem.UpdateAction" /> properties.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewUpdateItem.UpdateAction" />
 	[Native]
 	public enum UICollectionUpdateAction : long {
@@ -1940,7 +1923,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollectionView.h
 	/// <summary>An enumeration of values used to specify to where a <see cref="UIKit.UIView" /> should end up after a scroll into a <see cref="UIKit.UICollectionView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <!--TODO : Confirm that it's UIView and not a specialized type -->
 	/// <altmember cref="UIKit.UICollectionView" />
 	[Native]
@@ -1964,7 +1946,6 @@ namespace UIKit {
 
 	// NSInteger -> UICollectionViewFlowLayout.h
 	/// <summary>An enumeration of values used by the <see cref="UIKit.UICollectionViewFlowLayout.ScrollDirection" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewFlowLayout.ScrollDirection" />
 	[Native]
 	public enum UICollectionViewScrollDirection : long {
@@ -1976,7 +1957,6 @@ namespace UIKit {
 
 	// NSInteger -> UICollectionViewFlowLayout.h
 	/// <summary>An enumeration of values used in flow layouts to specify which axis is being constrained.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UILayoutConstraintAxis : long {
 		/// <summary>The constraint applies to the horizontal axis.</summary>
@@ -1986,10 +1966,9 @@ namespace UIKit {
 	}
 
 	// NSInteger -> UIImage.h
-#if __MACCATALYST__
 	/// <summary>An enumeration of values that specify how a <see cref="UIKit.UIImage" /> ought to be resized.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIImage" />
+#if __MACCATALYST__
 	[Native (ConvertToNative = "UIImageResizingModeExtensions.ToNative", ConvertToManaged = "UIImageResizingModeExtensions.ToManaged")]
 #else
 	[Native]
@@ -2003,7 +1982,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollectionViewLayout.h
 	/// <summary>An enumeration of values used by <see cref="UIKit.UICollectionViewLayoutAttributes.RepresentedElementCategory" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UICollectionElementCategory : ulong {
 		/// <summary>The related <see cref="UIKit.UIView" /> is a cell in a <see cref="UIKit.UICollectionView" />.</summary>
@@ -2016,7 +1994,6 @@ namespace UIKit {
 
 	// that's a convenience enum that maps to UICollectionElementKindSection[Footer|Header] which are NSString
 	/// <summary>An enumeration of view types that are supported in flow layouts.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UICollectionViewFlowLayout" />
 	public enum UICollectionElementKindSection {
 		/// <summary>The <see cref="UIKit.UIView" /> should be treated as a header.</summary>
@@ -2030,7 +2007,6 @@ namespace UIKit {
 	// This is not an enum in ObjC but several fields exported (and we have them too)
 	// Unit tests (ViewTest.cs) already ensure we expose the same value as iOS returns
 	/// <summary>An enumeration whose values can be used as flags for <see cref="UIKit.UIView.AccessibilityTraits" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	public enum UIAccessibilityTrait : long {
 		/// <summary>The accessibility element has no traits.</summary>
@@ -2089,7 +2065,6 @@ namespace UIKit {
 
 	// NSInteger -> UIMotionEffect.h
 	/// <summary>An enumeration whose values specify the axis being monitored by a <see cref="UIKit.UIInterpolatingMotionEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIInterpolatingMotionEffectType : long {
 		/// <summary>Interpolates values along the horizontal axis, involving the device facing left or right relative to the user's viewpoint.</summary>
@@ -2127,7 +2102,6 @@ namespace UIKit {
 
 	// NSInteger -> UIAttachmentBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UIAttachmentBehavior" /> is anchored to a fixed point or to an <see cref="UIKit.IUIDynamicItem" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIAttachmentBehaviorType : long {
 		/// <summary>Two dynamic items are attached.</summary>
@@ -2138,7 +2112,6 @@ namespace UIKit {
 
 	// NSInteger -> UIBarCommon.h
 	/// <summary>An enumeration whose values specify locations for <see cref="UIKit.UISearchBar" />, <see cref="UIKit.UINavigationBar" />, or <see cref="UIKit.UIToolbar" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIBarPosition : long {
 		/// <summary>Specifies that the position is unspecified.</summary>
@@ -2153,7 +2126,6 @@ namespace UIKit {
 
 	// NSUInteger -> UICollisionBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UICollisionBehavior" /> detects collisions to boundaries, items, or everything.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UICollisionBehaviorMode : ulong {
@@ -2219,7 +2191,6 @@ namespace UIKit {
 
 	// NSInteger -> UIResponder.h
 	/// <summary>An enumeration whose values flag the hardware modifier keys associated with a <see cref="UIKit.UIKeyCommand" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIKeyModifierFlags : long {
@@ -2239,7 +2210,6 @@ namespace UIKit {
 
 	// NSInteger -> UIScrollView.h
 	/// <summary>An enumeration whose values specify the mode in which the keyboard is dismissed in a scrollview.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIScrollView.KeyboardDismissMode" />
 	[Native]
 	public enum UIScrollViewKeyboardDismissMode : long {
@@ -2249,8 +2219,10 @@ namespace UIKit {
 		OnDrag,
 		/// <summary>The keyboard follows the dragging touch offscreen, and can be pulled up again to cancel the dismissal.</summary>
 		Interactive,
+		/// <summary>Dismisses the keyboard and its input accessory view when dragging begins.</summary>
 		[TV (16, 0)] // Added in Xcode 14.0, but headers and documentation say it's available in iOS 7+ and Mac Catalyst 13.1+ (and tvOS 16.0)
 		OnDragWithAccessory,
+		/// <summary>Moves the keyboard and its input accessory view with the drag. Dragging them back up cancels dismissal.</summary>
 		[TV (16, 0)] // Added in Xcode 14.0, but headers and documentation say it's available in iOS 7+ and Mac Catalyst 13.1+ (and tvOS 16.0)
 		InteractiveWithAccessory,
 	}
@@ -2285,7 +2257,6 @@ namespace UIKit {
 
 	// NSInteger -> UIPushBehavior.h
 	/// <summary>An enumeration whose values specify whether a <see cref="UIKit.UIPushBehavior" /> force is applied continuously or instantaneously.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UIPushBehavior" />
 	[Native]
 	public enum UIPushBehaviorMode : long {
@@ -2297,7 +2268,6 @@ namespace UIKit {
 
 	// NSInteger -> UITabBar.h
 	/// <summary>An enumeration whose values specify how a <see cref="UIKit.UITabBarItem" /> is positioned.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UITabBar.ItemPositioning" />
 	/// <altmember cref="UIKit.UITabBarAppearance.StackedItemPositioning" />
 	[Native]
@@ -2312,7 +2282,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration whose values specify valid options for the <see cref="UIKit.UIView.AnimateKeyframes(System.Double,System.Double,UIKit.UIViewKeyframeAnimationOptions,System.Action,UIKit.UICompletionHandler)" /> method.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewKeyframeAnimationOptions : ulong {
 		/// <summary>The option to layout subviews at commit time so they animate with their parent.</summary>
@@ -2344,7 +2313,6 @@ namespace UIKit {
 
 	// NSInteger -> UIView.h
 	/// <summary>An enumeration whose values specify adjustment modes for <see cref="UIKit.UIView.TintAdjustmentMode" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewTintAdjustmentMode : long {
 		/// <summary>Automatic tint adjustment.</summary>
@@ -2357,7 +2325,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIView.h
 	/// <summary>An enumeration specifying system animations, i.e., Delete.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISystemAnimation : ulong {
 		/// <summary>Option to remove views from the view hierarchy when the animation completes.</summary>
@@ -2366,7 +2333,6 @@ namespace UIKit {
 
 	// NSUInteger -> UIGeometry.h
 	/// <summary>An enumeration whose values specify screen edges, for use with <see cref="UIKit.UIScreenEdgePanGestureRecognizer.Edges" /> and <see cref="UIKit.UIViewController.EdgesForExtendedLayout" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIRectEdge : ulong {
@@ -2386,7 +2352,6 @@ namespace UIKit {
 
 	// Xamarin.iOS home-grown define
 	/// <summary>An enumeration whose values specify text effects (e.g., Letterpress). Used with <see cref="UIKit.UIStringAttributes.TextEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum NSTextEffect {
 		/// <summary>No style.</summary>
 		None,
@@ -2403,7 +2368,6 @@ namespace UIKit {
 
 	// NSUInteger -> UISearchBar.h
 	/// <summary>An enumeration whose values specify the prominence of the <see cref="UIKit.UISearchBar" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <altmember cref="UIKit.UISearchBar.SearchBarStyle" />
 	[Native]
 	public enum UISearchBarStyle : ulong {
@@ -2417,7 +2381,6 @@ namespace UIKit {
 
 	// NSInteger -> UIInputView.h
 	/// <summary>An enumeration whose value specify the blurring and tinting effects applied to a <see cref="UIKit.UIInputView" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIInputViewStyle : long {
 		/// <summary>Applies blurring, but not tinting. This style is appropriate for <see cref="UIKit.UIInputView" />s that should be themed like, but do not look like, the keyboard.</summary>
@@ -2427,7 +2390,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the various interface sizes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIUserInterfaceSizeClass : long {
 		/// <summary>Unspecified interface.</summary>
@@ -2439,7 +2401,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumeration of the styles showing the effect of a <see cref="UIKit.UIAlertAction" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIAlertActionStyle : long {
 		/// <summary>A style indicating default behavior.</summary>
@@ -2472,7 +2433,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the types of blur effect supported by <see cref="UIKit.UIBlurEffect" />.</summary>
-	/// <remarks>To be added.</remarks>
 	/// <related type="article" href="https://blog.xamarin.com/adding-view-effects-in-ios-8/">Adding View Effects in iOS 8</related>
 	[Native]
 	public enum UIBlurEffectStyle : long {
@@ -2490,34 +2450,49 @@ namespace UIKit {
 		Regular = 4,
 		/// <summary>The blur effect adapts to the style of UI so that it is noticeable.</summary>
 		Prominent = 5,
+		/// <summary>An ultra-thin material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		SystemUltraThinMaterial,
+		/// <summary>A thin material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		SystemThinMaterial,
+		/// <summary>A standard material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		SystemMaterial,
+		/// <summary>A thick material blur that adapts to the current interface appearance.</summary>
 		[NoTV]
 		SystemThickMaterial,
+		/// <summary>A material blur for bars and other interface chrome that adapts to the current interface appearance.</summary>
 		[NoTV]
 		SystemChromeMaterial,
+		/// <summary>An ultra-thin material blur that always uses the light appearance.</summary>
 		[NoTV]
 		SystemUltraThinMaterialLight,
+		/// <summary>A thin material blur that always uses the light appearance.</summary>
 		[NoTV]
 		SystemThinMaterialLight,
+		/// <summary>A standard material blur that always uses the light appearance.</summary>
 		[NoTV]
 		SystemMaterialLight,
+		/// <summary>A thick material blur that always uses the light appearance.</summary>
 		[NoTV]
 		SystemThickMaterialLight,
+		/// <summary>A material blur for bars and other interface chrome that always uses the light appearance.</summary>
 		[NoTV]
 		SystemChromeMaterialLight,
+		/// <summary>An ultra-thin material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		SystemUltraThinMaterialDark,
+		/// <summary>A thin material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		SystemThinMaterialDark,
+		/// <summary>A standard material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		SystemMaterialDark,
+		/// <summary>A thick material blur that always uses the dark appearance.</summary>
 		[NoTV]
 		SystemThickMaterialDark,
+		/// <summary>A material blur for bars and other interface chrome that always uses the dark appearance.</summary>
 		[NoTV]
 		SystemChromeMaterialDark,
 	}
@@ -2616,7 +2591,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates how elements should be navigated by the assistive technology.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIAccessibilityNavigationStyle : long {
 
@@ -2629,21 +2603,26 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates valid display modes for an expanded <see cref="UIKit.UISplitViewController" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISplitViewControllerDisplayMode : long {
 		/// <summary>The system decides the most appropriate display mode.</summary>
 		Automatic,
+		/// <summary>Only the secondary column is visible.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		SecondaryOnly,
+		/// <summary>One column is tiled next to the secondary column: the supplementary column in a three-column split view, or the primary column otherwise.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		OneBesideSecondary,
+		/// <summary>One column overlays the secondary column: the supplementary column in a three-column split view, or the primary column otherwise.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		OneOverSecondary,
+		/// <summary>The primary, supplementary, and secondary columns are all visible side by side and interactive.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		TwoBesideSecondary,
+		/// <summary>The primary and supplementary columns sit side by side over the partially visible, dimmed, noninteractive secondary column.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		TwoOverSecondary,
+		/// <summary>The primary and supplementary columns push the dimmed, noninteractive secondary column toward the trailing edge, where it is clipped.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		TwoDisplaceSecondary,
 
@@ -2682,7 +2661,6 @@ namespace UIKit {
 
 	// Utility enum for UITransitionContext[To|From]ViewKey
 	/// <summary>Enumerates whether a <see cref="UIKit.UIViewController" /> for a transition is associated with the "from" <see cref="UIKit.UIView" /> or the "to" <see cref="UIKit.UIView" />. Used with <see cref="UIKit.UIViewControllerTransitionCoordinatorContext_Extensions.GetTransitionViewController(UIKit.IUIViewControllerTransitionCoordinatorContext,UIKit.UITransitionViewControllerKind)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum UITransitionViewControllerKind {
 		/// <summary>Specifies a transition to a specified view.</summary>
 		ToView,
@@ -2692,7 +2670,6 @@ namespace UIKit {
 
 	// note [Native] since it maps to UIFontWeightConstants fields (CGFloat)
 	/// <summary>Enumerates font weights.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum UIFontWeight {
 		/// <summary>A very light weight.</summary>
 		UltraLight,
@@ -2710,7 +2687,7 @@ namespace UIKit {
 		Bold,
 		/// <summary>A heavy weight.</summary>
 		Heavy,
-		/// <summary>To be added.</summary>
+		/// <summary>The heaviest of the predefined font weights.</summary>
 		Black,
 	}
 
@@ -2728,7 +2705,6 @@ namespace UIKit {
 	}
 
 	/// <summary>How the views in a <see cref="UIKit.UIStackView" /> are distributed along the view's alignment axis.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIStackViewDistribution : long {
 		/// <summary>Attempts to fill along the <see cref="UIKit.UIStackView.Axis" /> according to the <see cref="UIKit.UIStackView.ArrangedSubviews" />' <see cref="UIKit.UIView.ContentCompressionResistancePriority(UIKit.UILayoutConstraintAxis)" /> and <see cref="UIKit.UIView.ContentHuggingPriority(UIKit.UILayoutConstraintAxis)" /> properties.</summary>
@@ -2766,7 +2742,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Flagging enumeration that can specify overriding of writing direction.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSWritingDirectionFormatType : long {
@@ -2805,7 +2780,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Describes a view's contents so that the app dev can control if it should be flipped between left-to-right and right-to-left layouts.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISemanticContentAttribute : long {
 		/// <summary>Indicates a default left-right view that is flipped when necessary.</summary>
@@ -2821,7 +2795,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates descriptions of collision boundary geometries for dynamic items.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIDynamicItemCollisionBoundsType : ulong {
 		/// <summary>Indicates that the collision boundary is a rectangle.</summary>
@@ -2833,7 +2806,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the 3D Touch capabilities on a device.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIForceTouchCapability : long {
 		/// <summary>It is not known whether 3D Touch capabilities are available. For example, a view that has not been added to a view hierarchy has an unknown 3D Touch capability.</summary>
@@ -2845,7 +2817,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumeration that defines the various styles of <see cref="UIKit.UIPreviewAction" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPreviewActionStyle : long {
 		/// <summary>Indicates the default style.</summary>
@@ -2879,7 +2850,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates button types for <see cref="UIKit.UIPress" /> objects (see <see cref="UIKit.UIPress.Type" />).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIPressType : long {
 		/// <summary>Arrow pointing up.</summary>
@@ -2896,22 +2866,25 @@ namespace UIKit {
 		Menu,
 		/// <summary>The button dedicated to toggling playback.</summary>
 		PlayPause,
+		/// <summary>The Page Up button.</summary>
 		[TV (14, 3)]
 		[NoiOS]
 		[NoMacCatalyst]
 		PageUp = 30,
+		/// <summary>The Page Down button.</summary>
 		[TV (14, 3)]
 		[NoiOS]
 		[NoMacCatalyst]
 		PageDown = 31,
+		/// <summary>The 123 button on a TV remote. Use it to offer channel number entry, or to offer filtering or search when channels aren't numbered.</summary>
 		[TV (18, 1), NoiOS, NoMacCatalyst]
 		TVRemoteOneTwoThree = 32,
+		/// <summary>The four-color button on a TV remote. Perform the available color action, or let the user choose if more than one is available.</summary>
 		[TV (18, 1), NoiOS, NoMacCatalyst]
 		TVRemoteFourColors = 33,
 	}
 
 	/// <summary>Enumeration whose values define how a <see cref="UIKit.UITableViewCell" /> displays when it is focused.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITableViewCellFocusStyle : long {
 		/// <summary>Indicates that the cell will have the default visual response when it receives the focus.</summary>
@@ -2921,7 +2894,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates display gamuts.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIDisplayGamut : long {
 		/// <summary>An indeterminate display gamut.</summary>
@@ -2933,7 +2905,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates layout directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITraitEnvironmentLayoutDirection : long {
 		/// <summary>The layout direction is unknown.</summary>
@@ -2945,7 +2916,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates CarPlay and tvOS UI themes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIUserInterfaceStyle : long {
 		/// <summary>Indicates that the theme is not known.</summary>
@@ -2957,7 +2927,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates activities that a user might use with a URL or text attachment.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextItemInteraction : long {
 		/// <summary>The user wants to execute the default action.</summary>
@@ -2969,7 +2938,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates animation states.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewAnimatingState : long {
 		/// <summary>Animations have not yet started.</summary>
@@ -2981,7 +2949,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the endpoints and current position of an animation.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIViewAnimatingPosition : long {
 		/// <summary>The ending position.</summary>
@@ -2993,7 +2960,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the various types of timing curves.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITimingCurveType : long {
 		/// <summary>The built-in UIKit timing curves.</summary>
@@ -3021,7 +2987,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enmumerates search directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIAccessibilityCustomRotorDirection : long {
 		/// <summary>The previous search result.</summary>
@@ -3048,7 +3013,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates reasons that an editing session ends.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextFieldDidEndEditingReason : long {
 		/// <summary>Indicates that the reason for ending the edit are unknown.</summary>
@@ -3062,7 +3026,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates index display behavior during scrolling.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIScrollViewIndexDisplayMode : long {
 		/// <summary>Indicates that the index is automatically hidden or displayed.</summary>
@@ -3072,7 +3035,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates safe area inset adjustment behaviors.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIScrollViewContentInsetAdjustmentBehavior : long {
 		/// <summary>Indicates that safe area insets are automatically adjusted when content is adjusted.</summary>
@@ -3085,23 +3047,22 @@ namespace UIKit {
 		Always,
 	}
 
-	/// <summary>Enumerates the types that implement the <see cref="UIKit.IUIAccessibilityContainer" /> interface.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Describes how assistive technologies should interpret the items in an accessibility container.</summary>
 	[Native]
 	public enum UIAccessibilityContainerType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The container has no special semantic type.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The container represents a data table and must implement <see cref="IUIAccessibilityContainerDataTable" />.</summary>
 		DataTable,
-		/// <summary>To be added.</summary>
+		/// <summary>The container represents a list of related items.</summary>
 		List,
-		/// <summary>To be added.</summary>
+		/// <summary>The container marks a section users can navigate to with assistive technology.</summary>
 		Landmark,
+		/// <summary>The container groups related elements. Assistive technologies may use the container's accessibility label or other properties to describe the group.</summary>
 		SemanticGroup,
 	}
 
 	/// <summary>Enumerates smart quote conversion behavior.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextSmartQuotesType : long {
 		/// <summary>Indicates the default behavior.</summary>
@@ -3113,7 +3074,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates behaviors for converting hyphens to en or em dashes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextSmartDashesType : long {
 		/// <summary>Indicates the default behavior.</summary>
@@ -3125,7 +3085,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates behaviors for padding insertions and unpadding deletions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITextSmartInsertDeleteType : long {
 		/// <summary>Indicates the default behavior.</summary>
@@ -3137,7 +3096,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates the types of content that may be represented by a <see cref="UIKit.UIAccessibilityCustomRotor" /> object.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UIAccessibilityCustomSystemRotorType : long {
 		/// <summary>An unknown or non-specific type.</summary>
@@ -3310,7 +3268,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates inset behaviors in a table view.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UITableViewSeparatorInsetReference : long {
 		/// <summary>Indicates that insets are calculated from the edge of the cell.</summary>
@@ -3334,7 +3291,6 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates primary view controller locations.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UISplitViewControllerPrimaryEdge : long {
 		/// <summary>Indicates that the primary view controller is on the leading edge.</summary>
@@ -3413,26 +3369,27 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates whether and when large titles are displayed.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UINavigationItemLargeTitleDisplayMode : long {
 		/// <summary>Indicates that large title text is displayed if it was displayed in the previous navigation item.</summary>
 		Automatic,
-		/// <summary>Indicates that large titles are always displayed.</summary>
+		/// <summary>Uses a large title whenever this navigation item is topmost.</summary>
 		Always,
-		/// <summary>Indicates that large title text is always displayed.</summary>
+		/// <summary>Does not use a large title when this navigation item is topmost.</summary>
 		Never,
+		/// <summary>Uses a large title when this navigation item is topmost and moves any leading and center items to the overflow menu. If there is a back button, behaves like <see cref="Always" /> instead.</summary>
 		[iOS (17, 0), NoTV]
 		Inline,
 	}
 
+	/// <summary>Specifies which boundary a collection view flow layout uses as the reference for section insets.</summary>
 	[Native]
 	public enum UICollectionViewFlowLayoutSectionInsetReference : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the collection view's content inset.</summary>
 		ContentInset,
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the safe area, while still respecting the adjusted content inset.</summary>
 		SafeArea,
-		/// <summary>To be added.</summary>
+		/// <summary>Measures section insets from the collection view's layout margins, while still respecting the adjusted content inset.</summary>
 		LayoutMargins,
 	}
 
@@ -3455,18 +3412,20 @@ namespace UIKit {
 	public enum UIDocumentBrowserErrorCode : long {
 		/// <summary>Indicates an error.</summary>
 		Generic = 1,
+		/// <summary>The document browser couldn't find an available location.</summary>
 		NoLocationAvailable = 2,
 	}
 
+	/// <summary>Specifies the color range of the image renderer's drawing context.</summary>
 	[Native]
 	public enum UIGraphicsImageRendererFormatRange : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not specify a color range for the drawing context.</summary>
 		Unspecified = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the system choose the appropriate color range for the drawing context.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a drawing context that supports an extended color range.</summary>
 		Extended,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a drawing context that does not support extended colors.</summary>
 		Standard,
 	}
 

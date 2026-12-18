@@ -139,10 +139,12 @@ namespace CoreServices {
 		[DllImport (Constants.CoreServicesLibrary)]
 		static extern IntPtr FSEventsCopyUUIDForDevice (ulong device);
 
-		/// <param name="device">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		[DllImport (Constants.CoreFoundationLibrary)]
+		static extern IntPtr CFUUIDCreateString (IntPtr allocator, IntPtr uuid);
+
+		/// <summary>Gets the UUID of the FSEvents event stream for a device.</summary>
+		/// <param name="device">The file system device number.</param>
+		/// <returns>The event stream's UUID, or <see cref="Guid.Empty" /> if <paramref name="device" /> is zero or the system cannot provide a UUID for the device.</returns>
 		public static Guid GetUuidForDevice (ulong device)
 		{
 			if (device <= 0) {
@@ -154,7 +156,12 @@ namespace CoreServices {
 				return Guid.Empty;
 			}
 
-			return Marshal.PtrToStructure<Guid> (uuidRef)!;
+			try {
+				using var uuidString = new CFString (CFUUIDCreateString (IntPtr.Zero, uuidRef), owns: true);
+				return Guid.Parse (uuidString.ToString ());
+			} finally {
+				CFObject.CFRelease (uuidRef);
+			}
 		}
 
 		[DllImport (Constants.CoreServicesLibrary)]

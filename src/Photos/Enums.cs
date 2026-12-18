@@ -1,8 +1,8 @@
+using System.ComponentModel;
 
 namespace Photos {
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that control how images are displayed.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHImageContentMode : long {
 		/// <summary>Scales the image to fill the target area and crops any excess.</summary>
@@ -15,7 +15,6 @@ namespace Photos {
 
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that control whether to retrieve edited or unedited versions of images.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHImageRequestOptionsVersion : long {
 		/// <summary>Return the edited version of the image.</summary>
@@ -28,7 +27,6 @@ namespace Photos {
 
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that control the desired balance between speed and quality when retrieving image data.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHImageRequestOptionsDeliveryMode : long {
 		/// <summary>Progressively obtain the highest available quality by repeatedly calling the image loading handler.</summary>
@@ -41,7 +39,6 @@ namespace Photos {
 
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that control the speed and accuracy of image resizing operations.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHImageRequestOptionsResizeMode : long {
 		/// <summary>Do not resize the image.</summary>
@@ -54,7 +51,6 @@ namespace Photos {
 
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that control whether to return the edited or original version of a video asset.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHVideoRequestOptionsVersion : long {
 		/// <summary>Return the current version, with edits.</summary>
@@ -65,7 +61,6 @@ namespace Photos {
 
 	// NSInteger -> PHImageManager.h
 	/// <summary>Enumerates values that balance the load time and quality of video when requesting video data.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHVideoRequestOptionsDeliveryMode : long {
 		/// <summary>Photos returns the data that is most appropriate for the request and network conditions.</summary>
@@ -80,7 +75,6 @@ namespace Photos {
 
 	// NSInteger -> PhotosTypes.h
 	/// <summary>Enumerates values that indicate whether a collection is a moment list, folder, or smart folder.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHCollectionListType : long {
 		/// <summary>The collection is a moment list.</summary>
@@ -96,7 +90,6 @@ namespace Photos {
 	}
 
 	/// <summary>Enumerates values that indicate the subtype of the collection.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHCollectionListSubtype : long {
 		/// <summary>The collection is a moment list cluster.</summary>
@@ -131,7 +124,6 @@ namespace Photos {
 
 	// NSUInteger -> PhotosTypes.h
 	/// <summary>Enumerates values that describe the editing operations that can be performed on a collection.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHCollectionEditOperation : long {
 		/// <summary>No capabilities are specified.</summary>
@@ -154,7 +146,6 @@ namespace Photos {
 
 	// NSInteger -> PhotosTypes.h
 	/// <summary>Enumerates varieties of <see cref="Photos.PHAssetCollection" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetCollectionType : long {
 		/// <summary>A collection of related songs.</summary>
@@ -172,7 +163,6 @@ namespace Photos {
 
 	// NSInteger -> PhotosTypes.h
 	/// <summary>Enumerates values that describe the particular subtype (For example, time lapses, bursts, shared collections in the cloud, and etc.) of an asset collection.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetCollectionSubtype : long {
 		/// <summary>Album created in Photos app.</summary>
@@ -210,37 +200,30 @@ namespace Photos {
 		/// <summary>A smart album that holds all the assets created by the user (as opposed to, for instance, iCloud Shared Albums).</summary>
 		SmartAlbumUserLibrary = 209,
 		/// <summary>A smart album that holds self portraits.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumSelfPortraits = 210,
 		/// <summary>A smart album that holds screenshots.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumScreenshots = 211,
 		/// <summary>A smart album that groups Depth Effect images.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumDepthEffect = 212,
 		/// <summary>A smart album that groups Live Photo images.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumLivePhotos = 213,
 		/// <summary>A smart album that holds all the animated images, such as GIFs, in the library.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumAnimated = 214,
 		/// <summary>A smart album that holds all the Live Photos that use the long exposure effect.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumLongExposures = 215,
 		/// <summary>A smart album that holds the assets that couldn't be uploaded to iCloud Photos.</summary>
-		[MacCatalyst (13, 1)]
 		SmartAlbumUnableToUpload = 216,
 		/// <summary>A smart album that holds all the RAW photos in the library.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		SmartAlbumRAW = 217,
 		/// <summary>A smart album that holds all the videos recorded in Cinematic mode.</summary>
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		SmartAlbumCinematic = 218,
 		/// <summary>A smart album that holds all the spatial photos and videos in the library.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		SmartAlbumSpatial = 219,
 		/// <summary>A smart album that holds all the screen recordings in the library.</summary>
-		[iOS (14, 0), MacCatalyst (14, 0), TV (14, 0)]
+		[iOS (14, 0), TV (14, 0)]
 		SmartAlbumScreenRecordings = 220,
 
 		/// <summary>Matches any asset collection subtype. Use this value when fetching asset collections of any subtype.</summary>
@@ -249,7 +232,6 @@ namespace Photos {
 
 	// NSUInteger -> PhotosTypes.h
 	/// <summary>Enumerates values that indicate whether an operation edits or deletes an asset, changes its properties, or performs no action on the asset.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetEditOperation : long {
 		/// <summary>The edit performs no operation on the asset.</summary>
@@ -267,7 +249,6 @@ namespace Photos {
 
 	// NSInteger -> PhotosTypes.h
 	/// <summary>Enumerates the forms of <see cref="Photos.PHAsset" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetMediaType : long {
 		/// <summary>The type of the asset is unknown.</summary>
@@ -282,7 +263,6 @@ namespace Photos {
 
 	// NSUInteger -> PhotosTypes.h
 	/// <summary>Enumerates values that describe media subtypes. (HDR, panorama, streaming video, and etc.)</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum PHAssetMediaSubtype : ulong {
@@ -293,20 +273,24 @@ namespace Photos {
 		/// <summary>A high-dynamic-range photo.</summary>
 		PhotoHDR = (1 << 1),
 		/// <summary>A screenshot.</summary>
-		[MacCatalyst (13, 1)]
 		Screenshot = (1 << 2),
 		/// <summary>A Live Photo.</summary>
-		[MacCatalyst (13, 1)]
 		PhotoLive = (1 << 3),
 		/// <summary>A Depth Effect photo.</summary>
-		[MacCatalyst (13, 1)]
 		PhotoDepthEffect = (1 << 4),
 		/// <summary>An animated image, such as a GIF.</summary>
-		[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
+		[TV (11, 0), Mac (10, 15), iOS (11, 0)]
 		PhotoAnimation = (1 << 6),
-		/// <summary>Spatial media, such as a spatial photo or video.</summary>
-		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		SmartAlbumSpatial = (1 << 10),
+		/// <summary>A spatial photo or video.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0)]
+		SpatialMedia = (1 << 10),
+#if !XAMCORE_5_0
+		/// <summary>An obsolete name for <see cref="SpatialMedia" />.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0)]
+		[Obsolete ("Use 'SpatialMedia' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		SmartAlbumSpatial = SpatialMedia,
+#endif
 		/// <summary>A streaming video.</summary>
 		VideoStreamed = (1 << 16),
 		/// <summary>A video recorded at a frame rate greater than 30FPS.</summary>
@@ -314,15 +298,14 @@ namespace Photos {
 		/// <summary>A timelapse video.</summary>
 		VideoTimelapse = (1 << 18),
 		/// <summary>A screen recording.</summary>
-		[MacCatalyst (13, 1)]
 		VideoScreenRecording = (1 << 19),
 		/// <summary>A video recorded in Cinematic mode.</summary>
+		[TV (15, 0), Mac (12, 0), iOS (15, 0)]
 		VideoCinematic = (1 << 21),
 	}
 
 	// NSUInteger -> PhotosTypes.h
 	/// <summary>Indicates whether the Photos app or the user selected an asset as a favorite.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum PHAssetBurstSelectionType : ulong {
@@ -375,7 +358,6 @@ namespace Photos {
 	}
 
 	/// <summary>Enumerates the current authorization allowed by the application user.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAuthorizationStatus : long {
 		/// <summary>The user has not interacted with the permissions dialog.</summary>
@@ -388,14 +370,10 @@ namespace Photos {
 		Authorized,
 		/// <summary>The user has granted limited access: the app can access the photos and videos the user selected, as well as any assets the app creates.</summary>
 		[iOS (14, 0)]
-		[NoTV]
-		[NoMac]
-		[MacCatalyst (14, 0)]
 		Limited,
 	}
 
 	/// <summary>Enumerates types of <see cref="Photos.PHAssetResource" /> data.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetResourceType : long {
 		/// <summary>Photo data.</summary>
@@ -415,25 +393,19 @@ namespace Photos {
 		/// <summary>An unaltered copy of the original photo.</summary>
 		AdjustmentBasePhoto = 8,
 		/// <summary>Original video data for a Live Photo.</summary>
-		[MacCatalyst (13, 1)]
 		PairedVideo = 9,
 		/// <summary>The current video data for an edited Live Photo, rendered with the edits applied.</summary>
-		[MacCatalyst (13, 1)]
 		FullSizePairedVideo = 10,
 		/// <summary>The unaltered video data for a Live Photo that was used as the input to the most recent edit.</summary>
-		[MacCatalyst (13, 1)]
 		AdjustmentBasePairedVideo = 11,
 		/// <summary>The unaltered video data that was used as the input to the most recent edit.</summary>
-		[MacCatalyst (13, 1)]
 		AdjustmentBaseVideo = 12,
 		/// <summary>A temporary, lower-quality photo that's used while the final photo is still being processed.</summary>
 		[iOS (17, 0), TV (17, 0)]
-		[MacCatalyst (17, 0)]
 		PhotoProxy = 19,
 	}
 
 	/// <summary>Enumerates the means by which an asset entered the Photos library.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetSourceType : ulong {
 		/// <summary>Unknown.</summary>
@@ -447,7 +419,6 @@ namespace Photos {
 	}
 
 	/// <summary>Enumerates Live Photo frame types.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHLivePhotoFrameType : long {
 		/// <summary>Indicates that the frame is a still photo.</summary>
@@ -457,7 +428,6 @@ namespace Photos {
 	}
 
 	/// <summary>Enumerates the ways an asset can be played back or displayed.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHAssetPlaybackStyle : long {
 		/// <summary>The asset's playback style is unknown or not supported.</summary>
@@ -475,7 +445,7 @@ namespace Photos {
 	}
 
 	/// <summary>Enumerates the playback variations of an asset.</summary>
-	[TV (11, 0), Mac (10, 15), iOS (11, 0), MacCatalyst (13, 1)]
+	[TV (11, 0), Mac (10, 15), iOS (11, 0)]
 	[Native]
 	public enum PHAssetPlaybackVariation : long {
 		/// <summary>The asset has no playback variation.</summary>
@@ -592,7 +562,6 @@ namespace Photos {
 
 	/// <summary>Enumerates the error codes reported by the Photos framework.</summary>
 	[ErrorDomain ("PHPhotosErrorDomain")]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHPhotosError : long {
 		/// <summary>An internal error occurred.</summary>
@@ -641,7 +610,6 @@ namespace Photos {
 
 	/// <summary>Enumerates the levels of access an app can request to the photo library.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHAccessLevel : long {
 		/// <summary>The app can only add items to the photo library.</summary>
@@ -652,7 +620,6 @@ namespace Photos {
 
 	/// <summary>Enumerates the types of objects in the photo library.</summary>
 	[TV (16, 0), iOS (16, 0)]
-	[MacCatalyst (16, 0)]
 	[Native]
 	public enum PHObjectType : long {
 		/// <summary>An asset, such as a photo or video.</summary>

@@ -536,6 +536,11 @@
     <data name="E0145" xml:space="preserve">
         <value>No {0} signing identities match the specified provisioning profile '{1}'.</value>
     </data>
+
+    <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
     
     <data name="E0146" xml:space="preserve">
         <value>Bundle identifier '{0}' does not match any installed provisioning profile for selected signing identity '{0}'.</value>
@@ -690,6 +695,10 @@
         <comment>
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
+    </data>
+
+    <data name="E0175a" xml:space="preserve">
+        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
     </data>
 
     <data name="W0176" xml:space="preserve">
@@ -1819,6 +1828,10 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
+    </data>
+    <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
     <data name="E7229" xml:space="preserve">
         <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>

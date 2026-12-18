@@ -2027,19 +2027,25 @@ namespace Test {
 			const string nuintName = "System.UIntPtr";
 
 			var testCases = new [] {
-				new { BackingFieldType = "NSNumber", NullableType = "Foundation.NSNumber", RenderedBackingFieldType = "Foundation.NSNumber", SimplifiedNullableType = "Foundation.NSNumber" },
-				new { BackingFieldType = "NSInteger", NullableType = $"System.Nullable`1<{nintName}>", RenderedBackingFieldType = nintName, SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "NSUInteger", NullableType = $"System.Nullable`1<{nuintName}>", RenderedBackingFieldType = nuintName, SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "Int32", NullableType = $"System.Nullable`1<System.Int32>", RenderedBackingFieldType = "System.Int32", SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "Int64", NullableType = $"System.Nullable`1<System.Int64>", RenderedBackingFieldType = "System.Int64", SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "UInt32", NullableType = $"System.Nullable`1<System.UInt32>", RenderedBackingFieldType = "System.UInt32", SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "UInt64", NullableType = $"System.Nullable`1<System.UInt64>", RenderedBackingFieldType = "System.UInt64", SimplifiedNullableType = "System.Nullable`1" },
-				new { BackingFieldType = "NSString", NullableType = $"Foundation.NSString", RenderedBackingFieldType = "Foundation.NSString", SimplifiedNullableType = "Foundation.NSString" },
+				new { BackingFieldType = "NSNumber", Symbol = "CField", DlfcnMethod = "GetIntPtr", NullableType = "Foundation.NSNumber", RenderedBackingFieldType = "Foundation.NSNumber", SimplifiedNullableType = "Foundation.NSNumber" },
+				new { BackingFieldType = "NSInteger", Symbol = "AField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<{nintName}>", RenderedBackingFieldType = nintName, SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "NSUInteger", Symbol = "BField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<{nuintName}>", RenderedBackingFieldType = nuintName, SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "Int32", Symbol = "DField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<System.Int32>", RenderedBackingFieldType = "System.Int32", SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "Int64", Symbol = "EField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<System.Int64>", RenderedBackingFieldType = "System.Int64", SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "UInt32", Symbol = "FField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<System.UInt32>", RenderedBackingFieldType = "System.UInt32", SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "UInt64", Symbol = "GField", DlfcnMethod = "GetStruct", NullableType = $"System.Nullable`1<System.UInt64>", RenderedBackingFieldType = "System.UInt64", SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "NSString", Symbol = "ZField", DlfcnMethod = "GetIntPtr", NullableType = $"Foundation.NSString", RenderedBackingFieldType = "Foundation.NSString", SimplifiedNullableType = "Foundation.NSString" },
 			};
 
 			foreach (var tc in testCases) {
 				var extensions = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions");
 				Assert.That (extensions.Fields, Is.Empty, $"{tc.BackingFieldType}: native constants must not be cached in the generated type");
+
+				var getter = extensions.Methods.Single ((v) => v.Name == $"get_{tc.Symbol}");
+				var call = getter.Body.Instructions.Single ((v) => v.OpCode == OpCodes.Call && v.Operand is MethodReference mr && mr.DeclaringType.FullName == "ObjCRuntime.Dlfcn");
+				Assert.That (((MethodReference) call.Operand).Name, Is.EqualTo (tc.DlfcnMethod), $"{tc.BackingFieldType}: Dlfcn method");
+				Assert.That (call.Previous.OpCode, Is.EqualTo (OpCodes.Ldstr), $"{tc.BackingFieldType}: symbol name load");
+				Assert.That (call.Previous.Operand, Is.EqualTo (tc.Symbol), $"{tc.BackingFieldType}: symbol name");
 
 				var getConstant = extensions.Methods.First ((v) => v.Name == "GetConstant");
 				Assert.That (getConstant.ReturnType.FullName, Is.EqualTo (tc.NullableType), $"{tc.BackingFieldType}: GetConstant return type");

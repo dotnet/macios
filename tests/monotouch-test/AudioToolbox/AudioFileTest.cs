@@ -27,6 +27,18 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
+		public unsafe void DisposeOwnedMarkerListWithUnnamedMarker ()
+		{
+			var size = 8 + sizeof (AudioFileMarker);
+			var pointer = Marshal.AllocHGlobal (size);
+			new Span<byte> ((void*) pointer, size).Clear ();
+			Marshal.WriteInt32 (pointer, 4, 1);
+
+			var markers = new AudioFileMarkerList (pointer, owns: true);
+			markers.Dispose ();
+		}
+
+		[Test]
 		public unsafe void RegionListIndexing ()
 		{
 			fixed (byte* buffer = new byte [2048]) {

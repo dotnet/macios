@@ -581,6 +581,9 @@ The full path to the `ditto` executable.
 
 The default behavior is to use `/usr/bin/ditto`.
 
+The SDK does not invoke `ditto` when it copies embedded frameworks, plugins,
+or XPC services that need architecture thinning.
+
 ## DynamicRegistrationSupported
 
 Controls whether the dynamic registrar is available at runtime (as reported by
@@ -1918,6 +1921,16 @@ However, the either of the following works:
 ```
 
 Note: this property will always be `false` on macOS and Mac Catalyst.
+
+## SkipLibraryThinning
+
+A boolean property that specifies whether architectures the app isn't built
+for are kept in frameworks, plugins and XPC services when they're copied into
+the app bundle.
+
+When the app's target architectures are known, the default (`false`) removes
+extra slices from binaries that contain a matching slice. Set it to `true` to
+keep the original architectures.
 
 ## StripFrameworkHeaders
 

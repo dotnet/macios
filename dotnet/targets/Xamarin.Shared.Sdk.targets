@@ -1152,8 +1152,10 @@
 	<Target Name="_CreateStampLocationForCopyDirectoriesToBundle">
 		<PropertyGroup>
 			<_CopyDirectoriesToBundleInputFile>$(DeviceSpecificIntermediateOutputPath)CopyDirectoriesToBundleInputs.cache</_CopyDirectoriesToBundleInputFile>
+			<_DittoTargetArchitectures Condition="'$(SkipLibraryThinning)' != 'true'">$(TargetArchitectures)</_DittoTargetArchitectures>
 		</PropertyGroup>
 		<ItemGroup>
+			<_CopyDirectoriesToBundleInput Include="DittoTargetArchitectures=$(_DittoTargetArchitectures)" />
 			<_CopyDirectoriesToBundleInput Include="StripFrameworkHeaders=$(StripFrameworkHeaders)" />
 			<_CopyDirectoriesToBundleInput
 				Include="@(_DirectoriesToPublish->'%(Identity)|%(NoSymbolStrip)|%(NoDSymUtil)')" />
@@ -1201,26 +1203,22 @@
 		Outputs="@(_DirectoriesToPublish -> '%(StampLocation)')"
 		>
 
-		<!-- Ask ditto to not copy architectures we don't care about. This can be overridden by passing 'SkipLibraryThinning=true' -->
-		<PropertyGroup Condition="'$(TargetArchitectures)' != '' And '$(SkipLibraryThinning)' != 'true'">
-			<_DittoArchitectures>--arch $([System.String]::Join('--arch ',$(TargetArchitectures.ToLowerInvariant().Split(','))))</_DittoArchitectures>
-		</PropertyGroup>
-
 		<!-- We specifically do *not* use the publishing logic in .NET to (ResolvedFileToPublish) copy whole directories to the app bundle, because symlinks aren't handled correctly.
 			 In particular, MSBuild can't handle symlinks to directories: https://github.com/dotnet/msbuild/issues/6821.
 			 So we have a custom item group (_DirectoriesToPublish), which we copy ourselves.
+			 We also thin binaries as we copy them, since ditto can silently leave extra slices in universal binaries (FB26010812).
 		-->
 		<Ditto
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
-			AdditionalArguments="$(_DittoArchitectures)"
 			CopyFromWindows="true"
+			CreateOutputFiles="false"
+			Destination="%(_DirectoriesToPublish.TargetDirectory)"
 			DittoPath="$(DittoPath)"
 			Source="%(_DirectoriesToPublish.SourceDirectory)"
-			Destination="%(_DirectoriesToPublish.TargetDirectory)"
-			TouchDestinationFiles="true"
 			StampFile="%(_DirectoriesToPublish.StampLocation)"
-			CreateOutputFiles="false"
+			TargetArchitectures="$(_DittoTargetArchitectures)"
+			TouchDestinationFiles="true"
 		/>
 	</Target>
 

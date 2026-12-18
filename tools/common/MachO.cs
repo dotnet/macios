@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading;
 using Xamarin.Bundler;
 
 #nullable enable
@@ -59,6 +60,8 @@ namespace Xamarin {
 		/* definitions from: /usr/include/mach-o/fat.h */
 		internal const uint FAT_MAGIC = 0xcafebabe;
 		internal const uint FAT_CIGAM = 0xbebafeca; /* NXSwapLong(FAT_MAGIC) */
+		internal const uint FAT_MAGIC_64 = 0xcafebabf;
+		internal const uint FAT_CIGAM_64 = 0xbfbafeca;
 
 		internal const uint MH_OBJECT = 0x1; /* relocatable object file */
 		internal const uint MH_EXECUTE = 0x2;
@@ -213,7 +216,8 @@ namespace Xamarin {
 				return mf;
 			case FAT_MAGIC: // little-endian fat binary
 			case FAT_CIGAM: // big-endian fat binary
-				{
+			case FAT_MAGIC_64:
+			case FAT_CIGAM_64: {
 				var f = new FatFile (filename);
 				f.Read (reader);
 				return f;
@@ -277,28 +281,15 @@ namespace Xamarin {
 
 			using (var fs = File.OpenRead (file)) {
 				using (var reader = new BinaryReader (fs)) {
-					int magic = reader.ReadInt32 ();
-					int architectures;
-					switch ((uint) magic) {
-					case 0xCAFEBABE: // little-endian fat binary
-						architectures = reader.ReadInt32 ();
-						for (int i = 0; i < architectures; i++) {
-							result.Add (GetArch (reader.ReadInt32 (), reader.ReadInt32 ()));
-							// skip to next entry
-							reader.ReadInt32 (); // offset
-							reader.ReadInt32 (); // size
-							reader.ReadInt32 (); // align
-						}
-						break;
-					case 0xBEBAFECA:
-						architectures = System.Net.IPAddress.NetworkToHostOrder (reader.ReadInt32 ());
-						for (int i = 0; i < architectures; i++) {
-							result.Add (GetArch (System.Net.IPAddress.NetworkToHostOrder (reader.ReadInt32 ()), System.Net.IPAddress.NetworkToHostOrder (reader.ReadInt32 ())));
-							// skip to next entry
-							reader.ReadInt32 (); // offset
-							reader.ReadInt32 (); // size
-							reader.ReadInt32 (); // align
-						}
+					uint magic = reader.ReadUInt32 ();
+					switch (magic) {
+					case FAT_MAGIC:
+					case FAT_CIGAM:
+					case FAT_MAGIC_64:
+					case FAT_CIGAM_64:
+						fs.Position = 0;
+						foreach (var entry in new FatFile (file).ReadHeaders (reader))
+							result.Add (GetArch (entry.cputype, entry.cpusubtype));
 						break;
 					case 0xFEEDFACE: // little-endian mach-o header
 					case 0xFEEDFACF: // little-endian 64-big mach-o header
@@ -316,6 +307,58 @@ namespace Xamarin {
 			}
 
 			return result;
+		}
+
+		// Copy only the requested slices when there is a proper subset to keep.
+		public static bool TryCopyArchitectures (string source, string destination, Abi architectures, CancellationToken cancellationToken, out Abi removed, out Abi kept)
+		{
+			removed = kept = Abi.None;
+			using var input = File.OpenRead (source);
+			if (input.Length < 4)
+				return false;
+
+			using var reader = new BinaryReader (input);
+			var magic = reader.ReadUInt32 ();
+			if (!IsFatMachO (magic, reader))
+				return false;
+
+			input.Position = 0;
+			var fat = new FatFile (source);
+			var entries = fat.ReadHeaders (reader);
+			var selected = new List<FatEntry> ();
+			foreach (var entry in entries) {
+				var arch = GetArch (entry.cputype, entry.cpusubtype);
+				if ((architectures & arch) != 0) {
+					selected.Add (entry);
+					kept |= arch;
+				} else {
+					removed |= arch;
+				}
+			}
+
+			if (selected.Count == 0 || selected.Count == entries.Count)
+				return false;
+
+			using var output = new FileStream (destination, FileMode.CreateNew, FileAccess.Write);
+			using var writer = new BinaryWriter (output);
+			var buffer = new byte [81920];
+			if (selected.Count == 1) {
+				selected [0].CopySlice (input, output, buffer, cancellationToken);
+				return true;
+			}
+
+			writer.Write (fat.magic);
+			writer.Write (fat.IsBigEndian ? ToBigEndian (selected.Count) : selected.Count);
+			var offsets = new long [selected.Count];
+			var end = 8L + selected.Count * fat.EntrySize;
+			for (var i = 0; i < selected.Count; i++)
+				end = selected [i].WriteHeader (writer, end, out offsets [i]);
+
+			for (var i = 0; i < selected.Count; i++) {
+				output.Position = offsets [i];
+				selected [i].CopySlice (input, output, buffer, cancellationToken);
+			}
+			return true;
 		}
 
 		public static List<Architectures> GetArchitectures (ICollection<Abi> abi)
@@ -344,7 +387,8 @@ namespace Xamarin {
 					return Abi.None;
 				}
 			case 12 | 0x01000000:
-				switch (cpusubtype) {
+				const int cpuSubtypeMask = unchecked((int) 0xff000000); // CPU_SUBTYPE_MASK
+				switch (cpusubtype & ~cpuSubtypeMask) {
 				case 2:
 					return Abi.ARM64e;
 				case 0:
@@ -435,28 +479,31 @@ namespace Xamarin {
 
 		public static bool IsMachOFile (string filename)
 		{
-			using (var fs = File.OpenRead (filename)) {
-				if (fs.Length < 4)
-					return false;
-				using (var reader = new BinaryReader (fs)) {
-					var magic = reader.ReadUInt32 ();
-					switch (magic) {
-					case MH_MAGIC:
-					case MH_MAGIC_64:
-						return true;
-					case FAT_MAGIC: // little-endian fat binary
-					case FAT_CIGAM: // big-endian fat binary
-						if (fs.Length < 8)
-							return true;
-						var architectures = reader.ReadUInt32 ();
-						if (magic == FAT_CIGAM)
-							architectures = ToBigEndian (architectures);
-						// Like file(1), distinguish Java class versions from fat architecture counts.
-						return architectures <= 30;
-					default:
-						return false;
-					}
-				}
+			using var fs = File.OpenRead (filename);
+			if (fs.Length < 4)
+				return false;
+			using var reader = new BinaryReader (fs);
+			var magic = reader.ReadUInt32 ();
+			return magic == MH_MAGIC || magic == MH_MAGIC_64 || IsFatMachO (magic, reader);
+		}
+
+		static bool IsFatMachO (uint magic, BinaryReader reader)
+		{
+			switch (magic) {
+			case FAT_MAGIC_64:
+			case FAT_CIGAM_64:
+				return true;
+			case FAT_MAGIC:
+			case FAT_CIGAM:
+				if (reader.BaseStream.Length < 8)
+					return true;
+				var architectures = reader.ReadUInt32 ();
+				if (magic == FAT_CIGAM)
+					architectures = FromBigEndian (architectures);
+				// Like file(1), distinguish Java class versions from fat architecture counts.
+				return architectures <= 30;
+			default:
+				return false;
 			}
 		}
 	}
@@ -1002,49 +1049,39 @@ namespace Xamarin {
 		public readonly string Filename;
 
 		public uint magic;
-		uint _nfat_arch;
 
 		public FatFile (string filename)
 		{
 			Filename = filename;
 		}
 
-		public uint nfat_arch {
-			get { return is_big_endian ? MachO.ToBigEndian (_nfat_arch) : _nfat_arch; }
-			set { _nfat_arch = is_big_endian ? MachO.FromBigEndian (value) : value; }
-		}
-
 		public List<FatEntry>? entries;
 
-		internal bool is_big_endian {
-			get { return magic == MachO.FAT_CIGAM; }
-		}
+		internal bool IsBigEndian => magic == MachO.FAT_CIGAM || magic == MachO.FAT_CIGAM_64;
+		internal bool Has64BitOffsets => magic == MachO.FAT_MAGIC_64 || magic == MachO.FAT_CIGAM_64;
+		internal int EntrySize => Has64BitOffsets ? 32 : 20;
 
-		internal void WriteHeader (BinaryWriter writer)
+		internal List<FatEntry> ReadHeaders (BinaryReader reader)
 		{
-			writer.Write (magic);
-			writer.Write (_nfat_arch);
-		}
+			magic = reader.ReadUInt32 ();
+			var count = reader.ReadInt32 ();
+			if (IsBigEndian)
+				count = MachO.FromBigEndian (count);
+			if (count < 0 || count > (reader.BaseStream.Length - reader.BaseStream.Position) / EntrySize)
+				throw new InvalidDataException ();
 
-		internal void WriteHeaders (BinaryWriter writer)
-		{
-			WriteHeader (writer);
-			for (int i = 0; i < entries!.Count; i++) {
-				entries [i].WriteHeader (writer);
+			var headers = new List<FatEntry> ();
+			for (int i = 0; i < count; i++) {
+				var entry = new FatEntry ();
+				entry.Read (this, reader);
+				headers.Add (entry);
 			}
+			return headers;
 		}
 
 		internal void Read (BinaryReader reader)
 		{
-			magic = reader.ReadUInt32 ();
-			_nfat_arch = reader.ReadUInt32 ();
-
-			entries = new List<FatEntry> ((int) nfat_arch);
-			for (int i = 0; i < (int) nfat_arch; i++) {
-				var entry = new FatEntry ();
-				entry.Read (this, reader);
-				entries.Add (entry);
-			}
+			entries = ReadHeaders (reader);
 			foreach (var entry in entries)
 				entry.ReadEntry (reader);
 		}
@@ -1054,9 +1091,10 @@ namespace Xamarin {
 		FatFile? parent;
 		public int cputype;
 		public int cpusubtype;
-		public uint offset;
-		public uint size;
-		public uint align;
+		long offset;
+		long size;
+		int align;
+		int reserved;
 
 		public MachOFile? entry;
 		public StaticLibrary? static_library;
@@ -1065,60 +1103,76 @@ namespace Xamarin {
 		public bool IsStaticLibrary { get => static_library is not null; }
 		public FatFile Parent { get { return parent!; } }
 
-		internal void WriteHeader (BinaryWriter writer)
-		{
-			if (Parent.is_big_endian) {
-				writer.Write (MachO.ToBigEndian (cputype));
-				writer.Write (MachO.ToBigEndian (cpusubtype));
-				writer.Write (MachO.ToBigEndian (offset));
-				writer.Write (MachO.ToBigEndian (size));
-				writer.Write (MachO.ToBigEndian (align));
-			} else {
-				writer.Write (cputype);
-				writer.Write (cpusubtype);
-				writer.Write (offset);
-				writer.Write (size);
-				writer.Write (align);
-			}
-		}
-
-		internal void Write (BinaryWriter writer, BinaryReader reader, uint reader_offset)
-		{
-			writer.BaseStream.Position = offset;
-			// write data
-			WriteFile (writer, reader, reader_offset);
-		}
-
-		internal void WriteFile (BinaryWriter writer, BinaryReader reader, uint reader_offset)
-		{
-			// write data
-			var ofs = writer.BaseStream.Position;
-			reader.BaseStream.Position = reader_offset;
-			var buffer = new byte [1 << (int) align];
-			var left = (int) size;
-			while (left > 0) {
-				var read = reader.Read (buffer, 0, Math.Min (buffer.Length, left));
-				writer.Write (buffer, 0, read);
-				left -= read;
-			}
-			writer.BaseStream.Position = ofs; // restore to the post-header location.
-		}
-
 		internal void Read (FatFile parent, BinaryReader reader)
 		{
 			this.parent = parent;
 			cputype = reader.ReadInt32 ();
 			cpusubtype = reader.ReadInt32 ();
-			offset = reader.ReadUInt32 ();
-			size = reader.ReadUInt32 ();
-			align = reader.ReadUInt32 ();
+			if (parent.Has64BitOffsets) {
+				offset = reader.ReadInt64 ();
+				size = reader.ReadInt64 ();
+				align = reader.ReadInt32 ();
+				reserved = reader.ReadInt32 ();
+				if (parent.IsBigEndian) {
+					offset = IPAddress.NetworkToHostOrder (offset);
+					size = IPAddress.NetworkToHostOrder (size);
+					reserved = MachO.FromBigEndian (reserved);
+				}
+			} else {
+				var offset32 = reader.ReadUInt32 ();
+				var size32 = reader.ReadUInt32 ();
+				align = reader.ReadInt32 ();
+				offset = parent.IsBigEndian ? MachO.FromBigEndian (offset32) : offset32;
+				size = parent.IsBigEndian ? MachO.FromBigEndian (size32) : size32;
+			}
 
-			if (parent.is_big_endian) {
+			if (parent.IsBigEndian) {
 				cputype = MachO.FromBigEndian (cputype);
 				cpusubtype = MachO.FromBigEndian (cpusubtype);
-				offset = MachO.FromBigEndian (offset);
-				size = MachO.FromBigEndian (size);
 				align = MachO.FromBigEndian (align);
+			}
+		}
+
+		internal long WriteHeader (BinaryWriter writer, long end, out long outputOffset)
+		{
+			if (align < 0 || align >= 63)
+				throw new InvalidDataException ();
+
+			var alignment = 1L << align;
+			outputOffset = checked(end + alignment - 1) & -alignment;
+			var bigEndian = Parent.IsBigEndian;
+			void WriteInt (int value) => writer.Write (bigEndian ? MachO.ToBigEndian (value) : value);
+			void WriteLong (long value) => writer.Write (bigEndian ? IPAddress.HostToNetworkOrder (value) : value);
+
+			WriteInt (cputype);
+			WriteInt (cpusubtype);
+			if (Parent.Has64BitOffsets) {
+				WriteLong (outputOffset);
+				WriteLong (size);
+			} else {
+				WriteInt (unchecked((int) checked((uint) outputOffset)));
+				WriteInt (unchecked((int) checked((uint) size)));
+			}
+			WriteInt (align);
+			if (Parent.Has64BitOffsets)
+				WriteInt (reserved);
+			return checked(outputOffset + size);
+		}
+
+		internal void CopySlice (Stream input, Stream output, byte [] buffer, CancellationToken cancellationToken)
+		{
+			if (offset < 0 || size <= 0 || offset > input.Length - size)
+				throw new InvalidDataException ();
+
+			input.Position = offset;
+			var remaining = size;
+			while (remaining > 0) {
+				cancellationToken.ThrowIfCancellationRequested ();
+				var count = input.Read (buffer, 0, (int) Math.Min (remaining, buffer.Length));
+				if (count == 0)
+					throw new EndOfStreamException ();
+				output.Write (buffer, 0, count);
+				remaining -= count;
 			}
 		}
 

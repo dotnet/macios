@@ -618,6 +618,40 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void ThinEmbeddedFrameworks (ApplePlatform platform, string runtimeIdentifier)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("BundleStructure", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			Clean (projectPath);
+
+			// The macOS slice of this xcframework contains both x86_64 and arm64.
+			var framework = Path.Combine (appPath, GetFrameworksRelativePath (platform), "FrameworkTest5.framework", "FrameworkTest5");
+			var unthinnedArchitectures = new [] { Abi.ARM64, Abi.x86_64 };
+			var thinnedArchitectures = Configuration.GetArchitectures (runtimeIdentifier).Select (v => Enum.Parse<Abi> (v, true));
+			List<Abi> ReadArchitectures () => MachO.GetArchitectures (ConsoleLog.Instance, framework);
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["SkipLibraryThinning"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Initial build without thinning");
+
+			properties.Remove ("SkipLibraryThinning");
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
+
+			var timestamp = File.GetLastWriteTimeUtc (framework);
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (File.GetLastWriteTimeUtc (framework), Is.EqualTo (timestamp), "Unchanged rebuild did not rewrite the framework");
+
+			properties ["SkipLibraryThinning"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (ReadArchitectures (), Is.EquivalentTo (unthinnedArchitectures), "Thinning disabled again");
+		}
+
+		[Test]
 		// Debug
 		[TestCase (ApplePlatform.iOS, "ios-arm64", CodeSignature.All, "Debug")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", CodeSignature.All, "Debug")]

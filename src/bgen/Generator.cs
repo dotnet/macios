@@ -5510,7 +5510,7 @@ public partial class Generator : IMemberGatherer {
 				print ($"///   <para>The extension methods for <see cref=\"I{TypeName}\" /> interface allow developers to treat instances of the interface as having all the optional methods of the original {protocol_name} protocol. Since the interface only contains the required members, these extension methods allow developers to call the optional members of the protocol.</para>");
 				print ($"/// </remarks>");
 			}
-			PrintAttributes (type, preserve: true, advice: true);
+			PrintAttributes (type, platform: true, preserve: true, advice: true);
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);
 			indent++;
 			foreach (var mi in extensionMethods)

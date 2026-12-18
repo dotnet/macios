@@ -3,10 +3,10 @@ using System.ComponentModel;
 
 namespace HomeKit {
 
-	/// <summary>Enumerates possible failures in Home Kit operations.</summary>
+	/// <summary>Error codes returned by HomeKit operations.</summary>
 	[Native ("HMErrorCode")]
 	public enum HMError : long {
-		/// <summary>An unexpected error occurred..</summary>
+		/// <summary>An unexpected error occurred.</summary>
 		UnexpectedError = -1,
 		/// <summary>The container already has the object and another cannot be added.</summary>
 		AlreadyExists = 1,
@@ -122,7 +122,7 @@ namespace HomeKit {
 		InvalidMessageSize = 56,
 		/// <summary>A failure occurred while attempting to discover an accessory.</summary>
 		AccessoryDiscoveryFailed = 57,
-		/// <summary>The was a client request error.</summary>
+		/// <summary>An error occurred while processing the client's request.</summary>
 		ClientRequestError = 58,
 		/// <summary>The accessory response indicated an error.</summary>
 		AccessoryResponseError = 59,
@@ -159,6 +159,7 @@ namespace HomeKit {
 		/// <summary>The user or application is not signed in to iCloud.</summary>
 		NotSignedIntoICloud = 75,
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="NotSignedIntoICloud" />.</summary>
 		[Obsolete ("Use 'NotSignedIntoICloud' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		NotSignedIntoiCloud = NotSignedIntoICloud,
@@ -203,23 +204,35 @@ namespace HomeKit {
 		IncompatibleHomeHub = 92, // HMErrorCodeNoCompatibleHomeHub introduced and deprecated on iOS 11. HMErrorCodeIncompatibleHomeHub = HMErrorCodeNoCompatibleHomeHub.
 		/// <summary>The accessory could not be added because it was not compatible with HomeKit.</summary>
 		IncompatibleAccessory = 93,
+		/// <summary>An object with a similar name already exists.</summary>
 		ObjectWithSimilarNameExists = 95,
+		/// <summary>The accessory's ownership could not be established.</summary>
 		OwnershipFailure = 96,
+		/// <summary>The home already has the maximum number of accessories of this type.</summary>
 		MaximumAccessoriesOfTypeInHome = 97,
+		/// <summary>HomeKit could not generate Wi-Fi credentials.</summary>
 		WiFiCredentialGenerationFailed = 98,
 		// iOS 14
+		/// <summary>The operation does not support enterprise networks.</summary>
 		EnterpriseNetworkNotSupported = 99,
+		/// <summary>The operation timed out while waiting for the accessory.</summary>
 		TimedOutWaitingForAccessory = 100,
+		/// <summary>Communication with the accessory failed.</summary>
 		AccessoryCommunicationFailure = 101,
+		/// <summary>The accessory could not join the network.</summary>
 		FailedToJoinNetwork = 102,
 		// iOS 15
+		/// <summary>The accessory is suspended.</summary>
 		AccessoryIsSuspended = 103,
 		// iOS 17.4
+		/// <summary>Part of the communication failed.</summary>
 		PartialCommunicationFailure = 104,
 		// iOS 18.4
+		/// <summary>The home must be upgraded before the operation can proceed.</summary>
 		HomeUpgradeRequired = 105,
 #if !XAMCORE_5_0
 		// iOS 26.1 - Apple removed this enum value from native headers in Xcode 26.4
+		/// <summary>The operation exceeded a quota.</summary>
 		QuotaExceeded = 106,
 #endif
 	}

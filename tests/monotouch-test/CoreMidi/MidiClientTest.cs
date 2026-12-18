@@ -26,7 +26,7 @@ namespace MonoTouchFixtures.CoreMidi {
 			Assert.That (ep, Is.Not.Null, "EndPoint");
 
 			var mevent = new byte [] { 0x90, 0x40, 0x70 };
-			using var client = new MidiClient ($"outputclient-{Process.GetCurrentProcess ().Id}");
+			using var client = MidiTestHelpers.CreateClient ($"outputclient-{Process.GetCurrentProcess ().Id}");
 			using var port = client.CreateOutputPort ($"outputport-{Process.GetCurrentProcess ().Id}");
 			unsafe {
 				fixed (byte* meventPtr = mevent) {

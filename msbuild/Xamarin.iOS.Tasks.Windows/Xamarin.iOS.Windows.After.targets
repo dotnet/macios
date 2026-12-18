@@ -30,9 +30,10 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<LocalOutputReportFileName>OutputAssembliesReport.txt</LocalOutputReportFileName>
 	</PropertyGroup>
 
-	<!-- AfterClean belongs to Microsoft.Common.CurrentVersion.targets and it's the last target of the $(CleanDependsOn) -->
-	<!-- so it will run after the Clean completes but before the _SayGoodBye targets, so we ensure to run the remote clean between those two -->
-	<Target Name="_CleanMacBuild" Condition="'$(IsRemoteBuild)' == 'true'" AfterTargets="AfterClean">
+	<!-- Run for each selected RID, including internal cleans that do not call AfterClean. -->
+	<Target Name="_CleanMacBuild"
+		Condition="'$(IsRemoteBuild)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
+		AfterTargets="_CleanAppleBuild">
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
 	</Target>
 

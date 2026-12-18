@@ -299,6 +299,57 @@
 		</CreateAppBundleDependsOn>
 	</PropertyGroup>
 
+	<!-- Keep late native outputs out of IncrementalClean's managed output list. Native targets
+	     may skip work without returning every output, and signing must be the last bundle change. -->
+	<PropertyGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
+		<_BuildAppleApplicationDependsOn>$(BuildDependsOn)</_BuildAppleApplicationDependsOn>
+		<BuildDependsOn>_BuildAppleApplication</BuildDependsOn>
+	</PropertyGroup>
+
+	<Target Name="_BuildAppleApplication" DependsOnTargets="$(_BuildAppleApplicationDependsOn)">
+		<CallTarget Targets="_RecordAppleFileWrites" />
+		<OnError ExecuteTargets="_RecordAppleFileWrites" />
+	</Target>
+
+	<Target Name="_RecordProjectAssetsCacheFile" AfterTargets="ResolvePackageAssets">
+		<ItemGroup>
+			<FileWrites Include="$(ProjectAssetsCacheFile)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_RecordPublishCleanFile" AfterTargets="_IncrementalCleanPublishDirectory">
+		<ItemGroup>
+			<FileWrites Include="$(IntermediateOutputPath)$(_PublishCleanFile)" Condition="'$(_PublishCleanFile)' != ''" />
+		</ItemGroup>
+	</Target>
+
+	<PropertyGroup>
+		<CoreCleanDependsOn>
+			_CleanRidSpecificBuilds;
+			$(CoreCleanDependsOn);
+		</CoreCleanDependsOn>
+	</PropertyGroup>
+
+	<Target Name="_CleanRidSpecificBuilds"
+		Condition="'$(_CanOutputAppBundle)' == 'true' And '$(_CleaningRidSpecificBuild)' != 'true' And '$(RuntimeIdentifiers)' != ''">
+		<ItemGroup>
+			<_RuntimeIdentifiersToClean Include="$(RuntimeIdentifiers)" />
+		</ItemGroup>
+		<MSBuild
+			Projects="$(MSBuildProjectFullPath)"
+			Properties="
+				BuildSessionId=$(BuildSessionId);
+				BuildAppName=$(BuildAppName);
+				RuntimeIdentifier=%(_RuntimeIdentifiersToClean.Identity);
+				RuntimeIdentifiers=;
+				AppendRuntimeIdentifierToOutputPath=true;
+				BuildProjectReferences=false;
+				_CleaningRidSpecificBuild=true;
+			"
+			Targets="_CleanAppleBuild"
+		/>
+	</Target>
+
 	<!-- Used to extend the build process, .csproj files can declare <MaciOSPrepareForBuildDependsOn>SomeTarget</MaciOSPrepareForBuildDependsOn> to run a target at the beginning of the build -->
 	<Target Name="MaciOSPrepareForBuild"
 			DependsOnTargets="$(MaciOSPrepareForBuildDependsOn)" >
@@ -409,6 +460,7 @@
 			<_RidSpecificSymbolsListPath Include="@(_RuntimeIdentifiersAsItems -> '%(RidSpecificSymbolsListPath)')" />
 			<!-- Create an item group with all the rid-specific user frameworks without debug symbols -->
 			<_RidSpecificUserFrameworksWithoutDebugSymbolsPath Include="@(_RuntimeIdentifiersAsItems -> '%(RidSpecificUserFrameworksWithoutDebugSymbolsPath)')" />
+			<FileWrites Include="@(_RidSpecificCodesignItemsPath);@(_RidSpecificSymbolsListPath);@(_RidSpecificUserFrameworksWithoutDebugSymbolsPath)" />
 		</ItemGroup>
 
 		<!-- Show an error if we're mixing simulator + device RIDs in a single build -->
@@ -463,7 +515,7 @@
 			<_AssemblyPublishDirectories>
 				<SpecificSubDirectory>.xamarin/%(RuntimeIdentifier)</SpecificSubDirectory>
 			</_AssemblyPublishDirectories>
-			<_AssemblyPublishInputs Include="@(_AssemblyPublishDirectories -> '%(Identity)/**')" />
+			<_AssemblyPublishInputs Include="%(_AssemblyPublishDirectories.Identity)/**" />
 		</ItemGroup>
 
 		<!-- We need to these files, so that they don't confuse incremental builds. They're only meant to convey information from an outer universal build to inner rid-specific builds, not between different outer builds. -->
@@ -1007,6 +1059,9 @@
 			File="$(_CustomLinkerOptionsFile)"
 			Lines="$(_CustomLinkerOptions)"
 			Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_CustomLinkerOptionsFile)" />
+		</ItemGroup>
 	</Target>
 
 	<!--
@@ -1181,6 +1236,7 @@
 
 			<!-- Also collect Info.plist files from framework directories as additional inputs for the copy target -->
 			<_DirectoriesToPublishInfoPlist Include="@(_DirectoriesToPublish->'%(SourceDirectory)/Info.plist')" Condition="Exists('%(_DirectoriesToPublish.SourceDirectory)/Info.plist')" />
+			<FileWrites Include="@(_DirectoriesToPublish -> '%(StampLocation)')" />
 		</ItemGroup>
 
 		<Delete
@@ -1296,6 +1352,10 @@
 			<_TrimmerRootDescriptorFromCustomLinkerSteps Include="@(_AllLinkerItems)" Condition="'%(_AllLinkerItems.SourceFile)' == 'TrimmerRootDescriptor.items'" />
 
 			<TrimmerRootDescriptor Include="@(_TrimmerRootDescriptorFromCustomLinkerSteps)" />
+			<FileWrites Include="$(_LinkerItemsDirectory)/**/*" Condition="'$(_LinkerItemsDirectory)' != ''" />
+			<FileWrites Include="$(_LinkerCacheDirectory)/**/*" Condition="'$(_LinkerCacheDirectory)' != ''" />
+			<FileWrites Include="$(IntermediateLinkDir)**/*" Condition="'$(IntermediateLinkDir)' != ''" />
+			<FileWrites Include="$(_LinkSemaphore);$(_TrimmerFeatureSettingsStamp)" />
 		</ItemGroup>
 
 		<ItemGroup Condition="'$(Registrar)' == 'trimmable-static'">
@@ -1359,6 +1419,7 @@
 
 		<ItemGroup>
 			<FileWrites Include="@(_RestoredPostProcessedAssemblies)" />
+			<FileWrites Include="%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PostprocessedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPostProcessorMSBuildOutputFile)" Condition="Exists('$(_AssemblyPostProcessorMSBuildOutputFile)')" />
 		</ItemGroup>
@@ -1785,6 +1846,7 @@
 		<ItemGroup>
 			<FileWrites Include="$(_ILTrimSurvivingNativeSymbolsFile)" />
 			<FileWrites Include="$(_ILTrimSurvivingClassesFile)" />
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)posttrim-info/cache/**/*" />
 		</ItemGroup>
 	</Target>
 
@@ -2039,6 +2101,7 @@
 		<WriteLinesToFile File="$(_MtouchSymbolsList)" Lines="@(_ProcessedReferenceNativeSymbol)" Overwrite="true" />
 
 		<ItemGroup>
+			<FileWrites Include="@(_LinkNativeExecutableOutputs)" />
 			<_AllLinkerFlags Include="@(_AssemblyLinkerFlags);@(_MainLinkerFlags);@(_CustomLinkFlags)" />
 			<_AllLinkerFlags Condition="'$(_ExportSymbolsExplicitly)' != 'true'" Include="@(_ProcessedReferenceNativeSymbol->'-u%(Identity)')" />
 
@@ -2155,6 +2218,9 @@
 			MaxDegreeOfParallelism="$(InstallNameToolMaxDegreeOfParallelism)"
 			SdkDevPath="$(_SdkDevPath)"
 		/>
+		<ItemGroup>
+			<FileWrites Include="@(_DynamicLibraryToReidentify -> '%(ReidentifiedPath)')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_UpdateWithReidentifiedDynamicLibraries">
@@ -2213,6 +2279,9 @@
 			File="$(_MtouchSymbolsList)"
 			Lines="@(_AllExecutableSymbols->DistinctWithCase())"
 			Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_MtouchSymbolsList)" />
+		</ItemGroup>
 	</Target>
 
 	<!-- When we're building a universal app, we need to collect the list of user frameworks we need to run dsymutil on -->

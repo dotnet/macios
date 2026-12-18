@@ -285,7 +285,7 @@ namespace Xharness {
 
 				MainLog.WriteLine ("*** Executing {0}/{1} in the simulator ***", AppInformation.AppName, runMode);
 
-				if (EnsureCleanSimulatorState) {
+				if (EnsureCleanSimulatorState && !SimulatorServiceRecovery.IsHostGpuHung) {
 					foreach (var sim in simulators) {
 						using var tcclog = Logs.Create ($"prepare-simulator-{Harness.Helpers.Timestamp}.log", "Simulator preparation");
 						var rv = await sim.PrepareSimulator (tcclog, AppInformation.BundleIdentifier);

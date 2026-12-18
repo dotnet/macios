@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.DotNet.XHarness.Common.CLI;
 using Microsoft.DotNet.XHarness.Common.Execution;
@@ -21,7 +22,9 @@ namespace Xharness {
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
 		// The GPU driver hang affects the whole machine, so remember it for the rest of this process.
-		static volatile bool hostGpuHung;
+		static int hostGpuHung;
+
+		public static bool IsHostGpuHung => Volatile.Read (ref hostGpuHung) != 0;
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
@@ -95,7 +98,10 @@ namespace Xharness {
 
 		public async Task<bool> TryRestartServiceAsync ()
 		{
-			ThrowIfHostGpuHung ();
+			if (IsHostGpuHung) {
+				log.WriteLine ("Not restarting CoreSimulatorService, because it's stuck in the GPU driver. See https://github.com/dotnet/macios/issues/27952.");
+				return false;
+			}
 			if (!canRestartService) {
 				log.WriteLine ("Automatic restart of CoreSimulatorService is only enabled on CI.");
 				return false;
@@ -267,10 +273,8 @@ namespace Xharness {
 		{
 			var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
 			await ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
-			if (!hostGpuHung && IsHostGpuHang (path)) {
-				hostGpuHung = true;
+			if (!IsHostGpuHung && IsHostGpuHang (path) && Interlocked.Exchange (ref hostGpuHung, 1) == 0)
 				log.WriteLine ($"{command} is stuck in the GPU driver (see {path}). Restarting CoreSimulatorService doesn't help, so the remaining simulator tasks in this run will fail immediately. See https://github.com/dotnet/macios/issues/27952.");
-			}
 		}
 
 		bool IsHostGpuHang (string path)
@@ -290,7 +294,7 @@ namespace Xharness {
 
 		static void ThrowIfHostGpuHung ()
 		{
-			if (hostGpuHung)
+			if (IsHostGpuHung)
 				throw new HostGpuHangException ();
 		}
 

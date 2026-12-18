@@ -70,6 +70,9 @@ This usually indicates a bug in the binding generator; please file a new issue o
 
 ### <a name='BI1002'/>BI1002: Unknown kind \* in method '\*'
 
+Readonly (`in`) parameters are supported for value types only. Use a by-value or
+`ref` parameter for strings, objects, and arrays.
+
 ### <a name='BI1003'/>BI1003: The delegate method \*.\* needs to take at least one parameter
 
 ### <a name='BI1004'/>BI1004: The delegate method \*.\* is missing the [EventArgs] attribute (has \* parameters)
@@ -148,7 +151,7 @@ This error is no longer shown.
 
 ### <a name='BI1039'/>BI1039: The selector \* on type \* is found multiple times with different argument length \* : \*.
 
-### <a name='BI1040'/>BI1040: The selector \* on type \* is found multiple times with different argument out states on argument \*.
+### <a name='BI1040'/>BI1040: The selector \* on type \* is found multiple times with different reference modifiers on argument \*.
 
 ### <a name='BI1041'/>BI1041: The selector \* on type \* is found multiple times with different argument types on argument \* - \* : \*.
 

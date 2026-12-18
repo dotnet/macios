@@ -1288,6 +1288,7 @@ namespace Xamarin.Linker {
 		// and returns the corresponding native type. The returned nativeType will (must) be a blittable type.
 		bool EmitConversion (MethodDefinition method, ILProcessor il, TypeReference type, bool toManaged, int parameter, [NotNullWhen (true)] out TypeReference? nativeType, List<Instruction> postProcessing, bool isOutParameter = false, int nativeParameterIndex = -1)
 		{
+			type = StaticRegistrar.GetUnmodifiedType (type);
 			nativeType = null;
 
 			if (!(parameter == -1 && !method.IsStatic && method.DeclaringType == type)) {
@@ -1350,7 +1351,7 @@ namespace Xamarin.Linker {
 
 			if (type is ByReferenceType brt) {
 				if (toManaged) {
-					var elementType = brt.ElementType!;
+					var elementType = StaticRegistrar.GetUnmodifiedType (brt.ElementType!);
 					if (elementType is GenericParameter gp) {
 						if (!StaticRegistrar.VerifyIsConstrainedToNSObject (gp, out var constrained)) {
 							AddException (ErrorHelper.CreateError (99, "Incorrectly constrained generic parameter. Method: {0}", GetMethodSignatureWithSourceCode (method)));

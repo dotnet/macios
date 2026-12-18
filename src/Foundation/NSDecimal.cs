@@ -72,7 +72,11 @@ namespace Foundation {
 		/// <param name="left">The first value to compare.</param>
 		/// <param name="right">The second value to compare.</param>
 		/// <returns>An <see cref="NSComparisonResult"/> indicating the ordering of the two values.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSComparisonResult Compare (in NSDecimal left, in NSDecimal right)
+#else
 		public unsafe static NSComparisonResult Compare (ref NSDecimal left, ref NSDecimal right)
+#endif
 		{
 			fixed (NSDecimal* leftPtr = &left, rightPtr = &right) {
 				return (NSComparisonResult) (long) NSDecimalCompare (leftPtr, rightPtr);
@@ -84,9 +88,13 @@ namespace Foundation {
 		/// <summary>Rounds an <see cref="NSDecimal"/> value to the specified number of decimal places using the specified rounding mode.</summary>
 		/// <param name="result">The rounded result.</param>
 		/// <param name="number">The number to round.</param>
-		/// <param name="scale">The number of decimal places to round to.</param>
+		/// <param name="scale">The number of decimal places to keep. Negative values round to tens, hundreds, and so on. For example, -2 rounds to a multiple of 100.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
+#if XAMCORE_5_0
+		public unsafe static void Round (out NSDecimal result, in NSDecimal number, nint scale, NSRoundingMode mode)
+#else
 		public unsafe static void Round (out NSDecimal result, ref NSDecimal number, nint scale, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, numberPtr = &number) {
@@ -119,7 +127,11 @@ namespace Foundation {
 		/// <param name="right">The second value to add.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError Add (out NSDecimal result, in NSDecimal left, in NSDecimal right, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError Add (out NSDecimal result, ref NSDecimal left, ref NSDecimal right, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, leftPtr = &left, rightPtr = &right) {
@@ -139,7 +151,11 @@ namespace Foundation {
 		/// <param name="right">The value to subtract.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError Subtract (out NSDecimal result, in NSDecimal left, in NSDecimal right, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError Subtract (out NSDecimal result, ref NSDecimal left, ref NSDecimal right, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, leftPtr = &left, rightPtr = &right) {
@@ -159,7 +175,11 @@ namespace Foundation {
 		/// <param name="right">The second value to multiply.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError Multiply (out NSDecimal result, in NSDecimal left, in NSDecimal right, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError Multiply (out NSDecimal result, ref NSDecimal left, ref NSDecimal right, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, leftPtr = &left, rightPtr = &right) {
@@ -179,7 +199,11 @@ namespace Foundation {
 		/// <param name="right">The divisor.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError Divide (out NSDecimal result, in NSDecimal left, in NSDecimal right, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError Divide (out NSDecimal result, ref NSDecimal left, ref NSDecimal right, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, leftPtr = &left, rightPtr = &right) {
@@ -199,7 +223,11 @@ namespace Foundation {
 		/// <param name="power">The exponent.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError Power (out NSDecimal result, in NSDecimal number, nint power, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError Power (out NSDecimal result, ref NSDecimal number, nint power, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, numberPtr = &number) {
@@ -219,7 +247,11 @@ namespace Foundation {
 		/// <param name="power10">The power of 10 to multiply by.</param>
 		/// <param name="mode">The <see cref="NSRoundingMode"/> to use.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+#if XAMCORE_5_0
+		public unsafe static NSCalculationError MultiplyByPowerOf10 (out NSDecimal result, in NSDecimal number, short power10, NSRoundingMode mode)
+#else
 		public unsafe static NSCalculationError MultiplyByPowerOf10 (out NSDecimal result, ref NSDecimal number, short power10, NSRoundingMode mode)
+#endif
 		{
 			result = default (NSDecimal);
 			fixed (NSDecimal* resultPtr = &result, numberPtr = &number) {
@@ -252,11 +284,16 @@ namespace Foundation {
 		/// <param name="left">The first value to add.</param>
 		/// <param name="right">The second value to add.</param>
 		/// <returns>The sum of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator + (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
 
+#if XAMCORE_5_0
+			Add (out result, in left, in right, NSRoundingMode.Plain);
+#else
 			Add (out result, ref left, ref right, NSRoundingMode.Plain);
+#endif
 			return result;
 		}
 
@@ -264,11 +301,16 @@ namespace Foundation {
 		/// <param name="left">The value to subtract from.</param>
 		/// <param name="right">The value to subtract.</param>
 		/// <returns>The difference between the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator - (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
 
+#if XAMCORE_5_0
+			Subtract (out result, in left, in right, NSRoundingMode.Plain);
+#else
 			Subtract (out result, ref left, ref right, NSRoundingMode.Plain);
+#endif
 			return result;
 		}
 
@@ -276,11 +318,16 @@ namespace Foundation {
 		/// <param name="left">The first value to multiply.</param>
 		/// <param name="right">The second value to multiply.</param>
 		/// <returns>The product of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator * (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
 
+#if XAMCORE_5_0
+			Multiply (out result, in left, in right, NSRoundingMode.Plain);
+#else
 			Multiply (out result, ref left, ref right, NSRoundingMode.Plain);
+#endif
 			return result;
 		}
 
@@ -288,11 +335,16 @@ namespace Foundation {
 		/// <param name="left">The dividend.</param>
 		/// <param name="right">The divisor.</param>
 		/// <returns>The quotient of the two values.</returns>
+		/// <remarks>Uses <see cref="NSRoundingMode.Plain"/> rounding and does not report calculation errors.</remarks>
 		public static NSDecimal operator / (NSDecimal left, NSDecimal right)
 		{
 			NSDecimal result;
 
+#if XAMCORE_5_0
+			Divide (out result, in left, in right, NSRoundingMode.Plain);
+#else
 			Divide (out result, ref left, ref right, NSRoundingMode.Plain);
+#endif
 			return result;
 		}
 
@@ -302,7 +354,11 @@ namespace Foundation {
 		/// <returns><see langword="true"/> if the values are equal; otherwise, <see langword="false"/>.</returns>
 		public static bool operator == (NSDecimal left, NSDecimal right)
 		{
+#if XAMCORE_5_0
+			return Compare (in left, in right) == NSComparisonResult.Same;
+#else
 			return Compare (ref left, ref right) == NSComparisonResult.Same;
+#endif
 		}
 
 		/// <summary>Determines whether two <see cref="NSDecimal"/> values are not equal.</summary>
@@ -311,7 +367,11 @@ namespace Foundation {
 		/// <returns><see langword="true"/> if the values are not equal; otherwise, <see langword="false"/>.</returns>
 		public static bool operator != (NSDecimal left, NSDecimal right)
 		{
+#if XAMCORE_5_0
+			return Compare (in left, in right) != NSComparisonResult.Same;
+#else
 			return Compare (ref left, ref right) != NSComparisonResult.Same;
+#endif
 		}
 
 		/// <summary>Implicitly converts an <see cref="int"/> to an <see cref="NSDecimal"/>.</summary>

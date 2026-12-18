@@ -302,7 +302,11 @@ namespace MediaToolbox {
 			lock (handles)
 				apt = handles [tap];
 			if (apt.callbacks.Prepare is not null)
+#if XAMCORE_5_0
+				apt.callbacks.Prepare (apt, (nint) maxFrames, in System.Runtime.CompilerServices.Unsafe.AsRef<AudioStreamBasicDescription> (processingFormat));
+#else
 				apt.callbacks.Prepare (apt, (nint) maxFrames, ref System.Runtime.CompilerServices.Unsafe.AsRef<AudioStreamBasicDescription> (processingFormat));
+#endif
 		}
 
 		[UnmanagedCallersOnly]
@@ -391,12 +395,16 @@ namespace MediaToolbox {
 	///     <summary>The delegate to be used as <see cref="MediaToolbox.MTAudioProcessingTapCallbacks" />'s <see cref="MediaToolbox.MTAudioProcessingTapCallbacks.Initialize" /> property.</summary>
 	///     <remarks>To be added.</remarks>
 	public unsafe delegate void MTAudioProcessingTapInitCallback (MTAudioProcessingTap tap, out void* tapStorage);
-	/// <param name="tap">To be added.</param>
-	///     <param name="maxFrames">To be added.</param>
-	///     <param name="processingFormat">To be added.</param>
-	///     <summary>The delegate to be used as <see cref="MediaToolbox.MTAudioProcessingTapCallbacks" />'s <see cref="MediaToolbox.MTAudioProcessingTapCallbacks.Prepare" /> property.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Prepares an audio processing tap for processing audio in the supplied format.</summary>
+	/// <param name="tap">The tap being prepared.</param>
+	/// <param name="maxFrames">The maximum number of audio frames passed to a single processing callback.</param>
+	/// <param name="processingFormat">The format of the audio the tap will process. Treat this value as read-only.</param>
+	/// <remarks>Assign this delegate to <see cref="MTAudioProcessingTapCallbacks.Prepare" /> to allocate resources before processing begins. Release those resources in <see cref="MTAudioProcessingTapCallbacks.Unprepare" />.</remarks>
+#if XAMCORE_5_0
+	public delegate void MTAudioProcessingTapPrepareCallback (MTAudioProcessingTap tap, nint maxFrames, in AudioStreamBasicDescription processingFormat);
+#else
 	public delegate void MTAudioProcessingTapPrepareCallback (MTAudioProcessingTap tap, nint maxFrames, ref AudioStreamBasicDescription processingFormat);
+#endif
 
 	/// <param name="tap">To be added.</param>
 	///     <param name="numberFrames">To be added.</param>

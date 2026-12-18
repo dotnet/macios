@@ -1631,11 +1631,25 @@ namespace AVFoundation {
 
 	[BaseType (typeof (NSObject))]
 	interface AVAudioFormat : NSSecureCoding {
+		/// <summary>Creates an audio format from a stream description.</summary>
+		/// <param name="description">The audio stream format. This value is not modified.</param>
+		/// <remarks>Formats with more than two channels require the overload that takes a channel layout.</remarks>
 		[Export ("initWithStreamDescription:")]
+#if XAMCORE_5_0
+		NativeHandle Constructor (in AudioStreamBasicDescription description);
+#else
 		NativeHandle Constructor (ref AudioStreamBasicDescription description);
+#endif
 
+		/// <summary>Creates an audio format from a stream description and an optional channel layout.</summary>
+		/// <param name="description">The audio stream format. This value is not modified.</param>
+		/// <param name="layout">The channel layout, or <see langword="null" /> for a one- or two-channel format.</param>
 		[Export ("initWithStreamDescription:channelLayout:")]
+#if XAMCORE_5_0
+		NativeHandle Constructor (in AudioStreamBasicDescription description, [NullAllowed] AVAudioChannelLayout layout);
+#else
 		NativeHandle Constructor (ref AudioStreamBasicDescription description, [NullAllowed] AVAudioChannelLayout layout);
+#endif
 
 		[Export ("initStandardFormatWithSampleRate:channels:")]
 		NativeHandle Constructor (double sampleRate, uint /* AVAudioChannelCount = uint32_t */ channels);
@@ -4946,12 +4960,15 @@ namespace AVFoundation {
 	/// <related type="externalDocumentation" href="https://developer.apple.com/documentation/avfaudio/avaudiotime">Apple documentation for <c>AVAudioTime</c></related>
 	[BaseType (typeof (NSObject))]
 	interface AVAudioTime {
-		/// <param name="timestamp">To be added.</param>
-		/// <param name="sampleRate">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates an audio time from a timestamp and sample rate.</summary>
+		/// <param name="timestamp">The timestamp whose flags identify its valid time values. This value is not modified.</param>
+		/// <param name="sampleRate">The sample rate, in frames per second, used to interpret sample time.</param>
 		[Export ("initWithAudioTimeStamp:sampleRate:")]
+#if XAMCORE_5_0
+		NativeHandle Constructor (in AudioTimeStamp timestamp, double sampleRate);
+#else
 		NativeHandle Constructor (ref AudioTimeStamp timestamp, double sampleRate);
+#endif
 
 		/// <param name="hostTime">To be added.</param>
 		/// <summary>To be added.</summary>
@@ -5010,13 +5027,16 @@ namespace AVFoundation {
 		[Export ("audioTimeStamp")]
 		AudioTimeStamp AudioTimeStamp { get; }
 
-		/// <param name="timestamp">To be added.</param>
-		///         <param name="sampleRate">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates an audio time from a timestamp and sample rate.</summary>
+		/// <param name="timestamp">The timestamp whose flags identify its valid time values. This value is not modified.</param>
+		/// <param name="sampleRate">The sample rate, in frames per second, used to interpret sample time.</param>
+		/// <returns>An audio time representing the timestamp.</returns>
 		[Static, Export ("timeWithAudioTimeStamp:sampleRate:")]
+#if XAMCORE_5_0
+		AVAudioTime FromAudioTimeStamp (in AudioTimeStamp timestamp, double sampleRate);
+#else
 		AVAudioTime FromAudioTimeStamp (ref AudioTimeStamp timestamp, double sampleRate);
+#endif
 
 		/// <param name="hostTime">To be added.</param>
 		///         <summary>To be added.</summary>

@@ -148,15 +148,9 @@
 		<!-- Verify DI trimmability at development-time, but turn the validation off for production/trimmed builds. -->
 		<VerifyDependencyInjectionOpenGenericServiceTrimmability Condition="'$(VerifyDependencyInjectionOpenGenericServiceTrimmability)' == '' And '$(_BundlerDebug)' != 'true'">false</VerifyDependencyInjectionOpenGenericServiceTrimmability>
 		<VerifyDependencyInjectionOpenGenericServiceTrimmability Condition="'$(VerifyDependencyInjectionOpenGenericServiceTrimmability)' == ''">true</VerifyDependencyInjectionOpenGenericServiceTrimmability>
-		<!--
-			Neither NativeAOT nor Mono without the interpreter support dynamic code, because everything is
-			AOT-compiled ahead of time. Everything else (CoreCLR, and Mono with the interpreter) does support
-			dynamic code, in which case we leave the property alone and let dotnet/sdk pick the default
-			(which is 'true').
-		-->
+		<!-- NativeAOT does not support dynamic code; CoreCLR uses the dotnet/sdk default ('true'). -->
 		<!-- This should be set by dotnet/sdk instead, once https://github.com/dotnet/sdk/issues/25392 gets resolved.  -->
 		<DynamicCodeSupport Condition="'$(DynamicCodeSupport)' == '' And '$(_UseNativeAot)' == 'true'">false</DynamicCodeSupport>
-		<DynamicCodeSupport Condition="'$(DynamicCodeSupport)' == '' And '$(UseMonoRuntime)' == 'true' And ( '$(MtouchInterpreter)' == '' And '$(UseInterpreter)' != 'true' ) And ('$(_PlatformName)' == 'iOS' Or '$(_PlatformName)' == 'tvOS' Or '$(_PlatformName)' == 'MacCatalyst')">false</DynamicCodeSupport>
 		<_ComObjectDescriptorSupport Condition="'$(_ComObjectDescriptorSupport)' == ''">false</_ComObjectDescriptorSupport>
 
 		<!-- StartupHookSupport is used for Hot Reload, so we enable it unless the Optimize flag is set. -->
@@ -942,9 +936,10 @@
 
 		<!-- Validate that one of our native handlers are selected (if using a native handler), otherwise we end up with crashes (infinite recursion) at runtime. -->
 		<MacDevMessage
-			Error="true"
 			Condition="'$(UseNativeHttpHandler)' == 'true' And '$(_IsNSUrlSessionHandlerFeature)' != 'true' And '$(_IsCFNetworkHandlerFeature)' != 'true'"
-			ResourceName="E7152_InvalidMtouchHttpClientHandler" FormatArguments="$(MtouchHttpClientHandler)">
+			Error="true"
+			FormatArguments="$(MtouchHttpClientHandler)"
+			ResourceName="E7294">
 			<!-- Invalid value for 'MtouchHttpClientHandler' ('$(MtouchHttpClientHandler)', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all). -->
 		</MacDevMessage>
 
@@ -952,7 +947,6 @@
 			<!-- Configure linker features -->
 			<RuntimeHostConfigurationOption Include="ObjCRuntime.SuppressStartupHookTrimWarning" Value="true" Trim="true" Condition="'$(_SuppressStartupHookSupportTrimWarning)' == 'true'" />
 			<RuntimeHostConfigurationOption Include="ObjCRuntime.AggressiveAttributeTrimming" Value="true" Trim="true" Condition="'$(MobileAggressiveAttributeTrimming)' == 'true'" />
-			<RuntimeHostConfigurationOption Include="ObjCRuntime.AggressiveAttributeTrimmingMono" Value="true" Trim="true" Condition="'$(MobileAggressiveAttributeTrimming)' == 'true' And '$(_XamarinRuntime)' == 'MonoVM'" />
 			<RuntimeHostConfigurationOption Include="ObjCRUntime.AggressiveAttributeTrimmingOnlyWithStaticRegistrar" value="true" Trim="true" Condition="'$(MobileAggressiveAttributeTrimming)' == 'true' And ('$(Registrar)' == 'static' Or '$(Registrar)' == 'managed-static')" />
 			<RuntimeHostConfigurationOption Include="ObjCRuntime.Runtime.Arch.IsSimulator" Value="$(_IsSimulatorFeature)" Trim="true" />
 			<RuntimeHostConfigurationOption Include="ObjCRuntime.Runtime.IsARM64CallingConvention" Value="$(_IsARM64CallingConventionFeature)" Trim="true" Condition="'$(_IsARM64CallingConventionFeature)' != ''" />
@@ -972,6 +966,29 @@
 				Condition="'$(_LinkMode)' == 'None' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.AssetType)' != 'native'"
 			>
 				<TrimMode>copy</TrimMode> <!-- Don't use 'copyused', because that might still end up saving some assemblies, and if that's the platform assembly, it may break the partial static registrar -->
+			</ResolvedFileToPublish>
+		</ItemGroup>
+
+		<PropertyGroup>
+			<_RegistrarMode>$(Registrar.Split('=')[0])</_RegistrarMode>
+			<_RegistrarMode Condition="'$(_RegistrarMode)' == 'partial' Or '$(_RegistrarMode)' == 'partialstatic'">partial-static</_RegistrarMode>
+		</PropertyGroup>
+
+		<!-- The partial-static registrar contains metadata tokens from the original platform assembly, so disable trimming for the platform assembly when using the partial-static registrar. -->
+		<MacDevMessage
+			Condition="'$(_RegistrarMode)' == 'partial-static' And '$(PublishTrimmed)' == 'true' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll' And '%(ResolvedFileToPublish.TrimMode)' != 'copy' And ('%(ResolvedFileToPublish.TrimMode)' != '' Or '$(TrimMode)' != 'copy')"
+			FormatArguments="$(_PlatformAssemblyName).dll"
+			ResourceName="W7277"
+			Warning="true"
+		>
+			<!-- Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly. -->
+		</MacDevMessage>
+		<ItemGroup>
+			<ResolvedFileToPublish
+				Update="@(ResolvedFileToPublish)"
+				Condition="'$(_RegistrarMode)' == 'partial-static' And '%(ResolvedFileToPublish.Filename)' == '$(_PlatformAssemblyName)' And '%(ResolvedFileToPublish.Extension)' == '.dll'"
+			>
+				<TrimMode>copy</TrimMode>
 			</ResolvedFileToPublish>
 		</ItemGroup>
 
@@ -1391,7 +1408,7 @@
 	<Target Name="_VerifyValidProperties">
 		<MacDevMessage
 			Warning="true"
-			ResourceName="UseNativeHttpHandlerHasNoEffectOnMacOS"
+			ResourceName="W7263"
 			Condition="'$(_PlatformName)' == 'macOS' And '$(UseNativeHttpHandler)' == 'true'"
 			/>
 		<Error
@@ -1403,64 +1420,43 @@
 			Condition="'$(XamMacArch)' != '' And '$(AllowXamMacArchArchProperty)' != 'true'"
 			/>
 
-		<!--
-			Detect properties that only apply to the Mono runtime, and which have
-			no effect (or are directly problematic) when not using the Mono runtime
-			(such as when using CoreCLR or NativeAOT).
-		-->
+		<!-- Detect unsupported Mono-only properties in CoreCLR and NativeAOT builds. -->
 		<Error
 			Text="The property 'RunAotCompilation' is set to 'true', which is not supported when not using the Mono runtime (for instance when using CoreCLR). Please remove it from the project file."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(RunAotCompilation)' == 'true'"
-			/>
-		<Error
-			Text="The property 'RunAotCompilation' is not supported because Mono AOT compilation has been removed."
-			Condition="'$(UseMonoRuntime)' == 'true' And '$(RunAotCompilation)' == 'true'"
+			Condition="'$(RunAotCompilation)' == 'true'"
 			/>
 		<Error
 			Text="The property 'AotAssemblies' is set to 'true', which is not supported when not using the Mono runtime (for instance when using CoreCLR). Please remove it from the project file."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(AotAssemblies)' == 'true'"
+			Condition="'$(AotAssemblies)' == 'true'"
 			/>
-		<Error
-			Text="The property 'AotAssemblies' is not supported because Mono AOT compilation has been removed."
-			Condition="'$(UseMonoRuntime)' == 'true' And '$(AotAssemblies)' == 'true'"
-			/>
-		<!-- 'MtouchEnableSGenConc' is a deprecated alias for 'EnableSGenConc' (see Xamarin.Shared.props), so only warn about 'EnableSGenConc' if the value didn't come from 'MtouchEnableSGenConc', to avoid showing two warnings for the same setting. -->
+		<!-- Avoid two warnings when both names for the obsolete setting are supplied. -->
 		<Warning
 			Text="The property 'EnableSGenConc' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(EnableSGenConc)' == 'true' And '$(MtouchEnableSGenConc)' != 'true'"
+			Condition="'$(EnableSGenConc)' == 'true' And '$(MtouchEnableSGenConc)' != 'true'"
 			/>
 		<Warning
 			Text="The property 'MtouchEnableSGenConc' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(MtouchEnableSGenConc)' == 'true'"
+			Condition="'$(MtouchEnableSGenConc)' == 'true'"
 			/>
 		<Warning
 			Text="The property 'UseInterpreter' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(UseInterpreter)' == 'true'"
+			Condition="'$(UseInterpreter)' == 'true'"
 			/>
-		<!-- 'UseInterpreter' is a shorthand for 'MtouchInterpreter=all' (see Xamarin.Shared.props), so only warn about 'MtouchInterpreter' if the value didn't come from 'UseInterpreter', to avoid showing two warnings for the same setting. -->
 		<Warning
 			Text="The property 'MtouchInterpreter' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(MtouchInterpreter)' != '' And '$(UseInterpreter)' != 'true'"
+			Condition="'$(MtouchInterpreter)' != '' And '$(UseInterpreter)' != 'true'"
 			/>
 		<Warning
 			Text="The property 'MtouchUseLlvm' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(MtouchUseLlvm)' == 'true'"
-			/>
-		<Warning
-			Text="The property 'MtouchUseLlvm' has no effect because Mono AOT compilation has been removed."
-			Condition="'$(UseMonoRuntime)' == 'true' And '$(MtouchUseLlvm)' == 'true'"
+			Condition="'$(MtouchUseLlvm)' == 'true'"
 			/>
 		<Warning
 			Text="The property 'MtouchFloat32' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(MtouchFloat32)' != ''"
-			/>
-		<Warning
-			Text="The property 'MtouchFloat32' has no effect because Mono AOT compilation has been removed."
-			Condition="'$(UseMonoRuntime)' == 'true' And '$(MtouchFloat32)' != ''"
+			Condition="'$(MtouchFloat32)' != ''"
 			/>
 		<Warning
 			Text="The property 'MonoUseCompressedInterfaceBitmap' has no effect when not using the Mono runtime (for instance when using CoreCLR)."
-			Condition="'$(UseMonoRuntime)' == 'false' And '$(MonoUseCompressedInterfaceBitmap)' == 'true'"
+			Condition="'$(MonoUseCompressedInterfaceBitmap)' == 'true'"
 			/>
 	</Target>
 
@@ -2878,10 +2874,6 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 			<_IsHotReloadLaunch>true</_IsHotReloadLaunch>
 		</PropertyGroup>
 
-		<Error
-			Condition="'$(_IsHotReloadLaunch)' == 'true' And '$(UseMonoRuntime)' == 'true' And '$(MtouchInterpreter)' == ''"
-			Text="Can't use Hot Reload or 'dotnet watch' unless the interpreter is enabled. Set 'UseInterpreter=true' in the project file to use the interpreter."
-			/>
 		<Error
 			Condition="'$(_IsHotReloadLaunch)' == 'true' And '$(_AreAnyAssembliesTrimmed)' == 'true'"
 			Text="Can't use Hot Reload or 'dotnet watch' if any assemblies are trimmed. Set 'MtouchLink=None' in the project file to disable trimming."

@@ -13,12 +13,30 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="UIButtonConstructorTitle" xml:space="preserve">
-    <value>Do not use the factory-backed UIButton constructor when subclassing</value>
+    <value>Při vytváření podtříd nepoužívejte konstruktor UIButton, který využívá objekt pro vytváření</value>
   </data>
   <data name="UIButtonConstructorMessage" xml:space="preserve">
-    <value>UIButton(UIButtonType) cannot initialize a UIButton subclass because it wraps an object returned by a native factory. Use a supported base constructor when subclassing.</value>
+    <value>Konstruktor UIButton(UIButtonType) nemůže inicializovat podtřídu UIButton, protože obaluje objekt vrácený nativním objektem pro vytváření. Při vytváření podtříd použijte podporovaný konstruktor základní třídy.</value>
   </data>
   <data name="UIButtonConstructorDescription" xml:space="preserve">
-    <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
+    <value>Konstruktor UIButton(UIButtonType) volá pro třídu UIButton nativní objekt pro vytváření buttonWithType: místo toho, aby inicializoval nativní instanci spravované podtřídy. Při vytváření podtříd použijte výchozí konstruktor nebo jiný podporovaný inicializátor. Přímé vytvoření instance pomocí new UIButton(type) je platné.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Declare a NativeHandle constructor in NSCell subclasses</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>Native NSCell copying can create an instance without calling a managed constructor. Each concrete managed subclass needs its own NativeHandle constructor; constructors are not inherited.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implement managed copying in NSCell subclasses</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>Native NSCell copying does not copy managed fields. Implement or inherit a managed copyWithZone: implementation that copies the required managed state.</value>
   </data>
 </root>

@@ -75,7 +75,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 			}
 		}";
 
-		AssertPrepareCode (ApplePlatform.iOS, null, code, out var outputPath, inlineDlfcnMethods: "compatibility", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		AssertPrepareCode (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var outputPath, inlineDlfcnMethods: "compatibility", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
 
 		using var assemblyDefinition = AssemblyDefinition.ReadAssembly (outputPath);
 		var getter = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass").Properties.Single (v => v.Name == "MyField").GetMethod;

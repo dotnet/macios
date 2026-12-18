@@ -1615,14 +1615,14 @@ namespace HomeKit {
 		Needed,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a fan.</summary>
+	/// <summary>Describes the fan's current operating state.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentFanState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is on but is not running.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is running.</summary>
 		Active,
 	}
 

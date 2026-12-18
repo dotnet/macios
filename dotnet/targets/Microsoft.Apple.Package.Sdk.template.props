@@ -3,7 +3,9 @@
     <UsingApplePackageSdk>true</UsingApplePackageSdk>
     <AfterTargetFrameworkInferenceTargets>$(MSBuildThisFileDirectory)..\Sdk\Sdk.props;$(AfterTargetFrameworkInferenceTargets)</AfterTargetFrameworkInferenceTargets>
     <_AppleMlaunchPackageVersion>@MLAUNCH_VERSION@</_AppleMlaunchPackageVersion>
-    <MlaunchPath Condition="'$(MlaunchPath)' == '' and '$(_MlaunchPath)' == '' and $([MSBuild]::IsOSPlatform('osx')) and ('@PLATFORM_LOWER@' == 'ios' or '@PLATFORM_LOWER@' == 'tvos')">$(NuGetPackageRoot)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersion)/mlaunch/bin/mlaunch</MlaunchPath>
+    <!-- This assumes Microsoft.Tools.Mlaunch is in the global packages folder. The _ResolveMlaunchPath target updates MlaunchPath if NuGet restored the package somewhere else (such as a fallback folder). -->
+    <_AppleDefaultMlaunchPath Condition="'$(MlaunchPath)' == '' and '$(_MlaunchPath)' == '' and $([MSBuild]::IsOSPlatform('osx')) and ('@PLATFORM_LOWER@' == 'ios' or '@PLATFORM_LOWER@' == 'tvos')">$(NuGetPackageRoot)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersion)/mlaunch/bin/mlaunch</_AppleDefaultMlaunchPath>
+    <MlaunchPath Condition="'$(_AppleDefaultMlaunchPath)' != ''">$(_AppleDefaultMlaunchPath)</MlaunchPath>
     <!-- Import AutoImport.props after the .NET SDK's default items (like workloads do), so that our default items can exclude them -->
     <AfterMicrosoftNetSdkProps>$(AfterMicrosoftNetSdkProps);$(MSBuildThisFileDirectory)..\Sdk\AutoImport.props</AfterMicrosoftNetSdkProps>
   </PropertyGroup>

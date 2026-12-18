@@ -115,5 +115,4 @@ changes are not implemented in this repository.
 
 Windows remoting uses the Mac's NuGet cache rather than its workload pack
 directory. The packages must also be restored on the Mac. The cache defaults to
-`/Users/$(ServerUser)/.nuget/packages/`; set `_NuGetPackageRootRemoteDirectory`
-when the Mac uses another location.
+`/Users/$(ServerUser)/.nuget/packages/`.

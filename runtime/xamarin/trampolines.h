@@ -202,8 +202,7 @@ void *       xamarin_convert_nsstring_to_string (id value, void *ptr, MonoClass 
 
 // These are simpler versions of the above string<->nsstring conversion functions.
 NSString *   xamarin_string_to_nsstring (MonoString *obj, bool retain);
-// domain is optional, if NULL the function will call mono_get_domain.
-MonoString * xamarin_nsstring_to_string (MonoDomain *domain, NSString *obj);
+MonoString * xamarin_nsstring_to_string (NSString *obj);
 
 // Either managed_type or managed_class has to be provided
 NSArray *   xamarin_managed_array_to_nsarray (MonoArray *array, MonoType *managed_type, MonoClass *managed_class, GCHandle *exception_gchandle);

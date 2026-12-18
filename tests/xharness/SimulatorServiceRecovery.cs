@@ -17,7 +17,7 @@ using Microsoft.DotNet.XHarness.iOS.Shared.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
 
 namespace Xharness {
-	sealed class SimulatorServiceRecovery (IMlaunchProcessManager processManager, ILogs logs, ILog log, string udid, bool canRestartService) {
+	sealed class SimulatorServiceRecovery (IMlaunchProcessManager processManager, ILogs logs, ILog log, string udid, bool inCI) {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
@@ -102,7 +102,7 @@ namespace Xharness {
 				log.WriteLine ("Not restarting CoreSimulatorService, because it's stuck in the GPU driver. See https://github.com/dotnet/macios/issues/27952.");
 				return false;
 			}
-			if (!canRestartService) {
+			if (!inCI) {
 				log.WriteLine ("Automatic restart of CoreSimulatorService is only enabled on CI.");
 				return false;
 			}
@@ -273,8 +273,31 @@ namespace Xharness {
 		{
 			var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
 			await ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
-			if (!IsHostGpuHung && IsHostGpuHang (path) && Interlocked.Exchange (ref hostGpuHung, 1) == 0)
+			if (!IsHostGpuHung && IsHostGpuHang (path) && Interlocked.Exchange (ref hostGpuHung, 1) == 0) {
 				log.WriteLine ($"{command} is stuck in the GPU driver (see {path}). Restarting CoreSimulatorService doesn't help, so the remaining simulator tasks in this run will fail immediately. See https://github.com/dotnet/macios/issues/27952.");
+				if (inCI)
+					await CaptureSpindumpAsync ();
+			}
+		}
+
+		async Task CaptureSpindumpAsync ()
+		{
+			try {
+				var path = logs.CreateFile ($"simulator-spindump-{DateTime.UtcNow.Ticks}.txt", "System-wide stacks for the simulator GPU hang");
+				using var process = new Process ();
+				process.StartInfo.FileName = "/usr/bin/sudo";
+				// Let spindump time itself out: the harness may not be able to kill the root process.
+				string [] arguments = ["-n", "/usr/sbin/spindump", "-notarget", "3", "10", "-timelimit", "20", "-o", path];
+				foreach (var argument in arguments)
+					process.StartInfo.ArgumentList.Add (argument);
+				var result = await processManager.RunAsync (process, log, TimeSpan.FromSeconds (30), diagnostics: false);
+				if (!result.Succeeded)
+					log.WriteLine ($"Could not capture simulator spindump (exit code {result.ExitCode}, timed out: {result.TimedOut}).");
+				else if (!File.Exists (path))
+					log.WriteLine ($"Spindump did not write the report to {path}.");
+			} catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Win32Exception or TimeoutException) {
+				log.WriteLine ($"Could not capture simulator spindump: {ex.Message}");
+			}
 		}
 
 		bool IsHostGpuHang (string path)

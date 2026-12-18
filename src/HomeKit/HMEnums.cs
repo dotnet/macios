@@ -1635,16 +1635,16 @@ namespace HomeKit {
 		Automatic,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a heat exchanger.</summary>
+	/// <summary>Describes the current operating state of a heater or cooler.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentHeaterCoolerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The heater or cooler is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is on but is neither heating nor cooling.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is heating.</summary>
 		Heating,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is cooling.</summary>
 		Cooling,
 	}
 

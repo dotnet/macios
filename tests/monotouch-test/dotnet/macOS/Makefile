@@ -1,7 +1,5 @@
 include ../shared.mk
 
-# To run monotouch-test with MonoVM:
-#    make run-monovm
 # To run monotouch-test with CoreCLR:
 #    make run-coreclr
 #
@@ -21,28 +19,25 @@ TARGETS=prepare
 
 LOGFILENAME:=$(TMPDIR)/monotouch-test/$(shell date +%Y-%m-%d--%H:%M:%S).log
 
-run-monovm: export XAMARIN_RUNTIME=MonoVM
 run-coreclr: export XAMARIN_RUNTIME=CoreCLR
-run-%: $(TARGETS)
+run-coreclr: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 	$(Q) $(MAKE) exec
 
-build-monovm: export XAMARIN_RUNTIME=MonoVM
 build-coreclr: export XAMARIN_RUNTIME=CoreCLR
-build-%: $(TARGETS)
+build-coreclr: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 
 build-specific:
-	$(Q) test -n "$(XAMARIN_RUNTIME)" || (echo "$(COLOR_RED)You must set the variable $(COLOR_GRAY)XAMARIN_RUNTIME$(COLOR_RED) to select which runtime to use (to either $(COLOR_GRAY)CoreCLR$(COLOR_RED) or $(COLOR_GRAY)MonoVM$(COLOR_RED)).$(COLOR_CLEAR)"; exit 1)
+	$(Q) test -n "$(XAMARIN_RUNTIME)" || (echo "$(COLOR_RED)You must set the variable $(COLOR_GRAY)XAMARIN_RUNTIME$(COLOR_RED) to select which runtime to use (to $(COLOR_GRAY)CoreCLR$(COLOR_RED)).$(COLOR_CLEAR)"; exit 1)
 	$(Q) rm -rf $(TOP)/tests/monotouch-test/dotnet/macOS/bin $(TOP)/tests/monotouch-test/dotnet/macOS/obj
-	if ! $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$@-$(XAMARIN_RUNTIME).binlog" $(BUILD_PARAMETERS) /p:Configuration=$(XAMARIN_RUNTIME) /p:UseMonoRuntime=$(if $(subst MonoVM,,$(XAMARIN_RUNTIME)),false,true) $(MSBUILD_VERBOSITY); then \
+	if ! $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$@-$(XAMARIN_RUNTIME).binlog" $(BUILD_PARAMETERS) /p:Configuration=$(XAMARIN_RUNTIME) $(MSBUILD_VERBOSITY); then \
 			$(DOTNET) build /v:diag "$@-$(XAMARIN_RUNTIME).binlog"; \
 			exit 1; \
 	fi
 
-exec-monovm: export XAMARIN_RUNTIME=MonoVM
 exec-coreclr: export XAMARIN_RUNTIME=CoreCLR
-exec-%: $(TARGETS)
+exec-coreclr: $(TARGETS)
 	$(Q) $(MAKE) exec
 
 exec:

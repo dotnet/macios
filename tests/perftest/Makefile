@@ -25,10 +25,6 @@ run-perftest-with-legacy: $(TARGETS)
 
 # .NET
 
-build-perftest-with-mono: export XAMARIN_RUNTIME=MonoVM
-build-perftest-with-mono: $(TARGETS)
-	$(Q) $(MAKE) build-perf-test
-
 build-perftest-with-coreclr: export XAMARIN_RUNTIME=CoreCLR
 build-perftest-with-coreclr: $(TARGETS)
 	$(Q) $(MAKE) build-perf-test
@@ -44,17 +40,9 @@ build-perf-test: $(TARGETS)
 		exit 1; \
 	fi
 
-run-perftest-with-mono: export XAMARIN_RUNTIME=MonoVM
-run-perftest-with-mono: $(TARGETS)
-	$(Q) $(MAKE) run-perftest-with-runtime
-
 run-perftest-with-coreclr: export XAMARIN_RUNTIME=CoreCLR
 run-perftest-with-coreclr: $(TARGETS)
 	$(Q) $(MAKE) run-perftest-with-runtime
-
-perftest-with-mono: $(TARGETS)
-	$(Q) $(MAKE) build-perftest-with-mono
-	$(Q) $(MAKE) run-perftest-with-mono
 
 perftest-with-coreclr: $(TARGETS)
 	$(Q) $(MAKE) build-perftest-with-coreclr
@@ -66,17 +54,13 @@ perftest-with-legacy: $(TARGETS)
 
 run-perftest-dotnet:
 	$(Q) $(MAKE) build-perftest-with-coreclr
-	$(Q) $(MAKE) build-perftest-with-mono
-	$(Q) $(MAKE) run-perftest-with-mono
 	$(Q) $(MAKE) run-perftest-with-coreclr
 	@echo "Log files were stored in $(BENCHMARK_OUTPUT_PATH)"
 
 run-perftest:
 	$(Q) $(MAKE) build-perftest-with-legacy
 	$(Q) $(MAKE) build-perftest-with-coreclr
-	$(Q) $(MAKE) build-perftest-with-mono
 	$(Q) $(MAKE) run-perftest-with-legacy
-	$(Q) $(MAKE) run-perftest-with-mono
 	$(Q) $(MAKE) run-perftest-with-coreclr
 	@echo "Log files were stored in $(BENCHMARK_OUTPUT_PATH)"
 

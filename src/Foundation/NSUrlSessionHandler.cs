@@ -379,6 +379,7 @@ namespace Foundation {
 		static Exception createExceptionForNSError (NSError error)
 		{
 			var innerException = new NSErrorException (error);
+			var requestError = HttpRequestError.Unknown;
 
 			// errors that exists in both share the same error code, so we can use a single switch/case
 			// this also ease watchOS integration as if does not expose CFNetwork but (I would not be 
@@ -392,10 +393,28 @@ namespace Foundation {
 				case (NSUrlError) NSNetServicesStatus.CancelledError:
 					// No more processing is required so just return.
 					return new OperationCanceledException (error.LocalizedDescription, innerException);
+				case NSUrlError.CannotFindHost:
+				case NSUrlError.DNSLookupFailed:
+					requestError = HttpRequestError.NameResolutionError;
+					break;
+				case NSUrlError.CannotConnectToHost:
+				case NSUrlError.NetworkConnectionLost:
+				case NSUrlError.NotConnectedToInternet:
+					requestError = HttpRequestError.ConnectionError;
+					break;
+				case NSUrlError.SecureConnectionFailed:
+				case NSUrlError.ServerCertificateHasBadDate:
+				case NSUrlError.ServerCertificateUntrusted:
+				case NSUrlError.ServerCertificateHasUnknownRoot:
+				case NSUrlError.ServerCertificateNotYetValid:
+				case NSUrlError.ClientCertificateRejected:
+				case NSUrlError.ClientCertificateRequired:
+					requestError = HttpRequestError.SecureConnectionError;
+					break;
 				}
 			}
 
-			return new HttpRequestException (error.LocalizedDescription, innerException);
+			return new HttpRequestException (requestError, error.LocalizedDescription, innerException);
 		}
 
 		string GetHeaderSeparator (string name)
@@ -972,6 +991,17 @@ namespace Foundation {
 					}
 			}
 
+			void ClearClientCertificateException (InflightData inflight)
+			{
+				lock (inflight.Lock) {
+					if (!inflight.IsClientCertificateException)
+						return;
+
+					inflight.Exception = null;
+					inflight.IsClientCertificateException = false;
+				}
+			}
+
 			[Preserve (Conditional = true)]
 			public override void DidReceiveResponse (NSUrlSession session, NSUrlSessionDataTask dataTask, NSUrlResponse response, Action<NSUrlSessionResponseDisposition> completionHandler)
 			{
@@ -991,6 +1021,8 @@ namespace Foundation {
 					completionHandler (NSUrlSessionResponseDisposition.Cancel);
 					return;
 				}
+
+				ClearClientCertificateException (inflight);
 
 				try {
 					var urlResponse = (NSHttpUrlResponse) response;
@@ -1120,7 +1152,19 @@ namespace Foundation {
 						inflight.CancellationTokenSource.Cancel ();
 						inflight.Errored = true;
 
-						var exc = inflight.Exception ?? createExceptionForNSError (error ?? serverError!);  // client errors wont happen if we get server errors
+						var nativeException = createExceptionForNSError (error ?? serverError!);
+						var nativeExceptionIsSecureConnectionError = nativeException is HttpRequestException requestException &&
+							requestException.HttpRequestError == HttpRequestError.SecureConnectionError;
+						Exception? exception;
+						bool isClientCertificateException;
+						lock (inflight.Lock) {
+							exception = inflight.Exception;
+							isClientCertificateException = inflight.IsClientCertificateException;
+						}
+						if (isClientCertificateException && !nativeExceptionIsSecureConnectionError)
+							exception = null;
+
+						var exc = exception ?? nativeException;  // client errors wont happen if we get server errors
 						inflight.CompletionSource.TrySetException (exc);
 						inflight.Stream.TrySetException (exc);
 					} else {
@@ -1188,14 +1232,16 @@ namespace Foundation {
 			[Preserve (Conditional = true)]
 			public override void WillPerformHttpRedirection (NSUrlSession session, NSUrlSessionTask task, NSHttpUrlResponse response, NSUrlRequest newRequest, Action<NSUrlRequest?> completionHandler)
 			{
-				if (!sessionHandler.AllowAutoRedirect) {
+				var inflight = GetInflightData (task);
+
+				if (inflight is null) {
 					completionHandler (null);
 					return;
 				}
 
-				var inflight = GetInflightData (task);
+				ClearClientCertificateException (inflight);
 
-				if (inflight is null) {
+				if (!sessionHandler.AllowAutoRedirect) {
 					completionHandler (null);
 					return;
 				}
@@ -1257,7 +1303,8 @@ namespace Foundation {
 						// user callback rejected the certificate, we want to set the exception, else the user will
 						// see as if the request was cancelled.
 						lock (inflight.Lock) {
-							inflight.Exception = new HttpRequestException ("An error occurred while sending the request.", new WebException ("Error: TrustFailure"));
+							inflight.IsClientCertificateException = false;
+							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.", new WebException ("Error: TrustFailure"));
 						}
 						completionHandler (NSUrlSessionAuthChallengeDisposition.CancelAuthenticationChallenge, null!);
 					}
@@ -1277,7 +1324,8 @@ namespace Foundation {
 						// that allows the developer to identify this, ask the user for a certificate, add it to the ClientCertificates collection
 						// and then re-try the request.
 						lock (inflight.Lock) {
-							inflight.Exception = new HttpRequestException ("An error occurred while sending the request.",
+							inflight.IsClientCertificateException = true;
+							inflight.Exception = new HttpRequestException (HttpRequestError.SecureConnectionError, "An error occurred while sending the request.",
 								new WebException ("Error: Certificate Required",
 									new AuthenticationException ("Error: Certificate Required"),
 								WebExceptionStatus.SecureChannelFailure, null));
@@ -1486,6 +1534,7 @@ namespace Foundation {
 			public HttpResponseMessage? Response { get; set; }
 
 			public Exception? Exception { get; set; }
+			public bool IsClientCertificateException { get; set; }
 			public bool ResponseSent { get; set; }
 			public bool Errored { get; set; }
 			public bool Disposed { get; set; }

@@ -1,7 +1,14 @@
 using System;
+using System.Runtime.InteropServices;
 using Foundation;
 
 namespace BackingField {
+	[BackingFieldType (typeof (NFloat))]
+	enum NFloatFieldType {
+		[Field ("NFloatField", "__Internal")]
+		Value,
+	}
+
 	[BackingFieldType (typeof (nint))]
 	enum NSIntegerFieldType {
 		[Field ("AField", "__Internal")]

@@ -550,16 +550,17 @@ namespace Test {
 		}
 
 		[Test]
-		[TestCase ("DeprecatedProtocol", "[ObsoletedOSPlatform(\"ios18.0\")]")]
-		[TestCase ("IntroducedProtocol", "[SupportedOSPlatform(\"tvos17.0\")]")]
-		public void ProtocolExtensionsAvailability (string protocol, string expectedAttribute)
+		public void ProtocolExtensionsAvailability ()
 		{
 			var bgen = BuildFile (Profile.iOS, "protocol-extensions-availability.cs");
 			var module = bgen.ApiAssembly.MainModule;
-			var extensionsAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", protocol + "_Extensions"));
-			var interfaceAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "I" + protocol));
-			Assert.That (extensionsAttributes, Does.Contain (expectedAttribute), "Expected attribute");
-			Assert.That (extensionsAttributes, Is.EqualTo (interfaceAttributes), "Same as interface");
+			string GetAttributes (string type) => RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", type));
+
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios18.0\")]"), "Deprecated");
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedProtocol")), "Deprecated: same as interface");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Does.Contain ("[SupportedOSPlatform(\"tvos17.0\")]"), "Introduced");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IIntroducedProtocol")), "Introduced: same as interface");
+			Assert.That (GetAttributes ("PlainProtocol_Extensions"), Is.Empty, "Plain");
 		}
 
 		[Test]

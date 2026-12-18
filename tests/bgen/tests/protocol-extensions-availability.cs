@@ -19,4 +19,10 @@ namespace ProtocolExtensionsAvailability {
 		[Export ("optionalMethod")]
 		void OptionalMethod ();
 	}
+
+	[Protocol]
+	interface PlainProtocol {
+		[Export ("optionalMethod")]
+		void OptionalMethod ();
+	}
 }

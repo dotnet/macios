@@ -423,35 +423,35 @@ namespace AudioToolbox {
 		/// <summary>The start of a track.</summary>
 		CAFTrackStart = 0x74626567, // 'tbeg'
 		/// <summary>The end of a track.</summary>
-		CAFTrackEnd = 0x74656e54,   // 'tend'
+		CAFTrackEnd = 0x74656e64,   // 'tend'
 		/// <summary>An index point within a track.</summary>
 		CAFIndex = 0x696e6478,  // 'indx'
 		/// <summary>The start of an audio region.</summary>
 		CAFRegionStart = 0x72626567,    // 'rbeg'
 		/// <summary>The end of an audio region.</summary>
-		CAFRegionEnd = 0x72626567,  // 'rend'
+		CAFRegionEnd = 0x72656e64,  // 'rend'
 		/// <summary>A point within a region used to align it with other audio.</summary>
 		CAFRegionSyncPoint = 0x72737963,    // 'rsyc'
 		/// <summary>The start of an audio selection.</summary>
 		CAFSelectionStart = 0x73626567, // 'sbeg'
 		/// <summary>The end of an audio selection.</summary>
-		CAFSelectionEnd = 0x73626567,   // 'send'
+		CAFSelectionEnd = 0x73656e64,   // 'send'
 		/// <summary>The start of the source range for an edit.</summary>
 		CAFEditSourceBegin = 0x63626567,    // 'cbeg'
 		/// <summary>The end of the source range for an edit.</summary>
-		CAFEditSourceEnd = 0x63626567,  // 'cend'
+		CAFEditSourceEnd = 0x63656e64,  // 'cend'
 		/// <summary>The start of the destination range for an edit.</summary>
 		CAFEditDestinationBegin = 0x64626567,   // 'dbeg'
 		/// <summary>The end of the destination range for an edit.</summary>
-		CAFEditDestinationEnd = 0x64626567, // 'dend'
+		CAFEditDestinationEnd = 0x64656e64, // 'dend'
 		/// <summary>The start of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopStart = 0x736c6267,   // 'slbg'
 		/// <summary>The end of the loop used while an instrument note is held.</summary>
-		CAFSustainLoopEnd = 0x736c6265, // 'slen'
+		CAFSustainLoopEnd = 0x736c656e, // 'slen'
 		/// <summary>The start of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopStart = 0x726c6267,   // 'rlbg'
 		/// <summary>The end of the loop used after an instrument note is released.</summary>
-		CAFReleaseLoopEnd = 0x726c6265, // 'rlen'
+		CAFReleaseLoopEnd = 0x726c656e, // 'rlen'
 		/// <summary>A saved playback position.</summary>
 		CAFSavedPlayPosition = 0x73706c79,  // 'sply'
 		/// <summary>A position where a musical tempo is set.</summary>

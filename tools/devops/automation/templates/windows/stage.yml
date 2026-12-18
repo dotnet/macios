@@ -64,7 +64,7 @@ stages:
       - agent.os -equals Darwin
       - SSH.Enabled -equals True
       - macOS.Architecture -equals arm64
-      - macOS.Name -equals Tahoe
+      - macOS.Name -equals GoldenGate
 
     steps:
     - template: reserve-mac.yml

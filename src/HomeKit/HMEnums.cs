@@ -1701,14 +1701,14 @@ namespace HomeKit {
 		Active,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the forms of a button press.</summary>
+	/// <summary>Identifies the kind of button press reported by an accessory.</summary>
 	[Native]
 	public enum HMCharacteristicValueInputEvent : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed once.</summary>
 		SinglePress = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed twice in quick succession.</summary>
 		DoublePress,
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed and held.</summary>
 		LongPress,
 	}
 

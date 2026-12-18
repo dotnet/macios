@@ -20,9 +20,9 @@
 	</PropertyGroup>
 
 	<!--
-		NuGet might restore Microsoft.Tools.Mlaunch into a fallback package folder instead of the global packages folder.
+		NuGet might restore Microsoft.Tools.Mlaunch from a fallback package folder instead of the global packages folder.
 		Find the package the same way NuGet does: in the first package folder where it's installed (has a .nupkg.metadata or .nupkg.sha512 file).
-		Only do this if MlaunchPath still has the default value from Microsoft.Apple.Package.Sdk.props.
+		Only do this if MlaunchPath still has the default value from Microsoft.Apple.Package.Sdk.template.props.
 	-->
 	<Target Name="_ResolveMlaunchPath" Condition="'$(_AppleDefaultMlaunchPath)' != '' And '$(MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">
 		<PropertyGroup>
@@ -37,8 +37,15 @@
 		<PropertyGroup>
 			<_AppleMlaunchPackageDirectories>@(_AppleMlaunchPackageDirectory)</_AppleMlaunchPackageDirectories>
 			<_AppleResolvedMlaunchPath Condition="'$(_AppleMlaunchPackageDirectories)' != ''">$(_AppleMlaunchPackageDirectories.Split(';')[0])/mlaunch/bin/mlaunch</_AppleResolvedMlaunchPath>
-			<_MlaunchPath Condition="'$(_AppleResolvedMlaunchPath)' != '' And '$(_MlaunchPath)' == '$(MlaunchPath)'">$(_AppleResolvedMlaunchPath)</_MlaunchPath>
-			<MlaunchPath Condition="'$(_AppleResolvedMlaunchPath)' != ''">$(_AppleResolvedMlaunchPath)</MlaunchPath>
+		</PropertyGroup>
+		<!-- Update the properties that still have the default values (the relative paths are computed in the property group at the top of this file) -->
+		<PropertyGroup Condition="'$(_AppleResolvedMlaunchPath)' != ''">
+			<_AppleDefaultRelativeMlaunchPath>$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(_AppleDefaultMlaunchPath)'))</_AppleDefaultRelativeMlaunchPath>
+			<_AppleResolvedRelativeMlaunchPath>$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(_AppleResolvedMlaunchPath)'))</_AppleResolvedRelativeMlaunchPath>
+			<MlaunchPath>$(_AppleResolvedMlaunchPath)</MlaunchPath>
+			<_MlaunchPath Condition="'$(_MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">$(_AppleResolvedMlaunchPath)</_MlaunchPath>
+			<RelativeMlaunchPath Condition="'$(RelativeMlaunchPath)' == '$(_AppleDefaultRelativeMlaunchPath)'">$(_AppleResolvedRelativeMlaunchPath)</RelativeMlaunchPath>
+			<_RelativeMlaunchPath Condition="'$(_RelativeMlaunchPath)' == '$(_AppleDefaultRelativeMlaunchPath)'">$(_AppleResolvedRelativeMlaunchPath)</_RelativeMlaunchPath>
 		</PropertyGroup>
 	</Target>
 

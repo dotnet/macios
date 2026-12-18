@@ -1775,14 +1775,14 @@ namespace HomeKit {
 		CustomUsers = 3,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be scheduled or manually overriden.</summary>
+	/// <summary>Describes whether an accessory has a schedule and whether the schedule is overridden.</summary>
 	[Native]
 	public enum HMCharacteristicValueProgramMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No program is scheduled.</summary>
 		NotScheduled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A program is scheduled and has not been overridden.</summary>
 		Scheduled,
-		/// <summary>To be added.</summary>
+		/// <summary>Manual operation is overriding the schedule.</summary>
 		ScheduleOverriddenToManual,
 	}
 

@@ -23,7 +23,6 @@ namespace JavaScriptCore {
 		/// <summary>An object value, represented by a <c>JSObjectRef</c>.</summary>
 		Object,
 		/// <summary>A primitive symbol value.</summary>
-		[MacCatalyst (13, 1)]
 		Symbol,
 		/// <summary>A primitive BigInt value.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), TV (18, 0), NoMac]

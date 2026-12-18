@@ -79,12 +79,10 @@
 		),
 
 		new Export ("MonoString *", "mono_string_new",
-			"MonoDomain *", "domain",
 			"const char *", "text"
 		),
 
 		new Export ("MonoArray *", "mono_array_new",
-			"MonoDomain *", "domain",
 			"MonoClass *", "eclass",
 			"uintptr_t", "n"
 		),
@@ -111,7 +109,6 @@
 		),
 
 		new Export ("MonoObject *", "mono_value_box",
-			"MonoDomain *", "domain",
 			"MonoClass *", "klass",
 			"void *", "val"
 		),
@@ -155,9 +152,6 @@
 		#endregion
 
 		#region metadata/appdomain.h
-
-		new Export ("MonoDomain *", "mono_domain_get"),
-
 		new Export ("MonoClass *", "mono_get_string_class"),
 
 		#endregion
@@ -165,18 +159,15 @@
 		#region metadata/reflection.h
 
 		new Export ("MonoReflectionAssembly *", "mono_assembly_get_object",
-			"MonoDomain *", "domain",
 			"MonoAssembly *", "assembly"
 		),
 
 		new Export ("MonoReflectionMethod *", "mono_method_get_object",
-			"MonoDomain *", "domain",
 			"MonoMethod *", "method",
 			"MonoClass *", "refclass"
 		),
 
 		new Export ("MonoReflectionType *", "mono_type_get_object",
-			"MonoDomain *", "domain",
 			"MonoType *", "type"
 		),
 
@@ -240,7 +231,6 @@
 		#region mini/jit.h
 
 		new Export ("int", "mono_jit_exec",
-			"MonoDomain *", "domain",
 			"MonoAssembly *", "assembly",
 			"int", "argc",
 			"const char**", "argv"

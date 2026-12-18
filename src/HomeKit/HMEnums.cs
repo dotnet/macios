@@ -1712,12 +1712,12 @@ namespace HomeKit {
 		LongPress,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that may either be a dot or a numeral.</summary>
+	/// <summary>Specifies the label style for services of the same type on an accessory.</summary>
 	[Native]
 	public enum HMCharacteristicValueLabelNamespace : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Service labels use a series of dots, such as one dot for the first service and two dots for the second.</summary>
 		Dot = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Service labels use Arabic numerals, such as 1, 2, and 3.</summary>
 		Numeral,
 	}
 

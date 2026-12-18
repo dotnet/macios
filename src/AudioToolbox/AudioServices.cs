@@ -30,22 +30,21 @@
 
 namespace AudioToolbox {
 
-	/// <summary>An enumeration of values that can be returned by the <see cref="AudioToolbox.SystemSound.AddSystemSoundCompletion(System.Action,CoreFoundation.CFRunLoop)" /> method.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Status codes returned by Audio Services operations.</summary>
 	public enum AudioServicesError { // Implictly cast to OSType
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested property is not supported.</summary>
 		UnsupportedProperty = 0x7074793f,       // 'pty?'
-		/// <summary>To be added.</summary>
+		/// <summary>The property data has an incorrect size.</summary>
 		BadPropertySize = 0x2173697a,           // '!siz'
-		/// <summary>To be added.</summary>
+		/// <summary>The data used to identify the property has an incorrect size.</summary>
 		BadSpecifierSizeError = 0x21737063,     // '!spc'
-		/// <summary>To be added.</summary>
+		/// <summary>System Sound Services encountered an unspecified error.</summary>
 		SystemSoundUnspecifiedError = -1500,
-		/// <summary>To be added.</summary>
+		/// <summary>A message from the System Sound Services client timed out.</summary>
 		SystemSoundClientTimedOutError = -1501,
-		/// <summary>To be added.</summary>
+		/// <summary>The sound is longer than System Sound Services allows.</summary>
 		SystemSoundExceededMaximumDurationError = -1502,
 	}
 

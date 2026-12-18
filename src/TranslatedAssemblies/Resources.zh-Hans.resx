@@ -513,4 +513,16 @@
   <data name="BI1129" xml:space="preserve">
 		<value>“{1}”上的选择器“{0}”包含无效字符。</value>
 	</data>
+  <data name="BI1130" xml:space="preserve">
+		<value>'{0}' 上的 [NSFastEnumeration] 属性指定了无效的元素类型 '{1}'。使用本机对象类型、协议类型或泛型类型参数的名称。</value>
+	</data>
+  <data name="BI1131" xml:space="preserve">
+		<value>不能在静态绑定或类别上使用“{0}”的 [NSFastEnumeration] 属性。</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
+	</data>
+  <data name="BI1136" xml:space="preserve">
+		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+	</data>
 </root>

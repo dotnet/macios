@@ -1165,6 +1165,33 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1130" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}'의 [NSFastEnumeration]5D; 특성이 잘못된 요소 유형 '{1}'를 지정합니다. 네이티브 개체 형식, 프로토콜 형식 또는 제네릭 형식 매개 변수의 이름을 사용하십시오.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1131" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' can't be used on a static binding or a category.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[정적 바인딩 또는 범주에는 '{0}'의 [NSFastEnumeration]5D; 특성을 사용할 수 없습니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1136" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The nullable binding '{0}' uses the non-nullable [BindAs]5D; type '{1}'. Use a nullable type in [BindAs]5D; to preserve null values.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[null 허용 바인딩 '{0}'에서 null을 허용하지 않는 [BindAs]5D; 형식 '{1}'을(를) 사용합니다. null 값을 유지하려면 [BindAs]5D;에서 null 허용 형식을 사용하세요.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";default" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new]]></Val>

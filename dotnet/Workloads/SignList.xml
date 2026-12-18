@@ -82,6 +82,8 @@
     <!-- assembly-preparer tool (replaces pre-mark custom linker steps) + localized satellites -->
     <FirstParty Include="assembly-preparer.dll" />
     <FirstParty Include="assembly-preparer.resources.dll" />
+    <FirstParty Include="Microsoft.Macios.Analyzers.dll" />
+    <FirstParty Include="Microsoft.Macios.Analyzers.resources.dll" />
     <FirstParty Include="Mono.Options.dll" />
     <FirstParty Include="Xamarin.*.dll" />
     <!-- mlaunch.app MonoBundle content-->
@@ -155,7 +157,6 @@
     <!-- Build.zip -->
     <FirstParty Include="Build.dll" />
     <!-- The net12.0 SDK packs ship these task assemblies unsigned, so we sign them here. -->
-    <FirstParty Include="tools\msbuild\net12.0\ILLink.Tasks.dll" />
     <FirstParty Include="Microsoft.Build*.dll" />
     <FirstParty Include="Microsoft.NET.StringTools.dll" />
     <FirstParty Include="System.IO.Abstractions.dll" />

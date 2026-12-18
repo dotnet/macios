@@ -562,7 +562,7 @@
 		<value>Kod bitowy jest włączony, ale kod bitowy nie jest obsługiwany w środowisku Xcode 14+ i został wyłączony. Wyłącz kod bitowy, usuwając właściwość „MtouchEnableBitcode” z pliku projektu.</value>
 	</data>
   <data name="MX0187" xml:space="preserve">
-		<value>Invalid {0} value '{1}'.</value>
+		<value>Nieprawidłowa wartość {0} „{1}”.</value>
 	</data>
   <data name="MX1009" xml:space="preserve">
 		<value>Nie można skopiować zestawu „{0}” do lokalizacji „{1}”: {2}</value>
@@ -1366,7 +1366,7 @@
 		<value>Konsolidacja przy użyciu platformy „{0}”. Jest to zabronione (odrzucane) przez sklep Mac App Store</value>
 	</data>
   <data name="MX5222" xml:space="preserve">
-		<value>Nie można wykonać natywnego konsolidatora: {0}. Przekaż raport o usterce w witrynie https://github.com/dotnet/macios/issues/new
+		<value>Nie można wykonać natywnego konsolidatora: {0}. Zgłoś raport o usterce w witrynie https://github.com/dotnet/macios/issues/new
  		</value>
 	</data>
   <data name="MX5223" xml:space="preserve">

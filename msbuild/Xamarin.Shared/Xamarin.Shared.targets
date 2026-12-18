@@ -240,6 +240,27 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</Target>
 
 	<!--
+		Creating a NuGet package from an app or app extension project isn't supported.
+
+		Run before NuGet's Build prerequisite, including inner builds when multi-targeting,
+		and in each target framework when packing without a build.
+
+		Ref: https://github.com/dotnet/macios/issues/27625
+	-->
+	<PropertyGroup>
+		<BuildDependsOn Condition="'$(_IsPacking)' == 'true'">_ValidateNotPackingApp;$(BuildDependsOn)</BuildDependsOn>
+		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+	<Target Name="_ValidateNotPackingApp" BeforeTargets="_IntermediatePack">
+		<!-- MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects. -->
+		<MacDevMessage
+			Condition="'$(IsPackable)' == 'true' And '$(_CanOutputAppBundle)' == 'true'"
+			Error="true"
+			ResourceName="E7207"
+			/>
+	</Target>
+
+	<!--
 		Add any binding resource packages to the nupkg
 
 		Ref: https://github.com/dotnet/sdk/issues/14042#issuecomment-716868311
@@ -1096,8 +1117,25 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_DetectSigningIdentity;
 			_ComputeTargetFrameworkMoniker;
 			_SetResourceMetadata;
+			_ValidateAssetCatalogPaths;
 		</_CoreCompileImageAssetsDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_ValidateAssetCatalogPaths"
+		DependsOnTargets="_ReadAppManifest">
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSAppIconAssets)' != '' And !Exists('$(_XSAppIconAssets)')"
+			FormatArguments="XSAppIconAssets;$(_XSAppIconAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSLaunchImageAssets)' != '' And !Exists('$(_XSLaunchImageAssets)')"
+			FormatArguments="XSLaunchImageAssets;$(_XSLaunchImageAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+	</Target>
 
 	<Target Name="_CoreCompileImageAssets"
 		Inputs="@(ImageAsset);$(_TemporaryAppManifest)"
@@ -1106,7 +1144,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ACTool
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset)' != ''"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset->Count())' != '0'"
 			ToolPath="$(ACToolPath)"
 			AdditionalArguments="$(ACToolExtraArgs)"
 			AdditionalArgumentsPropertyName="ACToolExtraArgs"
@@ -3186,6 +3224,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="CombinedPaths" ItemName="_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers" />
 		</CombinePath>
 		<ItemGroup>
+			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionPostProcessingItemsPath)" />
 			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="Exists('%(Identity)')" />
 		</ItemGroup>
 	</Target>

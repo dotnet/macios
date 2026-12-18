@@ -46,7 +46,6 @@ namespace AVFoundation {
 
 	/// <summary>Status flag of the export operation.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetExportSession.h
 	public enum AVAssetExportSessionStatus : long {
@@ -66,7 +65,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify the <see cref="AVFoundation.AVAssetReader" />'s status.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetReader.h
 	public enum AVAssetReaderStatus : long {
@@ -84,7 +82,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values represent the status of an <see cref="AVFoundation.AVAssetWriter" /> object.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetWriter.h
 	public enum AVAssetWriterStatus : long {
@@ -102,7 +99,6 @@ namespace AVFoundation {
 
 	/// <summary>Video capture orientation.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Native]
 	// NSInteger - AVCaptureSession.h
@@ -119,7 +115,6 @@ namespace AVFoundation {
 
 	/// <summary>Flash mode.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -134,7 +129,6 @@ namespace AVFoundation {
 
 	/// <summary>The capture device torch mode.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -149,7 +143,6 @@ namespace AVFoundation {
 
 	/// <summary>Auto focus states.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -164,7 +157,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify the position of a <see cref="AVFoundation.AVCaptureDevice" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -181,7 +173,6 @@ namespace AVFoundation {
 	/// <remarks>
 	///       <para />
 	///     </remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -193,13 +184,11 @@ namespace AVFoundation {
 		/// <summary>Performs auto-expose and adjusts the setting continously. </summary>
 		ContinuousAutoExposure,
 		/// <summary>Exposure is limited by the <see cref="AVFoundation.AVCaptureDevice.ISO" /> and <see cref="AVFoundation.AVCaptureDevice.ExposureDuration" /> properties.</summary>
-		[MacCatalyst (14, 0)]
 		Custom,
 	}
 
 	/// <summary>Capture white balance mode.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -216,7 +205,6 @@ namespace AVFoundation {
 	// anonymous enum - AVError.h
 	/// <summary>An enumeration whose values define various audiovisual errors.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVError : long {
 		/// <summary>Indicates that an unknown error occurred.</summary>
@@ -273,8 +261,14 @@ namespace AVFoundation {
 		InvalidCompositionTrackSegmentSourceDuration = -11827,
 		/// <summary>Indicates that the media was in an urecognizable format and could therefore not be opened.</summary>
 		FormatNotRecognized = -11828,
-		/// <summary>Indicates that the data could not be parsed.</summary>
+		/// <summary>Indicates that the file could not be parsed.</summary>
+		FileFailedToParse = -11829,
+#if !XAMCORE_5_0
+		/// <summary>This value corresponds to <see cref="FileFailedToParse" />. Use <see cref="FileFailedToParse" /> for file parsing errors or <see cref="FailedToParse2" /> for data parsing errors.</summary>
+		[Obsolete ("This value corresponds to 'FileFailedToParse'. Use 'FileFailedToParse' for file parsing errors or 'FailedToParse2' for data parsing errors.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		FailedToParse = -11829, // Should have been FileFailedToParse
+#endif
 		/// <summary>Indicates that the maximum number of still images was reached for the output file.</summary>
 		MaximumStillImageCaptureRequestsExceeded = -11830,
 		/// <summary>Indicates that the app is not authorized to play the content.</summary>
@@ -321,7 +315,11 @@ namespace AVFoundation {
 		ApplicationIsNotAuthorizedToUseDevice = -11852,
 
 		/// <summary>Indicates that the data could not be parsed.</summary>
+#if XAMCORE_5_0
+		FailedToParse = -11853,
+#else
 		FailedToParse2 = -11853,
+#endif
 		/// <summary>Indicates that the file type does not support sample references.</summary>
 		FileTypeDoesNotSupportSampleReferences = -11854,
 		/// <summary>Indicates that the media data was corrupted.</summary>
@@ -388,7 +386,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify the behavior of the player when it finishes playing.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVPlayer.h
 	public enum AVPlayerActionAtItemEnd : long {
@@ -402,7 +399,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify the status of a <see cref="AVFoundation.AVPlayerItem" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVPlayerItem.h
 	public enum AVPlayerItemStatus : long {
@@ -416,7 +412,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify the load status of a given property.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAsynchronousKeyValueLoading.h
 	public enum AVKeyValueStatus : long {
@@ -434,7 +429,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values indicate the status of an <see cref="AVFoundation.AVPlayer" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVPlayer.h
 	public enum AVPlayerStatus : long {
@@ -448,7 +442,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values define restrictions relating to a <see cref="AVFoundation.AVAsset" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	// NSUInteger - AVAsset.h
@@ -469,7 +462,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values indicate the result of image generation.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAssetImageGenerator.h
 	public enum AVAssetImageGeneratorResult : long {
@@ -519,7 +511,6 @@ namespace AVFoundation {
 	[Deprecated (PlatformName.iOS, 27, 0, message: "Use 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.TvOS, 27, 0, message: "Use 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 27, 0, message: "Use 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	// NSUInteger - AVAudioSession.h
@@ -529,7 +520,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>An enumeration whose values define whether, after an audio session deactivates, previously interrupted audio sessions should or should not re-activate.</summary>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	// NSUInteger - AVAudioSession.h
@@ -540,7 +530,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values define whether an audio session should override the audio port and output via the built-in speaker.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionPortOverride : ulong {
@@ -549,13 +538,11 @@ namespace AVFoundation {
 		/// <summary>To be added.</summary>
 		[NoTV]
 		[NoMac] // Removed in Xcode 12 GM
-		[MacCatalyst (13, 1)]
 		Speaker = 0x73706b72, // 'spkr'
 	}
 
 	/// <summary>An enumeration whose values specify why an audio route changed.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionRouteChangeReason : ulong {
@@ -590,30 +577,24 @@ namespace AVFoundation {
 		/// <summary>Indicates that Bluetooth is allowed.</summary>
 		[NoMac] // Removed in Xcode 12 GM
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		AllowBluetooth = 4,
 		/// <summary>Indicates that the system output should be used by default.</summary>
 		[NoMac] // Removed in Xcode 12 GM
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		DefaultToSpeaker = 8,
 
 		/// <summary>Indicates that the output is typically spoken word output that should pause output from other sessions.</summary>
 		[NoMac] // Removed in Xcode 12 GM
-		[MacCatalyst (13, 1)]
 		InterruptSpokenAudioAndMixWithOthers = 17,
 		/// <summary>Indicates that Bluetooth A2DP is allowed.</summary>
 		[NoMac] // Removed in Xcode 12 GM
-		[MacCatalyst (13, 1)]
 		AllowBluetoothA2DP = 32,
 		/// <summary>Indicates that AirPlay is allowed.</summary>
 		[NoMac] // Removed in Xcode 12 GM
-		[MacCatalyst (13, 1)]
 		AllowAirPlay = 64,
 		[NoMac]
 		[NoTV]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		OverrideMutedMicrophoneInterruption = 128,
 		[iOS (26, 0), NoTV, NoMacCatalyst, NoMac]
 		BluetoothHighQualityRecording = 1uL << 19,
@@ -627,7 +608,6 @@ namespace AVFoundation {
 	[Deprecated (PlatformName.iOS, 27, 0, message: "Use 'AVAudioSession.DidBecomeInactiveNotification' and 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.TvOS, 27, 0, message: "Use 'AVAudioSession.DidBecomeInactiveNotification' and 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 27, 0, message: "Use 'AVAudioSession.DidBecomeInactiveNotification' and 'AVAudioSession.ResumptionRecommendationNotification' instead.")]
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSUInteger - AVAudioSession.h
 	public enum AVAudioSessionInterruptionType : ulong {
@@ -639,7 +619,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify various errors relating to <see cref="AVFoundation.AVAudioSession" />s.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVAudioSession.h
 	// typedef CF_ENUM(NSInteger, AVAudioSessionErrorCode) -> CoreAudioTypes.framework/Headers/AudioSessionTypes.h
@@ -676,7 +655,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify hints to autofocus. Used with <see cref="AVCaptureDevice.AutoFocusRangeRestriction" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -715,7 +693,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify whether a <see cref="AVFoundation.AVCaptureDevice" /> has been authorized by the user for use. Used with <see cref="AVFoundation.AVCaptureDevice.GetAuthorizationStatus(Foundation.NSString)" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	// NSInteger - AVCaptureDevice.h
@@ -732,7 +709,6 @@ namespace AVFoundation {
 
 	/// <summary>An enumeration whose values specify whether the <see cref="AVFoundation.AVSpeechSynthesizer" /> should pause or stop immediately or complete an entire word.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	// NSInteger - AVSpeechSynthesis.h
 	public enum AVSpeechBoundary : long {
@@ -744,7 +720,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates formats for audio data (see <see cref="AVFoundation.AVAudioFormat.CommonFormat" />).</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioCommonFormat : ulong {
 		/// <summary>To be added.</summary>
@@ -773,9 +748,7 @@ namespace AVFoundation {
 		SoundField = 3,
 		/// <summary>No localization is performed on the input data.</summary>
 		StereoPassThrough = 5,
-		[MacCatalyst (13, 1)]
 		HrtfHQ = 6,
-		[MacCatalyst (13, 1)]
 		Auto = 7,
 	}
 
@@ -788,7 +761,6 @@ namespace AVFoundation {
 	[Deprecated (PlatformName.TvOS, 17, 0, message: "Use 'AVAudioApplicationRecordPermission' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 17, 0, message: "Use 'AVAudioApplicationRecordPermission' instead.")]
 	[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'AVAudioApplicationRecordPermission' instead.")]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionRecordPermission : ulong {
 		/// <summary>The user has neither nor denied permission, generally because they have not yet interacted with the permissions dialog.</summary>
@@ -801,7 +773,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the valid values for <see cref="AVFoundation.AVAudioSessionSecondaryAudioHintEventArgs.Hint" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionSilenceSecondaryAudioHintType : ulong {
 		/// <summary>Another app's primary audio has started.</summary>
@@ -949,7 +920,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates possible values of the <see cref="AVSampleBufferAudioRenderer.Status" />, <see cref="AVSampleBufferDisplayLayer.Status" /> and <see cref="AVSampleBufferVideoRenderer.Status" /> fields.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVQueuedSampleBufferRenderingStatus : long {
 		/// <summary>No sample buffers have been enqueued yet.</summary>
@@ -962,7 +932,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates types of video stabilization supported by the device's format.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureVideoStabilizationMode : long {
@@ -972,9 +941,8 @@ namespace AVFoundation {
 		Standard = 1,
 		/// <summary>The "cinematic stabilization" algorithm should be used.</summary>
 		Cinematic = 2,
-		[MacCatalyst (14, 0)]
 		CinematicExtended = 3,
-		[iOS (17, 0), MacCatalyst (17, 0), TV (17, 0), NoMac]
+		[iOS (17, 0), TV (17, 0), NoMac]
 		PreviewOptimized = 4,
 		[iOS (18, 0), MacCatalyst (18, 0), TV (18, 0), NoMac]
 		CinematicExtendedEnhanced = 5,
@@ -986,7 +954,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates constants relating to the device's autofocus system.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureAutoFocusSystem : long {
@@ -1000,7 +967,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates ways that a capture session can be interrupted.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	[NoMac]
@@ -1014,7 +980,6 @@ namespace AVFoundation {
 		/// <summary>Indicates that the app was displayed in Slide Over, Split View, or PIP mode, which would result in resource contention and degraded capture quality.</summary>
 		VideoDeviceNotAvailableWithMultipleForegroundApps = 4,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
 		VideoDeviceNotAvailableDueToSystemPressure = 5,
 		[MacCatalyst (26, 0), TV (26, 0), NoMac, iOS (26, 0)]
 		SensitiveContentMitigationActivated = 6,
@@ -1022,20 +987,18 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the quality of speech synthesis.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceQuality : long {
 		/// <summary>To be added.</summary>
 		Default = 1,
 		/// <summary>To be added.</summary>
 		Enhanced = 2,
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		Premium = 3,
 	}
 
 	/// <summary>Enumerates the priming strategy for <see cref="AVFoundation.AVAudioConverterPrimeInfo" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterPrimeMethod : long {
 		/// <summary>To be added.</summary>
@@ -1048,7 +1011,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the state of the input stream.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterInputStatus : long {
 		/// <summary>To be added.</summary>
@@ -1061,7 +1023,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the state of the output stream during audio conversion.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioConverterOutputStatus : long {
 		/// <summary>To be added.</summary>
@@ -1074,7 +1035,6 @@ namespace AVFoundation {
 		Error = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum AVMusicSequenceLoadOptions : ulong {
@@ -1085,7 +1045,6 @@ namespace AVFoundation {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum AVMovieWritingOptions : ulong {
@@ -1118,7 +1077,6 @@ namespace AVFoundation {
 
 	[iOS (15, 0)]
 	[TV (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVSampleBufferRequestDirection : long {
 		/// <summary>To be added.</summary>
@@ -1132,7 +1090,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates how a sample buffer request is processed.</summary>
 	[iOS (15, 0)]
 	[TV (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVSampleBufferRequestMode : long {
 		/// <summary>The request is processed immediately.</summary>
@@ -1140,13 +1097,11 @@ namespace AVFoundation {
 		/// <summary>The request is needed by the time the generator's timebase reaches the sample's presentation time. The generator tries to deliver the data in time, and holds off loading it until it's needed.</summary>
 		Scheduled,
 		/// <summary>The request is processed when the system has capacity for it.</summary>
-		[MacCatalyst (13, 1)]
 		Opportunistic = 2,
 	}
 
 	/// <summary>Enumerates video capture color spaces.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureColorSpace : long {
@@ -1154,7 +1109,6 @@ namespace AVFoundation {
 		Srgb = 0,
 		/// <summary>Indicates the DCI-P3 color space with a CIE D65 white point.</summary>
 		P3D65 = 1,
-		[Introduced (PlatformName.MacCatalyst, 14, 1)]
 		[iOS (14, 1)]
 		[NoMac]
 		HlgBT2020 = 2,
@@ -1165,7 +1119,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates loop count limits.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVMusicTrackLoopCount : long {
 		/// <summary>Loops the music track indefinitely.</summary>
@@ -1174,7 +1127,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates allowable time <see cref="AVFoundation.AVPlayer.TimeControlStatus" /> values.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVPlayerTimeControlStatus : long {
 		/// <summary>Indicates that the player is paused.</summary>
@@ -1186,7 +1138,6 @@ namespace AVFoundation {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionIOType : long {
 		/// <summary>To be added.</summary>
@@ -1197,7 +1148,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the states of an <see cref="AVFoundation.AVPlayerLooper" /> object.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVPlayerLooperStatus : long {
 		/// <summary>The status of the looper is not currently available.</summary>
@@ -1236,7 +1186,6 @@ namespace AVFoundation {
 		SkipItem,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVContentKeyRequestStatus : long {
 		/// <summary>To be added.</summary>
@@ -1253,7 +1202,6 @@ namespace AVFoundation {
 		Failed,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum AVContentKeyRequestRetryReason {
 		/// <summary>To be added.</summary>
 		[Field ("AVContentKeyRequestRetryReasonTimedOut")]
@@ -1268,42 +1216,34 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates delivery methods for content keys.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	public enum AVContentKeySystem {
 		/// <summary>Indicates FairPlay.</summary>
 		[Field ("AVContentKeySystemFairPlayStreaming")]
 		FairPlayStreaming = 0,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVContentKeySystemClearKey")]
 		ClearKey = 1,
 
 		/// <summary>Indicates a clear system.</summary>
-		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVContentKeySystem.SystemClearKey' instead.")]
 		AVContentKeySystemClearKey = ClearKey,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVContentKeySystemAuthorizationToken")]
 		AuthorizationToken = 2,
 	}
 
 	// Convience enum for native string values 
 	/// <summary>Enumerates presets for asset export sessions.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AVAssetExportSessionPreset {
 		/// <summary>Indicates a low quality QuickTime file.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetLowQuality")]
 		LowQuality = 0, // AVAssetExportPresetLowQuality
 
 		/// <summary>Indicates a medium quality QuickTime file.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetMediumQuality")]
 		MediumQuality = 1, // AVAssetExportPresetMediumQuality
 
 		/// <summary>Indicates the highest quality QuickTime file.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHighestQuality")]
 		HighestQuality = 2, // AVAssetExportPresetHighestQuality
 
@@ -1324,7 +1264,6 @@ namespace AVFoundation {
 		Preset1920x1080 = 6, // AVAssetExportPreset1920x1080
 
 		/// <summary>Indicates 3840x2160 output.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPreset3840x2160")]
 		Preset3840x2160 = 7, // AVAssetExportPreset3840x2160
 
@@ -1337,38 +1276,31 @@ namespace AVFoundation {
 		Passthrough = 9, // AVAssetExportPresetPassthrough
 
 #if !XAMCORE_5_0
-		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVOutputSettingsPreset.PresetHevc1920x1080' instead if you're looking for the 'AVOutputSettingsPresetHEVC1920x1080' constant, or 'Hevc1920x1080' if you're looking for the 'AVAssetExportPresetHEVC1920x1080 constant.")]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080")]
 		PresetHevc1920x1080 = 11,
 
-		[MacCatalyst (13, 1)]
 		[Obsolete ("Use 'AVOutputSettingsPreset.PresetHevc3840x2160' instead if you're looking for the 'AVOutputSettingsPresetHEVC3840x2160' constant, or 'Hevc3840x2160' if you're looking for the 'AVAssetExportPresetHEVC3840x2160' constant.")]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160")]
 		PresetHevc3840x2160 = 12,
 #endif // !XAMCORE_5_0
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVCHighestQuality")]
 		HevcHighestQuality,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC3840x2160")]
 		Hevc3840x2160,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC1920x1080")]
 		Hevc1920x1080,
 
-		[NoTV, MacCatalyst (15, 0), iOS (15, 0)]
+		[NoTV, iOS (15, 0)]
 		[Field ("AVAssetExportPresetAppleProRes4444LPCM")]
 		AppleProRes4444Lpcm,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC1920x1080WithAlpha")]
 		Hevc1920x1080WithAlpha,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVC3840x2160WithAlpha")]
 		Hevc3840x2160WithAlpha,
 
@@ -1377,15 +1309,14 @@ namespace AVFoundation {
 		[Field ("AVAssetExportPresetHEVC7680x4320")]
 		Hevc7680x4320,
 
-		[MacCatalyst (13, 1)]
 		[Field ("AVAssetExportPresetHEVCHighestQualityWithAlpha")]
 		HevcHighestQualityWithAlpha,
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Field ("AVAssetExportPresetMVHEVC960x960")]
 		MvHevc960x960,
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Field ("AVAssetExportPresetMVHEVC1440x1440")]
 		MvHevc1440x1440,
 
@@ -1404,7 +1335,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the presets for output settings.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AVOutputSettingsPreset {
 		/// <summary>Video with a size of 640x480.</summary>
 		[Field ("AVOutputSettingsPreset640x480")]
@@ -1423,27 +1353,22 @@ namespace AVFoundation {
 		Preset1920x1080 = 3,
 
 		/// <summary>Video with a size of 3840x2160.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPreset3840x2160")]
 		Preset3840x2160 = 4,
 
 		/// <summary>HEVC video with a size of 1920x1080.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080")]
 		PresetHevc1920x1080 = 11, // we added the wrong value in the export enum, we use the same so that they can be swap
 
 		/// <summary>HEVC video with a size of 3840x2160.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160")]
 		PresetHevc3840x2160 = 12, // we added the wrong value in the export enum, we use the same so that they can be swap
 
 		/// <summary>HEVC video with an alpha channel and a size of 1920x1080.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC1920x1080WithAlpha")]
 		PresetHevc1920x1080WithAlpha = 13,
 
 		/// <summary>HEVC video with an alpha channel and a size of 3840x2160.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("AVOutputSettingsPresetHEVC3840x2160WithAlpha")]
 		PresetHevc3840x2160WithAlpha = 14,
 
@@ -1455,12 +1380,12 @@ namespace AVFoundation {
 		PresetHevc7680x4320 = 15,
 
 		/// <summary>MV-HEVC (multiview) video with a size of 960x960 for each view.</summary>
-		[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC960x960")]
 		PresetMvHevc960x960 = 16,
 
 		/// <summary>MV-HEVC (multiview) video with a size of 1440x1440 for each view.</summary>
-		[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVOutputSettingsPresetMVHEVC1440x1440")]
 		PresetMvHevc1440x1440 = 17,
 
@@ -1482,7 +1407,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates depth data accuracy types.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	public enum AVDepthDataAccuracy : long {
 		/// <summary>Indicates that the depth data indicate relative depths from depth to depth.</summary>
@@ -1493,7 +1417,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates whether manual rendering is done offline or under real-time constraints.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEngineManualRenderingMode : long {
 		/// <summary>To be added.</summary>
@@ -1504,7 +1427,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates status of manual rendering.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEngineManualRenderingStatus : long {
 		/// <summary>To be added.</summary>
@@ -1518,7 +1440,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the route sharing policies of an audio session.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioSessionRouteSharingPolicy : ulong {
 		/// <summary>Follow the standard rules for audio routing.</summary>
@@ -1538,11 +1459,9 @@ namespace AVFoundation {
 		/// <summary>Route to the same output as other long-form video apps.</summary>
 		[NoTV]
 		[NoMac]
-		[MacCatalyst (14, 0)]
 		LongFormVideo = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioPlayerNodeCompletionCallbackType : long {
 		/// <summary>To be added.</summary>
@@ -1555,7 +1474,6 @@ namespace AVFoundation {
 
 	/// <summary>Error codes for manual rendering errors.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	public enum AVAudioEngineManualRenderingError {
 		/// <summary>To be added.</summary>
 		InvalidMode = -80800,
@@ -1567,7 +1485,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates states for physical image stabilization hardware.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureLensStabilizationStatus : long {
@@ -1585,7 +1502,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates reasons for dropped capture data.</summary>
 	/// <remarks>To be added.</remarks>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCaptureOutputDataDroppedReason : long {
@@ -1599,7 +1515,6 @@ namespace AVFoundation {
 		Discontinuity = 3,
 	}
 
-	[MacCatalyst (13, 1)]
 	public enum AVVideoApertureMode {
 		/// <summary>To be added.</summary>
 		[Field ("AVVideoApertureModeCleanAperture")]
@@ -1614,7 +1529,6 @@ namespace AVFoundation {
 		EncodedPixels = 2,
 	}
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	public enum AVAssetDownloadedAssetEvictionPriority {
 		/// <summary>To be added.</summary>
 		[Field ("AVAssetDownloadedAssetEvictionPriorityDefault")]
@@ -1626,7 +1540,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates where an asset writer input places its media data in the output file.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AVAssetWriterInputMediaDataLocation {
 		/// <summary>The media data is interleaved with the main media data.</summary>
 		[Field ("AVAssetWriterInputMediaDataLocationInterleavedWithMainMediaData")]
@@ -1725,7 +1638,6 @@ namespace AVFoundation {
 
 	/// <summary>Constants for known video codecs.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (15, 0)]
 	public enum AVVideoCodecType {
 		/// <summary>To be added.</summary>
 		[Field ("AVVideoCodecTypeH264")]
@@ -1747,19 +1659,15 @@ namespace AVFoundation {
 		[Field ("AVVideoCodecTypeHEVC")]
 		Hevc = 5,
 
-		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422HQ")]
 		AppleProRes422HQ = 6,
 
-		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422LT")]
 		AppleProRes422LT = 7,
 
-		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeAppleProRes422Proxy")]
 		AppleProRes422Proxy = 8,
 
-		[MacCatalyst (15, 0)]
 		[Field ("AVVideoCodecTypeHEVCWithAlpha")]
 		HevcWithAlpha = 9,
 
@@ -1780,7 +1688,6 @@ namespace AVFoundation {
 		AppleProResRawHQ = 13,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	public enum AVDepthDataQuality : long {
 		/// <summary>To be added.</summary>
@@ -1790,7 +1697,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the factors that contribute to system pressure on a capture device.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[NoMac]
 	[Flags]
@@ -1805,7 +1711,7 @@ namespace AVFoundation {
 		/// <summary>The depth module temperature is elevated.</summary>
 		DepthModuleTemperature = (1 << 2),
 		/// <summary>The camera temperature is elevated.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		CameraTemperature = (1uL << 3),
 		/// <summary>Indicates that the system is 30 seconds away from unexpected power off.</summary>
 		[iOS (27, 0), TV (27, 0), MacCatalyst (27, 0)]
@@ -1813,7 +1719,6 @@ namespace AVFoundation {
 	}
 
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	[Deprecated (PlatformName.MacCatalyst, 26, 0, "Use 'AVPlayer.EligibleForHdrpPlayback' instead.")]
@@ -1829,7 +1734,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Specifies options for activating an audio session.</summary>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	[Native]
 	public enum AVAudioSessionActivationOptions : ulong {
@@ -1885,7 +1789,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the genders of a synthesized voice.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceGender : long {
 		/// <summary>The gender isn't specified.</summary>
@@ -1896,7 +1799,6 @@ namespace AVFoundation {
 		Female,
 	}
 	/// <summary>Enumerates the trade-offs between photo quality and capture speed.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[TV (17, 0)]
 	[Native]
 	public enum AVCapturePhotoQualityPrioritization : long {
@@ -1909,7 +1811,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the output types an audio environment can render for.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudioEnvironmentOutputType : long {
 		/// <summary>Choose the output type automatically based on the current audio route.</summary>
@@ -1923,7 +1824,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates how a 3D mixer renders an audio source.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudio3DMixingSourceMode : long {
 		/// <summary>Spatialize the source if it's mono, otherwise leave it as is.</summary>
@@ -1937,7 +1837,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates how a point source is rendered when it's inside the listener's head.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum AVAudio3DMixingPointSourceInHeadMode : long {
 		/// <summary>The source is rendered as a single mono signal.</summary>
@@ -1949,7 +1848,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the types of segment data produced by an asset writer.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AVAssetSegmentType : long {
 		/// <summary>The segment is an initialization segment.</summary>
@@ -1961,7 +1859,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the audio formats that can be spatialized.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Flags]
 	[Native]
 	public enum AVAudioSpatializationFormats : ulong {
@@ -1978,7 +1875,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the device orientations used to orient stereo audio.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum AVAudioStereoOrientation : long {
 		/// <summary>No orientation.</summary>
@@ -1996,7 +1892,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the profiles of a file type.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AVFileTypeProfile {
 		/// <summary>No profile.</summary>
 		[Field (null)]
@@ -2012,7 +1907,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the audio categories used when arbitrating audio routes.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVAudioRoutingArbitrationCategory : long {
 		/// <summary>The app is playing audio.</summary>
@@ -2024,19 +1918,16 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the types of data in a content key response.</summary>
-	[MacCatalyst (13, 1)]
 	public enum AVContentKeyResponseDataType {
 		/// <summary>The response contains FairPlay Streaming key response data.</summary>
 		FairPlayStreamingKeyResponseData,
 		/// <summary>The response contains authorization token data.</summary>
-		[MacCatalyst (13, 1)]
 		AuthorizationTokenData,
 	}
 
 	/// <summary>Enumerates the options for a rate change in a delegating playback coordinator.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AVDelegatingPlaybackCoordinatorRateChangeOptions : ulong {
@@ -2049,7 +1940,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the options for a seek in a delegating playback coordinator.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Flags]
 	[Native]
 	public enum AVDelegatingPlaybackCoordinatorSeekOptions : ulong {
@@ -2062,7 +1952,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the microphone modes.</summary>
 	[TV (17, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVCaptureMicrophoneMode : long {
 		/// <summary>Standard microphone processing.</summary>
@@ -2076,7 +1965,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the system user interfaces for controlling capture.</summary>
 	[TV (17, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVCaptureSystemUserInterface : long {
 		/// <summary>The system user interface for video effects.</summary>
@@ -2088,7 +1976,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates how a player behaves with audiovisual content when the app moves to the background.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	[Native]
 	public enum AVPlayerAudiovisualBackgroundPlaybackPolicy : long {
 		/// <summary>The system decides whether playback continues.</summary>
@@ -2102,7 +1989,6 @@ namespace AVFoundation {
 	/// <summary>Enumerates the reasons coordinated playback was suspended.</summary>
 	[TV (15, 0)]
 	[iOS (15, 0)]
-	[MacCatalyst (15, 0)]
 	public enum AVCoordinatedPlaybackSuspensionReason {
 
 		/// <summary>The audio session was interrupted.</summary>
@@ -2297,7 +2183,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates how a virtual capture device switches its primary constituent device.</summary>
 	[TV (17, 0)]
-	[MacCatalyst (15, 0)]
 	[iOS (15, 0)]
 	[Native]
 	public enum AVCapturePrimaryConstituentDeviceSwitchingBehavior : long {
@@ -2313,7 +2198,6 @@ namespace AVFoundation {
 
 	/// <summary>Enumerates the conditions under which a virtual device is allowed to switch its primary constituent device when switching is restricted.</summary>
 	[TV (17, 0)]
-	[MacCatalyst (15, 0)]
 	[iOS (15, 0)]
 	[Flags]
 	[Native]
@@ -2347,7 +2231,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the MIDI control change message types.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	[Native]
 	[NativeName ("AVMIDIControlChangeMessageType")]
 	public enum AVMidiControlChangeMessageType : long {
@@ -2424,7 +2308,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the MIDI meta event types.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	[Native]
 	[NativeName ("AVMIDIMetaEventType")]
 	public enum AVMidiMetaEventType : long {
@@ -2463,7 +2347,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the speech activity events detected by voice processing.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVAudioVoiceProcessingSpeechActivityEvent : long {
 		/// <summary>Speech has started.</summary>
@@ -2473,7 +2357,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the authorization statuses for using a Personal Voice.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVSpeechSynthesisPersonalVoiceAuthorizationStatus : ulong {
 		/// <summary>The user hasn't been asked yet.</summary>
@@ -2487,7 +2371,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the traits of a synthesized voice.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVSpeechSynthesisVoiceTraits : ulong {
 		/// <summary>No traits.</summary>
@@ -2498,7 +2382,7 @@ namespace AVFoundation {
 		IsPersonalVoice = 1uL << 1,
 	}
 	/// <summary>Enumerates how alternate audio tracks are handled when exporting with an <see cref="AVAssetExportSession" />.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	[Native, Flags]
 	public enum AVAssetTrackGroupOutputHandling : ulong {
 		/// <summary>No special handling; the default behavior applies.</summary>
@@ -2510,7 +2394,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the types of marker produced during speech synthesis.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	[Native]
 	public enum AVSpeechSynthesisMarkerMark : long {
 		/// <summary>A marker for a phoneme.</summary>
@@ -2526,7 +2410,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates how much other audio is reduced while voice processing is active.</summary>
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Native]
 	public enum AVAudioVoiceProcessingOtherAudioDuckingLevel : long {
 		/// <summary>Use the system's default ducking level.</summary>
@@ -2540,7 +2424,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates whether a photo output is ready to capture a photo.</summary>
-	[TV (17, 0), MacCatalyst (17, 0), iOS (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVCapturePhotoOutputCaptureReadiness : long {
 		/// <summary>The capture session isn't running.</summary>
@@ -2556,7 +2440,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates where a looped item is placed relative to the existing items in the queue.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum AVPlayerLooperItemOrdering : long {
 		/// <summary>Before the existing items.</summary>
@@ -2578,7 +2462,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the statuses of an asset list response for an interstitial event.</summary>
-	[TV (16, 4), iOS (16, 4), MacCatalyst (16, 4)]
+	[TV (16, 4), iOS (16, 4)]
 	[Native]
 	public enum AVPlayerInterstitialEventAssetListResponseStatus : long {
 		/// <summary>The asset list is available.</summary>
@@ -2590,7 +2474,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the kinds of special playback configurations an asset can require.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	enum AVAssetPlaybackConfigurationOption {
 		/// <summary>The asset contains stereoscopic video.</summary>
 		[Field ("AVAssetPlaybackConfigurationOptionStereoVideo")]
@@ -2617,7 +2501,7 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates the cues of an interstitial event.</summary>
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	[TV (16, 0), iOS (16, 0)]
 	enum AVPlayerInterstitialEventCue {
 		/// <summary>No cue.</summary>
 		[Field ("AVPlayerInterstitialEventNoCue")]
@@ -2726,6 +2610,42 @@ namespace AVFoundation {
 		AVSpatialLive = 41,
 		/// <summary>Content that is passed through without additional processing.</summary>
 		Passthrough = 42,
+		/// <summary>Podcast or audiobook audio in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		PodcastAudiobookTraditional = 43,
+		/// <summary>Spatial podcast or audiobook audio.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		PodcastAudiobookSpatial = 44,
+		/// <summary>An alarm sound in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		AlarmTraditional = 45,
+		/// <summary>A spatial alarm sound.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		AlarmSpatial = 46,
+		/// <summary>A ringtone in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		RingtoneTraditional = 47,
+		/// <summary>A spatial ringtone.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		RingtoneSpatial = 48,
+		/// <summary>A spoken system response in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		SpokenResponseTraditional = 49,
+		/// <summary>A spatial spoken system response.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		SpokenResponseSpatial = 50,
+		/// <summary>A user-interface feedback sound in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		FeedbackSoundTraditional = 51,
+		/// <summary>A spatial user-interface feedback sound.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		FeedbackSoundSpatial = 52,
+		/// <summary>Another system sound in a traditional channel-based format.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		OtherSystemSoundTraditional = 53,
+		/// <summary>Another spatial system sound.</summary>
+		[MacCatalyst (27, 3), TV (27, 3), Mac (27, 3), iOS (27, 3)]
+		OtherSystemSoundSpatial = 54,
 	}
 
 	/// <summary>Enumerates the dynamic range control configurations for audio.</summary>

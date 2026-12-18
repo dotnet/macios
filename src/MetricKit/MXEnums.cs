@@ -9,7 +9,7 @@ using CoreFoundation;
 
 namespace MetricKit {
 	/// <summary>Enumerates the errors that MetricKit reports for launch tasks.</summary>
-	[NoMac, iOS (16, 0), MacCatalyst (16, 0), NoTV]
+	[NoMac, iOS (16, 0), NoTV]
 	[ErrorDomain ("MXErrorDomain")]
 	[Native]
 	public enum MXErrorCode : long {

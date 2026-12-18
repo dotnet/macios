@@ -77,7 +77,8 @@
 			 />
 	</Target>
 
-	<Target Name="_DeployToDevice" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true'">
+	<!-- For remote runs (see Xamarin.ConfigureMac.targets), the RunCommand proxy installs the app on the Mac, so there's nothing to deploy here. -->
+	<Target Name="_DeployToDevice" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true' And '$(_UseRemoteRun)' != 'true'">
 		<Exec SessionId="$(BuildSessionId)" Command="'$(MlaunchPath)' $(MlaunchInstallArguments)" />
 	</Target>
 
@@ -95,7 +96,9 @@
 	<Target Name="DeployToDevice" DependsOnTargets="_ValidateHotReloadConfiguration;_DeployToDevice" Condition="'$(SdkIsMobile)' == 'true'">
 	</Target>
 
-	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ComputeMlaunchRunArguments" Condition="'$(SdkIsDesktop)' != 'true'" />
+	<!-- Remote runs ($(_UseRemoteRun), set in Xamarin.ConfigureMac.targets) use $(_ComputeRemoteRunArgumentsDependsOn) instead, and don't enumerate devices. -->
+	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_ComputeLocalMlaunchRunArguments;$(_ComputeRemoteRunArgumentsDependsOn)" Condition="'$(SdkIsDesktop)' != 'true'" />
+	<Target Name="_ComputeLocalMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ComputeMlaunchRunArguments" Condition="'$(_UseRemoteRun)' != 'true'" />
 
 	<Target Name="_ComputeMlaunchRunArguments" Condition="'$(Help)' != 'true'">
 		<!-- Launching from the command line on windows hasn't been implemented: https://github.com/dotnet/macios/issues/16609 -->

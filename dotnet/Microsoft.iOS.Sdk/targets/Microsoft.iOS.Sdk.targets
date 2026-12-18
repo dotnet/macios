@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="Xamarin.Shared.Sdk.targets" />
+  <!-- On Windows, Microsoft.iOS.Windows.Sdk imports Xamarin.ConfigureMac.targets (through Xamarin.Messaging.targets). -->
+  <Import Project="$(MSBuildThisFileDirectory)..\tools\msbuild\Xamarin.ConfigureMac.targets" Condition="!$([MSBuild]::IsOSPlatform('windows'))" />
 </Project>

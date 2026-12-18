@@ -518,8 +518,8 @@ namespace AudioToolbox {
 				// }
 				//
 				unsafe {
-					var ptr = (AudioFileMarker*) this.ptr + 2 * sizeof (int) + index * sizeof (AudioFileMarker);
-					return *ptr;
+					var markers = (AudioFileMarker*) ((byte*) ptr + 2 * sizeof (uint));
+					return markers [index];
 				}
 			}
 		}
@@ -538,7 +538,9 @@ namespace AudioToolbox {
 				return;
 
 			for (int i = 0; i < Count; ++i) {
-				CFObject.CFRelease (this [i].Name_cfstringref);
+				var name = this [i].Name_cfstringref;
+				if (name != IntPtr.Zero)
+					CFObject.CFRelease (name);
 			}
 
 			Marshal.FreeHGlobal (ptr);
@@ -583,6 +585,14 @@ namespace AudioToolbox {
 		//	AudioFileMarker		mMarkers[1]; // this is a variable length array of mNumberMarkers elements
 		// }
 
+		[StructLayout (LayoutKind.Sequential)]
+		struct Header {
+			public uint RegionID;
+			public IntPtr Name;
+			public AudioFileRegionFlags Flags;
+			public int Count;
+		}
+
 		/// <summary>Create a new <see cref="AudioFileRegion" /> instance, wrapping a native pointer.</summary>
 		/// <param name="ptr">The native pointer to wrap.</param>
 		public AudioFileRegion (IntPtr ptr)
@@ -591,9 +601,9 @@ namespace AudioToolbox {
 		}
 
 		/// <summary>The region identifier for this region.</summary>
-		public uint RegionID {
+		public unsafe uint RegionID {
 			get {
-				return (uint) Marshal.ReadInt32 (ptr);
+				return ((Header*) ptr)->RegionID;
 			}
 		}
 
@@ -604,23 +614,23 @@ namespace AudioToolbox {
 			}
 		}
 
-		internal IntPtr NameWeak {
+		internal unsafe IntPtr NameWeak {
 			get {
-				return Marshal.ReadIntPtr (ptr, sizeof (uint));
+				return ((Header*) ptr)->Name;
 			}
 		}
 
 		/// <summary>The flags for this region.</summary>
 		public unsafe AudioFileRegionFlags Flags {
 			get {
-				return (AudioFileRegionFlags) Marshal.ReadInt32 (ptr, sizeof (uint) + sizeof (IntPtr));
+				return ((Header*) ptr)->Flags;
 			}
 		}
 
 		/// <summary>The number of elements in this region.</summary>
 		public unsafe int Count {
 			get {
-				return Marshal.ReadInt32 (ptr, 2 * sizeof (uint) + sizeof (IntPtr));
+				return ((Header*) ptr)->Count;
 			}
 		}
 
@@ -633,15 +643,15 @@ namespace AudioToolbox {
 					throw new ArgumentOutOfRangeException (nameof (index));
 
 				unsafe {
-					var ptr = (AudioFileMarker*) this.ptr + 3 * sizeof (int) + sizeof (IntPtr) + index * sizeof (AudioFileMarker);
-					return *ptr;
+					var markers = (AudioFileMarker*) ((byte*) ptr + sizeof (Header));
+					return markers [index];
 				}
 			}
 		}
 
 		internal unsafe int TotalSize {
 			get {
-				return Count * sizeof (AudioFileMarker);
+				return sizeof (Header) + Count * sizeof (AudioFileMarker);
 			}
 		}
 	}

@@ -18,8 +18,8 @@ Xamarin.iOS and Xamarin.Mac apps.
 
 For trimmed arm64 assemblies using CoreCLR or NativeAOT, the build rewrites eligible
 `objc_msgSend` and `objc_msgSendSuper` imports to call a shared trampoline linked into
-the app (`__Internal`). Each wrapper passes the calculated stack size, receiver,
-and direct/super dispatch flag in a descriptor. The trampoline copies the stack
+the app (`__Internal`). Each wrapper passes the receiver, the class (for super sends)
+and the calculated stack size in a descriptor. The trampoline copies the stack
 arguments instead of looking up the Objective-C method signature on every call.
 Rewritten sends retain the native exception-catching
 boundary and normal GC transitions.

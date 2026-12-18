@@ -555,45 +555,44 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime
 Microsoft.MacCatalyst.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime::objc_exception_mode
 Microsoft.MacCatalyst.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime/InitializationOptions::MarshalObjectiveCExceptionMode
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr(ObjCRuntime.ObjCSuper*, System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle(ObjCRuntime.ObjCSuper*, System.IntPtr, ObjCRuntime.NativeHandle)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend(System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, CoreGraphics.CGRect)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, CoreGraphics.CGRect)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect(System.IntPtr, System.IntPtr, CoreGraphics.CGRect)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend(System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr_Native(ObjCRuntime.Messaging/<ObjCMessageSendArguments>*, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Messaging/<ObjCMessageSendArguments>
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeAttribute..ctor()
 Microsoft.MacCatalyst.dll:ObjCRuntime.NativeHandle
@@ -671,6 +670,9 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCException.get_Name()
 Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCException.get_NSException()
 Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCException.get_Reason()
 Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCException.ToString()
+Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCMessageSendArguments
+Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCSuper
 Microsoft.MacCatalyst.dll:ObjCRuntime.ObjCSuper..ctor(Foundation.NSObject)
 Microsoft.MacCatalyst.dll:ObjCRuntime.ProtocolProxyAttribute
@@ -685,8 +687,8 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.LookupUnmanagedFunctionInT
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|299_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|298_0`1(ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|298_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|297_0`1(ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -729,7 +731,7 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_object_get_type(System.IntP
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_raise_appdomain_unhandled_exception_event(System.IntPtr, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_runtime_invoke_method(ObjCRuntime.Runtime/MonoObject*, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_set_array_struct_value(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.Int32, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_sizeof(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_string_to_utf8(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.bridge_type_to_class(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
@@ -881,7 +883,7 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.set_flags_for_nsobject(System.IntP
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SetArrayObjectValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SetArrayStructValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SetFlagsForNSObject(System.IntPtr, System.UInt32)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*, System.Int32)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SizeOf(ObjCRuntime.Runtime/MonoObject*)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SizeOf(System.Type)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.SlowIsUserType(System.IntPtr)
@@ -911,7 +913,6 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.UnwrapNSException(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.write(System.Int32, System.Byte[], System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.WriteStructure(System.Object)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.xamarin_get_gchandle(System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.xamarin_is_managed_pending_exception()
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.xamarin_is_user_type(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.xamarin_locate_assembly_resource(System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr, System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.xamarin_locate_assembly_resource(System.String, System.String, System.String, out System.String&)
@@ -1145,11 +1146,11 @@ Microsoft.MacCatalyst.dll:System.IntPtr Foundation.NSObject::__data
 Microsoft.MacCatalyst.dll:System.IntPtr Foundation.NSObject/NSObject_Disposer::class_ptr
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.BlockCollector::block
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Libraries/CoreFoundation::Handle
-Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Messaging/<ObjCMessageSendArguments>::FrameLength
-Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Messaging/<ObjCMessageSendArguments>::IsSuper
-Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Messaging/<ObjCMessageSendArguments>::Receiver
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.NativeHandle::handle
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.NativeHandle::Handle()
+Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::classHandle
+Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::frameLength
+Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::receiver
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime::NSObjectClass
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_get
 Microsoft.MacCatalyst.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_setref

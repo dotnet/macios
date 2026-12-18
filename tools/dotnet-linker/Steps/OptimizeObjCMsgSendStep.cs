@@ -55,8 +55,11 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			return false;
 
 		var check = abr.GetMethodReference (abr.PlatformAssembly, abr.ObjCRuntime_Runtime, "ThrowPendingException", v => !v.HasParameters);
+		var arguments = abr.ObjCRuntime_ObjCMessageSendArguments;
+		var directConstructor = abr.GetMethodReference (abr.PlatformAssembly, arguments, ".ctor", "ObjCMessageSendArguments::.ctor(IntPtr,nint)", v => !v.Parameters [0].ParameterType.IsPointer);
+		var superConstructor = abr.GetMethodReference (abr.PlatformAssembly, arguments, ".ctor", "ObjCMessageSendArguments::.ctor(ObjCSuper*,nint)", v => v.Parameters [0].ParameterType.IsPointer);
 		methodNames ??= new HashSet<string> (method.DeclaringType.Methods.Select (v => v.Name));
-		Rewrite (method, length, check, methodNames);
+		Rewrite (method, length, check, directConstructor, superConstructor, methodNames);
 		return true;
 	}
 
@@ -67,11 +70,14 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			&& TryComputeFrameLength (method, out length);
 	}
 
-	public static void Rewrite (MethodDefinition method, int length, MethodReference check, HashSet<string>? methodNames = null)
+	public static void Rewrite (MethodDefinition method, int length, MethodReference check, MethodReference directConstructor, MethodReference superConstructor, HashSet<string>? methodNames = null)
 	{
 		methodNames ??= new HashSet<string> (method.DeclaringType.Methods.Select (v => v.Name));
 		var module = method.Module;
 		check = module.ImportReference (check);
+		directConstructor = module.ImportReference (directConstructor);
+		superConstructor = module.ImportReference (superConstructor);
+		var arguments = directConstructor.DeclaringType;
 		var library = module.ModuleReferences.FirstOrDefault (v => v.Name == "__Internal");
 		if (library is null) {
 			library = new ModuleReference ("__Internal");
@@ -80,16 +86,6 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 		var name = method.Name + "_Native";
 		while (!methodNames.Add (name))
 			name += "_";
-		var arguments = method.DeclaringType.NestedTypes.FirstOrDefault (v => v.Name == "<ObjCMessageSendArguments>");
-		if (arguments is null) {
-			arguments = new TypeDefinition ("", "<ObjCMessageSendArguments>",
-				TypeAttributes.NestedPrivate | TypeAttributes.SequentialLayout | TypeAttributes.Sealed,
-				new TypeReference ("System", "ValueType", module, module.TypeSystem.CoreLibrary));
-			arguments.Fields.Add (new FieldDefinition ("FrameLength", FieldAttributes.Public, module.TypeSystem.IntPtr));
-			arguments.Fields.Add (new FieldDefinition ("Receiver", FieldAttributes.Public, module.TypeSystem.IntPtr));
-			arguments.Fields.Add (new FieldDefinition ("IsSuper", FieldAttributes.Public, module.TypeSystem.IntPtr));
-			method.DeclaringType.NestedTypes.Add (arguments);
-		}
 		var native = new MethodDefinition (name, MethodAttributes.Private | MethodAttributes.Static | MethodAttributes.PInvokeImpl, method.ReturnType) {
 			ImplAttributes = MethodImplAttributes.PreserveSig,
 			PInvokeInfo = new PInvokeInfo (method.PInvokeInfo.Attributes, "xamarin_fixed_objc_msgSend", library),
@@ -108,10 +104,6 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 		method.Body.Variables.Add (local);
 		var il = method.Body.GetILProcessor ();
 		il.Emit (OpCodes.Ldloca, local);
-		il.Emit (OpCodes.Ldc_I4, length);
-		il.Emit (OpCodes.Conv_I);
-		il.Emit (OpCodes.Stfld, arguments.Fields [0]);
-		il.Emit (OpCodes.Ldloca, local);
 		il.Emit (OpCodes.Ldarg, method.Parameters [0]);
 		var receiverType = method.Parameters [0].ParameterType;
 		if (receiverType.FullName == "ObjCRuntime.NativeHandle") {
@@ -119,14 +111,11 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 				&& v.ReturnType.MetadataType == MetadataType.IntPtr && v.Parameters.Count == 1
 				&& v.Parameters [0].ParameterType.FullName == receiverType.FullName);
 			il.Emit (OpCodes.Call, module.ImportReference (conversion));
-		} else {
-			il.Emit (OpCodes.Conv_I);
 		}
-		il.Emit (OpCodes.Stfld, arguments.Fields [1]);
-		il.Emit (OpCodes.Ldloca, local);
-		il.Emit (super ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_0);
+		// For super sends the receiver is a pointer to an objc_super struct.
+		il.Emit (OpCodes.Ldc_I4, length);
 		il.Emit (OpCodes.Conv_I);
-		il.Emit (OpCodes.Stfld, arguments.Fields [2]);
+		il.Emit (OpCodes.Call, super ? superConstructor : directConstructor);
 		il.Emit (OpCodes.Ldloca, local);
 		il.Emit (OpCodes.Conv_U);
 		foreach (var parameter in method.Parameters.Skip (1))

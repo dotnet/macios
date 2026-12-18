@@ -1815,4 +1815,29 @@ static void create_thread_exit_object_key (void)
 }
 @end
 
+@implementation FixedFrameMessageSendBase
+-(NSString *) tinyAfterRegisters:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 tiny:(struct FixedFrameTiny)tiny b:(unsigned char)b s:(short)s i:(int)i c:(unsigned char)c
+{
+	return [NSString stringWithFormat: @"%ld %ld %ld %ld %ld %ld %d %d %d %d %d %d %d", a0, a1, a2, a3, a4, a5, tiny.a, tiny.b, tiny.c, b, s, i, c];
+}
+
+-(NSString *) floatsAndLargeFrame:(double)d0 d1:(double)d1 d2:(double)d2 d3:(double)d3 d4:(double)d4 d5:(double)d5 d6:(double)d6 d7:(double)d7 a0:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 hfa:(struct FixedFrameHfa)hfa f:(float)f l0:(long)l0 l1:(long)l1 l2:(long)l2 l3:(long)l3 l4:(long)l4 l5:(long)l5 l6:(long)l6 l7:(long)l7 l8:(long)l8 l9:(long)l9 d:(double)d
+{
+	return [NSString stringWithFormat: @"%g %g %g %g %g %g %g %g %ld %ld %ld %ld %ld %ld %g %g %g %g %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %g",
+		d0, d1, d2, d3, d4, d5, d6, d7, a0, a1, a2, a3, a4, a5, hfa.a, hfa.b, hfa.c, f, l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, d];
+}
+@end
+
+@implementation FixedFrameMessageSendDerived
+-(NSString *) tinyAfterRegisters:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 tiny:(struct FixedFrameTiny)tiny b:(unsigned char)b s:(short)s i:(int)i c:(unsigned char)c
+{
+	return @"derived";
+}
+
+-(NSString *) floatsAndLargeFrame:(double)d0 d1:(double)d1 d2:(double)d2 d3:(double)d3 d4:(double)d4 d5:(double)d5 d6:(double)d6 d7:(double)d7 a0:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 hfa:(struct FixedFrameHfa)hfa f:(float)f l0:(long)l0 l1:(long)l1 l2:(long)l2 l3:(long)l3 l4:(long)l4 l5:(long)l5 l6:(long)l6 l7:(long)l7 l8:(long)l8 l9:(long)l9 d:(double)d
+{
+	return @"derived";
+}
+@end
+
 #include "libtest.decompile.m"

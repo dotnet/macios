@@ -185,6 +185,35 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 	}
 
 	[Test]
+	public void NFloatAggregatesAndEnums ()
+	{
+		using var module = ModuleDefinition.CreateModule ("Test", ModuleKind.Dll);
+		var nfloat = new TypeReference ("System.Runtime.InteropServices", "NFloat", module, module.TypeSystem.CoreLibrary, true);
+		// Four NFloats is an HFA: two use all eight floating-point registers, the third goes on the stack.
+		var four = CreateStruct (module, "FourNFloats", nfloat, 4);
+		AssertFrame (CreateMethod (module, four, four), 0);
+		AssertFrame (CreateMethod (module, four, four, four), 32);
+		// Six NFloats is too big for an HFA, so each is passed as a pointer in a general-purpose register.
+		var six = CreateStruct (module, "SixNFloats", nfloat, 6);
+		AssertFrame (CreateMethod (module, Enumerable.Repeat<TypeReference> (six, 6).ToArray ()), 0);
+		AssertFrame (CreateMethod (module, Enumerable.Repeat<TypeReference> (six, 7).ToArray ()), 16);
+		var longEnum = CreateEnum (module, "LongEnum", module.TypeSystem.Int64);
+		var sbyteEnum = CreateEnum (module, "SByteEnum", module.TypeSystem.SByte);
+		var general = Enumerable.Repeat<TypeReference> (module.TypeSystem.Int64, 6);
+		AssertFrame (CreateMethod (module, general.Concat (new TypeReference [] { longEnum, sbyteEnum, sbyteEnum }).ToArray ()), 16);
+		AssertFrame (CreateMethod (module, general.Concat (new TypeReference [] { sbyteEnum, longEnum }).ToArray ()), 16);
+		AssertFrame (CreateMethod (module, general.Concat (new TypeReference [] { sbyteEnum, longEnum, sbyteEnum }).ToArray ()), 32);
+	}
+
+	static TypeDefinition CreateEnum (ModuleDefinition module, string name, TypeReference underlyingType)
+	{
+		var type = new TypeDefinition ("Test", name, TypeAttributes.Public | TypeAttributes.Sealed, module.ImportReference (typeof (Enum)));
+		type.Fields.Add (new FieldDefinition ("value__", FieldAttributes.Public | FieldAttributes.SpecialName | FieldAttributes.RTSpecialName, underlyingType));
+		module.Types.Add (type);
+		return type;
+	}
+
+	[Test]
 	public void ByReferencesRequireBlittableElements ()
 	{
 		using var module = ModuleDefinition.CreateModule ("Test", ModuleKind.Dll);
@@ -253,6 +282,20 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 		Assert.That (OptimizeObjCMsgSendStep.TryComputeFrameLength (CreateMethod (module, integers), out _), Is.False, "Padded integers");
 	}
 
+	static (MethodDefinition Direct, MethodDefinition Super) CreateArgumentsConstructors (ModuleDefinition module)
+	{
+		var arguments = CreateStruct (module, "ObjCMessageSendArguments", module.TypeSystem.IntPtr, 3);
+		var direct = new MethodDefinition (".ctor", MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName, module.TypeSystem.Void) { HasThis = true };
+		direct.Parameters.Add (new ParameterDefinition (module.TypeSystem.IntPtr));
+		direct.Parameters.Add (new ParameterDefinition (module.TypeSystem.IntPtr));
+		var super = new MethodDefinition (".ctor", MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName, module.TypeSystem.Void) { HasThis = true };
+		super.Parameters.Add (new ParameterDefinition (new PointerType (module.TypeSystem.IntPtr)));
+		super.Parameters.Add (new ParameterDefinition (module.TypeSystem.IntPtr));
+		arguments.Methods.Add (direct);
+		arguments.Methods.Add (super);
+		return (direct, super);
+	}
+
 	[TestCase (false, false)]
 	[TestCase (false, true)]
 	[TestCase (true, false)]
@@ -266,7 +309,8 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 		method.ReturnType = structReturn ? CreateStruct (module, "Result", module.TypeSystem.Int64, 3) : module.TypeSystem.IntPtr;
 		var check = new MethodDefinition ("ThrowPendingException", MethodAttributes.Public | MethodAttributes.Static, module.TypeSystem.Void);
 		method.DeclaringType.Methods.Add (check);
-		OptimizeObjCMsgSendStep.Rewrite (method, 0, check);
+		var (direct, superConstructor) = CreateArgumentsConstructors (module);
+		OptimizeObjCMsgSendStep.Rewrite (method, 32, check, direct, superConstructor);
 		Assert.That (method.IsPInvokeImpl, Is.False, "Managed wrapper");
 		var instructions = method.Body.Instructions;
 		var native = (MethodDefinition) instructions [instructions.Count - 3].Operand;
@@ -276,11 +320,10 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 		Assert.That (native.IsPreserveSig, Is.True);
 		Assert.That (native.ReturnType, Is.SameAs (method.ReturnType));
 		Assert.That (native.Parameters [0].ParameterType.IsPointer, Is.True, "Descriptor pointer");
-		var arguments = method.Body.Variables.Single ().VariableType.Resolve ();
-		Assert.That (arguments.IsSequentialLayout, Is.True);
-		Assert.That (arguments.Fields.Select (v => v.Name), Is.EqualTo (new [] { "FrameLength", "Receiver", "IsSuper" }));
-		Assert.That (arguments.Fields.All (v => v.FieldType.MetadataType == MetadataType.IntPtr), Is.True, "Three native-sized fields");
-		Assert.That (instructions [9].OpCode, Is.EqualTo (super ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_0), "Dispatch flag");
+		Assert.That (method.Body.Variables.Single ().VariableType.Resolve (), Is.SameAs (direct.DeclaringType), "Descriptor local");
+		Assert.That (instructions.Select (v => v.OpCode).Take (5), Is.EqualTo (new [] { OpCodes.Ldloca, OpCodes.Ldarg, OpCodes.Ldc_I4, OpCodes.Conv_I, OpCodes.Call }), "Descriptor construction");
+		Assert.That (instructions [2].Operand, Is.EqualTo (32), "Frame length");
+		Assert.That (((MethodReference) instructions [4].Operand).Resolve (), Is.SameAs (super ? superConstructor : direct), "Constructor");
 		Assert.That (instructions.TakeLast (3).Select (v => v.OpCode), Is.EqualTo (new [] { OpCodes.Call, OpCodes.Call, OpCodes.Ret }));
 		Assert.That (instructions [instructions.Count - 2].Operand, Is.SameAs (check));
 	}
@@ -298,8 +341,9 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 		method.Parameters [0].ParameterType = handle;
 		var check = new MethodDefinition ("ThrowPendingException", MethodAttributes.Public | MethodAttributes.Static, module.TypeSystem.Void);
 		method.DeclaringType.Methods.Add (check);
-		OptimizeObjCMsgSendStep.Rewrite (method, 0, check);
-		Assert.That (method.Body.Instructions [6].OpCode, Is.EqualTo (OpCodes.Call));
-		Assert.That (((MethodReference) method.Body.Instructions [6].Operand).Resolve (), Is.SameAs (conversion));
+		var (direct, super) = CreateArgumentsConstructors (module);
+		OptimizeObjCMsgSendStep.Rewrite (method, 0, check, direct, super);
+		Assert.That (method.Body.Instructions [2].OpCode, Is.EqualTo (OpCodes.Call));
+		Assert.That (((MethodReference) method.Body.Instructions [2].Operand).Resolve (), Is.SameAs (conversion));
 	}
 }

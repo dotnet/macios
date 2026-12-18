@@ -284,6 +284,13 @@ Only applicable to iOS and tvOS projects.
 An item group that contains image assets, including files inside asset catalogs
 (\*.xcassets) and Icon Composer directories (\*.icon).
 
+The `XSAppIconAssets` and `XSLaunchImageAssets` keys in `Info.plist` select
+assets by name; the directory part of each value is ignored. This also applies
+to asset catalogs outside the project directory or linked into the project.
+On iOS, a name that does not match an included asset causes an `actool` error,
+even if the directory part does not match any catalog. Remove stale keys from
+`Info.plist` if those assets are no longer used.
+
 If `XSAppIconAssets` or `XSLaunchImageAssets` in Info.plist refers to a missing
 directory, the build emits warning MT7239, including on incremental builds.
 These paths are relative to the project directory.

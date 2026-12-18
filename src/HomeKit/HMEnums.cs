@@ -1659,16 +1659,16 @@ namespace HomeKit {
 		Cool,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a humidifier or dehumidifier.</summary>
+	/// <summary>Describes the current operating state of a humidifier or dehumidifier.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentHumidifierDehumidifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The humidifier or dehumidifier is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is on but is neither humidifying nor dehumidifying.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is adding moisture to the air.</summary>
 		Humidifying,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is removing moisture from the air.</summary>
 		Dehumidifying,
 	}
 

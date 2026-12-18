@@ -47,7 +47,7 @@ ship to every .NET Apple developer.
 | **`[Obsolete]` messages must be helpful** | Obsolete messages should tell users what to use instead: `[Obsolete ("Use '.ctor (ICPListTemplateItem [], string, string)' constructor instead.")]`. |
 | **Renaming properties is breaking** | Even `Items` → `Items2` is acceptable as a temporary measure when the correct type must coexist with the old type behind `XAMCORE_5_0`. |
 | **Parameter name changes are breaking** | Changing a public method's parameter name (including case) breaks named arguments and late-bound scenarios. |
-| **Recent C# `LangVersion`** | Assume customers compile with a recent C# language version; don't require compatibility with every older `LangVersion`. Still, avoid making older versions impossible to use when a simple workaround exists. For example, check whether a small call-site change resolves overload ambiguity under an older version before treating it as a blocker ([#27217 discussion](https://github.com/dotnet/macios/pull/27217#issuecomment-7836104383)). |
+| **Recent C# `LangVersion`** | Assume customers compile with a recent C# language version; compatibility with every older `LangVersion` isn't a requirement ([#27217 discussion](https://github.com/dotnet/macios/pull/27217#issuecomment-7836104383)). Still, don't make an older version impossible to use when a simple workaround preserves compatibility; if there isn't one, older-version support alone isn't a blocker. |
 
 ---
 

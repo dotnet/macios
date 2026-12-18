@@ -32,6 +32,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using AudioToolbox;
 
 namespace AudioUnit {
@@ -84,11 +85,24 @@ namespace AudioUnit {
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteInstrument = 0x61757269, // 'auri',
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for a remote music effect. It does not match the native component type.</summary>
+		[Obsolete ("This value is incorrect. Use 'RemoteMusicEffect2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("tvos")]
+		RemoteMusicEffect = 0x6174726d, // 'atrm'
+#endif
 		/// <summary>An inter-app audio music effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
-		RemoteMusicEffect = 0x6174726d, // 'aurm'
+#if XAMCORE_5_0
+		RemoteMusicEffect = 0x6175726d, // 'aurm'
+#else
+		RemoteMusicEffect2 = 0x6175726d, // 'aurm'
+#endif
 #endif
 	}
 
@@ -213,8 +227,14 @@ namespace AudioUnit {
 		MultiBandCompressor = 0x6d636d70, // 'mcmp'
 		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6d726576, // 'mrev'
-		/// <summary>An audio unit that changes the pitch.</summary>
+#if !XAMCORE_5_0
+		/// <summary>The legacy pitch subtype value. Use <see cref="PitchShift" /> for the Apple pitch effect.</summary>
+		[Obsolete ("Use 'PitchShift' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		Pitch = 0x70697463, // 'pitc'
+#endif
+		/// <summary>An audio unit that changes the pitch.</summary>
+		PitchShift = 0x746d7074, // 'tmpt'
 		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696c74, // 'filt'
 		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="AudioTypeGenerator.NetReceive" /> audio unit.</summary>

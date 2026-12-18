@@ -413,6 +413,10 @@
   <data name="E0145" xml:space="preserve">
         <value>Zadanému zřizovacímu profilu {0} neodpovídají žádné podpisové identity {1}.</value>
     </data>
+  <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
   <data name="E0146" xml:space="preserve">
         <value>Identifikátor sady prostředků '{0}' neodpovídá žádnému nainstalovanému zřizovacímu profilu pro vybranou identitu podepisování '{0}'.</value>
     </data>
@@ -532,6 +536,9 @@
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
+  <data name="E0175a" xml:space="preserve">
+        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+    </data>
   <data name="W0176" xml:space="preserve">
         <value>Konfliktní možnosti {0} a {1}. {1} se bude ignorovat.</value>
     </data>
@@ -566,9 +573,9 @@
         <value>Nepovedlo se parsovat argumenty vlastního linkeru -{0}: {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>Položka NativeResource {0} neexistuje.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1469,6 +1476,10 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
+  <data name="E7207" xml:space="preserve">
+        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
+    </data>
   <data name="E7229" xml:space="preserve">
         <value>Cesta {0} a hodnota FilePattern {1} položky CodesignItem nesmějí obsahovat segmenty .. a obě musí být relativní.</value>
         <comment>{0} - The CodesignItem Include path.
@@ -1508,7 +1519,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {2} - The error message.</comment>
     </data>
   <data name="W7239" xml:space="preserve">
-        <value>The '{0}' value '{1}' in Info.plist refers to a directory that does not exist.</value>
+        <value>V souboru Info.plist má klíč {0} hodnotu {1}, která odkazuje na neexistující adresář.</value>
         <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
 {0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
 {1} - The path to the missing directory.</comment>
@@ -1616,7 +1627,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: exception details, including the stack trace.</comment>
     </data>
   <data name="W7277" xml:space="preserve">
-        <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
+        <value>Oříznutí '{0}' sestavení se při použití registrátoru partial-static nepodporuje. Oříznutí bylo pro toto sestavení zakázáno.</value>
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>

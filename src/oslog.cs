@@ -3,7 +3,7 @@ using CoreFoundation;
 namespace OSLog {
 
 	/// <summary>Enumerates the severity levels of a log entry.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum OSLogEntryLogLevel : long {
 		/// <summary>The level isn't defined.</summary>
@@ -21,7 +21,7 @@ namespace OSLog {
 	}
 
 	/// <summary>Enumerates the types of signpost log entries.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum OSLogEntrySignpostType : long {
 		/// <summary>The type isn't defined.</summary>
@@ -35,7 +35,7 @@ namespace OSLog {
 	}
 
 	/// <summary>Enumerates how long the system tries to keep a log entry in the log store.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum OSLogEntryStoreCategory : long {
 		/// <summary>The category isn't defined.</summary>
@@ -59,7 +59,7 @@ namespace OSLog {
 	}
 
 	/// <summary>Enumerates the options for enumerating log entries.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Flags]
 	[Native]
 	enum OSLogEnumeratorOptions : ulong {
@@ -68,7 +68,7 @@ namespace OSLog {
 	}
 
 	/// <summary>Enumerates the categories of the argument of a log message component.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum OSLogMessageComponentArgumentCategory : long {
 		/// <summary>The category isn't defined.</summary>
@@ -86,7 +86,7 @@ namespace OSLog {
 	}
 
 	/// <summary>Enumerates the scopes of a log store.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum OSLogStoreScope : long {
 		/// <summary>The log entries of the whole system.</summary>
@@ -102,7 +102,7 @@ namespace OSLog {
 	}
 
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Protocol]
 	interface OSLogEntryFromProcess {
 
@@ -127,7 +127,7 @@ namespace OSLog {
 		ulong ThreadIdentifier { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Protocol]
 	interface OSLogEntryWithPayload {
 
@@ -148,7 +148,7 @@ namespace OSLog {
 		string Subsystem { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface OSLogEntry {
@@ -163,7 +163,7 @@ namespace OSLog {
 		OSLogEntryStoreCategory StoreCategory { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (OSLogEntry))]
 	[DisableDefaultCtor]
 	interface OSLogEntryActivity : OSLogEntryFromProcess {
@@ -172,13 +172,13 @@ namespace OSLog {
 		ulong ParentActivityIdentifier { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (OSLogEntry))]
 	[DisableDefaultCtor]
 	interface OSLogEntryBoundary {
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (OSLogEntry))]
 	[DisableDefaultCtor]
 	interface OSLogEntryLog : OSLogEntryFromProcess, OSLogEntryWithPayload {
@@ -187,7 +187,7 @@ namespace OSLog {
 		OSLogEntryLogLevel Level { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (OSLogEntry))]
 	[DisableDefaultCtor]
 	interface OSLogEntrySignpost : OSLogEntryFromProcess, OSLogEntryWithPayload {
@@ -202,13 +202,13 @@ namespace OSLog {
 		OSLogEntrySignpostType SignpostType { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSEnumerator))]
 	[DisableDefaultCtor]
 	interface OSLogEnumerator {
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface OSLogMessageComponent : NSSecureCoding {
@@ -241,24 +241,24 @@ namespace OSLog {
 		ulong ArgumentUInt64Value { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface OSLogPosition {
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // init was added only on macos 12
 	interface OSLogStore {
 
 		[Deprecated (PlatformName.MacOSX, 12, 0, "Use one of the factory methods instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 12, 0, "Use one of the factory methods instead.")]
-		[NoTV, NoiOS, MacCatalyst (15, 0)]
+		[NoTV, NoiOS]
 		[Export ("init")]
 		NativeHandle Constructor ();
 
-		[NoTV, NoiOS, MacCatalyst (15, 0)]
+		[NoTV, NoiOS]
 		[Static]
 		[Export ("localStoreAndReturnError:")]
 		[return: NullAllowed]
@@ -269,7 +269,6 @@ namespace OSLog {
 		[return: NullAllowed]
 		OSLogStore CreateStore (NSUrl url, [NullAllowed] out NSError error);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("storeWithScope:error:")]
 		[return: NullAllowed]

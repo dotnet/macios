@@ -87,22 +87,21 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify various errors relating to audio formats.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioFormatError : int // Implictly cast to OSType
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred.</summary>
 		Unspecified = 0x77686174,   // 'what'
-		/// <summary>To be added.</summary>
+		/// <summary>The property is not supported.</summary>
 		UnsupportedProperty = 0x70726f70,   // 'prop'
-		/// <summary>To be added.</summary>
+		/// <summary>The property data size is invalid.</summary>
 		BadPropertySize = 0x2173697a,   // '!siz'
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the input data used to specify the property is invalid.</summary>
 		BadSpecifierSize = 0x21737063,  // '!spc'
-		/// <summary>To be added.</summary>
+		/// <summary>The property operation does not support the specified audio data format.</summary>
 		UnsupportedDataFormat = 0x666d743f, // 'fmt?'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio format is not recognized.</summary>
 		UnknownFormat = 0x21666d74, // '!fmt'
 		/// <summary>The format is unsupported.</summary>
 		UnsupportedFormat = 0x21646174, // '!dat'
@@ -124,8 +123,7 @@ namespace AudioToolbox {
 		public double Maximum;
 	}
 
-	/// <summary>An enumeration whose values specify whether balance/fade manipulation should always have a gain of less than 1.0.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how balance and fade affect gain and loudness.</summary>
 	public enum AudioBalanceFadeType : uint // UInt32 in AudioBalanceFades
 	{
 		/// <summary>Overall gain is not allowed to exceed 1.0.</summary>
@@ -224,13 +222,12 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify the panning mode (sound-field vs. vector-based).</summary>
-	///     <remarks>To be added.</remarks>
 	[NativeName ("AudioPanningMode")]
 	public enum PanningMode : uint // UInt32 in AudioPanningInfo
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the sound-field panning algorithm.</summary>
 		SoundField = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the vector-based panning algorithm.</summary>
 		VectorBasedPanning = 4,
 	}
 

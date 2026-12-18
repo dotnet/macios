@@ -2178,6 +2178,8 @@
 
 		<LinkNativeCode
 			SessionId="$(BuildSessionId)"
+			ClangPlusPlusPath="$(ClangPlusPlusPath)"
+			DerqPath="$(DerqPath)"
 			DylibRPath="$(_DylibRPath)"
 			EntitlementsInExecutable="$(_CompiledEntitlements)"
 			FrameworkRPath="$(_EmbeddedFrameworksRPath)"

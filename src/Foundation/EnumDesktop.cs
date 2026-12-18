@@ -24,6 +24,8 @@
 
 // FIXME: EnumDesktop.cs should be merged into Enums.cs
 
+using System.ComponentModel;
+
 namespace Foundation {
 	[NoiOS, NoTV, NoMacCatalyst]
 	[Internal]
@@ -52,8 +54,18 @@ namespace Foundation {
 		ReopenApplication = 1918988400, //'rapp'
 		/// <summary>To be added.</summary>
 		OpenDocuments = 1868853091, // 'odoc'
-		/// <summary>To be added.</summary>
-		PrintDocuments = 188563030, // 'pdoc'
+#if !XAMCORE_5_0
+		/// <summary>The legacy print-documents value. Use <see cref="PrintDocumentsEvent" /> to match native events.</summary>
+		[Obsolete ("This value is incorrect. Use 'PrintDocumentsEvent' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		PrintDocuments = 188563030,
+#endif
+		/// <summary>The Apple event that asks an application to print a list of documents.</summary>
+#if XAMCORE_5_0
+		PrintDocuments = 1885630307, // 'pdoc'
+#else
+		PrintDocumentsEvent = 1885630307, // 'pdoc'
+#endif
 		/// <summary>To be added.</summary>
 		OpenContents = 1868787566, // 'ocon'
 		/// <summary>To be added.</summary>

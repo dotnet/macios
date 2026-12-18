@@ -1808,12 +1808,12 @@ namespace HomeKit {
 		WaterFaucet,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be configured or not.</summary>
+	/// <summary>Indicates whether a service is configured.</summary>
 	[Native]
 	public enum HMCharacteristicValueConfigurationState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is not configured.</summary>
 		NotConfigured = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is configured.</summary>
 		Configured,
 	}
 

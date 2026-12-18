@@ -121,7 +121,7 @@ package-download/all-package-references.csproj: $(GIT_DIRECTORY)/HEAD $(GIT_DIRE
 	$(Q) mv "$@.tmp" "$@"
 
 .stamp-download-dotnet-packages: $(TOP)/Make.config downloads/$(DOTNET_INSTALL_NAME) package-download/all-package-references.csproj
-	$(Q_GEN) cd package-download && $(DOTNET) \
+	$(Q_BUILD) cd package-download && $(DOTNET) \
 		build \
 		download-packages.csproj \
 		/t:WriteBundledNETCorePlatformsPackageVersion \

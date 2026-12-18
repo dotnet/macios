@@ -1261,14 +1261,13 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
-		[TestCase (ApplePlatform.iOS, "ios-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64")]
-		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers)
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", true)]
+		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers, bool useRidSpecificXCFrameworks)
 		{
 			// https://github.com/dotnet/macios/issues/23076
-			// Verify that dSYMs from xcframeworks are copied next to the app's dSYM
-			// and included in the archive.
 			var project = "NativeXCFrameworkReferencesApp";
 			var configuration = "Release";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -1282,17 +1281,54 @@ namespace Xamarin.Tests {
 			var archiveDir = Cache.CreateTemporaryDirectory ();
 			properties ["ArchiveDir"] = archiveDir;
 
+			const string marker = "vendor-symbols.txt";
+			var libraries = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs");
+			var fixtureDir = Cache.CreateTemporaryDirectory ();
+
+			static void MarkVendorSymbols (string xcframework)
+			{
+				var dsymDirs = Directory.GetDirectories (xcframework, "XTest.framework.dSYM", SearchOption.AllDirectories);
+				Assert.That (dsymDirs, Is.Not.Empty, $"Shipped dSYMs in {xcframework}");
+				foreach (var dsym in dsymDirs)
+					File.WriteAllText (Path.Combine (dsym, marker), "vendor symbols");
+			}
+
+			if (useRidSpecificXCFrameworks) {
+				properties ["TestRidSpecificXCFrameworkRoot"] = fixtureDir;
+				foreach (var rid in runtimeIdentifiers.Split (';')) {
+					var sliceDir = Directory.CreateDirectory (Path.Combine (fixtureDir, rid)).FullName;
+					var framework = Path.Combine (libraries, rid, "XTest.framework");
+					var dsym = Path.Combine (sliceDir, "XTest.framework.dSYM");
+					AssertExecute ("xcrun", "dsymutil", Path.Combine (framework, "XTest"), "-o", dsym);
+					var xcframework = Path.Combine (sliceDir, "XTest.xcframework");
+					AssertExecute ("xcrun", "xcodebuild", "-create-xcframework", "-framework", framework, "-debug-symbols", dsym, "-output", xcframework);
+					MarkVendorSymbols (xcframework);
+				}
+			} else {
+				var xcframework = Path.Combine (fixtureDir, "XTest.xcframework");
+				AssertExecute ("ditto", Path.Combine (libraries, "XTest.xcframework"), xcframework);
+				MarkVendorSymbols (xcframework);
+				properties ["TestXCFrameworkPath"] = xcframework;
+			}
+
 			DotNet.AssertBuild (project_path, properties);
 
-			Assert.That (archiveDir, Does.Exist, "Archive directory existence");
+			var xcframeworkDSym = Path.Combine (archiveDir, "dSYMs", "XTest.framework.dSYM");
+			var archivedMarker = Path.Combine (xcframeworkDSym, marker);
+			if (useRidSpecificXCFrameworks) {
+				Assert.That (archivedMarker, Does.Not.Exist, "A single slice's dSYM should not be copied");
+			} else {
+				Assert.That (archivedMarker, Does.Exist, "The archive should contain the shipped dSYM");
+				Assert.That (File.ReadAllText (archivedMarker), Is.EqualTo ("vendor symbols"), "Shipped dSYM marker");
+			}
 
-			// Verify the xcframework's dSYM is in the archive's dSYMs directory
-			var archiveDSymsDir = Path.Combine (archiveDir, "dSYMs");
-			Assert.That (archiveDSymsDir, Does.Exist, "Archive dSYMs directory should exist");
-
-			var xcframeworkDSym = Path.Combine (archiveDSymsDir, "XTest.framework.dSYM");
-			Assert.That (xcframeworkDSym, Does.Exist, "XTest.framework.dSYM should be in the archive");
-			Assert.That (Path.Combine (xcframeworkDSym, "Contents", "Info.plist"), Does.Exist, "Archived dSYM should contain Info.plist");
+			static string [] GetUuids (string path) => AssertExecute ("xcrun", "dwarfdump", "--uuid", path).ToString ()
+				.Split ('\n', StringSplitOptions.RemoveEmptyEntries)
+				.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+			var frameworkUuids = GetUuids (Path.Combine (appPath, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
+			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
+			Assert.That (GetUuids (Path.Combine (xcframeworkDSym, "Contents", "Resources", "DWARF", "XTest")),
+				Is.EquivalentTo (frameworkUuids), "Archived dSYM UUIDs");
 		}
 
 		static List<ITaskItem> GetPostProcessingItems (string binLogPath)

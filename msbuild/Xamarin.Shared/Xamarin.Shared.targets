@@ -3366,6 +3366,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</RemoveDuplicates>
 		<ItemGroup>
 			<_PostProcessingItem Include="@(_UniqueMultiRidFrameworkPostProcessingItem)" />
+			<!-- A dSYM from one source cannot stand in for all slices of a merged framework. -->
+			<_MultiRidFrameworkWithDifferentSources Include="@(_MultiRidFrameworkPostProcessingItem)" />
+			<_MultiRidFrameworkWithDifferentSources Remove="@(_UniqueMultiRidFrameworkPostProcessingItem)" MatchOnMetadata="Identity;ItemSourcePath" MatchOnMetadataOptions="PathLike" />
 		</ItemGroup>
 
 		<ItemGroup>
@@ -3583,6 +3586,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<DSymName>%(Filename)%(Extension)</DSymName>
 				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
 			</_XCFrameworkDSymToCopy>
+			<_XCFrameworkDSymToCopy Remove="@(_MultiRidFrameworkWithDifferentSources)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="dSYMSourcePath" MatchOnMetadataOptions="PathLike" />
 		</ItemGroup>

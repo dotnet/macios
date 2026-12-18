@@ -6,12 +6,15 @@
 		<ApplicationTitle>NativeXCFrameworkReferencesApp</ApplicationTitle>
 		<ApplicationId>com.xamarin.nativeframeworkreferences</ApplicationId>
 		<ApplicationVersion>1.0</ApplicationVersion>
+
+		<TestXCFrameworkPath Condition="'$(TestXCFrameworkPath)' == ''">..\..\..\test-libraries\.libs\XTest.xcframework</TestXCFrameworkPath>
 	</PropertyGroup>
 
 	<Import Project="../../common/shared-dotnet.csproj" />
 
 	<ItemGroup>
-		<NativeReference Include="..\..\..\test-libraries\.libs\XTest.xcframework" Kind="Framework" />
+		<NativeReference Include="$(TestXCFrameworkPath)" Kind="Framework" Condition="'$(TestRidSpecificXCFrameworkRoot)' == ''" />
+		<NativeReference Include="$(TestRidSpecificXCFrameworkRoot)/$(RuntimeIdentifier)/XTest.xcframework" Kind="Framework" Condition="'$(TestRidSpecificXCFrameworkRoot)' != '' And '$(RuntimeIdentifier)' != ''" />
 	</ItemGroup>
 
 	<ItemGroup>

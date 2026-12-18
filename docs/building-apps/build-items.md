@@ -440,6 +440,9 @@ XCFrameworks and binding resource packages.
 When building an app, the supplied symbols for bundled native frameworks and
 dynamic libraries are copied next to the app's dSYM and included when archiving.
 Supplying symbols does not require running `dsymutil` on the native reference.
+If a universal app combines a framework from different sources for different
+architectures, the SDK instead generates a dSYM from the merged framework when
+debug symbol generation is enabled.
 
 The following metadata can be set on `NativeReference` items:
 

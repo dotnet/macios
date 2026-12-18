@@ -30,6 +30,10 @@ has two modes:
 
 See the [build properties documentation](../building-apps/build-properties.md) for default values.
 
+The binding generator emits direct `Dlfcn` calls for smart enum constants.
+Inlining caches the native symbol address. When a call isn't inlined, the getter
+looks up the symbol at runtime on each call.
+
 ## How it works
 
 During the build we try to collect the following:

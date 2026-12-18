@@ -2038,19 +2038,22 @@ namespace Test {
 			};
 
 			foreach (var tc in testCases) {
-				var getConstant = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "GetConstant");
+				var extensions = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions");
+				Assert.That (extensions.Fields, Is.Empty, $"{tc.BackingFieldType}: native constants must not be cached in the generated type");
+
+				var getConstant = extensions.Methods.First ((v) => v.Name == "GetConstant");
 				Assert.That (getConstant.ReturnType.FullName, Is.EqualTo (tc.NullableType), $"{tc.BackingFieldType}: GetConstant return type");
 
-				var getValue = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "GetValue");
+				var getValue = extensions.Methods.First ((v) => v.Name == "GetValue");
 				Assert.That (getValue.Parameters [0].ParameterType.FullName, Is.EqualTo (tc.RenderedBackingFieldType), $"{tc.BackingFieldType}: GetValue parameter type");
 
-				var toEnumArray = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "ToEnumArray");
+				var toEnumArray = extensions.Methods.First ((v) => v.Name == "ToEnumArray");
 				Assert.That (toEnumArray.ReturnType.IsArray, Is.True, $"{tc.BackingFieldType} ToEnumArray return type IsArray");
 				Assert.That (toEnumArray.ReturnType.GetElementType ().Name, Is.EqualTo ($"{tc.BackingFieldType}FieldType"), $"{tc.BackingFieldType} ToEnumArray return type");
 				Assert.That (toEnumArray.Parameters [0].ParameterType.IsArray, Is.True, $"{tc.BackingFieldType} ToEnumArray parameter type IsArray");
 				Assert.That (toEnumArray.Parameters [0].ParameterType.GetElementType ().FullName, Is.EqualTo (tc.RenderedBackingFieldType), $"{tc.BackingFieldType} ToEnumArray parameter type");
 
-				var toConstantArray = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "ToConstantArray");
+				var toConstantArray = extensions.Methods.First ((v) => v.Name == "ToConstantArray");
 				Assert.That (toConstantArray.ReturnType.IsArray, Is.True, $"{tc.BackingFieldType} ToConstantArray return type IsArray");
 				Assert.That (toConstantArray.ReturnType.GetElementType ().FullName, Is.EqualTo (tc.SimplifiedNullableType), $"{tc.BackingFieldType} ToConstantArray return type");
 				Assert.That (toConstantArray.Parameters [0].ParameterType.IsArray, Is.True, $"{tc.BackingFieldType} ToConstantArray parameter type IsArray");

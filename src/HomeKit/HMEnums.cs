@@ -1672,14 +1672,14 @@ namespace HomeKit {
 		Dehumidifying,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a humidifier or dehumidifier.</summary>
+	/// <summary>Specifies the requested operating mode of a humidifier or dehumidifier.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetHumidifierDehumidifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory chooses whether to humidify or dehumidify.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in humidifying mode.</summary>
 		Humidify,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in dehumidifying mode.</summary>
 		Dehumidify,
 	}
 

@@ -69,7 +69,7 @@
 		<value>iOS {0} SDK では、{1} を対象とするアプリケーションのビルドはサポートされていません。</value>
 	</data>
   <data name="MT0015" xml:space="preserve">
-		<value>無効な ABI です: {0}。サポートされている ABI は次のとおりです: i386、x86_64、armv7、armv7+llvm、armv7+llvm+thumb2、armv7s、armv7s+llvm、armv7s+llvm+thumb2、armv7k、armv7k+llvm、arm64、arm64+llvm、arm64_32、arm64_32+llvm。</value>
+		<value>Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.</value>
 	</data>
   <data name="MX0016" xml:space="preserve">
 		<value>オプション '{0}' は非推奨になりました。</value>

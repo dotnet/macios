@@ -69,7 +69,7 @@
 		<value>{0} SDK per iOS non supporta la compilazione di applicazioni destinate a {1}.</value>
 	</data>
   <data name="MT0015" xml:space="preserve">
-		<value>ABI non valido: {0}. Gli ABI supportati sono: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 e arm64_32+llvm.</value>
+		<value>Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.</value>
 	</data>
   <data name="MX0016" xml:space="preserve">
 		<value>L'opzione '{0}' è stata deprecata.</value>

@@ -44,6 +44,8 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public string OutputPath { get; set; } = string.Empty;
 
+		public ITaskItem [] ProcessedImageAssets { get; set; } = [];
+
 		#endregion
 
 		#region Outputs
@@ -68,33 +70,40 @@ namespace Xamarin.MacDev.Tasks {
 			}
 		}
 
+		bool ShouldCompileAsset (string assetPath, bool appIcon)
+		{
+			var assetName = Path.GetFileNameWithoutExtension (assetPath.Replace ('\\', '/'));
+			bool ContainsAsset (ITaskItem [] assets)
+			{
+				return assets.Any (item => {
+					var link = item.GetMetadata ("Link");
+					var path = string.IsNullOrEmpty (link) ? item.ItemSpec : link;
+					var container = Path.GetDirectoryName (path.Replace ('\\', '/'));
+					var extension = Path.GetExtension (container);
+					var supported = appIcon
+						? extension is ".appiconset" or ".brandassets" or ".icon" or ".stickersiconset"
+						: extension == ".launchimage";
+					return supported && Path.GetFileNameWithoutExtension (container) == assetName;
+				});
+			}
+
+			return !ContainsAsset (ProcessedImageAssets) || ContainsAsset (ImageAssets);
+		}
+
 		protected override void AppendCommandLineArguments (IDictionary<string, string?> environment, List<string> args, ITaskItem [] items)
 		{
-			var assetDirs = new HashSet<string> (items.Select (x => BundleResource.GetVirtualProjectPath (this, x)));
-
 			if (!string.IsNullOrEmpty (XSAppIconAssets) && !string.IsNullOrEmpty (AppIcon)) {
 				Log.LogError (7129, null, MSBStrings.E7129 /* Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other. */);
 				return;
 			}
 
-			if (!string.IsNullOrEmpty (XSAppIconAssets)) {
-				int index = XSAppIconAssets.IndexOf (".xcassets" + Path.DirectorySeparatorChar, StringComparison.Ordinal);
-				string? assetDir = null;
-				var rpath = XSAppIconAssets;
+			if (!string.IsNullOrEmpty (XSAppIconAssets) && ShouldCompileAsset (XSAppIconAssets, appIcon: true)) {
+				args.Add ("--app-icon");
+				args.Add (Path.GetFileNameWithoutExtension (XSAppIconAssets.Replace ('\\', '/')));
 
-				if (index != -1)
-					assetDir = rpath.Substring (0, index + ".xcassets".Length);
-
-				if (assetDirs is not null && assetDir is not null && assetDirs.Contains (assetDir)) {
-					var assetName = Path.GetFileNameWithoutExtension (rpath);
-
-					args.Add ("--app-icon");
-					args.Add (assetName);
-
-					if (IsMessagesExtension) {
-						args.Add ("--product-type");
-						args.Add ("com.apple.product-type.app-extension.messages");
-					}
+				if (IsMessagesExtension) {
+					args.Add ("--product-type");
+					args.Add ("com.apple.product-type.app-extension.messages");
 				}
 			}
 
@@ -103,19 +112,9 @@ namespace Xamarin.MacDev.Tasks {
 				args.Add (AccentColor);
 			}
 
-			if (!string.IsNullOrEmpty (XSLaunchImageAssets)) {
-				int index = XSLaunchImageAssets.IndexOf (".xcassets" + Path.DirectorySeparatorChar, StringComparison.Ordinal);
-				string? assetDir = null;
-				var rpath = XSLaunchImageAssets;
-
-				if (index != -1)
-					assetDir = rpath.Substring (0, index + ".xcassets".Length);
-
-				if (assetDirs is not null && assetDir is not null && assetDirs.Contains (assetDir)) {
-					var assetName = Path.GetFileNameWithoutExtension (rpath);
-					args.Add ("--launch-image");
-					args.Add (assetName);
-				}
+			if (!string.IsNullOrEmpty (XSLaunchImageAssets) && ShouldCompileAsset (XSLaunchImageAssets, appIcon: false)) {
+				args.Add ("--launch-image");
+				args.Add (Path.GetFileNameWithoutExtension (XSLaunchImageAssets.Replace ('\\', '/')));
 			}
 
 			if (!string.IsNullOrEmpty (CLKComplicationGroup)) {

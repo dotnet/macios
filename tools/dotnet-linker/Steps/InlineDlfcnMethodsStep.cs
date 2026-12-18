@@ -904,12 +904,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					//
 
 					if (!IsGeneratedCachePointerMethod (method, out var cachePointerSymbolName, out var failureMessage)) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
+						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
 						continue;
 					}
 
 					if (cachePointerSymbolName != symbolName) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
+						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
 						continue;
 					}
 
@@ -935,6 +935,39 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					il.Append (loadPointerInstructionStart); // il.Create (OpCodes.Ldloc, ptrVariable)
 					il.Append (il.Create (OpCodes.Ldind_I));
 					il.Append (il.Create (OpCodes.Ret));
+
+					// See the comment in CecilExtensions.FinalizeGeneratedBody for why this is needed.
+					method.Body.FinalizeGeneratedBody ();
+
+					modified = true;
+					return modified; // we replace the whole method body, so no need to continue processing the method
+				case "CacheStruct":
+					if (!(mr is GenericInstanceMethod cacheStructMethod && cacheStructMethod.GenericArguments.Count == 1 && !cacheStructMethod.GenericArguments [0].IsGenericInstance && mr.Parameters [2].ParameterType is PointerType cacheStructPointerType && cacheStructPointerType.ElementType.FullName == "System.IntPtr")) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
+
+					// The generated code for CacheStruct has the same IL sequence as for CachePointer.
+					if (!IsGeneratedCachePointerMethod (method, out var cacheStructSymbolName, out var cacheStructFailureMessage)) {
+						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, cacheStructFailureMessage, FormatMethod (method)));
+						continue;
+					}
+
+					if (cacheStructSymbolName != symbolName) {
+						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
+						continue;
+					}
+
+					//
+					// we're going to replace the entire method body (including the caching) with:
+					//
+					// return Get__{symbolName}_{T} ();
+					//
+
+					method.Body.Instructions.Clear ();
+					var cacheStructIL = method.Body.GetILProcessor ();
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Call, GetOrCreateGetNativeFieldMethod (method, cacheStructMethod.GenericArguments [0], symbolName)));
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ret));
 
 					// See the comment in CecilExtensions.FinalizeGeneratedBody for why this is needed.
 					method.Body.FinalizeGeneratedBody ();

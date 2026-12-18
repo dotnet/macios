@@ -848,5 +848,24 @@ namespace ObjCRuntime {
 				*storage = Dlfcn.GetIntPtr (handle, constant);
 			return *storage;
 		}
+
+		/// <summary>Gets the struct value exposed with the given symbol from the dynamic library, caching the address of the symbol in the specified storage.</summary>
+		/// <typeparam name="T">The type of the struct value.</typeparam>
+		/// <param name="handle">Handle to the dynamic library previously opened with <see cref="dlopen(string,int)" />.</param>
+		/// <param name="symbol">Name of the public symbol in the dynamic library to look up.</param>
+		/// <param name="storage">A pointer to a storage location for the address of the symbol. If the storage already contains an address, that address is used instead of looking up the symbol again.</param>
+		/// <returns>The struct from the library, or an empty struct (<c>default(T)</c>) if the symbol couldn't be found.</returns>
+		[EditorBrowsable (EditorBrowsableState.Advanced)]
+		public static unsafe T CacheStruct<T> (IntPtr handle, string symbol, IntPtr* storage) where T : unmanaged
+		{
+			var ptr = *storage;
+			if (ptr == IntPtr.Zero) {
+				ptr = dlsym (handle, symbol);
+				*storage = ptr;
+			}
+			if (ptr == IntPtr.Zero)
+				return default (T);
+			return *(T*) ptr;
+		}
 	}
 }

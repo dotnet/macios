@@ -1566,14 +1566,14 @@ namespace HomeKit {
 		Locked,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of an air purifier.</summary>
+	/// <summary>Describes the air purifier's current operating state.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentAirPurifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is on but is not purifying the air.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is purifying the air.</summary>
 		Active,
 	}
 

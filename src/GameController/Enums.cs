@@ -30,7 +30,6 @@ namespace GameController {
 
 	/// <summary>Enumerates the states of a touch.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCTouchState : long {
 		/// <summary>Nothing is touching the surface.</summary>
@@ -43,7 +42,6 @@ namespace GameController {
 
 	/// <summary>Enumerates the battery states of a game controller.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCDeviceBatteryState : long {
 		/// <summary>The battery state is unknown.</summary>
@@ -58,7 +56,6 @@ namespace GameController {
 
 	/// <summary>Enumerates how system gestures are handled for an input.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum GCSystemGestureState : long {
 		/// <summary>System gesture recognizers run before the input is sent to the app. This is the default.</summary>
@@ -70,7 +67,6 @@ namespace GameController {
 	}
 
 	/// <summary>Enumerates player controller indices.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum GCControllerPlayerIndex : long {
 		/// <summary>The index that represents the condition where the player index is not set. (<c>-1</c>)</summary>
@@ -86,7 +82,7 @@ namespace GameController {
 	}
 
 	/// <summary>Enumerates whether an input element changed since the previous state.</summary>
-	[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Native]
 	public enum GCDevicePhysicalInputElementChange : long {
 		/// <summary>It isn't known whether the element changed.</summary>

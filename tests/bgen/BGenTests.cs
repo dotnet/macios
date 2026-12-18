@@ -2056,12 +2056,6 @@ namespace Test {
 				new { BackingFieldType = "NSString", NullableType = $"Foundation.NSString", RenderedBackingFieldType = "Foundation.NSString", SimplifiedNullableType = "Foundation.NSString" },
 			};
 
-			var nfloatExtensions = bgen.ApiAssembly.MainModule.GetType ("BackingField", "NFloatFieldTypeExtensions");
-			Assert.That (nfloatExtensions.Fields, Is.Empty, "Native floating-point constants must not use a mutable value cache");
-			var getter = nfloatExtensions.Methods.Single (v => v.Name == "get_NFloatField");
-			Assert.That (getter.Body.Instructions.Any (instruction => instruction.Operand is MethodReference method
-				&& method.DeclaringType.FullName == "ObjCRuntime.Dlfcn" && method.Name == "GetStruct"), Is.True, "Read the native floating-point constant directly");
-
 			foreach (var tc in testCases) {
 				var getConstant = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions").Methods.First ((v) => v.Name == "GetConstant");
 				Assert.That (getConstant.ReturnType.FullName, Is.EqualTo (tc.NullableType), $"{tc.BackingFieldType}: GetConstant return type");

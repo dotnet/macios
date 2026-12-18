@@ -288,15 +288,13 @@ namespace Xharness {
 				if (EnsureCleanSimulatorState) {
 					foreach (var sim in simulators) {
 						using var tcclog = Logs.Create ($"prepare-simulator-{Harness.Helpers.Timestamp}.log", "Simulator preparation");
-						var rv = await sim.PrepareSimulator (tcclog, AppInformation.BundleIdentifier);
+						var rv = await SimulatorServiceRecovery.PrepareSimulatorAsync (sim, tcclog, AppInformation.BundleIdentifier);
 						tcclog.Description += rv ? " ✅ " : " (failed) ⚠️";
 					}
 				}
 
 				try {
-					MainLog.WriteLine ("Enabling verbose logging");
 					await recovery.EnableVerboseLoggingAsync ();
-					MainLog.WriteLine ("Enabled verbose logging");
 					MainLog.WriteLine ("Starting test run");
 
 					var (finalAttempt, reason, attempts) = await SimulatorAttemptController.RunAsync (
@@ -315,9 +313,6 @@ namespace Xharness {
 				} finally {
 					foreach (var log in systemLogs)
 						log.StopCapture ();
-
-					MainLog.WriteLine ("Disabling verbose logging");
-					await recovery.DisableVerboseLoggingAsync ();
 				}
 			} else {
 				attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);

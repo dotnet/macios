@@ -7,11 +7,13 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.DotNet.XHarness.Common.CLI;
 using Microsoft.DotNet.XHarness.Common.Execution;
 using Microsoft.DotNet.XHarness.Common.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Execution;
+using Microsoft.DotNet.XHarness.iOS.Shared.Hardware;
 using Microsoft.DotNet.XHarness.iOS.Shared.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
 
@@ -20,32 +22,53 @@ namespace Xharness {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
+		static readonly SemaphoreSlim verboseLoggingSetup = new (1);
+		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
+
+		public static async Task<bool> PrepareSimulatorAsync (ISimulatorDevice simulator, ILog log, params string [] bundleIdentifiers)
+		{
+			await verboseLoggingSetup.WaitAsync ();
+			try {
+				// Preparing the simulator erases its data, including logging settings.
+				verboseLoggingEnabled.Remove (simulator.UDID);
+				return await simulator.PrepareSimulator (log, bundleIdentifiers);
+			} finally {
+				verboseLoggingSetup.Release ();
+			}
+		}
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
-			await RetryOnTimeoutAsync (async () => {
-				using var process = new Process ();
-				var args = new MlaunchArguments {
-					new SimulatorUDIDArgument (udid),
-					new LaunchSimulatorArgument (),
-				};
-				var timeout = TimeSpan.FromMinutes (2);
-				var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
-				var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
-				CheckResult (boot, "mlaunch boot");
+			await verboseLoggingSetup.WaitAsync ();
+			try {
+				if (verboseLoggingEnabled.Contains (udid)) {
+					log.WriteLine ($"Verbose logging already enabled for simulator {udid}; skipping setup.");
+					return;
+				}
 
-				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
-				await ShutdownAsync ();
-			});
+				log.WriteLine ("Enabling verbose logging");
+				await RetryOnTimeoutAsync (EnableVerboseLoggingCoreAsync);
+				verboseLoggingEnabled.Add (udid);
+				log.WriteLine ("Enabled verbose logging");
+			} finally {
+				verboseLoggingSetup.Release ();
+			}
 		}
 
-		public async Task DisableVerboseLoggingAsync ()
+		async Task EnableVerboseLoggingCoreAsync ()
 		{
-			try {
-				await RetryOnTimeoutAsync (() => RunSimctlAsync (log, queryTimeout, "logverbose", udid, "disable"));
-			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception) {
-				log.WriteLine ($"Could not disable verbose simulator logging: {ex.Message}");
-			}
+			using var process = new Process ();
+			var args = new MlaunchArguments {
+				new SimulatorUDIDArgument (udid),
+				new LaunchSimulatorArgument (),
+			};
+			var timeout = TimeSpan.FromMinutes (2);
+			var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
+			var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+			CheckResult (boot, "mlaunch boot");
+
+			await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
+			await ShutdownAsync ();
 		}
 
 		public async Task<bool> IsServiceUnresponsiveAsync (Process mlaunch)

@@ -25,4 +25,25 @@ namespace ProtocolExtensionsAvailability {
 		[Export ("optionalMethod")]
 		void OptionalMethod ();
 	}
+
+	[Deprecated (PlatformName.iOS, 15, 0)]
+	[Protocol]
+	interface DeprecatedAtMinimumProtocol {
+		[Export ("optionalMethod")]
+		void OptionalMethod ();
+	}
+
+	[iOS (15, 0)]
+	[Protocol]
+	interface IntroducedAtMinimumProtocol {
+		[Export ("optionalMethod")]
+		void OptionalMethod ();
+	}
+
+	[NoTV]
+	[Protocol]
+	interface UnavailableProtocol {
+		[Export ("optionalMethod")]
+		void OptionalMethod ();
+	}
 }

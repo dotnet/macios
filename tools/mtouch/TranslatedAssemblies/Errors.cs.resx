@@ -69,7 +69,7 @@
 		<value>Sada iOS {0} SDK nepodporuje sestavování aplikací cílících na {1}.</value>
 	</data>
   <data name="MT0015" xml:space="preserve">
-		<value>Neplatná hodnota ABI: {0}. Podporované hodnoty ABI jsou: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 a arm64_32+llvm.</value>
+		<value>Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.</value>
 	</data>
   <data name="MX0016" xml:space="preserve">
 		<value>Možnost {0} je zastaralá.</value>

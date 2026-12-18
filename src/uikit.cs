@@ -874,11 +874,11 @@ namespace UIKit {
 		bool AccessibilityRespondsToUserInteraction { get; set; }
 
 		[Export ("accessibilityUserInputLabels", ArgumentSemantic.Strong)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] AccessibilityUserInputLabels { get; set; }
 
 		[Export ("accessibilityAttributedUserInputLabels", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSAttributedString [] AccessibilityAttributedUserInputLabels { get; set; }
 
 		[NullAllowed, Export ("accessibilityTextualContext", ArgumentSemantic.Strong)]
@@ -6197,7 +6197,7 @@ namespace UIKit {
 		NativeHandle Constructor ([NullAllowed] string nibName, [NullAllowed] NSBundle bundle);
 
 		[Export ("collectionView", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UICollectionView CollectionView { get; set; }
 
 		[Export ("clearsSelectionOnViewWillAppear")]
@@ -7387,7 +7387,7 @@ namespace UIKit {
 		void EnableEditing ();
 
 		[Export ("undoManager", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSUndoManager UndoManager { get; set; }
 
 		[Export ("hasUnsavedChanges")]
@@ -10201,7 +10201,7 @@ namespace UIKit {
 		/// <summary>The color of the UIActivityIndicatorView.</summary>
 		/// <value>To be added.</value>
 		/// <remarks>To be added.</remarks>
-		[Export ("color", ArgumentSemantic.Retain), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("color", ArgumentSemantic.Retain), AllowNull]
 		[Appearance]
 		UIColor Color { get; set; }
 	}
@@ -10919,7 +10919,7 @@ namespace UIKit {
 		[NullAllowed, Export ("shadowPath", ArgumentSemantic.Copy)]
 		UIBezierPath ShadowPath { get; set; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("backgroundColor", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("backgroundColor", ArgumentSemantic.Copy)]
 		UIColor BackgroundColor { get; set; }
 	}
 
@@ -11859,7 +11859,7 @@ namespace UIKit {
 		/// <remarks>To be added.</remarks>
 		[Export ("font", ArgumentSemantic.Retain)]
 		[Appearance]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UIFont Font { get; set; }
 
 		/// <summary>The color of the text in the UILabel.</summary>
@@ -11867,7 +11867,7 @@ namespace UIKit {
 		/// <remarks>To be added.</remarks>
 		[Export ("textColor", ArgumentSemantic.Retain)]
 		[Appearance]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UIColor TextColor { get; set; }
 
 		/// <summary>The color used for shadowing in the UILabel.</summary>
@@ -12152,7 +12152,7 @@ namespace UIKit {
 		NSTimeZone TimeZone { get; set; }
 
 		[Export ("calendar", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSCalendar Calendar { get; set; }
 
 		// not fully clear from docs but null is not allowed:
@@ -18943,7 +18943,7 @@ namespace UIKit {
 		NativeHandle Constructor (UITableViewStyle withStyle);
 
 		[Export ("tableView", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UITableView TableView { get; set; }
 
 		[Export ("clearsSelectionOnViewWillAppear")]
@@ -19858,7 +19858,7 @@ namespace UIKit {
 		NativeHandle Constructor (CGRect frame);
 
 		[Export ("text", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string Text { get; set; }
 
 		[NullAllowed] // by default this property is null
@@ -19947,7 +19947,7 @@ namespace UIKit {
 		bool AllowsEditingTextAttributes { get; set; }
 
 		[Export ("attributedText", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSAttributedString AttributedText { get; set; }
 
 		[Export ("clearsOnInsertion")]
@@ -20010,7 +20010,7 @@ namespace UIKit {
 		NSTextStorage TextStorage { get; }
 
 		[Export ("linkTextAttributes", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSDictionary WeakLinkTextAttributes { get; set; }
 
 		[Export ("usesStandardTextScaling")]
@@ -20045,7 +20045,7 @@ namespace UIKit {
 		UITextViewBorderStyle BorderStyle { get; set; }
 
 		[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		[Export ("textHighlightAttributes", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("textHighlightAttributes", ArgumentSemantic.Copy), AllowNull]
 		NSDictionary<NSString, NSObject> TextHighlightAttributes { get; set; }
 
 		[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0)]
@@ -21276,7 +21276,7 @@ namespace UIKit {
 		/// <summary>The color used for tinting.</summary>
 		/// <value>To be added.</value>
 		/// <remarks>To be added.</remarks>
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		[Export ("tintColor")]
 		[Appearance]
 		UIColor TintColor { get; set; }
@@ -21669,7 +21669,7 @@ namespace UIKit {
 		NativeHandle Constructor ([NullAllowed] string nibName, [NullAllowed] NSBundle bundle);
 
 		[Export ("view", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UIView View { get; set; }
 
 		[Export ("loadView")]
@@ -21756,7 +21756,7 @@ namespace UIKit {
 		UIViewController ParentViewController { get; }
 
 		[Export ("tabBarItem", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UITabBarItem TabBarItem { get; set; }
 
 		// UIViewControllerRotation category
@@ -26797,7 +26797,7 @@ namespace UIKit {
 		[NullAllowed, Export ("preferredFocusedView", ArgumentSemantic.Weak)]
 		UIView PreferredFocusedView { get; set; }
 
-		[Export ("preferredFocusEnvironments", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull] // null_resettable
+		[Export ("preferredFocusEnvironments", ArgumentSemantic.Copy), AllowNull] // null_resettable
 		IUIFocusEnvironment [] PreferredFocusEnvironments { get; set; }
 	}
 
@@ -28866,7 +28866,7 @@ namespace UIKit {
 		[NullAllowed, Export ("title")]
 		string Title { get; set; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("backgroundColor", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("backgroundColor", ArgumentSemantic.Copy)]
 		UIColor BackgroundColor { get; set; }
 
 		[NullAllowed, Export ("image", ArgumentSemantic.Copy)]
@@ -29595,7 +29595,7 @@ namespace UIKit {
 		void OpenUrl (NSUrl url, [NullAllowed] UISceneOpenExternalUrlOptions options, [NullAllowed] Action<bool> completion);
 
 		[Export ("title")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string Title { get; set; }
 
 		[TV (15, 0), iOS (15, 0)]
@@ -30580,7 +30580,7 @@ namespace UIKit {
 		void ReplaceTextualPortion (UITextRange textRange, UISearchToken token, nuint tokenIndex);
 
 		[Export ("tokenBackgroundColor", ArgumentSemantic.Strong)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		UIColor TokenBackgroundColor { get; set; }
 
 		[Export ("allowsDeletingTokens")]
@@ -31822,7 +31822,7 @@ namespace UIKit {
 		[Export ("maintainsFixedSize")]
 		bool MaintainsFixedSize { get; set; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("position", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("position", ArgumentSemantic.Copy)]
 		UICellAccessoryPosition Position { get; set; }
 	}
 
@@ -33334,7 +33334,7 @@ namespace UIKit {
 	[DisableDefaultCtor]
 	interface UIWindowSceneActivationAction {
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("title")]
+		[AllowNull, Export ("title")]
 		string Title { get; set; }
 
 		[Static]

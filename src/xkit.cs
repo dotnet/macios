@@ -1944,7 +1944,7 @@ namespace UIKit {
 		///           <para tool="threads">This can be used from a background thread.</para>
 		///         </remarks>
 		[Export ("tabStops", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSTextTab [] TabStops { get; [NotImplemented] set; }
 
 		[Export ("allowsDefaultTighteningForTruncation")]
@@ -2120,7 +2120,7 @@ namespace UIKit {
 		///         </remarks>
 		[Export ("tabStops", ArgumentSemantic.Copy)]
 		[Override]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSTextTab [] TabStops { get; set; }
 
 		[Override]

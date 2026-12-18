@@ -3837,7 +3837,7 @@ namespace SceneKit {
 		SCNText Create ([NullAllowed] NSObject str, nfloat extrusionDepth);
 
 		[Export ("font", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSFont Font { get; set; }
 
 		/// <summary>To be added.</summary>

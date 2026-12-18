@@ -498,7 +498,7 @@ namespace CoreData {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Export ("managedObjectClassName")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string ManagedObjectClassName { get; set; }
 
 		/// <summary>Gets or sets the a value that is used to resolve name conflicts from one model to another.</summary>
@@ -672,7 +672,7 @@ namespace CoreData {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Export ("name")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string Name { get; set; }
 
 		/// <summary>To be added.</summary>
@@ -2584,7 +2584,7 @@ namespace CoreData {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Export ("entityMappings", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSEntityMapping [] EntityMappings { get; set; }
 
 		/// <summary>To be added.</summary>
@@ -3363,7 +3363,7 @@ namespace CoreData {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Export ("identifier")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string Identifier { get; set; }
 
 		/// <summary>Application developers override this method to provide a unique store type to use when adding the store to the store coordinator.</summary>
@@ -3382,7 +3382,7 @@ namespace CoreData {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Export ("metadata", ArgumentSemantic.Retain)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 #if XAMCORE_5_0
 		NSDictionary<NSString, NSObject> Metadata { get; set; }
 #else
@@ -5204,7 +5204,7 @@ namespace CoreData {
 	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	interface NSMigrationStage {
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("label")]
+		[AllowNull, Export ("label")]
 		string Label { get; set; }
 	}
 

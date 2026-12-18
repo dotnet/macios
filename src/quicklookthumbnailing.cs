@@ -113,7 +113,7 @@ namespace QuickLookThumbnailing {
 		QLThumbnailGenerationRequestRepresentationTypes RepresentationTypes { get; }
 
 		[iOS (14, 0)]
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("contentType", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("contentType", ArgumentSemantic.Copy)]
 		UTType ContentType { get; set; }
 	}
 

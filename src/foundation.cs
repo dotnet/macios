@@ -1893,7 +1893,7 @@ namespace Foundation {
 		[Export ("yearOfCommonEra")]
 		nint YearOfCommonEra { get; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		[Deprecated (PlatformName.MacOSX, 10, 0)]
 		[Export ("calendarFormat")]
 		string CalendarFormat { get; set; }
@@ -1910,7 +1910,7 @@ namespace Foundation {
 		[Export ("descriptionWithLocale:")]
 		string GetDescription ([NullAllowed] NSLocale locale);
 
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		[Deprecated (PlatformName.MacOSX, 10, 0)]
 		[Export ("timeZone")]
 		NSTimeZone TimeZone { get; set; }
@@ -2024,7 +2024,7 @@ namespace Foundation {
 	[BaseType (typeof (NSFormatter))]
 	interface NSMassFormatter {
 		[Export ("numberFormatter", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSNumberFormatter NumberFormatter { get; set; }
 
 		[Export ("unitStyle")]
@@ -2769,7 +2769,7 @@ namespace Foundation {
 		NSDate Parse (string date);
 
 		[Export ("dateFormat")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string DateFormat { get; set; }
 
 		[Export ("dateStyle")]
@@ -2779,7 +2779,7 @@ namespace Foundation {
 		NSDateFormatterStyle TimeStyle { get; set; }
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("generatesCalendarDates")]
@@ -2792,11 +2792,11 @@ namespace Foundation {
 		NSDateFormatterBehavior DefaultBehavior { get; set; }
 
 		[Export ("timeZone", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSTimeZone TimeZone { get; set; }
 
 		[Export ("calendar", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSCalendar Calendar { get; set; }
 
 		// not exposed as a property in documentation
@@ -2814,83 +2814,83 @@ namespace Foundation {
 		NSDate DefaultDate { get; set; }
 
 		[Export ("eraSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] EraSymbols { get; set; }
 
 		[Export ("monthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] MonthSymbols { get; set; }
 
 		[Export ("shortMonthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortMonthSymbols { get; set; }
 
 		[Export ("weekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] WeekdaySymbols { get; set; }
 
 		[Export ("shortWeekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortWeekdaySymbols { get; set; }
 
 		[Export ("AMSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string AMSymbol { get; set; }
 
 		[Export ("PMSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PMSymbol { get; set; }
 
 		[Export ("longEraSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] LongEraSymbols { get; set; }
 
 		[Export ("veryShortMonthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] VeryShortMonthSymbols { get; set; }
 
 		[Export ("standaloneMonthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] StandaloneMonthSymbols { get; set; }
 
 		[Export ("shortStandaloneMonthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortStandaloneMonthSymbols { get; set; }
 
 		[Export ("veryShortStandaloneMonthSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] VeryShortStandaloneMonthSymbols { get; set; }
 
 		[Export ("veryShortWeekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] VeryShortWeekdaySymbols { get; set; }
 
 		[Export ("standaloneWeekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] StandaloneWeekdaySymbols { get; set; }
 
 		[Export ("shortStandaloneWeekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortStandaloneWeekdaySymbols { get; set; }
 
 		[Export ("veryShortStandaloneWeekdaySymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] VeryShortStandaloneWeekdaySymbols { get; set; }
 
 		[Export ("quarterSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] QuarterSymbols { get; set; }
 
 		[Export ("shortQuarterSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortQuarterSymbols { get; set; }
 
 		[Export ("standaloneQuarterSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] StandaloneQuarterSymbols { get; set; }
 
 		[Export ("shortStandaloneQuarterSymbols")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] ShortStandaloneQuarterSymbols { get; set; }
 
 		[Export ("gregorianStartDate", ArgumentSemantic.Copy)]
@@ -2978,19 +2978,19 @@ namespace Foundation {
 	interface NSDateIntervalFormatter {
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("calendar", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSCalendar Calendar { get; set; }
 
 		[Export ("timeZone", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSTimeZone TimeZone { get; set; }
 
 		[Export ("dateTemplate")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string DateTemplate { get; set; }
 
 		[Export ("dateStyle")]
@@ -3010,7 +3010,7 @@ namespace Foundation {
 	[BaseType (typeof (NSFormatter))]
 	interface NSEnergyFormatter {
 		[Export ("numberFormatter", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSNumberFormatter NumberFormatter { get; set; }
 
 		[Export ("unitStyle")]
@@ -3416,7 +3416,7 @@ namespace Foundation {
 		NSPersonNameComponents GetComponents (string @string);
 
 		[TV (15, 0), iOS (15, 0)]
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("locale", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("locale", ArgumentSemantic.Copy)]
 		NSLocale Locale { get; set; }
 	}
 
@@ -6589,7 +6589,7 @@ namespace Foundation {
 	[BaseType (typeof (NSFormatter))]
 	interface NSLengthFormatter {
 		[Export ("numberFormatter", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSNumberFormatter NumberFormatter { get; set; }
 
 		[Export ("unitStyle")]
@@ -12725,12 +12725,12 @@ namespace Foundation {
 
 		[NoMac]
 		[Export ("accessibilityUserInputLabels", ArgumentSemantic.Strong)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string [] AccessibilityUserInputLabels { get; set; }
 
 		[NoMac]
 		[Export ("accessibilityAttributedUserInputLabels", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSAttributedString [] AccessibilityAttributedUserInputLabels { get; set; }
 
 		[NoMac]
@@ -16038,7 +16038,7 @@ namespace Foundation {
 		NSNumberFormatterStyle NumberStyle { get; set; }
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("generatesDecimalNumbers")]
@@ -16052,7 +16052,7 @@ namespace Foundation {
 		NSNumberFormatterBehavior DefaultFormatterBehavior { get; set; }
 
 		[Export ("negativeFormat")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string NegativeFormat { get; set; }
 
 		[NullAllowed] // by default this property is null
@@ -16060,7 +16060,7 @@ namespace Foundation {
 		NSDictionary TextAttributesForNegativeValues { get; set; }
 
 		[Export ("positiveFormat")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PositiveFormat { get; set; }
 
 		[NullAllowed] // by default this property is null
@@ -16071,21 +16071,21 @@ namespace Foundation {
 		bool AllowsFloats { get; set; }
 
 		[Export ("decimalSeparator")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string DecimalSeparator { get; set; }
 
 		[Export ("alwaysShowsDecimalSeparator")]
 		bool AlwaysShowsDecimalSeparator { get; set; }
 
 		[Export ("currencyDecimalSeparator")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string CurrencyDecimalSeparator { get; set; }
 
 		[Export ("usesGroupingSeparator")]
 		bool UsesGroupingSeparator { get; set; }
 
 		[Export ("groupingSeparator")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string GroupingSeparator { get; set; }
 
 		[NullAllowed] // by default this property is null
@@ -16104,7 +16104,7 @@ namespace Foundation {
 		NSDictionary TextAttributesForNil { get; set; }
 
 		[Export ("notANumberSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string NotANumberSymbol { get; set; }
 
 		[NullAllowed] // by default this property is null
@@ -16126,51 +16126,51 @@ namespace Foundation {
 		NSDictionary TextAttributesForNegativeInfinity { get; set; }
 
 		[Export ("positivePrefix")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PositivePrefix { get; set; }
 
 		[Export ("positiveSuffix")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PositiveSuffix { get; set; }
 
 		[Export ("negativePrefix")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string NegativePrefix { get; set; }
 
 		[Export ("negativeSuffix")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string NegativeSuffix { get; set; }
 
 		[Export ("currencyCode")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string CurrencyCode { get; set; }
 
 		[Export ("currencySymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string CurrencySymbol { get; set; }
 
 		[Export ("internationalCurrencySymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string InternationalCurrencySymbol { get; set; }
 
 		[Export ("percentSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PercentSymbol { get; set; }
 
 		[Export ("perMillSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PerMillSymbol { get; set; }
 
 		[Export ("minusSign")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string MinusSign { get; set; }
 
 		[Export ("plusSign")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PlusSign { get; set; }
 
 		[Export ("exponentSymbol")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string ExponentSymbol { get; set; }
 
 		[Export ("groupingSize")]
@@ -16187,7 +16187,7 @@ namespace Foundation {
 		nuint FormatWidth { get; set; }
 
 		[Export ("paddingCharacter")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string PaddingCharacter { get; set; }
 
 		[Export ("paddingPosition")]
@@ -16197,7 +16197,7 @@ namespace Foundation {
 		NSNumberFormatterRoundingMode RoundingMode { get; set; }
 
 		[Export ("roundingIncrement", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSNumber RoundingIncrement { get; set; }
 
 		[Export ("minimumIntegerDigits")]
@@ -16221,7 +16221,7 @@ namespace Foundation {
 		NSNumber Maximum { get; set; }
 
 		[Export ("currencyGroupingSeparator")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		string CurrencyGroupingSeparator { get; set; }
 
 		/// <summary>To be added.</summary>
@@ -16849,10 +16849,10 @@ namespace Foundation {
 		[Export ("completedUnitCount")]
 		long CompletedUnitCount { get; set; }
 
-		[Export ("localizedDescription", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("localizedDescription", ArgumentSemantic.Copy), AllowNull]
 		string LocalizedDescription { get; set; }
 
-		[Export ("localizedAdditionalDescription", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("localizedAdditionalDescription", ArgumentSemantic.Copy), AllowNull]
 		string LocalizedAdditionalDescription { get; set; }
 
 		/// <summary>Whether this is tracking work that can be cancelled.</summary>
@@ -20570,7 +20570,7 @@ namespace Foundation {
 	interface NSIso8601DateFormatter : NSSecureCoding {
 
 		[Export ("timeZone", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSTimeZone TimeZone { get; set; }
 
 		[Export ("formatOptions", ArgumentSemantic.Assign)]
@@ -21727,11 +21727,11 @@ namespace Foundation {
 		NSFormattingUnitStyle UnitStyle { get; set; }
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("numberFormatter", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSNumberFormatter NumberFormatter { get; set; }
 
 		[Export ("stringFromMeasurement:")]
@@ -21916,7 +21916,7 @@ namespace Foundation {
 	interface NSListFormatter {
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[NullAllowed, Export ("itemFormatter", ArgumentSemantic.Copy)]
@@ -21971,11 +21971,11 @@ namespace Foundation {
 		NSFormattingContext FormattingContext { get; set; }
 
 		[Export ("calendar", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSCalendar Calendar { get; set; }
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("localizedStringFromDateComponents:")]

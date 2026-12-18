@@ -13442,7 +13442,7 @@ namespace AVFoundation {
 	// 'init' returns NIL
 	[DisableDefaultCtor]
 	interface AVMutableCompositionTrack {
-		[Export ("segments", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("segments", ArgumentSemantic.Copy), AllowNull]
 		[New]
 		AVCompositionTrackSegment [] Segments { get; set; }
 
@@ -16004,21 +16004,21 @@ namespace AVFoundation {
 		[NullAllowed, Export ("sampleBufferCallbackQueue")]
 		DispatchQueue SampleBufferCallbackQueue { get; }
 
-		[Export ("videoSettings", ArgumentSemantic.Copy), System.Diagnostics.CodeAnalysis.AllowNull]
+		[Export ("videoSettings", ArgumentSemantic.Copy), AllowNull]
 		NSDictionary WeakVideoSettings { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Wrap ("WeakVideoSettings")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		AVVideoSettingsUncompressed UncompressedVideoSetting { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Wrap ("WeakVideoSettings")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		AVVideoSettingsCompressed CompressedVideoSetting { get; set; }
 
 		[Export ("minFrameDuration")]
@@ -16159,7 +16159,7 @@ namespace AVFoundation {
 
 		[NoiOS]
 		[Export ("audioSettings", ArgumentSemantic.Copy)]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		NSDictionary WeakAudioSettings { get; set; }
 
 		/// <summary>To be added.</summary>
@@ -16168,7 +16168,7 @@ namespace AVFoundation {
 		[NoiOS]
 		[NoMacCatalyst]
 		[Wrap ("WeakAudioSettings")]
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		AudioSettings AudioSettings { get; set; }
 
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
@@ -16378,7 +16378,7 @@ namespace AVFoundation {
 		[Export ("availableMetadataObjectTypes")]
 		NSString [] WeakAvailableMetadataObjectTypes { get; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull]
+		[AllowNull]
 		[Export ("metadataObjectTypes", ArgumentSemantic.Copy)]
 		NSString [] WeakMetadataObjectTypes { get; set; }
 
@@ -16511,7 +16511,7 @@ namespace AVFoundation {
 		[NullAllowed, Export ("livePhotoMovieFileURL", ArgumentSemantic.Copy)]
 		NSUrl LivePhotoMovieFileUrl { get; set; }
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("livePhotoMovieMetadata", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("livePhotoMovieMetadata", ArgumentSemantic.Copy)]
 		AVMetadataItem [] LivePhotoMovieMetadata { get; set; }
 
 		[Export ("availablePreviewPhotoPixelFormatTypes")]
@@ -21518,7 +21518,7 @@ namespace AVFoundation {
 		[Export ("initWithPrimaryPlayer:")]
 		NativeHandle Constructor (AVPlayer primaryPlayer);
 
-		[System.Diagnostics.CodeAnalysis.AllowNull, Export ("events", ArgumentSemantic.Copy)]
+		[AllowNull, Export ("events", ArgumentSemantic.Copy)]
 		AVPlayerInterstitialEvent [] Events { get; set; }
 
 		[Export ("cancelCurrentEventWithResumptionOffset:")]

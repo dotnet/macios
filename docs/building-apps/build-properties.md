@@ -244,8 +244,8 @@ throws an exception. When set to `false`, the checks are disabled.
 This property is emitted as the `ObjCRuntime.Runtime.CheckForIllegalCrossThreadCalls`
 runtime feature switch, so it takes effect even when trimming is disabled: the
 runtime uses it to set the initial value of the
-`[NS|UI]Application.CheckForIllegalCrossThreadCalls` field. If the app changes
-the field before calling `Main`, `Main` does not reset it.
+`[NS|UI]Application.CheckForIllegalCrossThreadCalls` field before the app's
+entry point runs. The app can change the field after that.
 
 When trimming is enabled and the checks are disabled, ILLink additionally stubs
 the `[NS|UI]Application.EnsureUIThread` method body and trims away the

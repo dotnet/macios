@@ -63,8 +63,7 @@ namespace UIKit {
 			return rv;
 		}
 
-		// called from NSExtension.Initialize (so other, future stuff, can be added if needed)
-		// NOTE: must be called from the main thread, e.g. for extensions
+		// Called by the runtime on the main thread before apps and extensions start.
 		internal static void InitializeApplication ()
 		{
 			// The linker replaces the 'Runtime.CheckForIllegalCrossThreadCalls' getter with a constant value, so when the UI

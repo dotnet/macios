@@ -1557,12 +1557,12 @@ namespace HomeKit {
 		BidirectionalAudioAllowed = 3,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that may either be locked or unlocked.</summary>
+	/// <summary>Indicates whether an accessory's physical controls are locked.</summary>
 	[Native]
 	public enum HMCharacteristicValueLockPhysicalControlsState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The physical controls are unlocked.</summary>
 		NotLocked = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The physical controls are locked.</summary>
 		Locked,
 	}
 

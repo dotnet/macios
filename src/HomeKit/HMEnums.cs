@@ -1767,11 +1767,11 @@ namespace HomeKit {
 	/// <summary>Enumerates the types of users whose presence or absence is associated with a <see cref="HomeKit.HMPresenceEvent" />.</summary>
 	[Native]
 	public enum HMPresenceEventUserType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors only the current user's presence.</summary>
 		CurrentUser = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors the presence of all users of the home.</summary>
 		HomeUsers = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors the presence of a selected set of users of the home.</summary>
 		CustomUsers = 3,
 	}
 

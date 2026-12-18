@@ -1,5 +1,3 @@
-ifeq ($(shell test $(DOTNET_MAJOR_VERSION) -ge 12 && echo yes),yes)
-
 # Keep the workload pack staging layout shared with the installers.
 define AppleLibraryPackage
 $(DOTNET_DESTDIR)/package-buildTransitive/$(2)/$(2).$(4): targets/Microsoft.Apple.Package.$(3).template.$(4) platform-packages.mk $(TOP)/Make.config.inc $(TOP)/mk/xamarin.mk
@@ -56,8 +54,10 @@ MLAUNCH_CACHED_PACK = $(TOP)/packages/microsoft.tools.mlaunch/$(MLAUNCH_NUGET_VE
 $(MLAUNCH_CACHED_PACK):
 	$(Q) rm -f $(TOP)/tools/mlaunch/.download-$(MLAUNCH_NUGET_VERSION).stamp
 	$(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
-MLAUNCH_LIBRARY_PACK = $(DOTNET_NUPKG_DIR)/Microsoft.Tools.Mlaunch.$(MLAUNCH_NUGET_VERSION).nupkg
-$(MLAUNCH_LIBRARY_PACK): $(MLAUNCH_CACHED_PACK) | $(DOTNET_NUPKG_DIR)
+# Keep the upstream package out of $(DOTNET_NUPKG_DIR), so that it's redistributed as-is (not signed or published again).
+MLAUNCH_LIBRARY_PACK = $(DOTNET_DESTDIR)/mlaunch-package/Microsoft.Tools.Mlaunch.$(MLAUNCH_NUGET_VERSION).nupkg
+$(MLAUNCH_LIBRARY_PACK): $(MLAUNCH_CACHED_PACK)
+	$(Q) mkdir -p $(dir $@)
 	$(Q) $(CP) $< $@
 LIBRARY_PACKS += $(MLAUNCH_LIBRARY_PACK)
 
@@ -98,4 +98,3 @@ endef
 TARGETS += $(LIBRARY_PACKS)
 platform-packages: $(LIBRARY_PACKS)
 
-endif

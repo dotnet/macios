@@ -159,11 +159,9 @@ else
 	@echo Not enabled
 endif
 
-# In .NET 12+, xharness uses mlaunch from the Microsoft.Tools.Mlaunch package (see MLAUNCH_PATH in test.config).
+# xharness uses mlaunch from the Microsoft.Tools.Mlaunch package (see MLAUNCH_PATH in test.config).
 ifneq ($(DOTNET_MOBILE_PLATFORMS),)
-ifeq ($(shell test $(DOTNET_MAJOR_VERSION) -ge 12 && echo yes),yes)
 DOWNLOAD_MLAUNCH = $(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
-endif
 endif
 
 jenkins: $(XHARNESS_EXECUTABLE)

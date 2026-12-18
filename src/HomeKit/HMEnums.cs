@@ -1586,14 +1586,14 @@ namespace HomeKit {
 		Automatic,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of an oscillating slat.</summary>
+	/// <summary>Describes the current motion state of adjustable slats.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentSlatState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are not moving.</summary>
 		Stationary = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats cannot move because they are jammed.</summary>
 		Jammed,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are moving back and forth.</summary>
 		Oscillating,
 	}
 

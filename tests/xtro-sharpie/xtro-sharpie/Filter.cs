@@ -39,7 +39,6 @@ namespace Extrospection {
 			case "ImageCapture":
 			case "IMServicePlugIn":
 			case "Ink":
-			case "InputMethodKit":
 			case "InstallerPlugins":
 			case "IOBluetooth":
 			case "IOBluetoothUI":

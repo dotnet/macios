@@ -118,12 +118,6 @@
 
 		#endregion
 
-		#region metadata/threads.h
-
-		new Export ("mono_bool", "mono_thread_detach_if_exiting"),
-
-		#endregion
-
 		#region metadata/object-internals.h
 
 		new Export ("void", "mono_runtime_set_pending_exception",

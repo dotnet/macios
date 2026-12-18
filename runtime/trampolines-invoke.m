@@ -107,8 +107,6 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 		}
 	}
 
-	MONO_THREAD_ATTACH;
-
 	MonoDomain *domain = mono_domain_get ();
 
 	// pre-prolog
@@ -818,8 +816,6 @@ exception_handling:
 	}
 
 	xamarin_bridge_free_mono_signature (&msig);
-
-	MONO_THREAD_DETACH;
 
 	if (exception_gchandle != INVALID_GCHANDLE) {
 		xamarin_process_managed_exception_gchandle (exception_gchandle);

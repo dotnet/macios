@@ -507,7 +507,10 @@ namespace Test {
 			var preserves = allSupportedAttributes.Count ();
 			var renderedAttributes = "\t" + string.Join ("\n\t", renderedSupportedAttributes.OrderBy (v => v)) + "\n";
 			string expectedAttributes =
-@"	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
+@"	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""ios"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""maccatalyst18.2"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""macos26.2"")]
+	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""maccatalyst18.2"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""macos26.2"")]
 	UIKit.UIView Bug35176.BarObject::BarView(): [SupportedOSPlatform(""ios"")]
@@ -547,13 +550,15 @@ namespace Test {
 		}
 
 		[Test]
-		public void ProtocolExtensionsAvailability ()
+		[TestCase ("DeprecatedProtocol", "[ObsoletedOSPlatform(\"ios18.0\")]")]
+		[TestCase ("IntroducedProtocol", "[SupportedOSPlatform(\"tvos17.0\")]")]
+		public void ProtocolExtensionsAvailability (string protocol, string expectedAttribute)
 		{
 			var bgen = BuildFile (Profile.iOS, "protocol-extensions-availability.cs");
 			var module = bgen.ApiAssembly.MainModule;
-			var extensionsAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "MyProtocol_Extensions"));
-			var interfaceAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "IMyProtocol"));
-			Assert.That (extensionsAttributes, Does.Contain ("[ObsoletedOSPlatform(\"ios18.0\")]"), "Obsoleted");
+			var extensionsAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", protocol + "_Extensions"));
+			var interfaceAttributes = RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", "I" + protocol));
+			Assert.That (extensionsAttributes, Does.Contain (expectedAttribute), "Expected attribute");
 			Assert.That (extensionsAttributes, Is.EqualTo (interfaceAttributes), "Same as interface");
 		}
 

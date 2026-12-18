@@ -1648,14 +1648,14 @@ namespace HomeKit {
 		Cooling,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a heater / cooler.</summary>
+	/// <summary>Specifies the requested operating mode of a heater or cooler.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetHeaterCoolerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory chooses whether to heat or cool.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in heating mode.</summary>
 		Heat,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in cooling mode.</summary>
 		Cool,
 	}
 

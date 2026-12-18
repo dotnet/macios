@@ -19,9 +19,32 @@
 		<Device Condition="'$(Device)' == ''">$(_DeviceName)</Device>
 	</PropertyGroup>
 
+	<!--
+		NuGet might restore Microsoft.Tools.Mlaunch into a fallback package folder instead of the global packages folder.
+		Find the package the same way NuGet does: in the first package folder where it's installed (has a .nupkg.metadata or .nupkg.sha512 file).
+		Only do this if MlaunchPath still has the default value from Microsoft.Apple.Package.Sdk.props.
+	-->
+	<Target Name="_ResolveMlaunchPath" Condition="'$(_AppleDefaultMlaunchPath)' != '' And '$(MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">
+		<PropertyGroup>
+			<_AppleMlaunchPackageVersionLower>$(_AppleMlaunchPackageVersion.ToLowerInvariant())</_AppleMlaunchPackageVersionLower>
+		</PropertyGroup>
+		<ItemGroup>
+			<_AppleNuGetPackageFolder Include="$(NuGetPackageFolders)" />
+			<_AppleMlaunchPackageDirectory
+				Include="@(_AppleNuGetPackageFolder->'%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)')"
+				Condition="Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/.nupkg.metadata') Or Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/microsoft.tools.mlaunch.$(_AppleMlaunchPackageVersionLower).nupkg.sha512')" />
+		</ItemGroup>
+		<PropertyGroup>
+			<_AppleMlaunchPackageDirectories>@(_AppleMlaunchPackageDirectory)</_AppleMlaunchPackageDirectories>
+			<_AppleResolvedMlaunchPath Condition="'$(_AppleMlaunchPackageDirectories)' != ''">$(_AppleMlaunchPackageDirectories.Split(';')[0])/mlaunch/bin/mlaunch</_AppleResolvedMlaunchPath>
+			<_MlaunchPath Condition="'$(_AppleResolvedMlaunchPath)' != '' And '$(_MlaunchPath)' == '$(MlaunchPath)'">$(_AppleResolvedMlaunchPath)</_MlaunchPath>
+			<MlaunchPath Condition="'$(_AppleResolvedMlaunchPath)' != ''">$(_AppleResolvedMlaunchPath)</MlaunchPath>
+		</PropertyGroup>
+	</Target>
+
 	<Target
 		Name="ShowRunHelp"
-		DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices">
+		DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ResolveMlaunchPath">
 		<Error Condition="$([MSBuild]::IsOSPlatform('windows'))" Text="It's currently not supported to launch an app from the command line on Windows." />
 		<Error Condition="!Exists('$(_AppBundleManifestPath)')" Text="The app must be built before showing how to launch it." />
 
@@ -47,7 +70,7 @@
 	</Target>
 	<Target Name="_ShowRunHelpConditioned" Condition="'$(Help)' == 'true'" DependsOnTargets="ShowRunHelp" />
 
-	<Target Name="ComputeMlaunchInstallArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_ComputeMlaunchInstallArguments" />
+	<Target Name="ComputeMlaunchInstallArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_ResolveMlaunchPath;_ComputeMlaunchInstallArguments" />
 	<Target Name="_ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true' And '$(Help)' != 'true'">
 		<!-- Launching from the command line on windows hasn't been implemented: https://github.com/dotnet/macios/issues/16609 -->
 		<Error Condition="$([MSBuild]::IsOSPlatform('windows'))" Text="It's currently not supported to launch an app from the command line on Windows." />
@@ -96,7 +119,7 @@
 	<Target Name="DeployToDevice" DependsOnTargets="_ValidateHotReloadConfiguration;_DeployToDevice" Condition="'$(SdkIsMobile)' == 'true'">
 	</Target>
 
-	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ComputeMlaunchRunArguments" Condition="'$(SdkIsDesktop)' != 'true'" />
+	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ResolveMlaunchPath;_ComputeMlaunchRunArguments" Condition="'$(SdkIsDesktop)' != 'true'" />
 
 	<Target Name="_ComputeMlaunchRunArguments" Condition="'$(Help)' != 'true'">
 		<!-- Launching from the command line on windows hasn't been implemented: https://github.com/dotnet/macios/issues/16609 -->

@@ -1229,23 +1229,23 @@ namespace Metal {
 		IndirectCommandBuffer = 80,
 
 		/// <summary>Indicates a signed 64-bit integer.</summary>
-		/// <summary>Indicates a vector of two signed 64-bit integers.</summary>
-		/// <summary>Indicates a vector of three signed 64-bit integers.</summary>
-		/// <summary>Indicates a vector of four signed 64-bit integers.</summary>
-		/// <summary>Indicates an unsigned 64-bit integer.</summary>
-		/// <summary>Indicates a vector of two unsigned 64-bit integers.</summary>
-		/// <summary>Indicates a vector of three unsigned 64-bit integers.</summary>
-		/// <summary>Indicates a vector of four unsigned 64-bit integers.</summary>
-		/// <summary>Indicates a table of shader-callable functions.</summary>
 		[iOS (15, 0), TV (15, 0)] Long = 81,
+		/// <summary>Indicates a vector of two signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] Long2 = 82,
+		/// <summary>Indicates a vector of three signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] Long3 = 83,
+		/// <summary>Indicates a vector of four signed 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] Long4 = 84,
+		/// <summary>Indicates an unsigned 64-bit integer.</summary>
 		[iOS (15, 0), TV (15, 0)] ULong = 85,
+		/// <summary>Indicates a vector of two unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] ULong2 = 86,
+		/// <summary>Indicates a vector of three unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] ULong3 = 87,
+		/// <summary>Indicates a vector of four unsigned 64-bit integers.</summary>
 		[iOS (15, 0), TV (15, 0)] ULong4 = 88,
 
+		/// <summary>Indicates a table of shader-callable functions.</summary>
 		[iOS (14, 0), TV (16, 0)]
 		VisibleFunctionTable = 115,
 		/// <summary>Indicates a table of ray-tracing intersection functions.</summary>

@@ -60,6 +60,12 @@ app's user-message relay facility rather than inventing a quotation. If that
 facility is unavailable, report the blocker instead of treating coordinator
 guidance as user permission.
 
+Tell each child to read this workflow with
+`git show origin/main:.github/skills/macios-backport/SKILL.md` instead of using
+the skill tool. If the child's branch has no `code-review` skill, tell it to read
+the skill with `git show origin/main:.github/skills/code-review/SKILL.md` and its
+rules with `git show origin/main:.github/skills/code-review/references/review-rules.md`.
+
 Track source PR, release target, session, branch, dependencies, expected-file
 regeneration, conflict notes, and resulting PR URL. Reuse an existing job/session
 for the same source and target. Independent code work may run in parallel, but

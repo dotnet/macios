@@ -944,13 +944,14 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 						continue;
 					}
 
+					// Only generated [Field] getters are rewritten, other callers may use Dlfcn.CacheStruct in any way they want.
+					if (!IsFieldPropertyGetter (method)) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
+
 					// The generated code for CacheStruct has the same IL sequence as for CachePointer.
 					if (!IsGeneratedCachePointerMethod (method, out var cacheStructSymbolName, out var cacheStructFailureMessage)) {
-						// Only warn about code that looks like it was generated, other callers may use Dlfcn.CacheStruct in any way they want.
-						if (!IsFieldPropertyGetter (method)) {
-							App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
-							continue;
-						}
 						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, cacheStructFailureMessage, FormatMethod (method)));
 						continue;
 					}
@@ -963,11 +964,15 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					//
 					// we're going to replace the entire method body (including the caching) with:
 					//
+					// _ = Libraries.{library}.Handle; // this loads the library, which may be needed to find the symbol
 					// return Get__{symbolName}_{T} ();
 					//
 
+					var libraryHandleField = (FieldReference) ldstr.Previous.Operand;
 					ClearMethodBody (method);
 					var cacheStructIL = method.Body.GetILProcessor ();
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ldsfld, libraryHandleField));
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Pop));
 					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Call, GetOrCreateGetNativeFieldMethod (method, cacheStructMethod.GenericArguments [0], symbolName)));
 					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ret));
 

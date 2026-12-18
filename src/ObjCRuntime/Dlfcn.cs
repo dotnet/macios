@@ -853,7 +853,7 @@ namespace ObjCRuntime {
 		/// <typeparam name="T">The type of the struct value.</typeparam>
 		/// <param name="handle">Handle to the dynamic library previously opened with <see cref="dlopen(string,int)" />.</param>
 		/// <param name="symbol">Name of the public symbol in the dynamic library to look up.</param>
-		/// <param name="storage">A pointer to a storage location for the address of the symbol. It must be initialized to zero. Once the symbol has been looked up, the result is stored here, and the symbol isn't looked up again.</param>
+		/// <param name="storage">A pointer to a storage location used to cache the symbol lookup. It must be initialized to zero, and only be used for this library and symbol. The value stored there is opaque, and only valid while the library is loaded.</param>
 		/// <returns>The struct from the library, or an empty struct (<c>default(T)</c>) if the symbol couldn't be found.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		public static unsafe T CacheStruct<T> (IntPtr handle, string symbol, IntPtr* storage) where T : unmanaged

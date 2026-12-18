@@ -72,9 +72,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				Assert.That (storage, Is.EqualTo (Dlfcn.dlsym (handle, "NSFoundationVersionNumber")), "storage");
 
 				storage = IntPtr.Zero;
-				Assert.That (Dlfcn.CacheStruct<double> (handle, "InexistentSymbol", &storage), Is.EqualTo (0.0), "inexistent value");
+				Assert.That (Dlfcn.CacheStruct<double> (handle, "inexistent_symbol", &storage), Is.EqualTo (0.0), "inexistent value");
 				Assert.That (storage, Is.Not.EqualTo (IntPtr.Zero), "inexistent storage");
-				Assert.That (Dlfcn.CacheStruct<double> (handle, "InexistentSymbol", &storage), Is.EqualTo (0.0), "inexistent cached value");
+				Assert.That (Dlfcn.CacheStruct<double> (handle, "inexistent_symbol", &storage), Is.EqualTo (0.0), "inexistent cached value");
 			} finally {
 				Dlfcn.dlclose (handle);
 			}

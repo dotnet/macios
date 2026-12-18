@@ -2054,6 +2054,13 @@ namespace Test {
 				Assert.That (toConstantArray.ReturnType.GetElementType ().FullName, Is.EqualTo (tc.SimplifiedNullableType), $"{tc.BackingFieldType} ToConstantArray return type");
 				Assert.That (toConstantArray.Parameters [0].ParameterType.IsArray, Is.True, $"{tc.BackingFieldType} ToConstantArray parameter type IsArray");
 				Assert.That (toConstantArray.Parameters [0].ParameterType.GetElementType ().Name, Is.EqualTo ($"{tc.BackingFieldType}FieldType"), $"{tc.BackingFieldType} ToConstantArray parameter type");
+
+				// The generated getters cache the symbol lookup in an IntPtr[], which the linker knows how to optimize away.
+				var extensions = bgen.ApiAssembly.MainModule.GetType ("BackingField", $"{tc.BackingFieldType}FieldTypeExtensions");
+				Assert.That (extensions.Fields.Single (v => v.Name == "values").FieldType.FullName, Is.EqualTo ("System.IntPtr[]"), $"{tc.BackingFieldType} cache type");
+				var expectedCall = tc.NullableType.StartsWith ("System.Nullable", StringComparison.Ordinal) ? "CacheStruct" : "CachePointer";
+				var getterCalls = extensions.Properties.Single ().GetMethod.Body.Instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name);
+				Assert.That (getterCalls, Does.Contain (expectedCall), $"{tc.BackingFieldType} getter");
 			}
 		}
 

@@ -52,8 +52,9 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		});
 	}
 
-	[Test]
-	public void CacheStructGetterIsReplaced ()
+	[TestCase (false)]
+	[TestCase (true)]
+	public void CacheStructGetterIsReplaced (bool optimize)
 	{
 		// This is the code the generator creates for smart enums with a value type backing field.
 		var code = @"
@@ -75,12 +76,59 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 			}
 		}";
 
-		AssertPrepareCode (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var outputPath, inlineDlfcnMethods: "compatibility", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		AssertPrepareCode (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var outputPath, inlineDlfcnMethods: "compatibility", extraCsproj: $"<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks><Optimize>{optimize}</Optimize></PropertyGroup>");
 
 		using var assemblyDefinition = AssemblyDefinition.ReadAssembly (outputPath);
 		var getter = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass").Properties.Single (v => v.Name == "MyField").GetMethod;
-		var instructions = getter.Body.Instructions.Select (v => v.OpCode == OpCodes.Call ? $"call {((MethodReference) v.Operand).Name}" : v.OpCode.ToString ());
-		Assert.That (instructions, Is.EqualTo (new [] { "call Get__NativeSymbol_NFloat", "ret" }), "Getter instructions");
+		Assert.That (GetInstructions (getter), Is.EqualTo (new [] { "ldsfld Handle", "pop", "call Get__NativeSymbol_NFloat", "ret" }), "Getter instructions");
+	}
+
+	[Test]
+	public void CacheStructNotReplaced ()
+	{
+		var code = @"
+		using System;
+		using System.Runtime.InteropServices;
+		using Foundation;
+		using ObjCRuntime;
+
+		static class MyClass {
+			static readonly IntPtr Handle = IntPtr.Zero;
+			static IntPtr[] values = new IntPtr [1];
+
+			// Not the generated pattern: this should be reported.
+			[Field (""NativeSymbol"", ""__Internal"")]
+			internal unsafe static NFloat UnknownPattern {
+				get {
+					var storage = stackalloc IntPtr [1];
+					return Dlfcn.CacheStruct<NFloat> (Handle, ""NativeSymbol"", storage);
+				}
+			}
+
+			// Not a [Field] getter: this should be left alone.
+			internal unsafe static NFloat NotAField ()
+			{
+				fixed (IntPtr *storage = &values [0])
+					return Dlfcn.CacheStruct<NFloat> (Handle, ""NativeSymbol"", storage);
+			}
+		}";
+
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var testInfo, inlineDlfcnMethods: "strict", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		preparer.Prepare (out var exceptions);
+
+		var warnings = exceptions.OfType<ProductException> ().Where (v => v.Code == 2257).Select (v => v.Message);
+		Assert.That (warnings, Has.Exactly (1).Contains ("MyClass::get_UnknownPattern"), "MX2257");
+		Assert.That (warnings.Count (), Is.EqualTo (1), "MX2257 count");
+
+		using var assemblyDefinition = AssemblyDefinition.ReadAssembly (testInfo.OutputPath);
+		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
+		Assert.That (GetInstructions (type.Properties.Single ().GetMethod), Does.Contain ("call CacheStruct"), "UnknownPattern");
+		Assert.That (GetInstructions (type.Methods.Single (v => v.Name == "NotAField")), Does.Contain ("call CacheStruct"), "NotAField");
+	}
+
+	static IEnumerable<string> GetInstructions (MethodDefinition method)
+	{
+		return method.Body.Instructions.Select (v => v.Operand is MemberReference mr ? $"{v.OpCode} {mr.Name}" : v.OpCode.ToString ());
 	}
 
 	[Test]

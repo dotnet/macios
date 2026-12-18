@@ -1,5 +1,5 @@
 {
-  "version": "@MLAUNCH_VERSION@",
+  "version": "@APPLE_MANIFEST_VERSION@",
   "workloads": {
     "microsoft-net-sdk-apple-tools": {
       "abstract": true,

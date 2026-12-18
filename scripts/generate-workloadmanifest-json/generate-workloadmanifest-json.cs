@@ -21,7 +21,7 @@ var currentApiVersion = args [argumentIndex++];
 var supportedApiVersions = args [argumentIndex++].Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 var versionsPropsPath = args [argumentIndex++];
 var ridNoArch = args [argumentIndex++];
-var mlaunchVersion = args [argumentIndex++];
+var appleManifestVersion = args [argumentIndex++];
 
 var platformLowerCase = platform.ToLowerInvariant ();
 
@@ -72,7 +72,7 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"{{");
 	writer.WriteLine ($"	\"version\": \"{version}\",");
 	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS")) {
-		writer.WriteLine ($"	\"depends-on\": {{ \"Microsoft.NET.Sdk.Apple\": \"{mlaunchVersion}\" }},");
+		writer.WriteLine ($"	\"depends-on\": {{ \"Microsoft.NET.Sdk.Apple\": \"{appleManifestVersion}\" }},");
 	}
 	writer.WriteLine ($"	\"workloads\": {{");
 	writer.WriteLine ($"		\"{platformLowerCase}\": {{");

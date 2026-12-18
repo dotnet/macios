@@ -193,9 +193,9 @@ include $(TOP)/scripts/generate-workloadmanifest-json/fragment.mk
 include $(TOP)/scripts/generate-workloadmanifest-targets/fragment.mk
 include $(TOP)/scripts/generate-workloaddependencies-json/fragment.mk
 define WorkloadTargets
-Workloads/Microsoft.NET.Sdk.$(1)/WorkloadManifest.json: Makefile $(TOP)/Make.config.inc $(TOP)/mk/xamarin.mk $(TOP)/eng/Version.Details.props $(GIT_DIRECTORY)/HEAD $(GIT_DIRECTORY)/index $(GENERATE_WORKLOADMANIFEST_JSON) | Workloads/Microsoft.NET.Sdk.$(1)
+Workloads/Microsoft.NET.Sdk.$(1)/WorkloadManifest.json: Makefile $(TOP)/Make.config.inc $(TOP)/eng/Version.Details.props $(GIT_DIRECTORY)/HEAD $(GIT_DIRECTORY)/index $(GENERATE_WORKLOADMANIFEST_JSON) | Workloads/Microsoft.NET.Sdk.$(1)
 	$$(Q) rm -f $$@.tmp
-	$$(Q_GEN) $(GENERATE_WORKLOADMANIFEST_JSON_EXEC) "$(1)" "$(3)" "$(5)" "$$(DOTNET_$(4)_RUNTIME_IDENTIFIERS)" "$$@.tmp" "$$(DOTNET_WINDOWS_PLATFORMS)" "$(DOTNET_TFM)_$$($(4)_NUGET_OS_VERSION)" "$(SUPPORTED_API_VERSIONS_$(4))" $(TOP)/eng/Version.Details.props "$$(DOTNET_$(4)_RUNTIME_IDENTIFIERS_NO_ARCH)" "$(MLAUNCH_NUGET_VERSION)"
+	$$(Q_GEN) $(GENERATE_WORKLOADMANIFEST_JSON_EXEC) "$(1)" "$(3)" "$(5)" "$$(DOTNET_$(4)_RUNTIME_IDENTIFIERS)" "$$@.tmp" "$$(DOTNET_WINDOWS_PLATFORMS)" "$(DOTNET_TFM)_$$($(4)_NUGET_OS_VERSION)" "$(SUPPORTED_API_VERSIONS_$(4))" $(TOP)/eng/Version.Details.props "$$(DOTNET_$(4)_RUNTIME_IDENTIFIERS_NO_ARCH)" "$(APPLE_MANIFEST_VERSION_NO_METADATA)"
 	$$(Q) mv $$@.tmp $$@
 
 Workloads/Microsoft.NET.Sdk.$(1)/WorkloadManifest.targets: Makefile $(TOP)/Make.config.inc $(GIT_DIRECTORY)/HEAD $(GIT_DIRECTORY)/index Makefile $(GENERATE_WORKLOADMANIFEST_TARGETS) | Workloads/Microsoft.NET.Sdk.$(1)
@@ -222,7 +222,7 @@ $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(call WorkloadTargets,$(platform)
 $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(platform)_MSI_VERSION:=$($(call uppercase,$(platform))_NUGET_OS_VERSION).$($(call uppercase,$(platform))_NUGET_COMMIT_DISTANCE)))
 
 include $(TOP)/scripts/generate-vs-workload/fragment.mk
-$(DOTNET_NUPKG_DIR)/vs-workload.props: Makefile platform-packages.mk $(TOP)/mk/xamarin.mk $(GENERATE_VS_WORKLOAD)
+$(DOTNET_NUPKG_DIR)/vs-workload.props: Makefile platform-packages.mk $(TOP)/Make.config.inc .stamp-apple-manifest-package $(GENERATE_VS_WORKLOAD)
 	$(Q) rm -f $@.tmp
 	$(Q_GEN) $(GENERATE_VS_WORKLOAD_EXEC) \
 		$(foreach platform,$(DOTNET_PLATFORMS),--platform $(platform) $($(platform)_MSI_VERSION)) \
@@ -232,7 +232,7 @@ $(DOTNET_NUPKG_DIR)/vs-workload.props: Makefile platform-packages.mk $(TOP)/mk/x
 		--shorten Microsoft.NET.Sdk.MacCatalyst.Manifest=Microsoft.MacCatalyst.Manifest \
 		--shorten Microsoft.tvOS.Runtime.tvossimulator=Microsoft.tvOS.Runtime \
 		--tfm $(DOTNET_TFM) \
-		$(if $(APPLE_TOOLS_MANIFEST),--mlaunch-version $(MLAUNCH_NUGET_VERSION)) \
+		$(if $(APPLE_TOOLS_MANIFEST),--apple-manifest $(notdir $(APPLE_TOOLS_MANIFEST)) $(APPLE_MANIFEST_VERSION)) \
 		--xcode $(XCODE_VERSION) \
 		$(foreach platform,$(DOTNET_PLATFORMS),--commit-distance-$(platform) "$($(call uppercase,$(platform))_NUGET_COMMIT_DISTANCE)") \
 		--output $@.tmp

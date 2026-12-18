@@ -1322,6 +1322,15 @@ static void block_called ()
 	}
 }
 
+-(void) replaceArray:(NSArray **) value original:(CFArrayRef *) original replacement:(CFArrayRef *) replacement originalRetainCount:(CFIndex *) originalRetainCount replacementRetainCount:(CFIndex *) replacementRetainCount
+{
+	*original = (CFArrayRef) [*value retain];
+	*replacement = (CFArrayRef) [[NSArray alloc] initWithObjects: [*value objectAtIndex: 1], [*value objectAtIndex: 0], nil];
+	*value = (NSArray *) *replacement;
+	*originalRetainCount = CFGetRetainCount (*original);
+	*replacementRetainCount = CFGetRetainCount (*replacement);
+}
+
 -(void) testNSValueArray: (int) action a:(NSArray **) refValue b:(NSArray **) outValue
 {
 	NSArray *arr = NULL;

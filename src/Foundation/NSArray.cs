@@ -366,6 +366,7 @@ namespace Foundation {
 		/// <remarks>If any string in <paramref name="items" /> is null, a <see cref="NSNull" /> entry will be created for that element.</remarks>
 		public static NSArray FromStrings (IReadOnlyList<string?> items)
 		{
+			ArgumentNullException.ThrowIfNull (items);
 			return Runtime.GetNSObject<NSArray> (CFArray.Create (items), owns: true)!;
 		}
 

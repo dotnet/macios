@@ -18,16 +18,16 @@ This file should be imported by eng/Versions.props
     <MicrosoftTemplateEngineAuthoringTasksPackageVersion>11.0.102</MicrosoftTemplateEngineAuthoringTasksPackageVersion>
     <!-- dotnet-macios dependencies -->
     <MicrosoftiOSSdknet100_260PackageVersion>26.0.11017</MicrosoftiOSSdknet100_260PackageVersion>
-    <MicrosoftiOSSdknet100_273PackageVersion>27.3.10074</MicrosoftiOSSdknet100_273PackageVersion>
+    <MicrosoftiOSSdknet100_273PackageVersion>27.3.10075</MicrosoftiOSSdknet100_273PackageVersion>
     <MicrosoftiOSSdknet110_272PackageVersion>27.2.11078</MicrosoftiOSSdknet110_272PackageVersion>
     <MicrosoftMacCatalystSdknet100_260PackageVersion>26.0.11017</MicrosoftMacCatalystSdknet100_260PackageVersion>
-    <MicrosoftMacCatalystSdknet100_273PackageVersion>27.3.10074</MicrosoftMacCatalystSdknet100_273PackageVersion>
+    <MicrosoftMacCatalystSdknet100_273PackageVersion>27.3.10075</MicrosoftMacCatalystSdknet100_273PackageVersion>
     <MicrosoftMacCatalystSdknet110_272PackageVersion>27.2.11078</MicrosoftMacCatalystSdknet110_272PackageVersion>
     <MicrosoftmacOSSdknet100_260PackageVersion>26.0.11017</MicrosoftmacOSSdknet100_260PackageVersion>
-    <MicrosoftmacOSSdknet100_273PackageVersion>27.3.10074</MicrosoftmacOSSdknet100_273PackageVersion>
+    <MicrosoftmacOSSdknet100_273PackageVersion>27.3.10075</MicrosoftmacOSSdknet100_273PackageVersion>
     <MicrosoftmacOSSdknet110_272PackageVersion>27.2.11078</MicrosoftmacOSSdknet110_272PackageVersion>
     <MicrosofttvOSSdknet100_260PackageVersion>26.0.11017</MicrosofttvOSSdknet100_260PackageVersion>
-    <MicrosofttvOSSdknet100_273PackageVersion>27.3.10074</MicrosofttvOSSdknet100_273PackageVersion>
+    <MicrosofttvOSSdknet100_273PackageVersion>27.3.10075</MicrosofttvOSSdknet100_273PackageVersion>
     <MicrosofttvOSSdknet110_272PackageVersion>27.2.11078</MicrosofttvOSSdknet110_272PackageVersion>
     <!-- dotnet-xharness dependencies -->
     <MicrosoftDotNetXHarnessiOSSharedPackageVersion>11.0.0-prerelease.26451.1</MicrosoftDotNetXHarnessiOSSharedPackageVersion>

@@ -1264,7 +1264,7 @@ namespace HomeKit {
 		None = 0,
 		/// <summary>The battery is charging.</summary>
 		InProgress,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory's battery cannot be recharged.</summary>
 		NotChargeable,
 	}
 

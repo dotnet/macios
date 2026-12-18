@@ -555,7 +555,11 @@ namespace Test {
 @"[ObsoletedOSPlatform(""ios18.0"")]
 [ObsoletedOSPlatform(""maccatalyst18.0"")]
 [ObsoletedOSPlatform(""macos15.0"")]
-[ObsoletedOSPlatform(""tvos18.0"")]";
+[ObsoletedOSPlatform(""tvos18.0"")]
+[SupportedOSPlatform(""ios"")]
+[SupportedOSPlatform(""maccatalyst"")]
+[SupportedOSPlatform(""macos"")]
+[SupportedOSPlatform(""tvos17.0"")]";
 			Assert.That (RenderSupportedOSPlatformAttributes (type), Is.EqualTo (expectedAttributes.Replace ("\r", string.Empty)), "MyProtocol_Extensions");
 		}
 

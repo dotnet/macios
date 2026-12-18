@@ -464,15 +464,15 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeFirmwareVersion")]
 		FirmwareVersion,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory's hardware version string.</summary>
 		[Field ("HMCharacteristicTypeHardwareVersion")]
 		HardwareVersion,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Boolean value that tells the accessory to hold its current position.</summary>
 		[Field ("HMCharacteristicTypeHoldPosition")]
 		HoldPosition,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The type of button press, represented by <see cref="HMCharacteristicValueInputEvent" />.</summary>
 		[Field ("HMCharacteristicTypeInputEvent")]
 		InputEvent,
 
@@ -484,7 +484,7 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeOccupancyDetected")]
 		OccupancyDetected,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The programmable switch's output state for display purposes.</summary>
 		[Field ("HMCharacteristicTypeOutputState")]
 		OutputState,
 
@@ -520,7 +520,7 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeStatusTampered")]
 		StatusTampered,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested security mode, represented by <see cref="HMCharacteristicValueTargetSecuritySystemState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetSecuritySystemState")]
 		TargetSecuritySystemState,
 
@@ -528,7 +528,7 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeTargetHorizontalTilt")]
 		TargetHorizontalTilt,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested position, expressed as a percentage of the accessory's range of motion.</summary>
 		[Field ("HMCharacteristicTypeTargetPosition")]
 		TargetPosition,
 
@@ -536,55 +536,55 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeTargetVerticalTilt")]
 		TargetVerticalTilt,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's streaming status as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeStreamingStatus")]
 		StreamingStatus,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera stream's endpoint setup data, encoded as TLV8.</summary>
 		[Field ("HMCharacteristicTypeSetupStreamEndpoint")]
 		SetupStreamEndpoint,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's supported video streaming configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedVideoStreamConfiguration")]
 		SupportedVideoStreamConfiguration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's supported audio streaming configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedAudioStreamConfiguration")]
 		SupportedAudioStreamConfiguration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's supported RTP configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedRTPConfiguration")]
 		SupportedRtpConfiguration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The selected camera streaming configuration as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSelectedStreamConfiguration")]
 		SelectedStreamConfiguration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The audio volume as a percentage.</summary>
 		[Field ("HMCharacteristicTypeVolume")]
 		Volume,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Boolean value that indicates whether audio is muted.</summary>
 		[Field ("HMCharacteristicTypeMute")]
 		Mute,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Boolean value that indicates whether night vision is enabled.</summary>
 		[Field ("HMCharacteristicTypeNightVision")]
 		NightVision,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's optical zoom factor.</summary>
 		[Field ("HMCharacteristicTypeOpticalZoom")]
 		OpticalZoom,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera's digital zoom factor.</summary>
 		[Field ("HMCharacteristicTypeDigitalZoom")]
 		DigitalZoom,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The camera image's rotation angle: 0, 90, 180, or 270 degrees.</summary>
 		[Field ("HMCharacteristicTypeImageRotation")]
 		ImageRotation,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Boolean value that indicates whether the camera image is mirrored.</summary>
 		[Field ("HMCharacteristicTypeImageMirroring")]
 		ImageMirroring,
 
@@ -592,67 +592,67 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeActive")]
 		Active,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentAirPurifierState" /> value that indicates the fan state state.</summary>
+		/// <summary>The air purifier's current operating state, represented by <see cref="HMCharacteristicValueCurrentAirPurifierState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentAirPurifierState")]
 		CurrentAirPurifierState,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested air purifier mode, represented by <see cref="HMCharacteristicValueTargetAirPurifierState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetAirPurifierState")]
 		TargetAirPurifierState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentFanState" /> value that indicates the fan state state.</summary>
+		/// <summary>The fan's current operating state, represented by <see cref="HMCharacteristicValueCurrentFanState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentFanState")]
 		CurrentFanState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentHeaterCoolerState" /> value that indicates the fan state state.</summary>
+		/// <summary>The heater or cooler's current operating state, represented by <see cref="HMCharacteristicValueCurrentHeaterCoolerState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentHeaterCoolerState")]
 		CurrentHeaterCoolerState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentHumidifierDehumidifierState" /> value that indicates the fan state state.</summary>
+		/// <summary>The humidifier or dehumidifier's current operating state, represented by <see cref="HMCharacteristicValueCurrentHumidifierDehumidifierState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentHumidifierDehumidifierState")]
 		CurrentHumidifierDehumidifierState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentSlatState" /> value that indicates the lock mechanism state.</summary>
+		/// <summary>The slats' current motion state, represented by <see cref="HMCharacteristicValueCurrentSlatState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentSlatState")]
 		CurrentSlatState,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The water level as a percentage.</summary>
 		[Field ("HMCharacteristicTypeWaterLevel")]
 		WaterLevel,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the filter needs replacing, represented by <see cref="HMCharacteristicValueFilterChange" />.</summary>
 		[Field ("HMCharacteristicTypeFilterChangeIndication")]
 		FilterChangeIndication,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The percentage of filter life remaining.</summary>
 		[Field ("HMCharacteristicTypeFilterLifeLevel")]
 		FilterLifeLevel,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A write-only characteristic that resets the filter change indication when set to <see langword="true" />.</summary>
 		[Field ("HMCharacteristicTypeFilterResetChangeIndication")]
 		FilterResetChangeIndication,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the accessory's physical controls are locked, represented by <see cref="HMCharacteristicValueLockPhysicalControlsState" />.</summary>
 		[Field ("HMCharacteristicTypeLockPhysicalControls")]
 		LockPhysicalControls,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether automatic swinging is enabled, represented by <see cref="HMCharacteristicValueSwingMode" />.</summary>
 		[Field ("HMCharacteristicTypeSwingMode")]
 		SwingMode,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested heating or cooling mode, represented by <see cref="HMCharacteristicValueTargetHeaterCoolerState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetHeaterCoolerState")]
 		TargetHeaterCoolerState,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested humidity control mode, represented by <see cref="HMCharacteristicValueTargetHumidifierDehumidifierState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetHumidifierDehumidifierState")]
 		TargetHumidifierDehumidifierState,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested fan mode, represented by <see cref="HMCharacteristicValueTargetFanState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetFanState")]
 		TargetFanState,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The orientation of the slats, represented by <see cref="HMCharacteristicValueSlatType" />.</summary>
 		[Field ("HMCharacteristicTypeSlatType")]
 		SlatType,
 
@@ -660,31 +660,31 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeCurrentTilt")]
 		CurrentTilt,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested tilt angle in degrees.</summary>
 		[Field ("HMCharacteristicTypeTargetTilt")]
 		TargetTilt,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of ozone in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeOzoneDensity")]
 		OzoneDensity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of nitrogen dioxide in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeNitrogenDioxideDensity")]
 		NitrogenDioxideDensity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of sulfur dioxide in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeSulphurDioxideDensity")]
 		SulphurDioxideDensity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of airborne particles up to 2.5 micrometers in diameter, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypePM2_5Density")]
 		PM2_5Density,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of airborne particles up to 10 micrometers in diameter, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypePM10Density")]
 		PM10Density,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The concentration of volatile organic compounds in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeVolatileOrganicCompoundDensity")]
 		VolatileOrganicCompoundDensity,
 
@@ -696,15 +696,15 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeHumidifierThreshold")]
 		HumidifierThreshold,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The type of security alarm, represented by <see cref="HMCharacteristicValueSecuritySystemAlarmType" />.</summary>
 		[Field ("HMCharacteristicTypeSecuritySystemAlarmType")]
 		SecuritySystemAlarmType,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The label style used for services of the same type on an accessory, represented by <see cref="HMCharacteristicValueLabelNamespace" />.</summary>
 		[Field ("HMCharacteristicTypeLabelNamespace")]
 		LabelNamespace,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The one-based index used to label a service when an accessory has multiple services of the same type.</summary>
 		[Field ("HMCharacteristicTypeLabelIndex")]
 		LabelIndex,
 
@@ -712,98 +712,116 @@ namespace HomeKit {
 		[Field ("HMCharacteristicTypeColorTemperature")]
 		ColorTemperature,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether a schedule is set or manually overridden, represented by <see cref="HMCharacteristicValueProgramMode" />.</summary>
 		[Field ("HMCharacteristicTypeProgramMode")]
 		ProgramMode,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the accessory or service is currently in use, represented by <see cref="HMCharacteristicValueUsageState" />.</summary>
 		[Field ("HMCharacteristicTypeInUse")]
 		InUse,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested running time in seconds.</summary>
 		[Field ("HMCharacteristicTypeSetDuration")]
 		SetDuration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining running time in seconds.</summary>
 		[Field ("HMCharacteristicTypeRemainingDuration")]
 		RemainingDuration,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The valve's purpose, represented by <see cref="HMCharacteristicValueValveType" />.</summary>
 		[Field ("HMCharacteristicTypeValveType")]
 		ValveType,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the service is configured, represented by <see cref="HMCharacteristicValueConfigurationState" />.</summary>
 		[Field ("HMCharacteristicTypeIsConfigured")]
 		IsConfigured,
 
+		/// <summary>The kind of television input source, represented by <see cref="HMCharacteristicValueInputSourceType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeInputSourceType")]
 		InputSourceType,
 
+		/// <summary>The kind of device associated with a television input, represented by <see cref="HMCharacteristicValueInputDeviceType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeInputDeviceType")]
 		InputDeviceType,
 
+		/// <summary>Whether closed captions are enabled, represented by <see cref="HMCharacteristicValueClosedCaptions" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeClosedCaptions")]
 		ClosedCaptions,
 
+		/// <summary>Whether to show the television's power mode selection, represented by <see cref="HMCharacteristicValuePowerModeSelection" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypePowerModeSelection")]
 		PowerModeSelection,
 
+		/// <summary>The television's current playback state, represented by <see cref="HMCharacteristicValueCurrentMediaState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeCurrentMediaState")]
 		CurrentMediaState,
 
+		/// <summary>A television remote-control command, represented by <see cref="HMCharacteristicValueRemoteKey" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeRemoteKey")]
 		RemoteKey,
 
+		/// <summary>The television's picture preset, represented by <see cref="HMCharacteristicValuePictureMode" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypePictureMode")]
 		PictureMode,
 
+		/// <summary>The name configured for the service, such as a television input name.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeConfiguredName")]
 		ConfiguredName,
 
+		/// <summary>The unsigned 32-bit identifier assigned to an input source.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeIdentifier")]
 		Identifier,
 
+		/// <summary>The unsigned 32-bit identifier of the currently selected input source.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeActiveIdentifier")]
 		ActiveIdentifier,
 
+		/// <summary>Whether to show or hide a television input source, represented by <see cref="HMCharacteristicValueTargetVisibilityState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeTargetVisibilityState")]
 		TargetVisibilityState,
 
+		/// <summary>The current visibility of a television input source, represented by <see cref="HMCharacteristicValueCurrentVisibilityState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeCurrentVisibilityState")]
 		CurrentVisibilityState,
 
+		/// <summary>Whether the router has deployed its HomeKit configuration, represented by <see cref="HMCharacteristicValueRouterStatus" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeRouterStatus")]
 		RouterStatus,
 
+		/// <summary>The status of the router's wide-area network connections as TLV8-encoded data.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeWANStatusList")]
 		WanStatusList,
 
+		/// <summary>The connection state of a Wi-Fi satellite, represented by <see cref="HMCharacteristicValueWiFiSatelliteStatus" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeWiFiSatelliteStatus")]
 		WiFiSatelliteStatus,
 
+		/// <summary>The kind of volume control the accessory supports, represented by <see cref="HMCharacteristicValueVolumeControlType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeVolumeControlType")]
 		VolumeControlType,
 
+		/// <summary>A request to raise or lower the volume, represented by <see cref="HMCharacteristicValueVolumeSelector" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeVolumeSelector")]
 		VolumeSelector,
 
+		/// <summary>The requested playback state, represented by <see cref="HMCharacteristicValueTargetMediaState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeTargetMediaState")]
 		TargetMediaState,

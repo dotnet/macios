@@ -1597,12 +1597,12 @@ namespace HomeKit {
 		Oscillating,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describe a vertical or horizontal slat.</summary>
+	/// <summary>Identifies the orientation of adjustable slats.</summary>
 	[Native]
 	public enum HMCharacteristicValueSlatType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are mounted horizontally.</summary>
 		Horizontal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are mounted vertically.</summary>
 		Vertical,
 	}
 

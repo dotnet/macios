@@ -316,7 +316,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		void ArchiveAppExtension (ITaskItem appex, string archiveDir)
 		{
-			if (!TryOpenPList (Path.Combine (appex.ItemSpec, "Info.plist"), out var plist))
+			if (!TryOpenPList (PlatformFrameworkHelper.GetAppManifestPath (Platform, appex.ItemSpec), out var plist))
 				return;
 
 			if (IsWatchAppExtension (appex, plist, out var watchAppBundleDir)) {

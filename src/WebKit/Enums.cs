@@ -189,7 +189,7 @@ namespace WebKit {
 		/// <summary>Allows the drag to load a new page. Despite its name, this value matches <c>WebDragDestinationActionLoad</c> in the native API.</summary>
 		Link = 4,
 		/// <summary>This value isn't defined in the native API, and isn't supported.</summary>
-		[Obsolete ("This API is not available on this platform.")]
+		[Obsolete (Constants.ApiUnavailableOnThisPlatform)]
 		Selection = 8,
 		/// <summary>Allows any of the other actions.</summary>
 		Any = UInt64.MaxValue,

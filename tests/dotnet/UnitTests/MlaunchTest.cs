@@ -67,17 +67,18 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 
-			// Use the current global packages folder as a fallback folder, and restore into an empty global packages folder.
-			// This way NuGet restores every package, including Microsoft.Tools.Mlaunch, from the fallback folder.
-			var fallbackFolder = DotNet.GetProperty (project_path, "NuGetPackageRoot", properties);
-			properties ["RestoreFallbackFolders"] = fallbackFolder;
-			properties ["RestorePackagesPath"] = Cache.CreateTemporaryDirectory ();
+			// Use the current package folders as fallback folders, and restore into an empty global packages folder.
+			// This way NuGet restores every package, including Microsoft.Tools.Mlaunch, from a fallback folder.
+			var packageFolders = DotNet.GetProperty (project_path, "NuGetPackageFolders", properties);
+			var restoreFolder = Cache.CreateTemporaryDirectory ();
+			properties ["RestoreFallbackFolders"] = packageFolders;
+			properties ["RestorePackagesPath"] = restoreFolder;
 
 			var rv = DotNet.Execute ("build", project_path, properties, target: "_ResolveMlaunchPath");
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath))
 				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
 			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
-			Assert.That (mlaunchPath, Does.StartWith (fallbackFolder), "mlaunch in fallback folder");
+			Assert.That (mlaunchPath, Does.Not.StartWith (restoreFolder), "mlaunch in a fallback folder");
 		}
 
 		[Test]

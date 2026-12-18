@@ -1692,12 +1692,12 @@ namespace HomeKit {
 		Enabled,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be active or inactive.</summary>
+	/// <summary>Indicates whether a HomeKit accessory service is active.</summary>
 	[Native]
 	public enum HMCharacteristicValueActivationState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is inactive.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is active.</summary>
 		Active,
 	}
 

@@ -61,11 +61,11 @@ $(MLAUNCH_LIBRARY_PACK): $(MLAUNCH_CACHED_PACK)
 	$(Q) $(CP) $< $@
 LIBRARY_PACKS += $(MLAUNCH_LIBRARY_PACK)
 
-APPLE_TOOLS_MANIFEST = $(DOTNET_NUPKG_DIR)/Microsoft.NET.Sdk.Apple.Manifest-$(MACIOS_MANIFEST_VERSION_BAND).$(MLAUNCH_NUGET_VERSION).nupkg
+APPLE_TOOLS_MANIFEST = $(DOTNET_NUPKG_DIR)/Microsoft.NET.Sdk.Apple.Manifest-$(MACIOS_MANIFEST_VERSION_BAND).$(APPLE_MANIFEST_VERSION_NO_METADATA).nupkg
 APPLE_TOOLS_WORKLOAD_FILES = Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.json Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.targets
-Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.json: targets/Microsoft.Apple.WorkloadManifest.template.json $(TOP)/mk/xamarin.mk
+Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.json: targets/Microsoft.Apple.WorkloadManifest.template.json platform-packages.mk .stamp-apple-manifest-package $(TOP)/mk/xamarin.mk
 	$(Q) mkdir -p $(dir $@)
-	$(Q_GEN) sed -e 's/@MLAUNCH_VERSION@/$(MLAUNCH_NUGET_VERSION)/g' $< > $@
+	$(Q_GEN) sed -e 's/@APPLE_MANIFEST_VERSION@/$(APPLE_MANIFEST_VERSION_NO_METADATA)/g' -e 's/@MLAUNCH_VERSION@/$(MLAUNCH_NUGET_VERSION)/g' $< > $@
 Workloads/Microsoft.NET.Sdk.Apple/WorkloadManifest.targets: targets/Microsoft.Apple.WorkloadManifest.targets
 	$(Q) mkdir -p $(dir $@)
 	$(Q) $(CP) $< $@
@@ -74,7 +74,7 @@ $(APPLE_TOOLS_MANIFEST): $(APPLE_TOOLS_WORKLOAD_FILES) $(TEMPLATED_FILES) packag
 	$(Q_PACK) $(DOTNET) pack package/platform-package.csproj \
 		-p:BaseIntermediateOutputPath=obj/Microsoft.NET.Sdk.Apple/ \
 		-p:PackageKind=ToolsManifest -p:_PlatformName=$(firstword $(DOTNET_PLATFORMS)) \
-		-p:WorkloadManifestFeatureBand=$(MACIOS_MANIFEST_VERSION_BAND) -p:MlaunchNuGetVersion=$(MLAUNCH_NUGET_VERSION) \
+		-p:WorkloadManifestFeatureBand=$(MACIOS_MANIFEST_VERSION_BAND) -p:PackageVersion=$(APPLE_MANIFEST_VERSION_NO_METADATA) \
 		$(DOTNET_PACK_VERBOSITY) "/bl:$@.binlog"
 
 $(DOTNET_SDK_MANIFESTS_PATH)/$(MACIOS_MANIFEST_VERSION_BAND)/microsoft.net.sdk.apple: $(APPLE_TOOLS_WORKLOAD_FILES) | $(DOTNET_SDK_MANIFESTS_PATH)/$(MACIOS_MANIFEST_VERSION_BAND)
@@ -84,7 +84,15 @@ WORKLOAD_TARGETS += $(APPLE_TOOLS_WORKLOAD_FILES) $(DOTNET_SDK_MANIFESTS_PATH)/$
 WORKLOAD_PACKS += $(APPLE_TOOLS_MANIFEST)
 INSTALLED_SDK_MANIFESTS += $(DOTNET_SDK_MANIFESTS_PATH)/$(MACIOS_MANIFEST_VERSION_BAND)/microsoft.net.sdk.apple
 TARGETS += $(APPLE_TOOLS_MANIFEST)
+
+$(foreach platform,$(DOTNET_MOBILE_PLATFORMS),Workloads/Microsoft.NET.Sdk.$(platform)/WorkloadManifest.json): .stamp-apple-manifest-package
 endif
+
+# Build variables can change the manifest version without updating any source files.
+.PHONY: check-apple-manifest-package
+.stamp-apple-manifest-package: check-apple-manifest-package
+	$(Q) printf '%s\n' '$(notdir $(APPLE_TOOLS_MANIFEST))' > $@.tmp
+	$(Q) if cmp -s $@.tmp $@; then rm -f $@.tmp; else mv $@.tmp $@; fi
 
 $(foreach platform,$(DOTNET_PLATFORMS),$(eval BUNDLE_LIBRARY_PACKS_$(platform) := $(LIBRARY_PACKS_$(platform)) $(DOTNET_NUPKG_DIR)/Microsoft.$(platform).$($(platform)_NUGET_VERSION_NO_METADATA).nupkg $(if $(filter $(platform),$(DOTNET_MOBILE_PLATFORMS)),$(MLAUNCH_LIBRARY_PACK))))
 
@@ -92,7 +100,7 @@ define CopyPlatformLibraryPacks
 	$(Q) mkdir -p $(2)/library-packs
 	$(Q) $(CP) $(BUNDLE_LIBRARY_PACKS_$(1)) $(2)/library-packs/
 $(if $(filter $(1),$(DOTNET_MOBILE_PLATFORMS)),	$(Q) mkdir -p $(2)/sdk-manifests/$(MACIOS_MANIFEST_VERSION_BAND)/microsoft.net.sdk.apple
-	$(Q) $(CP) -r Workloads/Microsoft.NET.Sdk.Apple $(2)/sdk-manifests/$(MACIOS_MANIFEST_VERSION_BAND)/microsoft.net.sdk.apple/$(MLAUNCH_NUGET_VERSION))
+	$(Q) $(CP) -r Workloads/Microsoft.NET.Sdk.Apple $(2)/sdk-manifests/$(MACIOS_MANIFEST_VERSION_BAND)/microsoft.net.sdk.apple/$(APPLE_MANIFEST_VERSION_NO_METADATA))
 endef
 
 TARGETS += $(LIBRARY_PACKS)

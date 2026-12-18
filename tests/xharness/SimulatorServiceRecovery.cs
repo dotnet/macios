@@ -81,7 +81,7 @@ namespace Xharness {
 			try {
 				await ShutdownAsync ();
 				return true;
-			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception or JsonException or KeyNotFoundException) {
+			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception or JsonException or KeyNotFoundException or HostGpuHangException) {
 				log.WriteLine ($"Could not shut down simulator {udid} after restarting CoreSimulatorService: {ex.Message}");
 				return false;
 			}
@@ -298,7 +298,7 @@ namespace Xharness {
 				throw new HostGpuHangException ();
 		}
 
-		sealed class HostGpuHangException () : Exception ("Simulators can't be used: CoreSimulator is stuck in the GPU driver on this machine (MTLCopyAllDevices). See https://github.com/dotnet/macios/issues/27952.") {
+		sealed class HostGpuHangException () : Exception ("Simulators can't be used: CoreSimulator is stuck in the GPU driver on this machine. See https://github.com/dotnet/macios/issues/27952.") {
 		}
 	}
 }

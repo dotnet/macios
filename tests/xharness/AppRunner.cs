@@ -310,7 +310,7 @@ namespace Xharness {
 					if (reason == SimulatorRetryReason.SpringBoardCrash)
 						springBoardFailure = $"SpringBoard crashed (wallpaper snapshot) in the simulator {simulator!.UDID} right after launching the test app on attempt {attempts}.";
 
-					if (EnsureCleanSimulatorState)
+					if (EnsureCleanSimulatorState && !SimulatorServiceRecovery.IsHostGpuHung)
 						await simulator!.KillEverything (MainLog);
 				} finally {
 					foreach (var log in systemLogs)

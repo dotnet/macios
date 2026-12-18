@@ -202,6 +202,7 @@ namespace Introspection {
 			{ "Cooldown", All & ~ApplePlatform.TVOS }, // compound word
 			{ "Copyback", All }, // storage operation
 			{ "Cose", All & ~ApplePlatform.TVOS }, // CBOR Object Signing and Encryption
+			{ "Creatable", All }, // valid English derivative
 			{ "Crosstraining", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // compound word
 			{ "Csr", All }, // certificate signing request
 			{ "Csc", All }, // cosecant

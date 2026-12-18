@@ -147,10 +147,11 @@ Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.DefaultConvert`1(ObjCRuntime.Na
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.get__CFNullHandle()
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.get__CFTypeArrayCallbacks()
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.GetCount(System.IntPtr)
+Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFArray>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFArray/<>O
-Microsoft.MacCatalyst.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1
+Microsoft.MacCatalyst.dll:CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1
 Microsoft.MacCatalyst.dll:CoreFoundation.CFObject
 Microsoft.MacCatalyst.dll:CoreFoundation.CFObject.CFRelease(System.IntPtr)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFObject.CFRetain(System.IntPtr)
@@ -168,6 +169,7 @@ Microsoft.MacCatalyst.dll:CoreFoundation.CFString.CFStringGetLength(System.IntPt
 Microsoft.MacCatalyst.dll:CoreFoundation.CFString.CreateNative(System.String)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:CoreFoundation.CFString.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFString>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFString.ReleaseNative(ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:CoreFoundation.CFString.ToString()
 Microsoft.MacCatalyst.dll:CoreFoundation.NativeObject
@@ -438,6 +440,7 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Class.Lookup(System.IntPtr, System.Boolean
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.Lookup(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.objc_getClass(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.objc_getClass(System.String)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Class.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Class>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.object_getClass(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.ResolveAssembly(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Class.ResolveFullTokenReference(System.UInt32)
@@ -991,6 +994,7 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.get_Handle()
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.GetHandle(System.String)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.GetHashCode()
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.GetName(System.IntPtr)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Selector>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.sel_getName(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.sel_isMapped(System.IntPtr)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Selector.sel_registerName(System.IntPtr)
@@ -1086,7 +1090,7 @@ Microsoft.MacCatalyst.dll:System.EventHandler AppKit.ActionDispatcher::DoubleAct
 Microsoft.MacCatalyst.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 Microsoft.MacCatalyst.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
 Microsoft.MacCatalyst.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
-Microsoft.MacCatalyst.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1::<0>__DefaultConvert
+Microsoft.MacCatalyst.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__24_0`1::<0>__DefaultConvert
 Microsoft.MacCatalyst.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
 Microsoft.MacCatalyst.dll:System.Int32 Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.Count()
 Microsoft.MacCatalyst.dll:System.Int32 Foundation.NSDictionary/<GetEnumerator>d__66::<>1__state

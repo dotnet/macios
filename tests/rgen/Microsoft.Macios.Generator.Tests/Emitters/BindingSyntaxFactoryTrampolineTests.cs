@@ -987,7 +987,7 @@ namespace NS {
 			yield return [
 				"someTrampolineName",
 				iNativeObjectArray,
-				$"{Global ("Foundation.NSArray")}.ArrayFromHandle<{Global ("CoreMedia.CMTimebase")}> (inativeArray)!",
+				$"{Global ("Foundation.NSArray")}.ArrayFromHandle<{Global ("CoreMedia.CMTimebase")}> (inativeArray, __xamarin_nativeHandle => {Global ("ObjCRuntime.Runtime")}.GetCreatableNativeObject<{Global ("CoreMedia.CMTimebase")}>(__xamarin_nativeHandle, false)!)!",
 			];
 
 			var stringArray = @"
@@ -1140,7 +1140,7 @@ namespace NS {
 			yield return [
 				"someTrampolineName",
 				iNativeParameter,
-				$"{Global ("ObjCRuntime.Runtime")}.GetINativeObject<{Global ("CoreMedia.CMTimebase")}> (inativeParameter, false)!",
+				$"{Global ("ObjCRuntime.Runtime")}.GetCreatableNativeObject<{Global ("CoreMedia.CMTimebase")}> (inativeParameter, false)!",
 			];
 
 			var nullableINativeParameter = @"
@@ -1160,7 +1160,7 @@ namespace NS {
 			yield return [
 				"someTrampolineName",
 				nullableINativeParameter,
-				$"{Global ("ObjCRuntime.Runtime")}.GetINativeObject<{Global ("CoreMedia.CMTimebase")}> (inativeParameter, false)",
+				$"{Global ("ObjCRuntime.Runtime")}.GetCreatableNativeObject<{Global ("CoreMedia.CMTimebase")}> (inativeParameter, false)",
 			];
 
 			var cmSampleBuffer = @"
@@ -1180,7 +1180,7 @@ namespace NS {
 			yield return [
 				"someTrampolineName",
 				cmSampleBuffer,
-				$"cmSampleBuffer == IntPtr.Zero ? null! : new {Global ("CoreMedia.CMSampleBuffer")} (cmSampleBuffer, false)",
+				$"{Global ("ObjCRuntime.Runtime")}.GetCreatableNativeObject<{Global ("CoreMedia.CMSampleBuffer")}> (cmSampleBuffer, false)!",
 			];
 
 			var audioBuffer = @"

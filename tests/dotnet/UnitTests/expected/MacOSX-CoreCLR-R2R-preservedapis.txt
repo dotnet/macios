@@ -293,6 +293,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.get__CFNullHandle()
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.get__CFTypeArrayCallbacks()
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.GetCount(System.IntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFArray>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFArray/<>O
@@ -313,6 +314,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFString.CreateNative(System.String)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle)
+.xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFString.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFString>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.CFString.ToString()
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.NativeObject
 .xamarin/osx-arm64/Microsoft.macOS.dll:CoreFoundation.NativeObject..ctor(ObjCRuntime.NativeHandle, System.Boolean, System.Boolean)
@@ -536,6 +538,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.objc_getClass(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.objc_getClass(System.String)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Class>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.object_getClass(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.ResolveAssembly(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Class.ResolveFullTokenReference(System.UInt32)
@@ -2223,6 +2226,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetHandle(System.String)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetHashCode()
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetName(System.IntPtr)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Selector>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_getName(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_isMapped(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_registerName(System.IntPtr)
@@ -27366,6 +27370,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.get__CFNullHandle()
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.get__CFTypeArrayCallbacks()
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.GetCount(System.IntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFArray>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray.StringArrayFromHandle(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFArray/<>O
@@ -27386,6 +27391,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFString.CreateNative(System.String)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFString.FromHandle(ObjCRuntime.NativeHandle)
+.xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFString.ObjCRuntime.ICreatableNativeObject<CoreFoundation.CFString>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.CFString.ToString()
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.NativeObject
 .xamarin/osx-x64/Microsoft.macOS.dll:CoreFoundation.NativeObject..ctor(ObjCRuntime.NativeHandle, System.Boolean, System.Boolean)
@@ -27609,6 +27615,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.Lookup(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.objc_getClass(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.objc_getClass(System.String)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Class>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.object_getClass(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.ResolveAssembly(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Class.ResolveFullTokenReference(System.UInt32)
@@ -29296,6 +29303,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetHandle(System.String)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetHashCode()
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.GetName(System.IntPtr)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.ObjCRuntime.ICreatableNativeObject<ObjCRuntime.Selector>.Create(ObjCRuntime.NativeHandle, System.Boolean)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_getName(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_isMapped(System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Selector.sel_registerName(System.IntPtr)

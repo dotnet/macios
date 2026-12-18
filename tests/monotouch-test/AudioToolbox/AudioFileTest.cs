@@ -60,12 +60,14 @@ namespace MonoTouchFixtures.AudioToolbox {
 		[Test]
 		public unsafe void RegionListIndexing ()
 		{
+			using var name = new NSString ("Region");
 			fixed (byte* buffer = new byte [2048]) {
 				var pointer = (IntPtr) buffer;
 				Marshal.WriteInt32 (pointer, 4, 2);
 
 				// The native list header is 8 bytes, each region header is 24, and each marker is 40.
 				var first = pointer + 8;
+				Marshal.WriteIntPtr (first, 8, name.Handle);
 				Marshal.WriteInt32 (first, 16, (int) AudioFileRegionFlags.PlayBackward);
 				Marshal.WriteInt32 (first, 20, 2);
 				Marshal.WriteInt64 (first, 24, BitConverter.DoubleToInt64Bits (10.5));
@@ -76,6 +78,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 
 				using var regions = new AudioFileRegionList (pointer, owns: false);
 				var region = regions [0];
+				Assert.That (region.Name, Is.EqualTo ("Region"), "First region name");
 				Assert.That (region.Count, Is.EqualTo (2), "First region count");
 				Assert.That (region.Flags, Is.EqualTo (AudioFileRegionFlags.PlayBackward), "First region flags");
 				Assert.That (region [0].FramePosition, Is.EqualTo (10.5), "First region, first marker");

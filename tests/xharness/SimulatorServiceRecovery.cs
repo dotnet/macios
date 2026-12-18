@@ -13,6 +13,7 @@ using Microsoft.DotNet.XHarness.Common.CLI;
 using Microsoft.DotNet.XHarness.Common.Execution;
 using Microsoft.DotNet.XHarness.Common.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Execution;
+using Microsoft.DotNet.XHarness.iOS.Shared.Hardware;
 using Microsoft.DotNet.XHarness.iOS.Shared.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
 
@@ -23,6 +24,18 @@ namespace Xharness {
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
 		static readonly SemaphoreSlim verboseLoggingSetup = new (1);
 		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
+
+		public static async Task<bool> PrepareSimulatorAsync (ISimulatorDevice simulator, ILog log, params string [] bundleIdentifiers)
+		{
+			await verboseLoggingSetup.WaitAsync ();
+			try {
+				// Preparing the simulator erases its data, including logging settings.
+				verboseLoggingEnabled.Remove (simulator.UDID);
+				return await simulator.PrepareSimulator (log, bundleIdentifiers);
+			} finally {
+				verboseLoggingSetup.Release ();
+			}
+		}
 
 		public async Task EnableVerboseLoggingAsync ()
 		{

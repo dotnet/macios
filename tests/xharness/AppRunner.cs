@@ -288,7 +288,7 @@ namespace Xharness {
 				if (EnsureCleanSimulatorState) {
 					foreach (var sim in simulators) {
 						using var tcclog = Logs.Create ($"prepare-simulator-{Harness.Helpers.Timestamp}.log", "Simulator preparation");
-						var rv = await sim.PrepareSimulator (tcclog, AppInformation.BundleIdentifier);
+						var rv = await SimulatorServiceRecovery.PrepareSimulatorAsync (sim, tcclog, AppInformation.BundleIdentifier);
 						tcclog.Description += rv ? " ✅ " : " (failed) ⚠️";
 					}
 				}

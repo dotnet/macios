@@ -73,7 +73,7 @@ namespace Xharness.Jenkins.TestTasks {
 
 				foreach (var dev in devices) {
 					using var tcclog = Logs.Create ($"prepare-simulator-{Xharness.Harness.Helpers.Timestamp}.log", "Simulator preparation");
-					var rv = await dev.PrepareSimulator (tcclog, executingTasks.Select ((v) => v.BundleIdentifier).ToArray ());
+					var rv = await SimulatorServiceRecovery.PrepareSimulatorAsync (dev, tcclog, executingTasks.Select ((v) => v.BundleIdentifier).ToArray ());
 					tcclog.Description += rv ? " ✅ " : " (failed) ⚠️";
 					foreach (var task in executingTasks.Where ((v) => v.Simulators.Contains (dev)))
 						task.Logs.Add (tcclog);

@@ -1062,6 +1062,10 @@ Example:
 </Target>
 ```
 
+These targets run after Xcode has been located, so they can't change which
+Xcode the build uses. Set [XcodeLocation](#xcodelocation) in a property group
+instead.
+
 This property was introduced in .NET 9.
 
 ## macOSMinimumVersion
@@ -1665,6 +1669,37 @@ only scan libraries with the `[LinkWith]` attribute for Objective-C classes:
   <RequireLinkWithAttributeForObjectiveCClassSearch>true</RequireLinkWithAttributeForObjectiveCClassSearch>
 </PropertyGroup>
 ```
+
+## ResetBuildOnInputChange
+
+Some build inputs change how an app is built in ways that incremental builds
+can't track well. When one of these inputs is different from the previous
+build, the build deletes the output from the previous builds and builds the
+app again from the start. These inputs are:
+
+* NuGet packages and project references (any change to the restore output in
+  `project.assets.json`).
+* The version of the .NET SDK, the .NET runtime pack and this SDK.
+* The version and location of Xcode.
+* These properties: `RuntimeIdentifier`, `RuntimeIdentifiers`, `LinkMode`,
+  `MtouchLink`, `TrimMode`, `PublishAot`, `PublishReadyToRun`,
+  `PublishReadyToRunComposite`, `InvariantGlobalization`, `OptimizePNGs`,
+  `OptimizePropertyLists` and `SupportedOSPlatformVersion`.
+
+This list might change in future releases: some of these inputs might no longer
+make the build start over, and other inputs might start doing so.
+
+The build log shows which inputs changed. Set this property to `false` to turn
+this off:
+
+```xml
+<PropertyGroup>
+  <ResetBuildOnInputChange>false</ResetBuildOnInputChange>
+</PropertyGroup>
+```
+
+> [!NOTE]
+> We might remove this property in the future. [File an issue](https://github.com/dotnet/macios/issues/new) if you need to turn this off.
 
 ## ResolveResourceItemsRelativeToProject
 

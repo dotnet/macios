@@ -306,9 +306,91 @@
 		<BuildDependsOn>_BuildAppleApplication</BuildDependsOn>
 	</PropertyGroup>
 
-	<Target Name="_BuildAppleApplication" DependsOnTargets="$(_BuildAppleApplicationDependsOn)">
+	<Target Name="_BuildAppleApplication" DependsOnTargets="_ForgetBuildInputs;_ResetBuildIfInputsChanged;$(_BuildAppleApplicationDependsOn)">
 		<CallTarget Targets="_RecordAppleFileWrites" />
 		<OnError ExecuteTargets="_RecordAppleFileWrites" />
+	</Target>
+
+	<!--
+		Start over when a rarely changed build input changes
+
+		Some build inputs change how the app is built in ways that are hard to track with Inputs and Outputs:
+		NuGet packages and project references (through the restore assets file), the SDK, Xcode and some
+		build properties. When any of them is different from the previous build, delete what the previous
+		builds created (see _ResetAppleBuild), and build everything again.
+
+		To track another input, add a _BuildInput item, where the 'Value' metadata is the value to compare.
+		Properties are tracked with their evaluated values, so that targets that change them don't make
+		the inputs look different between builds.
+
+		The inputs are saved at the start of the build, right after the comparison (and the reset, if there
+		is one), so they always match the output on disk. A failed build doesn't make the next build start
+		over, unless the inputs change. The saved inputs are deleted before a reset deletes the output, so if
+		a build is cancelled during the reset, the next build starts over too, even if the inputs changed back.
+
+		This runs at the start of the build, before the targets in MaciOSPrepareForBuildDependsOn, so that
+		the reset can't delete files those targets create.
+	-->
+	<PropertyGroup>
+		<_BuildInputsFile>$(IntermediateOutputPath)build-inputs.txt</_BuildInputsFile>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(_CanOutputAppBundle)' == 'true'">
+		<_BuildInput Include="SdkVersion" Value="$(_PackageVersion)" />
+		<_BuildInput Include="NETCoreSdkVersion" Value="$(NETCoreSdkVersion)" />
+		<_BuildInput Include="NETCoreAppPackageVersion" Value="$(BundledNETCoreAppPackageVersion)" />
+		<_BuildInput Include="RuntimeIdentifier" Value="$(RuntimeIdentifier)" />
+		<_BuildInput Include="RuntimeIdentifiers" Value="$(RuntimeIdentifiers)" />
+		<_BuildInput Include="LinkMode" Value="$(_LinkMode)" />
+		<_BuildInput Include="TrimMode" Value="$(TrimMode)" />
+		<_BuildInput Include="PublishAot" Value="$(_UseNativeAot)" />
+		<_BuildInput Include="PublishReadyToRun" Value="$(PublishReadyToRun)" />
+		<_BuildInput Include="PublishReadyToRunComposite" Value="$(PublishReadyToRunComposite)" />
+		<_BuildInput Include="InvariantGlobalization" Value="$(InvariantGlobalization)" />
+		<_BuildInput Include="OptimizePNGs" Value="$(OptimizePNGs)" />
+		<_BuildInput Include="OptimizePropertyLists" Value="$(OptimizePropertyLists)" />
+		<_BuildInput Include="SupportedOSPlatformVersion" Value="$(SupportedOSPlatformVersion)" />
+	</ItemGroup>
+
+	<Target Name="_ComputeBuildInputs" DependsOnTargets="_DetectSdkLocations">
+		<GetFileHash Condition="Exists('$(ProjectAssetsFile)')" Files="$(ProjectAssetsFile)">
+			<Output TaskParameter="Hash" PropertyName="_ProjectAssetsFileHash" />
+		</GetFileHash>
+		<ItemGroup>
+			<_BuildInput Include="ProjectAssetsFile" Value="$(_ProjectAssetsFileHash)" />
+			<_BuildInput Include="XcodeVersion" Value="$(_XcodeVersion)" />
+			<_BuildInput Include="XcodePath" Value="$(_SdkDevPath)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_ResetBuildIfInputsChanged" Condition="'$(ResetBuildOnInputChange)' != 'false' And '$(IsMacEnabled)' == 'true'" DependsOnTargets="_ComputeBuildInputs">
+		<!-- Only compare when there's a record of a previous build: the list of files it created, or its saved inputs (if it was killed before
+		     saving the list). There's none for a new build, after Clean, or after building with an earlier SDK. -->
+		<CompareBuildInputs Condition="Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt') Or Exists('$(_BuildInputsFile)')" BuildInputs="@(_BuildInput)" BuildInputsFile="$(_BuildInputsFile)">
+			<Output TaskParameter="BuildInputsChanged" PropertyName="_BuildInputsChanged" />
+		</CompareBuildInputs>
+		<!-- Make sure there's a list of recorded files before deleting the saved inputs, so that the next build starts over too if this reset
+		     doesn't finish, even if the previous build was killed before writing the list. -->
+		<Touch Condition="'$(_BuildInputsChanged)' == 'true' And !Exists('$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt')" AlwaysCreate="true" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+		<Delete Condition="'$(_BuildInputsChanged)' == 'true'" Files="$(_BuildInputsFile)" />
+		<!-- The extra property makes MSBuild use a separate project instance, so the targets that run in it can run again later in this build.
+		     The new instance evaluates the same project file with this build's global properties, so it gets the same RuntimeIdentifier (whether
+		     it's set in the project file, on the command line or by an outer universal build) and uses the same output and intermediate directories.
+		     On Windows, EnsureMacConnection connects the new instance to the Mac before the clean targets run. -->
+		<MSBuild
+			Condition="'$(_BuildInputsChanged)' == 'true'"
+			Projects="$(MSBuildProjectFullPath)"
+			Properties="BuildSessionId=$(BuildSessionId);BuildAppName=$(BuildAppName);_ResettingBuild=true"
+			Targets="_ResetAppleBuild" />
+		<!-- The output on disk was either built with these inputs, or was just deleted. -->
+		<WriteLinesToFile File="$(_BuildInputsFile)" Lines="@(_BuildInput->'%(Identity)=%(Value)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_BuildInputsFile)" />
+		</ItemGroup>
+	</Target>
+
+	<!-- While resets are turned off, the output can stop matching the saved inputs, so delete them. The next build with resets turned on starts over. -->
+	<Target Name="_ForgetBuildInputs" Condition="'$(ResetBuildOnInputChange)' == 'false'">
+		<Delete Files="$(_BuildInputsFile)" />
 	</Target>
 
 	<Target Name="_RecordProjectAssetsCacheFile" AfterTargets="ResolvePackageAssets">

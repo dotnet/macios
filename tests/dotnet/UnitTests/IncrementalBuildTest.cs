@@ -449,6 +449,209 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			AssertTargetNotExecuted (allTargets, "_CompileNativeExecutable", "B");
 			// With the partial static registrar on CoreCLR, _LinkNativeExecutable should be skipped.
 			AssertTargetNotExecuted (allTargets, "_LinkNativeExecutable", "B");
+			AssertTargetNotExecuted (allTargets, "_ResetAppleBuild", "B");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void BuildInputChanges (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<ItemGroup>
+						<PackageReference Include="Xamarin.Tests.FrameworksInRuntimesNativeDirectory" Version="1.0.0" Condition="'$(ReferenceFrameworkPackage)' == 'true'" />
+					</ItemGroup>
+				</Project>
+				"""));
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			var linkModeProperty = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
+			properties [linkModeProperty] = "None";
+			properties ["ReferenceFrameworkPackage"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Unchanged build");
+
+			var markerPath = Path.Combine (GetResourcesDirectory (platform, appPath!), "marker.txt");
+			File.WriteAllText (markerPath, "Deleted when a build input changes");
+			properties [linkModeProperty] = "SdkOnly";
+			rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
+			Assert.That (markerPath, Does.Not.Exist, "Link mode change");
+
+			properties.Remove ("ReferenceFrameworkPackage");
+			rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Removed package");
+			Assert.That (Path.Combine (appPath!, GetFrameworksRelativePath (platform), "FrameworksInRuntimesNativeDirectory1.framework"), Does.Not.Exist, "Framework from the removed package");
+			var incrementalFiles = GetAppFiles ();
+
+			Clean (projectPath);
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (GetAppFiles (), Is.EquivalentTo (incrementalFiles), "Same files as a clean build");
+
+			string [] GetAppFiles ()
+			{
+				return Directory.GetFiles (appPath!, "*", SearchOption.AllDirectories).Select (v => Path.GetRelativePath (appPath!, v)).ToArray ();
+			}
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void PackageVersionChange (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () { System.Console.WriteLine (Newtonsoft.Json.JsonConvert.True); return 0; } }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<ItemGroup>
+						<PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
+					</ItemGroup>
+				</Project>
+				"""));
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			var assemblyPath = Path.Combine (appPath!, GetRelativeAssemblyDirectory (platform), "Newtonsoft.Json.dll");
+
+			foreach (var version in new [] { "13.0.1", "13.0.4", "13.0.1" }) {
+				properties ["NewtonsoftJsonVersion"] = version;
+				DotNet.AssertBuild (projectPath, properties);
+				Assert.That (System.Diagnostics.FileVersionInfo.GetVersionInfo (assemblyPath).FileVersion, Does.StartWith (version + "."), version);
+				// Make the assembly in the app bundle newer than the one in the next package, like after the package downgrade in https://github.com/dotnet/macios/issues/27044.
+				File.SetLastWriteTimeUtc (assemblyPath, DateTime.UtcNow);
+			}
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void FailedBuildAfterBuildInputChange (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<Target Name="FailBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailBuild)' == 'true'">
+						<Error Text="Intentional failure." />
+					</Target>
+					<Target Name="FailReset" BeforeTargets="_CleanAppleFileWrites" Condition="'$(FailReset)' == 'true'">
+						<Error Text="Intentional failure while resetting the build." />
+					</Target>
+				</Project>
+				"""));
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "None";
+			properties ["FailBuild"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+
+			// A failed build doesn't make the next build start over, unless the inputs change.
+			var rv = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed first build");
+
+			// A reset that doesn't finish makes the next build start over, even if the inputs changed back.
+			properties ["MtouchLink"] = "SdkOnly";
+			properties ["FailReset"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+			properties ["MtouchLink"] = "None";
+			properties.Remove ("FailReset");
+			rv = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After an unfinished reset");
+
+			rv = DotNet.AssertBuildFailure (projectPath, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "After a failed build that started over");
+
+			properties ["MtouchLink"] = "SdkOnly";
+			properties.Remove ("FailBuild");
+			rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Link mode change");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void ResetTurnedOffAndOn (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "None";
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The output can stop matching the saved inputs while resets are turned off.
+			properties ["ResetBuildOnInputChange"] = "false";
+			DotNet.AssertBuild (projectPath, properties);
+
+			properties.Remove ("ResetBuildOnInputChange");
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_ResetAppleBuild", "Turned back on");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void KilledBuild (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out _);
+			File.WriteAllText (Path.Combine (Path.GetDirectoryName (projectPath)!, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+					<Target Name="FailReset" BeforeTargets="_CleanAppleFileWrites" Condition="'$(KillReset)' == 'true'">
+						<Error Text="Intentional failure while resetting the build." />
+					</Target>
+					<Target Name="SkipRecordingFileWrites" BeforeTargets="_RecordAppleFileWrites" Condition="'$(KillReset)' == 'true'">
+						<Error Text="Intentional failure, so that the list of written files isn't recorded, like when a build is killed." />
+					</Target>
+				</Project>
+				"""));
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["MtouchLink"] = "None";
+			DotNet.AssertBuild (projectPath, properties);
+
+			// A build that's killed doesn't save the list of the files it created.
+			var fileListPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers), Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
+			Assert.That (fileListPath, Does.Exist, "File list");
+			File.Delete (fileListPath);
+
+			// A reset that's killed makes the next build start over, even if the inputs changed back.
+			properties ["MtouchLink"] = "SdkOnly";
+			properties ["KillReset"] = "true";
+			DotNet.AssertBuildFailure (projectPath, properties);
+			properties ["MtouchLink"] = "None";
+			properties.Remove ("KillReset");
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_ResetAppleBuild", "After a killed reset");
+			// The reset deletes the files in the managed build's list too.
+			AssertTargetExecuted (allTargets, "CoreCompile", "After a killed reset");
+		}
+
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
+		public void XcodeChange (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GetProjectPath ("AppWithResources", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			DotNet.AssertBuild (projectPath, properties);
+
+			// Pretend that the previous build used a different Xcode.
+			var buildInputsPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers), "build-inputs.txt");
+			File.WriteAllLines (buildInputsPath, File.ReadAllLines (buildInputsPath).Select (v => v.StartsWith ("XcodeVersion=", StringComparison.Ordinal) ? "XcodeVersion=1.0" : v));
+
+			var rv = DotNet.AssertBuild (projectPath, properties);
+			var allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_CoreCompileImageAssets", "Asset catalogs");
+			AssertTargetExecuted (allTargets, "_CoreCompileInterfaceDefinitions", "Storyboards");
 		}
 	}
 }

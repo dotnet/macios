@@ -18950,66 +18950,44 @@ namespace Foundation {
 	/// <remarks>To be added.</remarks>
 	[StrongDictionary ("NSTextChecking")]
 	interface NSTextCheckingTransitComponents {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Airline { get; }
+		/// <summary>Gets or sets the airline in the transit information components.</summary>
+		string Airline { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Flight { get; }
+		/// <summary>Gets or sets the flight number in the transit information components.</summary>
+		string Flight { get; set; }
 	}
 
 	/// <summary>Contains the components of a recognized address.</summary>
 	/// <remarks>To be added.</remarks>
 	[StrongDictionary ("NSTextChecking")]
 	interface NSTextCheckingAddressComponents {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Name { get; }
+		/// <summary>Gets or sets the person's name in the address components.</summary>
+		string Name { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string JobTitle { get; }
+		/// <summary>Gets or sets the job title in the address components.</summary>
+		string JobTitle { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Organization { get; }
+		/// <summary>Gets or sets the organization name in the address components.</summary>
+		string Organization { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Street { get; }
+		/// <summary>Gets or sets the street address in the address components.</summary>
+		string Street { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string City { get; }
+		/// <summary>Gets or sets the city in the address components.</summary>
+		string City { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string State { get; }
+		/// <summary>Gets or sets the state or province in the address components.</summary>
+		string State { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the ZIP or postal code in the address components.</summary>
 		[Export ("ZipKey")]
-		string ZIP { get; }
+		string ZIP { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Country { get; }
+		/// <summary>Gets or sets the country in the address components.</summary>
+		string Country { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Phone { get; }
+		/// <summary>Gets or sets the phone number in the address components.</summary>
+		string Phone { get; set; }
 	}
 
 	/// <summary>Contains keys that identify text checking results.</summary>

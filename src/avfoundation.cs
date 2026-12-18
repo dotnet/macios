@@ -16350,18 +16350,18 @@ namespace AVFoundation {
 		NSString Rdd18UserItemsKey { get; }
 	}
 
-	/// <summary>Provides a read-only view of user-defined SMPTE RDD 18 ancillary metadata.</summary>
+	/// <summary>Provides dictionary access to user-defined SMPTE RDD 18 ancillary metadata.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[StrongDictionary ("AVCaptureAncillaryDataUserKeys")]
 	interface AVCaptureAncillaryDataUserData {
-		/// <summary>Gets the ancillary data instance identifier, or <see langword="null" /> if it is absent.</summary>
-		NSUuid Rdd18InstanceUid { get; }
+		/// <summary>Gets or sets the ancillary data instance identifier.</summary>
+		NSUuid Rdd18InstanceUid { get; set; }
 
-		/// <summary>Gets the User Defined Acquisition Metadata set version, or <see langword="null" /> if it is absent.</summary>
-		ushort Rdd18UdamSetVersion { get; }
+		/// <summary>Gets or sets the User Defined Acquisition Metadata set version.</summary>
+		ushort Rdd18UdamSetVersion { get; set; }
 
-		/// <summary>Gets the dictionary of user tags and their values, or <see langword="null" /> if it is absent.</summary>
-		NSDictionary Rdd18UserItems { get; }
+		/// <summary>Gets or sets the dictionary of user tags and their values.</summary>
+		NSDictionary Rdd18UserItems { get; set; }
 	}
 
 	/// <summary>Encodes ancillary metadata accompanying video from a broadcast capture output.</summary>
@@ -21130,10 +21130,8 @@ namespace AVFoundation {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		NSString AVVideoTransferFunction { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSString AVVideoYCbCrMatrix { get; }
+		/// <summary>Gets or sets the YCbCr conversion matrix for the video color properties.</summary>
+		NSString AVVideoYCbCrMatrix { get; set; }
 	}
 
 	[Static]
@@ -24145,15 +24143,11 @@ namespace AVFoundation {
 	[StrongDictionary ("AVContentKeySessionServerPlaybackContextOptionKeys")]
 	[NoTV, NoMac]
 	interface AVContentKeySessionServerPlaybackContextOptions {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSNumber [] ProtocolVersions { get; }
+		/// <summary>Gets or sets the supported content protection protocol versions for creating a server playback context.</summary>
+		NSNumber [] ProtocolVersions { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSData ServerChallenge { get; }
+		/// <summary>Gets or sets the server challenge data used to create a server playback context.</summary>
+		NSData ServerChallenge { get; set; }
 	}
 
 	[Category]

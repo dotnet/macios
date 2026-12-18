@@ -1813,10 +1813,8 @@ namespace Photos {
 	/// <summary>Contains a playback option for use when processing or editing a Live Photo.</summary>
 	[StrongDictionary ("PHLivePhotoEditingOptionKeys")]
 	interface PHLivePhotoEditingOption {
-		/// <summary>Gets a Boolean value that tells whether rendering should happen at playback time.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		bool ShouldRenderAtPlaybackTime { get; }
+		/// <summary>Gets or sets whether to defer rendering edits to the Live Photo until playback.</summary>
+		bool ShouldRenderAtPlaybackTime { get; set; }
 	}
 
 	[NoiOS]

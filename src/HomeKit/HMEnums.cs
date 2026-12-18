@@ -1798,13 +1798,13 @@ namespace HomeKit {
 	/// <summary>Enumerates the known types of valve.</summary>
 	[Native]
 	public enum HMCharacteristicValueValveType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A valve with no more specific purpose.</summary>
 		GenericValve = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water for irrigation.</summary>
 		Irrigation,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water flow to a shower head.</summary>
 		ShowerHead,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water flow to a faucet.</summary>
 		WaterFaucet,
 	}
 

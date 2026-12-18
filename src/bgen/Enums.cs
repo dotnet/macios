@@ -255,14 +255,7 @@ public partial class Generator {
 
 		if ((fields.Count > 0) || (null_field is not null)) {
 			var backingFieldTypeName = TypeManager.FormatType (type, backingFieldType);
-			if (isBackingFieldValueType) {
-				print ($"static {backingFieldTypeName}?[] values = new {backingFieldTypeName}? [{fields.Count}];");
-			} else {
-				print ("static IntPtr[] values = new IntPtr [{0}];", fields.Count);
-			}
-			print ("");
 
-			int n = 0;
 			foreach (var kvp in fields) {
 				var f = kvp.Key;
 				var fa = kvp.Value;
@@ -280,20 +273,14 @@ public partial class Generator {
 				// libPath could have a custom path i.e. CoreImage which in macOS is inside Quartz
 				// library_name contains the Framework constant name the Field is inside of, used as fallback.
 				print ("[Field (\"{0}\", \"{1}\")]", fa.SymbolName, libPath ?? libname);
-				print ("internal unsafe static {1} {0} {{", fa.SymbolName, isBackingFieldValueType ? backingFieldTypeName : "IntPtr");
+				print ("internal static {1} {0} {{", fa.SymbolName, isBackingFieldValueType ? backingFieldTypeName : "IntPtr");
 				indent++;
 				print ("get {");
 				indent++;
 				if (isBackingFieldValueType) {
-					print ($"if (!values [{n}].HasValue)");
-					print ($"\tvalues [{n}] = Dlfcn.GetStruct<{backingFieldType.Name}> (Libraries.{libname}.Handle, \"{fa.SymbolName}\");");
-					print ($"return values [{n}]!.Value;"); // The ! is required due to https://github.com/dotnet/roslyn/issues/79004.
-					n++;
+					print ($"return Dlfcn.GetStruct<{backingFieldTypeName}> (Libraries.{libname}.Handle, \"{fa.SymbolName}\");");
 				} else {
-					print ("fixed (IntPtr *storage = &values [{0}])", n++);
-					indent++;
-					print ("return Dlfcn.CachePointer (Libraries.{0}.Handle, \"{1}\", storage);", libname, fa.SymbolName);
-					indent--;
+					print ($"return Dlfcn.GetIntPtr (Libraries.{libname}.Handle, \"{fa.SymbolName}\");");
 				}
 				indent--;
 				print ("}");

@@ -1577,12 +1577,12 @@ namespace HomeKit {
 		Active,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> of an air purifier.</summary>
+	/// <summary>Specifies how the air purifier is controlled.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetAirPurifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user controls the air purifier's operation.</summary>
 		Manual = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier adjusts its operation automatically.</summary>
 		Automatic,
 	}
 

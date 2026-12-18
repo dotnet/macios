@@ -255,11 +255,7 @@ public partial class Generator {
 
 		if ((fields.Count > 0) || (null_field is not null)) {
 			var backingFieldTypeName = TypeManager.FormatType (type, backingFieldType);
-			if (isBackingFieldValueType) {
-				print ($"static {backingFieldTypeName}?[] values = new {backingFieldTypeName}? [{fields.Count}];");
-			} else {
-				print ("static IntPtr[] values = new IntPtr [{0}];", fields.Count);
-			}
+			print ("static IntPtr[] values = new IntPtr [{0}];", fields.Count);
 			print ("");
 
 			int n = 0;
@@ -284,17 +280,15 @@ public partial class Generator {
 				indent++;
 				print ("get {");
 				indent++;
+				// The InlineDlfcnMethodsStep recognizes this exact pattern, and replaces the whole getter (including the caching) with a direct native reference.
+				print ("fixed (IntPtr *storage = &values [{0}])", n++);
+				indent++;
 				if (isBackingFieldValueType) {
-					print ($"if (!values [{n}].HasValue)");
-					print ($"\tvalues [{n}] = Dlfcn.GetStruct<{backingFieldType.Name}> (Libraries.{libname}.Handle, \"{fa.SymbolName}\");");
-					print ($"return values [{n}]!.Value;"); // The ! is required due to https://github.com/dotnet/roslyn/issues/79004.
-					n++;
+					print ($"return Dlfcn.CacheStruct<{backingFieldTypeName}> (Libraries.{libname}.Handle, \"{fa.SymbolName}\", storage);");
 				} else {
-					print ("fixed (IntPtr *storage = &values [{0}])", n++);
-					indent++;
 					print ("return Dlfcn.CachePointer (Libraries.{0}.Handle, \"{1}\", storage);", libname, fa.SymbolName);
-					indent--;
 				}
+				indent--;
 				indent--;
 				print ("}");
 				indent--;

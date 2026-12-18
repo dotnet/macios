@@ -61,6 +61,26 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		}
 
 		[Test]
+		public unsafe void CacheStruct ()
+		{
+			var handle = Dlfcn.dlopen (Constants.FoundationLibrary, 0);
+			Assert.That (handle, Is.Not.EqualTo (IntPtr.Zero), "dlopen");
+			try {
+				var storage = IntPtr.Zero;
+				var value = Dlfcn.CacheStruct<double> (handle, "NSFoundationVersionNumber", &storage);
+				Assert.That (value, Is.EqualTo (Dlfcn.GetDouble (handle, "NSFoundationVersionNumber")), "value");
+				Assert.That (storage, Is.EqualTo (Dlfcn.dlsym (handle, "NSFoundationVersionNumber")), "storage");
+
+				storage = IntPtr.Zero;
+				Assert.That (Dlfcn.CacheStruct<double> (handle, "InexistentSymbol", &storage), Is.EqualTo (0.0), "inexistent value");
+				Assert.That (storage, Is.Not.EqualTo (IntPtr.Zero), "inexistent storage");
+				Assert.That (Dlfcn.CacheStruct<double> (handle, "InexistentSymbol", &storage), Is.EqualTo (0.0), "inexistent cached value");
+			} finally {
+				Dlfcn.dlclose (handle);
+			}
+		}
+
+		[Test]
 		public void OpenClose_libSystem ()
 		{
 			IntPtr handle = Dlfcn.dlopen ("/usr/lib/libSystem.dylib", 0);

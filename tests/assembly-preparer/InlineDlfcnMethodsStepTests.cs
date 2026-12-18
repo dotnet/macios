@@ -53,6 +53,37 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 	}
 
 	[Test]
+	public void CacheStructGetterIsReplaced ()
+	{
+		// This is the code the generator creates for smart enums with a value type backing field.
+		var code = @"
+		using System;
+		using System.Runtime.InteropServices;
+		using Foundation;
+		using ObjCRuntime;
+
+		static class MyClass {
+			static readonly IntPtr Handle = IntPtr.Zero;
+			static IntPtr[] values = new IntPtr [1];
+
+			[Field (""NativeSymbol"", ""__Internal"")]
+			internal unsafe static NFloat MyField {
+				get {
+					fixed (IntPtr *storage = &values [0])
+						return Dlfcn.CacheStruct<NFloat> (Handle, ""NativeSymbol"", storage);
+				}
+			}
+		}";
+
+		AssertPrepareCode (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var outputPath, inlineDlfcnMethods: "compatibility", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+
+		using var assemblyDefinition = AssemblyDefinition.ReadAssembly (outputPath);
+		var getter = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass").Properties.Single (v => v.Name == "MyField").GetMethod;
+		var instructions = getter.Body.Instructions.Select (v => v.OpCode == OpCodes.Call ? $"call {((MethodReference) v.Operand).Name}" : v.OpCode.ToString ());
+		Assert.That (instructions, Is.EqualTo (new [] { "call Get__NativeSymbol_NFloat", "ret" }), "Getter instructions");
+	}
+
+	[Test]
 	[TestCase (ApplePlatform.MacCatalyst)]
 	[TestCase (ApplePlatform.iOS)]
 	[TestCase (ApplePlatform.TVOS)]

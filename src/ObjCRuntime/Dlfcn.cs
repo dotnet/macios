@@ -853,7 +853,7 @@ namespace ObjCRuntime {
 		/// <typeparam name="T">The type of the struct value.</typeparam>
 		/// <param name="handle">Handle to the dynamic library previously opened with <see cref="dlopen(string,int)" />.</param>
 		/// <param name="symbol">Name of the public symbol in the dynamic library to look up.</param>
-		/// <param name="storage">A pointer to a storage location for the address of the symbol. If the storage already contains an address, that address is used instead of looking up the symbol again.</param>
+		/// <param name="storage">A pointer to a storage location for the address of the symbol. It must be initialized to zero. Once the symbol has been looked up, the result is stored here, and the symbol isn't looked up again.</param>
 		/// <returns>The struct from the library, or an empty struct (<c>default(T)</c>) if the symbol couldn't be found.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		public static unsafe T CacheStruct<T> (IntPtr handle, string symbol, IntPtr* storage) where T : unmanaged
@@ -861,11 +861,16 @@ namespace ObjCRuntime {
 			var ptr = *storage;
 			if (ptr == IntPtr.Zero) {
 				ptr = dlsym (handle, symbol);
+				if (ptr == IntPtr.Zero)
+					ptr = SymbolNotFound;
 				*storage = ptr;
 			}
-			if (ptr == IntPtr.Zero)
+			if (ptr == SymbolNotFound)
 				return default (T);
 			return *(T*) ptr;
 		}
+
+		// Stored by CacheStruct when the symbol couldn't be found, so that we don't look it up again.
+		const nint SymbolNotFound = -1;
 	}
 }

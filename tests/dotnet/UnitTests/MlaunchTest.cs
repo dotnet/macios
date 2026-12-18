@@ -79,6 +79,19 @@ namespace Xamarin.Tests {
 				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
 			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
 			Assert.That (mlaunchPath, Does.Not.StartWith (restoreFolder), "mlaunch in a fallback folder");
+
+			// The legacy and relative mlaunch paths must point to the same mlaunch.
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "_MlaunchPath", out var legacyMlaunchPath))
+				Assert.Fail ("Could not find the property '_MlaunchPath' in the binlog.");
+			Assert.That (legacyMlaunchPath, Is.EqualTo (mlaunchPath), "_MlaunchPath");
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "NetCoreRoot", out var netCoreRoot) || !BinLog.TryFindPropertyValue (rv.BinLogPath, "RelativeMlaunchPath", out var relativeMlaunchPath)) {
+				Assert.Fail ("Could not find the properties 'NetCoreRoot' and 'RelativeMlaunchPath' in the binlog.");
+				return;
+			}
+			Assert.That (mlaunchPath, Is.SamePath (Path.Combine (netCoreRoot, relativeMlaunchPath)), "RelativeMlaunchPath");
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "_RelativeMlaunchPath", out var legacyRelativeMlaunchPath))
+				Assert.Fail ("Could not find the property '_RelativeMlaunchPath' in the binlog.");
+			Assert.That (legacyRelativeMlaunchPath, Is.EqualTo (relativeMlaunchPath), "_RelativeMlaunchPath");
 		}
 
 		[Test]

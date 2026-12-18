@@ -287,7 +287,14 @@ namespace Xharness {
 				// Call graph lines look like "+   208 MTLCopyAllDevices  (in Metal) + 24  [0x198bde840]".
 				var threadSamples = 0;
 				var inMetal = false;
+				var inCallGraph = false;
 				foreach (var line in File.ReadLines (path)) {
+					if (!inCallGraph) {
+						inCallGraph = line == "Call graph:";
+						continue;
+					}
+					if (line.Length == 0)
+						break;
 					var text = line.TrimStart (' ', '+', '!', ':', '|');
 					var space = text.IndexOf (' ');
 					if (space <= 0 || !int.TryParse (text.AsSpan (0, space), out var samples))

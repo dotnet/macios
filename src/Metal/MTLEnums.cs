@@ -505,46 +505,46 @@ namespace Metal {
 		/// <summary>Indicates a format with 4 32-bit floating point channels.</summary>
 		RGBA32Float = 125,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC1RGBA = 130,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC1_RGBA_sRGB = 131,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC2RGBA = 132,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC2_RGBA_sRGB = 133,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC3RGBA = 134,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC3_RGBA_sRGB = 135,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC4_RUnorm = 140,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC4_RSnorm = 141,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC5_RGUnorm = 142,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC5_RGSnorm = 143,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC6H_RGBFloat = 150,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC6H_RGBUFloat = 151,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC7_RGBAUnorm = 152,
 		/// <summary>To be added.</summary>
-		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), NoTV]
+		[Mac (10, 11), iOS (16, 4), MacCatalyst (13, 0), TV (16, 4)]
 		BC7_RGBAUnorm_sRGB = 153,
 
 		/// <summary>Indicatea a 2bpp PVRTC RGB format.</summary>

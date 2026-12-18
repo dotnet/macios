@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.DotNet.XHarness.Common.CLI;
 using Microsoft.DotNet.XHarness.Common.Execution;
@@ -20,31 +21,41 @@ namespace Xharness {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
-		// CI simulator runs hold the exclusive desktop resource.
+		static readonly SemaphoreSlim verboseLoggingSetup = new (1);
 		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
-			if (verboseLoggingEnabled.Contains (udid))
-				return;
+			await verboseLoggingSetup.WaitAsync ();
+			try {
+				if (verboseLoggingEnabled.Contains (udid)) {
+					log.WriteLine ($"Verbose logging already enabled for simulator {udid}; skipping setup.");
+					return;
+				}
 
-			log.WriteLine ("Enabling verbose logging");
-			await RetryOnTimeoutAsync (async () => {
-				using var process = new Process ();
-				var args = new MlaunchArguments {
-					new SimulatorUDIDArgument (udid),
-					new LaunchSimulatorArgument (),
-				};
-				var timeout = TimeSpan.FromMinutes (2);
-				var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
-				var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
-				CheckResult (boot, "mlaunch boot");
+				log.WriteLine ("Enabling verbose logging");
+				await RetryOnTimeoutAsync (EnableVerboseLoggingCoreAsync);
+				verboseLoggingEnabled.Add (udid);
+				log.WriteLine ("Enabled verbose logging");
+			} finally {
+				verboseLoggingSetup.Release ();
+			}
+		}
 
-				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
-				await ShutdownAsync ();
-			});
-			verboseLoggingEnabled.Add (udid);
-			log.WriteLine ("Enabled verbose logging");
+		async Task EnableVerboseLoggingCoreAsync ()
+		{
+			using var process = new Process ();
+			var args = new MlaunchArguments {
+				new SimulatorUDIDArgument (udid),
+				new LaunchSimulatorArgument (),
+			};
+			var timeout = TimeSpan.FromMinutes (2);
+			var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
+			var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+			CheckResult (boot, "mlaunch boot");
+
+			await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
+			await ShutdownAsync ();
 		}
 
 		public async Task<bool> IsServiceUnresponsiveAsync (Process mlaunch)

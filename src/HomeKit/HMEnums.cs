@@ -1494,11 +1494,11 @@ namespace HomeKit {
 	/// <summary>Enumerates events such as sunrise and sunset.</summary>
 	public enum HMSignificantEvent {
 
-		/// <summary>A rough estimate of the time of appearance above the horizon of the upper limb of the nearest star.</summary>
+		/// <summary>The sunrise event.</summary>
 		[Field ("HMSignificantEventSunrise")]
 		Sunrise,
 
-		/// <summary>A rough estimate of the time of disappearance below the horizon of the upper limb of the nearest star.</summary>
+		/// <summary>The sunset event.</summary>
 		[Field ("HMSignificantEventSunset")]
 		Sunset,
 	}

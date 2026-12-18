@@ -1423,62 +1423,69 @@ namespace HomeKit {
 		[Field ("HMAccessoryCategoryTypeVideoDoorbell")]
 		VideoDoorbell,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that removes contaminants from the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirPurifier")]
 		AirPurifier,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that warms the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirHeater")]
 		AirHeater,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that cools the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirConditioner")]
 		AirConditioner,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that adds moisture to the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirHumidifier")]
 		AirHumidifier,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that removes moisture from the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirDehumidifier")]
 		AirDehumidifier,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that sprays water for irrigation.</summary>
 		[Field ("HMAccessoryCategoryTypeSprinkler")]
 		Sprinkler,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that dispenses water from a tap.</summary>
 		[Field ("HMAccessoryCategoryTypeFaucet")]
 		Faucet,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An accessory that controls water delivery from a shower head.</summary>
 		[Field ("HMAccessoryCategoryTypeShowerHead")]
 		ShowerHead,
 
+		/// <summary>A television that can be controlled through HomeKit.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevision")]
 		Television,
 
+		/// <summary>A set-top box that provides television programming or other media.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevisionSetTopBox")]
 		TelevisionSetTopBox,
 
+		/// <summary>A plug-in device that streams media to a television.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevisionStreamingStick")]
 		TelevisionStreamingStick,
 
+		/// <summary>An accessory that routes network traffic and provides Wi-Fi access.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeWiFiRouter")]
 		WiFiRouter,
 
+		/// <summary>An accessory that plays audio.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeSpeaker")]
 		Speaker,
 
+		/// <summary>An accessory that receives audio from one or more sources.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeAudioReceiver")]
 		AudioReceiver,
 
+		/// <summary>An Apple AirPort networking accessory.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeAirPort")]
 		AirPort,

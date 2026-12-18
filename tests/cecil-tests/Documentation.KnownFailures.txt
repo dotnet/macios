@@ -525,13 +525,6 @@ F:HealthKit.HKQuantityTypeIdentifier.WalkingSpeed
 F:HealthKit.HKQuantityTypeIdentifier.WalkingStepLength
 F:HealthKit.HKQuantityTypeIdentifier.WaterTemperature
 F:HealthKit.HKQuantityTypeIdentifier.WorkoutEffortScore
-F:HomeKit.HMAccessoryCategoryType.AirPort
-F:HomeKit.HMAccessoryCategoryType.AudioReceiver
-F:HomeKit.HMAccessoryCategoryType.Speaker
-F:HomeKit.HMAccessoryCategoryType.Television
-F:HomeKit.HMAccessoryCategoryType.TelevisionSetTopBox
-F:HomeKit.HMAccessoryCategoryType.TelevisionStreamingStick
-F:HomeKit.HMAccessoryCategoryType.WiFiRouter
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
 F:Intents.INCallDestinationType.CallBack

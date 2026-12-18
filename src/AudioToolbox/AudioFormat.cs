@@ -458,8 +458,8 @@ namespace AudioToolbox {
 		/// <summary>Gets the channel layout name without channel labels.</summary>
 		ChannelLayoutSimpleName = 0x6c736e6d, // 'lsnm'
 #else
-		/// <summary>Gets the full channel layout name for compatibility. Use <see cref="ChannelLayoutSimpleName2" /> to omit channel labels.</summary>
-		ChannelLayoutSimpleName = ChannelLayoutName, // Preserve the full name for existing callers.
+		/// <summary>Gets the full channel layout name to preserve the behavior of <see cref="AudioChannelLayout.SimpleName" />.</summary>
+		ChannelLayoutSimpleName = ChannelLayoutName,
 		/// <summary>Gets the channel layout name without channel labels.</summary>
 		ChannelLayoutSimpleName2 = 0x6c736e6d, // 'lsnm'
 #endif

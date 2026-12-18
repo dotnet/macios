@@ -180,7 +180,7 @@ parameters:
 steps:
 - template: checkout.yml
   parameters:
-    isPR: true
+    isPR: ${{ parameters.isPR }}
     repositoryAlias: ${{ parameters.repositoryAlias }}
     commit: ${{ parameters.commit }}
 

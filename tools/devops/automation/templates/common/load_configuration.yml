@@ -2,6 +2,10 @@
 # Configure platforms and load the build configuration.
 parameters:
 
+  - name: isPR
+    type: boolean
+    default: false
+
   - name: uploadArtifacts
     type: boolean
     default: false
@@ -28,7 +32,7 @@ parameters:
 steps:
   - template: checkout.yml
     parameters:
-      isPR: true
+      isPR: ${{ parameters.isPR }}
       repositoryAlias: ${{ parameters.repositoryAlias }}
       commit: ${{ parameters.commit }}
 

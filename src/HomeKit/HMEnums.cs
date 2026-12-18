@@ -1736,14 +1736,14 @@ namespace HomeKit {
 		Enabled = 4,
 	}
 
-	/// <summary>Enumerates the possible states of the HomeKit hub.</summary>
+	/// <summary>Describes whether a home hub is present and connected.</summary>
 	[Native]
 	public enum HMHomeHubState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No home hub is present.</summary>
 		NotAvailable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A home hub is connected.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>A home hub is present, but none is connected.</summary>
 		Disconnected,
 	}
 

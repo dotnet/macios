@@ -96,7 +96,7 @@ For each changed file, check against the review rules. Record issues as:
 9. **Documentation** — misleading comments, undocumented behavioral decisions
 
 Constraints:
-- Only comment on added/modified lines in the diff — the API rejects out-of-range lines. Mention pre-existing problems on unchanged lines in the review summary instead.
+- Inline comments can go on any line of a file the PR changes, but not on files the PR doesn't change. Mention problems in unchanged files in the review summary instead.
 - For each finding, check whether the problem existed before the PR. If it did, follow the rules in [Better, not perfect](#better-not-perfect).
 - `line` = line number in the NEW file (right side). Double-check against the diff.
 - One issue per comment.

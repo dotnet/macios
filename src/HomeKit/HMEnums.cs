@@ -1786,12 +1786,12 @@ namespace HomeKit {
 		ScheduleOverriddenToManual,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a device that can be in use or out of use.</summary>
+	/// <summary>Indicates whether a service is currently in use.</summary>
 	[Native]
 	public enum HMCharacteristicValueUsageState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is not in use.</summary>
 		NotInUse = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is in use.</summary>
 		InUse,
 	}
 

@@ -69,9 +69,9 @@ namespace Xamarin.Tests {
 
 			// Use the current package folders as fallback folders, and restore into an empty global packages folder.
 			// This way NuGet restores every package, including Microsoft.Tools.Mlaunch, from a fallback folder.
-			var packageFolders = DotNet.GetProperty (project_path, "NuGetPackageFolders", properties);
+			var packageFolders = DotNet.GetProperty (project_path, "NuGetPackageFolders", properties).Split (';').Where (Directory.Exists);
 			var restoreFolder = Cache.CreateTemporaryDirectory ();
-			properties ["RestoreFallbackFolders"] = packageFolders;
+			properties ["RestoreFallbackFolders"] = string.Join (";", packageFolders);
 			properties ["RestorePackagesPath"] = restoreFolder;
 
 			var rv = DotNet.Execute ("build", project_path, properties, target: "_ResolveMlaunchPath");

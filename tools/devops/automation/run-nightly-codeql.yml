@@ -117,6 +117,11 @@ stages:
         path: $(Build.ArtifactStagingDirectory)/fuzzing
         artifact: fuzzing
 
+    - template: /tools/devops/automation/templates/common/publish-binlogs.yml
+      parameters:
+        sourceDirectory: $(Build.SourcesDirectory)
+        artifact: fuzzing-binlogs
+
   # Runs on a fresh agent: it never builds anything, it only submits the published drop.
   - job: fuzzing_submit
     displayName: Submit the fuzzing drop
@@ -202,6 +207,10 @@ stages:
           inputs:
             path: $(Build.ArtifactStagingDirectory)/asan-reports
             artifact: asan-reports
+
+        - template: /tools/devops/automation/templates/common/publish-binlogs.yml
+          parameters:
+            artifact: asan-build-binlogs
 
     # This runs after the build template's teardown steps, so that failures there are reported too.
     - pwsh: >-

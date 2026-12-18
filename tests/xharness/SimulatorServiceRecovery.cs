@@ -20,6 +20,8 @@ namespace Xharness {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
+		// The GPU driver hang affects the whole machine, so remember it for the rest of this process.
+		static volatile bool hostGpuHung;
 
 		public async Task EnableVerboseLoggingAsync ()
 		{
@@ -43,7 +45,7 @@ namespace Xharness {
 		{
 			try {
 				await RetryOnTimeoutAsync (() => RunSimctlAsync (log, queryTimeout, "logverbose", udid, "disable"));
-			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception) {
+			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception or HostGpuHangException) {
 				log.WriteLine ($"Could not disable verbose simulator logging: {ex.Message}");
 			}
 		}
@@ -57,6 +59,8 @@ namespace Xharness {
 			} catch (TimeoutException ex) {
 				log.WriteLine (ex.Message);
 				await SampleCommandAsync (mlaunch, "mlaunch");
+				return true;
+			} catch (HostGpuHangException) {
 				return true;
 			} catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) {
 				log.WriteLine ($"Could not check whether CoreSimulatorService is responding: {ex.Message}");
@@ -91,6 +95,7 @@ namespace Xharness {
 
 		public async Task<bool> TryRestartServiceAsync ()
 		{
+			ThrowIfHostGpuHung ();
 			if (!canRestartService) {
 				log.WriteLine ("Automatic restart of CoreSimulatorService is only enabled on CI.");
 				return false;
@@ -114,6 +119,7 @@ namespace Xharness {
 
 		async Task RetryOnTimeoutAsync (Func<Task> operation)
 		{
+			ThrowIfHostGpuHung ();
 			try {
 				await operation ();
 			} catch (TimeoutException ex) {
@@ -185,6 +191,7 @@ namespace Xharness {
 						await processManager.KillTreeAsync (process, log, diagnostics: false);
 					await execution;
 				}
+				ThrowIfHostGpuHung ();
 				throw new TimeoutException ($"{command} timed out for simulator {udid}.");
 			}
 			if (result.TimedOut)
@@ -256,10 +263,38 @@ namespace Xharness {
 			}
 		}
 
-		Task SampleAsync (int pid, string command)
+		async Task SampleAsync (int pid, string command)
 		{
 			var path = logs.CreateFile ($"simulator-stacks-{pid}-{DateTime.UtcNow.Ticks}.txt", $"Native stacks of {command}");
-			return ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
+			await ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
+			if (!hostGpuHung && IsHostGpuHang (path)) {
+				hostGpuHung = true;
+				log.WriteLine ($"{command} is stuck in the GPU driver (see {path}). Restarting CoreSimulatorService doesn't help, so the remaining simulator tasks in this run will fail immediately. See https://github.com/dotnet/macios/issues/27952.");
+			}
+		}
+
+		bool IsHostGpuHang (string path)
+		{
+			try {
+				if (!File.Exists (path))
+					return false;
+				// CoreSimulator checks for Metal support, and the paravirtual GPU driver never answers.
+				var stacks = File.ReadAllText (path);
+				return stacks.Contains ("MTLCopyAllDevices", StringComparison.Ordinal) &&
+					stacks.Contains ("(in AppleParavirtGPUMetalIOGPUFamily)", StringComparison.Ordinal);
+			} catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) {
+				log.WriteLine ($"Could not read {path}: {ex.Message}");
+				return false;
+			}
+		}
+
+		static void ThrowIfHostGpuHung ()
+		{
+			if (hostGpuHung)
+				throw new HostGpuHangException ();
+		}
+
+		sealed class HostGpuHangException () : Exception ("Simulators can't be used: CoreSimulator is stuck in the GPU driver on this machine (MTLCopyAllDevices). See https://github.com/dotnet/macios/issues/27952.") {
 		}
 	}
 }

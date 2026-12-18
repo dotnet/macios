@@ -1880,8 +1880,23 @@ namespace Test {
 		public void AvailabilityAttributes (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
-			var bgen = BuildFile (profile, "availability-attributes.cs");
+			var bgen = BuildFile (profile, true, true, "availability-attributes.cs");
 			bgen.AssertNoWarnings ();
+
+			bgen.AssertMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_EverywhereField");
+			if (profile == Profile.iOS) {
+				bgen.AssertNoType ("NS.NotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertNoMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertNoMethod ("NS.PartiallyOniOSSmartEnumExtensions", "get_NotOniOSField");
+			} else {
+				bgen.AssertType ("NS.NotOniOS");
+				bgen.AssertMethod ("NS.NotOniOS", "OnlyNotOniOS");
+				bgen.AssertType ("NS.PartiallyOniOS");
+				bgen.AssertMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetConstant", "get_NotOniOSField", "GetConstant");
+				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetValue", "get_NotOniOSField", "GetValue");
+			}
 		}
 
 		[Test]

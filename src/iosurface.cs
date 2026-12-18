@@ -15,13 +15,11 @@ namespace IOSurface {
 	[Static]
 	[Internal]
 	// See bug #59201 
-	[MacCatalyst (13, 1)]
 	interface IOSurfacePropertyKey {
 		[Internal]
 		[Field ("IOSurfacePropertyAllocSizeKey")]
 		NSString _DeprecatedAllocSizeKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Internal]
 		[Field ("IOSurfacePropertyKeyAllocSize")]
 		NSString _NewAllocSizeKey { get; }
@@ -181,7 +179,6 @@ namespace IOSurface {
 		string Name { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface IOSurface : NSSecureCoding {
 		[Internal, Export ("initWithProperties:")]
@@ -324,7 +321,6 @@ namespace IOSurface {
 		[Export ("allowsPixelSizeCasting")]
 		bool AllowsPixelSizeCasting { get; }
 
-		[MacCatalyst (13, 1)]
 		[Internal, Export ("setPurgeable:oldState:")]
 		int _SetPurgeable (IOSurfacePurgeabilityState newState, IntPtr oldStatePtr);
 	}

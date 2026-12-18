@@ -33,7 +33,6 @@ using CoreGraphics;
 
 namespace PencilKit {
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKEraserType : long {
 		Vector,
@@ -42,7 +41,6 @@ namespace PencilKit {
 		FixedWidthBitmap,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	enum PKInkType {
 		[Field ("PKInkTypePen")]
 		Pen,
@@ -75,7 +73,6 @@ namespace PencilKit {
 	}
 
 	[iOS (14, 0), NoMac]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	enum PKCanvasViewDrawingPolicy : ulong {
 		Default,
@@ -98,7 +95,6 @@ namespace PencilKit {
 	}
 
 	[NoMac]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (NSObject))]
 	[Protocol, Model]
 	interface PKCanvasViewDelegate : UIScrollViewDelegate {
@@ -129,7 +125,6 @@ namespace PencilKit {
 	interface IPKCanvasViewDelegate { }
 
 	[NoMac]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (UIScrollView))]
 	interface PKCanvasView : PKToolPickerObserver {
 
@@ -158,7 +153,6 @@ namespace PencilKit {
 		bool AllowsFingerDrawing { get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("drawingPolicy", ArgumentSemantic.Assign)]
 		PKCanvasViewDrawingPolicy DrawingPolicy { get; set; }
 
@@ -179,7 +173,6 @@ namespace PencilKit {
 		NSSet<NSUuid> SelectedStrokeIds { get; set; }
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DesignatedDefaultCtor]
 	interface PKDrawing : NSCopying, NSSecureCoding {
@@ -192,7 +185,6 @@ namespace PencilKit {
 		NativeHandle Constructor (NSData data, [NullAllowed] out NSError error);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithStrokes:")]
 		NativeHandle Constructor (PKStroke [] strokes);
 
@@ -203,7 +195,6 @@ namespace PencilKit {
 		CGRect Bounds { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("strokes")]
 		PKStroke [] Strokes { get; }
 
@@ -217,7 +208,6 @@ namespace PencilKit {
 		PKDrawing GetDrawing (PKDrawing drawing);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("drawingByAppendingStrokes:")]
 		PKDrawing GetDrawing (PKStroke [] strokes);
 
@@ -230,7 +220,6 @@ namespace PencilKit {
 		PKContentVersion RequiredContentVersion { get; }
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (PKTool))]
 	[DisableDefaultCtor]
 	interface PKEraserTool {
@@ -267,7 +256,6 @@ namespace PencilKit {
 		nfloat GetMaximumWidth (PKEraserType eraserType);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (PKTool))]
 	[DisableDefaultCtor]
 	interface PKInkingTool {
@@ -285,7 +273,6 @@ namespace PencilKit {
 		NativeHandle Constructor ([BindAs (typeof (PKInkType))] NSString type, UIColor color, nfloat width, nfloat azimuth);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithInk:width:")]
 		NativeHandle Constructor (PKInk ink, nfloat width);
 
@@ -306,7 +293,6 @@ namespace PencilKit {
 		NSString InkType { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("convertColor:fromUserInterfaceStyle:to:")]
 		UIColor ConvertColor (UIColor color, UIUserInterfaceStyle fromUserInterfaceStyle, UIUserInterfaceStyle toUserInterfaceStyle);
@@ -322,7 +308,6 @@ namespace PencilKit {
 		nfloat Azimuth { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("ink")]
 		PKInk Ink { get; }
 
@@ -336,12 +321,10 @@ namespace PencilKit {
 		CGColor InvertColor (CGColor color);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (PKTool))]
 	[DesignatedDefaultCtor]
 	interface PKLassoTool { }
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PKTool : NSCopying { }
@@ -349,7 +332,6 @@ namespace PencilKit {
 	interface IPKToolPickerObserver { }
 
 	[NoMac]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Protocol]
 	interface PKToolPickerObserver {
 
@@ -373,13 +355,11 @@ namespace PencilKit {
 	}
 
 	[NoMac]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface PKToolPicker {
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("init")]
 		NativeHandle Constructor ();
 
@@ -424,12 +404,10 @@ namespace PencilKit {
 		PKToolPicker GetSharedToolPicker (UIWindow window);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("showsDrawingPolicyControls")]
 		bool ShowsDrawingPolicyControls { get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[NullAllowed]
 		[Export ("stateAutosaveName")]
 		string StateAutosaveName { get; set; }
@@ -473,7 +451,6 @@ namespace PencilKit {
 	}
 
 	[iOS (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface PKInk : NSCopying {
@@ -501,7 +478,6 @@ namespace PencilKit {
 	}
 
 	[iOS (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface PKFloatRange : NSCopying {
@@ -523,7 +499,6 @@ namespace PencilKit {
 	}
 
 	[iOS (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface PKStroke : NSCopying {
@@ -604,7 +579,6 @@ namespace PencilKit {
 	delegate void PKInterpolatedPointsEnumeratorHandler (PKStrokePoint strokePoint, out bool stop);
 
 	[iOS (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface PKStrokePath : NSCopying {
@@ -667,7 +641,6 @@ namespace PencilKit {
 	}
 
 	[iOS (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PKStrokePoint : NSCopying {

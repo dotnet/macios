@@ -113,7 +113,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRAmbientLightSensorPlacement : long {
 		Unknown,
@@ -129,7 +128,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum SRAuthorizationStatus : long {
 		NotDetermined = 0,
@@ -139,7 +137,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRCrownOrientation : long {
 		Left,
@@ -148,7 +145,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRDeletionReason : long {
 		UserInitiated,
@@ -160,7 +156,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	[ErrorDomain ("SRErrorDomain")]
 	enum SRErrorCode : long {
@@ -173,7 +168,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRLocationCategory : long {
 		Unknown,
@@ -185,7 +179,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRNotificationEvent : long {
 		Unknown,
@@ -209,14 +202,13 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum SRWristLocation : long {
 		Left,
 		Right,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum SRKeyboardMetricsSentimentCategory : long {
 		Absolutist,
@@ -231,7 +223,7 @@ namespace SensorKit {
 		Confused,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum SRTextInputSessionType : long {
 		Keyboard = 1,
@@ -302,7 +294,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum SRDeviceUsageCategory {
 		[Field ("SRDeviceUsageCategoryGames")]
 		Games,
@@ -394,7 +385,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRAmbientLightSample {
@@ -411,7 +401,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRApplicationUsage {
@@ -422,11 +411,11 @@ namespace SensorKit {
 		[Export ("usageTime")]
 		double /* NSTimeInterval */ UsageTime { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("reportApplicationIdentifier")]
 		string ReportApplicationIdentifier { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("textInputSessions", ArgumentSemantic.Copy)]
 		SRTextInputSession [] TextInputSessions { get; }
 
@@ -441,7 +430,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRDeletionRecord : NSSecureCoding {
@@ -458,7 +446,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRDevice : NSSecureCoding, NSCopying {
@@ -485,7 +472,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRDeviceUsageReport {
@@ -518,7 +504,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface SRFetchRequest {
 
@@ -534,7 +519,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRFetchResult<SampleType> : NSCopying where SampleType : NSObject {
@@ -553,7 +537,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRKeyboardProbabilityMetric<UnitType> where UnitType : NSUnit {
@@ -563,7 +546,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRKeyboardMetrics {
@@ -583,7 +565,7 @@ namespace SensorKit {
 		[Export ("height")]
 		NSMeasurement<NSUnitLength> Height { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("inputModes", ArgumentSemantic.Copy)]
 		string [] InputModes { get; }
 
@@ -797,40 +779,39 @@ namespace SensorKit {
 		[Export ("deleteToDeletes", ArgumentSemantic.Strong)]
 		SRKeyboardProbabilityMetric<NSUnitDuration> [] DeleteToDeletes { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("pathTypingSpeed")]
 		double PathTypingSpeed { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("totalPathPauses")]
 		nint TotalPathPauses { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("totalPauses")]
 		nint TotalPauses { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("totalTypingEpisodes")]
 		nint TotalTypingEpisodes { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("typingSpeed")]
 		double TypingSpeed { get; }
 
 		// SRKeyboardMetrics_SentimentCounts
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("wordCountForSentimentCategory:")]
 		nint WordCount (SRKeyboardMetricsSentimentCategory category);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("emojiCountForSentimentCategory:")]
 		nint EmojiCount (SRKeyboardMetricsSentimentCategory category);
 	}
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRMessagesUsageReport {
@@ -850,7 +831,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRNotificationUsage {
@@ -864,7 +844,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRPhoneUsageReport {
@@ -889,7 +868,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface SRSensorReaderDelegate {
@@ -927,7 +905,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum SRSensor {
 		[Field (null)]
 		Invalid = -1,
@@ -962,11 +939,11 @@ namespace SensorKit {
 		[Field ("SRSensorKeyboardMetrics")]
 		KeyboardMetrics,
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("SRSensorSiriSpeechMetrics")]
 		SiriSpeechMetrics,
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("SRSensorTelephonySpeechMetrics")]
 		TelephonySpeechMetrics,
 
@@ -1021,7 +998,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRSensorReader {
@@ -1070,7 +1046,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRVisit {
@@ -1093,7 +1068,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRWebUsage {
@@ -1104,7 +1078,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface SRWristDetection {
@@ -1131,7 +1104,6 @@ namespace SensorKit {
 
 	[NoTV, NoMac]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Category]
 	[BaseType (typeof (NSString))]
 	[Internal] // exposed thru SRSensor
@@ -1141,7 +1113,7 @@ namespace SensorKit {
 		NSString _GetSensorForDeletionRecordsFromSensor ();
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface SRTextInputSession /* privately conforms to NSCoding and NSSecureCoding */
 	{

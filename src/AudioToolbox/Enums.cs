@@ -2,7 +2,6 @@
 #nullable enable
 
 namespace AudioToolbox {
-	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum AudioSettingsFlags : uint {
 		ExpertParameter = (1u << 0),
@@ -13,7 +12,6 @@ namespace AudioToolbox {
 
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerOutputType : uint {
 		Headphones = 1,
 		BuiltInSpeakers = 2,
@@ -22,7 +20,6 @@ namespace AudioToolbox {
 
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerPointSourceInHeadMode : uint {
 		Mono = 0,
 		Bypass = 1,
@@ -30,7 +27,6 @@ namespace AudioToolbox {
 
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerSourceMode : uint {
 		SpatializeIfMono = 0,
 		Bypass = 1,

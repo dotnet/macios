@@ -1829,12 +1829,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
-    <data name="W7278" xml:space="preserve">
-        <value>The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.</value>
-        <comment>Shown when referencing an executable project instead of a class library.
-{0} - The path to the referenced project.
-WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
-    </data>
     <data name="E7207" xml:space="preserve">
         <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
         <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
@@ -1989,6 +1983,12 @@ WarnOnExecutableProjectReferences is an MSBuild property name and must not be tr
         <value>Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.</value>
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
+    </data>
+    <data name="W7278" xml:space="preserve">
+        <value>The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.</value>
+        <comment>Shown when referencing an executable project instead of a class library.
+{0} - The path to the referenced project.
+WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
     </data>
     <data name="W7279" xml:space="preserve">
         <value>The extracted file or directory '{0}' could not be found.</value>

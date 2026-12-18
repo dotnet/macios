@@ -1,0 +1,16 @@
+{
+  "version": "@MLAUNCH_VERSION@",
+  "workloads": {
+    "microsoft-net-sdk-apple-tools": {
+      "abstract": true,
+      "description": "Tools for building Apple applications.",
+      "packs": [ "Microsoft.Tools.Mlaunch" ]
+    }
+  },
+  "packs": {
+    "Microsoft.Tools.Mlaunch": {
+      "kind": "library",
+      "version": "@MLAUNCH_VERSION@"
+    }
+  }
+}

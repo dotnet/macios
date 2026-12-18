@@ -1,6 +1,7 @@
 TOP = ..
 
 include $(TOP)/Make.config
+include $(TOP)/mk/xamarin.mk
 
 # Skip test-libraries without Xcode (requires native compilation with Xcode/clang)
 ifndef ONLY_SHARPIE
@@ -51,7 +52,7 @@ endif
 package-tests:
 	$(MAKE) mac-test-package.zip
 
-test.config: Makefile $(TOP)/Make.config $(TOP)/eng/Version.Details.xml
+test.config: Makefile $(TOP)/Make.config $(TOP)/mk/xamarin.mk $(TOP)/eng/Version.Details.xml
 	@rm -f $@
 	@echo "JENKINS_RESULTS_DIRECTORY=$(abspath $(JENKINS_RESULTS_DIRECTORY))" >> $@
 	@echo "XCODE_DEVELOPER_ROOT=$(XCODE_DEVELOPER_ROOT)" >> $@
@@ -80,6 +81,7 @@ test.config: Makefile $(TOP)/Make.config $(TOP)/eng/Version.Details.xml
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),DOTNET_MIN_$(platform)_SDK_VERSION=$(DOTNET_MIN_$(platform)_SDK_VERSION)\\n)" | sed 's/^ //' >> $@
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),$(platform)_NUGET_OS_VERSION=$($(platform)_NUGET_OS_VERSION)\\n)" | sed 's/^ //' >> $@
 	@printf "NUGET_PRERELEASE_IDENTIFIER=$(NUGET_PRERELEASE_IDENTIFIER)\n" >> $@
+	@echo "MLAUNCH_PATH=$(abspath $(TOP))/packages/microsoft.tools.mlaunch/$(MLAUNCH_NUGET_VERSION)/mlaunch/bin/mlaunch" >> $@
 
 ## run targets = build + [install] + exec
 
@@ -157,11 +159,18 @@ else
 	@echo Not enabled
 endif
 
+# xharness uses mlaunch from the Microsoft.Tools.Mlaunch package (see MLAUNCH_PATH in test.config).
+ifneq ($(DOTNET_MOBILE_PLATFORMS),)
+DOWNLOAD_MLAUNCH = $(Q) $(MAKE) -C $(TOP)/tools/mlaunch download
+endif
+
 jenkins: $(XHARNESS_EXECUTABLE)
+	$(DOWNLOAD_MLAUNCH)
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT) --markdown-summary=$(abspath $(CURDIR))/TestSummary.md $(TESTS_EXTRA_ARGUMENTS) $(TESTS_PERIODIC_COMMAND)
 
 # This will launch xharness' interactive test runner in the system's default browser
 runner: $(XHARNESS_EXECUTABLE)
+	$(DOWNLOAD_MLAUNCH)
 	@echo "Running xharness in server mode. Press Ctrl-C to exit (or click Quit / press Q in the browser page)"
 	$(Q) $(DOTNET) $< $(XHARNESS_VERBOSITY) --jenkins:server --rootdir $(CURDIR) --sdkroot $(XCODE_DEVELOPER_ROOT)
 

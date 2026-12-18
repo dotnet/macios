@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == '@RID@'">
+    <_AppleRuntimePackageDirectory>$(MSBuildThisFileDirectory)..\</_AppleRuntimePackageDirectory>
+    <_AppleRuntimePackageId>Microsoft.@PLATFORM@.@DOTNET_TFM@.Runtime.@RID@.@API_VERSION@</_AppleRuntimePackageId>
+  </PropertyGroup>
+</Project>

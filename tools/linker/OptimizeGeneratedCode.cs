@@ -571,12 +571,228 @@ namespace Xamarin.Linker {
 				modified |= ProcessSetupBlock (data, caller, ins, out instructionsAddedOrRemoved);
 				break;
 			case ".ctor":
+				if (mr.DeclaringType.Is (Namespaces.ObjCRuntime, "ObjCSuper")) {
+					modified |= ProcessObjCSuperConstructor (data, caller, ins);
+					break;
+				}
 				if (!mr.DeclaringType.Is (Namespaces.ObjCRuntime, "BlockLiteral"))
 					break;
 				return ProcessBlockLiteralConstructor (data, caller, ins, out instructionsAddedOrRemoved);
 			}
 
 			return modified;
+		}
+
+		static bool IsLoadLocalAddress (Instruction ins, VariableDefinition? variable = null)
+		{
+			if (ins.OpCode.Code != Code.Ldloca && ins.OpCode.Code != Code.Ldloca_S)
+				return false;
+			return variable is null || ins.Operand == variable;
+		}
+
+		static bool IsVariableReference (Instruction ins, VariableDefinition variable)
+		{
+			return ins.OpCode.Code switch {
+				Code.Ldloc_0 or Code.Stloc_0 => variable.Index == 0,
+				Code.Ldloc_1 or Code.Stloc_1 => variable.Index == 1,
+				Code.Ldloc_2 or Code.Stloc_2 => variable.Index == 2,
+				Code.Ldloc_3 or Code.Stloc_3 => variable.Index == 3,
+				_ => ins.Operand == variable,
+			};
+		}
+
+		static MethodDefinition? GetObjCMsgSendSuperPInvoke (Instruction ins)
+		{
+			if (ins.OpCode.Code != Code.Call || ins.Operand is not MethodReference mr)
+				return null;
+			if (!mr.Name.Contains ("objc_msgSendSuper", StringComparison.Ordinal))
+				return null;
+			var md = mr.Resolve ();
+			if (md is null || !md.IsPInvokeImpl || md.PInvokeInfo?.Module?.Name != "/usr/lib/libobjc.dylib")
+				return null;
+			if (md.PInvokeInfo.EntryPoint != "objc_msgSendSuper" && md.PInvokeInfo.EntryPoint != "objc_msgSendSuper_stret")
+				return null;
+			return md;
+		}
+
+		// Gets the number of values a (non-branching) instruction pops from and pushes onto the stack.
+		// Returns false for instructions that generated code doesn't use for message send arguments.
+		static bool TryGetStackChange (Instruction ins, out int popped, out int pushed)
+		{
+			var method = ins.OpCode.Code is Code.Call or Code.Callvirt ? ins.Operand as MethodReference : null;
+			popped = ins.OpCode.StackBehaviourPop switch {
+				StackBehaviour.Pop0 => 0,
+				StackBehaviour.Pop1 or StackBehaviour.Popi or StackBehaviour.Popref => 1,
+				StackBehaviour.Pop1_pop1 or StackBehaviour.Popi_pop1 or StackBehaviour.Popi_popi or StackBehaviour.Popref_pop1 or StackBehaviour.Popref_popi => 2,
+				StackBehaviour.Varpop when method is not null => method.Parameters.Count + (method.HasThis ? 1 : 0),
+				_ => -1,
+			};
+			pushed = ins.OpCode.StackBehaviourPush switch {
+				StackBehaviour.Push0 => 0,
+				StackBehaviour.Push1_push1 => 2,
+				StackBehaviour.Varpush when method is not null => method.ReturnType.Is ("System", "Void") ? 0 : 1,
+				StackBehaviour.Varpush => -1,
+				_ => 1,
+			};
+			return popped >= 0 && pushed >= 0;
+		}
+
+		// Generated bindings use a single message send when they don't know whether the object is a direct
+		// binding or not (because a super call is needed for subclasses):
+		//
+		//     var __objc_super__ = new ObjCSuper (this, IsDirectBinding);
+		//     ret = Messaging.X_objc_msgSendSuper_Y (&__objc_super__, selector, args...);
+		//
+		// If IsDirectBinding has been inlined to 'true' (in ProcessIsDirectBinding), change this into
+		// a normal message send, which is what the runtime would do anyway:
+		//
+		//     ret = Messaging.X_objc_msgSend_Y (this.Handle, selector, args...);
+		//
+		// This is the IL (after ProcessIsDirectBinding), and what it's changed into:
+		//
+		//     ldloca V                                     => nop
+		//     ldarg.0                                      => nop
+		//     nop       // was 'ldarg.0'                   => nop
+		//     ldc.i4.1  // was 'call get_IsDirectBinding'  => nop
+		//     call ObjCSuper::.ctor (NSObject, bool)       => nop
+		//     ...
+		//     ldloca V                                     => ldarg.0
+		//     conv.u                                       => call NSObject::get_Handle ()
+		//                                                     call NativeHandle::op_Implicit (NativeHandle)
+		//     <selector and arguments>
+		//     call X_objc_msgSendSuper_Y                   => call X_objc_msgSend_Y
+		//
+		// The C# compiler may also create the struct first, and then copy it into the variable:
+		//
+		//     ldarg.0                                      => nop
+		//     nop       // was 'ldarg.0'                   => nop
+		//     ldc.i4.1  // was 'call get_IsDirectBinding'  => nop
+		//     newobj ObjCSuper::.ctor (NSObject, bool)     => nop
+		//     stloc V                                      => nop
+		//
+		// The new code is 1 byte smaller than what the C# compiler emitted (before IsDirectBinding was inlined), or the same size
+		// for 'stloc.0' to 'stloc.3', and nothing may branch into the middle of it (the code after the second 'ldloca V' grows),
+		// so short branches across it stay in range.
+		static bool ProcessObjCSuperConstructor (OptimizeGeneratedCodeData data, MethodDefinition caller, Instruction ins)
+		{
+			if (data.Optimizations.InlineIsDirectBinding != true)
+				return false;
+
+			if (!caller.HasThis)
+				return false;
+
+			var ctor = (MethodReference) ins.Operand;
+			if (ctor.Parameters.Count != 2 || !ctor.Parameters [1].ParameterType.Is ("System", "Boolean"))
+				return false;
+
+			// Check that IsDirectBinding was inlined to 'true', and that the struct is created for 'this'.
+			var isDirectBinding = ins.Previous;
+			var inlinedThis = isDirectBinding?.Previous;
+			var objArgument = inlinedThis?.Previous;
+			if (isDirectBinding?.OpCode.Code != Code.Ldc_I4_1 || inlinedThis?.OpCode.Code != Code.Nop || objArgument is null || objArgument.OpCode.Code != Code.Ldarg_0)
+				return false;
+
+			// Find the first and the last instruction that creates the struct, and the variable for the struct.
+			Instruction? first;
+			Instruction? last;
+			VariableDefinition? variable;
+			if (ins.OpCode.Code == Code.Newobj) {
+				first = objArgument;
+				last = ins.Next;
+				variable = last?.OpCode.Code switch {
+					Code.Stloc_0 => caller.Body.Variables [0],
+					Code.Stloc_1 => caller.Body.Variables [1],
+					Code.Stloc_2 => caller.Body.Variables [2],
+					Code.Stloc_3 => caller.Body.Variables [3],
+					Code.Stloc or Code.Stloc_S => (VariableDefinition) last.Operand,
+					_ => null,
+				};
+			} else {
+				first = objArgument.Previous;
+				last = ins;
+				variable = first is not null && IsLoadLocalAddress (first) ? (VariableDefinition) first.Operand : null;
+			}
+			if (first is null || last is null || variable is null)
+				return false;
+
+			// The struct won't be initialized anymore, so it can't be used anywhere else.
+			if (caller.Body.Instructions.Count (v => IsVariableReference (v, variable)) != 2)
+				return false;
+
+			// Find where the address of the struct is loaded ('ldloca V; conv.u'). Only allow argument and local loads in between:
+			// the handle of the object is read when the struct is created, so nothing may change it before the handle is read again.
+			var use = last.Next;
+			while (use is not null && !IsLoadLocalAddress (use, variable)) {
+				if (use.OpCode.Code is not (Code.Nop or Code.Ldarg_0 or Code.Ldarg_1 or Code.Ldarg_2 or Code.Ldarg_3 or Code.Ldarg_S or Code.Ldarg or Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc_S or Code.Ldloc))
+					return false;
+				use = use.Next;
+			}
+			var convU = use?.Next;
+			if (use is null || convU?.OpCode.Code != Code.Conv_U)
+				return false;
+
+			// Find the call to objc_msgSendSuper, and check that the address of the struct is only used as its first
+			// argument: the instructions in between must only push the other arguments.
+			MethodDefinition? superMethod = null;
+			var stackDepth = 0; // the number of values on the stack on top of the address of the struct
+			var msgSend = convU.Next;
+			for (; msgSend is not null; msgSend = msgSend.Next) {
+				superMethod = GetObjCMsgSendSuperPInvoke (msgSend);
+				if (superMethod is not null)
+					break;
+				if (msgSend.OpCode.FlowControl is not (FlowControl.Next or FlowControl.Call) || !TryGetStackChange (msgSend, out var popped, out var pushed) || popped > stackDepth)
+					return false;
+				stackDepth += pushed - popped;
+			}
+			if (msgSend is null || superMethod is null || stackDepth != superMethod.Parameters.Count - 1)
+				return false;
+
+			// Don't change anything if there are branches into the middle of the code that's changed (see the comment above).
+			var changedInstructions = new HashSet<Instruction> ();
+			for (var i = first.Next; i is not null && i != msgSend.Next; i = i.Next)
+				changedInstructions.Add (i);
+			if (caller.Body.Instructions.Any (v => v.Operand is Instruction target ? changedInstructions.Contains (target) : v.Operand is Instruction [] targets && targets.Any (changedInstructions.Contains)))
+				return false;
+
+			// Find the corresponding P/Invoke to objc_msgSend.
+			if (!data.DirectMessageSendDefinitions.TryGetValue (superMethod, out var directMethod)) {
+				var directName = superMethod.Name.Replace ("objc_msgSendSuper", "objc_msgSend");
+				var directEntryPoint = superMethod.PInvokeInfo.EntryPoint.Replace ("objc_msgSendSuper", "objc_msgSend");
+				directMethod = superMethod.DeclaringType.Methods.FirstOrDefault (v =>
+					v.Name == directName &&
+					v.IsPInvokeImpl &&
+					v.PInvokeInfo.EntryPoint == directEntryPoint &&
+					v.PInvokeInfo.Module.Name == superMethod.PInvokeInfo.Module.Name &&
+					(v.Attributes & MethodAttributes.MemberAccessMask) == (superMethod.Attributes & MethodAttributes.MemberAccessMask) &&
+					v.ReturnType.FullName == superMethod.ReturnType.FullName &&
+					v.Parameters.Count == superMethod.Parameters.Count &&
+					v.Parameters [0].ParameterType.Is ("System", "IntPtr") &&
+					v.Parameters.Skip (1).Select (p => p.ParameterType.FullName).SequenceEqual (superMethod.Parameters.Skip (1).Select (p => p.ParameterType.FullName)));
+				data.DirectMessageSendDefinitions [superMethod] = directMethod;
+			}
+			if (directMethod is null)
+				return false;
+
+			data.NSObjectGetHandleDefinition ??= ctor.Parameters [0].ParameterType.Resolve ()?.Methods.FirstOrDefault (v => v.Name == "get_Handle" && v.HasThis && !v.HasParameters);
+			data.NativeHandleToIntPtrDefinition ??= data.NSObjectGetHandleDefinition?.ReturnType.Resolve ()?.Methods.FirstOrDefault (v =>
+				v.Name == "op_Implicit" &&
+				v.ReturnType.Is ("System", "IntPtr") &&
+				v.Parameters.Count == 1 &&
+				v.Parameters [0].ParameterType.Is (Namespaces.ObjCRuntime, "NativeHandle"));
+			var getHandle = data.NSObjectGetHandleDefinition;
+			var toIntPtr = data.NativeHandleToIntPtrDefinition;
+			if (getHandle is null || toIntPtr is null)
+				return false;
+
+			for (var i = first; i is not null && i != last.Next; i = i.Next)
+				Nop (i);
+			use.OpCode = OpCodes.Ldarg_0;
+			use.Operand = null;
+			convU.OpCode = OpCodes.Call;
+			convU.Operand = caller.Module.ImportReference (getHandle);
+			caller.Body.GetILProcessor ().InsertAfter (convU, Instruction.Create (OpCodes.Call, caller.Module.ImportReference (toIntPtr)));
+			msgSend.Operand = caller.Module.ImportReference (directMethod);
+			return true;
 		}
 
 		static bool? IsDirectBindingConstant (OptimizeGeneratedCodeData data, TypeDefinition type)
@@ -1107,6 +1323,10 @@ namespace Xamarin.Linker {
 
 		public MethodDefinition? SetupBlockImplDefinition;
 		public MethodDefinition? BlockCtorDefinition;
+		public MethodDefinition? NSObjectGetHandleDefinition;
+		public MethodDefinition? NativeHandleToIntPtrDefinition;
+		// Maps each objc_msgSendSuper P/Invoke to the corresponding objc_msgSend P/Invoke (or null if there isn't one).
+		public Dictionary<MethodDefinition, MethodDefinition?> DirectMessageSendDefinitions = new ();
 
 		public Application App => LinkContext.App;
 	}

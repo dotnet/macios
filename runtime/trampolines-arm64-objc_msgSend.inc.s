@@ -96,6 +96,17 @@ L_end:
 	ldp  q4, q5, [x22, #0xa0]
 	ldp  q6, q7, [x22, #0xc0]
 
+#if defined (UNIFIED_SUPER_CALL)
+	; Bindings set objc_super->super_class to NULL to request a normal (non-super)
+	; message send, see ObjCSuper (NSObject, bool). In that case call objc_msgSend
+	; with the receiver instead.
+	ldr	x17, [x0, #8]
+	cbnz	x17, Lsupercall
+	ldr	x0, [x0]
+	bl	_objc_msgSend
+	b	Lafterinvoke
+Lsupercall:
+#endif
 	bl	OBJCMSGCALL
 
 Lafterinvoke:

@@ -1155,7 +1155,7 @@ namespace BI1066Errors
 }");
 			bgen.AssertExecuteError ("build");
 			bgen.AssertError (1066, "Unsupported return type 'ObjCRuntime.Selector[]' in BI1066Errors.C.TestSelectorArrayReturnValue.");
-			bgen.AssertErrorCount (2); // We show the same error twice.
+			bgen.AssertErrorCount (1);
 		}
 
 		[Test]

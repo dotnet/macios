@@ -94,8 +94,10 @@
 		</ItemGroup>
 
 		<PropertyGroup>
-			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-input.hash</_R2RInputHashFile>
+			<!-- Older versions wrote r2r-input.hash before compiling, so we use a new file name to not trust those files. -->
+			<_R2RInputHashFile>$(IntermediateOutputPath)r2r-compiled-input.hash</_R2RInputHashFile>
 			<_R2RInputHashesCacheFile>$(IntermediateOutputPath)r2r-input-hashes.json</_R2RInputHashesCacheFile>
+			<_R2RPgoHashesCacheFile>$(IntermediateOutputPath)r2r-pgo-hashes.json</_R2RPgoHashesCacheFile>
 		</PropertyGroup>
 		<ReadLinesFromFile File="$(_R2RInputHashFile)" Condition="Exists('$(_R2RInputHashFile)')">
 			<Output TaskParameter="Lines" ItemName="_PreviousR2RInputHash" />
@@ -112,16 +114,29 @@
 
 		<PropertyGroup>
 			<_PreviousR2RInputHashValue>@(_PreviousR2RInputHash)</_PreviousR2RInputHashValue>
-			<_R2RInputHashChanged Condition="'$(_R2RInputHash)' != '$(_PreviousR2RInputHashValue)'">true</_R2RInputHashChanged>
+			<!-- The saved value is the input hash and the PGO files hash, separated by '|'. -->
+			<_R2RInputHashChanged Condition="!$(_PreviousR2RInputHashValue.StartsWith('$(_R2RInputHash)|'))">true</_R2RInputHashChanged>
 			<_R2RInputHashChanged Condition="'$(_R2RInputHashChanged)' == ''">false</_R2RInputHashChanged>
 		</PropertyGroup>
 
-		<WriteLinesToFile Lines="$(_R2RInputHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<!--
+			Delete the saved hash so that _CreateR2RImages runs.
+			_SaveR2RInputHash writes it again only after a successful compilation.
+			If the build is cancelled or fails, the hash stays missing and the next build recompiles.
+		-->
+		<Delete Files="$(_R2RInputHashFile)" Condition="'$(_R2RInputHashChanged)' == 'true'" />
 
 		<ItemGroup>
 			<FileWrites Include="$(_R2RInputHashFile)" />
 			<FileWrites Include="$(_R2RInputHashesCacheFile)" />
+			<FileWrites Include="$(_R2RPgoHashesCacheFile)" />
 		</ItemGroup>
+	</Target>
+
+	<Target Name="_SaveR2RInputHash"
+			AfterTargets="_CreateR2RImages"
+			Condition="'$(_R2RInputHash)' != '' And '@(_ReadyToRunCompilationFailures->Count())' == '0'">
+		<WriteLinesToFile Lines="$(_R2RInputHash)|$(_R2RPgoHash)" File="$(_R2RInputHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
 	</Target>
 
 	<Target Name="_AddExcludedAssembliesAsR2RCompositeReferences"
@@ -134,21 +149,50 @@
 		</ItemGroup>
 	</Target>
 
-	<!-- The .NET 11 SDK cannot accept additional ReadyToRun compiler inputs. Remove stale images to force recompilation. -->
-	<Target Name="_InvalidateR2ROutputs"
-			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'true'"
-			AfterTargets="_PrepareForReadyToRunCompilation"
-			BeforeTargets="_CreateR2RImages">
-		<Delete Files="@(_ReadyToRunCompileList->'%(OutputR2RImage)')" />
-	</Target>
-
 	<!-- Touch R2R outputs when only user assemblies changed, so that R2R compilation is skipped. -->
 	<Target Name="_TouchR2ROutputs"
-			Condition="'$(FilterReadyToRunAssemblies)' == 'true' And '$(_R2RInputHashChanged)' == 'false'"
+			Condition="'$(_R2RInputHash)' != ''"
 			AfterTargets="_PrepareForReadyToRunCompilation"
 			BeforeTargets="_CreateR2RImages">
-		<Touch Files="%(_ReadyToRunCompileList.OutputR2RImage)"
-			Condition="Exists('%(_ReadyToRunCompileList.OutputR2RImage)')" />
+		<!--
+			Don't touch the outputs if they may be out of date. Instead, delete the saved hash and the outputs so they're
+			compiled again (the .NET 11 SDK cannot accept additional ReadyToRun compiler inputs, so deleting the outputs
+			is the only way to make _CreateR2RImages run).
+			That's the case when:
+			* The non-user assemblies or composite roots changed (_SelectR2RAssemblies already deleted the saved hash).
+			* A PGO file changed or is missing. The .NET SDK computes the final list of PGO files (including the ones from
+			  the runtime pack) in _PrepareForReadyToRunCompilation, and a PGO file may be generated after
+			  _SelectR2RAssemblies, so they're hashed here.
+			* An output is missing. This build will write it, and if the build is cancelled, it may leave a partial file.
+			* The last compilation didn't finish (the saved hash is missing).
+		-->
+		<!-- These are the outputs of _CreateR2RImages. -->
+		<ItemGroup>
+			<_R2RExpectedOutputs Include="%(_ReadyToRunCompileList.OutputR2RImage);%(_ReadyToRunCompileList.OutputPDBImage)" />
+			<_R2RMissingOutputs Include="@(_R2RExpectedOutputs)" Exclude="@(_R2RExpectedOutputs->Exists())" />
+			<_R2RExistingPgoFiles Include="@(_ReadyToRunPgoFiles->Exists())" />
+		</ItemGroup>
+		<GetCachedFileHash Files="@(_R2RExistingPgoFiles)" CacheFile="$(_R2RPgoHashesCacheFile)">
+			<Output TaskParameter="Items" ItemName="_R2RPgoFilesWithHash" />
+		</GetCachedFileHash>
+		<Hash ItemsToHash="@(_R2RPgoFilesWithHash->'%(FileHash)')" IgnoreCase="false">
+			<Output TaskParameter="HashResult" PropertyName="_R2RPgoHash" />
+		</Hash>
+		<PropertyGroup>
+			<_R2ROutputsOutdated Condition="'$(_R2RInputHashChanged)' == 'true'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'@(_R2RMissingOutputs->Count())' != '0'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'@(_ReadyToRunPgoFiles->Count())' != '@(_R2RExistingPgoFiles->Count())'">true</_R2ROutputsOutdated>
+			<_R2ROutputsOutdated Condition="'$(_PreviousR2RInputHashValue)' != '$(_R2RInputHash)|$(_R2RPgoHash)'">true</_R2ROutputsOutdated>
+		</PropertyGroup>
+		<Delete Files="$(_R2RInputHashFile);@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' == 'true'" />
+		<Touch Files="@(_R2RExpectedOutputs)" Condition="'$(_R2ROutputsOutdated)' != 'true'" />
+	</Target>
+
+	<!-- A build without assembly filtering writes to the same outputs, so the saved hash doesn't describe them anymore. -->
+	<Target Name="_DeleteR2RInputHash"
+			Condition="'$(_R2RInputHash)' == ''"
+			BeforeTargets="_CreateR2RImages">
+		<Delete Files="$(IntermediateOutputPath)r2r-compiled-input.hash" />
 	</Target>
 
 	<Target Name="_DedupUnrootedReadyToRunPublish"

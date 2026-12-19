@@ -648,12 +648,12 @@
       </Item>
       <Item ItemId=";MT0015" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]]></Val>
+          <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[无效的 ABI: {0}。受支持的 ABI 为: i386、x86_64、armv7、armv7+llvm、armv7+llvm+thumb2、armv7s、armv7s+llvm、armv7s+llvm+thumb2、armv7k、armv7k+llvm、arm64、arm64+llvm、arm64_32 和 arm64_32+llvm。]]></Val>
+            <Val><![CDATA[无效的 ABI: {0}。支持的 ABI 为 x86_64 和 arm64。]]></Val>
           </Tgt>
           <Prev Cat="Text">
-            <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]D;]A;		]]></Val>
+            <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]]></Val>
           </Prev>
         </Str>
         <Disp Icon="Str" />
@@ -4260,6 +4260,15 @@
           <Val><![CDATA[Bitcode is enabled, but bitcode is not supported in Xcode 14+ and has been disabled. Please disable bitcode by removing the 'MtouchEnableBitcode' property from the project file.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[已启用 Bitcode，但 Xcode 14+ 中不支持 Bitcode，并且已将其禁用。请通过从项目文件中删除 “MtouchEnableBitcode” 属性来禁用 Bitcode。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";MX0187" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid {0} value '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[无效 {0} 值“{1}”。]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

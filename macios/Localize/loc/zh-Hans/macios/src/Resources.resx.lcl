@@ -1165,6 +1165,33 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1130" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}' 上的 [NSFastEnumeration]5D; 属性指定了无效的元素类型 '{1}'。使用本机对象类型、协议类型或泛型类型参数的名称。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1131" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' can't be used on a static binding or a category.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[不能在静态绑定或类别上使用“{0}”的 [NSFastEnumeration]5D; 属性。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1136" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The nullable binding '{0}' uses the non-nullable [BindAs]5D; type '{1}'. Use a nullable type in [BindAs]5D; to preserve null values.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[可为 null 的绑定“{0}”使用了不可为 null 的 [BindAs]5D; 类型“{1}”。请在 [BindAs]5D; 中使用可为 null 的类型，以保留 null 值。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";default" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new]]></Val>

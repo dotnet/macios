@@ -154,7 +154,11 @@ namespace AppKit {
 
 	/// <summary>Specifies the level of interpolation quality used when an image is scaled or transformed.</summary>
 	[NoMacCatalyst]
+#if XAMCORE_5_0
 	[Native]
+#else
+	[Native (ConvertToNative = "NSImageInterpolationExtensions.ToNative", ConvertToManaged = "NSImageInterpolationExtensions.ToManaged")]
+#endif
 	public enum NSImageInterpolation : ulong {
 		/// <summary>Uses the interpolation quality most appropriate for the current context.</summary>
 		Default,
@@ -163,9 +167,17 @@ namespace AppKit {
 		/// <summary>Uses a fast, low-quality interpolation algorithm.</summary>
 		Low,
 		/// <summary>Uses an interpolation algorithm that balances speed and quality.</summary>
+#if XAMCORE_5_0
+		Medium = 4,
+#else
 		Medium,
+#endif
 		/// <summary>Uses the slowest, highest-quality interpolation algorithm available.</summary>
+#if XAMCORE_5_0
+		High = 3,
+#else
 		High,
+#endif
 	}
 
 	/// <summary>Specifies a Porter-Duff compositing operator, or a Core Image-style blend mode, used to combine a source image with a destination image.</summary>
@@ -302,7 +314,6 @@ namespace AppKit {
 	}
 
 	/// <summary>Specifies one of the four edges of a rectangle.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSRectEdge : ulong {
 		/// <summary>The minimum edge on the x-axis (the left edge).</summary>
@@ -616,12 +627,24 @@ namespace AppKit {
 
 	/// <summary>Specifies how an image is resized to fill its destination.</summary>
 	[NoMacCatalyst]
+#if XAMCORE_5_0
+	[Native]
+#else
 	[Native (ConvertToNative = "NSImageResizingModeExtensions.ToNative", ConvertToManaged = "NSImageResizingModeExtensions.ToManaged")]
+#endif
 	public enum NSImageResizingMode : long {
 		/// <summary>Stretches the image to fill the destination.</summary>
+#if XAMCORE_5_0
+		Stretch = 1,
+#else
 		Stretch,
+#endif
 		/// <summary>Tiles the image to fill the destination.</summary>
+#if XAMCORE_5_0
+		Tile = 0,
+#else
 		Tile,
+#endif
 	}
 
 	#endregion
@@ -2144,14 +2167,26 @@ namespace AppKit {
 
 	/// <summary>Specifies the horizontal alignment of text within its container.</summary>
 	[NoMacCatalyst]
+#if XAMCORE_5_0
+	[Native]
+#else
 	[Native (ConvertToNative = "NSTextAlignmentExtensions.ToNative", ConvertToManaged = "NSTextAlignmentExtensions.ToManaged")]
+#endif
 	public enum NSTextAlignment : ulong {
 		/// <summary>Aligns text to the left edge of its container.</summary>
 		Left = 0,
 		/// <summary>Aligns text to the right edge of its container.</summary>
+#if XAMCORE_5_0
+		Right = 2,
+#else
 		Right = 1,
+#endif
 		/// <summary>Centers text within its container.</summary>
+#if XAMCORE_5_0
+		Center = 1,
+#else
 		Center = 2,
+#endif
 		/// <summary>Justifies text so that both edges align with the container, except for the last line.</summary>
 		Justified = 3,
 		/// <summary>Aligns text according to the natural writing direction of its script (left for left-to-right languages, right for right-to-left languages).</summary>
@@ -2726,7 +2761,6 @@ namespace AppKit {
 	}
 
 	/// <summary>Specifies how a toolbar displays its items.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarDisplayMode : ulong {
 		/// <summary>Uses the toolbar's default display mode.</summary>
@@ -2740,7 +2774,6 @@ namespace AppKit {
 	}
 
 	/// <summary>Specifies the size of toolbar items.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarSizeMode : ulong {
 		/// <summary>Uses the toolbar's default item size.</summary>
@@ -2812,8 +2845,14 @@ namespace AppKit {
 	[NativeName ("NSTableColumnResizingOptions")]
 	[Native]
 	public enum NSTableColumnResizing : long {
+#if !XAMCORE_5_0
 		/// <summary>Represents -1, which sets all table column resizing option bits.</summary>
+		[Obsolete ("Use 'NoResizing' instead to disallow resizing.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		None = -1,
+#endif
+		/// <summary>Disallows any kind of table column resizing.</summary>
+		NoResizing = 0,
 		/// <summary>Allows the table view to resize the column automatically.</summary>
 		Autoresizing = (1 << 0),
 		/// <summary>Allows the user to resize the column.</summary>
@@ -2979,16 +3018,28 @@ namespace AppKit {
 
 	/// <summary>Specifies the position of tick marks relative to a slider.</summary>
 	[NoMacCatalyst]
+#if XAMCORE_5_0
 	[Native]
+#else
+	[Native (ConvertToNative = "NSTickMarkPositionExtensions.ToNative", ConvertToManaged = "NSTickMarkPositionExtensions.ToManaged")]
+#endif
 	public enum NSTickMarkPosition : ulong {
 		/// <summary>Places tick marks below a horizontal slider.</summary>
 		Below,
 		/// <summary>Places tick marks above a horizontal slider.</summary>
 		Above,
 		/// <summary>Places tick marks to the left of a vertical slider.</summary>
+#if XAMCORE_5_0
+		Left = Above,
+#else
 		Left,
+#endif
 		/// <summary>Places tick marks to the right of a vertical slider.</summary>
+#if XAMCORE_5_0
+		Right = Below,
+#else
 		Right,
+#endif
 		/// <summary>Places tick marks at the leading edge of a vertical slider, honoring the current layout direction. Equivalent to <see cref="F:AppKit.NSTickMarkPosition.Left" />.</summary>
 		Leading = Left,
 		/// <summary>Places tick marks at the trailing edge of a vertical slider, honoring the current layout direction. Equivalent to <see cref="F:AppKit.NSTickMarkPosition.Right" />.</summary>
@@ -3150,7 +3201,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -3168,7 +3218,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -3190,7 +3239,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -3224,7 +3272,6 @@ namespace AppKit {
 	}
 
 	/// <summary>Specifies the category of an element in a collection view layout.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSCollectionElementCategory : long {
 		/// <summary>A collection view item.</summary>
@@ -3254,7 +3301,6 @@ namespace AppKit {
 	}
 
 	/// <summary>Specifies the scrolling direction of a collection view layout.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSCollectionViewScrollDirection : long {
 		/// <summary>The collection view scrolls vertically.</summary>
@@ -3591,7 +3637,6 @@ namespace AppKit {
 
 	// FileType 4cc values to use with NSFileTypeForHFSTypeCode.
 	/// <summary>Specifies a legacy four-character HFS file type code identifying one of the classic Mac OS Finder icons, for use with <see cref="M:AppKit.NSWorkspace.IconForFileType(AppKit.HfsTypeCode)" />.</summary>
-	[MacCatalyst (15, 0)]
 	public enum HfsTypeCode : uint {
 		/* Generic Finder icons */
 		/// <summary>The four-character code (FourCC) 'CLIP', identifying the clipboard icon.</summary>

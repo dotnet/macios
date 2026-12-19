@@ -4,7 +4,7 @@ include $(TOP)/Make.config
 
 
 build:
-	$(DOTNET) build UnitTests.csproj
+	$(Q_BUILD) $(DOTNET) build UnitTests.csproj /bl:$@.binlog $(DOTNET_BUILD_VERBOSITY)
 
 publish:
 	$(DOTNET) publish UnitTests.csproj

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Não use o construtor de UIButton que recorre a uma fábrica ao criar subclasses</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) não pode inicializar uma subclasse de UIButton porque encapsula um objeto retornado por uma fábrica nativa. Ao criar subclasses, use um construtor da classe base que tenha suporte.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) chama o método de fábrica nativo buttonWithType: de UIButton em vez de inicializar uma instância nativa da subclasse gerenciada. Ao criar subclasses, use o construtor padrão ou outro inicializador com suporte. A construção direta com new UIButton(type) é válida.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Declare um construtor NativeHandle nas subclasses de NSCell</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>A subclasse de NSCell '{0}' não tem um construtor que aceite um único argumento ObjCRuntime.NativeHandle. Adicione esse construtor para que as células nativas copiadas possam ser encapsuladas em instâncias gerenciadas.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>A cópia nativa de NSCell pode criar uma instância sem chamar um construtor gerenciado. Cada subclasse gerenciada concreta precisa de seu próprio construtor NativeHandle; construtores não são herdados.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implemente a cópia gerenciada em subclasses de NSCell</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>A subclasse de NSCell '{0}' não implementa Copy (NSZone). Substitua esse método para copiar o estado gerenciado quando a célula nativa for copiada.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>A cópia nativa de NSCell não copia os campos gerenciados. Implemente ou herde uma implementação gerenciada de copyWithZone: que copie o estado gerenciado necessário.</value>
+  </data>
+</root>

@@ -52,3 +52,8 @@ stages:
         make -j$(nproc) SERIALIZE_CSC=1
       displayName: 'Build on Linux'
       workingDirectory: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)
+
+    - template: ../common/publish-binlogs.yml
+      parameters:
+        sourceDirectory: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)
+        artifact: linux-build-binlogs

@@ -4288,9 +4288,6 @@ namespace Registrar {
 
 			SpecializePrepareReturnValue (sb, method, descriptiveMethodName, rettype, exceptions);
 
-			body.WriteLine ("MONO_THREAD_ATTACH;");
-			body.WriteLine ();
-
 			// Write out everything
 			if (merge_bodies) {
 				body_setup.WriteLine ("MonoMethod *managed_method = *managed_method_ptr;");
@@ -4375,8 +4372,6 @@ namespace Registrar {
 			body.StringBuilder.AppendLine ("exception_handling:");
 
 			body.AppendLine (cleanup);
-
-			body.WriteLine ("MONO_THREAD_DETACH;");
 
 			body.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE)");
 			body.Indent ().WriteLine ("xamarin_process_managed_exception_gchandle (exception_gchandle);").Unindent ();

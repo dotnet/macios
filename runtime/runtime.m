@@ -1511,16 +1511,12 @@ xamarin_switch_gchandle (id self, bool to_weak)
 	if (to_weak) {
 		free_strong_gchandle (self);
 	} else {
-		MONO_THREAD_ATTACH;
-
 		managed_object = xamarin_gchandle_get_target (old_gchandle);
 		if (managed_object) {
 			if (create_strong_gchandle (self, managed_object)) {
 				xamarin_set_nsobject_flags (managed_object, NSObjectFlagsHasManagedRef);
 			}
 		}
-
-		MONO_THREAD_DETACH;
 		xamarin_mono_object_release (&managed_object);
 
 #if defined(DEBUG_REF_COUNTING)
@@ -2057,8 +2053,6 @@ xamarin_process_managed_exception (MonoObject *exception)
 			NSString *reason;
 			NSDictionary *userInfo;
 			char *fullname;
-			MONO_THREAD_ATTACH;
-			
 			fullname = xamarin_get_object_type_fullname (handle, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the typename for an exception (this exception will be ignored):");
@@ -2081,9 +2075,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			}
 
 			userInfo = [NSDictionary dictionaryWithObject: [XamarinGCHandle createWithHandle: handle] forKey: @"XamarinManagedExceptionHandle"];
-			
-			MONO_THREAD_DETACH;
-			
+
 			ns_exc = [[NSException alloc] initWithName: name reason: reason userInfo: userInfo];
 		}
 

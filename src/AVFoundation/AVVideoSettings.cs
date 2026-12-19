@@ -33,19 +33,16 @@ using CoreVideo;
 namespace AVFoundation {
 
 	// Convenience enum for native strings - AVVideoSettings.h
-	/// <summary>An enumeration that specifies whether the video code is H264 or JPEG</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies a video codec for compressed output.</summary>
 	public enum AVVideoCodec : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Encodes video using H.264.</summary>
 		H264 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Encodes video frames as JPEG images.</summary>
 		JPEG = 2,
 	}
 
 	// Convenience enum for native strings - AVVideoSettings.h
 	/// <summary>Specifies how video should be scaled to fit a given area.</summary>
-	///     <remarks>
-	///     </remarks>
 	public enum AVVideoScalingMode : int {
 		/// <summary>Crop to remove edge processing region. Preserves aspect ratio of cropped source by reducing specified width or height if necessary. This mode does not scale a small source up to larger dimensions.</summary>
 		Fit,
@@ -58,9 +55,7 @@ namespace AVFoundation {
 	}
 
 	// Convenience enum for native strings - AVVideoSettings.h
-	/// <summary>Video profile levels.</summary>
-	///     <remarks>
-	///     </remarks>
+	/// <summary>Specifies an H.264 encoding profile and level.</summary>
 	public enum AVVideoProfileLevelH264 : int {
 		/// <summary>Specifies a baseline level 3.0 profile.</summary>
 		Baseline30 = 1,
@@ -80,11 +75,11 @@ namespace AVFoundation {
 		High40,
 		/// <summary>Specifies a high level 4.1 profile.</summary>
 		High41,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Baseline profile and lets the encoder choose the level.</summary>
 		BaselineAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Main profile and lets the encoder choose the level.</summary>
 		MainAutoLevel,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the High profile and lets the encoder choose the level.</summary>
 		HighAutoLevel,
 	}
 
@@ -170,11 +165,10 @@ namespace AVFoundation {
 #if !MONOMAC
 	// Convenience enum for native strings - AVVideoSettings.h
 	/// <summary>An enumeration whose values specify values for <see cref="AVFoundation.AVVideoSettingsCompressed.EntropyEncoding" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVVideoH264EntropyMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses context-adaptive variable-length coding (CAVLC).</summary>
 		AdaptiveVariableLength,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses context-adaptive binary arithmetic coding (CABAC).</summary>
 		AdaptiveBinaryArithmetic,
 	}
 #endif

@@ -3,6 +3,11 @@ namespace Extrospection {
 		Dictionary<(string Name, bool IsCategory), VersionTuple> ObjCDeprecatedItems = new Dictionary<(string Name, bool IsCategory), VersionTuple> ();
 		Dictionary<string, VersionTuple> ObjCDeprecatedSelectors = new Dictionary<string, VersionTuple> ();
 		Dictionary<string, VersionTuple> PlainCDeprecatedFunctions = new Dictionary<string, VersionTuple> ();
+		static readonly IEqualityComparer<(string Framework, string Name)> EnumNamesComparer = EqualityComparer<(string Framework, string Name)>.Create (
+			(x, y) => StringComparer.OrdinalIgnoreCase.Equals (x.Framework, y.Framework) && StringComparer.OrdinalIgnoreCase.Equals (x.Name, y.Name),
+			x => HashCode.Combine (StringComparer.OrdinalIgnoreCase.GetHashCode (x.Framework), StringComparer.OrdinalIgnoreCase.GetHashCode (x.Name)));
+		Dictionary<(string Framework, string Name), VersionTuple?> DeprecatedEnums = new Dictionary<(string Framework, string Name), VersionTuple?> (EnumNamesComparer);
+		HashSet<(string Framework, string Name)> UnavailableEnums = new HashSet<(string Framework, string Name)> (EnumNamesComparer);
 
 		List<TypeDefinition> ManagedTypes = new List<TypeDefinition> ();
 		Dictionary<string, MethodDefinition> dllimports = new Dictionary<string, MethodDefinition> ();
@@ -41,6 +46,15 @@ namespace Extrospection {
 
 			foreach (var cEntry in PlainCDeprecatedFunctions)
 				ProcessCFunction (cEntry.Key, cEntry.Value);
+
+			foreach (var type in ManagedTypes) {
+				if (!type.IsEnum || !type.IsPublic)
+					continue;
+				var framework = Helpers.GetFramework (type);
+				var name = type.GetName () ?? type.Name;
+				if (!UnavailableEnums.Contains ((framework, name)) && DeprecatedEnums.TryGetValue ((framework, name), out var version))
+					ProcessItem (type, name, version, framework);
+			}
 		}
 
 		void ProcessObjcEntry (string objcClassName, bool isCategory, VersionTuple objcVersion)
@@ -93,10 +107,10 @@ namespace Extrospection {
 			}
 		}
 
-		public void ProcessItem (ICustomAttributeProvider item, string? itemName, VersionTuple objcVersion, string framework)
+		public void ProcessItem (ICustomAttributeProvider item, string? itemName, VersionTuple? objcVersion, string framework)
 		{
 			// Our bindings do not need have [Deprecated] for ancient versions we don't support anymore
-			if (VersionHelpers.VersionTooOldToCare (objcVersion))
+			if (objcVersion.HasValue && VersionHelpers.VersionTooOldToCare (objcVersion.Value))
 				return;
 
 			// In some cases we've used [Advice] when entire types are deprecated
@@ -106,7 +120,7 @@ namespace Extrospection {
 
 			// Don't version check us when Apple does __attribute__((availability(macos, introduced=10.0, deprecated=100000)));
 			// #define __API_TO_BE_DEPRECATED 100000
-			if (objcVersion.Major == 100000)
+			if (objcVersion.HasValue && objcVersion.Value.Major == 100000)
 				return;
 
 			if (!AttributeHelpers.HasAnyDeprecationForCurrentPlatform (item)) {
@@ -114,16 +128,19 @@ namespace Extrospection {
 				return;
 			}
 
+			if (!objcVersion.HasValue)
+				return;
+
 			// Some APIs have both a [Deprecated] and [Obsoleted]. Bias towards [Obsoleted].
 			bool foundObsoleted = AttributeHelpers.FindObsolete (item, out var managedVersion);
 			if (foundObsoleted) {
-				if (managedVersion is not null && !ManagedBeforeOrEqualToObjcVersion (objcVersion, managedVersion))
+				if (managedVersion is not null && !ManagedBeforeOrEqualToObjcVersion (objcVersion.Value, managedVersion))
 					Log.On (framework).Add ($"!deprecated-attribute-wrong! {itemName} has {managedVersion} not {objcVersion} on [Obsoleted] attribute");
 				return;
 			}
 
 			bool foundDeprecated = AttributeHelpers.FindDeprecated (item, out managedVersion);
-			if (foundDeprecated && managedVersion is not null && !ManagedBeforeOrEqualToObjcVersion (objcVersion, managedVersion))
+			if (foundDeprecated && managedVersion is not null && !ManagedBeforeOrEqualToObjcVersion (objcVersion.Value, managedVersion))
 				Log.On (framework).Add ($"!deprecated-attribute-wrong! {itemName} has {managedVersion} not {objcVersion} on [Deprecated] attribute");
 		}
 
@@ -140,6 +157,56 @@ namespace Extrospection {
 
 		public override void VisitObjCCategoryDecl (ObjCCategoryDecl decl) => VisitItem (decl);
 		public override void VisitObjCInterfaceDecl (ObjCInterfaceDecl decl) => VisitItem (decl);
+
+		public override void VisitEnumDecl (EnumDecl decl)
+		{
+			VisitEnum (decl, decl);
+		}
+
+		public override void VisitTypedefDecl (TypedefDecl decl)
+		{
+			var enumType = decl.UnderlyingType.UnqualifiedDesugaredType as EnumType;
+			if (!decl.IsAvailable () || (enumType is not null && !enumType.Decl.IsAvailable ())) {
+				var framework = Helpers.GetFramework (decl);
+				if (framework is not null)
+					UnavailableEnums.Add ((framework, decl.Name));
+				return;
+			}
+
+			VisitEnum (decl, decl);
+			if (enumType is not null)
+				VisitEnum (enumType.Decl, decl);
+		}
+
+		void VisitEnum (NamedDecl decl, NamedDecl namedDecl)
+		{
+			var name = namedDecl.Name;
+			if (string.IsNullOrEmpty (name) || !decl.IsAvailable () || !decl.IsDeprecated ())
+				return;
+
+			var framework = Helpers.GetFramework (namedDecl);
+			if (framework is null)
+				return;
+
+			var key = (framework, name);
+			if (decl.Attrs.Any (attr => attr.Kind == CX_AttrKind.CX_AttrKind_Deprecated)) {
+				DeprecatedEnums [key] = null;
+				return;
+			}
+
+			// Match IsDeprecated's platform selection, including iOS inheritance, without changing
+			// the platform selection used by the existing Objective-C and C function checks.
+			var platforms = new [] { Helpers.Platform.AsPlatformAttributeString (), "anyappleos" };
+			if (Helpers.Platform == Platforms.MacCatalyst || Helpers.Platform == Platforms.tvOS)
+				platforms = platforms.Concat (new [] { "ios" }).ToArray ();
+			foreach (var platform in platforms) {
+				if (!AttributeHelpers.FindObjcDeprecated (decl.Attrs, out var version, platform))
+					continue;
+				if (!DeprecatedEnums.TryGetValue (key, out var previous) || (previous.HasValue && VersionHelpers.Convert (version) < VersionHelpers.Convert (previous.Value)))
+					DeprecatedEnums [key] = version;
+				break;
+			}
+		}
 
 		void VisitItem (NamedDecl decl)
 		{

@@ -64,6 +64,45 @@ You can control many other aspects of the code generation by applying other
 attributes to the interface as well as configuring the [`[BaseType]`](#BaseTypeAttribute) 
 attribute.
 
+### Native fast enumeration
+
+Apply `[NSFastEnumeration]` to a binding for an Objective-C class or protocol
+that implements `NSFastEnumeration`. The generator adds `IEnumerable<NSObject>`
+and generic and non-generic enumerators, allowing `foreach` and LINQ without
+copying the native collection into a managed array.
+
+Specify an element type for a strongly typed collection:
+
+```csharp
+[BaseType (typeof (NSObject))]
+[NSFastEnumeration (typeof (NSString))]
+interface NativeStringCollection {
+}
+```
+
+For a generic binding, specify the generic element parameter's name instead:
+
+```csharp
+[BaseType (typeof (NSObject))]
+[NSFastEnumeration ("T")]
+interface NativeCollection<T> where T : NSObject {
+}
+```
+
+Element types must be native object types or bound protocol interfaces.
+Enumeration attributes on bound protocols also apply to classes implementing
+those protocols. Protocol interfaces provide default enumeration implementations.
+Do not apply this attribute to static bindings, categories, or collections that
+already provide their own enumerators, such as `NSArray` and `NSDictionary`.
+The native object must implement `NSFastEnumeration`; the attribute does not
+implement the native protocol on behalf of managed subclasses.
+
+The generated enumerators use `Foundation.NSFastEnumerator<T>`, which can also be
+used by manually implemented bindings. Dispose an enumerator when finished
+(`foreach` does this automatically). Changing a native collection while
+enumerating it throws `InvalidOperationException` when the collection reports
+the mutation through the native protocol.
+
 ### Generating events
 
 One feature of the Xamarin.iOS and Xamarin.Mac API design is that we map
@@ -1220,6 +1259,9 @@ takes no parameters, the return value will be a `Task`, if the
 callback takes a parameter, the result will be a
 `Task<T>`.
 
+If the native code calls the completion handler more than once, only the
+first call determines the task's result or exception.
+
 ```csharp
 [Export ("upload:complete:")]
 [Async]
@@ -1496,9 +1538,25 @@ Properties flagged with the Field attribute can be of the following types:
 * `CGSize`
 * `System.IntPtr`
 * Enums
+* Delegates (read-only properties for Objective-C block constants)
 
 Setters are not supported for [enums backed by NSString constants](#enum-attributes), 
 but they can be manually bound if needed.
+
+Block constants can be exposed using a named delegate or a `System.Action` /
+`System.Func` delegate. The generated getter loads the block pointer, wraps it
+using the binding generator's block marshaling code, and caches the delegate.
+Use `[NullAllowed]` if the block constant can be null.
+
+```csharp
+delegate UIColor ColorTransformer (UIColor color);
+
+[Static]
+interface ColorTransformers {
+    [Field ("MyColorTransformer", "__Internal")]
+    ColorTransformer Default { get; }
+}
+```
 
 Example:
 
@@ -2111,6 +2169,37 @@ foo.LoadFiles (new NSUrl (url1), new NSUrl (url2), new NSUrl (url3));
 
 This has the added advantage that it does not require users
 to create an array purely for passing elements.
+
+### ReadOnlySpan&lt;char&gt; parameters
+
+An `NSString` input parameter can also be bound as `ReadOnlySpan<char>`. This lets
+callers pass a slice of a managed string, an array, or stack-allocated characters
+without allocating an intermediate managed string:
+
+```csharp
+[Bind ("initWithString:attributes:")]
+NativeHandle Constructor (ReadOnlySpan<char> str, [NullAllowed] NSDictionary attributes);
+```
+
+The generator copies the characters into a temporary native string and releases
+that string in a `finally` block, including when a native exception is marshalled
+to managed code. An empty or default span creates an empty
+native string, not `nil`. The span's backing storage is not retained by native
+code. Existing `string` overloads can be kept alongside span overloads.
+
+Use `[Bind]` rather than `[Export]` for span overloads. These are managed-only
+wrappers: exporting them would attempt to register an unsupported native callback
+signature, and overloads with the same selector would conflict during registration.
+
+For example, `NSAttributedString` and `NSMutableAttributedString` accept slices:
+
+```csharp
+using var text = new NSAttributedString ("prefix-text-suffix".AsSpan (7, 4));
+```
+
+This support applies to managed-to-native input parameters representing
+`NSString`, not native `char *` parameters, `ref`/`out` parameters, native
+callbacks, or span return values.
 
 <a name="plainstring"></a>
 

@@ -513,4 +513,16 @@
   <data name="BI1129" xml:space="preserve">
 		<value>El selector "{0}" de "{1}" contiene caracteres no válidos.</value>
 	</data>
+  <data name="BI1130" xml:space="preserve">
+		<value>The [NSFastEnumeration] attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.</value>
+	</data>
+  <data name="BI1131" xml:space="preserve">
+		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
+	</data>
+  <data name="BI1136" xml:space="preserve">
+		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+	</data>
 </root>

@@ -1208,5 +1208,50 @@ namespace bgen {
                 return ResourceManager.GetString("BI1129", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; specifies an invalid element type &apos;{1}&apos;. Use a native object type, a protocol type, or the name of a generic type parameter..
+        /// </summary>
+        internal static string BI1130 {
+            get {
+                return ResourceManager.GetString("BI1130", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The [NSFastEnumeration] attribute on &apos;{0}&apos; can&apos;t be used on a static binding or a category..
+        /// </summary>
+        internal static string BI1131 {
+            get {
+                return ResourceManager.GetString("BI1131", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The member &apos;{0}.{1}&apos; has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads..
+        /// </summary>
+        internal static string BI1133 {
+            get {
+                return ResourceManager.GetString("BI1133", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The availability attributes on &apos;{0}&apos; are contradictory: it is both introduced and unavailable on &apos;{1}&apos;. Remove one of the conflicting attributes..
+        /// </summary>
+        internal static string BI1135 {
+            get {
+                return ResourceManager.GetString("BI1135", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The nullable binding &apos;{0}&apos; uses the non-nullable [BindAs] type &apos;{1}&apos;. Use a nullable type in [BindAs] to preserve null values..
+        /// </summary>
+        internal static string BI1136 {
+            get {
+                return ResourceManager.GetString("BI1136", resourceCulture);
+            }
+        }
     }
 }

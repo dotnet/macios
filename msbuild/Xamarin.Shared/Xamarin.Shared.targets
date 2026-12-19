@@ -240,6 +240,27 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</Target>
 
 	<!--
+		Creating a NuGet package from an app or app extension project isn't supported.
+
+		Run before NuGet's Build prerequisite, including inner builds when multi-targeting,
+		and in each target framework when packing without a build.
+
+		Ref: https://github.com/dotnet/macios/issues/27625
+	-->
+	<PropertyGroup>
+		<BuildDependsOn Condition="'$(_IsPacking)' == 'true'">_ValidateNotPackingApp;$(BuildDependsOn)</BuildDependsOn>
+		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+	<Target Name="_ValidateNotPackingApp" BeforeTargets="_IntermediatePack">
+		<!-- MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects. -->
+		<MacDevMessage
+			Condition="'$(IsPackable)' == 'true' And '$(_CanOutputAppBundle)' == 'true'"
+			Error="true"
+			ResourceName="E7207"
+			/>
+	</Target>
+
+	<!--
 		Add any binding resource packages to the nupkg
 
 		Ref: https://github.com/dotnet/sdk/issues/14042#issuecomment-716868311
@@ -1096,8 +1117,25 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_DetectSigningIdentity;
 			_ComputeTargetFrameworkMoniker;
 			_SetResourceMetadata;
+			_ValidateAssetCatalogPaths;
 		</_CoreCompileImageAssetsDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_ValidateAssetCatalogPaths"
+		DependsOnTargets="_ReadAppManifest">
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSAppIconAssets)' != '' And !Exists('$(_XSAppIconAssets)')"
+			FormatArguments="XSAppIconAssets;$(_XSAppIconAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSLaunchImageAssets)' != '' And !Exists('$(_XSLaunchImageAssets)')"
+			FormatArguments="XSLaunchImageAssets;$(_XSLaunchImageAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+	</Target>
 
 	<Target Name="_CoreCompileImageAssets"
 		Inputs="@(ImageAsset);$(_TemporaryAppManifest)"
@@ -1106,11 +1144,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ACTool
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset)' != ''"
-			ToolPath="$(ACToolPath)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset->Count())' != '0'"
+			AccentColor="$(AccentColor)"
 			AdditionalArguments="$(ACToolExtraArgs)"
 			AdditionalArgumentsPropertyName="ACToolExtraArgs"
-			AccentColor="$(AccentColor)"
 			AlternateAppIcons="@(AlternateAppIcon)"
 			AppIcon="$(AppIcon)"
 			BundleIdentifier="$(_BundleIdentifier)"
@@ -1120,18 +1157,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			EnableOnDemandResources="$(EnableOnDemandResources)"
 			ImageAssets="@(ImageAsset)"
 			IncludeAllAppIcons="$(IncludeAllAppIcons)"
+			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
+			IsWatchApp="$(IsWatchApp)"
 			MinimumOSVersion="$(_MinimumOSVersion)"
 			NSExtensionPointIdentifier="$(_NSExtensionPointIdentifier)"
 			OptimizePNGs="$(OptimizePNGs)"
 			OutputPath="$(DeviceSpecificOutputPath)"
-			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
-			IsWatchApp="$(IsWatchApp)"
+			ProcessedImageAssets="@(_ProcessedImageAssets)"
 			ProjectDir="$(MSBuildProjectDirectory)"
 			ResourcePrefix="$(_ResourcePrefix)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkPlatform="$(_SdkPlatform)"
 			SdkVersion="$(_SdkVersion)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			ToolPath="$(ACToolPath)"
 			UIDeviceFamily="$(_UIDeviceFamily)"
 			WKWatchKitApp="$(_WKWatchKitApp)"
 			XSAppIconAssets="$(_XSAppIconAssets)"
@@ -1156,7 +1195,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PostCompileImageAssets">
 		<!-- Write out the list of assets we've processed, so that an inner build in a multi-rid build can skip processing them -->
 		<!-- We need to do this even for incremental builds, when we don't need to run the ACTool task, so this is not in the _CoreCompileImageAssets target -->
-		<WriteItemsToFile Items="@(ImageAsset)" Condition="'$(_SaveProcessedItems)' == 'true'" ItemName="ImageAsset" File="$(_ProcessedImageAssetsPath)" Overwrite="true" IncludeMetadata="false" />
+		<WriteItemsToFile Condition="'$(_SaveProcessedItems)' == 'true'" File="$(_ProcessedImageAssetsPath)" IncludeMetadata="true" ItemName="ImageAsset" Items="@(ImageAsset)" Overwrite="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_ProcessedImageAssetsPath)" />
 		</ItemGroup>
@@ -3182,10 +3221,19 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_WatchAppPostProcessingItemPath Include="@(_ResolvedWatchAppReferences -> '%(Identity)\..\postprocessing.items')" Condition="Exists('%(Identity)\..\postprocessing.items')"/>
 			<_RuntimeIdentifierPostProcessingItemsFile Include="@(_RuntimeIdentifiersAsItems->'%(Identity)\postprocessing.items')" />
 		</ItemGroup>
+		<ItemGroup>
+			<!-- The inner builds of a multi-RID build return where they stored their post-processing items,
+			     so that we don't have to know how their output paths are computed. -->
+			<_AppPostProcessingItemsPathFromRuntimeIdentifiers Include="@(_AssemblyPublishDirectories->'%(PostProcessingItemsPath)')" Condition="'$(OutputType)' == 'Exe' And '%(_AssemblyPublishDirectories.PostProcessingItemsPath)' != '' And Exists('%(_AssemblyPublishDirectories.PostProcessingItemsPath)')" />
+		</ItemGroup>
+		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiers->Count())' != '0'">
+			<Output TaskParameter="Items" ItemName="_AppPostProcessingItemsFromRuntimeIdentifiers" />
+		</ReadItemsFromFile>
 		<CombinePath BasePath="%(_ResolvedAppExtensionReferences.Identity)\.." Paths="@(_RuntimeIdentifierPostProcessingItemsFile)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0'">
 			<Output TaskParameter="CombinedPaths" ItemName="_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers" />
 		</CombinePath>
 		<ItemGroup>
+			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionPostProcessingItemsPath)" />
 			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="Exists('%(Identity)')" />
 		</ItemGroup>
 	</Target>
@@ -3232,6 +3280,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<PropertyGroup>
 			<_AppContentsRelativePathForPostProcessing Condition="'$(_AppContentsRelativePath)' != ''">$(_AppContentsRelativePath)/</_AppContentsRelativePathForPostProcessing>
+			<_AppFrameworksRelativePathForPostProcessing>$([System.String]::Copy('$(_AppFrameworksRelativePath)').Replace('\', '/'))</_AppFrameworksRelativePathForPostProcessing>
 		</PropertyGroup>
 
 		<ItemGroup>
@@ -3281,6 +3330,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<dSYMSourcePath>$(_AppContainerDir)%(_PostProcessingItem.Identity).dSYM</dSYMSourcePath>
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
+			<!-- Inner multi-RID builds have the original framework items and their dSYM source paths.
+			     Reuse those entries in the outer build, where _FilteredFrameworkToPublish is empty. -->
+			<_MultiRidFrameworkPostProcessingItem Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Framework' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != '' And $([System.String]::Copy('%(_AppPostProcessingItemsFromRuntimeIdentifiers.Identity)').Replace('\', '/').StartsWith('$(_AppBundleName)$(AppBundleExtension)/$(_AppFrameworksRelativePathForPostProcessing)'))" />
 			<_PostProcessingItem Include="$([System.IO.Path]::GetFileName('$(AppBundleDir)'))/$(_NativeExecutableRelativePath)" Condition="'$(IsWatchApp)' != 'true'">
 				<SymbolFile>$(_SymbolsListFullPath)</SymbolFile>
 				<SymbolFileLocalPath>$(_MtouchSymbolsList)</SymbolFileLocalPath>
@@ -3288,7 +3341,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<IsXPCService>$(IsXpcService)</IsXPCService>
 				<IsAppExtension>$(IsAppExtension)</IsAppExtension>
 			</_PostProcessingItem>
+		</ItemGroup>
 
+		<RemoveDuplicates Inputs="@(_MultiRidFrameworkPostProcessingItem)">
+			<Output TaskParameter="Filtered" ItemName="_UniqueMultiRidFrameworkPostProcessingItem" />
+		</RemoveDuplicates>
+		<ItemGroup>
+			<_PostProcessingItem Include="@(_UniqueMultiRidFrameworkPostProcessingItem)" />
+		</ItemGroup>
+
+		<ItemGroup>
 			<!-- Compute a few default values that are applicable to all _PostProcessingItem -->
 			<_PostProcessingItem>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->

@@ -135,9 +135,6 @@
   <data name="E0053" xml:space="preserve">
         <value>已不再支援目標架構 ARMv6。請選取支援的架構。</value>
     </data>
-  <data name="W0054" xml:space="preserve">
-        <value>無法建立回應檔 '{0}': {1}</value>
-    </data>
   <data name="E0055" xml:space="preserve">
         <value>無法載入 Info.plist: {0}</value>
     </data>
@@ -252,8 +249,8 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>無法剖析 altool 輸出: {0}。
-            輸出: {1}</value>
+        <value>無法剖析 altool 輸出： {0}。
+            輸出： {1}</value>
     </data>
   <!-- E0096: not used anymore -->
   <data name="E0097" xml:space="preserve">
@@ -416,6 +413,10 @@
   <data name="E0145" xml:space="preserve">
         <value>沒有任何 {0} 簽署身分識別與指定的配置文件 '{1}' 相符。</value>
     </data>
+  <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
   <data name="E0146" xml:space="preserve">
         <value>套件組合識別碼 '{0}' 不符合所選取簽署識別 '{0}' 之任何已安裝的佈建設定檔。</value>
     </data>
@@ -495,7 +496,7 @@
         <value>  正在跳過架構組件: {0}</value>
     </data>
   <data name="M0169" xml:space="preserve">
-        <value>已將路徑從 「{0}」調整為 「{1}」
+        <value>已將路徑從 '{0}' 調整為 '{1}'
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
@@ -535,6 +536,9 @@
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
+  <data name="E0175a" xml:space="preserve">
+        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+    </data>
   <data name="W0176" xml:space="preserve">
         <value>衝突的 '{0}' 和 '{1}' 選項。將忽略 '{1}'。</value>
     </data>
@@ -569,9 +573,9 @@
         <value>無法剖析自訂連結器引數 '-{0}': {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>NativeResource 項目 '{0}' 不存在。</value>
+        <value>NativeReference 項目 '{0}' 不存在。</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1038,14 +1042,7 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
-        <comment>
-            {0}: a developer-supplied property value.
-            {1}: name of the property (do not translate)
-        </comment>
-    </data>
-  <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>無法剖析屬性 '{1}' 的值 '{0}'。回到預設值 (處理器數目 / 2)。</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1185,10 +1182,6 @@
   <data name="E7145" xml:space="preserve">
         <value>無法處理此平台上的原生參考 '{0}'，因為它是符號連結或包含符號連結。</value>
     </data>
-  <data name="W7145" xml:space="preserve">
-        <value>無法從 '{0}' 擷取資訊。檔案可能不是有效的 PE 檔案。</value>
-        <comment>{0}: path of the file that failed the VMID calculation</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
         <value>無法分析 '{0}' 中的檔案變更。找不到目錄。</value>
         <comment>{0}: path to use for file changes calculation</comment>
@@ -1221,9 +1214,6 @@
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
-    </data>
-  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
-        <value>'MtouchHttpClientHandler' 的值無效 ('{0}'，必須是 'NSUrlSessionHandler' 或 'CFNetworkHandler' (或完全未設定)。</value>
     </data>
   <data name="E7153" xml:space="preserve">
         <value>應用程式要求權利 '{0}' 的值為 '{1}' 且類型為 '{2}'，但此權利必須為 '{3}' 類型。</value>
@@ -1468,11 +1458,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when a native framework's extension contains uppercase letters.
 {0} - The path to the framework. Do not translate '.framework'.</comment>
     </data>
-  <data name="E7200" xml:space="preserve">
-        <value>使用 devicectl 列出實體裝置時失敗: {0}</value>
-        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
-{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
-    </data>
   <data name="E7201" xml:space="preserve">
         <value>不支援 --aot 選項，因為已移除 Mono AOT 編譯。</value>
         <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
@@ -1481,56 +1466,195 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>繫結產生器因不明原因失敗。請前往 https://github.com/dotnet/macios/issues/new/choose 提交問題。</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>無法連結 Objective-C 類別 '{0}'。Class.GetHandle 的呼叫已由此類別的直接參考取代，因為已啟用 InlineClassGetHandle。如果應該改為在執行階段查閱類別，請參閱 https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle 以取得組態選項。</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>原生 Framework 參考 '{0}' 必須是 .framework 目錄或其程式庫的路徑。若要連結系統 Framework，請改用 LinkerArgument 項目：'-framework' 後面接著 Framework 名稱。</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
-  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
-        <value>屬性 'UseNativeHttpHandler' 對 macOS 不會產生作用。若要使用原生 HTTP 處理常式，請直接將 NSUrlSessionHandler 執行個體傳遞給 HttpClient 建構函式。</value>
-        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+  <data name="E7207" xml:space="preserve">
+        <value>不支援從應用程式或應用程式延伸模組專案建立 NuGet 套件 (例如使用 'dotnet pack')。</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>CodesignItem 路徑 '{0}' 和 FilePattern '{1}' 必須是沒有 '..' 區段的相對路徑。</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>CodesignItem 檔案 '{0}' 不存在。若要搜尋目錄，請指定 FilePattern 中繼資料。</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>CodesignItem 搜尋目錄 '{0}' 不存在。</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>CodesignItem 檔案 '{0}' 不是 Mach-O 可執行檔、動態程式庫或可載入套件組合。</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>CodesignItem 路徑 '{0}' 位於其應用程式套件組合 '{1}' 之外，因此無法簽署。</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>CodesignItem FilePattern '{0}' 不是有效的 MSBuild 萬用字元模式。</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>無法讀取 CodesignItem 檔案 '{0}': {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>無法將檔案 '{0}' 複製到 '{1}'： {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>Info.plist 中的 '{0}' 值 '{1}' 指向不存在的目錄。</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7240" xml:space="preserve">
+        <value>未針對 {0} 設定權利。</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="W7241" xml:space="preserve">
+        <value>無法簽署 '{0}'： 找不到檔案或目錄。</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="E7242" xml:space="preserve">
+        <value>需要 StaticLibrary。</value>
+        <comment>StaticLibrary is an MSBuild task property name; do not translate it.</comment>
+    </data>
+  <data name="E7243" xml:space="preserve">
+        <value>找不到靜態程式庫: {0}</value>
+        <comment>{0}: static library path.</comment>
+    </data>
+  <data name="E7244" xml:space="preserve">
+        <value>需要已編譯的 API 定義組件。</value>
+    </data>
+  <data name="E7245" xml:space="preserve">
+        <value>必須提供產生的來源目錄和檔案清單。</value>
+    </data>
+  <data name="E7246" xml:space="preserve">
+        <value>無法剖析引數 '{0}': {1}</value>
+        <comment>{0}: arguments; {1}: parsing error.</comment>
+    </data>
+  <data name="E7247" xml:space="preserve">
+        <value>計算指令集時發生錯誤: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7248" xml:space="preserve">
+        <value>在項目 '{1}' 上遺漏 '{0}' 中繼資料。</value>
+        <comment>{0}: metadata name; {1}: item path.</comment>
+    </data>
+  <data name="E7249" xml:space="preserve">
+        <value>{1} 的連結 '{0}' 未知的程式庫延伸模組。</value>
+        <comment>{0}: file extension; {1}: library path.</comment>
+    </data>
+  <data name="E7250" xml:space="preserve">
+        <value>類型對應檔案 '{0}' 不存在。此檔案是由連結器的 CoreTypeMapStep 所產生。請確認修剪已成功執行。</value>
+        <comment>{0}: type map path. CoreTypeMapStep is a class name; do not translate it.</comment>
+    </data>
+  <data name="E7251" xml:space="preserve">
+        <value>在型別對應檔 '{1}' 中找到重複的類別 '{0}'。</value>
+        <comment>{0}: class name; {1}: type map path.</comment>
+    </data>
+  <data name="E7253" xml:space="preserve">
+        <value>無法剖析屬性清單 '{0}'。</value>
+        <comment>{0}: property list path.</comment>
+    </data>
+  <data name="E7254" xml:space="preserve">
+        <value>找不到 Xcode 專案項目: '{0}'。請將 'Include' 值更新為包含有效 '.xcodeproj' 檔案的路徑。</value>
+        <comment>{0}: Xcode project path. Include is MSBuild metadata; do not translate it.</comment>
+    </data>
+  <data name="W7255" xml:space="preserve">
+        <value>無法將 '{0}' 複製到 '{1}': {2}</value>
+        <comment>{0}: source path; {1}: destination path; {2}: exception message.</comment>
+    </data>
+  <data name="W7256" xml:space="preserve">
+        <value>已捨棄 '{0}'，原因為: {1}</value>
+        <comment>{0}: device; {1}: reason it was discarded.</comment>
+    </data>
+  <data name="E7257" xml:space="preserve">
+        <value>'Devices' 項目群組不包含任何模擬器。{0}</value>
+        <comment>{0}: optional newline followed by details about discarded simulators.</comment>
+    </data>
+  <data name="E7258" xml:space="preserve">
+        <value>找不到適用且可用的裝置。{0}</value>
+        <comment>{0}: optional newline followed by details about discarded devices.</comment>
+    </data>
+  <data name="W7259" xml:space="preserve">
+        <value>{0}</value>
+        <comment>{0}: multiline device-selection help assembled by GetMlaunchArguments.</comment>
+    </data>
+  <data name="E7260" xml:space="preserve">
+        <value>平台無效: {0}</value>
+        <comment>{0}: platform name.</comment>
+    </data>
+  <data name="E7261" xml:space="preserve">
+        <value>資源 '{0}' 不是編號的 SDK 診斷。</value>
+        <comment>{0}: resource name passed to the MacDevMessage task.</comment>
+    </data>
+  <data name="W7262" xml:space="preserve">
+        <value>項目 {0} 沒有可寫入的輸出檔案</value>
+        <comment>{0}: item name.</comment>
+    </data>
+  <data name="W7263" xml:space="preserve">
+        <value>屬性 'UseNativeHttpHandler' 對 macOS 不會產生作用。若要使用原生 HTTP 處理常式，請直接將 NSUrlSessionHandler 執行個體傳遞給 HttpClient 建構函式。</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7264" xml:space="preserve">
+        <value>無法寫入偵錯設定 '{0}': {1}</value>
+        <comment>{0}: debug configuration path; {1}: exception message.</comment>
+    </data>
+  <data name="E7265" xml:space="preserve">
+        <value>無法擷取簽署憑證: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7266" xml:space="preserve">
+        <value>無法複製檔案: {0}</value>
+        <comment>{0}: exception details, including the stack trace.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>使用 'partial-static' 登錄器時，不支援修剪組件 '{0}'。因此已停用此組件的修剪功能。</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
+    </data>
+  <data name="W7279" xml:space="preserve">
+        <value>找不到擷取的檔案或目錄 '{0}'。</value>
+        <comment>{0}: extracted resource path.</comment>
+    </data>
+  <data name="W7280" xml:space="preserve">
+        <value>無法建立回應檔 '{0}': {1}</value>
+    </data>
+  <data name="W7281" xml:space="preserve">
+        <value>屬性 '{1}' 的值 '{0}' 必須是 -1 或正整數。回到預設值 (處理器數目 / 2)。</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7282" xml:space="preserve">
+        <value>無法從 '{0}' 擷取資訊。檔案可能不是有效的 PE 檔案。</value>
+        <comment>{0}: path of the file that failed the VMID calculation</comment>
+    </data>
+  <data name="E7283" xml:space="preserve">
+        <value>使用 devicectl 列出實體裝置時失敗: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7294" xml:space="preserve">
+        <value>'MtouchHttpClientHandler' 的值無效 ('{0}'，必須是 'NSUrlSessionHandler' 或 'CFNetworkHandler' (或完全未設定)。</value>
     </data>
 </root>

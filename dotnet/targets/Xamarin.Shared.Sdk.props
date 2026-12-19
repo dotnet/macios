@@ -17,6 +17,16 @@
 
 	<!-- Imports the .mobile.props file if exists and the build is from VS/VSCode -->
 	<Import Project="$(_MobilePropsPath)" Condition="Exists('$(_MobilePropsPath)') And ('$(BuildingInsideVisualStudio)' == 'true' Or '$(DesignTimeBuild)' == 'true')" />
+
+	<!--
+		If both RuntimeIdentifier and RuntimeIdentifiers are set, we clear RuntimeIdentifier in Xamarin.Shared.Sdk.DefaultItems.targets.
+		However, that's too late for the .NET SDK, which computes properties from RuntimeIdentifier in Microsoft.NET.RuntimeIdentifierInference.targets, so clear it here too.
+		Otherwise the outer build of a multi-RID build would use the output and intermediate directories for RuntimeIdentifier,
+		which collide with those of the inner build for that RuntimeIdentifier.
+	-->
+	<PropertyGroup>
+		<RuntimeIdentifier Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' != ''" />
+	</PropertyGroup>
 	
 	<PropertyGroup>
 		<!-- Keep using the desktop (netstandard2.0) MSBuild task assemblies when building from within Visual Studio (on Windows), instead of the net assemblies that require a .NET task host (which doesn't work reliably, in particular on Windows ARM64). The iOS Sdk.props sets this earlier because it also drives CoreiOSSdkDirectory; the condition below makes it apply to the other platforms (MacCatalyst, macOS, tvOS) too. -->
@@ -50,10 +60,7 @@
 		<!-- As a last resort, the default is false for all platforms -->
 		<_BundlerDebug Condition="'$(_BundlerDebug)' == ''">false</_BundlerDebug>
 
-		<!--
-			These have to be computed here, before the registrar defaults below, because those check
-			$(UseMonoRuntime) at evaluation time.
-		-->
+		<!-- Retain this public default so _VerifyValidRuntime can reject unsupported values. -->
 		<UseMonoRuntime Condition=" '$(UseMonoRuntime)' == ''">false</UseMonoRuntime>
 
 		<!--
@@ -113,7 +120,6 @@
 
 		<!-- Tell .NET to skip sanity checks that trigger too eagerly for builds with multiple RuntimeIdentifiers -->
 		<AllowPublishAotWithoutRuntimeIdentifier Condition="'$(AllowPublishAotWithoutRuntimeIdentifier)' == '' And '$(_UseNativeAot)' == 'true'">true</AllowPublishAotWithoutRuntimeIdentifier>
-		<AllowReadyToRunWithoutRuntimeIdentifier Condition="'$(AllowReadyToRunWithoutRuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' == ''">true</AllowReadyToRunWithoutRuntimeIdentifier>
 		<AllowSelfContainedWithoutRuntimeIdentifier Condition="'$(AllowSelfContainedWithoutRuntimeIdentifier)' == ''">true</AllowSelfContainedWithoutRuntimeIdentifier>
 
 		<!--
@@ -209,8 +215,10 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<!-- Prevent .NET from resolving runtime identifier for NativeAOT builds when building universal apps. -->
-		<UseCurrentRuntimeIdentifier Condition="'$(_UseNativeAot)' == 'true' And '$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' == ''">false</UseCurrentRuntimeIdentifier>
+		<!-- Stop .NET from setting RuntimeIdentifier to the host's RID in the outer build of universal apps (which it does when SelfContained=true, or when publishing with ReadyToRun or NativeAOT), because then the host's RID is added to the output paths. -->
+		<UseCurrentRuntimeIdentifier Condition="'$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' == ''">false</UseCurrentRuntimeIdentifier>
+		<!-- Tell .NET to not fail the outer build of universal apps because ReadyToRun is enabled without a RuntimeIdentifier. This must be set after we've computed the default RuntimeIdentifiers. -->
+		<AllowReadyToRunWithoutRuntimeIdentifier Condition="'$(AllowReadyToRunWithoutRuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' != '' And '$(RuntimeIdentifier)' == ''">true</AllowReadyToRunWithoutRuntimeIdentifier>
 
 		<!-- See Xamarin.Shared.Sdk.Trimming.props for an explanation why we use CustomAfterDirectoryBuildTargets to compute trimming options -->
 		<CustomAfterDirectoryBuildTargets>$(CustomAfterDirectoryBuildTargets);$(MSBuildThisFileDirectory)Xamarin.Shared.Sdk.Trimming.props</CustomAfterDirectoryBuildTargets>
@@ -263,14 +271,14 @@
 	</PropertyGroup>
 
 	<!-- ReadyToRun configuration for CoreCLR -->
-	<PropertyGroup Condition="'$(UseMonoRuntime)' == 'false' And '$(_PlatformName)' != 'macOS' And '$(_UseNativeAot)' != 'true'">
+	<PropertyGroup Condition="'$(_PlatformName)' != 'macOS' And '$(_UseNativeAot)' != 'true'">
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">true</PublishReadyToRun>
 		<PublishReadyToRunComposite Condition="'$(PublishReadyToRunComposite)' == '' And '$(PublishReadyToRun)' == 'true'">true</PublishReadyToRunComposite>
 		<PublishReadyToRunContainerFormat Condition="'$(PublishReadyToRunContainerFormat)' == '' And '$(PublishReadyToRun)' == 'true'">macho</PublishReadyToRunContainerFormat>
 		<PublishReadyToRunCreateSharedLibrary>false</PublishReadyToRunCreateSharedLibrary>
 	</PropertyGroup>
 
-	<ItemGroup Condition="'$(UseMonoRuntime)' == 'false' And '$(_PlatformName)' != 'macOS' And '$(PublishReadyToRun)' != 'true'">
+	<ItemGroup Condition="'$(_PlatformName)' != 'macOS' And '$(PublishReadyToRun)' != 'true'">
 		<_BundlerEnvironmentVariables Include="DOTNET_ReadyToRun" Value="0" />
 	</ItemGroup>
 

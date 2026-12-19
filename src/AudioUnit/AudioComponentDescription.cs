@@ -32,39 +32,37 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using AudioToolbox;
 
 namespace AudioUnit {
 	/// <summary>An enumeration whose values represent different types of audio components.</summary>
-	///     <remarks>
-	///       <para>Describes an audio unit component type.</para>
-	///       <para />
-	///     </remarks>
 	public enum AudioComponentType : uint { // OSType in AudioComponentDescription
-		/// <summary>An effect component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeOutput" /></summary>
+		/// <summary>An output audio unit. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeOutput" />.</summary>
 		Output = 0x61756f75, //'auou',
-		/// <summary>A music device component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeMusicDevice" /></summary>
+		/// <summary>A music device (instrument) audio unit, which turns MIDI input into audio output. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeMusicDevice" />.</summary>
 		MusicDevice = 0x61756d75, // 'aumu'
-		/// <summary>An effect component that can also work on MIDI control messages.</summary>
+		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>An format converter component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeConverter" /></summary>
+		/// <summary>A format converter audio unit. See <see cref="AudioTypeConverter" /> for its subtypes. MultiSplitter is a <see cref="AudioTypeMixer.MultiSplitter">mixer</see>.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
-		/// <summary>An effect component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeEffect" /></summary>
+		/// <summary>An effect audio unit, such as a delay or a reverb. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
 		Effect = 0x61756678, // 'aufx'
-		/// <summary>A mixer component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeMixer" /></summary>
+		/// <summary>A mixer audio unit, which mixes multiple inputs into one or more outputs. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeMixer" />.</summary>
 		Mixer = 0x61756d78, // 'aumx'
-		/// <summary>A panner component that will pan a single audio input to a single output. When set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypePanner" /></summary>
+		/// <summary>A panner audio unit, which pans a single input to a single output. Some of Apple's subtypes for this type are listed in <see cref="AudioTypePanner" />.</summary>
 		Panner = 0x6175706e, // 'aupn'
-		/// <summary>An offline effect component, used to process data from files or to perform offline audio processing (not real time)</summary>
+		/// <summary>An offline effect audio unit, which processes data from a file, or provides processing that can't run in real time, such as normalization.</summary>
 		OfflineEffect = 0x61756f6c, // 'auol'
-		/// <summary>A generator component, when set, you want to set a component subtype in the <see cref="AudioComponentDescription.ComponentSubType" /> to one of the values from <see cref="AudioTypeGenerator" /></summary>
+		/// <summary>A generator audio unit, which produces audio output without audio input. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeGenerator" />.</summary>
 		Generator = 0x6175676e, // 'augn'
-		/// <summary>A MIDI processor component, they can receive MIDI input and generate MIDI output, but they do not actually produce audio.</summary>
+		/// <summary>A MIDI processor audio unit, which processes MIDI input and produces MIDI output, but doesn't produce audio.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		MIDIProcessor = 0x61756d69, // 'aumi'
+		/// <summary>An offline audio unit that produces synthesized speech.</summary>
 		[SupportedOSPlatform ("ios16.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -72,63 +70,74 @@ namespace AudioUnit {
 		SpeechSynthesize = 0x61757370, // ausp
 
 #if !MONOMAC
-		/// <summary>A remote effect component</summary>
+		/// <summary>An inter-app audio effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteEffect = 0x61757278, // 'aurx',
-		/// <summary>A remote generator.</summary>
+		/// <summary>An inter-app audio generator, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteGenerator = 0x61757267, // 'aurg',
-		/// <summary>A remote instrument</summary>
+		/// <summary>An inter-app audio instrument, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		RemoteInstrument = 0x61757269, // 'auri',
-		/// <summary>A remote music effect</summary>
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for a remote music effect. It does not match the native component type.</summary>
+		[Obsolete ("This value is incorrect. Use 'RemoteMusicEffect2' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
-		RemoteMusicEffect = 0x6174726d, // 'aurm'
+		RemoteMusicEffect = 0x6174726d, // 'atrm'
+#endif
+		/// <summary>An inter-app audio music effect, published by an app with <c>AudioOutputUnitPublish</c>.</summary>
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("tvos")]
+#if XAMCORE_5_0
+		RemoteMusicEffect = 0x6175726d, // 'aurm'
+#else
+		RemoteMusicEffect2 = 0x6175726d, // 'aurm'
+#endif
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify the type of audio output.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of output audio units.</summary>
 	public enum AudioTypeOutput { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A generic output audio unit, which provides the start and stop API and converts between linear PCM formats.</summary>
 		Generic = 0x67656e72, // 'genr'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that interfaces with any audio device (also known as AUHAL). Bus 0 is used to send output to the device, and bus 1 to receive input from the device.</summary>
 		HAL = 0x6168616c, // 'ahal'
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the default output device selected by the user.</summary>
 		Default = 0x64656620, // 'def'
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that tracks the output device the user selected for system sounds, such as alerts.</summary>
 		System = 0x73797320, // 'sys'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>An output audio unit that interfaces with the audio system (also known as Remote I/O). Bus 0 is used to send output, and bus 1 to receive input.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		Remote = 0x72696f63, // 'rioc'
-		/// <summary>To be added.</summary>
+		/// <summary>An input and output audio unit that processes voice: it removes the audio played by the device from the incoming audio. Bus 0 is used for output, and bus 1 for input.</summary>
 		VoiceProcessingIO = 0x7670696f, // 'vpio'
 	}
 
-	/// <summary>An enumeration whose values specify whether an audio music device is a sampler or not.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of music device (instrument) audio units.</summary>
 	public enum AudioTypeMusicDevice { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral synthesizer that can use DLS or SoundFont sample banks.</summary>
 		DlsSynth = 0x646c7320, // 'dls '
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A monotimbral sampler synthesizer that supports full interactive editing of its state.</summary>
 		Sampler = 0x73616d70, // 'samp'
 
-		/// <summary>To be added.</summary>
+		/// <summary>A multitimbral, General MIDI compatible sampler synthesizer that can load instruments from DLS or SoundFont sample banks.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -136,8 +145,7 @@ namespace AudioUnit {
 		MidiSynth = 0x6d73796e, // 'msyn'
 	}
 
-	/// <summary>An enumeration whose values specify different audio unit format converters.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of format converter audio units.</summary>
 	public enum AudioTypeConverter { // OSType in AudioComponentDescription
 		/// <summary>Indicates a converter that does linear PCM conversions.</summary>
 		AU = 0x636f6e76, // 'conv'
@@ -149,19 +157,23 @@ namespace AudioUnit {
 		Splitter = 0x73706c74, // 'splt'
 		/// <summary>Indicates an audio unit that merges two inputs.</summary>
 		Merger = 0x6d657267, // 'merg'
-		/// <summary>Indicates an audio unit that provides independent control of pitch and speed. (iOS 6.0 and later.)</summary>
+		/// <summary>Indicates an audio unit that provides good quality time stretching and pitch shifting, using less CPU than the time-pitch audio unit.</summary>
 		NewTimePitch = 0x6e757470, // 'nutp'
-		/// <summary>Indicates a basic iPhone audio unit. (iOS 5.0 or later.)</summary>
+		/// <summary>Indicates an audio unit that provides time-domain time stretching.</summary>
 		AUiPodTimeOther = 0x6970746f, // 'ipto
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
-		/// <summary>Indicates an audio unit that splits its input to more than two outputs.</summary>
-		MultiSplitter = 0x6d73706c, // 'mspl'
+#if !XAMCORE_5_0
+		/// <summary>A legacy alias for <see cref="AudioTypeMixer.MultiSplitter" />.</summary>
+		[Obsolete ("Use 'AudioTypeMixer.MultiSplitter' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		MultiSplitter = (int) AudioTypeMixer.MultiSplitter,
+#endif
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746d7074, // 'tmpt'
 #else
-		/// <summary>Indicates an iPhone audio unit that provides basic control over playback.</summary>
+		/// <summary>Indicates an audio unit that provides simple and limited control over playback rate and time.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
@@ -173,22 +185,21 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify different types of audio effects.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of effect audio units.</summary>
 	public enum AudioTypeEffect { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A peak limiter.</summary>
 		PeakLimiter = 0x6c6d7472, // 'lmtr'
-		/// <summary>To be added.</summary>
+		/// <summary>A dynamics compressor and expander.</summary>
 		DynamicsProcessor = 0x64636d70, // 'dcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies below a cutoff frequency.</summary>
 		LowPassFilter = 0x6c706173, // 'lpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies above a cutoff frequency.</summary>
 		HighPassFilter = 0x68706173, // 'hpas'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a treble control.</summary>
 		HighShelfFilter = 0x68736866, // 'hshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that can be used to implement a bass control.</summary>
 		LowShelfFilter = 0x6c736866, // 'lshf'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that removes the DC offset from the audio. This audio unit isn't available anymore.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -198,38 +209,44 @@ namespace AudioUnit {
 		[ObsoletedOSPlatform ("tvos9.0")]
 		[ObsoletedOSPlatform ("macos10.9")]
 		DCFilter = 0x6463666c, // 'dcfl'
-		/// <summary>To be added.</summary>
+		/// <summary>A parametric equalizer.</summary>
 		ParametricEQ = 0x706d6571, // 'pmeq'
-		/// <summary>To be added.</summary>
+		/// <summary>A delay effect.</summary>
 		Delay = 0x64656c79, // 'dely'
 
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that delays its input by a specified number of samples.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
 		SampleDelay = 0x73646c79, // 'sdly'
-		/// <summary>To be added.</summary>
+		/// <summary>A distortion effect.</summary>
 		Distortion = 0x64697374, // 'dist'
-		/// <summary>To be added.</summary>
+		/// <summary>A filter that passes frequencies between a low and a high cutoff frequency.</summary>
 		BandPassFilter = 0x62706173, // 'bpas'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with 10 or 31 bands.</summary>
 		GraphicEQ = 0x67726571, // 'greq'
-		/// <summary>To be added.</summary>
+		/// <summary>A compressor and expander with 4 bands.</summary>
 		MultiBandCompressor = 0x6d636d70, // 'mcmp'
-		/// <summary>To be added.</summary>
+		/// <summary>A reverb that can simulate different spaces.</summary>
 		MatrixReverb = 0x6d726576, // 'mrev'
-		/// <summary>To be added.</summary>
+#if !XAMCORE_5_0
+		/// <summary>The legacy pitch subtype value. Use <see cref="PitchShift" /> for the Apple pitch effect.</summary>
+		[Obsolete ("Use 'PitchShift' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		Pitch = 0x70697463, // 'pitc'
-		/// <summary>To be added.</summary>
+#endif
+		/// <summary>An audio unit that changes the pitch.</summary>
+		PitchShift = 0x746d7074, // 'tmpt'
+		/// <summary>A filter that combines five filters (low, three mids and high).</summary>
 		AUFilter = 0x66696c74, // 'filt'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that sends audio over the network, or to another app, to a <see cref="AudioTypeGenerator.NetReceive" /> audio unit.</summary>
 		NetSend = 0x6e736e64, // 'nsnd'
-		/// <summary>To be added.</summary>
+		/// <summary>An audio unit that plays a short tone in gaps between speech, like the tones a walkie-talkie makes.</summary>
 		RogerBeep = 0x726f6772, // 'rogr'
 #else
-		/// <summary>To be added.</summary>
+		/// <summary>A simple graphic equalizer with common presets.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[UnsupportedOSPlatform ("macos")]
@@ -238,29 +255,30 @@ namespace AudioUnit {
 		[UnsupportedOSPlatform ("maccatalyst")]
 		AUiPodEQ = 0x69706571, // 'ipeq'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A lightweight reverb that can simulate different spaces.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		Reverb2 = 0x72766232, // 'rvb2'
-		/// <summary>To be added.</summary>
+		/// <summary>A graphic equalizer with a configurable number of bands, and a configurable filter type per band.</summary>
 		NBandEq = 0x6e626571, // 'nbeq'
 	}
 
-	/// <summary>An enumeration whose values specify whether the type of an audio mixer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of mixer audio units.</summary>
 	public enum AudioTypeMixer { // OSType in AudioComponentDescription
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input buses, each with any number of channels, and one output bus with any number of channels.</summary>
 		MultiChannel = 0x6d636d78, // 'mcmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with any number of input and output buses, each with any number of channels. The mix is controlled as a matrix of input, cross-point, output and global volumes.</summary>
 		Matrix = 0x6d786d78, // 'mxmx'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space, and passes stereo inputs directly through to the output. It has a single output bus with 2, 4, 5, 6, 7 or 8 channels, and a built-in reverb.</summary>
 		Spacial = 0x3364656d, // Same as Embedded3D
+		/// <summary>Indicates a mixer that sends its input to any number of output buses.</summary>
+		MultiSplitter = 0x6d73706c, // 'mspl'
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer with mono or stereo inputs and a single stereo output.</summary>
 		Stereo = 0x736d7872, // 'smxr'
-		/// <summary>To be added.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space. Use <see cref="Spacial" /> instead.</summary>
 		[UnsupportedOSPlatform ("ios")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("tvos")]
@@ -268,7 +286,7 @@ namespace AudioUnit {
 		[ObsoletedOSPlatform ("macos10.10", "Use 'Spacial' instead.")]
 		ThreeD = 0x33646d78, // '3dmx'
 #else
-		/// <summary>Developers should not use this deprecated field. Developers should use 'Spacial' instead.</summary>
+		/// <summary>A mixer that pans mono inputs in 3D space to a stereo output. Use <see cref="Spacial" /> instead.</summary>
 		[SupportedOSPlatform ("ios")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("tvos")]
@@ -278,57 +296,53 @@ namespace AudioUnit {
 #endif
 	}
 
-	/// <summary>An unimplemented enumeration.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of panner audio units. These audio units are only available on macOS.</summary>
 	public enum AudioTypePanner { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a spherical head model to pan to a stereo output.</summary>
 		SphericalHead = 0x73706872, // 'sphr'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that pans between the two closest adjacent channels in 3D space to a surround output.</summary>
 		Vector = 0x76626173, // 'vbas'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a sound field to pan to a surround output.</summary>
 		SoundField = 0x616d6269, // 'ambi'
-		/// <summary>To be added.</summary>
+		/// <summary>A panner that uses a generic head-related transfer function (HRTF) model to pan to a stereo output.</summary>
 		rHRTF = 0x68727466, // 'hrtf'
 #endif
 	}
 
-	/// <summary>An enumeration whose values specify whether an audio generator is a file player or a scheduled sound player.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the subtypes of generator audio units.</summary>
 	public enum AudioTypeGenerator { // OSType in AudioComponentDescription
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that receives the audio sent by a <see cref="AudioTypeEffect.NetSend" /> audio unit.</summary>
 		NetReceive = 0x6e726376, // 'nrcv'
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays slices of audio scheduled at specific times.</summary>
 		ScheduledSoundPlayer = 0x7373706c, // 'sspl'
-		/// <summary>To be added.</summary>
+		/// <summary>A generator that plays an audio file.</summary>
 		AudioFilePlayer = 0x6166706c, // 'afpl'
 	}
 
-	/// <summary>An enumeration that specifies that an audio component was manufactured by Apple.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates audio component manufacturers.</summary>
 	public enum AudioComponentManufacturerType : uint // OSType in AudioComponentDescription
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Audio components provided by Apple.</summary>
 		Apple = 0x6170706c, // little endian 0x6c707061 //'appl'
 	}
 
-	/// <summary>A flagging enumeration whose value specifies whether an audio component is searchable. Used with <see cref="AudioComponentDescription.ComponentFlags" /></summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Enumerates the flags of an audio component, as used in <see cref="AudioComponentDescription.ComponentFlags" />.</summary>
 	[Flags]
 	[NativeName ("AudioComponentFlags")]
 	public enum AudioComponentFlag // UInt32 in AudioComponentDescription
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The component is only found when searching for it specifically, with a non-zero type, subtype and manufacturer. This can be useful when registering a component privately.</summary>
 		Unsearchable = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The component is safe to open in a sandboxed process.</summary>
 		SandboxSafe = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The component implements a version 3 audio unit. The system sets this flag automatically.</summary>
 		IsV3AudioUnit = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The component must be instantiated asynchronously, for example a version 3 audio unit with a view. The system sets this flag automatically.</summary>
 		RequiresAsyncInstantiation = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The component can be loaded into the current process. The system sets this flag automatically.</summary>
 		CanLoadInProcess = 0x10,
 	}
 
@@ -404,12 +418,17 @@ namespace AudioUnit {
 			return new AudioComponentDescription (AudioComponentType.MusicDevice, (int) musicDevice);
 		}
 
-		/// <param name="converter">To be added.</param>
-		///         <summary>Creates an audio converter component description.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a component description for the specified converter subtype.</summary>
+		/// <param name="converter">The subtype of the audio component.</param>
+		/// <returns>A format converter description, or a mixer description for the legacy MultiSplitter converter subtype.</returns>
+		/// <remarks>Use <see cref="CreateMixer" /> with <see cref="AudioTypeMixer.MultiSplitter" /> to create a MultiSplitter description.</remarks>
 		public static AudioComponentDescription CreateConverter (AudioTypeConverter converter)
 		{
+#if !XAMCORE_5_0
+			if (converter == (AudioTypeConverter) AudioTypeMixer.MultiSplitter)
+				return CreateMixer (AudioTypeMixer.MultiSplitter);
+#endif
+
 			return new AudioComponentDescription (AudioComponentType.FormatConverter, (int) converter);
 		}
 

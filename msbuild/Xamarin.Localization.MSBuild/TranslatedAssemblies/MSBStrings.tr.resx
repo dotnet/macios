@@ -135,9 +135,6 @@
   <data name="E0053" xml:space="preserve">
         <value>ARMv6 hedef mimarisi artık desteklenmiyor. Lütfen desteklenen bir mimari seçin.</value>
     </data>
-  <data name="W0054" xml:space="preserve">
-        <value>'{0}' yanıt dosyası oluşturulamadı: {1}</value>
-    </data>
   <data name="E0055" xml:space="preserve">
         <value>Info.plist yüklenemedi: {0}</value>
     </data>
@@ -252,7 +249,7 @@
 {2} - Further detail about the failure.</comment>
     </data>
   <data name="W0095" xml:space="preserve">
-        <value>Altool çıkışı ayrıştırılamadı: {0}.
+        <value>Araç çıkışı ayrıştırılamadı: {0}.
             Çıkış: {1}</value>
     </data>
   <!-- E0096: not used anymore -->
@@ -313,7 +310,7 @@
         <value>{0}, {1} kodu ile çıkış yaptı</value>
     </data>
   <data name="E0118" xml:space="preserve">
-        <value>{0} {1} koduyla çıktı:
+        <value>{0}, {1} koduyla çıktı:
 {2}</value>
     </data>
   <data name="M0119" xml:space="preserve">
@@ -416,6 +413,10 @@
   <data name="E0145" xml:space="preserve">
         <value>Belirtilen '{1}' sağlama profiliyle eşleşen {0} imzalama kimliği yok.</value>
     </data>
+  <data name="MultipleProvisioningProfiles" xml:space="preserve">
+        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
+    </data>
   <data name="E0146" xml:space="preserve">
         <value>'{0}' paket tanımlayıcısı, seçilen '{0}' imzalama kimliği için yüklü hiçbir sağlama profili ile eşleşmiyor.</value>
     </data>
@@ -495,7 +496,7 @@
         <value>  Çerçeve bütünleştirilmiş kodu atlanıyor: {0}</value>
     </data>
   <data name="M0169" xml:space="preserve">
-        <value>Yol, '{0}'dan '{1}'e ayarlandı
+        <value>Yol, '{0}' iken '{1}' olarak ayarlandı
         </value>
     </data>
   <data name="E0169" xml:space="preserve">
@@ -535,6 +536,9 @@
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
+  <data name="E0175a" xml:space="preserve">
+        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+    </data>
   <data name="W0176" xml:space="preserve">
         <value>'{0}' ve '{1}' seçenekleri çakışıyor. '{1}' yoksayılacak.</value>
     </data>
@@ -569,9 +573,9 @@
         <value>Özel bağlayıcı bağımsız değişkenleri '-{0}' ayrıştırılamadı: {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>'{0}' NativeResource öğesi mevcut değil.</value>
+        <value>The NativeReference item '{0}' does not exist.</value>
         <comment>
-            NativeResource: do not translate (this is the name of an item in the project file).
+            NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
     </data>
   <data name="E0191" xml:space="preserve">
@@ -1038,14 +1042,7 @@
         </comment>
     </data>
   <data name="W7121" xml:space="preserve">
-        <value>Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).</value>
-        <comment>
-            {0}: a developer-supplied property value.
-            {1}: name of the property (do not translate)
-        </comment>
-    </data>
-  <data name="W7122" xml:space="preserve">
-        <value>The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).</value>
+        <value>'{1}' özelliği için '{0}' değeri ayrıştırılamıyor. Varsayılan değere geri dönülüyor (işlemci sayısı / 2).</value>
         <comment>
             {0}: a developer-supplied property value.
             {1}: name of the property (do not translate)
@@ -1185,10 +1182,6 @@
   <data name="E7145" xml:space="preserve">
         <value>Bu platformda '{0}' yerel başvurusu bir symlink olduğundan veya içerdiğinden işlenemiyor.</value>
     </data>
-  <data name="W7145" xml:space="preserve">
-        <value>'{0}' dosyasından bilgiler alınamıyor. Dosya geçerli bir PE dosyası olmayabilir.</value>
-        <comment>{0}: path of the file that failed the VMID calculation</comment>
-    </data>
   <data name="E7146" xml:space="preserve">
         <value>'{0}' içindeki dosya değişiklikleri analiz edilemiyor. Dizin bulunamadı.</value>
         <comment>{0}: path to use for file changes calculation</comment>
@@ -1221,9 +1214,6 @@
         <comment>
             This may be either a warning or an error, depending on build configuration.
         </comment>
-    </data>
-  <data name="E7152_InvalidMtouchHttpClientHandler" xml:space="preserve">
-        <value>'MtouchHttpClientHandler' için geçersiz değer ('{0}', 'NSUrlSessionHandler' veya 'CFNetworkHandler' olmalıdır ya da hiç ayarlanmamış olmalıdır).</value>
     </data>
   <data name="E7153" xml:space="preserve">
         <value>Uygulama '{2}' türündeki '{1}' değeriyle '{0}' yetkilendirmesi istiyor, ancak bu yetkilendirme '{3}' türünde olmalıdır.</value>
@@ -1468,11 +1458,6 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <comment>Shown when a native framework's extension contains uppercase letters.
 {0} - The path to the framework. Do not translate '.framework'.</comment>
     </data>
-  <data name="E7200" xml:space="preserve">
-        <value>Fiziksel cihazlar devicectl ile listelenemedi: {0}</value>
-        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
-{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
-    </data>
   <data name="E7201" xml:space="preserve">
         <value>Mono AOT derlemesi kaldırıldığından --aot seçeneği desteklenmiyor.</value>
         <comment>Shown when the --aot option is passed in AppBundleExtraOptions. Do not translate --aot, AppBundleExtraOptions, or Mono AOT.</comment>
@@ -1481,56 +1466,195 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
         <value>Bağlama oluşturucusu bilinmeyen nedenlerle başarısız oldu. Lütfen sorunu https://github.com/dotnet/macios/issues/new/choose adresinden bildirin.</value>
     </data>
   <data name="E7203" xml:space="preserve">
-        <value>The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.</value>
+        <value>Objective-C sınıfı '{0}' bağlanamadı. InlineClassGetHandle etkin olduğundan Class.GetHandle çağrısı bu sınıfa doğrudan bir başvuruyla değiştirildi. Sınıfın çalışma zamanında bulunması gerekiyorsa yapılandırma seçenekleri için https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle adresine bakın.</value>
         <comment>Shown when an undefined Objective-C class is referenced from inlined-class-gethandle.o.
 {0} - The Objective-C class name. Do not translate Class.GetHandle, InlineClassGetHandle, or the URL.</comment>
     </data>
   <data name="E7204" xml:space="preserve">
-        <value>The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.</value>
+        <value>Yerel framework başvurusu '{0}', bir .framework dizinine veya bu dizindeki kitaplığa giden bir yol olmalıdır. Bir sistem framework'ünü bağlamak için bunun yerine LinkerArgument öğelerini kullanın: '-framework' seçeneğinin ardından framework adını belirtin.</value>
         <comment>Shown when a NativeReference with Kind=Framework does not point to a framework.
 {0} - The invalid native reference.
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
-  <data name="UseNativeHttpHandlerHasNoEffectOnMacOS" xml:space="preserve">
-        <value>'UseNativeHttpHandler' özelliğinin macOS üzerinde hiçbir etkisi yoktur. Yerel HTTP işleyicisini kullanmak için bir NSUrlSessionHandler örneğini doğrudan HttpClient oluşturucusuna geçirin.</value>
-        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+  <data name="E7207" xml:space="preserve">
+        <value>Uygulama veya uygulama uzantısı projeleri için NuGet paketi (örneğin, 'dotnet pack' ile) oluşturma desteklenmiyor.</value>
+        <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
-        <value>The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.</value>
+        <value>CodesignItem yolu '{0}' ve FilePattern değeri '{1}' '..' segmentleri içermeyen göreli yollar olmalıdır.</value>
         <comment>{0} - The CodesignItem Include path.
 {1} - Its FilePattern metadata.</comment>
     </data>
   <data name="E7230" xml:space="preserve">
-        <value>The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.</value>
+        <value>'{0}' CodesignItem dosyası yok. Bir dizinde arama yapmak için FilePattern meta verisini belirtin.</value>
         <comment>{0} - The file to sign.</comment>
     </data>
   <data name="E7231" xml:space="preserve">
-        <value>The CodesignItem search directory '{0}' does not exist.</value>
+        <value>CodesignItem arama dizini '{0}' yok.</value>
         <comment>{0} - The directory to search for files to sign.</comment>
     </data>
   <data name="E7232" xml:space="preserve">
-        <value>The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.</value>
+        <value>CodesignItem dosyası '{0}' bir Mach-O yürütülebilir dosyası, dinamik kitaplık veya yüklenebilir paket değil.</value>
         <comment>{0} - The unsupported file to sign.</comment>
     </data>
   <data name="E7233" xml:space="preserve">
-        <value>The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.</value>
+        <value>'{0}' CodesignItem yolu, uygulama paketi '{1}' dışında ve imzalanamıyor.</value>
         <comment>{0} - The path that would escape the owning app bundle.
 {1} - The owning app bundle.</comment>
     </data>
   <data name="E7234" xml:space="preserve">
-        <value>The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.</value>
+        <value>CodesignItem FilePattern değeri '{0}' geçerli bir MSBuild joker karakter deseni değil.</value>
         <comment>{0} - The invalid wildcard pattern.</comment>
     </data>
   <data name="E7235" xml:space="preserve">
-        <value>Could not read the CodesignItem file '{0}': {1}</value>
+        <value>CodesignItem dosyası okunamadı '{0}': {1}</value>
         <comment>{0} - The file being inspected for signing.
 {1} - The error message.</comment>
     </data>
   <data name="E7238" xml:space="preserve">
-        <value>Could not copy the file '{0}' to '{1}': {2}</value>
+        <value>Dosya '{0}' '{1}' kopyalanamadı: {2}</value>
         <comment>Shown when copying an asset catalog file fails.
 {0} - The source file path.
 {1} - The destination file path.
 {2} - The error message.</comment>
+    </data>
+  <data name="W7239" xml:space="preserve">
+        <value>Info.plist dosyasında '{1}' '{0}' değeri, mevcut olmayan bir dizine başvuruyor.</value>
+        <comment>Shown when an app icon or launch image directory specified in Info.plist does not exist.
+{0} - The Info.plist key (XSAppIconAssets or XSLaunchImageAssets): don't translate.
+{1} - The path to the missing directory.</comment>
+    </data>
+  <data name="W7240" xml:space="preserve">
+        <value>{0} için hiçbir yetkilendirme ayarlanmadı.</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="W7241" xml:space="preserve">
+        <value>'{0}' imzalanamıyor: Dosya veya dizin bulunamadı.</value>
+        <comment>{0}: item being signed.</comment>
+    </data>
+  <data name="E7242" xml:space="preserve">
+        <value>StaticLibrary gereklidir.</value>
+        <comment>StaticLibrary is an MSBuild task property name; do not translate it.</comment>
+    </data>
+  <data name="E7243" xml:space="preserve">
+        <value>Statik kitaplık bulunamadı: {0}</value>
+        <comment>{0}: static library path.</comment>
+    </data>
+  <data name="E7244" xml:space="preserve">
+        <value>Derlenmiş bir API tanımı derlemesi gerekiyor.</value>
+    </data>
+  <data name="E7245" xml:space="preserve">
+        <value>Oluşturulan kaynaklar dizini ve dosya listesi gereklidir.</value>
+    </data>
+  <data name="E7246" xml:space="preserve">
+        <value>'{0}' bağımsız değişkenleri ayrıştırılamadı: {1}</value>
+        <comment>{0}: arguments; {1}: parsing error.</comment>
+    </data>
+  <data name="E7247" xml:space="preserve">
+        <value>Komut kümesi hesaplanırken hata oluştu: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7248" xml:space="preserve">
+        <value>'{1}' öğesinde '{0}' meta verisi eksik.</value>
+        <comment>{0}: metadata name; {1}: item path.</comment>
+    </data>
+  <data name="E7249" xml:space="preserve">
+        <value>{1} için bağlantı kurulacak kitaplık uzantısı '{0}'.</value>
+        <comment>{0}: file extension; {1}: library path.</comment>
+    </data>
+  <data name="E7250" xml:space="preserve">
+        <value>'{0}' tür eşleme dosyası yok. Bu dosya bağlayıcının CoreTypeMapStep'i tarafından oluşturulur. Kırpmanın başarıyla çalıştırıldığından emin olun.</value>
+        <comment>{0}: type map path. CoreTypeMapStep is a class name; do not translate it.</comment>
+    </data>
+  <data name="E7251" xml:space="preserve">
+        <value>'{1}' tür eşleme dosyasında yinelenen sınıf '{0}' bulundu.</value>
+        <comment>{0}: class name; {1}: type map path.</comment>
+    </data>
+  <data name="E7253" xml:space="preserve">
+        <value>'{0}' özellik listesi ayrıştırılamadı.</value>
+        <comment>{0}: property list path.</comment>
+    </data>
+  <data name="E7254" xml:space="preserve">
+        <value>'{0}' Xcode proje öğesi bulunamadı. Lütfen 'Include' değerini geçerli bir '.xcodeproj' dosyası içeren bir yola güncelleştirin.</value>
+        <comment>{0}: Xcode project path. Include is MSBuild metadata; do not translate it.</comment>
+    </data>
+  <data name="W7255" xml:space="preserve">
+        <value>'{0}' '{1}' konumuna kopyalanamadı: {2}</value>
+        <comment>{0}: source path; {1}: destination path; {2}: exception message.</comment>
+    </data>
+  <data name="W7256" xml:space="preserve">
+        <value>'{0}' atıldı. Nedeni: {1}</value>
+        <comment>{0}: device; {1}: reason it was discarded.</comment>
+    </data>
+  <data name="E7257" xml:space="preserve">
+        <value>'Cihazlar' öğe grubu simülatör içermiyor.{0}</value>
+        <comment>{0}: optional newline followed by details about discarded simulators.</comment>
+    </data>
+  <data name="E7258" xml:space="preserve">
+        <value>Uygun ve kullanılabilir cihaz bulunamadı.{0}</value>
+        <comment>{0}: optional newline followed by details about discarded devices.</comment>
+    </data>
+  <data name="W7259" xml:space="preserve">
+        <value>{0}</value>
+        <comment>{0}: multiline device-selection help assembled by GetMlaunchArguments.</comment>
+    </data>
+  <data name="E7260" xml:space="preserve">
+        <value>Geçersiz platform: {0}</value>
+        <comment>{0}: platform name.</comment>
+    </data>
+  <data name="E7261" xml:space="preserve">
+        <value>Kaynak '{0}' numaralı bir SDK tanılaması değil.</value>
+        <comment>{0}: resource name passed to the MacDevMessage task.</comment>
+    </data>
+  <data name="W7262" xml:space="preserve">
+        <value> {0} öğesi için yazılacak çıktı dosyası yok</value>
+        <comment>{0}: item name.</comment>
+    </data>
+  <data name="W7263" xml:space="preserve">
+        <value>'UseNativeHttpHandler' özelliğinin macOS üzerinde hiçbir etkisi yoktur. Yerel HTTP işleyicisini kullanmak için bir NSUrlSessionHandler örneğini doğrudan HttpClient oluşturucusuna geçirin.</value>
+        <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
+    </data>
+  <data name="E7264" xml:space="preserve">
+        <value>'{0}' hata ayıklama yapılandırması yazılamadı: {1}</value>
+        <comment>{0}: debug configuration path; {1}: exception message.</comment>
+    </data>
+  <data name="E7265" xml:space="preserve">
+        <value>İmza sertifikaları alınamadı: {0}</value>
+        <comment>{0}: exception message.</comment>
+    </data>
+  <data name="E7266" xml:space="preserve">
+        <value>Dosyalar kopyalanamadı: {0}</value>
+        <comment>{0}: exception details, including the stack trace.</comment>
+    </data>
+  <data name="W7277" xml:space="preserve">
+        <value>'partial-static' kayıt şirketi kullanılırken '{0}' derlemesinin kırpılması desteklenmez. Bu derleme için kırpma devre dışı bırakıldı.</value>
+        <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
+{0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
+    </data>
+  <data name="W7279" xml:space="preserve">
+        <value>Ayıklanan dosya veya dizin '{0}' bulunamadı.</value>
+        <comment>{0}: extracted resource path.</comment>
+    </data>
+  <data name="W7280" xml:space="preserve">
+        <value>'{0}' yanıt dosyası oluşturulamadı: {1}</value>
+    </data>
+  <data name="W7281" xml:space="preserve">
+        <value>Özellik '{1}' için '{0}' değer -1 veya pozitif bir tamsayı olmalıdır. Varsayılan değere geri dönülüyor (işlemci sayısı / 2).</value>
+        <comment>
+            {0}: a developer-supplied property value.
+            {1}: name of the property (do not translate)
+        </comment>
+    </data>
+  <data name="W7282" xml:space="preserve">
+        <value>'{0}' dosyasından bilgiler alınamıyor. Dosya geçerli bir PE dosyası olmayabilir.</value>
+        <comment>{0}: path of the file that failed the VMID calculation</comment>
+    </data>
+  <data name="E7283" xml:space="preserve">
+        <value>Fiziksel cihazlar devicectl ile listelenemedi: {0}</value>
+        <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
+{0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
+    </data>
+  <data name="E7294" xml:space="preserve">
+        <value>'MtouchHttpClientHandler' için geçersiz değer ('{0}', 'NSUrlSessionHandler' veya 'CFNetworkHandler' olmalıdır ya da hiç ayarlanmamış olmalıdır).</value>
     </data>
 </root>

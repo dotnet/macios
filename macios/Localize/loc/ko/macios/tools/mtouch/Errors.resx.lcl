@@ -648,12 +648,12 @@
       </Item>
       <Item ItemId=";MT0015" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]]></Val>
+          <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[잘못된 ABI {0}입니다. 지원되는 ABI는 i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 및 arm64_32+llvm입니다.]]></Val>
+            <Val><![CDATA[잘못된 ABI: {0}. 지원되는 ABI는 x86_64 및 arm64입니다.]]></Val>
           </Tgt>
           <Prev Cat="Text">
-            <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]D;]A;		]]></Val>
+            <Val><![CDATA[Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm.]]></Val>
           </Prev>
         </Str>
         <Disp Icon="Str" />
@@ -4260,6 +4260,15 @@
           <Val><![CDATA[Bitcode is enabled, but bitcode is not supported in Xcode 14+ and has been disabled. Please disable bitcode by removing the 'MtouchEnableBitcode' property from the project file.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[비트코드는 활성화되었지만 비트코드는 Xcode 14+에서 지원되지 않으며 비활성화되었습니다. 프로젝트 파일에서 'MtouchEnableBitcode' 속성을 제거하여 비트코드를 비활성화하세요.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";MX0187" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid {0} value '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{1}'은(는) 유효하지 않은 {0} 값입니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

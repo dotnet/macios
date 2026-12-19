@@ -1147,6 +1147,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E0175a" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Pakiet xcframework „{0}” nie obsługuje żądanych architektur „{1}” dla platformy „{2}” i wariantu platformy „{3}”. Obsługiwane architektury: „{4}”. Skontaktuj się z dostawcą pakietu xcframework, aby uzyskać wersję obsługującą te architektury.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";E0177" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Can't get an ISshCommands instance. Please check that a valid connection to the Mac is established.]]></Val>
@@ -1239,10 +1248,13 @@
       </Item>
       <Item ItemId=";E0190" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[The NativeResource item '{0}' does not exist.]]></Val>
+          <Val><![CDATA[The NativeReference item '{0}' does not exist.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Element NativeResource „{0}” nie istnieje.]]></Val>
+            <Val><![CDATA[Element NativeReference „{0}” nie istnieje.]]></Val>
           </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[The NativeResource item '{0}' does not exist.]]></Val>
+          </Prev>
         </Str>
         <Disp Icon="Str" />
       </Item>
@@ -2968,6 +2980,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7207" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Tworzenie pakietu NuGet (na przykład za pomocą polecenia „dotnet pack”) nie jest obsługiwane w przypadku projektów aplikacji ani rozszerzeń aplikacji.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";E7229" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.]]></Val>
@@ -3594,6 +3615,15 @@
           <Val><![CDATA[Hashed {0} of {1} R2R input files.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Określono skrót {0} z {1} plików wejściowych R2R.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";MultipleProvisioningProfiles" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Znaleziono {0} profilów aprowizacji pasujących do nazwy „{1}”. Zamiast tego ustaw właściwość CodesignProvision na identyfikator UUID właściwego profilu: „{2}”.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

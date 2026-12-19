@@ -56,6 +56,11 @@ namespace MonoTouchFixtures.CoreMedia {
 						new [] { tagCollection },
 						(CVPixelBuffer []) null,
 						out var _), "ANE 2");
+
+				Assert.Throws<ArgumentNullException> (() => CMTaggedBufferGroup.Create (
+						new CMTagCollection [1],
+						new [] { pixelBuffer },
+						out var _), "Null tag collection element");
 			}
 		}
 
@@ -142,6 +147,9 @@ namespace MonoTouchFixtures.CoreMedia {
 		public void Combine ()
 		{
 			TestRuntime.AssertXcodeVersion (15, 0);
+
+			Assert.Throws<ArgumentNullException> (() => CMTaggedBufferGroup.Combine ((CMTaggedBufferGroup []) null), "Null groups");
+			Assert.Throws<ArgumentNullException> (() => CMTaggedBufferGroup.Combine (new CMTaggedBufferGroup [1]), "Null group element");
 
 			{
 				using var tagCollection1 = CMTagCollection.Create (CMTag.MediaTypeVideo);

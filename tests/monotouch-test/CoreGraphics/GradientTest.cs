@@ -42,6 +42,14 @@ namespace MonoTouchFixtures.CoreGraphics {
 			}
 		}
 
+		[Test]
+		public void NullColorElement ()
+		{
+			var colors = new CGColor [1];
+			Assert.Throws<ArgumentNullException> (() => new CGGradient (null, colors), "Without locations");
+			Assert.Throws<ArgumentNullException> (() => new CGGradient (null, colors, new nfloat [1]), "With locations");
+		}
+
 		static CGColorSpace [] spaces = {
 			CGColorSpace.CreateDeviceGray (),
 			CGColorSpace.CreateDeviceRGB (),

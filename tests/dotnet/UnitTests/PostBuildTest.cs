@@ -1170,7 +1170,7 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (projectPath, properties, target: $"{target};_AssertOrdering");
 		}
 
-		static ITaskItem AssertApplicationArtifact (string binLogPath, string path, ApplePlatform platform, string packageFormat, bool isDirectory)
+		internal static ITaskItem AssertApplicationArtifact (string binLogPath, string path, ApplePlatform platform, string packageFormat, bool isDirectory)
 		{
 			var outputs = GetItems (binLogPath, "ApplicationArtifact");
 			var fullPath = Path.GetFullPath (path);

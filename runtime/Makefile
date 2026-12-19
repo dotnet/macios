@@ -58,7 +58,7 @@ Delegates.generated.cs: Delegates.cs.t4 delegates.t4
 
 BINDINGS_GENERATOR=bin/Debug/bindings-generator.dll
 $(BINDINGS_GENERATOR): bindings-generator.cs bindings-generator.csproj
-	$(Q) $(DOTNET) build bindings-generator.csproj $(DOTNET_BUILD_VERBOSITY)
+	$(Q_BUILD) $(DOTNET) build bindings-generator.csproj /bl:bindings-generator.binlog $(DOTNET_BUILD_VERBOSITY)
 
 bindings-generated.m: $(BINDINGS_GENERATOR)
 	$(Q_GEN) $(DOTNET) exec $< $@

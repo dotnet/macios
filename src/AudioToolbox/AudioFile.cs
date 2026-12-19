@@ -68,7 +68,7 @@ namespace AudioToolbox {
 		MP1 = 0x4d504731, // MPG1
 		/// <summary>Digital Audio Compression Standard (also known as Dolby Digital or Audio Codec 3)</summary>
 		AC3 = 0x61632d33, // ac-3
-		/// <summary>Audio Transport Stream, a contains for Advanced Audio Coding (AAC) data.</summary>
+		/// <summary>Advanced Audio Coding (AAC) data in Audio Data Transport Stream (ADTS) framing.</summary>
 		AAC_ADTS = 0x61647473, // adts
 		/// <summary>MPEG-4 file.</summary>
 		MPEG4 = 0x6d703466, // mp4f
@@ -90,6 +90,7 @@ namespace AudioToolbox {
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		FLAC = 0x666c6163, // flac
+		/// <summary>Low-overhead MPEG-4 Audio Transport Multiplex (LATM) in a Low Overhead Audio Stream (LOAS).</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
@@ -111,13 +112,13 @@ namespace AudioToolbox {
 		UnsupportedProperty = 0x7074793f, // pty?
 		/// <summary>The size of the property data was invalid.</summary>
 		BadPropertySize = 0x2173697a, // !siz
-		/// <summary>To be added.</summary>
+		/// <summary>The operation is not allowed by the file's access permissions.</summary>
 		Permissions = 0x70726d3f, // prm?
 		/// <summary>The file must be optimized in order to write more audio data.</summary>
 		NotOptimized = 0x6f70746d, // optm
 		/// <summary>The chunk does not exist or is not supported by the file.</summary>
 		InvalidChunk = 0x63686b3f, // chk?
-		/// <summary>The a file offset was too large for the file type.</summary>
+		/// <summary>The file offset was too large for the file type.</summary>
 		DoesNotAllow64BitDataSize = 0x6f66663f, // off?
 		/// <summary>A packet offset is not valid.</summary>
 		InvalidPacketOffset = 0x70636b3f, // pck?
@@ -169,127 +170,127 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values represent information about a <see cref="AudioFile" />.</summary>
-	/// <seealso cref="AudioToolbox.AudioFileStream.GetProperty(AudioToolbox.AudioFileStreamProperty,ref System.Int32,System.IntPtr)" />
+	/// <seealso cref="AudioToolbox.AudioFile.GetProperty(AudioToolbox.AudioFileProperty,ref System.Int32,System.IntPtr)" />
 	/// <seealso cref="AudioToolbox.AudioFile.SetProperty(AudioToolbox.AudioFileProperty,System.Int32,System.IntPtr)" />
 	public enum AudioFileProperty { // typedef UInt32 AudioFilePropertyID
-		/// <summary>To be added.</summary>
+		/// <summary>The container type of the file, represented by an <see cref="AudioFileType" /> value.</summary>
 		FileFormat = 0x66666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>An <see cref="AudioStreamBasicDescription" /> describing the audio data format.</summary>
 		DataFormat = 0x64666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the file is optimized and ready for audio data to be written.</summary>
 		IsOptimized = 0x6f70746d,
-		/// <summary>To be added.</summary>
+		/// <summary>Codec-specific configuration bytes. If required by the file format, set these before writing audio data.</summary>
 		MagicCookieData = 0x6d676963,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of bytes of audio data in the file.</summary>
 		AudioDataByteCount = 0x62636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio packets in the file.</summary>
 		AudioDataPacketCount = 0x70636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The size in bytes of the largest audio packet in the file.</summary>
 		MaximumPacketSize = 0x70737a65,
-		/// <summary>To be added.</summary>
+		/// <summary>The byte offset from the start of the file to the start of the audio data.</summary>
 		DataOffset = 0x646f6666,
-		/// <summary>To be added.</summary>
+		/// <summary>The layout of the audio channels.</summary>
 		ChannelLayout = 0x636d6170,
-		/// <summary>To be added.</summary>
+		/// <summary>Whether file size fields in the header are updated only when the file is read, optimized, or closed instead of after each write.</summary>
 		DeferSizeUpdates = 0x64737a75,
-		/// <summary>To be added.</summary>
+		/// <summary>The display name of the audio data format. This property is deprecated.</summary>
 		DataFormatName = 0x666e6d65,
-		/// <summary>To be added.</summary>
+		/// <summary>The list of markers defined in the file.</summary>
 		MarkerList = 0x6d6b6c73,
-		/// <summary>To be added.</summary>
+		/// <summary>The list of regions defined in the file.</summary>
 		RegionList = 0x72676c73,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to the index of its first frame.</summary>
 		PacketToFrame = 0x706b6672,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a frame index to a packet index and a frame offset within that packet.</summary>
 		FrameToPacket = 0x6672706b,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to a byte offset in the audio data. The result may be an estimate.</summary>
 		PacketToByte = 0x706b6279,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a byte offset in the audio data to a packet index and a byte offset within that packet. The packet index may be an estimate.</summary>
 		ByteToPacket = 0x6279706b,
-		/// <summary>To be added.</summary>
+		/// <summary>The four-character codes for the types of chunks present in the file.</summary>
 		ChunkIDs = 0x63686964,
-		/// <summary>To be added.</summary>
+		/// <summary>A dictionary of metadata about the file's audio content.</summary>
 		InfoDictionary = 0x696e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>The counts of valid, priming, and remainder frames for file formats that support a packet table.</summary>
 		PacketTableInfo = 0x706e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>The formats into which the audio data can be decoded.</summary>
 		FormatList = 0x666c7374,
-		/// <summary>To be added.</summary>
+		/// <summary>An upper bound on packet size in bytes that can be obtained without scanning the entire file.</summary>
 		PacketSizeUpperBound = 0x706b7562,
-		/// <summary>To be added.</summary>
+		/// <summary>The expected audio duration in seconds. Set this before writing to reserve space for a packet table or other information ahead of the audio data.</summary>
 		ReserveDuration = 0x72737276,
-		/// <summary>To be added.</summary>
+		/// <summary>The estimated duration of the audio data in seconds.</summary>
 		EstimatedDuration = 0x65647572,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio bit rate in bits per second, which may be approximate.</summary>
 		BitRate = 0x62726174,
-		/// <summary>To be added.</summary>
+		/// <summary>The raw bytes of a complete ID3 tag.</summary>
 		ID3Tag = 0x69643374,
-		/// <summary>To be added.</summary>
+		/// <summary>The original bit depth of the encoded audio, if known. A negative value indicates floating-point samples.</summary>
 		SourceBitDepth = 0x73627464,
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded album artwork as image data, if present.</summary>
 		AlbumArtwork = 0x61617274,
-		/// <summary>To be added.</summary>
+		/// <summary>The ID of the <see cref="AudioFileStreamProperty.ReadyToProducePackets" /> stream property. The native SDK does not document this ID for audio file property queries.</summary>
 		ReadyToProducePackets = 0x72656479,
 		/// <summary>The average number of bytes per audio packet.</summary>
 		AverageBytesPerPacket = 0x61627070,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio tracks in the file.</summary>
 		AudioTrackCount = 0x61746374,
-		/// <summary>To be added.</summary>
+		/// <summary>Selects the audio track to use in a file with multiple audio tracks.</summary>
 		UseAudioTrack = 0x7561746b,
 	}
 
 	/// <summary>An enumeration whose values specify an audio-loop's direction.</summary>
 	public enum AudioFileLoopDirection { // Unused?
-		/// <summary>To be added.</summary>
+		/// <summary>Plays without looping.</summary>
 		NoLooping = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the loop from start to end.</summary>
 		Forward = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternates between forward and backward playback on each pass through the loop.</summary>
 		ForwardAndBackward = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the loop from end to start.</summary>
 		Backward = 3,
 	}
 
 	/// <summary>An enumeration whose values specify different types of chunks appropriate to audio files.</summary>
 	public enum AudioFileChunkType : uint // CoreAudio.framework - CoreAudioTypes.h - "four char code IDs"
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the sample rate, format, and other properties needed to interpret the audio data.</summary>
 		CAFStreamDescription = 0x64657363,  // 'desc'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the audio data.</summary>
 		CAFAudioData = 0x64617461,  // 'data'
-		/// <summary>To be added.</summary>
+		/// <summary>Describes the layout of the audio channels.</summary>
 		CAFChannelLayout = 0x6368616e,  // 'chan'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains padding that reserves space in the file.</summary>
 		CAFFiller = 0x66726565, // 'free'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains markers that identify positions in the audio data.</summary>
 		CAFMarker = 0x6d61726b, // 'mark'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains sets of markers that define regions of audio data.</summary>
 		CAFRegion = 0x7265676e, // 'regn'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains settings for playing the audio as a sampled instrument, such as the base note and sustain region.</summary>
 		CAFInstrument = 0x696e7374, // 'inst'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains the codec-specific configuration bytes needed to decode the audio data.</summary>
 		CAFMagicCookieID = 0x6b756b69,  // 'kuki'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains metadata as UTF-8 key-value pairs.</summary>
 		CAFInfoStrings = 0x696e666f,    // 'info'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains comments about edits to the audio data.</summary>
 		CAFEditComments = 0x65646374,   // 'edct'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains packet counts and frame counts, along with per-packet sizes or frame counts when they vary.</summary>
 		CAFPacketTable = 0x70616b74,    // 'pakt'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains UTF-8 strings identified by numeric IDs, such as marker names.</summary>
 		CAFStrings = 0x73747267,    // 'strg'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains custom data whose format is identified by a universally unique identifier (UUID).</summary>
 		CAFUUID = 0x75756964,   // 'uuid'
-		/// <summary>To be added.</summary>
+		/// <summary>Records each channel's peak amplitude and the frame at which it occurs.</summary>
 		CAFPeak = 0x7065616b,   // 'peak'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains summary data for displaying a waveform overview.</summary>
 		CAFOverview = 0x6f767677,   // 'ovvw'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains MIDI data associated with the audio.</summary>
 		CAFMIDI = 0x6d696469,   // 'midi'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains a Unique Material Identifier (UMID) for the audio.</summary>
 		CAFUMID = 0x756d6964,   // 'umid'
-		/// <summary>To be added.</summary>
+		/// <summary>Lists the formats and channel layouts into which the audio data can be decoded.</summary>
 		CAFFormatListID = 0x6c647363,   // 'ldsc'
-		/// <summary>To be added.</summary>
+		/// <summary>Contains iXML production metadata.</summary>
 		CAFiXML = 0x69584d4c,   // 'iXML'
 	}
 
@@ -412,52 +413,52 @@ namespace AudioToolbox {
 	/// <summary>An enumeration whose values specify the <see cref="AudioFileMarker.Type" /> property.</summary>
 	public enum AudioFileMarkerType : uint // UInt32 in AudioFileMarkerType - AudioFile.h
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>A marker with no predefined purpose.</summary>
 		Generic = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The start of a program.</summary>
 		CAFProgramStart = 0x70626567,   // 'pbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of a program.</summary>
 		CAFProgramEnd = 0x70656e64, // 'pend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of a track.</summary>
 		CAFTrackStart = 0x74626567, // 'tbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of a track.</summary>
 		CAFTrackEnd = 0x74656e54,   // 'tend'
-		/// <summary>To be added.</summary>
+		/// <summary>An index point within a track.</summary>
 		CAFIndex = 0x696e6478,  // 'indx'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of an audio region.</summary>
 		CAFRegionStart = 0x72626567,    // 'rbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of an audio region.</summary>
 		CAFRegionEnd = 0x72626567,  // 'rend'
-		/// <summary>To be added.</summary>
+		/// <summary>A point within a region used to align it with other audio.</summary>
 		CAFRegionSyncPoint = 0x72737963,    // 'rsyc'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of an audio selection.</summary>
 		CAFSelectionStart = 0x73626567, // 'sbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of an audio selection.</summary>
 		CAFSelectionEnd = 0x73626567,   // 'send'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the source range for an edit.</summary>
 		CAFEditSourceBegin = 0x63626567,    // 'cbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the source range for an edit.</summary>
 		CAFEditSourceEnd = 0x63626567,  // 'cend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the destination range for an edit.</summary>
 		CAFEditDestinationBegin = 0x64626567,   // 'dbeg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the destination range for an edit.</summary>
 		CAFEditDestinationEnd = 0x64626567, // 'dend'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopStart = 0x736c6267,   // 'slbg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the loop used while an instrument note is held.</summary>
 		CAFSustainLoopEnd = 0x736c6265, // 'slen'
-		/// <summary>To be added.</summary>
+		/// <summary>The start of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopStart = 0x726c6267,   // 'rlbg'
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the loop used after an instrument note is released.</summary>
 		CAFReleaseLoopEnd = 0x726c6265, // 'rlen'
-		/// <summary>To be added.</summary>
+		/// <summary>A saved playback position.</summary>
 		CAFSavedPlayPosition = 0x73706c79,  // 'sply'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical tempo is set.</summary>
 		CAFTempo = 0x746d706f,  // 'tmpo'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical time signature is set.</summary>
 		CAFTimeSignature = 0x74736967,  // 'tsig'
-		/// <summary>To be added.</summary>
+		/// <summary>A position where a musical key signature is set.</summary>
 		CAFKeySignature = 0x6b736967,   // 'ksig'
 	}
 
@@ -2471,167 +2472,302 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Metadata-like information relating to a particular audio file.</summary>
+	/// <remarks>Changes to this dictionary do not write metadata back to the audio file.</remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class AudioFileInfoDictionary : DictionaryContainer {
+		// AudioFile.h defines these keys as plain C strings and instructs callers to construct CFStrings from them.
+		const string AlbumKey = "album";
+		const string ApproximateDurationInSecondsKey = "approximate duration in seconds";
+		const string ArtistKey = "artist";
+		const string ChannelLayoutKey = "channel layout";
+		const string ComposerKey = "composer";
+		const string CommentsKey = "comments";
+		const string CopyrightKey = "copyright";
+		const string EncodingApplicationKey = "encoding application";
+		const string GenreKey = "genre";
+		const string ISRCKey = "ISRC";
+		const string KeySignatureKey = "key signature";
+		const string LyricistKey = "lyricist";
+		const string NominalBitRateKey = "nominal bit rate";
+		const string RecordedDateKey = "recorded date";
+		const string SourceBitDepthKey = "source bit depth";
+		const string SourceEncoderKey = "source encoder";
+		const string SubTitleKey = "subtitle";
+		const string TempoKey = "tempo";
+		const string TimeSignatureKey = "time signature";
+		const string TitleKey = "title";
+		const string TrackNumberKey = "track number";
+		const string YearKey = "year";
+
 		internal AudioFileInfoDictionary (NSDictionary dict)
 			: base (dict)
 		{
 		}
 
-		/// <summary>The album.</summary>
+		/// <summary>Gets or sets the album.</summary>
+		/// <value>The album, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Album {
 			get {
-				return GetStringValue ("album");
+				return GetStringValue (AlbumKey);
+			}
+			set {
+				using (var key = new NSString (AlbumKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>An approximate duration in seconds.</summary>
+		/// <summary>Gets or sets the approximate duration in seconds as a string.</summary>
+		/// <value>The duration string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ApproximateDurationInSeconds {
 			get {
-				return GetStringValue ("approximate duration in seconds");
+				return GetStringValue (ApproximateDurationInSecondsKey);
+			}
+			set {
+				using (var key = new NSString (ApproximateDurationInSecondsKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The artist.</summary>
+		/// <summary>Gets or sets the artist.</summary>
+		/// <value>The artist, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Artist {
 			get {
-				return GetStringValue ("artist");
+				return GetStringValue (ArtistKey);
+			}
+			set {
+				using (var key = new NSString (ArtistKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The channel layout.</summary>
+		/// <summary>Gets or sets the channel layout as a string.</summary>
+		/// <value>The channel layout string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ChannelLayout {
 			get {
-				return GetStringValue ("channel layout");
+				return GetStringValue (ChannelLayoutKey);
+			}
+			set {
+				using (var key = new NSString (ChannelLayoutKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The composer.</summary>
+		/// <summary>Gets or sets the composer.</summary>
+		/// <value>The composer, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Composer {
 			get {
-				return GetStringValue ("composer");
+				return GetStringValue (ComposerKey);
+			}
+			set {
+				using (var key = new NSString (ComposerKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>Any comments.</summary>
+		/// <summary>Gets or sets the comments.</summary>
+		/// <value>The comments, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Comments {
 			get {
-				return GetStringValue ("comments");
+				return GetStringValue (CommentsKey);
+			}
+			set {
+				using (var key = new NSString (CommentsKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The copyright.</summary>
+		/// <summary>Gets or sets the copyright information.</summary>
+		/// <value>The copyright information, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Copyright {
 			get {
-				return GetStringValue ("copyright");
+				return GetStringValue (CopyrightKey);
+			}
+			set {
+				using (var key = new NSString (CopyrightKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The encoding application.</summary>
+		/// <summary>Gets or sets the application used to encode the audio.</summary>
+		/// <value>The encoding application, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? EncodingApplication {
 			get {
-				return GetStringValue ("encoding application");
+				return GetStringValue (EncodingApplicationKey);
+			}
+			set {
+				using (var key = new NSString (EncodingApplicationKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The genre.</summary>
+		/// <summary>Gets or sets the genre.</summary>
+		/// <value>The genre, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Genre {
 			get {
-				return GetStringValue ("genre");
+				return GetStringValue (GenreKey);
+			}
+			set {
+				using (var key = new NSString (GenreKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The ISRC (International Standard Recording Code) value.</summary>
+		/// <summary>Gets or sets the International Standard Recording Code (ISRC).</summary>
+		/// <value>The ISRC, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ISRC {
 			get {
-				return GetStringValue ("ISRC");
+				return GetStringValue (ISRCKey);
+			}
+			set {
+				using (var key = new NSString (ISRCKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The key signature.</summary>
+		/// <summary>Gets or sets the musical key signature.</summary>
+		/// <value>The key signature, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? KeySignature {
 			get {
-				return GetStringValue ("key signature");
+				return GetStringValue (KeySignatureKey);
+			}
+			set {
+				using (var key = new NSString (KeySignatureKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The lyricist.</summary>
+		/// <summary>Gets or sets the lyricist.</summary>
+		/// <value>The lyricist, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Lyricist {
 			get {
-				return GetStringValue ("lyricist");
+				return GetStringValue (LyricistKey);
+			}
+			set {
+				using (var key = new NSString (LyricistKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The nominal bitrate.</summary>
+		/// <summary>Gets or sets the nominal bit rate as a string.</summary>
+		/// <value>The bit rate string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? NominalBitRate {
 			get {
-				return GetStringValue ("nominal bit rate");
+				return GetStringValue (NominalBitRateKey);
+			}
+			set {
+				using (var key = new NSString (NominalBitRateKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The recorded date.</summary>
+		/// <summary>Gets or sets the recording date as a string.</summary>
+		/// <value>The recording date string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? RecordedDate {
 			get {
-				return GetStringValue ("recorded date");
+				return GetStringValue (RecordedDateKey);
+			}
+			set {
+				using (var key = new NSString (RecordedDateKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The source bit depth.</summary>
+		/// <summary>Gets or sets the source bit depth as a string.</summary>
+		/// <value>The source bit depth string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SourceBitDepth {
 			get {
-				return GetStringValue ("source bit depth");
+				return GetStringValue (SourceBitDepthKey);
+			}
+			set {
+				using (var key = new NSString (SourceBitDepthKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The source encoder.</summary>
+		/// <summary>Gets or sets the source encoder.</summary>
+		/// <value>The source encoder, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SourceEncoder {
 			get {
-				return GetStringValue ("source encoder");
+				return GetStringValue (SourceEncoderKey);
+			}
+			set {
+				using (var key = new NSString (SourceEncoderKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The subtitle.</summary>
+		/// <summary>Gets or sets the subtitle.</summary>
+		/// <value>The subtitle, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SubTitle {
 			get {
-				return GetStringValue ("subtitle");
+				return GetStringValue (SubTitleKey);
+			}
+			set {
+				using (var key = new NSString (SubTitleKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The tempo.</summary>
+		/// <summary>Gets or sets the tempo as a string.</summary>
+		/// <value>The tempo string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Tempo {
 			get {
-				return GetStringValue ("tempo");
+				return GetStringValue (TempoKey);
+			}
+			set {
+				using (var key = new NSString (TempoKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The time signature.</summary>
+		/// <summary>Gets or sets the musical time signature.</summary>
+		/// <value>The time signature, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? TimeSignature {
 			get {
-				return GetStringValue ("time signature");
+				return GetStringValue (TimeSignatureKey);
+			}
+			set {
+				using (var key = new NSString (TimeSignatureKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The title.</summary>
+		/// <summary>Gets or sets the title.</summary>
+		/// <value>The title, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Title {
 			get {
-				return GetStringValue ("title");
+				return GetStringValue (TitleKey);
+			}
+			set {
+				using (var key = new NSString (TitleKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The track number.</summary>
+		/// <summary>Gets or sets the track number as a string.</summary>
+		/// <value>The track number string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? TrackNumber {
 			get {
-				return GetStringValue ("track number");
+				return GetStringValue (TrackNumberKey);
+			}
+			set {
+				using (var key = new NSString (TrackNumberKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The year.</summary>
+		/// <summary>Gets or sets the year as a string.</summary>
+		/// <value>The year string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Year {
 			get {
-				return GetStringValue ("year");
+				return GetStringValue (YearKey);
+			}
+			set {
+				using (var key = new NSString (YearKey))
+					SetStringValue (key, value);
 			}
 		}
 	}

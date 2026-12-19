@@ -3,11 +3,10 @@ using System.ComponentModel;
 
 namespace HomeKit {
 
-	/// <summary>Enumerates possible failures in Home Kit operations.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Error codes returned by HomeKit operations.</summary>
 	[Native ("HMErrorCode")]
 	public enum HMError : long {
-		/// <summary>An unexpected error occurred..</summary>
+		/// <summary>An unexpected error occurred.</summary>
 		UnexpectedError = -1,
 		/// <summary>The container already has the object and another cannot be added.</summary>
 		AlreadyExists = 1,
@@ -123,7 +122,7 @@ namespace HomeKit {
 		InvalidMessageSize = 56,
 		/// <summary>A failure occurred while attempting to discover an accessory.</summary>
 		AccessoryDiscoveryFailed = 57,
-		/// <summary>The was a client request error.</summary>
+		/// <summary>An error occurred while processing the client's request.</summary>
 		ClientRequestError = 58,
 		/// <summary>The accessory response indicated an error.</summary>
 		AccessoryResponseError = 59,
@@ -160,6 +159,7 @@ namespace HomeKit {
 		/// <summary>The user or application is not signed in to iCloud.</summary>
 		NotSignedIntoICloud = 75,
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="NotSignedIntoICloud" />.</summary>
 		[Obsolete ("Use 'NotSignedIntoICloud' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		NotSignedIntoiCloud = NotSignedIntoICloud,
@@ -198,29 +198,41 @@ namespace HomeKit {
 		/// <summary>The network was not compatible.</summary>
 		IncompatibleNetwork = 90,
 		// iOS 11
-		/// <summary>No compatible hub could be found.</summary>
+		/// <summary>No home hub was available.</summary>
 		NoHomeHub = 91,
 		/// <summary>The hub was not compatible.</summary>
 		IncompatibleHomeHub = 92, // HMErrorCodeNoCompatibleHomeHub introduced and deprecated on iOS 11. HMErrorCodeIncompatibleHomeHub = HMErrorCodeNoCompatibleHomeHub.
 		/// <summary>The accessory could not be added because it was not compatible with HomeKit.</summary>
 		IncompatibleAccessory = 93,
+		/// <summary>An object with a similar name already exists.</summary>
 		ObjectWithSimilarNameExists = 95,
+		/// <summary>The accessory's ownership could not be established.</summary>
 		OwnershipFailure = 96,
+		/// <summary>The home already has the maximum number of accessories of this type.</summary>
 		MaximumAccessoriesOfTypeInHome = 97,
+		/// <summary>HomeKit could not generate Wi-Fi credentials.</summary>
 		WiFiCredentialGenerationFailed = 98,
 		// iOS 14
+		/// <summary>The operation does not support enterprise networks.</summary>
 		EnterpriseNetworkNotSupported = 99,
+		/// <summary>The operation timed out while waiting for the accessory.</summary>
 		TimedOutWaitingForAccessory = 100,
+		/// <summary>Communication with the accessory failed.</summary>
 		AccessoryCommunicationFailure = 101,
+		/// <summary>The accessory could not join the network.</summary>
 		FailedToJoinNetwork = 102,
 		// iOS 15
+		/// <summary>The accessory is suspended.</summary>
 		AccessoryIsSuspended = 103,
 		// iOS 17.4
+		/// <summary>Part of the communication failed.</summary>
 		PartialCommunicationFailure = 104,
 		// iOS 18.4
+		/// <summary>The home must be upgraded before the operation can proceed.</summary>
 		HomeUpgradeRequired = 105,
 #if !XAMCORE_5_0
 		// iOS 26.1 - Apple removed this enum value from native headers in Xcode 26.4
+		/// <summary>The operation exceeded a quota.</summary>
 		QuotaExceeded = 106,
 #endif
 	}
@@ -228,7 +240,6 @@ namespace HomeKit {
 
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates known types of <see cref="HomeKit.HMCharacteristic" />.</summary>
-	[MacCatalyst (14, 0)]
 	public enum HMCharacteristicType {
 		/// <summary>No type is specified.</summary>
 		None,
@@ -379,506 +390,438 @@ namespace HomeKit {
 		LockManagementAutoSecureTimeout,
 
 		/// <summary>A measure of air quality. </summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeAirParticulateDensity")]
 		AirParticulateDensity,
 
 		/// <summary>The size of the particles measured for air quality purposes. The value is an element in the <see cref="HomeKit.HMCharacteristicValueAirParticulate" /> enum.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeAirParticulateSize")]
 		AirParticulateSize,
 
 		/// <summary>Measure of air quality. The value is an element in the <see cref="HomeKit.HMCharacteristicValueAirQuality" /> enum.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeAirQuality")]
 		AirQuality,
 
 		/// <summary>A power level. The result is a <see langword="byte" /> representing the percentage of charge in the range [0..100]</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeBatteryLevel")]
 		BatteryLevel,
 
 		/// <summary>Indicates the presence of CO2. The result is a <see langword="byte" /> where 0 indicates normal CO2 levels.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonDioxideDetected")]
 		CarbonDioxideDetected,
 
 		/// <summary>The measured level of CO2. The result is a <see langword="float" /> indicating CO2 parts-per-million.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonDioxideLevel")]
 		CarbonDioxideLevel,
 
 		/// <summary>The highest recorded CO2 level. The resultis a <see langword="float" /> indicating CO2 parts-per-million.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonDioxidePeakLevel")]
 		CarbonDioxidePeakLevel,
 
 		/// <summary>Indicates the presence of CO. The result is a <see langword="byte" /> where 0 indicates normal CO levels.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonMonoxideDetected")]
 		CarbonMonoxideDetected,
 
 		/// <summary>The measured level of CO. The result is a <see langword="float" /> indicating CO parts-per-million.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonMonoxideLevel")]
 		CarbonMonoxideLevel,
 
 		/// <summary>The highest measured level of CO. The result is a <see langword="float" /> indicating CO parts-per-million.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCarbonMonoxidePeakLevel")]
 		CarbonMonoxidePeakLevel,
 
 		/// <summary>A value in <see cref="HomeKit.HMCharacteristicValueChargingState" />.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeChargingState")]
 		ChargingState,
 
 		/// <summary>A value in <see cref="HomeKit.HMCharacteristicValueContactState" />.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeContactState")]
 		ContactState,
 
 		/// <summary>The security system state. Will be a value in <see cref="HomeKit.HMCharacteristicValueCurrentSecuritySystemState" />.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentSecuritySystemState")]
 		CurrentSecuritySystemState,
 
 		/// <summary>A float measuring the tilt from horizontal in degrees.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentHorizontalTilt")]
 		CurrentHorizontalTilt,
 
 		/// <summary>The luminance, in lux.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentLightLevel")]
 		CurrentLightLevel,
 
 		/// <summary>A <see langword="byte" /> between 0 and 100, representing the percent a door or window is open.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentPosition")]
 		CurrentPosition,
 
 		/// <summary>The current tilt, in degrees.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentVerticalTilt")]
 		CurrentVerticalTilt,
 
 		/// <summary>Developers should not use this deprecated field. Developers should use 'HMAccessory.FirmwareVersion' instead.</summary>
 		[Deprecated (PlatformName.TvOS, 11, 0, message: "Use 'HMAccessory.FirmwareVersion' instead.")]
 		[Deprecated (PlatformName.iOS, 11, 0, message: "Use 'HMAccessory.FirmwareVersion' instead.")]
-		[MacCatalyst (14, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'HMAccessory.FirmwareVersion' instead.")]
 		[Field ("HMCharacteristicTypeFirmwareVersion")]
 		FirmwareVersion,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The accessory's hardware version string.</summary>
 		[Field ("HMCharacteristicTypeHardwareVersion")]
 		HardwareVersion,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>A Boolean value that tells the accessory to hold its current position.</summary>
 		[Field ("HMCharacteristicTypeHoldPosition")]
 		HoldPosition,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The type of button press, represented by <see cref="HMCharacteristicValueInputEvent" />.</summary>
 		[Field ("HMCharacteristicTypeInputEvent")]
 		InputEvent,
 
 		/// <summary>A <see langword="byte" /> whose value will be either 0 (no leak detected) or 1 (leak detected).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeLeakDetected")]
 		LeakDetected,
 
 		/// <summary>A <see langword="byte" /> whose value will either be 0 (no occupancy detected) or 1 (occupancy detected).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeOccupancyDetected")]
 		OccupancyDetected,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The programmable switch's output state for display purposes.</summary>
 		[Field ("HMCharacteristicTypeOutputState")]
 		OutputState,
 
 		/// <summary>The result will be an element in the <see cref="HomeKit.HMCharacteristicValuePositionState" /> enum.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypePositionState")]
 		PositionState,
 
 		/// <summary>A <see langword="byte" /> that will either be 0 (no smoke detected) or 1 (smoke detected).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeSmokeDetected")]
 		SmokeDetected,
 
 		/// <summary>Returns the accessory's software version in a <see langword="string" />.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeSoftwareVersion")]
 		SoftwareVersion,
 
 		/// <summary>A Boolean indicating whether a service is active.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeStatusActive")]
 		StatusActive,
 
 		/// <summary>A <see langword="byte" /> whose value will either be 0 (no fault) or 1 (the system is in a fault state).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeStatusFault")]
 		StatusFault,
 
 		/// <summary>A <see langword="byte" /> whose value will either be 0 (not jammed) or 1 (jammed).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeStatusJammed")]
 		StatusJammed,
 
 		/// <summary>A <see langword="byte" /> whose value will either be 0 (battery level is not low) or 1 (battery is low).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeStatusLowBattery")]
 		StatusLowBattery,
 
 		/// <summary>A <see langword="byte" /> whose value will either be 0 (no tampering detected) or 1 (tampering detected).</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeStatusTampered")]
 		StatusTampered,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested security mode, represented by <see cref="HMCharacteristicValueTargetSecuritySystemState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetSecuritySystemState")]
 		TargetSecuritySystemState,
 
 		/// <summary>The desired horizontal tilt, in arc degrees.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeTargetHorizontalTilt")]
 		TargetHorizontalTilt,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested position, expressed as a percentage of the accessory's range of motion.</summary>
 		[Field ("HMCharacteristicTypeTargetPosition")]
 		TargetPosition,
 
 		/// <summary>The desired vertical tilt, in arc degrees.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeTargetVerticalTilt")]
 		TargetVerticalTilt,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's streaming status as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeStreamingStatus")]
 		StreamingStatus,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera stream's endpoint setup data, encoded as TLV8.</summary>
 		[Field ("HMCharacteristicTypeSetupStreamEndpoint")]
 		SetupStreamEndpoint,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's supported video streaming configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedVideoStreamConfiguration")]
 		SupportedVideoStreamConfiguration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's supported audio streaming configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedAudioStreamConfiguration")]
 		SupportedAudioStreamConfiguration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's supported RTP configurations as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSupportedRTPConfiguration")]
 		SupportedRtpConfiguration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The selected camera streaming configuration as TLV8-encoded data.</summary>
 		[Field ("HMCharacteristicTypeSelectedStreamConfiguration")]
 		SelectedStreamConfiguration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The audio volume as a percentage.</summary>
 		[Field ("HMCharacteristicTypeVolume")]
 		Volume,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>A Boolean value that indicates whether audio is muted.</summary>
 		[Field ("HMCharacteristicTypeMute")]
 		Mute,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>A Boolean value that indicates whether night vision is enabled.</summary>
 		[Field ("HMCharacteristicTypeNightVision")]
 		NightVision,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's optical zoom factor.</summary>
 		[Field ("HMCharacteristicTypeOpticalZoom")]
 		OpticalZoom,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera's digital zoom factor.</summary>
 		[Field ("HMCharacteristicTypeDigitalZoom")]
 		DigitalZoom,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The camera image's rotation angle: 0, 90, 180, or 270 degrees.</summary>
 		[Field ("HMCharacteristicTypeImageRotation")]
 		ImageRotation,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>A Boolean value that indicates whether the camera image is mirrored.</summary>
 		[Field ("HMCharacteristicTypeImageMirroring")]
 		ImageMirroring,
 
 		/// <summary>A Boolean that tells whether a service is active.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeActive")]
 		Active,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentAirPurifierState" /> value that indicates the fan state state.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The air purifier's current operating state, represented by <see cref="HMCharacteristicValueCurrentAirPurifierState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentAirPurifierState")]
 		CurrentAirPurifierState,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested air purifier mode, represented by <see cref="HMCharacteristicValueTargetAirPurifierState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetAirPurifierState")]
 		TargetAirPurifierState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentFanState" /> value that indicates the fan state state.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The fan's current operating state, represented by <see cref="HMCharacteristicValueCurrentFanState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentFanState")]
 		CurrentFanState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentHeaterCoolerState" /> value that indicates the fan state state.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The heater or cooler's current operating state, represented by <see cref="HMCharacteristicValueCurrentHeaterCoolerState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentHeaterCoolerState")]
 		CurrentHeaterCoolerState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentHumidifierDehumidifierState" /> value that indicates the fan state state.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The humidifier or dehumidifier's current operating state, represented by <see cref="HMCharacteristicValueCurrentHumidifierDehumidifierState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentHumidifierDehumidifierState")]
 		CurrentHumidifierDehumidifierState,
 
-		/// <summary>A <see cref="HomeKit.HMCharacteristicValueCurrentSlatState" /> value that indicates the lock mechanism state.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The slats' current motion state, represented by <see cref="HMCharacteristicValueCurrentSlatState" />.</summary>
 		[Field ("HMCharacteristicTypeCurrentSlatState")]
 		CurrentSlatState,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The water level as a percentage.</summary>
 		[Field ("HMCharacteristicTypeWaterLevel")]
 		WaterLevel,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether the filter needs replacing, represented by <see cref="HMCharacteristicValueFilterChange" />.</summary>
 		[Field ("HMCharacteristicTypeFilterChangeIndication")]
 		FilterChangeIndication,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The percentage of filter life remaining.</summary>
 		[Field ("HMCharacteristicTypeFilterLifeLevel")]
 		FilterLifeLevel,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>A write-only characteristic that resets the filter change indication when set to <see langword="true" />.</summary>
 		[Field ("HMCharacteristicTypeFilterResetChangeIndication")]
 		FilterResetChangeIndication,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether the accessory's physical controls are locked, represented by <see cref="HMCharacteristicValueLockPhysicalControlsState" />.</summary>
 		[Field ("HMCharacteristicTypeLockPhysicalControls")]
 		LockPhysicalControls,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether automatic swinging is enabled, represented by <see cref="HMCharacteristicValueSwingMode" />.</summary>
 		[Field ("HMCharacteristicTypeSwingMode")]
 		SwingMode,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested heating or cooling mode, represented by <see cref="HMCharacteristicValueTargetHeaterCoolerState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetHeaterCoolerState")]
 		TargetHeaterCoolerState,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested humidity control mode, represented by <see cref="HMCharacteristicValueTargetHumidifierDehumidifierState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetHumidifierDehumidifierState")]
 		TargetHumidifierDehumidifierState,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested fan mode, represented by <see cref="HMCharacteristicValueTargetFanState" />.</summary>
 		[Field ("HMCharacteristicTypeTargetFanState")]
 		TargetFanState,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The orientation of the slats, represented by <see cref="HMCharacteristicValueSlatType" />.</summary>
 		[Field ("HMCharacteristicTypeSlatType")]
 		SlatType,
 
 		/// <summary>The current tilt, in degrees.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeCurrentTilt")]
 		CurrentTilt,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested tilt angle in degrees.</summary>
 		[Field ("HMCharacteristicTypeTargetTilt")]
 		TargetTilt,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of ozone in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeOzoneDensity")]
 		OzoneDensity,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of nitrogen dioxide in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeNitrogenDioxideDensity")]
 		NitrogenDioxideDensity,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of sulfur dioxide in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeSulphurDioxideDensity")]
 		SulphurDioxideDensity,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of airborne particles up to 2.5 micrometers in diameter, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypePM2_5Density")]
 		PM2_5Density,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of airborne particles up to 10 micrometers in diameter, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypePM10Density")]
 		PM10Density,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The concentration of volatile organic compounds in the air, in micrograms per cubic meter.</summary>
 		[Field ("HMCharacteristicTypeVolatileOrganicCompoundDensity")]
 		VolatileOrganicCompoundDensity,
 
 		/// <summary>The threshold relative humidity at which the dehumidifier starts.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeDehumidifierThreshold")]
 		DehumidifierThreshold,
 
 		/// <summary>The relative humidity threshold when the humidifier starts.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeHumidifierThreshold")]
 		HumidifierThreshold,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The type of security alarm, represented by <see cref="HMCharacteristicValueSecuritySystemAlarmType" />.</summary>
 		[Field ("HMCharacteristicTypeSecuritySystemAlarmType")]
 		SecuritySystemAlarmType,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The label style used for services of the same type on an accessory, represented by <see cref="HMCharacteristicValueLabelNamespace" />.</summary>
 		[Field ("HMCharacteristicTypeLabelNamespace")]
 		LabelNamespace,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The one-based index used to label a service when an accessory has multiple services of the same type.</summary>
 		[Field ("HMCharacteristicTypeLabelIndex")]
 		LabelIndex,
 
 		/// <summary>The color temperature of a light.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMCharacteristicTypeColorTemperature")]
 		ColorTemperature,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether a schedule is set or manually overridden, represented by <see cref="HMCharacteristicValueProgramMode" />.</summary>
 		[Field ("HMCharacteristicTypeProgramMode")]
 		ProgramMode,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether the accessory or service is currently in use, represented by <see cref="HMCharacteristicValueUsageState" />.</summary>
 		[Field ("HMCharacteristicTypeInUse")]
 		InUse,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The requested running time in seconds.</summary>
 		[Field ("HMCharacteristicTypeSetDuration")]
 		SetDuration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The remaining running time in seconds.</summary>
 		[Field ("HMCharacteristicTypeRemainingDuration")]
 		RemainingDuration,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The valve's purpose, represented by <see cref="HMCharacteristicValueValveType" />.</summary>
 		[Field ("HMCharacteristicTypeValveType")]
 		ValveType,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Whether the service is configured, represented by <see cref="HMCharacteristicValueConfigurationState" />.</summary>
 		[Field ("HMCharacteristicTypeIsConfigured")]
 		IsConfigured,
 
+		/// <summary>The kind of television input source, represented by <see cref="HMCharacteristicValueInputSourceType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeInputSourceType")]
 		InputSourceType,
 
+		/// <summary>The kind of device associated with a television input, represented by <see cref="HMCharacteristicValueInputDeviceType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeInputDeviceType")]
 		InputDeviceType,
 
+		/// <summary>Whether closed captions are enabled, represented by <see cref="HMCharacteristicValueClosedCaptions" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeClosedCaptions")]
 		ClosedCaptions,
 
+		/// <summary>Whether to show the television's power mode selection, represented by <see cref="HMCharacteristicValuePowerModeSelection" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypePowerModeSelection")]
 		PowerModeSelection,
 
+		/// <summary>The television's current playback state, represented by <see cref="HMCharacteristicValueCurrentMediaState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeCurrentMediaState")]
 		CurrentMediaState,
 
+		/// <summary>A television remote-control command, represented by <see cref="HMCharacteristicValueRemoteKey" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeRemoteKey")]
 		RemoteKey,
 
+		/// <summary>The television's picture preset, represented by <see cref="HMCharacteristicValuePictureMode" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypePictureMode")]
 		PictureMode,
 
+		/// <summary>The name configured for the service, such as a television input name.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeConfiguredName")]
 		ConfiguredName,
 
+		/// <summary>The unsigned 32-bit identifier assigned to an input source.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeIdentifier")]
 		Identifier,
 
+		/// <summary>The unsigned 32-bit identifier of the currently selected input source.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeActiveIdentifier")]
 		ActiveIdentifier,
 
+		/// <summary>Whether to show or hide a television input source, represented by <see cref="HMCharacteristicValueTargetVisibilityState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeTargetVisibilityState")]
 		TargetVisibilityState,
 
+		/// <summary>The current visibility of a television input source, represented by <see cref="HMCharacteristicValueCurrentVisibilityState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeCurrentVisibilityState")]
 		CurrentVisibilityState,
 
+		/// <summary>Whether the router has deployed its HomeKit configuration, represented by <see cref="HMCharacteristicValueRouterStatus" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeRouterStatus")]
 		RouterStatus,
 
+		/// <summary>The status of the router's wide-area network connections as TLV8-encoded data.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeWANStatusList")]
 		WanStatusList,
 
+		/// <summary>The connection state of a Wi-Fi satellite, represented by <see cref="HMCharacteristicValueWiFiSatelliteStatus" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeWiFiSatelliteStatus")]
 		WiFiSatelliteStatus,
 
+		/// <summary>The kind of volume control the accessory supports, represented by <see cref="HMCharacteristicValueVolumeControlType" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeVolumeControlType")]
 		VolumeControlType,
 
+		/// <summary>A request to raise or lower the volume, represented by <see cref="HMCharacteristicValueVolumeSelector" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeVolumeSelector")]
 		VolumeSelector,
 
+		/// <summary>The requested playback state, represented by <see cref="HMCharacteristicValueTargetMediaState" />.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMCharacteristicTypeTargetMediaState")]
 		TargetMediaState,
@@ -886,7 +829,6 @@ namespace HomeKit {
 
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates units of measure that might be associated with a <see cref="HomeKit.HMCharacteristic" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum HMCharacteristicMetadataUnits {
 		/// <summary>Indicates no unit, or a dimensionless unit.</summary>
 		None,
@@ -899,22 +841,17 @@ namespace HomeKit {
 		/// <summary>Indicates a unit that measures degrees of arc.</summary>
 		ArcDegree,
 		/// <summary>The SI unit of time.</summary>
-		[MacCatalyst (13, 1)]
 		Seconds,
 		/// <summary>The SI unit of luminance.</summary>
-		[MacCatalyst (13, 1)]
 		Lux,
 		/// <summary>A unit often used for measuring concentrations in liquids or gas.</summary>
-		[MacCatalyst (13, 1)]
 		PartsPerMillion,
 		/// <summary>A unit often used for measuring air quality.</summary>
-		[MacCatalyst (13, 1)]
 		MicrogramsPerCubicMeter,
 	}
 
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates known types of <see cref="HomeKit.HMService" />.</summary>
-	[MacCatalyst (14, 0)]
 	[Flags]
 	public enum HMServiceType {
 		/// <summary>Indicates the absence of a service.</summary>
@@ -957,182 +894,153 @@ namespace HomeKit {
 		LockManagement,
 
 		/// <summary>A sensor that monitors air quality.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeAirQualitySensor")]
 		AirQualitySensor,
 
 		/// <summary>An energy storage device.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeBattery")]
 		Battery,
 
 		/// <summary>A sensor that detects CO2.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeCarbonDioxideSensor")]
 		CarbonDioxideSensor,
 
 		/// <summary>A sensor that detects CO.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeCarbonMonoxideSensor")]
 		CarbonMonoxideSensor,
 
 		/// <summary>A sensor that detects physical contact.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeContactSensor")]
 		ContactSensor,
 
 		/// <summary>A door.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeDoor")]
 		Door,
 
 		/// <summary>A sensor that monitors the water content of the air.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeHumiditySensor")]
 		HumiditySensor,
 
 		/// <summary>A sensor for detecting seepage.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeLeakSensor")]
 		LeakSensor,
 
 		/// <summary>A sensor that monitors luminance.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeLightSensor")]
 		LightSensor,
 
 		/// <summary>A device that senses movement.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeMotionSensor")]
 		MotionSensor,
 
 		/// <summary>A device that detects occupancy using an unspecified technology.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeOccupancySensor")]
 		OccupancySensor,
 
 		/// <summary>A system that can be armed and will trigger alerts.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeSecuritySystem")]
 		SecuritySystem,
 
 		/// <summary>A switch that maintains internal state and rules.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeStatefulProgrammableSwitch")]
 		StatefulProgrammableSwitch,
 
 		/// <summary>A switch that does not maintain internal state.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeStatelessProgrammableSwitch")]
 		StatelessProgrammableSwitch,
 
 		/// <summary>A detector used to monitor smoke or fire.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeSmokeSensor")]
 		SmokeSensor,
 
 		/// <summary>A thermometer.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeTemperatureSensor")]
 		TemperatureSensor,
 
 		/// <summary>A pane of glass.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeWindow")]
 		Window,
 
 		/// <summary>Drapes or shades.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeWindowCovering")]
 		WindowCovering,
 
 		/// <summary>A camera management interface.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeCameraRTPStreamManagement")]
 		CameraRtpStreamManagement,
 
 		/// <summary>A video camera.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeCameraControl")]
 		CameraControl,
 
 		/// <summary>An audio sensor.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeMicrophone")]
 		Microphone,
 
 		/// <summary>A speaker.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeSpeaker")]
 		Speaker,
 
 		/// <summary>A doorbell.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMServiceTypeDoorbell")]
 		Doorbell,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls an air purifier and reports its operating state.</summary>
 		[Field ("HMServiceTypeAirPurifier")]
 		AirPurifier,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls a fan that circulates or exhausts air.</summary>
 		[Field ("HMServiceTypeVentilationFan")]
 		VentilationFan,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Reports filter life and whether the filter needs replacing.</summary>
 		[Field ("HMServiceTypeFilterMaintenance")]
 		FilterMaintenance,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls heating and cooling and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHeaterCooler")]
 		HeaterCooler,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls humidification and dehumidification and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHumidifierDehumidifier")]
 		HumidifierDehumidifier,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls adjustable slats and reports their state.</summary>
 		[Field ("HMServiceTypeSlats")]
 		Slats,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Defines how to label multiple services of the same type on one accessory.</summary>
 		[Field ("HMServiceTypeLabel")]
 		Label,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls watering and reports the irrigation system's status.</summary>
 		[Field ("HMServiceTypeIrrigationSystem")]
 		IrrigationSystem,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls a valve and reports whether it is in use.</summary>
 		[Field ("HMServiceTypeValve")]
 		Valve,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>Controls water delivery from a faucet.</summary>
 		[Field ("HMServiceTypeFaucet")]
 		Faucet,
 
+		/// <summary>Controls a television's playback, picture settings, and input selection.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeTelevision")]
 		Television,
 
+		/// <summary>Describes a selectable television input and its visibility.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeInputSource")]
 		InputSource,
 
+		/// <summary>Represents a Wi-Fi router and reports its HomeKit configuration status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiRouter")]
 		WiFiRouter,
 
+		/// <summary>Represents a Wi-Fi satellite and reports its connection status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiSatellite")]
 		WiFiSatellite,
@@ -1140,7 +1048,6 @@ namespace HomeKit {
 
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates the data types that can represent characteristics.</summary>
-	[MacCatalyst (13, 1)]
 	public enum HMCharacteristicMetadataFormat {
 		/// <summary>The data format is either unspecified or unknown.</summary>
 		None,
@@ -1171,7 +1078,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states that a door can be in.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueDoorState : long {
 		/// <summary>The door is open.</summary>
@@ -1187,7 +1093,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states that an indoor climate control unit can be in.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueHeatingCooling : long {
 		/// <summary>The unit is off.</summary>
@@ -1201,7 +1106,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates rotation directions.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueRotationDirection : long {
 		/// <summary>The object is rotating in a clockwise direction within its coordinate system.</summary>
@@ -1211,7 +1115,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates two common temperature measurement systems.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueTemperatureUnit : long {
 		/// <summary>Celsius.</summary>
@@ -1221,7 +1124,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states that a lock can be in.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueLockMechanismState : long {
 		/// <summary>The lock is unlocked.</summary>
@@ -1235,7 +1137,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates values that describe the last known action that was taken on a lock.</summary>
-	[MacCatalyst (14, 0)]
 	[Native ("HMCharacteristicValueLockMechanismLastKnownAction")]
 	// in iOS 8.3 this was renamed HMCharacteristicValueLockMechanismLastKnownAction but that would be a breaking change for us
 	public enum HMCharacteristicValueLockMechanism : long {
@@ -1264,7 +1165,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the particulate sizes supported by HomeKit.</summary>
-	[MacCatalyst (14, 0)]
 	[Native ("HMCharacteristicValueAirParticulateSize")]
 	public enum HMCharacteristicValueAirParticulate : long {
 		/// <summary>Particles of size 2.5 micrometers (2.5 μm).</summary>
@@ -1274,7 +1174,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states of a security system.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueCurrentSecuritySystemState : long {
 		/// <summary>The system is alarmed appropriately for a user who is home and active.</summary>
@@ -1290,7 +1189,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states of an object that opens and closes.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValuePositionState : long {
 		/// <summary>The mechanism is in the act of closing.</summary>
@@ -1302,7 +1200,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the status of a security system.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueTargetSecuritySystemState : long {
 		/// <summary>The system is alarmed in the manner appropriate to the users being home and awake.</summary>
@@ -1316,7 +1213,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the valid battery status values.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueBatteryStatus : long {
 		/// <summary>The charge level is higher than <see cref="HomeKit.HMCharacteristicValueBatteryStatus.Low" />.</summary>
@@ -1326,7 +1222,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the state of a jammed device.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueJammedStatus : long {
 		/// <summary>The device is not jammed.</summary>
@@ -1336,7 +1231,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states of a device that detected tampering.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueTamperedStatus : long {
 		/// <summary>Tampering was not detected.</summary>
@@ -1346,7 +1240,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the values of a device that detects leaks.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueLeakStatus : long {
 		/// <summary>A leak is not detected.</summary>
@@ -1356,7 +1249,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the state of a smoke detector.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueSmokeDetectionStatus : long {
 		/// <summary>Smoke is not detected.</summary>
@@ -1366,20 +1258,17 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the state of battery charging.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueChargingState : long {
 		/// <summary>The battery is not charging.</summary>
 		None = 0,
 		/// <summary>The battery is charging.</summary>
 		InProgress,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>The accessory's battery cannot be recharged.</summary>
 		NotChargeable,
 	}
 
 	/// <summary>Enumerates whether contact is detected.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueContactState : long {
 		/// <summary>Contact is detected.</summary>
@@ -1389,7 +1278,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates fault states.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueStatusFault : long {
 		/// <summary>There is no fault.</summary>
@@ -1399,7 +1287,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates detection values.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueCarbonMonoxideDetectionStatus : long {
 		/// <summary>Carbon monoxide was not detected.</summary>
@@ -1409,7 +1296,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates detection values.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueCarbonDioxideDetectionStatus : long {
 		/// <summary>Carbon dioxide was not detected.</summary>
@@ -1419,7 +1305,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates values for occupancy.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueOccupancyStatus : long {
 		/// <summary>The area is not occupied.</summary>
@@ -1429,7 +1314,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the security system alarm type.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueSecuritySystemAlarmType : long {
 		/// <summary>Alarm conditions have been cleared.</summary>
@@ -1440,7 +1324,6 @@ namespace HomeKit {
 
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates the different kinds of <see cref="HomeKit.HMActionSet" />.</summary>
-	[MacCatalyst (13, 1)]
 	public enum HMActionSetType {
 		/// <summary>The <see cref="HomeKit.HMActionSet" /> is not associated with a known kind.</summary>
 		Unknown = -1,
@@ -1455,12 +1338,10 @@ namespace HomeKit {
 		/// <summary>The <see cref="HomeKit.HMActionSet" /> was manually created by the user.</summary>
 		UserDefined,
 		/// <summary>The <see cref="HomeKit.HMActionSet" /> relates to a user-defined trigger.</summary>
-		[MacCatalyst (13, 1)]
 		TriggerOwned,
 	}
 
 	/// <summary>Enumerates the kind of accessories supported by HomeKit.</summary>
-	[MacCatalyst (14, 0)]
 	// conveniance enum (ObjC uses NSString)
 	public enum HMAccessoryCategoryType {
 		/// <summary>An accessory that does not fit into any of the enumerated <see cref="HomeKit.HMAccessoryCategoryType" /> categories.</summary>
@@ -1495,7 +1376,6 @@ namespace HomeKit {
 		/// <summary>An accessory capable of opening and closing a door.</summary>
 		[Obsolete ("Use 'GarageDoorOpener' instead.")]
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		DoorOpener = GarageDoorOpener,
 #endif
 
@@ -1532,104 +1412,99 @@ namespace HomeKit {
 		WindowCovering,
 
 		/// <summary>An accessory that extends network communication.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMAccessoryCategoryTypeRangeExtender")]
 		RangeExtender,
 
 		/// <summary>A video camera that can stream its data over IP networks.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMAccessoryCategoryTypeIPCamera")]
 		IPCamera,
 
 		/// <summary>Represents a video doorbell.</summary>
-		[MacCatalyst (14, 0)]
 		[Field ("HMAccessoryCategoryTypeVideoDoorbell")]
 		VideoDoorbell,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that removes contaminants from the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirPurifier")]
 		AirPurifier,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that warms the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirHeater")]
 		AirHeater,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that cools the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirConditioner")]
 		AirConditioner,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that adds moisture to the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirHumidifier")]
 		AirHumidifier,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that removes moisture from the air.</summary>
 		[Field ("HMAccessoryCategoryTypeAirDehumidifier")]
 		AirDehumidifier,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that sprays water for irrigation.</summary>
 		[Field ("HMAccessoryCategoryTypeSprinkler")]
 		Sprinkler,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that dispenses water from a tap.</summary>
 		[Field ("HMAccessoryCategoryTypeFaucet")]
 		Faucet,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (14, 0)]
+		/// <summary>An accessory that controls water delivery from a shower head.</summary>
 		[Field ("HMAccessoryCategoryTypeShowerHead")]
 		ShowerHead,
 
+		/// <summary>A television that can be controlled through HomeKit.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevision")]
 		Television,
 
+		/// <summary>A set-top box that provides television programming or other media.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevisionSetTopBox")]
 		TelevisionSetTopBox,
 
+		/// <summary>A plug-in device that streams media to a television.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeTelevisionStreamingStick")]
 		TelevisionStreamingStick,
 
+		/// <summary>An accessory that routes network traffic and provides Wi-Fi access.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeWiFiRouter")]
 		WiFiRouter,
 
+		/// <summary>An accessory that plays audio.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeSpeaker")]
 		Speaker,
 
+		/// <summary>An accessory that receives audio from one or more sources.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeAudioReceiver")]
 		AudioReceiver,
 
+		/// <summary>An Apple AirPort networking accessory.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMAccessoryCategoryTypeAirPort")]
 		AirPort,
 	}
 
 	/// <summary>Enumerates events such as sunrise and sunset.</summary>
-	[MacCatalyst (14, 0)]
 	public enum HMSignificantEvent {
 
-		/// <summary>A rough estimate of the time of appearance above the horizon of the upper limb of the nearest star.</summary>
+		/// <summary>The sunrise event.</summary>
 		[Field ("HMSignificantEventSunrise")]
 		Sunrise,
 
-		/// <summary>A rough estimate of the time of disappearance below the horizon of the upper limb of the nearest star.</summary>
+		/// <summary>The sunset event.</summary>
 		[Field ("HMSignificantEventSunset")]
 		Sunset,
 	}
 
 	/// <summary>Enumerates the authorization status of an app to access home data.</summary>
-	[NoMac, MacCatalyst (14, 0)]
+	[NoMac]
 	[Flags]
 	[Native]
 	public enum HMHomeManagerAuthorizationStatus : ulong {
@@ -1642,7 +1517,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates air quality values.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueAirQuality : long {
 		/// <summary>An indeterminate quality.</summary>
@@ -1660,7 +1534,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Enumerates the states of an <see cref="HomeKit.HMCameraStream" />.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCameraStreamState : ulong {
 		/// <summary>The camera is attempting to start streaming.</summary>
@@ -1674,7 +1547,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Settings for camera's with audio devices. Used with <see cref="HomeKit.HMCameraStream.AudioStreamSetting" />.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCameraAudioStreamSetting : ulong {
 		/// <summary>The <see cref="HomeKit.HMCameraAudioStreamSetting" /> describing whether the audio capabilities are muted.</summary>
@@ -1685,292 +1557,267 @@ namespace HomeKit {
 		BidirectionalAudioAllowed = 3,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that may either be locked or unlocked.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether an accessory's physical controls are locked.</summary>
 	[Native]
 	public enum HMCharacteristicValueLockPhysicalControlsState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The physical controls are unlocked.</summary>
 		NotLocked = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The physical controls are locked.</summary>
 		Locked,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of an air purifier.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the air purifier's current operating state.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentAirPurifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is on but is not purifying the air.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier is purifying the air.</summary>
 		Active,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> of an air purifier.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Specifies how the air purifier is controlled.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetAirPurifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user controls the air purifier's operation.</summary>
 		Manual = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The air purifier adjusts its operation automatically.</summary>
 		Automatic,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of an oscillating slat.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the current motion state of adjustable slats.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentSlatState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are not moving.</summary>
 		Stationary = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats cannot move because they are jammed.</summary>
 		Jammed,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are moving back and forth.</summary>
 		Oscillating,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describe a vertical or horizontal slat.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Identifies the orientation of adjustable slats.</summary>
 	[Native]
 	public enum HMCharacteristicValueSlatType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are mounted horizontally.</summary>
 		Horizontal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The slats are mounted vertically.</summary>
 		Vertical,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a filter that must be periodically changed.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether a filter needs replacing.</summary>
 	[Native]
 	public enum HMCharacteristicValueFilterChange : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The filter does not need replacing.</summary>
 		NotNeeded = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The filter needs replacing.</summary>
 		Needed,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a fan.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the fan's current operating state.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentFanState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is on but is not running.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan is running.</summary>
 		Active,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a fan.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Specifies how the fan is controlled.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetFanState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user controls the fan's operation.</summary>
 		Manual = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The fan adjusts its operation automatically.</summary>
 		Automatic,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a heat exchanger.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the current operating state of a heater or cooler.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentHeaterCoolerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The heater or cooler is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is on but is neither heating nor cooling.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is heating.</summary>
 		Heating,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is cooling.</summary>
 		Cooling,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a heater / cooler.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Specifies the requested operating mode of a heater or cooler.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetHeaterCoolerState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory chooses whether to heat or cool.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in heating mode.</summary>
 		Heat,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in cooling mode.</summary>
 		Cool,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the states of a humidifier or dehumidifier.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the current operating state of a humidifier or dehumidifier.</summary>
 	[Native]
 	public enum HMCharacteristicValueCurrentHumidifierDehumidifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The humidifier or dehumidifier is off.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is on but is neither humidifying nor dehumidifying.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is adding moisture to the air.</summary>
 		Humidifying,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory is removing moisture from the air.</summary>
 		Dehumidifying,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a humidifier or dehumidifier.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Specifies the requested operating mode of a humidifier or dehumidifier.</summary>
 	[Native]
 	public enum HMCharacteristicValueTargetHumidifierDehumidifierState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory chooses whether to humidify or dehumidify.</summary>
 		Automatic = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in humidifying mode.</summary>
 		Humidify,
-		/// <summary>To be added.</summary>
+		/// <summary>The accessory operates in dehumidifying mode.</summary>
 		Dehumidify,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describe a swing that can be enabled or disabled.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether an accessory's automatic swing is enabled.</summary>
 	[Native]
 	public enum HMCharacteristicValueSwingMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Automatic swinging is disabled.</summary>
 		Disabled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Automatic swinging is enabled.</summary>
 		Enabled,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be active or inactive.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether a HomeKit accessory service is active.</summary>
 	[Native]
 	public enum HMCharacteristicValueActivationState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is inactive.</summary>
 		Inactive = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is active.</summary>
 		Active,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that describes the forms of a button press.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Identifies the kind of button press reported by an accessory.</summary>
 	[Native]
 	public enum HMCharacteristicValueInputEvent : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed once.</summary>
 		SinglePress = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed twice in quick succession.</summary>
 		DoublePress,
-		/// <summary>To be added.</summary>
+		/// <summary>The button was pressed and held.</summary>
 		LongPress,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that may either be a dot or a numeral.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Specifies the label style for services of the same type on an accessory.</summary>
 	[Native]
 	public enum HMCharacteristicValueLabelNamespace : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Service labels use a series of dots, such as one dot for the first service and two dots for the second.</summary>
 		Dot = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Service labels use Arabic numerals, such as 1, 2, and 3.</summary>
 		Numeral,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMEventTrigger" /> including reasons why it might not be enabled.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes whether an event trigger is active and, if not, why.</summary>
 	[Native]
 	public enum HMEventTriggerActivationState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because it is disabled.</summary>
 		Disabled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the home has no hub.</summary>
 		DisabledNoHomeHub = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the home has no compatible hub.</summary>
 		DisabledNoCompatibleHomeHub = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is inactive because the user has not authorized location services.</summary>
 		DisabledNoLocationServicesAuthorization = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The trigger is active.</summary>
 		Enabled = 4,
 	}
 
-	/// <summary>Enumerates the possible states of the HomeKit hub.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes the status of the home's hub connection.</summary>
 	[Native]
 	public enum HMHomeHubState : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No home hub is present.</summary>
 		NotAvailable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A home hub is connected.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>No home hub is connected.</summary>
 		Disconnected,
 	}
 
 	/// <summary>Enumerates the type of change in presence that the <see cref="HomeKit.HMPresenceEvent" /> represents.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMPresenceEventType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs each time a monitored user arrives home. This value cannot be used in a predicate.</summary>
 		EveryEntry = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs each time a monitored user leaves home. This value cannot be used in a predicate.</summary>
 		EveryExit = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs when a monitored user arrives and none of the monitored users were home.</summary>
 		FirstEntry = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An event occurs when the last monitored user leaves home.</summary>
 		LastExit = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An alias for <see cref="FirstEntry" /> used in a predicate to check whether a monitored user is home.</summary>
 		AtHome = FirstEntry,
-		/// <summary>To be added.</summary>
+		/// <summary>An alias for <see cref="LastExit" /> used in a predicate to check whether no monitored users are home.</summary>
 		NotAtHome = LastExit,
 	}
 
 	/// <summary>Enumerates the types of users whose presence or absence is associated with a <see cref="HomeKit.HMPresenceEvent" />.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMPresenceEventUserType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors only the current user's presence.</summary>
 		CurrentUser = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors the presence of all users of the home.</summary>
 		HomeUsers = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Monitors the presence of a selected set of users of the home.</summary>
 		CustomUsers = 3,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be scheduled or manually overriden.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Describes whether an accessory has a schedule and whether the schedule is overridden.</summary>
 	[Native]
 	public enum HMCharacteristicValueProgramMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No program is scheduled.</summary>
 		NotScheduled = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A program is scheduled and has not been overridden.</summary>
 		Scheduled,
-		/// <summary>To be added.</summary>
+		/// <summary>Manual operation is overriding the schedule.</summary>
 		ScheduleOverriddenToManual,
 	}
 
-	/// <summary>Enumerates the possible states of a <see cref="HomeKit.HMCharacteristic" /> of a device that can be in use or out of use.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether a service is currently in use.</summary>
 	[Native]
 	public enum HMCharacteristicValueUsageState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is not in use.</summary>
 		NotInUse = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is in use.</summary>
 		InUse,
 	}
 
 	/// <summary>Enumerates the known types of valve.</summary>
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum HMCharacteristicValueValveType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A valve with no more specific purpose.</summary>
 		GenericValve = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water for irrigation.</summary>
 		Irrigation,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water flow to a shower head.</summary>
 		ShowerHead,
-		/// <summary>To be added.</summary>
+		/// <summary>A valve that controls water flow to a faucet.</summary>
 		WaterFaucet,
 	}
 
-	/// <summary>Enumerates the possible values of a <see cref="HomeKit.HMCharacteristic" /> that can be configured or not.</summary>
-	[MacCatalyst (14, 0)]
+	/// <summary>Indicates whether a service is configured.</summary>
 	[Native]
 	public enum HMCharacteristicValueConfigurationState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The service is not configured.</summary>
 		NotConfigured = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The service is configured.</summary>
 		Configured,
 	}
 
 	/// <summary>Indicates the requested state of a door.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoMac]
 	[Native]
 	public enum HMCharacteristicValueTargetDoorState : long {
@@ -1981,7 +1828,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Indicates the current heating or cooling state.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoMac]
 	[Native]
 	public enum HMCharacteristicValueCurrentHeatingCooling : long {
@@ -1994,7 +1840,6 @@ namespace HomeKit {
 	}
 
 	/// <summary>Indicates the requested state of a lock mechanism.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoMac]
 	[Native]
 	public enum HMCharacteristicValueTargetLockMechanismState : long {

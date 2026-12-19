@@ -116,19 +116,20 @@ namespace Foundation {
 
 #if MONOMAC
 
-	/// <summary>The bundle's architecture.</summary>
+	/// <summary>Specifies a processor architecture supported by a bundle's executable.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	public enum NSBundleExecutableArchitecture {
-		/// <summary>x86</summary>
+		/// <summary>32-bit Intel (x86).</summary>
 		I386 = 0x00000007,
-		/// <summary>PPC</summary>
+		/// <summary>32-bit PowerPC.</summary>
 		PPC = 0x00000012,
-		/// <summary>x86-64</summary>
+		/// <summary>64-bit Intel (x86-64).</summary>
 		X86_64 = 0x01000007,
-		/// <summary>PPC64</summary>
+		/// <summary>64-bit PowerPC.</summary>
 		PPC64 = 0x01000012,
+		/// <summary>64-bit ARM, as used by Apple silicon.</summary>
 		ARM64 = 0x0100000c,
 	}
 #endif
@@ -266,27 +267,27 @@ namespace Foundation {
 		ReceiveRight = (1 << 1),
 	}
 
-	/// <summary>Status codes for the NSNetService.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates errors that can occur when publishing, resolving, or browsing for network services.</summary>
 	[NativeName ("NSNetServicesError")]
 	[Native]
 	public enum NSNetServicesStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred while publishing or resolving a service.</summary>
 		UnknownError = -72000,
-		/// <summary>To be added.</summary>
+		/// <summary>A service with the same domain, type, and name is already published.</summary>
 		CollisionError = -72001,
-		/// <summary>To be added.</summary>
+		/// <summary>The service could not be found when resolving it.</summary>
 		NotFoundError = -72002,
-		/// <summary>To be added.</summary>
+		/// <summary>A publication, resolution, or search request conflicts with work already in progress or with a service that is already published.</summary>
 		ActivityInProgress = -72003,
-		/// <summary>To be added.</summary>
+		/// <summary>A required argument was missing when initializing the service.</summary>
 		BadArgumentError = -72004,
-		/// <summary>To be added.</summary>
+		/// <summary>The service or service browser operation was canceled.</summary>
 		CancelledError = -72005,
-		/// <summary>To be added.</summary>
+		/// <summary>An invalid argument was supplied when initializing a service or starting a search.</summary>
 		InvalidError = -72006,
-		/// <summary>To be added.</summary>
+		/// <summary>The service could not be resolved before the timeout expired.</summary>
 		TimeoutError = -72007,
+		/// <summary>The app is missing configuration required for local network access in its <c>Info.plist</c>.</summary>
 		MissingRequiredConfigurationError = -72008,
 	}
 
@@ -317,17 +318,17 @@ namespace Foundation {
 		Full,
 	}
 
-	/// <summary>An enumeration that can specify whether the <see cref="Foundation.NSDateFormatter" /> should behave as it did prior to OS x v10.4</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the compatibility behavior of an <see cref="NSDateFormatter" />.</summary>
 	[Native]
 	public enum NSDateFormatterBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default date formatter behavior.</summary>
 		Default = 0,
+		/// <summary>Uses the legacy date formatter behavior from Mac OS X 10.0.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Mode_10_0 = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Unicode date formatting behavior introduced in Mac OS X 10.4.</summary>
 		Mode_10_4 = 1040,
 	}
 
@@ -343,57 +344,59 @@ namespace Foundation {
 		OnlyFromMainDocumentDomain,
 	}
 
-	/// <summary>An enumeration whose values specify calendrical units (e.g., seconds, months, eras).</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the date components to use in calendar calculations.</summary>
 	[Flags]
 	[Native]
 	public enum NSCalendarUnit : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The era in the calendar, such as CE in the Gregorian calendar.</summary>
 		Era = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The calendar year, which may differ from the year used for week numbering.</summary>
 		Year = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The month within the year.</summary>
 		Month = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The day within the month.</summary>
 		Day = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The hour within the day.</summary>
 		Hour = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>The minute within the hour.</summary>
 		Minute = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>The second within the minute.</summary>
 		Second = 128,
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The legacy week component. Use <see cref="WeekOfMonth" /> or <see cref="WeekOfYear" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 10)]
 		[Deprecated (PlatformName.iOS, 8, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		Week = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>The day of the week.</summary>
 		Weekday = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>The occurrence of a weekday within its month, such as the second Tuesday.</summary>
 		WeekdayOrdinal = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>The quarter within the year.</summary>
 		Quarter = 2048,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The week number within the month.</summary>
 		WeekOfMonth = (1 << 12),
-		/// <summary>To be added.</summary>
+		/// <summary>The week number within the week-numbering year.</summary>
 		WeekOfYear = (1 << 13),
-		/// <summary>To be added.</summary>
+		/// <summary>The year used for week numbering. It can differ from the calendar year near the start or end of the year.</summary>
 		YearForWeakOfYear = (1 << 14),
 
-		/// <summary>To be added.</summary>
+		/// <summary>The nanosecond component of the time.</summary>
 		Nanosecond = (1 << 15),
+		/// <summary>The day number within the year, starting at 1.</summary>
 		DayOfYear = (1 << 16),
 
-		/// <summary>To be added.</summary>
+		/// <summary>The calendar associated with the date components.</summary>
 		Calendar = (1 << 20),
-		/// <summary>To be added.</summary>
+		/// <summary>The time zone associated with the date components.</summary>
 		TimeZone = (1 << 21),
 
+		/// <summary>Whether the month is a leap month in calendars that insert an extra month.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsLeapMonth = (1 << 30),
 
+		/// <summary>Whether the calendar date is a repeated day.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 		IsRepeatedDay = (1UL << 31),
 	}
@@ -428,32 +431,28 @@ namespace Foundation {
 		MappedAlways = 1 << 3,
 	}
 
-	/// <summary>An enumeration of options to be used when writing <see cref="Foundation.NSData" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how an <see cref="NSData" /> object writes data to a file, including the file's protection level.</summary>
+	/// <remarks>Specify at most one file protection level. <see cref="FileProtectionMask" /> extracts the level; it is not a level you can set.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Writes to an auxiliary file and replaces the destination only after the write succeeds.</summary>
 		Atomic = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Fails if the destination file already exists. Do not combine this option with <see cref="Atomic" />.</summary>
 		WithoutOverwriting = 2,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Writes the file without a data protection class that restricts access.</summary>
 		FileProtectionNone = 0x10000000,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Protects the file so it can be accessed only while the device is unlocked.</summary>
 		FileProtectionComplete = 0x20000000,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A bit mask for extracting the file protection setting from the writing options.</summary>
 		FileProtectionMask = 0xf0000000,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A file that is already open stays accessible after the device locks. An existing file that is closed cannot be reopened until the device unlocks.</summary>
 		FileProtectionCompleteUnlessOpen = 0x30000000,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Protects the file until the first unlock after startup. It remains accessible when the device locks again.</summary>
 		FileProtectionCompleteUntilFirstUserAuthentication = 0x40000000,
-		[iOS (17, 0), NoMac, MacCatalyst (17, 0), TV (17, 0)]
+		/// <summary>Protects the file so it can be accessed only while the user is active on the device.</summary>
+		[iOS (17, 0), NoMac, TV (17, 0)]
 		FileProtectionCompleteWhenUserInactive = 0x50000000,
 	}
 
@@ -548,188 +547,192 @@ namespace Foundation {
 		Conditional = 20,
 	}
 
-	/// <summary>Enumeration of various errors relating to Cocoa development.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates error codes in the <c>NSCocoaErrorDomain</c> error domain.</summary>
 	public enum NSCocoaError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The default value, numerically equal to <see cref="FileErrorMinimum" />. Cocoa does not define a success code in this error domain.</summary>
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The requested file does not exist.</summary>
 		FileNoSuchFile = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while locking a file.</summary>
 		FileLocking = 255,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the file from being read.</summary>
 		FileReadUnknown = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to read the file.</summary>
 		FileReadNoPermission = 257,
-		/// <summary>To be added.</summary>
+		/// <summary>The file name is invalid for reading.</summary>
 		FileReadInvalidFileName = 258,
-		/// <summary>To be added.</summary>
+		/// <summary>The file could not be read because it is corrupt.</summary>
 		FileReadCorruptFile = 259,
-		/// <summary>To be added.</summary>
+		/// <summary>The file to read does not exist.</summary>
 		FileReadNoSuchFile = 260,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified string encoding cannot decode the file contents.</summary>
 		FileReadInapplicableStringEncoding = 261,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported for reading.</summary>
 		FileReadUnsupportedScheme = 262,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is too large to read.</summary>
 		FileReadTooLarge = 263,
-		/// <summary>To be added.</summary>
+		/// <summary>The string encoding of the file could not be determined.</summary>
 		FileReadUnknownStringEncoding = 264,
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the file from being written.</summary>
 		FileWriteUnknown = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to write the file.</summary>
 		FileWriteNoPermission = 513,
-		/// <summary>To be added.</summary>
+		/// <summary>The file name is invalid for writing.</summary>
 		FileWriteInvalidFileName = 514,
-		/// <summary>To be added.</summary>
+		/// <summary>A file already exists at the destination and cannot be overwritten by this operation.</summary>
 		FileWriteFileExists = 516,
-		/// <summary>To be added.</summary>
+		/// <summary>The specified string encoding cannot represent the text to write.</summary>
 		FileWriteInapplicableStringEncoding = 517,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported for writing.</summary>
 		FileWriteUnsupportedScheme = 518,
-		/// <summary>To be added.</summary>
+		/// <summary>There is not enough space to write the file.</summary>
 		FileWriteOutOfSpace = 640,
-		/// <summary>To be added.</summary>
+		/// <summary>The destination volume is read-only.</summary>
 		FileWriteVolumeReadOnly = 642,
 
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error prevented the volume from being unmounted.</summary>
 		FileManagerUnmountUnknownError = 768,
-		/// <summary>To be added.</summary>
+		/// <summary>The volume could not be unmounted because it is in use.</summary>
 		FileManagerUnmountBusyError = 769,
 #endif
 
-		/// <summary>To be added.</summary>
+		/// <summary>A value failed key-value validation.</summary>
 		KeyValueValidation = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>A value could not be formatted or parsed.</summary>
 		Formatting = 2048,
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled the operation.</summary>
 		UserCancelled = 3072,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested feature is not supported.</summary>
 		FeatureUnsupported = 3328,
-		/// <summary>To be added.</summary>
+		/// <summary>The current process cannot load an executable of this type.</summary>
 		ExecutableNotLoadable = 3584,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable does not contain a compatible processor architecture.</summary>
 		ExecutableArchitectureMismatch = 3585,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable requires a different runtime.</summary>
 		ExecutableRuntimeMismatch = 3586,
-		/// <summary>To be added.</summary>
+		/// <summary>The executable could not be loaded for another reason, such as a problem with a library it depends on.</summary>
 		ExecutableLoad = 3587,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while linking the executable.</summary>
 		ExecutableLink = 3588,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the file error code range.</summary>
 		FileErrorMinimum = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the file error code range.</summary>
 		FileErrorMaximum = 1023,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the validation error code range.</summary>
 		ValidationErrorMinimum = 1024,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the validation error code range.</summary>
 		ValidationErrorMaximum = 2047,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the executable error code range.</summary>
 		ExecutableErrorMinimum = 3584,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the executable error code range.</summary>
 		ExecutableErrorMaximum = 3839,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the formatting error code range.</summary>
 		FormattingErrorMinimum = 2048,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the formatting error code range.</summary>
 		FormattingErrorMaximum = 2559,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The property list could not be read because it is corrupt.</summary>
 		PropertyListReadCorrupt = 3840,
-		/// <summary>To be added.</summary>
+		/// <summary>The property list uses an unrecognized format version.</summary>
 		PropertyListReadUnknownVersion = 3841,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while reading a property list from a stream.</summary>
 		PropertyListReadStream = 3842,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred while writing a property list to a stream.</summary>
 		PropertyListWriteStream = 3851,
-		/// <summary>To be added.</summary>
+		/// <summary>The object cannot be written as a property list in the requested format.</summary>
 		PropertyListWriteInvalid = 3852,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the property list error code range.</summary>
 		PropertyListErrorMinimum = 3840,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the property list error code range.</summary>
 		PropertyListErrorMaximum = 4095,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC connection was interrupted, for example because the remote process exited.</summary>
 		XpcConnectionInterrupted = 4097,
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC connection is invalid and cannot be used again.</summary>
 		XpcConnectionInvalid = 4099,
-		/// <summary>To be added.</summary>
+		/// <summary>The XPC reply could not be delivered because it was invalid.</summary>
 		XpcConnectionReplyInvalid = 4101,
+		/// <summary>The peer did not satisfy the XPC connection's code signing requirement.</summary>
 		XpcConnectionCodeSigningRequirementFailure = 4102,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the XPC connection error code range.</summary>
 		XpcConnectionErrorMinimum = 4096,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the XPC connection error code range.</summary>
 		XpcConnectionErrorMaximum = 4224,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The file has not been uploaded to iCloud by another device yet.</summary>
 		UbiquitousFileUnavailable = 4353,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud file could not be uploaded because the storage quota was exceeded.</summary>
 		UbiquitousFileNotUploadedDueToQuota = 4354,
-		/// <summary>To be added.</summary>
+		/// <summary>The iCloud server is unavailable.</summary>
 		UbiquitousFileUbiquityServerNotAvailable = 4355,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the iCloud file error code range.</summary>
 		UbiquitousFileErrorMinimum = 4352,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the iCloud file error code range.</summary>
 		UbiquitousFileErrorMaximum = 4607,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Handoff could not continue the user activity.</summary>
 		UserActivityHandoffFailedError = 4608,
-		/// <summary>To be added.</summary>
+		/// <summary>A connection could not be established to continue the user activity.</summary>
 		UserActivityConnectionUnavailableError = 4609,
-		/// <summary>To be added.</summary>
+		/// <summary>The remote app did not respond in time to continue the user activity.</summary>
 		UserActivityRemoteApplicationTimedOutError = 4610,
-		/// <summary>To be added.</summary>
+		/// <summary>The user activity's user-info dictionary is too large for Handoff.</summary>
 		UserActivityHandoffUserInfoTooLargeError = 4611,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the user activity error code range.</summary>
 		UserActivityErrorMinimum = 4608,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the user activity error code range.</summary>
 		UserActivityErrorMaximum = 4863,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The encoded data is corrupt and cannot be decoded.</summary>
 		CoderReadCorruptError = 4864,
-		/// <summary>To be added.</summary>
+		/// <summary>An expected value is missing from the encoded data.</summary>
 		CoderValueNotFoundError = 4865,
-		/// <summary>To be added.</summary>
+		/// <summary>The value cannot be encoded in the requested format.</summary>
 		CoderInvalidValueError = 4866,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the coder error code range.</summary>
 		CoderErrorMinimum = 4864,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the coder error code range.</summary>
 		CoderErrorMaximum = 4991,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the bundle error code range.</summary>
 		BundleErrorMinimum = 4992,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the bundle error code range.</summary>
 		BundleErrorMaximum = 5119,
 
-		/// <summary>To be added.</summary>
+		/// <summary>There is not enough storage for the requested on-demand resources.</summary>
 		BundleOnDemandResourceOutOfSpaceError = 4992,
-		/// <summary>To be added.</summary>
+		/// <summary>The request exceeds the size limit for on-demand resources in use.</summary>
 		BundleOnDemandResourceExceededMaximumSizeError = 4993,
-		/// <summary>To be added.</summary>
+		/// <summary>The request contains a tag that the app does not define.</summary>
 		BundleOnDemandResourceInvalidTagError = 4994,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A network error prevented the cloud sharing operation from completing.</summary>
 		CloudSharingNetworkFailureError = 5120,
-		/// <summary>To be added.</summary>
+		/// <summary>The cloud sharing operation exceeded a quota.</summary>
 		CloudSharingQuotaExceededError = 5121,
-		/// <summary>To be added.</summary>
+		/// <summary>The share would have too many participants.</summary>
 		CloudSharingTooManyParticipantsError = 5122,
-		/// <summary>To be added.</summary>
+		/// <summary>A conflict prevented the cloud sharing operation from completing.</summary>
 		CloudSharingConflictError = 5123,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to perform the cloud sharing operation.</summary>
 		CloudSharingNoPermissionError = 5124,
-		/// <summary>To be added.</summary>
+		/// <summary>The cloud sharing operation failed for another reason.</summary>
 		CloudSharingOtherError = 5375,
-		/// <summary>To be added.</summary>
+		/// <summary>The lower bound of the cloud sharing error code range.</summary>
 		CloudSharingErrorMinimum = 5120,
-		/// <summary>To be added.</summary>
+		/// <summary>The upper bound of the cloud sharing error code range.</summary>
 		CloudSharingErrorMaximum = 5375,
 
+		/// <summary>The data could not be compressed.</summary>
 		CompressionFailedError = 5376,
+		/// <summary>The data could not be decompressed.</summary>
 		DecompressionFailedError = 5377,
+		/// <summary>The lower bound of the compression error code range.</summary>
 		CompressionErrorMinimum = 5376,
+		/// <summary>The upper bound of the compression error code range.</summary>
 		CompressionErrorMaximum = 5503,
 	}
 
@@ -847,23 +850,20 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values specifying options to be used with the <see cref="Foundation.NSObject.AddObserver(Foundation.NSObject,System.String,Foundation.NSKeyValueObservingOptions,System.IntPtr)" /> method.</summary>
-	/// <remarks>
-	///       <para>
-	///       </para>
-	///     </remarks>
 	[Flags]
 	[Native]
 	public enum NSKeyValueObservingOptions : ulong {
+		/// <summary>Requests change notifications without any additional options.</summary>
 		None = 0,
-		/// <summary>Request that new values be delivered to the observer.</summary>
+		/// <summary>Includes the new value in change notifications.</summary>
 		New = 1,
-		/// <summary>Requests that old values be delivered to the observer.</summary>
+		/// <summary>Includes the old value in change notifications.</summary>
 		Old = 2,
-		/// <summary>Requests that both old and new values be delivered to the observer.</summary>
+		/// <summary>Includes both the old and new values in change notifications.</summary>
 		OldNew = 3,
-		/// <summary>Use this to send a notification on first use, without waiting for an actual change to take place.</summary>
+		/// <summary>Sends an initial notification when the observer is registered.</summary>
 		Initial = 4,
-		/// <summary>If set, notifications are sent before and after the change to the property is made.   Otherwise the notifications are only sent after the property has been set.</summary>
+		/// <summary>Sends a notification before a change, in addition to the notification sent afterward.</summary>
 		Prior = 8,
 	}
 
@@ -1015,20 +1015,20 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSDirectoryEnumerator" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDirectoryEnumerationOptions : ulong {
+		/// <summary>Enumerates entries with no filtering, no post-order directory visits, and no relative URLs.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns subdirectories without descending into them.</summary>
 		SkipsSubdirectoryDescendants = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns file packages without descending into their contents.</summary>
 		SkipsPackageDescendants = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits hidden entries.</summary>
 		SkipsHiddenFiles = 1 << 2,
-		[MacCatalyst (13, 1)]
+		/// <summary>Returns each directory again after enumerating its contents.</summary>
 		IncludesDirectoriesPostOrder = 1 << 3,
-		[MacCatalyst (13, 1)]
+		/// <summary>Returns file URLs relative to the directory being enumerated.</summary>
 		ProducesRelativePathUrls = 1 << 4,
 	}
 
@@ -1106,7 +1106,6 @@ namespace Foundation {
 		AllLibrariesDirectory = 101,
 		/// <summary>Trash directory</summary>
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		TrashDirectory = 102,
 	}
 
@@ -1161,58 +1160,57 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use when drawing strings.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSStringDrawingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the line fragment origin rather than the baseline origin. Set this option to lay out multiple lines.</summary>
 		UsesLineFragmentOrigin = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Includes font leading when calculating line heights.</summary>
 		UsesFontLeading = (1 << 1),
-		/// <summary>This value is OSX-specific (not available in iOS)</summary>
+		/// <summary>Disables substitution of screen fonts. This option is deprecated.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		[Deprecated (PlatformName.MacOSX, 10, 11)]
 		DisableScreenFontSubstitution = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>Measures the drawn bounds of glyphs rather than their typographic bounds.</summary>
 		UsesDeviceMetrics = (1 << 3),
-		/// <summary>This value is OSX-specific (not available in iOS)</summary>
+		/// <summary>Indicates that the string will be drawn only once. This option is deprecated.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		[Deprecated (PlatformName.MacOSX, 10, 11)]
 		OneShot = (1 << 4),
-		/// <summary>To be added.</summary>
+		/// <summary>Adds an ellipsis to the last visible line if the text does not fit. Requires <see cref="UsesLineFragmentOrigin" />.</summary>
 		TruncatesLastVisibleLine = (1 << 5),
 
+		/// <summary>Resolves natural text alignment from the base writing direction instead of the user's preferred language.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0), Mac (26, 0)]
 		OptionsResolvesNaturalAlignmentWithBaseWritingDirection = (1L << 9),
 	}
 
-	/// <summary>An enumeration of formats that can be used with numbers.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how an <see cref="NSNumberFormatter" /> represents numbers.</summary>
 	[Native]
 	public enum NSNumberFormatterStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Formats numbers without a specialized style.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats numbers with locale-specific decimal and grouping separators, such as <c>1,234.5</c> in US English.</summary>
 		Decimal = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a monetary amount with the currency symbol, such as <c>$42.00</c> in US English.</summary>
 		Currency = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a number as a percentage, such as <c>25%</c> for <c>0.25</c> in US English.</summary>
 		Percent = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Formats a number in scientific notation, such as <c>1.2E3</c> in US English.</summary>
 		Scientific = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Spells out the number in the formatter's locale, such as "forty-two" in English.</summary>
 		SpellOut = 5,
-		[MacCatalyst (13, 1)]
+		/// <summary>Formats an ordinal number, such as <c>42nd</c> in English.</summary>
 		OrdinalStyle = 6,
-		[MacCatalyst (13, 1)]
+		/// <summary>Formats a monetary amount with its ISO 4217 currency code instead of a currency symbol.</summary>
 		CurrencyIsoCodeStyle = 8,
-		[MacCatalyst (13, 1)]
+		/// <summary>Formats a monetary amount with a localized currency name, using the appropriate plural form, such as "42.00 US dollars" in US English.</summary>
 		CurrencyPluralStyle = 9,
-		[MacCatalyst (13, 1)]
+		/// <summary>Formats a monetary amount using local accounting conventions, such as parentheses for negative amounts in US English.</summary>
 		CurrencyAccountingStyle = 10,
 	}
 
@@ -1291,27 +1289,24 @@ namespace Foundation {
 		/// <summary>To be added.</summary>
 		ResolvesSymbolicLink = 1 << 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ImmediatelyAvailableMetadataOnly = 1 << 2,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		ForUploading = 1 << 3,
 	}
 
-	/// <summary>An enumeration of options valid when changing the contents or attributes of a file or directory.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the kind of change an <see cref="NSFileCoordinator" /> coordinates. Use at most one option; using none means updating the item normally.</summary>
 	[Flags]
 	[Native]
 	public enum NSFileCoordinatorWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates deletion of the item and gives file presenters a chance to prepare for the deletion.</summary>
 		ForDeleting = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates a move or rename, including access to items inside a directory being moved.</summary>
 		ForMoving = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Asks affected file presenters to save their pending changes before the write proceeds.</summary>
 		ForMerging = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Coordinates replacing an item with a different item, rather than updating the existing item's contents.</summary>
 		ForReplacing = 8,
-		[MacCatalyst (13, 1)]
+		/// <summary>Coordinates a change to metadata that does not depend on the file contents, such as tags. For iCloud items, changes to contents or related metadata may not be preserved.</summary>
 		ContentIndependentMetadataOnly = 16,
 	}
 
@@ -1346,35 +1341,35 @@ namespace Foundation {
 		AccountChange,
 	}
 
-	/// <summary>Options for use when converting JSON data to instances of Foundation types.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how <see cref="NSJsonSerialization" /> converts JSON into Foundation objects.</summary>
 	[Flags]
 	[Native]
 	public enum NSJsonReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns string values as mutable strings.</summary>
 		MutableLeaves = 2,
+		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
 		FragmentsAllowed = 4,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Accepts the JSON5 syntax extensions in addition to standard JSON.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		Json5Allowed = 8,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Allows the braces to be omitted around a top-level dictionary.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		TopLevelDictionaryAssumed = 16,
 	}
 
-	/// <summary>An enumeration specifying printing options (compact vs. pretty-printed) for JSON data.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how <see cref="NSJsonSerialization" /> writes Foundation objects as JSON.</summary>
 	[Flags]
 	[Native]
 	public enum NSJsonWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Adds whitespace and indentation to make the output easier to read.</summary>
 		PrettyPrinted = 1,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Sorts dictionary keys before writing them.</summary>
 		SortedKeys = (1 << 1),
-		[MacCatalyst (13, 1)]
+		/// <summary>Allows a top-level value other than an array or dictionary.</summary>
 		FragmentsAllowed = (1 << 2),
-		[MacCatalyst (13, 1)]
+		/// <summary>Writes forward slashes without a preceding backslash.</summary>
 		WithoutEscapingSlashes = (1 << 3),
 	}
 
@@ -1570,43 +1565,43 @@ namespace Foundation {
 		Binary,
 	}
 
-	/// <summary>An enumeration of options ot be used when creating a bookmark.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to create bookmark data for an <see cref="NSUrl" />.</summary>
 	[Flags]
 	[Native]
 	public enum NSUrlBookmarkCreationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>This option is no longer supported and has no effect on bookmark resolution.</summary>
 		PreferFileIDResolution = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores less information to produce a potentially smaller bookmark, at the cost of fewer ways to resolve it.</summary>
 		MinimalBookmark = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes the data needed to save the bookmark to a bookmark file.</summary>
 		SuitableForBookmarkFile = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a security-scoped bookmark so the sandboxed app can later regain access to the resource.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		WithSecurityScope = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Limits access through a security-scoped bookmark to reading the resource. Use with <see cref="WithSecurityScope" />.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		SecurityScopeAllowOnlyReadAccess = 1 << 12,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Omits the implicit security scope, so a process resolving the bookmark cannot gain security-scoped access through the returned URL. This option does not apply to explicitly security-scoped bookmarks.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		CreationWithoutImplicitSecurityScope = 1 << 29,
 	}
 
-	/// <summary>An enumeration of options to be used when creating an NSUrl by resolving a bookmark.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to resolve bookmark data to an <see cref="NSUrl" />.</summary>
 	[Flags]
 	[Native]
 	public enum NSUrlBookmarkResolutionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the bookmark without interacting with the user.</summary>
 		WithoutUI = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the bookmark without mounting a volume.</summary>
 		WithoutMounting = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the stored security scope to resolve the bookmark. The app still has to start accessing the resource before using it.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		WithSecurityScope = 1 << 10,
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Does not automatically start access to a resource with an implicit security scope. Start access on the returned URL when needed. This option does not apply to explicitly security-scoped bookmarks.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		WithoutImplicitStartAccessing = 1 << 15,
 	}
 
@@ -1633,38 +1628,29 @@ namespace Foundation {
 		WrapCalendarComponents = 1 << 0,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchStrictly = 1 << 1,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		SearchBackwards = 1 << 2,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchPreviousTimePreservingSmallerUnits = 1 << 8,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchNextTimePreservingSmallerUnits = 1 << 9,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchNextTime = 1 << 10,
 
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchFirst = 1 << 12,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		MatchLast = 1 << 13,
 	}
 
 	/// <summary>Network service types for <see cref="Foundation.NSUrlRequest" />.</summary>
-	/// <remarks>
-	///     </remarks>
 	[Native]
 	public enum NSUrlRequestNetworkServiceType : ulong {
-		/// <summary>Default traffic</summary>
+		/// <summary>Traffic with no special service requirements.</summary>
 		Default,
-		/// <summary>Voice over IP traffic.</summary>
+		/// <summary>Voice over IP control traffic.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'PushKit' framework instead.")]
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'PushKit' framework instead.")]
 		[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'PushKit' framework instead.")]
@@ -1676,15 +1662,13 @@ namespace Foundation {
 		Background,
 		/// <summary>Voice traffic.</summary>
 		Voice,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Data traffic that needs a quick response, such as a request triggered by user input.</summary>
 		ResponsiveData = 6,
-		[MacCatalyst (13, 1)]
+		/// <summary>Streaming audio or video traffic.</summary>
 		AVStreaming = 8,
-		[MacCatalyst (13, 1)]
+		/// <summary>Time-sensitive audio or video traffic, such as an interactive media stream.</summary>
 		ResponsiveAV = 9,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Traffic used to set up or manage voice or video calls.</summary>
 		CallSignaling = 11,
 	}
 
@@ -1782,27 +1766,30 @@ namespace Foundation {
 		InsufficientSystemResources,
 	}
 
-	/// <summary>A flagging enumeration whose values can be used with <see cref="Foundation.NSProcessInfo.BeginActivity(Foundation.NSActivityOptions,System.String)" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for activities reported to <see cref="NSProcessInfo" />.</summary>
 	[Flags]
 	public enum NSActivityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents idle display sleep while the activity is in progress.</summary>
 		IdleDisplaySleepDisabled = 1UL << 40,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents idle system sleep while the activity is in progress.</summary>
 		IdleSystemSleepDisabled = 1UL << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents sudden termination of the app during the activity.</summary>
 		SuddenTerminationDisabled = 1UL << 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents automatic termination of the app during the activity.</summary>
 		AutomaticTerminationDisabled = 1UL << 15,
+		/// <summary>Emits signposts at the beginning and end of the activity to track animation work.</summary>
 		AnimationTrackingEnabled = 1uL << 45,
+		/// <summary>Emits signposts at the beginning and end of the activity to track general work.</summary>
 		TrackingEnabled = 1uL << 46,
+		/// <summary>Combines <see cref="UserInitiated" /> and <see cref="LatencyCritical" /> for time-sensitive user-initiated work.</summary>
 		UserInteractive = (UserInitiated | LatencyCritical),
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates work that directly responds to a user request. Prevents idle system sleep, sudden termination, and automatic termination during the activity.</summary>
 		UserInitiated = 0x00FFFFFFUL | IdleSystemSleepDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the app started the work without a direct user request.</summary>
 		Background = 0x000000ffUL,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests the highest available timer and I/O precision for the activity.</summary>
 		LatencyCritical = 0xFF00000000UL,
+		/// <summary>Uses the <see cref="UserInitiated" /> options without preventing idle system sleep.</summary>
 		InitiatedAllowingIdleSystemSleep = UserInitiated & ~IdleSystemSleepDisabled,
 	}
 
@@ -1826,7 +1813,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates errors relating to <see cref="Foundation.NSItemProvider" /> methods.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderErrorCode : long {
 		/// <summary>To be added.</summary>
@@ -1844,7 +1830,6 @@ namespace Foundation {
 	/// <summary>Enumerates <see cref="Foundation.NSDateComponentsFormatter" /> output styles.</summary>
 	/// <remarks>To be added.</remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSDateComponentsFormatterUnitsStyle : long {
 		/// <summary>To be added.</summary>
 		Positional = 0,
@@ -1857,7 +1842,6 @@ namespace Foundation {
 		/// <summary>To be added.</summary>
 		SpellOut,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		Brief,
 	}
 
@@ -1865,7 +1849,6 @@ namespace Foundation {
 	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSDateComponentsFormatterZeroFormattingBehavior : ulong {
 		/// <summary>To be added.</summary>
 		None = (0),
@@ -1886,7 +1869,6 @@ namespace Foundation {
 	/// <summary>Enumerates the position of the data being formatted. Used with <see cref="Foundation.NSByteCountFormatter" /> and <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
 	public enum NSFormattingContext : long {
 		/// <summary>To be added.</summary>
 		Unknown = 0,
@@ -1904,7 +1886,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the output styles of a <see cref="Foundation.NSDateIntervalFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSDateIntervalFormatterStyle : ulong {
 		/// <summary>To be added.</summary>
@@ -1921,7 +1902,6 @@ namespace Foundation {
 
 	/// <summary>The unit to be used by a <see cref="Foundation.NSEnergyFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSEnergyFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -1936,7 +1916,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the style (desired length) of an <see cref="Foundation.NSLengthFormatter" />, <see cref="Foundation.NSEnergyFormatter" />, or <see cref="Foundation.NSMassFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSFormattingUnitStyle : long {
 		/// <summary>To be added.</summary>
@@ -1949,7 +1928,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates mass units (lb, kg, stone).</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSMassFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -1966,7 +1944,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates units of length (foot, meter, etc.) for use with <see cref="Foundation.NSLengthFormatter" />.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSLengthFormatterUnit : long {
 		/// <summary>To be added.</summary>
@@ -1989,7 +1966,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates QoS values for use with <see cref="Foundation.NSOperation" /> objects and <see cref="Foundation.NSOperationQueue" /> objects.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSQualityOfService : long {
 		/// <summary>To be added.</summary>
@@ -2004,16 +1980,16 @@ namespace Foundation {
 		Default = -1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Describes the system's thermal state as reported by <see cref="NSProcessInfo" />.</summary>
 	[Native]
 	public enum NSProcessInfoThermalState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is within normal limits. This value is also reported when the thermal state is unknown or unsupported.</summary>
 		Nominal,
-		/// <summary>To be added.</summary>
+		/// <summary>Fans may become audible on systems that have them. Defer work the user does not need to see.</summary>
 		Fair,
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is high. Reduce work that consumes significant power.</summary>
 		Serious,
-		/// <summary>To be added.</summary>
+		/// <summary>Thermal pressure is severe. Reduce work to the minimum needed.</summary>
 		Critical,
 	}
 
@@ -2075,22 +2051,22 @@ namespace Foundation {
 	}
 
 	/// <summary>Defines options for use with <see cref="Foundation.NSRegularExpression" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSRegularExpressionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Matches letters without regard to case.</summary>
 		CaseInsensitive = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores unescaped whitespace and permits <c>#</c> comments in the pattern.</summary>
 		AllowCommentsAndWhitespace = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats the entire pattern as literal text rather than regular expression syntax.</summary>
 		IgnoreMetacharacters = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows <c>.</c> to match line separators as well as other characters.</summary>
 		DotMatchesLineSeparators = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows <c>^</c> and <c>$</c> to match the start and end of individual lines, not just the input.</summary>
 		AnchorsMatchLines = 1 << 4,
+		/// <summary>Recognizes only the line feed character as a line separator.</summary>
 		UseUnixLineSeparators = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Unicode word boundary rules for <c>\b</c>.</summary>
 		UseUnicodeWordBoundaries = 1 << 6,
 	}
 
@@ -2130,7 +2106,6 @@ namespace Foundation {
 
 	/// <summary>Contains a constant that, if specified, indicates that the phonetic representation of a name should be formatted, rather than the name object's own components.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSPersonNameComponentsFormatterOptions : ulong {
@@ -2140,7 +2115,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates values that control the way that names are displayed.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSPersonNameComponentsFormatterStyle : long {
 		/// <summary>Display a medium-length representation of the name. Equivalent to <c>Medium</c>.</summary>
@@ -2157,7 +2131,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the manner in which a <see cref="Foundation.NSCoder" /> fails. (See <see cref="Foundation.NSCoder.DecodingFailurePolicy" />)</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSDecodingFailurePolicy : long {
 		/// <summary>To be added.</summary>
@@ -2176,7 +2149,6 @@ namespace Foundation {
 	///           ]]></code>
 	///       </example>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum NSIso8601DateFormatOptions : ulong {
@@ -2201,7 +2173,6 @@ namespace Foundation {
 		/// <summary>Puts a colon in the time.</summary>
 		ColonSeparatorInTimeZone = 1 << 10,
 		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
 		FractionalSeconds = 1 << 11,
 		/// <summary>Includes the date in the string.</summary>
 		FullDate = Year | Month | Day | DashSeparatorInDate,
@@ -2213,7 +2184,6 @@ namespace Foundation {
 
 	/// <summary>Enumerates the way a network resource might be loaded.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionTaskMetricsResourceFetchType : long {
 		/// <summary>The manner of the resource loading is not known.</summary>
@@ -2230,38 +2200,36 @@ namespace Foundation {
 		LocalCache,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Specifies how an <see cref="NSMeasurementFormatter" /> chooses and displays units.</summary>
 	[Native]
 	[Flags]
 	public enum NSMeasurementFormatterUnitOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the supplied unit instead of converting to the locale's preferred unit.</summary>
 		ProvidedUnit = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses a unit appropriate to the magnitude in the locale's preferred measurement system. Combine with <see cref="ProvidedUnit" /> to scale within the supplied unit's measurement system.</summary>
 		NaturalScale = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the degree sign but omits the temperature unit letter, such as C or F.</summary>
 		TemperatureWithoutUnit = (1 << 2),
 	}
 
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Specifies which processes can access a representation registered with an <see cref="NSItemProvider" />.</summary>
 	[Native]
 	public enum NSItemProviderRepresentationVisibility : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Any process can access the representation.</summary>
 		All = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Only processes from the same developer team can access the representation.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		Team = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Only processes in the same app group can access the representation.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		Group = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the process that registered the representation can access it.</summary>
 		OwnProcess = 3,
 	}
 
 	/// <summary>Specifies how an item provider supplies a file.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSItemProviderFileOptions : long {
 		/// <summary>Opens the file in place instead of copying it.</summary>
@@ -2270,7 +2238,6 @@ namespace Foundation {
 
 	/// <summary>Enumerate the linguistic units recognized by the <see cref="Foundation.NSLinguisticTagger" /> class.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSLinguisticTaggerUnit : long {
 		/// <summary>To be added.</summary>
@@ -2283,14 +2250,14 @@ namespace Foundation {
 		Document,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Specifies how a URL session task delegate responds when a delayed request is about to start.</summary>
 	[Native]
 	public enum NSUrlSessionDelayedRequestDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Starts the task with its original request and ignores any replacement request.</summary>
 		ContinueLoading = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Starts the task with the supplied non-null request. Cellular, expensive, and constrained network access settings still come from the original request.</summary>
 		UseNewRequest = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the task and ignores any replacement request.</summary>
 		Cancel = 2,
 	}
 
@@ -2302,7 +2269,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the data protection levels of a file.</summary>
-	[MacCatalyst (13, 1)]
 	public enum NSFileProtectionType {
 		/// <summary>The file is only accessible while the device is unlocked.</summary>
 		[Field ("NSFileProtectionComplete")]
@@ -2317,7 +2283,7 @@ namespace Foundation {
 		[Field ("NSFileProtectionNone")]
 		None,
 		/// <summary>The file is only accessible while the user is active on the device.</summary>
-		[TV (17, 0), NoMac, iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), NoMac, iOS (17, 0)]
 		[Field ("NSFileProtectionCompleteWhenUserInactive")]
 		CompleteWhenUserInactive,
 	}

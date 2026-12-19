@@ -513,4 +513,16 @@
   <data name="BI1129" xml:space="preserve">
 		<value>Selektor {0} v {1} obsahuje neplatné znaky.</value>
 	</data>
+  <data name="BI1130" xml:space="preserve">
+		<value>Atribut [NSFastEnumeration] '{0}' určuje neplatný typ elementu '{1}'. Použijte typ nativního objektu, typ protokolu nebo název parametru obecného typu.</value>
+	</data>
+  <data name="BI1131" xml:space="preserve">
+		<value>Atribut [NSFastEnumeration] u „{0}“ nelze použít u statické vazby ani kategorie.</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
+	</data>
+  <data name="BI1136" xml:space="preserve">
+		<value>Vazba {0}, která může mít hodnotu null, používá v atributu [BindAs] typ {1}, který nemůže mít hodnotu null. Pokud chcete hodnoty null zachovat, použijte v atributu [BindAs] typ, který může mít hodnotu null.</value>
+	</data>
 </root>

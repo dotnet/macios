@@ -30,6 +30,64 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
+		public unsafe void MarkerListIndexing ()
+		{
+			// Leave room for the old, incorrectly scaled reads.
+			fixed (byte* buffer = new byte [2048]) {
+				var pointer = (IntPtr) buffer;
+				Marshal.WriteInt32 (pointer, 4, 2);
+				Marshal.WriteInt64 (pointer, 8, BitConverter.DoubleToInt64Bits (10.5));
+				Marshal.WriteInt64 (pointer, 48, BitConverter.DoubleToInt64Bits (25.5));
+
+				using var markers = new AudioFileMarkerList (pointer, owns: false);
+				Assert.That (markers [0].FramePosition, Is.EqualTo (10.5), "First marker");
+				Assert.That (markers [1].FramePosition, Is.EqualTo (25.5), "Second marker");
+			}
+		}
+
+		[Test]
+		public unsafe void DisposeOwnedMarkerListWithUnnamedMarker ()
+		{
+			var size = 8 + sizeof (AudioFileMarker);
+			var pointer = Marshal.AllocHGlobal (size);
+			new Span<byte> ((void*) pointer, size).Clear ();
+			Marshal.WriteInt32 (pointer, 4, 1);
+
+			var markers = new AudioFileMarkerList (pointer, owns: true);
+			markers.Dispose ();
+		}
+
+		[Test]
+		public unsafe void RegionListIndexing ()
+		{
+			using var name = new NSString ("Region");
+			fixed (byte* buffer = new byte [2048]) {
+				var pointer = (IntPtr) buffer;
+				Marshal.WriteInt32 (pointer, 4, 2);
+
+				// The native list header is 8 bytes, each region header is 24, and each marker is 40.
+				var first = pointer + 8;
+				Marshal.WriteIntPtr (first, 8, name.Handle);
+				Marshal.WriteInt32 (first, 16, (int) AudioFileRegionFlags.PlayBackward);
+				Marshal.WriteInt32 (first, 20, 2);
+				Marshal.WriteInt64 (first, 24, BitConverter.DoubleToInt64Bits (10.5));
+				Marshal.WriteInt64 (first, 64, BitConverter.DoubleToInt64Bits (25.5));
+				var second = first + 24 + 2 * 40;
+				Marshal.WriteInt32 (second, 20, 1);
+				Marshal.WriteInt64 (second, 24, BitConverter.DoubleToInt64Bits (50.5));
+
+				using var regions = new AudioFileRegionList (pointer, owns: false);
+				var region = regions [0];
+				Assert.That (region.Name, Is.EqualTo ("Region"), "First region name");
+				Assert.That (region.Count, Is.EqualTo (2), "First region count");
+				Assert.That (region.Flags, Is.EqualTo (AudioFileRegionFlags.PlayBackward), "First region flags");
+				Assert.That (region [0].FramePosition, Is.EqualTo (10.5), "First region, first marker");
+				Assert.That (region [1].FramePosition, Is.EqualTo (25.5), "First region, second marker");
+				Assert.That (regions [1] [0].FramePosition, Is.EqualTo (50.5), "Second region marker");
+			}
+		}
+
+		[Test]
 		public void ReadTest ()
 		{
 			var path = NSBundle.MainBundle.PathForResource ("1", "caf", "AudioToolbox");

@@ -8,5 +8,5 @@ FUZZING_DROP_DIR?=$(CURDIR)/bin/fuzzing
 
 .PHONY: weekly-fuzz
 weekly-fuzz:
-	$(Q) $(DOTNET) build macios-fuzzing.csproj
+	$(Q_BUILD) $(DOTNET) build macios-fuzzing.csproj /bl:$@.binlog $(DOTNET_BUILD_VERBOSITY)
 	$(Q) DOTNET_ROLL_FORWARD=Major $(DOTNET) bin/Debug/net10.0/macios-fuzzing.dll --prepare "$(FUZZING_DROP_DIR)" seeds

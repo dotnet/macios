@@ -24,8 +24,6 @@ namespace Xamarin {
 		ARMv7s = 8,
 		ARM64 = 16,
 		x86_64 = 32,
-		Thumb = 64,
-		LLVM = 128,
 		ARMv7k = 256,
 		ARM64e = 512,
 		ARM64_32 = 1024,
@@ -39,12 +37,7 @@ namespace Xamarin {
 	public static class AbiExtensions {
 		public static string AsString (this Abi self)
 		{
-			var rv = (self & Abi.ArchMask).ToString ();
-			if ((self & Abi.LLVM) == Abi.LLVM)
-				rv += "+LLVM";
-			if ((self & Abi.Thumb) == Abi.Thumb)
-				rv += "+Thumb";
-			return rv;
+			return (self & Abi.ArchMask).ToString ();
 		}
 
 		public static string AsArchString (this Abi self)

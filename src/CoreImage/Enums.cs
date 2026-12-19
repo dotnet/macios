@@ -51,7 +51,6 @@ namespace CoreImage {
 	}
 
 	/// <summary>Enumerates the error correction levels for QR codes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CIQRCodeErrorCorrectionLevel : long {
 		/// <summary>Indicates that approximately 20% of the symbol data is dedicated to error correction.</summary>
@@ -65,7 +64,6 @@ namespace CoreImage {
 	}
 
 	/// <summary>Enumerates the ECC versions for the Data Matrix barcode scheme.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CIDataMatrixCodeEccVersion : long {
 		/// <summary>Uses convolutional code error correction without data protection.</summary>
@@ -83,7 +81,6 @@ namespace CoreImage {
 	}
 
 	/// <summary>Specifies the alpha compositing mode for a <see cref="CIRenderDestination" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum CIRenderDestinationAlphaMode : ulong {
 		/// <summary>Designates a destination with no alpha compositing.</summary>

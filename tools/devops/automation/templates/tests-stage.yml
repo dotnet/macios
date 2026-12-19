@@ -148,6 +148,7 @@ stages:
       # When using pre-built packages from a pipeline resource, load existing configuration
       - template: common/load_configuration.yml
         parameters: 
+          isPR: ${{ parameters.isPR }}
           repositoryAlias: ${{ parameters.repositoryAlias }}
           commit: ${{ parameters.commit }}
           statusContext: 'VSTS: simulator tests' 

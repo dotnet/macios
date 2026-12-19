@@ -1165,6 +1165,51 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1130" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Атрибут [NSFastEnumeration]5D; '{0}' указывает недопустимый тип элемента '{1}'. Используйте собственный тип объекта, тип протокола или имя параметра универсального типа.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1131" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The [NSFastEnumeration]5D; attribute on '{0}' can't be used on a static binding or a category.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Атрибут [NSFastEnumeration]5D; в '{0}' не может использоваться для статической привязки или категории.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1133" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind]5D; instead of [Export]5D; for managed-only span overloads.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Член "{0}.{1}" имеет параметр ReadOnlySpan<char> и не может быть экспортирован в Objective-C. Используйте [Bind]5D; вместо [Export]5D; для перегрузок диапазонов, предназначенных только для управляемого доступа.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1135" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Атрибуты доступности в '{0}' противоречивы: она одновременно представлена и недоступна в '{1}'. Удалите один из конфликтующих атрибутов.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1136" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The nullable binding '{0}' uses the non-nullable [BindAs]5D; type '{1}'. Use a nullable type in [BindAs]5D; to preserve null values.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Привязка, допускающая значение NULL, "{0}" использует тип [BindAs]5D; "{1}", не допускающий значение NULL. Укажите в [BindAs]5D; тип, допускающий значение NULL, чтобы сохранить значения NULL.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";default" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new]]></Val>

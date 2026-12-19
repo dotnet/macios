@@ -5,3 +5,7 @@
 # We have bound GKVoiceChatServiceError as GKVoiceChatServiceError which has no support for macOS
 # https://developer.apple.com/documentation/gamekit/gkvoicechatserviceerror?language=objc
 
+
+## Existing deprecations exposed by fixing Objective-C class-selector matching.
+!deprecated-attribute-missing! +GKAchievement::reportAchievements:withEligibleChallenges:withCompletionHandler: missing a [Deprecated] attribute
+!deprecated-attribute-missing! +GKPlayer::loadPlayersForIdentifiers:withCompletionHandler: missing a [Deprecated] attribute

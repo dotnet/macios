@@ -20,6 +20,155 @@ namespace Xamarin.MacDev.Tasks {
 	public class ComputeCodesignItemsTaskTests : TestBase {
 
 		[Test]
+		public void HardenedRuntime (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst, ApplePlatform.iOS, ApplePlatform.TVOS)] ApplePlatform platform,
+			[Values] bool hardenedRuntime,
+			[Values ("-", "Apple Development: Test")] string signingKey,
+			[Values ("", "libTest.dylib", "Frameworks/Test.framework", "Resources/Test.metallib", "XPCServices/Test.xpc", "PlugIns/Test.appex/Contents/libTest.dylib", "XPCServices/Test.xpc/Contents/libTest.dylib")] string nativeCode,
+			[Values (null, false, true)] bool? disableLibraryValidation)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var bundlePath = Path.Combine (tmpdir, "Bundle.app");
+			Directory.CreateDirectory (bundlePath);
+			var desktop = platform == ApplePlatform.MacOSX || platform == ApplePlatform.MacCatalyst;
+			if (nativeCode.Length > 0) {
+				var path = Path.Combine (bundlePath, desktop ? "Contents" : "", nativeCode);
+				if (nativeCode.EndsWith (".dylib", StringComparison.Ordinal) || nativeCode.EndsWith (".metallib", StringComparison.Ordinal)) {
+					Directory.CreateDirectory (Path.GetDirectoryName (path) ?? throw new InvalidOperationException ("Native library has no parent directory"));
+					File.WriteAllText (path, "");
+				} else {
+					Directory.CreateDirectory (path);
+				}
+			}
+			var bundle = new TaskItem (bundlePath);
+			bundle.SetMetadata ("CodesignSigningKey", signingKey);
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", hardenedRuntime.ToString ());
+			if (disableLibraryValidation.HasValue) {
+				var entitlementsPath = Path.Combine (tmpdir, "Entitlements.plist");
+				new PDictionary {
+					{ "com.apple.security.cs.disable-library-validation", new PBoolean (disableLibraryValidation.Value) },
+				}.Save (entitlementsPath);
+				bundle.SetMetadata ("CodesignEntitlements", entitlementsPath);
+			}
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = bundlePath;
+			task.CodesignBundle = new [] { bundle };
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+
+			var expectError = desktop && hardenedRuntime && signingKey == "-" &&
+				((nativeCode == "libTest.dylib" || nativeCode == "Frameworks/Test.framework") && disableLibraryValidation != true ||
+				nativeCode == "XPCServices/Test.xpc/Contents/libTest.dylib");
+			ExecuteTask (task, expectError ? 1 : 0);
+			if (expectError) {
+				Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("Set 'CodesignKey' to a valid Apple signing identity."), "Actionable diagnostic");
+				Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("same certificate-derived Team ID"), "Library validation explanation");
+			}
+		}
+
+		[Test]
+		public void HardenedRuntimeSkippedBundle (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values (".app", ".xpc")] string extension,
+			[Values] bool skipBundle)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var bundlePath = Path.Combine (tmpdir, "Bundle.app");
+			var nestedPath = Path.Combine (bundlePath, "Contents", "Helpers", "Nested" + extension);
+			var libraryPath = Path.Combine (nestedPath, "Contents", "libTest.dylib");
+			Directory.CreateDirectory (Path.GetDirectoryName (libraryPath) ?? throw new InvalidOperationException ());
+			File.WriteAllText (libraryPath, "");
+			var bundle = new TaskItem (bundlePath);
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			var nested = new TaskItem (nestedPath);
+			bundle.CopyMetadataTo (nested);
+
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = bundlePath;
+			task.CodesignBundle = new [] { bundle, nested };
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			task.SkipCodesignItems = new [] { new TaskItem (skipBundle ? nestedPath : libraryPath) };
+			ExecuteTask (task, skipBundle ? 0 : 1);
+			Assert.That (task.OutputCodesignItems.Any (v => v.ItemSpec == nestedPath), Is.EqualTo (!skipBundle), "Nested bundle signing");
+			Assert.That (task.OutputCodesignItems.Any (v => v.ItemSpec == libraryPath), Is.False, "Library is not re-signed");
+		}
+
+		[Test]
+		public void HardenedRuntimeEntitlementsPath (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values] bool sourceProject,
+			[Values] bool absolutePath,
+			[Values] bool windowsSeparators)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var projectPath = Path.Combine (tmpdir, "ReferencedProject");
+			var bundlePath = Path.Combine (tmpdir, "Bundle.app");
+			var entitlementsPath = Path.Combine (projectPath, "Properties", "Entitlements.plist");
+			Directory.CreateDirectory (Path.GetDirectoryName (entitlementsPath) ?? throw new InvalidOperationException ("Entitlements have no parent directory"));
+			Directory.CreateDirectory (Path.Combine (bundlePath, "Contents"));
+			File.WriteAllText (Path.Combine (bundlePath, "Contents", "libTest.dylib"), "");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (true) },
+			}.Save (entitlementsPath);
+
+			var bundle = new TaskItem (bundlePath);
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			if (sourceProject)
+				bundle.SetMetadata ("SourceProjectPath", projectPath);
+			if (!absolutePath)
+				entitlementsPath = Path.GetRelativePath (sourceProject ? projectPath : Environment.CurrentDirectory, entitlementsPath);
+			bundle.SetMetadata ("CodesignEntitlements", windowsSeparators ? entitlementsPath.Replace ('/', '\\') : entitlementsPath);
+
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = bundlePath;
+			task.CodesignBundle = new [] { bundle };
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			ExecuteTask (task);
+		}
+
+		[Test]
+		public void HardenedRuntimeExplicitXpc (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values (false, true)] bool disableLibraryValidation,
+			[Values (false, true)] bool certificate)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var bundlePath = Path.Combine (tmpdir, "Bundle.app");
+			var xpcPath = Path.Combine (bundlePath, "Contents", "XPCServices", "Test.xpc");
+			var libraryPath = Path.Combine (xpcPath, "Contents", "libTest.dylib");
+			var entitlementsPath = Path.Combine (tmpdir, "Entitlements.plist");
+			Directory.CreateDirectory (Path.GetDirectoryName (libraryPath) ?? throw new InvalidOperationException ("Library has no parent directory"));
+			File.WriteAllText (libraryPath, "");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (disableLibraryValidation) },
+			}.Save (entitlementsPath);
+
+			var bundle = new TaskItem (bundlePath);
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			var xpc = new TaskItem (xpcPath);
+			xpc.SetMetadata ("CodesignSigningKey", certificate ? "Apple Development: Test" : "-");
+			xpc.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			xpc.SetMetadata ("CodesignEntitlements", entitlementsPath);
+
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = bundlePath;
+			task.CodesignBundle = new [] { bundle, xpc };
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			ExecuteTask (task, disableLibraryValidation || certificate ? 0 : 1);
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "No inherited signing metadata conflicts");
+			var outputXpc = task.OutputCodesignItems.Single (v => v.ItemSpec == xpcPath);
+			Assert.That (outputXpc.GetMetadata ("CodesignEntitlements"), Is.EqualTo (entitlementsPath), "XPC entitlements");
+			var outputLibrary = task.OutputCodesignItems.Single (v => v.ItemSpec == libraryPath);
+			Assert.That (outputLibrary.GetMetadata ("CodesignSigningKey"), Is.EqualTo (xpc.GetMetadata ("CodesignSigningKey")), "XPC library signing key");
+		}
+
+		[Test]
 		public void StampPaths (
 			[Values (ApplePlatform.iOS, ApplePlatform.TVOS, ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
 			[Values (".", "bin/Debug", "../out", "../../out", "../../../out")] string outputPath,

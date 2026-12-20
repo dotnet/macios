@@ -239,22 +239,6 @@ namespace Xamarin.MacDev.Tasks {
 			return string.Equals (metadataValue, "true", StringComparison.OrdinalIgnoreCase);
 		}
 
-		string ResolvePath (ITaskItem item, string path)
-		{
-			if (string.IsNullOrEmpty (path))
-				return path;
-
-			path = PathUtils.ConvertToMacPath (path);
-			if (Path.IsPathRooted (path))
-				return path;
-
-			var sourceProjectPath = GetNonEmptyStringOrFallback (item, "SourceProjectPath", out var foundSourceProjectPath, "");
-			if (!foundSourceProjectPath)
-				return path;
-
-			return Path.Combine (sourceProjectPath, path);
-		}
-
 		string GetCodesignResourceRules (ITaskItem item)
 		{
 			var rv = GetNonEmptyStringOrFallback (item, "CodesignResourceRules", out var foundInMetadata, ResourceRules);

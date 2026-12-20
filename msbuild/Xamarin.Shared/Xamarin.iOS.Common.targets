@@ -442,6 +442,9 @@ Copyright (C) 2013-2016 Xamarin. All rights reserved.
 			<!--<IpaPackagePath Condition="'$(IpaPackagePath)' == ''">$([System.Environment]::GetEnvironmentVariable('IPA_PACKAGE_PATH'))</IpaPackagePath>-->
 			<IpaPackagePath Condition="'$(IpaPackagePath)' == ''">$(IpaPackageDir)\$(IpaPackageName)</IpaPackagePath>
 		</PropertyGroup>
+		<ItemGroup>
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)ipa/**/*" />
+		</ItemGroup>
 	</Target>
 	
 	<Target Name="_PackageOnDemandResources" Condition="'$(BuildIpa)' == 'true' And '$(EnableOnDemandResources)' == 'true' And ('$(_DistributionType)' == 'AppStore' Or '$(_DistributionType)' == 'AdHoc')" >
@@ -569,6 +572,12 @@ Copyright (C) 2013-2016 Xamarin. All rights reserved.
 			SourceFiles="$(_IpaAppBundleDir)AssetPackManifest.plist"
 			DestinationFolder="$(IpaPackageDir)\OnDemandResources\"
 			/>
+		<ItemGroup>
+			<FileWrites Include="$(_IntermediateODRDir)**/*" Condition="'$(_IntermediateODRDir)' != ''" />
+			<FileWrites Include="$(IpaPackageDir)/OnDemandResources/**/*" Condition="'$(EmbedOnDemandResources)' == 'false'" />
+			<FileWrites Include="$(DeviceSpecificOutputPath)OnDemandResources-codesign/**/*" />
+			<FileWrites Include="$(_IpaAppBundleDir)AssetPackManifest.plist" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CreateIpaSymbols" Condition="'$(BuildIpa)' == 'true' And '$(IpaIncludeSymbols)' == 'true'">
@@ -588,6 +597,7 @@ Copyright (C) 2013-2016 Xamarin. All rights reserved.
 		<!-- Add the 'Symbols' directory to the set of files that go into the .ipa. -->
 		<ItemGroup>
 			<_IpaPackageSource Include="$(DeviceSpecificIntermediateOutputPath)ipa\Symbols" Condition="Exists ('$(DeviceSpecificIntermediateOutputPath)ipa\Symbols')" />
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)ipa/Symbols/**/*" />
 		</ItemGroup>
 	</Target>
 

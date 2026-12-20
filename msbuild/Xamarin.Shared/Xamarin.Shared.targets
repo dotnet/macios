@@ -172,6 +172,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			>
 			<Output TaskParameter="NativeFrameworks" ItemName="_ResolvedNativeReference" />
+			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</ResolveNativeReferences>
 
 		<ItemGroup>
@@ -207,6 +208,11 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
 			>
 		</CreateBindingResourcePackage>
+
+		<ItemGroup>
+			<FileWrites Include="$(BindingResourcePath).zip" Condition="Exists('$(BindingResourcePath).zip')" />
+			<FileWrites Include="$(BindingResourcePath).stamp" />
+		</ItemGroup>
 
 		<MakeDir
 			Directories="$([System.IO.Path]::GetDirectoryName($(BindingResourcePath)))"
@@ -307,8 +313,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<!-- Cleaning via FileWrites leaves empty framework directories on disk, so remove via RemoveDir -->
 	<PropertyGroup>
-		<CleanDependsOn>
-			$(CleanDependsOn);
+		<_CleanAppleBuildDependsOn>
+			CoreClean;
+			_ReadAppleFileWrites;
 			_CleanAppBundle;
 			_CleanBindingResourcePackage;
 			_CleanDebugSymbols;
@@ -316,8 +323,55 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_CleanIntermediateToolOutput;
 			_CleanITunesArtwork;
 			_CleanXcodeProjects;
-		</CleanDependsOn>
+			_CleanAppleFileWrites;
+		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_CleanAppleBuild" BeforeTargets="AfterClean" DependsOnTargets="$(_CleanAppleBuildDependsOn)" />
+
+	<!-- Preserve the union across builds: skipped native targets and ordinary builds after
+	     Publish need not return their previous outputs. Only Clean consumes this list. -->
+	<Target Name="_RecordAppleFileWrites">
+		<ItemGroup>
+			<FileWrites Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+		</ItemGroup>
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
+			<Output TaskParameter="Lines" ItemName="_ApplePriorFileWrites" />
+		</ReadLinesFromFile>
+		<ConvertToAbsolutePath Paths="@(FileWrites)">
+			<Output TaskParameter="AbsolutePaths" ItemName="_AppleCurrentFileWrites" />
+		</ConvertToAbsolutePath>
+		<RemoveDuplicates Inputs="@(_ApplePriorFileWrites);@(_AppleCurrentFileWrites)">
+			<Output TaskParameter="Filtered" ItemName="_AppleFileWrites" />
+		</RemoveDuplicates>
+		<MakeDir Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile
+			File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt"
+			Lines="@(_AppleFileWrites)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+	</Target>
+
+	<Target Name="_ReadAppleFileWrites">
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
+			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
+		</ReadLinesFromFile>
+	</Target>
+
+	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
+		<ConvertToAbsolutePath Paths="@(FileWrites)">
+			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
+		</ConvertToAbsolutePath>
+		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
+			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />
+		</FindUnderPath>
+		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(IntermediateOutputPath)">
+			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInIntermediate" />
+		</FindUnderPath>
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Directories="$(_AppBundlePath)" />
@@ -423,8 +477,13 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 					$(DeviceSpecificIntermediateOutputPath)optimized;
 					$(DeviceSpecificIntermediateOutputPath)scntool;
 					$(DeviceSpecificIntermediateOutputPath)TextureAtlas;
-					$(DeviceSpecificIntermediateOutputPath)mtouch-cache;
-					$(DeviceSpecificIntermediateOutputPath)" />
+					$(DeviceSpecificIntermediateOutputPath)mtouch-cache" />
+
+		<!-- The outer universal build shares its intermediate directory with every RID. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
+			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 
 		<ItemGroup>
 			<_IpaPackageFile Include="$(DeviceSpecificOutputPath)*.ipa" />
@@ -762,6 +821,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			ValidateSceneManifest="$(ValidateSceneManifest)"
 			>
 		</CompileAppManifest>
+		<ItemGroup>
+			<FileWrites Include="$(_TemporaryAppManifest)" />
+		</ItemGroup>
 	</Target>
 
 	<PropertyGroup>
@@ -897,6 +959,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<FileWrites Include="$(_CompiledEntitlementsPath)" />
+			<FileWrites Include="$(_CompiledEntitlementsPath).der" />
+			<FileWrites Include="$(_CompiledEntitlements)" />
+			<FileWrites Include="$(_CompiledEntitlements).der" Condition="'$(_CompiledEntitlements)' != ''" />
 		</ItemGroup>
 	</Target>
 
@@ -1252,6 +1317,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		     since that target won't run and we need to the output items that are cached in those files which includes full metadata -->
 		<ReadItemsFromFile File="$(_SceneKitCache)" Condition="Exists('$(_SceneKitCache)')">
 			<Output TaskParameter="Items" ItemName="_BundleResourceWithLogicalName" />
+			<Output TaskParameter="Items" ItemName="FileWrites" />
 		</ReadItemsFromFile>
 	</Target>
 
@@ -1280,6 +1346,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 			<!-- Local items to be persisted to items files -->
 			<Output TaskParameter="BundleResources" ItemName="_SceneKitAssets_BundleResources" />
+			<Output TaskParameter="BundleResources" ItemName="FileWrites" />
 		</CompileSceneKitAssets>
 
 		<WriteItemsToFile Items="@(_SceneKitAssets_BundleResources)" ItemName="_BundleResourceWithLogicalName" File="$(_SceneKitCache)" Overwrite="true" IncludeMetadata="true" />
@@ -1345,6 +1412,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		     since that target won't run and we need to the output items that are cached in those files which includes full metadata -->
 		<ReadItemsFromFile File="$(_ColladaCache)" Condition="Exists('$(_ColladaCache)')">
 			<Output TaskParameter="Items" ItemName="_BundleResourceWithLogicalName" />
+			<Output TaskParameter="Items" ItemName="FileWrites" />
 		</ReadItemsFromFile>
 	</Target>
 
@@ -1373,6 +1441,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="BundleResources" ItemName="_BundleResourceWithLogicalName" />
 			<!-- Local items to be persisted to items files -->
 			<Output TaskParameter="BundleResources" ItemName="_Collada_BundleResources" />
+			<Output TaskParameter="BundleResources" ItemName="FileWrites" />
 		</ScnTool>
 
 		<WriteItemsToFile Items="@(_Collada_BundleResources)" ItemName="_BundleResourceWithLogicalName" File="$(_ColladaCache)" Overwrite="true" IncludeMetadata="true" />
@@ -1516,6 +1585,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 			<Output TaskParameter="BundleResourcesWithOutputPaths" ItemName="_BundleResourceWithOutputPath"/>
 		</ComputeBundleResourceOutputPaths>
+		<ItemGroup>
+			<FileWrites Include="$(DeviceSpecificIntermediateOutputPath)assetpacks/**/*" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CopyResourcesToBundle" DependsOnTargets="_ComputeBundleResourceOutputPaths"
@@ -1528,6 +1600,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			SourceFiles = "@(_BundleResourceWithOutputPath)"
 			DestinationFiles = "@(_BundleResourceWithOutputPath -> '%(OutputPath)')"
 		/>
+		<ItemGroup Condition="'$(EnableOnDemandResources)' == 'true'">
+			<FileWrites Include="@(_BundleResourceWithOutputPath -> '%(OutputPath)')" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_CreateAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true' And '$(IsAppDistribution)' != 'true'" DependsOnTargets="$(CreateAppBundleDependsOn)" />
@@ -2439,6 +2514,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="$(_UnpackedSceneKitAssetCache)" />
 			<FileWrites Include="$(_UnpackedResourcesCache)" />
 			<FileWrites Include="@(_UnpackedBundleResourceWithLogicalName)" />
+			<FileWrites Include="@(_UnpackedResourcesToCache)" />
 		</ItemGroup>
 	</Target>
 
@@ -2495,6 +2571,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Collada Include="@(_CachedUnpackedCollada)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedCollada.BundledInAssembly);'))" />
 			<CoreMLModel Include="@(_CachedUnpackedCoreMLModel)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedCoreMLModel.BundledInAssembly);'))" />
 			<SceneKitAsset Include="@(_CachedUnpackedSceneKitAsset)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedSceneKitAsset.BundledInAssembly);'))" />
+			<FileWrites Include="@(_UnpackedResources)" />
 		</ItemGroup>
 	</Target>
 
@@ -3594,6 +3671,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Files="%(_NativeStripItems.StripStampFile)"
 			AlwaysCreate="true"
 		/>
+		<ItemGroup>
+			<FileWrites Include="%(_NativeStripItems.StripStampFile)" />
+		</ItemGroup>
 
 		<!--
 			Also touch the dSYM Info.plist so that its mtime is newer than the stripped executable,
@@ -3772,6 +3852,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetArchitectures="$(TargetArchitectures)"
 		>
 			<Output TaskParameter="CompiledProductDefinition" PropertyName="_CompiledProductDefinition" />
+			<Output TaskParameter="CompiledProductDefinition" ItemName="FileWrites" />
 		</CompileProductDefinition>
 	</Target>
 
@@ -3806,6 +3887,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			ProjectPath="$(MSBuildProjectFullPath)"
 		>
 			<Output TaskParameter="PkgPackagePath" PropertyName="PkgPackagePath" />
+			<Output TaskParameter="PkgPackagePath" ItemName="FileWrites" />
 		</CreateInstallerPackage>
 	</Target>
 
@@ -3970,6 +4052,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<ResolvedFileToPublish Remove="@(_AssembliesToPrepare)" />
 			<ResolvedFileToPublish Include="@(_RestoredPreparedAssemblies)" />
 			<FileWrites Include="@(_RestoredPreparedAssemblies)" />
+			<FileWrites Include="%(_RestoredPreparedAssemblies.RootDir)%(_RestoredPreparedAssemblies.Directory)%(_RestoredPreparedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPreparedAssemblies.RootDir)%(_RestoredPreparedAssemblies.Directory)%(_RestoredPreparedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PreparedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPreparerConfigurationStamp)" />
 			<FileWrites Include="$(_UnmanagedCallersOnlyMapPath)" />
@@ -4044,6 +4127,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<ResolvedFileToPublish Remove="@(_AssembliesToPostProcess)" />
 			<ResolvedFileToPublish Include="@(_RestoredPostProcessedAssemblies)" />
 			<FileWrites Include="@(_RestoredPostProcessedAssemblies)" />
+			<FileWrites Include="%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb" Condition="Exists('%(_RestoredPostProcessedAssemblies.RootDir)%(_RestoredPostProcessedAssemblies.Directory)%(_RestoredPostProcessedAssemblies.Filename).pdb')" />
 			<FileWrites Include="$(_PostprocessedAssembliesItemsPath)" />
 			<FileWrites Include="$(_AssemblyPostProcessorMSBuildOutputFile)" Condition="Exists('$(_AssemblyPostProcessorMSBuildOutputFile)')" />
 		</ItemGroup>

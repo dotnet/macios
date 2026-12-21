@@ -295,7 +295,7 @@ xamarin_main (int argc, char *argv[], enum XamarinLaunchMode launch_mode)
 	}
 
 	if (xamarin_supports_dynamic_registration) {
-		MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
+		MonoReflectionAssembly *rassembly = mono_assembly_get_object (assembly);
 		xamarin_register_entry_assembly (rassembly, &exception_gchandle);
 		xamarin_mono_object_release (&rassembly);
 		xamarin_process_fatal_exception_gchandle (exception_gchandle, "An exception occurred while opening the entry assembly");
@@ -319,7 +319,7 @@ xamarin_main (int argc, char *argv[], enum XamarinLaunchMode launch_mode)
 		rv = xamarin_extension_main (argc, argv);
 		break;
 	case XamarinLaunchModeApp:
-		rv = mono_jit_exec (mono_domain_get (), assembly, managed_argc, managed_argv);
+		rv = mono_jit_exec (assembly, managed_argc, managed_argv);
 		break;
 	default:
 		xamarin_assertion_message ("Invalid launch mode: %i.", launch_mode);

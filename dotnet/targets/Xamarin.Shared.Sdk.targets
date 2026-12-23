@@ -295,6 +295,8 @@
 		<CreateAppBundleDependsOn Condition="'$(RuntimeIdentifiers)' != ''">
 			$(CreateAppBundleDependsOn);
 			_CreateMergedAppBundle;
+			_RemoveStaleAppExtensions;
+			_StoreEmbeddedAppExtensions;
 			_PostProcessAppBundle;
 		</CreateAppBundleDependsOn>
 	</PropertyGroup>
@@ -476,6 +478,28 @@
 		Outputs="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp"
 		DependsOnTargets="_RunRidSpecificBuild"
 		>
+		<!-- Recreate extensions from the inner bundles so removed files do not survive the merge. -->
+		<ItemGroup>
+			<_MergedAppExtensionContainer Include="$(_AppExtensionRoot)PlugIns;$(_AppExtensionRoot)Extensions">
+				<Pattern>*.appex</Pattern>
+			</_MergedAppExtensionContainer>
+			<_MergedAppExtensionContainer Include="$(_AppExtensionRoot)XPCServices">
+				<Pattern>*.xpc</Pattern>
+			</_MergedAppExtensionContainer>
+		</ItemGroup>
+		<GetDirectories
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_AppExtensionRoot)' != '' And '@(_AssemblyPublishDirectories)' != ''"
+			Path="%(_MergedAppExtensionContainer.Identity)"
+			Pattern="%(_MergedAppExtensionContainer.Pattern)"
+			>
+			<Output TaskParameter="Directories" ItemName="_MergedAppExtensionsToRemove" />
+		</GetDirectories>
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			Directories="@(_MergedAppExtensionsToRemove)"
+		/>
 		<!-- The merged app is signed separately; ignore signatures left by earlier single-RID builds. -->
 		<MergeAppBundles
 			SessionId="$(BuildSessionId)"

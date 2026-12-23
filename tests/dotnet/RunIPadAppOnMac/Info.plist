@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>com.xamarin.ipadonmac</string>
+	<key>CFBundleExecutable</key><string>Test App</string>
+	<key>MinimumOSVersion</key><string>15.0</string>
+	<key>UIDeviceFamily</key><array><integer>2</integer></array>
+</dict>
+</plist>

@@ -30,6 +30,8 @@
 #include <string.h>
 #include <arpa/inet.h>
 #include <sys/types.h>
+#include <sys/file.h>
+#include <sys/stat.h>
 #include <sys/socket.h>
 #include <sys/select.h>
 #include <sys/time.h>
@@ -44,6 +46,7 @@
 #include <objc/runtime.h>
 #include <sys/shm.h>
 #include <stdatomic.h>
+#include <time.h>
 
 #include "xamarin/xamarin.h"
 #include "runtime-internal.h"
@@ -259,6 +262,85 @@ parse_debug_configuration_number (const char *text, long maximum, long *value)
 	return true;
 }
 
+#if !(TARGET_OS_MACCATALYST || TARGET_OS_OSX)
+static NSString *
+read_debug_configuration_override (const char *path)
+{
+	int fd = open (path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+	if (fd == -1) {
+		if (errno != ENOENT)
+			xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not open debugger configuration override '%s': %s. Using bundled configuration.\n", path, xamarin_error_description (errno).text);
+		return nil;
+	}
+
+	struct stat info;
+	if (fstat (fd, &info) == -1) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not inspect debugger configuration override '%s': %s. Using bundled configuration.\n", path, xamarin_error_description (errno).text);
+		close (fd);
+		return nil;
+	}
+	if (!S_ISREG (info.st_mode)) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Ignoring debugger configuration override '%s': not a regular file. Using bundled configuration.\n", path);
+		close (fd);
+		return nil;
+	}
+
+	if (flock (fd, LOCK_EX | LOCK_NB) == -1) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not claim one-shot debugger configuration override '%s': %s. Using bundled configuration.\n", path, xamarin_error_description (errno).text);
+		close (fd);
+		return nil;
+	}
+	if (fstat (fd, &info) == -1 || info.st_nlink == 0) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not inspect claimed debugger configuration override '%s', or it was already deleted by another process. Using bundled configuration.\n", path);
+		close (fd);
+		return nil;
+	}
+
+	// Unlink before reading so a crash or another process cannot reuse this configuration.
+	if (unlink (path) == -1) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not delete one-shot debugger configuration override '%s': %s. Ignoring it and using bundled configuration.\n", path, xamarin_error_description (errno).text);
+		close (fd);
+		return nil;
+	}
+
+	double age = difftime (time (NULL), info.st_mtime);
+	if (age < 0 || age > 5 * 60) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Ignoring and deleting debugger configuration override '%s': its modification time is outside the last 5 minutes (age %.0f seconds). Using bundled configuration.\n", path, age);
+		close (fd);
+		return nil;
+	}
+
+	NSMutableData *data = [NSMutableData data];
+	char buffer [4096];
+	ssize_t count;
+	while ((count = read (fd, buffer, sizeof (buffer))) != 0) {
+		if (count == -1) {
+			if (errno == EINTR)
+				continue;
+			xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not read debugger configuration override '%s': %s. The one-shot file has been deleted; using bundled configuration.\n", path, xamarin_error_description (errno).text);
+			close (fd);
+			return nil;
+		}
+		[data appendBytes: buffer length: (NSUInteger) count];
+		if ([data length] > 64 * 1024) {
+			xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Ignoring debugger configuration override '%s': it is larger than 64 KB. The one-shot file has been deleted; using bundled configuration.\n", path);
+			close (fd);
+			return nil;
+		}
+	}
+	close (fd);
+
+	NSString *contents = [[NSString alloc] initWithData: data encoding: NSUTF8StringEncoding];
+	if (contents == nil) {
+		xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Could not read debugger configuration override '%s': not valid UTF-8. The one-shot file has been deleted; using bundled configuration.\n", path);
+		return nil;
+	}
+	objc_autorelease (contents);
+	xamarin_write_formatted (STDOUT_FILENO, PRODUCT ": Using and deleting one-shot debugger configuration override '%s'. Subsequent launches, including automatic extension restarts, will use the bundled configuration unless a new override is written.\n", path);
+	return contents;
+}
+#endif
+
 void monotouch_configure_debugging ()
 {
 	xamarin_track_finished_launching ();
@@ -410,9 +492,17 @@ void monotouch_configure_debugging ()
 #endif
 
 	// Finally, fall back to loading values from MonoTouchDebugConfiguration.txt
-	NSString *conf_path = [bundle_path stringByAppendingPathComponent:@"MonoTouchDebugConfiguration.txt"];
+	NSString *conf_path = nil;
+	NSString *debug_conf = nil;
 	NSError *read_error = nil;
-	NSString *debug_conf = [NSString stringWithContentsOfFile: conf_path encoding: NSUTF8StringEncoding error: &read_error];
+#if !(TARGET_OS_MACCATALYST || TARGET_OS_OSX)
+	conf_path = [NSHomeDirectory () stringByAppendingPathComponent:@"Documents/MonoTouchDebugConfiguration.txt"];
+	debug_conf = read_debug_configuration_override ([conf_path UTF8String]);
+#endif
+	if (debug_conf == nil) {
+		conf_path = [bundle_path stringByAppendingPathComponent:@"MonoTouchDebugConfiguration.txt"];
+		debug_conf = [NSString stringWithContentsOfFile: conf_path encoding: NSUTF8StringEncoding error: &read_error];
+	}
 	if (debug_conf != nil) {
 		bool add_hosts = [hosts count] == 0;
 		for (NSString *configuration_line in [debug_conf componentsSeparatedByCharactersInSet: [NSCharacterSet newlineCharacterSet]]) {

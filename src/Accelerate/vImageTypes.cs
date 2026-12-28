@@ -244,31 +244,30 @@ namespace Accelerate {
 	}
 
 	/// <summary>Enumerates options for processing images.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// vImage_Flags (uint32_t) - vImage_Types.h
 	public enum vImageFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the default behavior.</summary>
 		NoFlags = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Process only the color channels and leave the alpha channel unchanged. Only supported by some functions.</summary>
 		LeaveAlphaUnchanged = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An edging mode: when source pixels are missing, copy the corresponding source pixel to the destination unchanged.</summary>
 		CopyInPlace = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An edging mode: use the background color for missing source pixels.</summary>
 		BackgroundColorFill = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An edging mode: use the nearest pixel at the edge of the source image for missing source pixels.</summary>
 		EdgeExtend = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't split the work across multiple threads; run on the current thread only.</summary>
 		DoNotTile = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a slower, higher-quality resampling method than the default.</summary>
 		HighQualityResampling = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>An edging mode: use only the available pixels and reweight the kernel accordingly.</summary>
 		TruncateKernel = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't do the operation; instead return the size of the temporary buffer it needs.</summary>
 		GetTempBufferSize = 128,
-		/// <summary>To be added.</summary>
+		/// <summary>Log a human-readable diagnostic message when an error occurs. Only supported by some functions.</summary>
 		PrintDiagnosticsToConsole = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the memory provided by the caller instead of allocating new memory.</summary>
 		NoAllocate = 512,
 	}
 

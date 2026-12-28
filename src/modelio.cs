@@ -42,11 +42,12 @@ using AUViewControllerBase = UIKit.UIViewController;
 
 namespace ModelIO {
 
+	/// <summary>Specifies how to compute an animated value between samples.</summary>
 	[Native]
 	enum MDLAnimatedValueInterpolation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Holds the preceding sample value until the next sample.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpolates linearly between adjacent samples.</summary>
 		Linear,
 	}
 

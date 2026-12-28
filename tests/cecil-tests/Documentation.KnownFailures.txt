@@ -49394,7 +49394,6 @@ T:MLCompute.MLCUpsampleLayer
 T:MLCompute.MLCYoloLossDescriptor
 T:MLCompute.MLCYoloLossLayer
 T:ModelIO.MDLAnimatedQuaternion
-T:ModelIO.MDLAnimatedValueInterpolation
 T:ModelIO.MDLAnimationBindComponent
 T:ModelIO.MDLBundleAssetResolver
 T:ModelIO.MDLDataPrecision

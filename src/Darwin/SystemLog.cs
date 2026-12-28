@@ -266,7 +266,7 @@ namespace Darwin {
 			Query,
 		}
 
-		/// <summary>Comparisons and modifiers for Apple System Log query conditions. Use one comparison and combine it with applicable modifiers.</summary>
+		/// <summary>Operations and modifiers for Apple System Log query conditions. Use one operation per condition with any applicable modifiers.</summary>
 		[Flags]
 		public enum Op {
 			/// <summary>Compare strings without regard to case.</summary>
@@ -279,7 +279,7 @@ namespace Darwin {
 			Substring = 0x60,
 			/// <summary>Compare values as numbers rather than strings.</summary>
 			Numeric = 0x80,
-			/// <summary>Interpret the query value as an extended regular expression.</summary>
+			/// <summary>Match the logged value against an extended regular expression. The only applicable modifier is <see cref="CaseFold" />.</summary>
 			Regex = 0x100,
 			/// <summary>Match if the logged value equals the query value.</summary>
 			Equal = 1,

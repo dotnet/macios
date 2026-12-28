@@ -25175,54 +25175,55 @@ namespace AppKit {
 		bool Visible { [Bind ("isVisible")] get; }
 	}
 
+	/// <summary>Enumerates the identifiers of standard Touch Bar items.</summary>
 	public enum NSTouchBarItemIdentifier {
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a small fixed space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFixedSpaceSmall")]
 		FixedSpaceSmall,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a large fixed space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFixedSpaceLarge")]
 		FixedSpaceLarge,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a flexible space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFlexibleSpace")]
 		FlexibleSpace,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a placeholder that shows the Touch Bars of items closer to the first responder. Without it, those Touch Bars replace this one entirely.</summary>
 		[Field ("NSTouchBarItemIdentifierOtherItemsProxy")]
 		OtherItemsProxy,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting special characters, such as emoji.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierCharacterPicker")]
 		CharacterPicker,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text color.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextColorPicker")]
 		TextColorPicker,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text style.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextStyle")]
 		TextStyle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text alignment.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextAlignment")]
 		TextAlignment,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for inserting a text list style.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextList")]
 		TextList,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a group of text formatting controls.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextFormat")]
 		TextFormat,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies the standard candidate list item, used by <see cref="AppKit.NSCandidateListTouchBarItem" />.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierCandidateList")]
 		CandidateList,

@@ -46560,7 +46560,6 @@ T:AppKit.NSTouch
 T:AppKit.NSTouch_NSTouchBar
 T:AppKit.NSTouchBar
 T:AppKit.NSTouchBarItem
-T:AppKit.NSTouchBarItemIdentifier
 T:AppKit.NSTouchBarMakeItem
 T:AppKit.NSTouchEvent
 T:AppKit.NSTrackingArea

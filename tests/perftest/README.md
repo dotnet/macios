@@ -2,32 +2,18 @@
 
 This folder contains a test suite to test performance in .NET for Apple platforms.
 
-There are two variations of the test suite:
-
-* Legacy mode (Xamarin).
-
-* .NET Mode (CoreCLR): runs tests using .NET, with CoreCLR.
+The test suite runs in .NET with CoreCLR.
 
 ## Running the benchmarks
 
-Run both variations of the test suite:
+Run the test suite:
 
 ```shell
 make run-perftest
 ```
 
-Run each variation:
-
-### Legacy mode
-
 ```shell
-make run-perftest-with-legacy
-```
-
-### .NET Mode (CoreCLR)
-
-```shell
-make run-perftest-with-coreclr
+make run-perftest
 ```
 
 ## Results

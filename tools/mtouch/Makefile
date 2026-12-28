@@ -19,11 +19,11 @@ DOTNET_PLATFORMS_MTOUCH=$(DOTNET_PLATFORMS)
 DOTNET_PLATFORMS_CORECLR_MTOUCH=$(DOTNET_CORECLR_PLATFORMS)
 
 # mtouch.csproj.inc contains the mtouch_dependencies variable used to determine if mtouch needs to be rebuilt or not.
-mtouch.csproj.inc: export BUILD_VERBOSITY=$(MSBUILD_VERBOSITY)
+mtouch.csproj.inc: export BUILD_VERBOSITY=$(DOTNET_BUILD_VERBOSITY)
 -include mtouch.csproj.inc
 
 $(LOCAL_MTOUCH): $(mtouch_dependencies) $(TOP)/Directory.Build.props $(TOP)/eng/Version.Details.props
-	$(Q_GEN) $(DOTNET) build mtouch.csproj $(DOTNET_BUILD_VERBOSITY) /p:Configuration=$(MTOUCH_CONF)
+	$(Q_BUILD) $(DOTNET) build mtouch.csproj /bl:mtouch.binlog $(DOTNET_BUILD_VERBOSITY) /p:Configuration=$(MTOUCH_CONF)
 
 $(abspath Constants.cs): Constants.cs.in Makefile $(TOP)/Make.config.inc
 	$(Q_GEN) sed \

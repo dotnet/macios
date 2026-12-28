@@ -12,21 +12,8 @@ BINLOG_TIMESTAMP:=$(shell date +%Y-%m-%d--%H:%M:%S)
 
 PERFLOGFILENAME:=$(BENCHMARK_OUTPUT_PATH)/perflog-$(shell date +%Y-%m-%d--%H:%M:%S).log
 
-# Legacy Xamarin
-
-build-perftest-with-legacy:
-	$(Q) $(SYSTEM_MSBUILD) /r "/bl:$@-$(BINLOG_TIMESTAMP).binlog" legacy/*.csproj $(MSBUILD_VERBOSITY)
-
-run-perftest-with-legacy: $(TARGETS)
-	@echo "Running perftest (legacy) and writing output to $(PERFLOGFILENAME)..."
-	$(Q) mkdir -p $(BENCHMARK_OUTPUT_PATH)
-	$(Q) echo "VM: Legacy" > $(PERFLOGFILENAME)
-	(time $(abspath legacy/bin/Debug/perftest.app/Contents/MacOS/perftest) $(ARGUMENTS) 2>&1) 2>&1 | tee -a $(PERFLOGFILENAME)
-
-# .NET
-
-build-perftest-with-coreclr: export XAMARIN_RUNTIME=CoreCLR
-build-perftest-with-coreclr: $(TARGETS)
+build-perftest: export XAMARIN_RUNTIME=CoreCLR
+build-perftest: $(TARGETS)
 	$(Q) $(MAKE) build-perf-test
 
 RUNTIME_IDENTIFIER?=osx-x64
@@ -34,37 +21,26 @@ RUNTIME_IDENTIFIER?=osx-x64
 build-perf-test: $(TARGETS)
 	$(Q) test -n "$(XAMARIN_RUNTIME)" || ( echo "❌ XAMARIN_RUNTIME must be set! ❌"; exit 1)
 	$(Q) rm -Rf bin/$(XAMARIN_RUNTIME) obj/$(XAMARIN_RUNTIME)
-	$(Q) if ! (cd dotnet && $(DOTNET) build $(abspath dotnet/perftest.csproj) "/bl:$(abspath $@-$(XAMARIN_RUNTIME)-$(BINLOG_TIMESTAMP).binlog)" $(BUILD_PARAMETERS) /p:Configuration=$(XAMARIN_RUNTIME) /p:_XamarinRuntime=$(XAMARIN_RUNTIME) /p:RuntimeIdentifier=$(RUNTIME_IDENTIFIER) $(DOTNET_BUILD_VERBOSITY)); then \
-		$(DOTNET) build /v:diag "$(abspath $@-$(XAMARIN_RUNTIME)-$(BINLOG_TIMESTAMP).binlog)"; \
-		echo "Performance test build failed" & \
-		exit 1; \
-	fi
+	$(Q) echo "BUILD    perftest.csproj (binlog: $(abspath $@-$(XAMARIN_RUNTIME)-$(BINLOG_TIMESTAMP).binlog))"
+	$(Q) cd dotnet && $(DOTNET) build $(abspath dotnet/perftest.csproj) "/bl:$(abspath $@-$(XAMARIN_RUNTIME)-$(BINLOG_TIMESTAMP).binlog)" $(BUILD_PARAMETERS) /p:Configuration=$(XAMARIN_RUNTIME) /p:_XamarinRuntime=$(XAMARIN_RUNTIME) /p:RuntimeIdentifier=$(RUNTIME_IDENTIFIER) $(DOTNET_BUILD_VERBOSITY)
 
-run-perftest-with-coreclr: export XAMARIN_RUNTIME=CoreCLR
-run-perftest-with-coreclr: $(TARGETS)
-	$(Q) $(MAKE) run-perftest-with-runtime
-
-perftest-with-coreclr: $(TARGETS)
-	$(Q) $(MAKE) build-perftest-with-coreclr
-	$(Q) $(MAKE) run-perftest-with-coreclr
-
-perftest-with-legacy: $(TARGETS)
-	$(Q) $(MAKE) build-perftest-with-legacy
-	$(Q) $(MAKE) run-perftest-with-legacy
+run-perftest-with-runtime: export XAMARIN_RUNTIME=CoreCLR
+run-perftest-with-runtime: $(TARGETS)
+	$(Q) $(MAKE) run-perftest-runtime
 
 run-perftest-dotnet:
-	$(Q) $(MAKE) build-perftest-with-coreclr
-	$(Q) $(MAKE) run-perftest-with-coreclr
+	$(Q) $(MAKE) run-perftest
 	@echo "Log files were stored in $(BENCHMARK_OUTPUT_PATH)"
 
-run-perftest:
-	$(Q) $(MAKE) build-perftest-with-legacy
-	$(Q) $(MAKE) build-perftest-with-coreclr
-	$(Q) $(MAKE) run-perftest-with-legacy
-	$(Q) $(MAKE) run-perftest-with-coreclr
+perftest:
+	$(Q) $(MAKE) run-perftest
+
+run-perftest: $(TARGETS)
+	$(Q) $(MAKE) build-perftest
+	$(Q) $(MAKE) run-perftest-with-runtime
 	@echo "Log files were stored in $(BENCHMARK_OUTPUT_PATH)"
 
-run-perftest-with-runtime: $(TARGETS)
+run-perftest-runtime:
 	@echo "Running perftest ($(XAMARIN_RUNTIME)) and writing output to $(PERFLOGFILENAME)..."
 	$(Q) mkdir -p $(BENCHMARK_OUTPUT_PATH)
 	$(Q) echo "VM: $(XAMARIN_RUNTIME)" > $(PERFLOGFILENAME)

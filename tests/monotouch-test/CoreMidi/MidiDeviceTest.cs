@@ -3,7 +3,7 @@
 
 #nullable enable
 
-#if !__TVOS__
+#if HAS_COREMIDI && !__TVOS__
 using System;
 using System.Diagnostics;
 
@@ -19,11 +19,10 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void ExternalDevice ()
 		{
+			MidiTestHelpers.RequireServer ();
 			using var device = Midi.CreateExternalDevice ("MonoTouchTestMidiTestDevice", "MonoTouchTestMidiTestManufacturer", "MonoTouchTestMidiTestModel", out var status);
-			if (status == MidiError.NotPermitted)
-				Assert.Inconclusive ("MIDI permission not granted in this environment.");
+			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Status");
 			Assert.That (device, Is.Not.Null, "Device");
-			Assert.That (status, Is.EqualTo (MidiError.Ok), "Status");
 			if (device is not null) {
 				var rv = MidiSetup.AddExternalDevice (device);
 				Assert.That (rv, Is.EqualTo (MidiError.Ok), "Add Status");

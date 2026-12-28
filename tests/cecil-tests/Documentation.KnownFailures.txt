@@ -47320,7 +47320,6 @@ T:CarPlay.CPTemplateApplicationScene
 T:CarPlay.CPTemplateOperationCompletionHandler
 T:CarPlay.CPTextButton
 T:CarPlay.CPThumbnailImage
-T:CarPlay.CPTimeRemainingColor
 T:CarPlay.CPTripEstimateStyle
 T:CarPlay.CPTripPreviewTextConfiguration
 T:CarPlay.CPVoiceControlState

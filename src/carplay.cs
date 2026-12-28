@@ -131,16 +131,18 @@ namespace CarPlay {
 		InstructionOnly,
 	}
 
+	/// <summary>Enumerates the colors used to display the remaining time of a trip.</summary>
+	/// <remarks>Pass one of these values to <see cref="CarPlay.CPMapTemplate.UpdateTravelEstimates(CarPlay.CPTravelEstimates,CarPlay.CPTrip,CarPlay.CPTimeRemainingColor)" />.</remarks>
 	[NoTV, NoMac]
 	[Native]
 	enum CPTimeRemainingColor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default color.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in green.</summary>
 		Green,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in orange.</summary>
 		Orange,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in red.</summary>
 		Red,
 	}
 

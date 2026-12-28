@@ -117,8 +117,14 @@ namespace Darwin {
 		FS = -9,
 		/// <summary>To be added.</summary>
 		User = -10,
-		/// <summary>To be added.</summary>
+#if !XAMCORE_5_0
+		/// <summary>The legacy value for virtual memory events. It does not match the native filter.</summary>
+		[Obsolete ("Use 'VirtualMemory' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		VM = -11,
+#endif
+		/// <summary>The virtual memory event filter (<c>EVFILT_VM</c>).</summary>
+		VirtualMemory = -12,
 	}
 
 	/// <summary>To be added.</summary>
@@ -179,8 +185,14 @@ namespace Darwin {
 		ProcSignal = 0x08000000,
 		/// <summary>To be added.</summary>
 		ProcExitStatus = 0x04000000,
-		/// <summary>To be added.</summary>
-		ProcResourceEnd = 0x02000000,
+		/// <summary>Requests details about why a process exited (<c>NOTE_EXIT_DETAIL</c>).</summary>
+		ProcExitDetail = 0x02000000,
+#if !XAMCORE_5_0
+		/// <summary>The legacy name for the process exit detail flag.</summary>
+		[Obsolete ("Use 'ProcExitDetail' instead. This flag does not report resource limit events.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		ProcResourceEnd = ProcExitDetail,
+#endif
 
 		// iOS only
 		/// <summary>To be added.</summary>

@@ -24,33 +24,32 @@
 
 namespace ScriptingBridge {
 	// AE.framework/Headers/AEDataModel.h:typedef SInt32 AESendMode;
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Options that control how Apple events are sent, used by <see cref="SBApplication.SendMode" />.</summary>
 	[Flags]
 	public enum AESendMode : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The sender doesn't want a reply.</summary>
 		NoReply = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>The sender wants a reply, but won't wait for it; the reply is put in the sender's event queue.</summary>
 		QueueReply = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>The sender wants a reply and waits for it.</summary>
 		WaitReply = 0x00000003,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't reconnect if the session is closed. This option is obsolete.</summary>
 		DontReconnect = 0x00000080,
-		/// <summary>To be added.</summary>
+		/// <summary>The sender wants a receipt when the event is received. This option is obsolete.</summary>
 		WantReceipt = 0x00000200,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving app must not interact with the user.</summary>
 		NeverInteract = 0x00000010,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving app may interact with the user, if necessary.</summary>
 		CanInteract = 0x00000020,
-		/// <summary>To be added.</summary>
+		/// <summary>The receiving app should always interact with the user where appropriate.</summary>
 		AlwaysInteract = 0x00000030,
-		/// <summary>To be added.</summary>
+		/// <summary>If the receiving app needs to interact with the user, it may move itself to the front.</summary>
 		CanSwitchLayer = 0x00000040,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't record the event.</summary>
 		DontRecord = 0x00001000,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't send the event for recording.</summary>
 		DontExecute = 0x00002000,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow processing of other Apple events while waiting for a synchronous reply.</summary>
 		ProcessNonReplyEvents = 0x00008000,
 	}
 

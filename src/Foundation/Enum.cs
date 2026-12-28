@@ -1631,13 +1631,12 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration that can be used with the <see cref="Foundation.NSData(Foundation.NSData,Foundation.NSDataBase64DecodingOptions)" /> constructor.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataBase64DecodingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Skips characters that are not valid Base64 characters, such as line breaks.</summary>
 		IgnoreUnknownCharacters = 1,
 	}
 

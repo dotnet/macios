@@ -42,7 +42,7 @@ namespace CoreText {
 		SubFamily,
 		/// <summary>The font's style name.</summary>
 		Style,
-		/// <summary>The font's unique identifier string.</summary>
+		/// <summary>The font's unique-name string. Different fonts may share this name.</summary>
 		Unique,
 		/// <summary>The full font name, including style where applicable.</summary>
 		Full,

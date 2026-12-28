@@ -143,7 +143,7 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyCode93")]
 		Code93,
 
-		/// <summary>Indicates the Code 93i (Full ASCII Code 93) barcode format.</summary>
+		/// <summary>Indicates the Code 93i barcode format, an extension of Code 93.</summary>
 		[Field ("VNBarcodeSymbologyCode93i")]
 		Code93i,
 

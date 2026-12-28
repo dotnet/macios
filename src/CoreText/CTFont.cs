@@ -1674,14 +1674,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureIdeographicSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureIdeographicSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the advance widths of ideographic glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ideograph forms that occupy a full character cell.</summary>
 			FullWidthIdeographs = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ideograph forms whose advance widths vary by glyph.</summary>
 			ProportionalIdeographs = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses forms that occupy half of an ideographic character cell.</summary>
 			HalfWidthIdeographs = 2,
 		}
 

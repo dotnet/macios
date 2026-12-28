@@ -3284,248 +3284,307 @@ namespace HealthKit {
 		[Field ("HKCategoryTypeIdentifierMindfulSession")]
 		MindfulSession,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of an elevated heart rate.</summary>
 		[Field ("HKCategoryTypeIdentifierHighHeartRateEvent")]
 		HighHeartRateEvent,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of a low heart rate.</summary>
 		[Field ("HKCategoryTypeIdentifierLowHeartRateEvent")]
 		LowHeartRateEvent,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of an irregular heart rhythm.</summary>
 		[Field ("HKCategoryTypeIdentifierIrregularHeartRhythmEvent")]
 		IrregularHeartRhythmEvent,
 
+		/// <summary>An event marking exposure to a high level of environmental sound.</summary>
 		[Field ("HKCategoryTypeIdentifierAudioExposureEvent")]
 		AudioExposureEvent,
 
+		/// <summary>A toothbrushing session, with sample dates recording its duration.</summary>
 		[Field ("HKCategoryTypeIdentifierToothbrushingEvent")]
 		ToothbrushingEvent,
 
+		/// <summary>A symptom sample recording the severity of abdominal cramps.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAbdominalCramps")]
 		AbdominalCramps,
 
+		/// <summary>A symptom sample recording the severity of acne.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAcne")]
 		Acne,
 
+		/// <summary>A symptom sample recording whether appetite increased, decreased, or did not change.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAppetiteChanges")]
 		AppetiteChanges,
 
+		/// <summary>A symptom sample recording the severity of widespread body aches.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierGeneralizedBodyAche")]
 		GeneralizedBodyAche,
 
+		/// <summary>A symptom sample recording the severity of bloating.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierBloating")]
 		Bloating,
 
+		/// <summary>A symptom sample recording the severity of breast pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierBreastPain")]
 		BreastPain,
 
+		/// <summary>A symptom sample recording the severity of chest tightness or pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierChestTightnessOrPain")]
 		ChestTightnessOrPain,
 
+		/// <summary>A symptom sample recording the severity of chills.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierChills")]
 		Chills,
 
+		/// <summary>A symptom sample recording the severity of constipation.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierConstipation")]
 		Constipation,
 
+		/// <summary>A symptom sample recording the severity of coughing.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierCoughing")]
 		Coughing,
 
+		/// <summary>A symptom sample recording the severity of diarrhea.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierDiarrhea")]
 		Diarrhea,
 
+		/// <summary>A symptom sample recording the severity of dizziness.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierDizziness")]
 		Dizziness,
 
+		/// <summary>A symptom sample recording the severity of fainting.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFainting")]
 		Fainting,
 
+		/// <summary>A symptom sample recording the severity of fatigue.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFatigue")]
 		Fatigue,
 
+		/// <summary>A symptom sample recording the severity of fever rather than a temperature measurement.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFever")]
 		Fever,
 
+		/// <summary>A symptom sample recording the severity of a headache.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHeadache")]
 		Headache,
 
+		/// <summary>A symptom sample recording the severity of heartburn.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHeartburn")]
 		Heartburn,
 
+		/// <summary>A symptom sample recording the severity of hot flashes.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHotFlashes")]
 		HotFlashes,
 
+		/// <summary>A symptom sample recording the severity of lower back pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLowerBackPain")]
 		LowerBackPain,
 
+		/// <summary>A symptom sample recording the severity of a loss of smell.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLossOfSmell")]
 		LossOfSmell,
 
+		/// <summary>A symptom sample recording the severity of a loss of taste.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLossOfTaste")]
 		LossOfTaste,
 
+		/// <summary>A symptom sample recording the presence or absence of changes in mood.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierMoodChanges")]
 		MoodChanges,
 
+		/// <summary>A symptom sample recording the severity of nausea.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierNausea")]
 		Nausea,
 
+		/// <summary>A symptom sample recording the severity of pelvic pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierPelvicPain")]
 		PelvicPain,
 
+		/// <summary>A symptom sample recording the severity of a rapid, pounding, or fluttering heartbeat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierRapidPoundingOrFlutteringHeartbeat")]
 		RapidPoundingOrFlutteringHeartbeat,
 
+		/// <summary>A symptom sample recording the severity of a runny nose.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierRunnyNose")]
 		RunnyNose,
 
+		/// <summary>A symptom sample recording the severity of shortness of breath.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierShortnessOfBreath")]
 		ShortnessOfBreath,
 
+		/// <summary>A symptom sample recording the severity of sinus congestion.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSinusCongestion")]
 		SinusCongestion,
 
+		/// <summary>A symptom sample recording the severity of the sensation of a skipped heartbeat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSkippedHeartbeat")]
 		SkippedHeartbeat,
 
+		/// <summary>A symptom sample recording the presence or absence of changes in sleep.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSleepChanges")]
 		SleepChanges,
 
+		/// <summary>A symptom sample recording the severity of a sore throat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSoreThroat")]
 		SoreThroat,
 
+		/// <summary>A symptom sample recording the severity of vomiting.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierVomiting")]
 		Vomiting,
 
+		/// <summary>A symptom sample recording the severity of wheezing.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierWheezing")]
 		Wheezing,
 
+		/// <summary>A symptom sample recording the severity of involuntary urine leakage.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierBladderIncontinence")]
 		BladderIncontinence,
 
+		/// <summary>A symptom sample recording the severity of dry skin.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierDrySkin")]
 		DrySkin,
 
+		/// <summary>A symptom sample recording the severity of hair loss.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierHairLoss")]
 		HairLoss,
 
+		/// <summary>A symptom sample recording the severity of vaginal dryness.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierVaginalDryness")]
 		VaginalDryness,
 
+		/// <summary>A symptom sample recording the severity of a memory lapse.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierMemoryLapse")]
 		MemoryLapse,
 
+		/// <summary>A symptom sample recording the severity of night sweats.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierNightSweats")]
 		NightSweats,
 
+		/// <summary>An event marking exposure to loud environmental sound above a threshold.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent")]
 		EnvironmentalAudioExposureEvent,
 
+		/// <summary>A handwashing session, with sample dates recording its duration.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierHandwashingEvent")]
 		HandwashingEvent,
 
+		/// <summary>An event marking headphone audio exposure above a threshold.</summary>
 		[iOS (14, 2)]
 		[Field ("HKCategoryTypeIdentifierHeadphoneAudioExposureEvent")]
 		HeadphoneAudioExposureEvent,
 
+		/// <summary>A sample whose dates record a period of pregnancy.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierPregnancy")]
 		Pregnancy,
 
+		/// <summary>A sample whose dates record a period of lactation.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierLactation")]
 		Lactation,
 
+		/// <summary>A sample recording the type of contraception used.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierContraceptive")]
 		Contraceptive,
 
+		/// <summary>An event marking a low cardio fitness notification.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierLowCardioFitnessEvent")]
 		LowCardioFitnessEvent,
 
+		/// <summary>An event marking a notification about low or very low walking steadiness.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierAppleWalkingSteadinessEvent")]
 		AppleWalkingSteadinessEvent,
 
+		/// <summary>A sample recording the outcome of a pregnancy test.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierPregnancyTestResult")]
 		PregnancyTestResult,
 
+		/// <summary>A sample recording the outcome of a progesterone test.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierProgesteroneTestResult")]
 		ProgesteroneTestResult,
 
+		/// <summary>A cycle history event that flags infrequent menstrual cycles.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierInfrequentMenstrualCycles")]
 		InfrequentMenstrualCycles,
 
+		/// <summary>A cycle history event that flags irregular menstrual cycles.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierIrregularMenstrualCycles")]
 		IrregularMenstrualCycles,
 
+		/// <summary>A cycle history event that flags persistent bleeding between periods.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierPersistentIntermenstrualBleeding")]
 		PersistentIntermenstrualBleeding,
 
+		/// <summary>A cycle history event that flags periods that last longer than expected.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierProlongedMenstrualPeriods")]
 		ProlongedMenstrualPeriods,
 
+		/// <summary>A sample recording vaginal bleeding after pregnancy.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierBleedingAfterPregnancy")]
 		BleedingAfterPregnancy,
 
+		/// <summary>A sample recording vaginal bleeding during pregnancy.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierBleedingDuringPregnancy")]
 		BleedingDuringPregnancy,
 
+		/// <summary>An event marking a notification about signs of sleep apnea.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierSleepApneaEvent")]
 		SleepApneaEvent,
 
+		/// <summary>An event marking a notification about signs of hypertension.</summary>
 		[MacCatalyst (26, 2), Mac (26, 2), iOS (26, 2)]
 		[Field ("HKCategoryTypeIdentifierHypertensionEvent")]
 		HypertensionEvent,

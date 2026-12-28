@@ -590,7 +590,7 @@ namespace Intents {
 	[NoTV]
 	[Native]
 	public enum INPersonSuggestionType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The person is not marked as a suggestion.</summary>
 		None = 0,
 		/// <summary>Indicates the person's social media information, not their actual name, should be used.</summary>
 		SocialProfile = 1,

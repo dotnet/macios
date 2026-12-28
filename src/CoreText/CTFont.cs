@@ -2272,16 +2272,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKRomanSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKRomanSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the advance width of Roman glyphs in CJK text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms that occupy half of an ideographic character cell.</summary>
 			HalfWidthCJKRoman = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms whose advance widths vary by glyph.</summary>
 			ProportionalCJKRoman = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's default Roman forms without requesting a particular width.</summary>
 			DefaultCJKRoman = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms that occupy a full ideographic character cell.</summary>
 			FullWidthCJKRoman = 3,
 		}
 

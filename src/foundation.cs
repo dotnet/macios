@@ -22338,14 +22338,15 @@ namespace Foundation {
 		DeliverImmediately = 4,
 	}
 
+	/// <summary>Enumerates the options for posting a notification to an <see cref="Foundation.NSDistributedNotificationCenter" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[Flags]
 	[Native]
 	public enum NSNotificationFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The notification is delivered immediately, even to observers in a notification center that is suspended, as if they had registered with <see cref="Foundation.NSNotificationSuspensionBehavior.DeliverImmediately" />.</summary>
 		DeliverImmediately = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The notification is posted to all user sessions, not only the current one.</summary>
 		PostToAllSessions = (1 << 1),
 	}
 

@@ -144,24 +144,23 @@ namespace Foundation {
 	}
 
 	/// <summary>NSUrlRequest caching policy.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlRequestCachePolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the caching logic defined by the protocol implementation. This is the default policy.</summary>
 		UseProtocolCachePolicy = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Loads the data from the original source, ignoring any locally cached data.</summary>
 		ReloadIgnoringLocalCacheData = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores locally cached data and asks proxies and other intermediaries to ignore their caches, as far as the protocol allows. This policy is not implemented.</summary>
 		ReloadIgnoringLocalAndRemoteCacheData = 4, // Unimplemented
-		/// <summary>To be added.</summary>
+		/// <summary>An older name for <see cref="ReloadIgnoringLocalCacheData" />.</summary>
 		ReloadIgnoringCacheData = ReloadIgnoringLocalCacheData,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data regardless of its age or expiration date, and loads from the original source only if there is no cached data.</summary>
 		ReturnCacheDataElseLoad = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data regardless of its age or expiration date, and fails if there is no cached data instead of loading from the original source.</summary>
 		ReturnCacheDataDoNotLoad = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data only if the original source confirms that it is still valid, and loads the data otherwise. This policy is not implemented.</summary>
 		ReloadRevalidatingCacheData = 5, // Unimplemented
 	}
 

@@ -1863,18 +1863,17 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates mass units (lb, kg, stone).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSMassFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Grams.</summary>
 		Gram = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilograms.</summary>
 		Kilogram = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Ounces.</summary>
 		Ounce = (6 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Pounds.</summary>
 		Pound = (6 << 8) + 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Stones.</summary>
 		Stone = (6 << 8) + 3,
 	}
 

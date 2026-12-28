@@ -959,14 +959,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify the Boolean logical operator to be applied to a <see cref="Foundation.NSCompoundPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSCompoundPredicateType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Negates its single subpredicate.</summary>
 		Not,
-		/// <summary>To be added.</summary>
+		/// <summary>Is true only if all of its subpredicates are true.</summary>
 		And,
-		/// <summary>To be added.</summary>
+		/// <summary>Is true if at least one of its subpredicates is true.</summary>
 		Or,
 	}
 

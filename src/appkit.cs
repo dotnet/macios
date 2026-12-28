@@ -29748,14 +29748,16 @@ namespace AppKit {
 		Picas = 4,
 	}
 
+	/// <summary>Enumerates the priority levels of accessibility notifications, such as announcements and layout changes.</summary>
+	/// <remarks>Assistive apps use the priority to decide how to handle a notification. For example, VoiceOver may speak a high-priority announcement immediately, but wait for current speech to finish before speaking a lower-priority one.</remarks>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityPriorityLevel : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Low priority.</summary>
 		Low = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Medium priority.</summary>
 		Medium = 50,
-		/// <summary>To be added.</summary>
+		/// <summary>High priority.</summary>
 		High = 90,
 	}
 

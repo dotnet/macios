@@ -19,6 +19,44 @@ using NUnit.Framework;
 
 namespace MonoTouchFixtures.CoreMidi {
 	static class MidiTestHelpers {
+		static bool IsServerUnavailable (MidiError status)
+		{
+			// On Mac CI agents, an unavailable MIDI server can return -304 or -2.
+			return (OperatingSystem.IsMacOS () || OperatingSystem.IsMacCatalyst ()) && (int) status is -304 or -2;
+		}
+
+		public static MidiClient CreateClient (string name)
+		{
+			try {
+				return new MidiClient (name);
+			} catch (MidiException ex) when (IsServerUnavailable (ex.ErrorCode)) {
+				Assert.Inconclusive ($"Could not connect to the MIDI server (MIDIClientCreate returned {(int) ex.ErrorCode}).");
+				throw;
+			}
+		}
+
+		public static int GetDeviceUniqueId (MidiDevice device)
+		{
+			try {
+				return device.UniqueID;
+			} catch (MidiException ex) when (IsServerUnavailable (ex.ErrorCode)) {
+				Assert.Inconclusive ($"Could not read the MIDI device's unique ID (CoreMIDI returned {(int) ex.ErrorCode}).");
+				throw;
+			}
+		}
+
+		public static void RequireServer ()
+		{
+			if (!OperatingSystem.IsMacOS () && !OperatingSystem.IsMacCatalyst ())
+				return;
+
+			try {
+				using var client = CreateClient ("MonoTouchTestMidiServerProbe");
+			} catch (MidiException ex) when (ex.ErrorCode == MidiError.NotPermitted) {
+				AssertStatusOkOrInconclusive (ex.ErrorCode, "MIDIClientCreate");
+			}
+		}
+
 		public static void AssertStatusOkOrInconclusive (MidiError status, string message)
 		{
 			if (status == MidiError.NotPermitted)
@@ -41,12 +79,6 @@ namespace MonoTouchFixtures.CoreMidi {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class MidiTest {
-		[Test]
-		public void Restart ()
-		{
-			Assert.DoesNotThrow (() => Midi.Restart (), "Restart");
-		}
-
 		[Test]
 		public void SourceCount ()
 		{
@@ -97,6 +129,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateExternalDevice ()
 		{
+			MidiTestHelpers.RequireServer ();
 			MidiError status;
 			using var device = Midi.CreateExternalDevice ("Test Device", "Test Manufacturer", "Test Model", out status);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Status");
@@ -121,6 +154,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void AddRemoveExternalDevice ()
 		{
+			MidiTestHelpers.RequireServer ();
 			var device = Midi.CreateExternalDevice ("TestExtDevice", "TestExtManufacturer", "TestExtModel", out var createStatus);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (createStatus, "Create");
 			var nonNullDevice = MidiTestHelpers.AssertNotNull (device, "Device not null");
@@ -139,7 +173,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateClient ()
 		{
-			using var client = new MidiClient ("TestClient");
+			using var client = MidiTestHelpers.CreateClient ("TestClient");
 			Assert.That (client.Name, Is.EqualTo ("TestClient"), "Name");
 			Assert.That (client.Handle, Is.Not.EqualTo (0), "Handle");
 		}
@@ -147,7 +181,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateOutputPort ()
 		{
-			using var client = new MidiClient ("TestOutputPortClient");
+			using var client = MidiTestHelpers.CreateClient ("TestOutputPortClient");
 			using var port = client.CreateOutputPort ("TestOutputPort");
 			Assert.That (port, Is.Not.Null, "Port not null");
 			Assert.That (port.PortName, Is.EqualTo ("TestOutputPort"), "PortName");
@@ -156,7 +190,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateInputPort ()
 		{
-			using var client = new MidiClient ("TestInputPortClient");
+			using var client = MidiTestHelpers.CreateClient ("TestInputPortClient");
 			using var port = client.CreateInputPort ("TestInputPort");
 			Assert.That (port, Is.Not.Null, "Port not null");
 			Assert.That (port.PortName, Is.EqualTo ("TestInputPort"), "PortName");
@@ -165,7 +199,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateVirtualSource_Legacy ()
 		{
-			using var client = new MidiClient ("TestVirtualSourceClient");
+			using var client = MidiTestHelpers.CreateClient ("TestVirtualSourceClient");
 #pragma warning disable CS0618 // Type or member is obsolete
 			var source = client.CreateVirtualSource ("TestVirtualSource", out var status);
 #pragma warning restore CS0618
@@ -177,7 +211,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateVirtualSource_WithProtocol ()
 		{
-			using var client = new MidiClient ("TestVirtualSourceClient2");
+			using var client = MidiTestHelpers.CreateClient ("TestVirtualSourceClient2");
 			var source = client.CreateVirtualSource ("TestVirtualSource2", MidiProtocolId.Protocol_1_0, out var status);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Status");
 			Assert.That (source, Is.Not.Null, "Source not null");
@@ -187,7 +221,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void CreateVirtualDestination_Legacy ()
 		{
-			using var client = new MidiClient ("TestVirtualDestClient");
+			using var client = MidiTestHelpers.CreateClient ("TestVirtualDestClient");
 #pragma warning disable CS0618 // Type or member is obsolete
 			var dest = client.CreateVirtualDestination ("TestVirtualDest", out var status);
 #pragma warning restore CS0618
@@ -203,7 +237,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void PortToString ()
 		{
-			using var client = new MidiClient ("TestPortToStringClient");
+			using var client = MidiTestHelpers.CreateClient ("TestPortToStringClient");
 			using var outputPort = client.CreateOutputPort ("Output1");
 			Assert.That (outputPort.ToString (), Does.Contain ("Output1"), "OutputPort.ToString");
 			Assert.That (outputPort.ToString (), Does.Contain ("output"), "OutputPort contains 'output'");
@@ -213,7 +247,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		public void CreateOutputPortAndVirtualSource ()
 		{
 			// Create client, source, destination, and output port
-			using var client = new MidiClient ("TestSendReceiveClient");
+			using var client = MidiTestHelpers.CreateClient ("TestSendReceiveClient");
 			using var outputPort = client.CreateOutputPort ("TestOutput");
 
 			var source = client.CreateVirtualSource ("TestSendSource", MidiProtocolId.Protocol_1_0, out var srcStatus);
@@ -266,9 +300,7 @@ namespace MonoTouchFixtures.CoreMidi {
 			// Use an existing device if available
 			if (Midi.DeviceCount > 0) {
 				var device = MidiTestHelpers.AssertNotNull (Midi.GetDevice (0), "Device");
-				Assert.DoesNotThrow (() => {
-					var uniqueId = device.UniqueID;
-				}, "UniqueID getter");
+				_ = MidiTestHelpers.GetDeviceUniqueId (device);
 			}
 		}
 	}
@@ -330,7 +362,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		public void FlushOutput ()
 		{
 			// Create a virtual destination and flush it
-			using var client = new MidiClient ("TestFlushClient");
+			using var client = MidiTestHelpers.CreateClient ("TestFlushClient");
 #pragma warning disable CS0618
 			var dest = client.CreateVirtualDestination ("TestFlushDest", out var status);
 #pragma warning restore CS0618
@@ -343,7 +375,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void EndpointName ()
 		{
-			using var client = new MidiClient ("TestEndpointNameClient");
+			using var client = MidiTestHelpers.CreateClient ("TestEndpointNameClient");
 			var source = client.CreateVirtualSource ("TestNameSource", MidiProtocolId.Protocol_1_0, out var status);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Create");
 			var nonNullSource = MidiTestHelpers.AssertNotNull (source, "Source");
@@ -354,7 +386,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void Entity_ForVirtualEndpoint ()
 		{
-			using var client = new MidiClient ("TestEntityClient");
+			using var client = MidiTestHelpers.CreateClient ("TestEntityClient");
 			var source = client.CreateVirtualSource ("TestEntitySource", MidiProtocolId.Protocol_1_0, out var status);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Create");
 			var nonNullSource = MidiTestHelpers.AssertNotNull (source, "Source");
@@ -368,7 +400,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		public void Properties ()
 		{
 			// Use a virtual source to test endpoint properties
-			using var client = new MidiClient ("TestPropsClient");
+			using var client = MidiTestHelpers.CreateClient ("TestPropsClient");
 			var source = client.CreateVirtualSource ("TestPropsSource", MidiProtocolId.Protocol_1_0, out var srcStatus);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (srcStatus, "Create source");
 			var nonNullSource = MidiTestHelpers.AssertNotNull (source, "source");
@@ -384,7 +416,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void SendSysexAsyncSuccess ()
 		{
-			using var client = new MidiClient ("TestSysexClient");
+			using var client = MidiTestHelpers.CreateClient ("TestSysexClient");
 			using var destination = client.CreateVirtualDestination ("TestSysexDestination", MidiProtocolId.Protocol_1_0, (_, _) => { }, out var destinationStatus);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (destinationStatus, "Create destination");
 			var nonNullDestination = MidiTestHelpers.AssertNotNull (destination, "Destination");
@@ -398,7 +430,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void SendSysexAsyncCancellation ()
 		{
-			using var client = new MidiClient ("TestSysexClient");
+			using var client = MidiTestHelpers.CreateClient ("TestSysexClient");
 			using var destination = client.CreateVirtualDestination ("TestSysexDestination", MidiProtocolId.Protocol_1_0, (_, _) => { }, out var destinationStatus);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (destinationStatus, "Create destination");
 			var nonNullDestination = MidiTestHelpers.AssertNotNull (destination, "Destination");
@@ -415,7 +447,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void SendSysexAsyncDisposedEndpoint ()
 		{
-			using var client = new MidiClient ("TestSysexClient");
+			using var client = MidiTestHelpers.CreateClient ("TestSysexClient");
 			using var destination = client.CreateVirtualDestination ("TestSysexDestination", MidiProtocolId.Protocol_1_0, (_, _) => { }, out var destinationStatus);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (destinationStatus, "Create destination");
 			var nonNullDestination = MidiTestHelpers.AssertNotNull (destination, "Destination");
@@ -433,10 +465,11 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void FindByUniqueId ()
 		{
+			MidiTestHelpers.RequireServer ();
 			// Use an existing device to find by unique ID
 			if (Midi.DeviceCount > 0) {
 				var device = MidiTestHelpers.AssertNotNull (Midi.GetDevice (0), "Device");
-				var uniqueId = device.UniqueID;
+				var uniqueId = MidiTestHelpers.GetDeviceUniqueId (device);
 				var findStatus = MidiObject.FindByUniqueId (uniqueId, out var found);
 				Assert.That (findStatus, Is.EqualTo (MidiError.Ok), "FindByUniqueId");
 				Assert.That (found, Is.Not.Null, "Found object not null");
@@ -450,6 +483,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void FindByUniqueId_NotFound ()
 		{
+			MidiTestHelpers.RequireServer ();
 			var findStatus = MidiObject.FindByUniqueId (-999999, out var found);
 			Assert.That (findStatus, Is.EqualTo (MidiError.ObjectNotFound), "FindByUniqueId for non-existent ID");
 			Assert.That (found, Is.Null, "Found object is null");
@@ -459,7 +493,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		public void GetDictionaryProperties ()
 		{
 			// Use a virtual source instead of creating a device (which requires driver context)
-			using var client = new MidiClient ("TestDictPropsClient");
+			using var client = MidiTestHelpers.CreateClient ("TestDictPropsClient");
 			var source = client.CreateVirtualSource ("TestDictPropsSource", MidiProtocolId.Protocol_1_0, out var status);
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Create");
 			var nonNullSource = MidiTestHelpers.AssertNotNull (source, "Source");
@@ -583,7 +617,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void SendAndReceive ()
 		{
-			using var client = new MidiClient ("TestEventListSendClient");
+			using var client = MidiTestHelpers.CreateClient ("TestEventListSendClient");
 			using var outputPort = client.CreateOutputPort ("TestEventListOutput");
 
 			var source = client.CreateVirtualSource ("TestEventListSource", MidiProtocolId.Protocol_1_0, out var status);

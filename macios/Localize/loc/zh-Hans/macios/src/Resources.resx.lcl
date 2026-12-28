@@ -1183,6 +1183,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1136" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The nullable binding '{0}' uses the non-nullable [BindAs]5D; type '{1}'. Use a nullable type in [BindAs]5D; to preserve null values.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[可为 null 的绑定“{0}”使用了不可为 null 的 [BindAs]5D; 类型“{1}”。请在 [BindAs]5D; 中使用可为 null 的类型，以保留 null 值。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";default" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The error message for code {0} could not be found. Please report this missing message on GitHub at https://github.com/dotnet/macios/issues/new]]></Val>

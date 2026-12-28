@@ -521,11 +521,13 @@ namespace Foundation {
 			return CFString.FromHandle (value);
 		}
 
-		/// <inheritdoc cref="GetStringValue(NSString)" />
+		/// <summary>Gets the string associated with the specified key.</summary>
+		/// <param name="key">The key of the string to retrieve.</param>
+		/// <returns>The stored string, or <see langword="null" /> if the key is not present.</returns>
 		protected string? GetStringValue (string key)
 		{
 			using var keyHandle = new TransientCFString (key);
-			if (TryGetNativeValue ((IntPtr) keyHandle, out var value))
+			if (!TryGetNativeValue ((IntPtr) keyHandle, out var value))
 				return null;
 			return CFString.FromHandle (value);
 		}

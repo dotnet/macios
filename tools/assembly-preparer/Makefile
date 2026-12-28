@@ -9,7 +9,7 @@ include ../common/Make.common
 # for multiple target frameworks, and the script that creates the .inc file
 # doesn't handle concurrent invocations (it uses shared intermediate files).
 ifneq ($(MAKECMDGOALS),generated-files)
-assembly-preparer.csproj.inc: export BUILD_VERBOSITY=$(MSBUILD_VERBOSITY)
+assembly-preparer.csproj.inc: export BUILD_VERBOSITY=$(DOTNET_BUILD_VERBOSITY)
 -include assembly-preparer.csproj.inc
 endif
 
@@ -26,6 +26,6 @@ $(ASSEMBLIES): .build-stamp
 all-local:: .build-stamp
 
 run-tests:
-	$(Q_BUILD) $(DOTNET) test $(TOP)/tests/assembly-preparer/assembly-preparer-tests.csproj --logger "console;verbosity=detailed" $(DOTNET_BUILD_VERBOSITY) -bl:$@.binlog
+	$(Q_BUILD) $(DOTNET) test $(TOP)/tests/assembly-preparer/assembly-preparer-tests.csproj --logger "console;verbosity=detailed" $(MSBUILD_VERBOSITY) -bl:$@.binlog
 
 generated-files: $(abspath ../common/SdkVersions.cs) $(abspath ../common/ProductConstants.cs)

@@ -1286,10 +1286,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCharacterAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCharacterAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Identifies the standard setting for a feature whose other glyph alternatives are font-specific.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyph mapping instead of a font-specific character alternate.</summary>
 			NoAlternates = 0,
 		}
 

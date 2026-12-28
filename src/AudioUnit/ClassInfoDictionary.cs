@@ -64,32 +64,41 @@ namespace AudioUnit {
 		{
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio component manufacturer.</summary>
+		/// <value>The manufacturer, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public AudioComponentManufacturerType? Manufacturer {
 			get {
 				using (var key = new NSString (ManufacturerKey))
 					return (AudioComponentManufacturerType?) GetInt32Value (key);
 			}
+			set {
+				using (var key = new NSString (ManufacturerKey))
+					SetNumberValue (key, (int?) value);
+			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio unit preset name.</summary>
+		/// <value>The preset name, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Name {
 			get {
 				return GetStringValue (NameKey);
 			}
+			set {
+				using (var key = new NSString (NameKey))
+					SetStringValue (key, value);
+			}
 		}
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the audio component type.</summary>
+		/// <value>The component type, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public AudioComponentType? Type {
 			get {
 				using (var key = new NSString (TypeKey))
 					return (AudioComponentType?) GetInt32Value (key);
+			}
+			set {
+				using (var key = new NSString (TypeKey))
+					SetNumberValue (key, (int?) value);
 			}
 		}
 	}

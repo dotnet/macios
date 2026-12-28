@@ -70,7 +70,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the record types for audio or video calls.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum INCallRecordType : long {
 		/// <summary>The form of the call could not be determined.</summary>

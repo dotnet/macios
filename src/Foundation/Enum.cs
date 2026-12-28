@@ -1464,14 +1464,13 @@ namespace Foundation {
 	// This is the enum we should be using.
 	// See https://github.com/dotnet/macios/issues/6573
 	/// <summary>An enumeration of valid writing directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSWritingDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Determines the direction with the Unicode bidirectional algorithm.</summary>
 		Natural = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is written from left to right.</summary>
 		LeftToRight = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is written from right to left.</summary>
 		RightToLeft = 1,
 	}
 

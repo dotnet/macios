@@ -48810,7 +48810,6 @@ T:MediaPlayer.NSUserActivity_MediaPlayerAdditions
 T:MediaSetup.MSServiceAccount
 T:MediaSetup.MSSetupSession
 T:Messages.MSMessageLiveLayout
-T:Messages.MSMessagesAppPresentationStyle
 T:Metal.IMTLComputeCommandEncoderExtensions
 T:Metal.MTL4AccelerationStructureBoundingBoxGeometryDescriptor
 T:Metal.MTL4AccelerationStructureCurveGeometryDescriptor

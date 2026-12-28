@@ -14,13 +14,14 @@ using UIKit;
 #if !MONOMAC
 namespace Messages {
 
+	/// <summary>Describes how Messages presents an iMessage app's view.</summary>
 	[Native]
 	public enum MSMessagesAppPresentationStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app in the compact area at the bottom of the conversation.</summary>
 		Compact,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app in the larger view over the conversation.</summary>
 		Expanded,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app inline in a message bubble in the conversation transcript.</summary>
 		Transcript,
 	}
 

@@ -1970,14 +1970,13 @@ namespace Foundation {
 	}
 
 	// NSTextCheckingResult.h:typedef uint64_t NSTextCheckingTypes;
-	/// <summary>Enumerates available predefined classes of regular expressions for checking text.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies combinations of text checking types.</summary>
 	public enum NSTextCheckingTypes : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>All the checking types defined by the system, which use the lower 32 bits.</summary>
 		AllSystemTypes = 0xffffffff,
-		/// <summary>To be added.</summary>
+		/// <summary>All the custom checking types, which use the upper 32 bits. Apps can use these bits for their own purposes.</summary>
 		AllCustomTypes = 0xffffffff00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>All system and custom checking types.</summary>
 		AllTypes = 0xffffffffffffffff,
 	}
 

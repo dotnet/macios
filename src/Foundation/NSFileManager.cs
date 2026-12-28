@@ -37,7 +37,6 @@ namespace Foundation {
 
 	// This is a convenience enum around a set of native strings.
 	/// <summary>File kind enumeration.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum NSFileType {
 		/// <summary>A directory</summary>
 		Directory,
@@ -49,7 +48,7 @@ namespace Foundation {
 		Socket,
 		/// <summary>A special system character device.</summary>
 		CharacterSpecial,
-		/// <summary>To be added.</summary>
+		/// <summary>A block special device.</summary>
 		BlockSpecial,
 		/// <summary>Unknown file type.</summary>
 		Unknown,

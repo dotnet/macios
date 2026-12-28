@@ -159,7 +159,6 @@ namespace UserNotifications {
 	}
 
 	/// <summary>Enumerates flags that control the presentation of notifications in foreground apps.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UNNotificationPresentationOptions : ulong {
@@ -175,9 +174,11 @@ namespace UserNotifications {
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'List | Banner' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'List | Banner' instead.")]
 		Alert = (1 << 2),
+		/// <summary>Show the notification in Notification Center.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		List = (1 << 3),
+		/// <summary>Present the notification as a banner.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		Banner = (1 << 4),

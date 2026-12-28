@@ -541,22 +541,41 @@ Microsoft.iOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Marshal
 Microsoft.iOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime::objc_exception_mode
 Microsoft.iOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime/InitializationOptions::MarshalObjectiveCExceptionMode
 Microsoft.iOS.dll:ObjCRuntime.Messaging
+Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr(ObjCRuntime.ObjCSuper*, System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle(ObjCRuntime.ObjCSuper*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, CoreGraphics.CGRect)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect(System.IntPtr, System.IntPtr, CoreGraphics.CGRect)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
+Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
@@ -637,6 +656,9 @@ Microsoft.iOS.dll:ObjCRuntime.ObjCException.get_Name()
 Microsoft.iOS.dll:ObjCRuntime.ObjCException.get_NSException()
 Microsoft.iOS.dll:ObjCRuntime.ObjCException.get_Reason()
 Microsoft.iOS.dll:ObjCRuntime.ObjCException.ToString()
+Microsoft.iOS.dll:ObjCRuntime.ObjCMessageSendArguments
+Microsoft.iOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(System.IntPtr, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.ObjCSuper
 Microsoft.iOS.dll:ObjCRuntime.ObjCSuper..ctor(Foundation.NSObject)
 Microsoft.iOS.dll:ObjCRuntime.ProtocolProxyAttribute
@@ -652,8 +674,8 @@ Microsoft.iOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out 
 Microsoft.iOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.iOS.dll:ObjCRuntime.Runtime
 Microsoft.iOS.dll:ObjCRuntime.Runtime..cctor()
-Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|298_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|297_0`1(ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|300_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|299_0`1(ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -696,7 +718,7 @@ Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_object_get_type(System.IntPtr, Syst
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_raise_appdomain_unhandled_exception_event(System.IntPtr, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_runtime_invoke_method(ObjCRuntime.Runtime/MonoObject*, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_set_array_struct_value(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.Int32, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_sizeof(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_string_to_utf8(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.bridge_type_to_class(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
@@ -848,7 +870,7 @@ Microsoft.iOS.dll:ObjCRuntime.Runtime.set_flags_for_nsobject(System.IntPtr, Syst
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SetArrayObjectValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SetArrayStructValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SetFlagsForNSObject(System.IntPtr, System.UInt32)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*, System.Int32)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SizeOf(ObjCRuntime.Runtime/MonoObject*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SizeOf(System.Type)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.SlowIsUserType(System.IntPtr)
@@ -858,6 +880,7 @@ Microsoft.iOS.dll:ObjCRuntime.Runtime.StructureToPtr(System.Object, System.IntPt
 Microsoft.iOS.dll:ObjCRuntime.Runtime.throw_ns_exception(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.ThrowException(System.IntPtr)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.ThrowNSException(System.IntPtr)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.ThrowPendingException()
 Microsoft.iOS.dll:ObjCRuntime.Runtime.try_get_or_construct_nsobject(System.IntPtr, System.IntPtr*)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.TryGetIsUserType(System.IntPtr, out System.Boolean&, out System.String&)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.TryGetNSObject(System.IntPtr, System.Boolean)
@@ -1065,6 +1088,7 @@ Microsoft.iOS.dll:System.Collections.Generic.List`1<ObjCRuntime.IReleaseOnMainTh
 Microsoft.iOS.dll:System.Collections.Generic.List`1<System.Object> ObjCRuntime.Runtime::delegates
 Microsoft.iOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 Microsoft.iOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
+Microsoft.iOS.dll:System.Exception ObjCRuntime.Runtime::pendingMessageSendException
 Microsoft.iOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
 Microsoft.iOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1::<0>__DefaultConvert
 Microsoft.iOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
@@ -1105,6 +1129,9 @@ Microsoft.iOS.dll:System.IntPtr ObjCRuntime.BlockCollector::block
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.Libraries/CoreFoundation::Handle
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.NativeHandle::handle
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.NativeHandle::Handle()
+Microsoft.iOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::classHandle
+Microsoft.iOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::frameLength
+Microsoft.iOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::receiver
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.Runtime::NSObjectClass
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_get
 Microsoft.iOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_setref

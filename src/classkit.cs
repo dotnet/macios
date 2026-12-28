@@ -128,6 +128,7 @@ namespace ClassKit {
 		[Field ("CLSContextTopicHealthAndFitness")]
 		HealthAndFitness,
 		// CLSContext.Topic should be nullable, thus we should add a null option
+		/// <summary>Indicates that no topic is set.</summary>
 		[Field (null)]
 		None = 1000,
 	}

@@ -99,10 +99,9 @@ namespace Security {
 		WhenPasscodeSetThisDeviceOnly,
 	}
 
-	/// <summary>Protocol used for InternetPasswords</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>The protocol of an internet password stored in a <see cref="SecRecord" />.</summary>
 	public enum SecProtocol {
-		/// <summary>Invalid</summary>
+		/// <summary>The value is not set or not recognized.</summary>
 		Invalid = -1,
 		/// <summary>FTP service</summary>
 		Ftp,
@@ -112,7 +111,7 @@ namespace Security {
 		Http,
 		/// <summary>Internet Relay Chat</summary>
 		Irc,
-		/// <summary>NTTP</summary>
+		/// <summary>Network News Transfer Protocol (NNTP).</summary>
 		Nntp,
 		/// <summary>Post office protocol for email.</summary>
 		Pop3,
@@ -124,9 +123,9 @@ namespace Security {
 		Imap,
 		/// <summary>LDAP</summary>
 		Ldap,
-		/// <summary>AppleTalk service</summary>
+		/// <summary>Apple Filing Protocol (AFP) over AppleTalk.</summary>
 		AppleTalk,
-		/// <summary>To be added.</summary>
+		/// <summary>Apple Filing Protocol (AFP) over TCP.</summary>
 		Afp,
 		/// <summary>Telnet service</summary>
 		Telnet,
@@ -148,13 +147,13 @@ namespace Security {
 		Rtsp,
 		/// <summary>RTSP Proxy</summary>
 		RtspProxy,
-		/// <summary>To be added.</summary>
+		/// <summary>Digital Audio Access Protocol (DAAP).</summary>
 		Daap,
-		/// <summary>To be added.</summary>
+		/// <summary>Remote Apple Events (EPPC).</summary>
 		Eppc,
-		/// <summary>To be added.</summary>
+		/// <summary>Internet Printing Protocol (IPP).</summary>
 		Ipp,
-		/// <summary>NTTP over SSL/TLS.</summary>
+		/// <summary>NNTP over SSL/TLS.</summary>
 		Nntps,
 		/// <summary>Ldap over SSL/TLS.</summary>
 		Ldaps,

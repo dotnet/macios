@@ -3831,7 +3831,7 @@ namespace UIKit {
 	/// <include file="../docs/api/UIKit/UIContentSizeCategory.xml" path="/Documentation/Docs[@DocId='T:UIKit.UIContentSizeCategory']/*" />
 	[Static]
 	public enum UIContentSizeCategory {
-		/// <summary>To be added.</summary>
+		/// <summary>The content size category isn't specified.</summary>
 		[Field ("UIContentSizeCategoryUnspecified")]
 		Unspecified,
 
@@ -3863,23 +3863,23 @@ namespace UIKit {
 		[Field ("UIContentSizeCategoryExtraExtraExtraLarge")]
 		ExtraExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A medium accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityMedium")]
 		AccessibilityMedium,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityLarge")]
 		AccessibilityLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An extra-large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraLarge")]
 		AccessibilityExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An accessibility font size that's larger than <see cref="AccessibilityExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraLarge")]
 		AccessibilityExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>The largest accessibility font size, larger than <see cref="AccessibilityExtraExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraExtraLarge")]
 		AccessibilityExtraExtraExtraLarge,
 	}

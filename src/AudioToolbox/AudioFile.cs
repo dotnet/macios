@@ -2472,167 +2472,302 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Metadata-like information relating to a particular audio file.</summary>
+	/// <remarks>Changes to this dictionary do not write metadata back to the audio file.</remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class AudioFileInfoDictionary : DictionaryContainer {
+		// AudioFile.h defines these keys as plain C strings and instructs callers to construct CFStrings from them.
+		const string AlbumKey = "album";
+		const string ApproximateDurationInSecondsKey = "approximate duration in seconds";
+		const string ArtistKey = "artist";
+		const string ChannelLayoutKey = "channel layout";
+		const string ComposerKey = "composer";
+		const string CommentsKey = "comments";
+		const string CopyrightKey = "copyright";
+		const string EncodingApplicationKey = "encoding application";
+		const string GenreKey = "genre";
+		const string ISRCKey = "ISRC";
+		const string KeySignatureKey = "key signature";
+		const string LyricistKey = "lyricist";
+		const string NominalBitRateKey = "nominal bit rate";
+		const string RecordedDateKey = "recorded date";
+		const string SourceBitDepthKey = "source bit depth";
+		const string SourceEncoderKey = "source encoder";
+		const string SubTitleKey = "subtitle";
+		const string TempoKey = "tempo";
+		const string TimeSignatureKey = "time signature";
+		const string TitleKey = "title";
+		const string TrackNumberKey = "track number";
+		const string YearKey = "year";
+
 		internal AudioFileInfoDictionary (NSDictionary dict)
 			: base (dict)
 		{
 		}
 
-		/// <summary>The album.</summary>
+		/// <summary>Gets or sets the album.</summary>
+		/// <value>The album, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Album {
 			get {
-				return GetStringValue ("album");
+				return GetStringValue (AlbumKey);
+			}
+			set {
+				using (var key = new NSString (AlbumKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>An approximate duration in seconds.</summary>
+		/// <summary>Gets or sets the approximate duration in seconds as a string.</summary>
+		/// <value>The duration string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ApproximateDurationInSeconds {
 			get {
-				return GetStringValue ("approximate duration in seconds");
+				return GetStringValue (ApproximateDurationInSecondsKey);
+			}
+			set {
+				using (var key = new NSString (ApproximateDurationInSecondsKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The artist.</summary>
+		/// <summary>Gets or sets the artist.</summary>
+		/// <value>The artist, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Artist {
 			get {
-				return GetStringValue ("artist");
+				return GetStringValue (ArtistKey);
+			}
+			set {
+				using (var key = new NSString (ArtistKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The channel layout.</summary>
+		/// <summary>Gets or sets the channel layout as a string.</summary>
+		/// <value>The channel layout string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ChannelLayout {
 			get {
-				return GetStringValue ("channel layout");
+				return GetStringValue (ChannelLayoutKey);
+			}
+			set {
+				using (var key = new NSString (ChannelLayoutKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The composer.</summary>
+		/// <summary>Gets or sets the composer.</summary>
+		/// <value>The composer, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Composer {
 			get {
-				return GetStringValue ("composer");
+				return GetStringValue (ComposerKey);
+			}
+			set {
+				using (var key = new NSString (ComposerKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>Any comments.</summary>
+		/// <summary>Gets or sets the comments.</summary>
+		/// <value>The comments, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Comments {
 			get {
-				return GetStringValue ("comments");
+				return GetStringValue (CommentsKey);
+			}
+			set {
+				using (var key = new NSString (CommentsKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The copyright.</summary>
+		/// <summary>Gets or sets the copyright information.</summary>
+		/// <value>The copyright information, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Copyright {
 			get {
-				return GetStringValue ("copyright");
+				return GetStringValue (CopyrightKey);
+			}
+			set {
+				using (var key = new NSString (CopyrightKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The encoding application.</summary>
+		/// <summary>Gets or sets the application used to encode the audio.</summary>
+		/// <value>The encoding application, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? EncodingApplication {
 			get {
-				return GetStringValue ("encoding application");
+				return GetStringValue (EncodingApplicationKey);
+			}
+			set {
+				using (var key = new NSString (EncodingApplicationKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The genre.</summary>
+		/// <summary>Gets or sets the genre.</summary>
+		/// <value>The genre, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Genre {
 			get {
-				return GetStringValue ("genre");
+				return GetStringValue (GenreKey);
+			}
+			set {
+				using (var key = new NSString (GenreKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The ISRC (International Standard Recording Code) value.</summary>
+		/// <summary>Gets or sets the International Standard Recording Code (ISRC).</summary>
+		/// <value>The ISRC, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? ISRC {
 			get {
-				return GetStringValue ("ISRC");
+				return GetStringValue (ISRCKey);
+			}
+			set {
+				using (var key = new NSString (ISRCKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The key signature.</summary>
+		/// <summary>Gets or sets the musical key signature.</summary>
+		/// <value>The key signature, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? KeySignature {
 			get {
-				return GetStringValue ("key signature");
+				return GetStringValue (KeySignatureKey);
+			}
+			set {
+				using (var key = new NSString (KeySignatureKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The lyricist.</summary>
+		/// <summary>Gets or sets the lyricist.</summary>
+		/// <value>The lyricist, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Lyricist {
 			get {
-				return GetStringValue ("lyricist");
+				return GetStringValue (LyricistKey);
+			}
+			set {
+				using (var key = new NSString (LyricistKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The nominal bitrate.</summary>
+		/// <summary>Gets or sets the nominal bit rate as a string.</summary>
+		/// <value>The bit rate string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? NominalBitRate {
 			get {
-				return GetStringValue ("nominal bit rate");
+				return GetStringValue (NominalBitRateKey);
+			}
+			set {
+				using (var key = new NSString (NominalBitRateKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The recorded date.</summary>
+		/// <summary>Gets or sets the recording date as a string.</summary>
+		/// <value>The recording date string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? RecordedDate {
 			get {
-				return GetStringValue ("recorded date");
+				return GetStringValue (RecordedDateKey);
+			}
+			set {
+				using (var key = new NSString (RecordedDateKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The source bit depth.</summary>
+		/// <summary>Gets or sets the source bit depth as a string.</summary>
+		/// <value>The source bit depth string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SourceBitDepth {
 			get {
-				return GetStringValue ("source bit depth");
+				return GetStringValue (SourceBitDepthKey);
+			}
+			set {
+				using (var key = new NSString (SourceBitDepthKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The source encoder.</summary>
+		/// <summary>Gets or sets the source encoder.</summary>
+		/// <value>The source encoder, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SourceEncoder {
 			get {
-				return GetStringValue ("source encoder");
+				return GetStringValue (SourceEncoderKey);
+			}
+			set {
+				using (var key = new NSString (SourceEncoderKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The subtitle.</summary>
+		/// <summary>Gets or sets the subtitle.</summary>
+		/// <value>The subtitle, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? SubTitle {
 			get {
-				return GetStringValue ("subtitle");
+				return GetStringValue (SubTitleKey);
+			}
+			set {
+				using (var key = new NSString (SubTitleKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The tempo.</summary>
+		/// <summary>Gets or sets the tempo as a string.</summary>
+		/// <value>The tempo string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Tempo {
 			get {
-				return GetStringValue ("tempo");
+				return GetStringValue (TempoKey);
+			}
+			set {
+				using (var key = new NSString (TempoKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The time signature.</summary>
+		/// <summary>Gets or sets the musical time signature.</summary>
+		/// <value>The time signature, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? TimeSignature {
 			get {
-				return GetStringValue ("time signature");
+				return GetStringValue (TimeSignatureKey);
+			}
+			set {
+				using (var key = new NSString (TimeSignatureKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The title.</summary>
+		/// <summary>Gets or sets the title.</summary>
+		/// <value>The title, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Title {
 			get {
-				return GetStringValue ("title");
+				return GetStringValue (TitleKey);
+			}
+			set {
+				using (var key = new NSString (TitleKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The track number.</summary>
+		/// <summary>Gets or sets the track number as a string.</summary>
+		/// <value>The track number string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? TrackNumber {
 			get {
-				return GetStringValue ("track number");
+				return GetStringValue (TrackNumberKey);
+			}
+			set {
+				using (var key = new NSString (TrackNumberKey))
+					SetStringValue (key, value);
 			}
 		}
 
-		/// <summary>The year.</summary>
+		/// <summary>Gets or sets the year as a string.</summary>
+		/// <value>The year string, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
 		public string? Year {
 			get {
-				return GetStringValue ("year");
+				return GetStringValue (YearKey);
+			}
+			set {
+				using (var key = new NSString (YearKey))
+					SetStringValue (key, value);
 			}
 		}
 	}

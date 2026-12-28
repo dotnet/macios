@@ -13,6 +13,48 @@ namespace GeneratorTests {
 	[Parallelizable (ParallelScope.All)]
 	public class BGenTests : BGenBase {
 		[Test]
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.MacCatalyst)]
+		[TestCase (Profile.macOSMobile)]
+		public void ReadOnlySpanParameters (Profile profile)
+		{
+			var bgen = BuildFile (profile, "read-only-span.cs");
+			var tmpDirectory = bgen.TmpDirectory ?? throw new InvalidOperationException ("No binding output directory.");
+			var contents = File.ReadAllText (Path.Combine (tmpDirectory, "SpanTests", "SpanConsumer.g.cs"));
+			foreach (var name in new [] { "value", "@string", "first", "second" }) {
+				var variable = name.TrimStart ('@');
+				Assert.That (contents, Does.Contain ($"CFString.CreateNative ({name});"), $"Marshal {name}");
+				Assert.That (contents, Does.Contain ($"CFString.ReleaseNative (ns{variable});"), $"Release {name}");
+			}
+			var type = bgen.ApiAssembly.MainModule.GetType ("SpanTests", "SpanConsumer");
+			var spanMethods = type.Methods.Where (v => v.HasBody && v.Parameters.Any (p => p.ParameterType.Name == "ReadOnlySpan`1")).ToArray ();
+			Assert.That (spanMethods.Length, Is.EqualTo (7), "Span members");
+			foreach (var method in spanMethods) {
+				Assert.That (method.CustomAttributes.Any (v => v.AttributeType.Name == "ExportAttribute"), Is.False, $"Span overloads must not be registered: {method}");
+				var calls = method.Body.Instructions
+					.Where (v => v.OpCode.FlowControl == FlowControl.Call)
+					.Select (v => v.Operand)
+					.OfType<MethodReference> ()
+					.ToArray ();
+				Assert.That (calls.Any (v => v.DeclaringType.FullName == "CoreFoundation.CFString" && v.Name == "CreateNative" && v.Parameters [0].ParameterType.Name == "ReadOnlySpan`1"), Is.True, $"Native span conversion: {method}");
+				Assert.That (calls.Any (v => v.Name == "ToString"), Is.False, $"No intermediate managed string: {method}");
+				var cleanup = method.Body.ExceptionHandlers.Single (v => v.HandlerType == ExceptionHandlerType.Finally);
+				var allocations = method.Body.Instructions.Where (v => v.Operand is MethodReference reference && reference.DeclaringType.FullName == "CoreFoundation.CFString" && reference.Name == "CreateNative");
+				foreach (var allocation in allocations)
+					Assert.That (allocation.Offset, Is.InRange (cleanup.TryStart.Offset, cleanup.TryEnd.Offset - 1), $"Protect span conversion: {method}");
+				var releases = method.Body.Instructions.Where (v => v.Offset >= cleanup.HandlerStart.Offset && v.Offset < cleanup.HandlerEnd.Offset)
+					.Where (v => v.Operand is MethodReference reference && reference.DeclaringType.FullName == "CoreFoundation.CFString" && reference.Name == "ReleaseNative")
+					.ToArray ();
+				Assert.That (releases.Length, Is.EqualTo (method.Parameters.Count (v => v.ParameterType.Name == "ReadOnlySpan`1")), $"Release every span in finally: {method}");
+			}
+			var throwingMethod = spanMethods.Single (v => v.Name == "ConsumeThrowing");
+			var throwingCleanup = throwingMethod.Body.ExceptionHandlers.Single (v => v.HandlerType == ExceptionHandlerType.Finally);
+			var throwException = throwingMethod.Body.Instructions.Single (v => v.Operand is MethodReference reference && reference.Name == "ThrowException");
+			Assert.That (throwException.Offset, Is.InRange (throwingCleanup.TryStart.Offset, throwingCleanup.TryEnd.Offset - 1), "Native exceptions run span cleanup");
+		}
+
+		[Test]
 		public void PrecompiledApiAssemblyWithoutSources ()
 		{
 			var targetFramework = TargetFramework.Parse (BGenTool.GetTargetFramework (Profile.iOS));
@@ -580,12 +622,14 @@ namespace Test {
 			bgen.AssertWarning (1103, "'FooType`1' does not live under a namespace; namespaces are a highly recommended .NET best practice");
 		}
 
-		[TestCase (Profile.iOS)]
-		public void Bug18035 (Profile profile)
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.iOS, false)]
+		public void Bug18035 (Profile profile, bool compileGeneratedCode)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = new BGenTool ();
 			bgen.Profile = profile;
+			bgen.CompileGeneratedCode = compileGeneratedCode;
 			bgen.AddTestApiDefinition ("bug18025.cs");
 			bgen.CreateTemporaryBinding ();
 			bgen.AssertExecute ("build");
@@ -2081,6 +2125,33 @@ namespace Test {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.MacCatalyst)]
+		[TestCase (Profile.macOSMobile)]
+		public void DelegateFields (Profile profile)
+		{
+			var bgen = BuildFile (profile, "delegate-fields.cs");
+
+			var constants = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "DelegateFields", "FieldConstants.g.cs"));
+			Assert.That (constants, Does.Contain ("Dlfcn.SetInt32 (Libraries.__Internal.Handle, \"Counter\", value);"), "Write-only field setter");
+			Assert.That (constants, Does.Contain ("public static Transformer RequiredTransformer"), "Required delegate");
+			Assert.That (constants, Does.Contain ("public static Transformer? NullableTransformer"), "Nullable delegate");
+			Assert.That (constants, Does.Contain ("public static global::System.Action Action"), "System delegate");
+			Assert.That (constants, Does.Contain ("public static global::System.Action<NSObject> GenericAction"), "Generic delegate");
+			Assert.That (constants, Does.Contain ("public static global::System.Func<NSObject, NSObject> GenericFunc"), "Generic return delegate");
+			Assert.That (constants, Does.Contain ("[return: DelegateProxy (typeof (ObjCRuntime.Trampolines.SDTransformer))]"), "Delegate proxy");
+			Assert.That (constants, Does.Contain ("if (__mt_RequiredTransformer_var_static is null)"), "Cached delegate");
+			Assert.That (constants, Does.Contain ("__mt_RequiredTransformer_var_static = global::ObjCRuntime.Trampolines.NIDTransformer.Create (Dlfcn.GetIntPtr (Libraries.__Internal.Handle, \"RequiredTransformer\"))!;"), "Native block lookup");
+			Assert.That (constants, Does.Contain ("return __mt_RequiredTransformer_var_static;"), "Cached delegate return");
+			Assert.That (constants, Does.Contain ("public static nint _RequiredTransformer"), "Legacy pointer property");
+
+			var fieldObject = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "DelegateFields", "FieldObject.g.cs"));
+			Assert.That (fieldObject, Does.Contain ("public static Transformer RequiredTransformer"), "Delegate on NSObject subclass");
+			Assert.That (fieldObject, Does.Contain ("Trampolines.NIDTransformer.Create (Dlfcn.GetIntPtr"), "NSObject subclass block lookup");
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
 		public void OverloadResolutionPriority (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
@@ -2136,6 +2207,86 @@ namespace Test {
 				bgen.AssertMethod ("NS.PartiallyOniOS", "NotOniOSMethod");
 				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetConstant", "get_NotOniOSField", "GetConstant");
 				bgen.AssertApiCallsMethod ("NS", "PartiallyOniOSSmartEnumExtensions", "GetValue", "get_NotOniOSField", "GetValue");
+			}
+		}
+
+		[TestCase (Profile.iOS, true)]
+		[TestCase (Profile.tvOS, true)]
+		[TestCase (Profile.MacCatalyst, true)]
+		[TestCase (Profile.macOSMobile, true)]
+		[TestCase (Profile.iOS, false)]
+		[TestCase (Profile.tvOS, false)]
+		[TestCase (Profile.MacCatalyst, false)]
+		[TestCase (Profile.macOSMobile, false)]
+		public void NamespaceAvailability (Profile profile, bool core)
+		{
+			var bgen = BuildFile (profile, bgen => {
+				bgen.Core = core;
+				bgen.CompileGeneratedCode = !core;
+				bgen.ProcessEnums = true;
+				if (core)
+					bgen.Defines = BGenTool.GetDefaultDefines (profile).Concat (new [] { "CORE_BINDING" }).ToArray ();
+			}, "namespace-availability.cs");
+			var directory = bgen.TmpDirectory ?? throw new InvalidOperationException ("Missing generator output directory.");
+			var ns = profile == Profile.macOSMobile ? "AppKit" : "UIKit";
+			var unsupportedPlatforms = ns == "AppKit" ? new [] { "ios", "tvos" } : new [] { "macos" };
+			foreach (var name in new [] { "NamespaceAvailability", "NamespaceAvailabilityEnum", "NamespaceAvailabilitySource" }) {
+				var path = Path.Combine (directory, ns, name + ".g.cs");
+				var contents = File.ReadAllText (path);
+				foreach (var platform in unsupportedPlatforms) {
+					if (core) {
+						Assert.That (contents, Does.Contain ($"[UnsupportedOSPlatform (\"{platform}\")]"), path);
+						Assert.That (contents, Does.Not.Contain ($"[SupportedOSPlatform (\"{platform}"), path);
+						Assert.That (contents, Does.Not.Contain ($"[UnsupportedOSPlatform (\"{platform}103.0"), path);
+						Assert.That (contents, Does.Not.Contain ($"[ObsoletedOSPlatform (\"{platform}"), path);
+					} else {
+						Assert.That (contents, Does.Contain ($"[SupportedOSPlatform (\"{platform}99.0\")]"), path);
+					}
+				}
+			}
+			if (core) {
+				var path = Path.Combine (directory, ns, "NamespaceAvailabilityImplicit.g.cs");
+				var contents = File.ReadAllText (path);
+				foreach (var platform in unsupportedPlatforms)
+					Assert.That (contents, Does.Not.Contain ($"[UnsupportedOSPlatform (\"{platform}\")]"), path);
+			}
+			if (profile != Profile.MacCatalyst) {
+				var path = Path.Combine (directory, ns, "NamespaceAvailabilityRestricted.g.cs");
+				var contents = File.ReadAllText (path);
+				if (core)
+					Assert.That (contents, Does.Not.Contain ("[SupportedOSPlatform (\"maccatalyst"), "Containing-type unavailability");
+				else
+					Assert.That (contents, Does.Contain ("[SupportedOSPlatform (\"maccatalyst102.0\")]"), "Third-party accessor availability");
+			}
+
+			var typeContents = File.ReadAllText (Path.Combine (directory, ns, "NamespaceAvailability.g.cs"));
+			var currentPlatform = profile.AsPlatform ().AsString ().ToLowerInvariant ();
+			Assert.That (typeContents, Does.Contain ($"[SupportedOSPlatform (\"{currentPlatform}102.0\")]"), "Accessor introduction");
+			Assert.That (typeContents, Does.Contain ($"[ObsoletedOSPlatform (\"{currentPlatform}101.0\", \"Use another property.\")]"), "Deprecation");
+			Assert.That (typeContents, Does.Contain ($"[UnsupportedOSPlatform (\"{currentPlatform}103.0\", \"Use another getter.\")]"), "Obsoletion");
+			if (profile != Profile.tvOS)
+				Assert.That (typeContents, Does.Contain ("[UnsupportedOSPlatform (\"tvos\")]"), "Setter unavailability");
+			else
+				Assert.That (typeContents, Does.Not.Contain ("set {"), "Unavailable setter");
+			Assert.That (typeContents, Does.Contain ("PerformAsync"), "Async helper");
+			Assert.That (typeContents, Does.Contain ("InlinedValue"), "Inlined property");
+
+			var destinationContents = File.ReadAllText (Path.Combine (directory, "Foundation", "NamespaceAvailabilityDestination.g.cs"));
+			Assert.That (destinationContents, Does.Contain ("InlinedMethod"), "Inlined method");
+			foreach (var platform in new [] { "ios", "tvos", "macos", "maccatalyst" }) {
+				if (core && unsupportedPlatforms.Contains (platform))
+					Assert.That (destinationContents, Does.Contain ($"[UnsupportedOSPlatform (\"{platform}\")]"), $"Inlined protocol unavailable on {platform}");
+				else
+					Assert.That (destinationContents, Does.Contain ($"[SupportedOSPlatform (\"{platform}100.0\")]"), $"Inlined method on {platform}");
+			}
+
+			if (profile == Profile.MacCatalyst || profile == Profile.macOSMobile) {
+				var catalystContents = File.ReadAllText (Path.Combine (directory, "AppKit", "NamespaceAvailabilityCatalyst.g.cs"));
+				Assert.That (catalystContents, Does.Contain ("[SupportedOSPlatform (\"maccatalyst99.0\")]"), "AppKit on Mac Catalyst");
+				if (core)
+					Assert.That (catalystContents, Does.Not.Contain ("[SupportedOSPlatform (\"tvos"), "Containing-type unavailability");
+				else
+					Assert.That (catalystContents, Does.Contain ("[SupportedOSPlatform (\"tvos100.0\")]"), "Third-party availability");
 			}
 		}
 

@@ -563,11 +563,11 @@ namespace Xamarin.Linker {
 				)},
 				{ "TargetArchitectures", (
 					new LoadValue ((key, value) => {
-						if (!Enum.TryParse<Abi> (value, out var abi))
+						if (!Enum.TryParse<Abi> (value, out var abi) || (abi & ~Abi.ArchMask) != 0)
 							throw new InvalidOperationException ($"Unknown target architectures: {value} in {linker_file}");
-						Abi = abi | (Abi & Abi.LLVM); // Preserve the LLVM flag if it was set, since TargetArchitectures is orthogonal to LLVM
+						Abi = abi;
 					}),
-					new SaveValue ((key, storage) => saveNonEmpty (key, (Abi & ~Abi.LLVM).ToString (), storage))
+					new SaveValue ((key, storage) => saveNonEmpty (key, Abi.ToString (), storage))
 				)},
 				{ "TargetFramework", (
 					new LoadValue ((key, value) => {

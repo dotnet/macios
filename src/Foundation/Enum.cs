@@ -1927,14 +1927,13 @@ namespace Foundation {
 	}
 
 	/// <summary>Defines constants defining the relationship between a directory and an item.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlRelationship : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The directory contains the item, directly or in a subdirectory.</summary>
 		Contains,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory and the item are the same.</summary>
 		Same,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory does not contain the item, and they are not the same.</summary>
 		Other,
 	}
 

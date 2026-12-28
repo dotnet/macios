@@ -93,7 +93,7 @@ namespace Foundation {
 		DiacriticInsensitiveSearch = 128,
 		/// <summary>Ignores differences between full-width and half-width forms of the same character.</summary>
 		WidthInsensitiveSearch = 256,
-		/// <summary>Forces an ordered result when strings are equivalent but not identical, for example when they differ only in case, so sorting is stable.</summary>
+		/// <summary>Forces an ordered result when strings are equivalent but not identical, for example when they differ only in case, so the ordering is reproducible.</summary>
 		ForcedOrderingSearch = 512,
 		/// <summary>Treats the search string as an ICU-compatible regular expression. The only other options that can be combined with this one are <see cref="CaseInsensitiveSearch" /> and <see cref="AnchoredSearch" />.</summary>
 		RegularExpressionSearch = 1024,

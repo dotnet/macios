@@ -219,7 +219,7 @@ namespace CoreFoundation {
 	/// <summary>Enumerates the predefined transforms that <see cref="CoreFoundation.CFMutableString.Transform(CoreFoundation.CFStringTransform,System.Boolean)" /> can apply to a string.</summary>
 	/// <remarks>Most transforms can also be applied in reverse.</remarks>
 	enum CFStringTransform {
-		/// <summary>Removes combining marks, such as accents, from the string.</summary>
+		/// <summary>Removes nonspacing combining marks, such as accents, from the string.</summary>
 		[Field ("kCFStringTransformStripCombiningMarks")]
 		StripCombiningMarks,
 
@@ -271,11 +271,11 @@ namespace CoreFoundation {
 		[Field ("kCFStringTransformLatinGreek")]
 		LatinGreek,
 
-		/// <summary>Converts characters that aren't ASCII to XML hexadecimal character references, such as <c>&amp;#x3B1;</c>.</summary>
+		/// <summary>Converts characters that aren't printable ASCII characters to XML hexadecimal character references, such as <c>&amp;#x3B1;</c>.</summary>
 		[Field ("kCFStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>Converts characters that aren't ASCII to their Unicode names, such as <c>\N{LATIN CAPITAL LETTER U WITH DIAERESIS}</c>.</summary>
+		/// <summary>Converts characters that aren't printable ASCII characters to their Unicode names, such as <c>\N{LATIN CAPITAL LETTER U WITH DIAERESIS}</c>.</summary>
 		[Field ("kCFStringTransformToUnicodeName")]
 		ToUnicodeName,
 

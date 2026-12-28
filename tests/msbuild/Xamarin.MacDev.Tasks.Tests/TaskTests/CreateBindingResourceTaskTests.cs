@@ -198,6 +198,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			root.AddUsingTask ("Error", "", "Microsoft.Build.Tasks.Core");
+			root.AddUsingTask ("RemoveDuplicates", "", "Microsoft.Build.Tasks.Core");
 			root.AddProperty ("_TaskAssemblyName", typeof (Ditto).Assembly.Location);
 			root.AddProperty ("_PostProcess", "true");
 			root.AddProperty ("IsMacEnabled", "true");
@@ -323,6 +324,7 @@ namespace Xamarin.MacDev.Tasks {
 			var itemsPath = Path.Combine (extensionDirectory, "postprocessing.items");
 			var targets = Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets");
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.AddUsingTask ("RemoveDuplicates", "", "Microsoft.Build.Tasks.Core");
 			root.AddProperty ("_TaskAssemblyName", typeof (GetFullPaths).Assembly.Location);
 			root.AddImport (targets);
 			var sdkTargets = ProjectRootElement.Open (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"), Engine.ProjectCollection);
@@ -354,6 +356,7 @@ namespace Xamarin.MacDev.Tasks {
 			Directory.CreateDirectory (appDirectory);
 			var output = Path.Combine (appDirectory, "output");
 			var app = ProjectRootElement.Create (Engine.ProjectCollection);
+			app.AddUsingTask ("RemoveDuplicates", "", "Microsoft.Build.Tasks.Core");
 			app.AddProperty ("_TaskAssemblyName", typeof (GetFullPaths).Assembly.Location);
 			app.AddProperty ("IsMacEnabled", "true");
 			app.AddProperty ("_PostProcess", "true");

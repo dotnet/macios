@@ -76,22 +76,21 @@ namespace CoreText {
 		TruncatingMiddle = 5,
 	}
 
-	/// <summary>An enumeration whose values can be used as flags indicating writing directions.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the base writing direction of a paragraph or the direction and behavior of a bidirectional text run.</summary>
 	[Flags]
 	// defined as int8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
 	public enum CTWritingDirection : sbyte {
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the Unicode Bidirectional Algorithm determine the paragraph's base direction.</summary>
 		Natural = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies a left-to-right base direction.</summary>
 		LeftToRight = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies a right-to-left base direction.</summary>
 		RightToLeft = 1,
 
 		// part of an unnamed enum inside CTStringAttributes.h
-		/// <summary>To be added.</summary>
+		/// <summary>Combines with a left-to-right or right-to-left direction to start a bidirectional embedding without overriding character direction.</summary>
 		Embedding = (0 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Combines with a left-to-right or right-to-left direction to force characters in the run to that direction.</summary>
 		Override = (1 << 1),
 	}
 

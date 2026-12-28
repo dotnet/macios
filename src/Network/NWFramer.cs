@@ -69,7 +69,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 		}
@@ -98,7 +98,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 			// Report the stop as complete when the Action callback returns.
@@ -123,20 +123,20 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern void nw_framer_set_output_handler (OS_nw_framer framer, void* output_handler);
 
-		[UserDelegateType (typeof (Action<NWFramer, NWProtocolMetadata, ulong, bool>))]
+		[UserDelegateType (typeof (Action<NWFramer, NWFramerMessage, ulong, bool>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineOutputHandler (IntPtr block, OS_nw_framer framer, OS_nw_protocol_metadata message, nuint message_length, byte is_complete)
 		{
-			var del = BlockLiteral.GetTarget<Action<NWFramer, NWProtocolMetadata, nuint, bool>> (block);
+			var del = BlockLiteral.GetTarget<Action<NWFramer, NWFramerMessage?, nuint, bool>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
-				var nwProtocolMetadata = new NWFramerMessage (message, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
+				var nwProtocolMetadata = message == IntPtr.Zero ? null : new NWFramerMessage (message, owns: false);
 				del (nwFramer, nwProtocolMetadata, message_length, is_complete != 0);
 			}
 		}
 
 		[BindingImpl (BindingImplOptions.Optimizable)]
-		public Action<NWFramer, NWFramerMessage, nuint, bool> OutputHandler {
+		public Action<NWFramer, NWFramerMessage?, nuint, bool> OutputHandler {
 			set {
 				unsafe {
 					if (value is null) {
@@ -159,7 +159,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<NWFramerInputDelegate> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				return del (nwFramer);
 			}
 			return 0;
@@ -189,7 +189,7 @@ namespace Network {
 		{
 			var del = BlockLiteral.GetTarget<Action<NWFramer>> (block);
 			if (del is not null) {
-				var nwFramer = new NWFramer (framer, owns: true);
+				var nwFramer = new NWFramer (framer, owns: false);
 				del (nwFramer);
 			}
 		}
@@ -317,7 +317,8 @@ namespace Network {
 			var del = BlockLiteral.GetTarget<Action<Memory<byte>, bool>> (block);
 			if (del is not null) {
 				var bBuffer = new byte [buffer_length];
-				Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
+				if (buffer_length != 0)
+					Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
 				var mValue = new Memory<byte> (bBuffer);
 				del (mValue, is_complete != 0);
 				// Report the whole buffer as consumed when the Action callback returns.
@@ -352,7 +353,8 @@ namespace Network {
 			var del = BlockLiteral.GetTarget<NWFramerParseCompletionDelegate> (block);
 			if (del is not null) {
 				var bBuffer = new byte [buffer_length];
-				Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
+				if (buffer_length != 0)
+					Marshal.Copy (buffer, bBuffer, 0, (int) buffer_length);
 				var mValue = new Memory<byte> (bBuffer);
 				return del (mValue, is_complete != 0);
 			}

@@ -1433,8 +1433,16 @@ namespace WebKit {
 		[Export ("wheelDeltaY")]
 		int WheelDeltaY { get; } /* int, not NSInteger */
 
+#if XAMCORE_5_0
+		/// <summary>Gets the scroll amount for this wheel event.</summary>
+		[Export ("wheelDelta")]
+		int WheelDelta { get; }
+#else
+		/// <summary>Gets the scroll amount for this wheel event.</summary>
+		/// <remarks>Cast the result to <see langword="int" /> to get the scroll amount. The returned value doesn't represent a <see cref="DomDelta" /> unit.</remarks>
 		[Export ("wheelDelta")]
 		DomDelta /* int */ WheelDelta { get; }
+#endif
 
 		[Export ("isHorizontal")]
 		bool IsHorizontal { get; }
@@ -4982,49 +4990,67 @@ namespace WebKit {
 		void DeleteRow (int /* int, not NSInteger */ index);
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the fullscreen states of a web view.</summary>
+	[iOS (16, 0)]
 	[Native]
 	public enum WKFullscreenState : long {
+		/// <summary>The web view isn't in fullscreen.</summary>
 		NotInFullscreen,
+		/// <summary>The web view is entering fullscreen.</summary>
 		EnteringFullscreen,
+		/// <summary>The web view is in fullscreen.</summary>
 		InFullscreen,
+		/// <summary>The web view is exiting fullscreen.</summary>
 		ExitingFullscreen,
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the results of a dialog shown for a web page.</summary>
+	[iOS (16, 0)]
 	[Native]
 	public enum WKDialogResult : long {
+		/// <summary>Show the default dialog.</summary>
 		ShowDefault = 1,
+		/// <summary>The delegate didn't display the Lockdown Mode first-use message, so other web views can check again.</summary>
 		AskAgain,
+		/// <summary>The app handled the dialog.</summary>
 		Handled,
 	}
 
-	[iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the policies for accepting cookies.</summary>
+	[iOS (17, 0)]
 	[Native]
 	public enum WKCookiePolicy : long {
+		/// <summary>Allow cookies.</summary>
 		Allow,
+		/// <summary>Don't allow cookies.</summary>
 		Disallow,
 	}
 
-	[iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates how an inactive web view is scheduled.</summary>
+	[iOS (17, 0)]
 	[Native]
 	public enum WKInactiveSchedulingPolicy : long {
+		/// <summary>Suspend the web view.</summary>
 		Suspend,
+		/// <summary>Throttle the web view.</summary>
 		Throttle,
+		/// <summary>Don't change how the web view is scheduled.</summary>
 		None,
 	}
 
+	/// <summary>Enumerates how the user interface direction of a web view is determined.</summary>
 	[NoiOS, NoMacCatalyst]
 	[Native]
 	public enum WKUserInterfaceDirectionPolicy : long {
+		/// <summary>The direction of the content is used.</summary>
 		Content,
+		/// <summary>The direction of the system is used.</summary>
 		System,
 	}
 
 	/// <summary>A page within a <see cref="WebKit.WKBackForwardList" />.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKBackForwardListItem_Ref/index.html">Apple documentation for <c>WKBackForwardListItem</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor ()] // Crashes during deallocation in Xcode 6 beta 2. radar 17377712.
 	interface WKBackForwardListItem {
@@ -5043,7 +5069,6 @@ namespace WebKit {
 	/// <summary>The list of pages that can be reached by navigating forward or backward.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKBackForwardList_Ref/index.html">Apple documentation for <c>WKBackForwardList</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor ()] // Crashes during deallocation in Xcode 6 beta 2. radar 17377712.
 	interface WKBackForwardList {
@@ -5076,7 +5101,6 @@ namespace WebKit {
 	}
 
 	/// <summary>A list of rules to apply to web content.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // Apple: "You don’t create a WKContentRuleList directly."
 	interface WKContentRuleList {
@@ -5085,7 +5109,6 @@ namespace WebKit {
 	}
 
 	/// <summary>A store that contents rules for web content.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // instances created with the default ctor crashes on dealloc
 	interface WKContentRuleListStore {
@@ -5144,7 +5167,6 @@ namespace WebKit {
 	}
 
 	/// <summary>Manages cookies for a <see cref="WebKit.WKWebsiteDataStore" />.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "WKHTTPCookieStore")]
 	[DisableDefaultCtor]
 	interface WKHttpCookieStore {
@@ -5190,12 +5212,12 @@ namespace WebKit {
 		[Export ("removeObserver:")]
 		void RemoveObserver (IWKHttpCookieStoreObserver observer);
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("setCookiePolicy:completionHandler:")]
 		[Async]
 		void SetCookiePolicy (WKCookiePolicy policy, [NullAllowed] Action completionHandler);
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("getCookiePolicy:")]
 		[Async]
 		void GetCookiePolicy (Action<WKCookiePolicy> completionHandler);
@@ -5216,7 +5238,6 @@ namespace WebKit {
 	interface IWKHttpCookieStoreObserver { }
 
 	/// <summary>Interface that represents the required members of the WKHttpCookieStoreObserver protocol.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "WKHTTPCookieStoreObserver")]
 	interface WKHttpCookieStoreObserver {
 		/// <param name="cookieStore">The store that changed.</param>
@@ -5229,7 +5250,6 @@ namespace WebKit {
 	/// <summary>A frame within a page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKFrameInfo_Ref/index.html">Apple documentation for <c>WKFrameInfo</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // No public init method and every property is get-only
 	interface WKFrameInfo : NSCopying {
@@ -5251,11 +5271,9 @@ namespace WebKit {
 		[Export ("request", ArgumentSemantic.Copy)]
 		NSUrlRequest Request { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("securityOrigin")]
 		WKSecurityOrigin SecurityOrigin { get; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("webView", ArgumentSemantic.Weak)]
 		WKWebView WebView { get; }
 	}
@@ -5284,11 +5302,9 @@ namespace WebKit {
 	/// <summary>Tracks the loading progress of a page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKNavigation_Ref/index.html">Apple documentation for <c>WKNavigation</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKNavigation {
 
-		[MacCatalyst (13, 1)]
 		[Export ("effectiveContentMode")]
 		WKContentMode EffectiveContentMode { get; }
 	}
@@ -5296,7 +5312,6 @@ namespace WebKit {
 	/// <summary>Information about a navigation action. Can be used for policy decisions.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKNavigationAction_Ref/index.html">Apple documentation for <c>WKNavigationAction</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKNavigationAction {
 
@@ -5330,7 +5345,6 @@ namespace WebKit {
 #endif
 
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("shouldPerformDownload")]
 		bool ShouldPerformDownload { get; }
 
@@ -5346,7 +5360,6 @@ namespace WebKit {
 	/// <summary>Delegate object for <see cref="WebKit.WKNavigation" /> objects, provides methods relating to navigation and load policies.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKNavigationDelegate_Ref/index.html">Apple documentation for <c>WKNavigationDelegate</c></related>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface WKNavigationDelegate {
@@ -5367,7 +5380,6 @@ namespace WebKit {
 		[Export ("webView:decidePolicyForNavigationResponse:decisionHandler:")]
 		void DecidePolicy (WKWebView webView, WKNavigationResponse navigationResponse, Action<WKNavigationResponsePolicy> decisionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Export ("webView:decidePolicyForNavigationAction:preferences:decisionHandler:")]
 		void DecidePolicy (WKWebView webView, WKNavigationAction navigationAction, WKWebpagePreferences preferences, Action<WKNavigationActionPolicy, WKWebpagePreferences> decisionHandler);
 
@@ -5426,22 +5438,18 @@ namespace WebKit {
 		/// <param name="webView">To be added.</param>
 		/// <summary>Method that is called when a web view's content is terminated.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("webViewWebContentProcessDidTerminate:")]
 		void ContentProcessDidTerminate (WKWebView webView);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("webView:authenticationChallenge:shouldAllowDeprecatedTLS:")]
 		void ShouldAllowDeprecatedTls (WKWebView webView, NSUrlAuthenticationChallenge challenge, Action<bool> decisionHandler);
 
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("webView:navigationAction:didBecomeDownload:")]
 		void NavigationActionDidBecomeDownload (WKWebView webView, WKNavigationAction navigationAction, WKDownload download);
 
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("webView:navigationResponse:didBecomeDownload:")]
 		void NavigationResponseDidBecomeDownload (WKWebView webView, WKNavigationResponse navigationResponse, WKDownload download);
 
@@ -5463,7 +5471,6 @@ namespace WebKit {
 	/// <summary>Information about a navigation response. Can be used for policy decisions.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKNavigationResponse_Ref/index.html">Apple documentation for <c>WKNavigationResponse</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKNavigationResponse {
@@ -5488,7 +5495,6 @@ namespace WebKit {
 	/// <summary>Preference settings for a <see cref="WebKit.WKWebView" />.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKPreferences_Ref/index.html">Apple documentation for <c>WKPreferences</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKPreferences : NSSecureCoding {
 		[Export ("minimumFontSize")]
@@ -5521,35 +5527,32 @@ namespace WebKit {
 		[Export ("tabFocusesLinks")]
 		bool TabFocusesLinks { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("fraudulentWebsiteWarningEnabled")]
 		bool FraudulentWebsiteWarningEnabled { [Bind ("isFraudulentWebsiteWarningEnabled")] get; set; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Export ("shouldPrintBackgrounds")]
 		bool ShouldPrintBackgrounds { get; set; }
 
 		[Internal]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("textInteractionEnabled")]
 		bool _OldTextInteractionEnabled { get; set; }
 
 		[Internal]
 		[iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Export ("isTextInteractionEnabled")]
 		bool _NewGetTextInteractionEnabled ();
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("siteSpecificQuirksModeEnabled")]
 		bool SiteSpecificQuirksModeEnabled { [Bind ("isSiteSpecificQuirksModeEnabled")] get; set; }
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("elementFullscreenEnabled")]
 		bool ElementFullscreenEnabled { [Bind ("isElementFullscreenEnabled")] get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("inactiveSchedulingPolicy", ArgumentSemantic.Assign)]
 		WKInactiveSchedulingPolicy InactiveSchedulingPolicy { get; set; }
 	}
@@ -5557,7 +5560,6 @@ namespace WebKit {
 	/// <summary>A message sent from a Web page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKScriptMessage/index.html">Apple documentation for <c>WKScriptMessage</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKScriptMessage {
 
@@ -5577,7 +5579,6 @@ namespace WebKit {
 		WKFrameInfo FrameInfo { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("world")]
 		WKContentWorld World { get; }
 	}
@@ -5587,7 +5588,6 @@ namespace WebKit {
 	/// <summary>Allows messages from JavaScript to be handled by the app.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKScriptMessageHandler_Ref/index.html">Apple documentation for <c>WKScriptMessageHandler</c></related>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface WKScriptMessageHandler {
@@ -5604,7 +5604,6 @@ namespace WebKit {
 	/// <summary>Describes the hostname, protocol, and port number for a security origin.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKSecurityOrigin_Class_Ref/index.html">Apple documentation for <c>WKSecurityOrigin</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKSecurityOrigin {
@@ -5620,7 +5619,6 @@ namespace WebKit {
 
 
 	/// <summary>Holds the specification for a snapshot of a Webpage taken with <see cref="WebKit.WKWebView.TakeSnapshotAsync(WebKit.WKSnapshotConfiguration)" />.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKSnapshotConfiguration : NSCopying {
 		[Export ("rect")]
@@ -5630,14 +5628,12 @@ namespace WebKit {
 		[NullAllowed]
 		NSNumber SnapshotWidth { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("afterScreenUpdates")]
 		bool AfterScreenUpdates { get; set; }
 	}
 
 	interface IWKUrlSchemeHandler { }
 	/// <summary>Interface for handling arbitrary URL schemes.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "WKURLSchemeHandler")]
 	interface WKUrlSchemeHandler {
 		/// <param name="webView">The web view that is making the request.</param>
@@ -5660,7 +5656,6 @@ namespace WebKit {
 	interface IWKUrlSchemeTask { }
 
 	/// <summary>Interface for a task that loads data from a URL with an arbitrary scheme.</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol (Name = "WKURLSchemeTask")]
 	interface WKUrlSchemeTask {
 		/// <summary>Gets the request.</summary>
@@ -5701,7 +5696,6 @@ namespace WebKit {
 	/// <summary>Website data group that is identified by the website's domain and suffix.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebsiteDataRecord_Class_Ref/index.html">Apple documentation for <c>WKWebsiteDataRecord</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKWebsiteDataRecord {
 		[Export ("displayName")]
@@ -5712,7 +5706,6 @@ namespace WebKit {
 	}
 
 	/// <summary>Contains NSString constants that represent data types for data related to websites.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface WKWebsiteDataType {
 		/// <summary>Gets an NSString that signifies a disk cache.</summary>
@@ -5766,30 +5759,28 @@ namespace WebKit {
 		/// <summary>Gets an NSString that signifies a fetch cache.</summary>
 		///         <value>The NSString object for "WKWebsiteDataTypeFetchCache".</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("WKWebsiteDataTypeFetchCache")]
 		NSString FetchCache { get; }
 
 		/// <summary>Gets an NSString that signifies service worker registrations.</summary>
 		///         <value>The NSString object for "WKWebsiteDataTypeServiceWorkerRegistrations".</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("WKWebsiteDataTypeServiceWorkerRegistrations")]
 		NSString ServiceWorkerRegistrations { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Field ("WKWebsiteDataTypeFileSystem")]
 		NSString FileSystem { get; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Field ("WKWebsiteDataTypeSearchFieldRecentSearches")]
 		NSString SearchFieldRecentSearches { get; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Field ("WKWebsiteDataTypeMediaKeys")]
 		NSString MediaKeys { get; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Field ("WKWebsiteDataTypeHashSalt")]
 		NSString HashSalt { get; }
 
@@ -5828,7 +5819,6 @@ namespace WebKit {
 	/// <summary>Data that is associated with a website, such as cookies and caches.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebsiteDataStore_Class_Ref/index.html">Apple documentation for <c>WKWebsiteDataStore</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // NSGenericException Reason: Calling [WKWebsiteDataStore init] is not supported.
 	interface WKWebsiteDataStore : NSSecureCoding {
@@ -5885,32 +5875,31 @@ namespace WebKit {
 			""")]
 		void RemoveDataOfTypes (NSSet<NSString> websiteDataTypes, NSDate date, Action completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Export ("httpCookieStore")]
 		WKHttpCookieStore HttpCookieStore { get; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[NullAllowed, Export ("identifier")]
 		NSUuid Identifier { get; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Static]
 		[Export ("dataStoreForIdentifier:")]
 		WKWebsiteDataStore Create (NSUuid identifier);
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Static]
 		[Async]
 		[Export ("removeDataStoreForIdentifier:completionHandler:")]
 		void Remove (NSUuid identifier, Action<NSError> completionHandler);
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Static]
 		[Async]
 		[Export ("fetchAllDataStoreIdentifiers:")]
 		void FetchAllDataStoreIdentifiers (Action<NSArray<NSUuid>> completionHandler);
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("proxyConfigurations", ArgumentSemantic.Copy), NullAllowed]
 		NWProxyConfig [] ProxyConfigurations { get; set; }
 
@@ -5936,14 +5925,9 @@ namespace WebKit {
 		bool AllowsDirectories { get; }
 	}
 
-#if XAMCORE_5_0
-	delegate void WKUIDelegateRunJavaScriptTextInputPanelCallback ([NullAllowed] string result);
-#endif
-
 	/// <summary>A delegate object that allows presenting native UI elements on behalf of a Web page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKUIDelegate_Ref/index.html">Apple documentation for <c>WKUIDelegate</c></related>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface WKUIDelegate {
@@ -5978,27 +5962,15 @@ namespace WebKit {
 		[Export ("webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:")]
 		void RunJavaScriptConfirmPanel (WKWebView webView, string message, WKFrameInfo frame, Action<bool> completionHandler);
 
-#if !XAMCORE_5_0
-		/// <param name="webView">To be added.</param>
-		/// <param name="prompt">To be added.</param>
-		/// <param name="defaultText">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		/// <param name="frame">To be added.</param>
-		/// <param name="completionHandler">To be added.</param>
 		/// <summary>Shows a JavaScript text input box to the user.</summary>
-		/// <remarks>To be added.</remarks>
-		[Obsolete ("It's not possible to call the completion handler with a null value using this method. Please see https://github.com/dotnet/macios/issues/15728 for a workaround.")]
+		/// <param name="webView">The web view requesting the text input box.</param>
+		/// <param name="prompt">The message to display.</param>
+		/// <param name="defaultText">The initial text, or <see langword="null" /> if there is none.</param>
+		/// <param name="frame">The frame that initiated the request.</param>
+		/// <param name="completionHandler">The callback to invoke with the entered text, or <see langword="null" /> if the user cancels.</param>
 		[Export ("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:")]
 		void RunJavaScriptTextInputPanel (WKWebView webView, string prompt, [NullAllowed] string defaultText,
-			WKFrameInfo frame, Action<string> completionHandler);
-#endif
-
-#if XAMCORE_5_0
-		[Export ("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:")]
-		void RunJavaScriptTextInputPanel (WKWebView webView, string prompt, [NullAllowed] string defaultText, WKFrameInfo frame, WKUIDelegateRunJavaScriptTextInputPanelCallback completionHandler);
-#endif
+			WKFrameInfo frame, Action<string?> completionHandler);
 
 		/// <param name="webView">To be added.</param>
 		/// <param name="parameters">To be added.</param>
@@ -6014,7 +5986,6 @@ namespace WebKit {
 		/// <param name="webView">To be added.</param>
 		/// <summary>Method that is called when <paramref name="webView" /> closes.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("webViewDidClose:")]
 		void DidClose (WKWebView webView);
 
@@ -6025,7 +5996,6 @@ namespace WebKit {
 		/// <remarks>To be added.</remarks>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'SetContextMenuConfiguration' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'SetContextMenuConfiguration' instead.")]
 		[Export ("webView:shouldPreviewElement:")]
 		bool ShouldPreviewElement (WKWebView webView, WKPreviewElementInfo elementInfo);
@@ -6039,7 +6009,6 @@ namespace WebKit {
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'SetContextMenuConfiguration' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'SetContextMenuConfiguration' instead.")]
-		[MacCatalyst (13, 1)]
 		[Export ("webView:previewingViewControllerForElement:defaultActions:")]
 		[return: NullAllowed]
 		UIViewController GetPreviewingViewController (WKWebView webView, WKPreviewElementInfo elementInfo, IWKPreviewActionItem [] previewActions);
@@ -6050,51 +6019,46 @@ namespace WebKit {
 		/// <remarks>To be added.</remarks>
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'WillCommitContextMenu' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'WillCommitContextMenu' instead.")]
 		[Export ("webView:commitPreviewingViewController:")]
 		void CommitPreviewingViewController (WKWebView webView, UIViewController previewingViewController);
 
-		[MacCatalyst (13, 1)]
 		[NoMac]
 		[Export ("webView:contextMenuConfigurationForElement:completionHandler:")]
 		void SetContextMenuConfiguration (WKWebView webView, WKContextMenuElementInfo elementInfo, Action<UIContextMenuConfiguration> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[NoMac]
 		[Export ("webView:contextMenuForElement:willCommitWithAnimator:")]
 		void WillCommitContextMenu (WKWebView webView, WKContextMenuElementInfo elementInfo, IUIContextMenuInteractionCommitAnimating animator);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("webView:contextMenuWillPresentForElement:")]
 		void ContextMenuWillPresent (WKWebView webView, WKContextMenuElementInfo elementInfo);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("webView:contextMenuDidEndForElement:")]
 		void ContextMenuDidEnd (WKWebView webView, WKContextMenuElementInfo elementInfo);
 
 		[Async]
-		[NoMac, NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+		[NoMac, NoTV, iOS (15, 0)]
 		[Export ("webView:requestDeviceOrientationAndMotionPermissionForOrigin:initiatedByFrame:decisionHandler:")]
 		void RequestDeviceOrientationAndMotionPermission (WKWebView webView, WKSecurityOrigin origin, WKFrameInfo frame, Action<WKPermissionDecision> decisionHandler);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:")]
 		void RequestMediaCapturePermission (WKWebView webView, WKSecurityOrigin origin, WKFrameInfo frame, WKMediaCaptureType type, Action<WKPermissionDecision> decisionHandler);
 
 		[Async]
-		[NoMac, iOS (16, 0), MacCatalyst (16, 0)]
+		[NoMac, iOS (16, 0)]
 		[Export ("webView:showLockdownModeFirstUseMessage:completionHandler:")]
 		void ShowLockDownMode (WKWebView webView, string firstUseMessage, Action<WKDialogResult> completionHandler);
 
-		[NoMac, iOS (16, 4), MacCatalyst (16, 4)]
+		[NoMac, iOS (16, 4)]
 		[Export ("webView:willPresentEditMenuWithAnimator:")]
 		void WillPresentEditMenu (WKWebView webView, IUIEditMenuInteractionAnimating animator);
 
-		[NoMac, iOS (16, 4), MacCatalyst (16, 4)]
+		[NoMac, iOS (16, 4)]
 		[Export ("webView:willDismissEditMenuWithAnimator:")]
 		void WillDismissEditMenu (WKWebView webView, IUIEditMenuInteractionAnimating animator);
 
@@ -6115,7 +6079,6 @@ namespace WebKit {
 	/// <summary>Allows posting messages and injecting user scripts into a Web page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKUserContentController_Ref/index.html">Apple documentation for <c>WKUserContentController</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKUserContentController : NSSecureCoding {
 
@@ -6132,12 +6095,10 @@ namespace WebKit {
 		void AddScriptMessageHandler (IWKScriptMessageHandler scriptMessageHandler, string name);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("addScriptMessageHandler:contentWorld:name:")]
 		void AddScriptMessageHandler (IWKScriptMessageHandler scriptMessageHandler, WKContentWorld world, string name);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("addScriptMessageHandlerWithReply:contentWorld:name:")]
 		void AddScriptMessageHandler (IWKScriptMessageHandlerWithReply scriptMessageHandlerWithReply, WKContentWorld contentWorld, string name);
 
@@ -6145,29 +6106,23 @@ namespace WebKit {
 		void RemoveScriptMessageHandler (string name);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("removeScriptMessageHandlerForName:contentWorld:")]
 		void RemoveScriptMessageHandler (string name, WKContentWorld contentWorld);
 
-		[MacCatalyst (13, 1)]
 		[Export ("addContentRuleList:")]
 		void AddContentRuleList (WKContentRuleList contentRuleList);
 
-		[MacCatalyst (13, 1)]
 		[Export ("removeContentRuleList:")]
 		void RemoveContentRuleList (WKContentRuleList contentRuleList);
 
-		[MacCatalyst (13, 1)]
 		[Export ("removeAllContentRuleLists")]
 		void RemoveAllContentRuleLists ();
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("removeAllScriptMessageHandlersFromContentWorld:")]
 		void RemoveAllScriptMessageHandlers (WKContentWorld contentWorld);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("removeAllScriptMessageHandlers")]
 		void RemoveAllScriptMessageHandlers ();
 
@@ -6183,7 +6138,6 @@ namespace WebKit {
 	/// <summary>A script that can be injected into a Web page.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKUserScript_Ref/index.html">Apple documentation for <c>WKUserScript</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // all properties are getters
 	interface WKUserScript : NSCopying {
@@ -6192,7 +6146,6 @@ namespace WebKit {
 		NativeHandle Constructor (NSString source, WKUserScriptInjectionTime injectionTime, bool isForMainFrameOnly);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithSource:injectionTime:forMainFrameOnly:inContentWorld:")]
 		NativeHandle Constructor (NSString source, WKUserScriptInjectionTime injectionTime, bool isForMainFrameOnly, WKContentWorld contentWorld);
 
@@ -6213,9 +6166,29 @@ namespace WebKit {
 	delegate void WKWebViewRestoreDataHandler ([NullAllowed] NSError error);
 
 	/// <summary>Displays a Web page.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebView_Ref/index.html">Apple documentation for <c>WKWebView</c></related>
-	[MacCatalyst (13, 1)]
+	/// <remarks>
+	///   <para>
+	///     Each managed peer reports an estimated 32 MiB of unmanaged memory pressure to the garbage collector during construction
+	///     to account for WebKit resources that are not represented by the managed object's size. This estimate is not a
+	///     measurement of the view's memory usage; WebKit can share resources and use separate helper processes.
+	///     The pressure is removed when disposal starts, either through explicit disposal or finalization, even if releasing
+	///     the native reference is deferred to the main run loop.
+	///   </para>
+	///   <para>
+	///     Reporting memory pressure can cause more frequent application-wide garbage collections. It does not make
+	///     reachable objects collectible or guarantee immediate cleanup of closed views or termination of WebKit helper processes.
+	///     Finalization can defer native releases to the main run loop, and cleanup can require more than one collection.
+	///   </para>
+	///   <para>
+	///     To restore the behavior without memory pressure reporting, call
+	///     <c>AppContext.SetSwitch ("WebKit.WKWebView.EnableMemoryPressure", false)</c> before creating any web views.
+	///     The switch is enabled by default and affects subsequently constructed managed peers, including peers for
+	///     views created by native code or loaded from storyboards. Changing the switch does not remove pressure
+	///     already registered by existing peers. Native initializer chaining on an existing peer preserves its
+	///     original switch decision and does not register additional pressure.
+	///   </para>
+	/// </remarks>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebView_Ref/index.html">Apple documentation for <c>WKWebView</c></related>
 	[BaseType (
 #if MONOMAC
 		typeof (NSView)
@@ -6224,6 +6197,8 @@ namespace WebKit {
 #endif
 	)]
 	[DisableDefaultCtor ()] // Crashes during deallocation in Xcode 6 beta 2. radar 17377712.
+	[Dispose ("RemoveMemoryPressure ();")]
+	[ConstructorSnippet ("AddMemoryPressure ();")]
 	interface WKWebView
 #if MONOMAC
 		: NSUserInterfaceValidations
@@ -6233,6 +6208,12 @@ namespace WebKit {
 #endif
 	{
 
+		/// <summary>Creates a web view with the specified frame and configuration.</summary>
+		/// <param name="frame">The initial frame of the web view.</param>
+		/// <param name="configuration">The configuration to use for the web view.</param>
+		/// <remarks>
+		///   <para>Construction reports unmanaged memory pressure as described in <see cref="WKWebView" /> unless the <c>WebKit.WKWebView.EnableMemoryPressure</c> AppContext switch is disabled.</para>
+		/// </remarks>
 		[DesignatedInitializer]
 		[Export ("initWithFrame:configuration:")]
 		NativeHandle Constructor (CGRect frame, WKWebViewConfiguration configuration);
@@ -6440,41 +6421,40 @@ namespace WebKit {
 		void SetMagnification (nfloat magnification, CGPoint centerPoint);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("scrollView", ArgumentSemantic.Strong)]
 		UIScrollView ScrollView { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("loadData:MIMEType:characterEncodingName:baseURL:")]
 		[return: NullAllowed]
 		WKNavigation LoadData (NSData data, string mimeType, string characterEncodingName, NSUrl baseUrl);
 
-		[MacCatalyst (13, 1)]
 		[Export ("loadFileURL:allowingReadAccessToURL:")]
 		[return: NullAllowed]
 		WKNavigation LoadFileUrl (NSUrl url, NSUrl readAccessUrl);
 
-		[MacCatalyst (13, 1)]
 		[Export ("customUserAgent")]
 		[NullAllowed]
 		string CustomUserAgent { get; set; }
 
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'ServerTrust' property.")]
 		[Deprecated (PlatformName.MacOSX, 10, 12, message: "Use 'ServerTrust' property.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'ServerTrust' property.")]
 		[Export ("certificateChain", ArgumentSemantic.Copy)]
 		SecCertificate [] CertificateChain { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("allowsLinkPreview")]
 		bool AllowsLinkPreview { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("serverTrust")]
 		SecTrust ServerTrust { get; }
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Gets the trust containing a qualified website authentication certificate (2-QWAC) for the committed navigation.</summary>
+		/// <value>The qualified server trust, or <see langword="null" /> when unavailable.</value>
+		/// <remarks>The certificate requires a separate fetch, so this value becomes available after <see cref="ServerTrust" /> and only when a valid 2-QWAC is found.</remarks>
+		[NoTV, iOS (27, 3), MacCatalyst (27, 3), Mac (27, 3)]
+		[NullAllowed, Export ("qualifiedServerTrust")]
+		SecTrust QualifiedServerTrust { get; }
+
 		[Async (XmlDocs = """
 			<param name="snapshotConfiguration">The snapshot configuration to use.This parameter can be .</param>
 			<summary>Asynchronously takes a snapshot of the current viewport.</summary>
@@ -6489,48 +6469,40 @@ namespace WebKit {
 		[Export ("takeSnapshotWithConfiguration:completionHandler:")]
 		void TakeSnapshot ([NullAllowed] WKSnapshotConfiguration snapshotConfiguration, Action<UIImage, NSError> completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("handlesURLScheme:")]
 		bool HandlesUrlScheme (string urlScheme);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Async]
 		[Export ("evaluateJavaScript:inFrame:inContentWorld:completionHandler:")]
 		void EvaluateJavaScript (string javaScriptString, [NullAllowed] WKFrameInfo frame, WKContentWorld contentWorld, [NullAllowed] Action<NSObject, NSError> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Async]
 		[Export ("callAsyncJavaScript:arguments:inFrame:inContentWorld:completionHandler:")]
 		void CallAsyncJavaScript (string functionBody, [NullAllowed] NSDictionary<NSString, NSObject> arguments, [NullAllowed] WKFrameInfo frame, WKContentWorld contentWorld, [NullAllowed] Action<NSObject, NSError> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Async]
 		[Export ("createPDFWithConfiguration:completionHandler:")]
 		void CreatePdf ([NullAllowed] WKPdfConfiguration pdfConfiguration, Action<NSData, NSError> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Async]
 		[Export ("createWebArchiveDataWithCompletionHandler:")]
 		void CreateWebArchive (Action<NSData, NSError> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Async]
 		[Export ("findString:withConfiguration:completionHandler:")]
 		void Find (string @string, [NullAllowed] WKFindConfiguration configuration, Action<WKFindResult> completionHandler);
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[NullAllowed, Export ("mediaType")]
 		string MediaType { get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("pageZoom")]
 		nfloat PageZoom { get; set; }
 
@@ -6542,133 +6514,127 @@ namespace WebKit {
 		// Apple renamed those API since Xcode 12.5
 		[Internal]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("closeAllMediaPresentations")]
 		void _OldCloseAllMediaPresentations ();
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("closeAllMediaPresentationsWithCompletionHandler:")]
 		void CloseAllMediaPresentations ([NullAllowed] Action completionHandler);
 
 		[Internal]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Async]
 		[Export ("pauseAllMediaPlayback:")]
 		void _OldPauseAllMediaPlayback ([NullAllowed] Action completionHandler);
 
 		[Internal]
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("pauseAllMediaPlaybackWithCompletionHandler:")]
 		void _NewPauseAllMediaPlayback ([NullAllowed] Action completionHandler);
 
 		[Internal]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Async]
 		[Export ("suspendAllMediaPlayback:")]
 		void _OldSuspendAllMediaPlayback ([NullAllowed] Action completionHandler);
 
 		[Internal]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Async]
 		[Export ("resumeAllMediaPlayback:")]
 		void _OldResumeAllMediaPlayback ([NullAllowed] Action completionHandler);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("setAllMediaPlaybackSuspended:completionHandler:")]
 		void SetAllMediaPlaybackSuspended (bool suspended, [NullAllowed] Action completionHandler);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("requestMediaPlaybackStateWithCompletionHandler:")]
 		void RequestMediaPlaybackState (Action<WKMediaPlaybackState> completionHandler);
 
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Async]
 		[Export ("startDownloadUsingRequest:completionHandler:")]
 		void StartDownload (NSUrlRequest request, Action<WKDownload> completionHandler);
 
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Async]
 		[Export ("resumeDownloadFromResumeData:completionHandler:")]
 		void ResumeDownload (NSData resumeData, Action<WKDownload> completionHandler);
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("cameraCaptureState")]
 		WKMediaCaptureState CameraCaptureState { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[NullAllowed, Export ("interactionState", ArgumentSemantic.Copy)]
 		NSObject InteractionState { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("loadFileRequest:allowingReadAccessToURL:")]
 		WKNavigation LoadFileRequest (NSUrlRequest request, NSUrl readAccessURL);
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("loadSimulatedRequest:response:responseData:")]
 		WKNavigation LoadSimulatedRequest (NSUrlRequest request, NSUrlResponse response, NSData data);
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("loadSimulatedRequest:responseHTMLString:")]
 		WKNavigation LoadSimulatedRequest (NSUrlRequest request, string htmlString);
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("microphoneCaptureState")]
 		WKMediaCaptureState MicrophoneCaptureState { get; }
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("setCameraCaptureState:completionHandler:")]
 		void SetCameraCaptureState (WKMediaCaptureState state, [NullAllowed] Action completionHandler);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("setMicrophoneCaptureState:completionHandler:")]
 		void SetMicrophoneCaptureState (WKMediaCaptureState state, [NullAllowed] Action completionHandler);
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("themeColor")]
 		[NullAllowed]
 		UIColor ThemeColor { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[NullAllowed, Export ("underPageBackgroundColor", ArgumentSemantic.Copy)]
 		UIColor UnderPageBackgroundColor { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Export ("fullscreenState")]
 		WKFullscreenState FullscreenState { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Export ("minimumViewportInset")]
 		UIEdgeInsets MinimumViewportInset { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Export ("maximumViewportInset")]
 		UIEdgeInsets MaximumViewportInset { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Export ("setMinimumViewportInset:maximumViewportInset:")]
 		void SetViewportInsets (UIEdgeInsets minimumViewportInset, UIEdgeInsets maximumViewportInset);
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoMac, NoTV]
+		[iOS (16, 0), NoMac, NoTV]
 		[Export ("findInteractionEnabled")]
 		bool FindInteractionEnabled { [Bind ("isFindInteractionEnabled")] get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoMac, NoTV]
+		[iOS (16, 0), NoMac, NoTV]
 		[Export ("findInteraction")]
 		[NullAllowed]
 		UIFindInteraction FindInteraction { get; }
 
-		[MacCatalyst (16, 4), iOS (16, 4), NoTV]
+		[iOS (16, 4), NoTV]
 		[Export ("inspectable")]
 		bool Inspectable { [Bind ("isInspectable")] get; set; }
 
@@ -6730,7 +6696,6 @@ namespace WebKit {
 	/// <summary>Properties configuring a <see cref="WebKit.WKWebView" />.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebViewConfiguration_Ref/index.html">Apple documentation for <c>WKWebViewConfiguration</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKWebViewConfiguration : NSCopying, NSSecureCoding {
 
@@ -6749,40 +6714,33 @@ namespace WebKit {
 		[Export ("suppressesIncrementalRendering")]
 		bool SuppressesIncrementalRendering { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("websiteDataStore", ArgumentSemantic.Strong)]
 		WKWebsiteDataStore WebsiteDataStore { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("applicationNameForUserAgent")]
 		[NullAllowed]
 		string ApplicationNameForUserAgent { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("allowsAirPlayForMediaPlayback")]
 		bool AllowsAirPlayForMediaPlayback { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("allowsInlineMediaPlayback")]
 		bool AllowsInlineMediaPlayback { get; set; }
 
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 9, 0, message: "Use 'RequiresUserActionForMediaPlayback' or 'MediaTypesRequiringUserActionForPlayback' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'RequiresUserActionForMediaPlayback' or 'MediaTypesRequiringUserActionForPlayback' instead.")]
-		[MacCatalyst (13, 1)]
 		[Export ("mediaPlaybackRequiresUserAction")]
 		bool MediaPlaybackRequiresUserAction { get; set; }
 
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 9, 0, message: "Use 'AllowsAirPlayForMediaPlayback' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'AllowsAirPlayForMediaPlayback' instead.")]
-		[MacCatalyst (13, 1)]
 		[Export ("mediaPlaybackAllowsAirPlay")]
 		bool MediaPlaybackAllowsAirPlay { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.iOS, 26, 0, message: "No longer supported.")]
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, message: "No longer supported.")]
 		[Export ("selectionGranularity")]
@@ -6791,53 +6749,44 @@ namespace WebKit {
 		[NoMac]
 		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'MediaTypesRequiringUserActionForPlayback' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'MediaTypesRequiringUserActionForPlayback' instead.")]
-		[MacCatalyst (13, 1)]
 		[Export ("requiresUserActionForMediaPlayback")]
 		bool RequiresUserActionForMediaPlayback { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("allowsPictureInPictureMediaPlayback")]
 		bool AllowsPictureInPictureMediaPlayback { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("dataDetectorTypes", ArgumentSemantic.Assign)]
 		WKDataDetectorTypes DataDetectorTypes { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("mediaTypesRequiringUserActionForPlayback", ArgumentSemantic.Assign)]
 		WKAudiovisualMediaTypes MediaTypesRequiringUserActionForPlayback { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("ignoresViewportScaleLimits")]
 		bool IgnoresViewportScaleLimits { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("setURLSchemeHandler:forURLScheme:")]
 		void SetUrlSchemeHandler ([NullAllowed] IWKUrlSchemeHandler urlSchemeHandler, string urlScheme);
 
-		[MacCatalyst (13, 1)]
 		[Export ("urlSchemeHandlerForURLScheme:")]
 		[return: NullAllowed]
 		IWKUrlSchemeHandler GetUrlSchemeHandler (string urlScheme);
 
-		[MacCatalyst (13, 1)]
 		[Export ("defaultWebpagePreferences", ArgumentSemantic.Copy)]
 		[NullAllowed]
 		WKWebpagePreferences DefaultWebpagePreferences { get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("limitsNavigationsToAppBoundDomains")]
 		bool LimitsNavigationsToAppBoundDomains { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+		[iOS (15, 0), NoTV]
 		[Export ("upgradeKnownHostsToHTTPS")]
 		bool UpgradeKnownHostsToHttps { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("allowsInlinePredictions")]
 		bool AllowsInlinePredictions { get; set; }
 
@@ -6869,7 +6818,6 @@ namespace WebKit {
 	/// <summary>A pool of content processes.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKProcessPool_Ref/index.html">Apple documentation for <c>WKProcessPool</c></related>
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.iOS, 26, 0, message: "Use 'WKWebsiteDataStore' instead. Creating multiple instances of 'WKProcessPool' no longer works.")]
 	[Deprecated (PlatformName.MacOSX, 26, 0, message: "Use 'WKWebsiteDataStore' instead. Creating multiple instances of 'WKProcessPool' no longer works.")]
 	[Deprecated (PlatformName.MacCatalyst, 26, 0, message: "Use 'WKWebsiteDataStore' instead. Creating multiple instances of 'WKProcessPool' no longer works.")]
@@ -6882,7 +6830,6 @@ namespace WebKit {
 	/// <summary>WKWindowFeatures specifies optional attributes for the containing window when a new WKWebView is requested.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWindowFeatures_Ref/index.html">Apple documentation for <c>WKWindowFeatures</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKWindowFeatures {
 		// Filled in from open source headers
@@ -6930,7 +6877,6 @@ namespace WebKit {
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TBD' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TBD' instead.")]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface WKPreviewActionItem : UIPreviewActionItem {
 		/// <summary>Gets the unique identifier of the preview action type.</summary>
@@ -6945,7 +6891,6 @@ namespace WebKit {
 	[NoMac]
 	[Static]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TBD' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TBD' instead.")]
 	interface WKPreviewActionItemIdentifier {
 		/// <summary>Gets the string that identifies the action that opens the item.</summary>
@@ -6978,7 +6923,6 @@ namespace WebKit {
 	///     <related type="externalDocumentation" href="https://developer.apple.com/reference/WebKit/WKPreviewElementInfo">Apple documentation for <c>WKPreviewElementInfo</c></related>
 	[NoMac]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'WKContextMenuElementInfo' instead.")]
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'WKContextMenuElementInfo' instead.")]
 	[BaseType (typeof (NSObject))]
 	interface WKPreviewElementInfo : NSCopying {
@@ -6986,15 +6930,17 @@ namespace WebKit {
 		NSUrl LinkUrl { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the content modes of a web page.</summary>
 	[Native]
 	public enum WKContentMode : long {
+		/// <summary>The content mode that's recommended for the current device.</summary>
 		Recommended,
+		/// <summary>Content optimized for mobile devices.</summary>
 		Mobile,
+		/// <summary>Content optimized for desktop computers.</summary>
 		Desktop,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface WKWebpagePreferences {
 
@@ -7002,11 +6948,10 @@ namespace WebKit {
 		WKContentMode PreferredContentMode { get; set; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("allowsContentJavaScript")]
 		bool AllowsContentJavaScript { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoTV]
 		[Export ("lockdownModeEnabled")]
 		bool LockdownModeEnabled { [Bind ("isLockdownModeEnabled")] get; set; }
 
@@ -7036,7 +6981,6 @@ namespace WebKit {
 	}
 
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKContextMenuElementInfo {
@@ -7045,7 +6989,6 @@ namespace WebKit {
 	}
 
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKContentWorld {
@@ -7122,7 +7065,6 @@ namespace WebKit {
 	}
 
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface WKFindConfiguration : NSCopying {
 
@@ -7137,7 +7079,6 @@ namespace WebKit {
 	}
 
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKFindResult : NSCopying {
@@ -7147,14 +7088,13 @@ namespace WebKit {
 	}
 
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject), Name = "WKPDFConfiguration")]
 	interface WKPdfConfiguration : NSCopying {
 
 		[Export ("rect", ArgumentSemantic.Assign)]
 		CGRect Rect { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("allowTransparentBackground")]
 		bool AllowTransparentBackground { get; set; }
 	}
@@ -7162,7 +7102,6 @@ namespace WebKit {
 	interface IWKScriptMessageHandlerWithReply { }
 
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Protocol]
 	interface WKScriptMessageHandlerWithReply {
 
@@ -7171,22 +7110,41 @@ namespace WebKit {
 		void DidReceiveScriptMessage (WKUserContentController userContentController, WKScriptMessage message, Action<NSObject, NSString> replyHandler);
 	}
 
+	/// <summary>Enumerates how a download redirect is handled.</summary>
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[Native]
 	enum WKDownloadRedirectPolicy : long {
+		/// <summary>Cancel the download.</summary>
 		Cancel,
+		/// <summary>Follow the redirect.</summary>
 		Allow,
 	}
 
+	/// <summary>Enumerates the media playback states of a web view.</summary>
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
+#if XAMCORE_5_0
 	[Native]
+#else
+	[Native (ConvertToNative = "global::WebKit.WKMediaPlaybackStateExtensions.ToNative", ConvertToManaged = "global::WebKit.WKMediaPlaybackStateExtensions.ToManaged")]
+#endif
 	enum WKMediaPlaybackState : ulong {
-		None,
-		Paused,
-		Suspended,
-		Playing,
+		/// <summary>The web view has no media playback.</summary>
+		None = 0,
+#if XAMCORE_5_0
+		/// <summary>Media is paused.</summary>
+		Paused = 2,
+		/// <summary>Media is suspended.</summary>
+		Suspended = 3,
+		/// <summary>Media is playing.</summary>
+		Playing = 1,
+#else
+		/// <summary>Media is paused.</summary>
+		Paused = 1,
+		/// <summary>Media is suspended.</summary>
+		Suspended = 2,
+		/// <summary>Media is playing.</summary>
+		Playing = 3,
+#endif
 	}
 
 	interface IWKDownloadDelegate { }
@@ -7194,7 +7152,6 @@ namespace WebKit {
 	delegate void WKDownloadDelegateDecidePlaceholderPolicyCallback (WKDownloadPlaceholderPolicy policy, [NullAllowed] NSUrl url);
 
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface WKDownloadDelegate {
@@ -7229,7 +7186,6 @@ namespace WebKit {
 	}
 
 	[iOS (14, 5)]
-	[MacCatalyst (14, 5)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface WKDownload : NSProgressReporting {
@@ -7261,19 +7217,27 @@ namespace WebKit {
 
 	}
 
+	/// <summary>Enumerates whether a placeholder file is shown for a download.</summary>
 	[iOS (18, 2), MacCatalyst (18, 2), Mac (15, 2)]
 	[Native]
 	public enum WKDownloadPlaceholderPolicy : long {
+		/// <summary>Don't create a placeholder file.</summary>
 		Disable,
+		/// <summary>Create a placeholder file.</summary>
 		Enable,
 	}
 
+	/// <summary>Enumerates how HTTP navigations are upgraded to HTTPS.</summary>
 	[Mac (15, 2), iOS (18, 2), MacCatalyst (18, 2)]
 	[Native ("WKWebpagePreferencesUpgradeToHTTPSPolicy")]
 	public enum WKWebpagePreferencesUpgradeToHttpsPolicy : long {
+		/// <summary>Don't upgrade; load the URL as requested.</summary>
 		KeepAsRequested,
+		/// <summary>Upgrade to HTTPS, and fall back to HTTP automatically if the upgrade fails.</summary>
 		AutomaticFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and ask the user whether to fall back to HTTP if the upgrade fails.</summary>
 		UserMediatedFallbackToHttp,
+		/// <summary>Upgrade to HTTPS, and fail with an error if the upgrade fails.</summary>
 		ErrorOnFailure,
 	}
 
@@ -7289,18 +7253,28 @@ namespace WebKit {
 		Lockdown,
 	}
 
+	/// <summary>Enumerates the errors of a web extension.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionErrorDomain")]
 	public enum WKWebExtensionError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>A resource wasn't found.</summary>
 		ResourceNotFound,
+		/// <summary>A resource has an invalid code signature.</summary>
 		InvalidResourceCodeSignature,
+		/// <summary>The manifest is invalid.</summary>
 		InvalidManifest,
+		/// <summary>The manifest version isn't supported.</summary>
 		UnsupportedManifestVersion,
+		/// <summary>An entry in the manifest is invalid.</summary>
 		InvalidManifestEntry,
+		/// <summary>A declarative net request entry is invalid.</summary>
 		InvalidDeclarativeNetRequestEntry,
+		/// <summary>The background persistence setting is invalid.</summary>
 		InvalidBackgroundPersistence,
+		/// <summary>The extension archive is invalid.</summary>
 		InvalidArchive,
 	}
 
@@ -7500,19 +7474,30 @@ namespace WebKit {
 #endif
 	}
 
+	/// <summary>Enumerates the properties of a tab that can change.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	[Native]
 	public enum WKWebExtensionTabChangedProperties : ulong {
+		/// <summary>No properties.</summary>
 		None = 0,
+		/// <summary>The loading state.</summary>
 		Loading = 1uL << 1,
+		/// <summary>The muted state.</summary>
 		Muted = 1uL << 2,
+		/// <summary>The pinned state.</summary>
 		Pinned = 1uL << 3,
+		/// <summary>Whether the tab is playing audio.</summary>
 		PlayingAudio = 1uL << 4,
+		/// <summary>The reader mode state.</summary>
 		ReaderMode = 1uL << 5,
+		/// <summary>The size.</summary>
 		Size = 1uL << 6,
+		/// <summary>The title.</summary>
 		Title = 1uL << 7,
+		/// <summary>The URL.</summary>
 		Url = 1uL << 8,
+		/// <summary>The zoom factor.</summary>
 		ZoomFactor = 1uL << 9,
 	}
 
@@ -7647,27 +7632,42 @@ namespace WebKit {
 		bool ShouldBypassPermissions (WKWebExtensionContext context);
 	}
 
+	/// <summary>Enumerates the errors of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionContextErrorDomain")]
 	[Native]
 	public enum WKWebExtensionContextError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The extension context is already loaded.</summary>
 		AlreadyLoaded,
+		/// <summary>The extension context isn't loaded.</summary>
 		NotLoaded,
+		/// <summary>The base URL is already in use by another extension context.</summary>
 		BaseUrlAlreadyInUse,
+		/// <summary>The extension has no background content.</summary>
 		NoBackgroundContent,
+		/// <summary>The background content of the extension failed to load.</summary>
 		BackgroundContentFailedToLoad,
 	}
 
+	/// <summary>Enumerates the permission statuses of a web extension context.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionContextPermissionStatus : long {
+		/// <summary>The permission was explicitly denied.</summary>
 		DeniedExplicitly = -3,
+		/// <summary>The permission was implicitly denied.</summary>
 		DeniedImplicitly = -2,
+		/// <summary>The permission was implicitly requested.</summary>
 		RequestedImplicitly = -1,
+		/// <summary>The status is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The permission was explicitly requested.</summary>
 		RequestedExplicitly = 1,
+		/// <summary>The permission was implicitly granted.</summary>
 		GrantedImplicitly = 2,
+		/// <summary>The permission was explicitly granted.</summary>
 		GrantedExplicitly = 3,
 	}
 
@@ -8007,32 +8007,44 @@ namespace WebKit {
 		void Connect (WKWebExtensionController controller, WKWebExtensionMessagePort port, WKWebExtensionContext extensionContext, WKWebExtensionControllerDelegateConnectCallback completionHandler);
 	}
 
+	/// <summary>Enumerates the types of web extension data.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionDataType {
+		/// <summary>Data in local storage.</summary>
 		[Field ("WKWebExtensionDataTypeLocal")]
 		Local = 1,
 
+		/// <summary>Data in session storage.</summary>
 		[Field ("WKWebExtensionDataTypeSession")]
 		Session = 2,
 
+		/// <summary>Data in synchronized storage.</summary>
 		[Field ("WKWebExtensionDataTypeSynchronized")]
 		Synchronized = 4,
 	}
 
+	/// <summary>Enumerates the types of window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowType : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A popup window.</summary>
 		Popup,
 	}
 
+	/// <summary>Enumerates the states of a window.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	public enum WKWebExtensionWindowState : long {
+		/// <summary>A normal window.</summary>
 		Normal,
+		/// <summary>A minimized window.</summary>
 		Minimized,
+		/// <summary>A maximized window.</summary>
 		Maximized,
+		/// <summary>A fullscreen window.</summary>
 		Fullscreen,
 	}
 
@@ -8226,13 +8238,18 @@ namespace WebKit {
 		WKWebsiteDataStore DefaultWebsiteDataStore { get; set; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension data record.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionDataRecordErrorDomain")]
 	public enum WKWebExtensionDataRecordError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>Accessing local storage failed.</summary>
 		LocalStorageFailed,
+		/// <summary>Accessing session storage failed.</summary>
 		SessionStorageFailed,
+		/// <summary>Accessing synchronized storage failed.</summary>
 		SynchronizedStorageFailed,
 	}
 
@@ -8267,12 +8284,16 @@ namespace WebKit {
 		nuint GetSizeInBytes (WKWebExtensionDataType dataTypes);
 	}
 
+	/// <summary>Enumerates the errors of a web extension message port.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[ErrorDomain ("WKWebExtensionMessagePortErrorDomain")]
 	public enum WKWebExtensionMessagePortError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The port isn't connected.</summary>
 		NotConnected,
+		/// <summary>The message is invalid.</summary>
 		MessageInvalid,
 	}
 
@@ -8365,23 +8386,33 @@ namespace WebKit {
 		bool ShouldBePrivate { get; }
 	}
 
+	/// <summary>Enumerates the errors of a web extension match pattern.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[ErrorDomain ("WKWebExtensionMatchPatternErrorDomain")]
 	[Native]
 	public enum WKWebExtensionMatchPatternError : long {
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 1,
+		/// <summary>The scheme is invalid.</summary>
 		InvalidScheme,
+		/// <summary>The host is invalid.</summary>
 		InvalidHost,
+		/// <summary>The path is invalid.</summary>
 		InvalidPath,
 	}
 
+	/// <summary>Enumerates the options for matching web extension match patterns.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Native]
 	[Flags]
 	public enum WKWebExtensionMatchPatternOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
+		/// <summary>Ignore the scheme when matching.</summary>
 		IgnoreSchemes = 1uL << 0,
+		/// <summary>Ignore the path when matching.</summary>
 		IgnorePaths = 1uL << 1,
+		/// <summary>Match in both directions, so either pattern can match the other.</summary>
 		MatchBidirectionally = 1uL << 2,
 	}
 
@@ -8464,62 +8495,81 @@ namespace WebKit {
 		bool MatchesPattern ([NullAllowed] WKWebExtensionMatchPattern pattern, WKWebExtensionMatchPatternOptions options);
 	}
 
+	/// <summary>Enumerates the permissions a web extension can request.</summary>
 	[Mac (15, 4), iOS (18, 4), MacCatalyst (18, 4), NoTV]
 	[Flags]
 	enum WKWebExtensionPermission {
+		/// <summary>Access to the active tab when the user invokes the extension.</summary>
 		[Field ("WKWebExtensionPermissionActiveTab")]
 		ActiveTab = 1 << 0,
 
+		/// <summary>Schedule alarms.</summary>
 		[Field ("WKWebExtensionPermissionAlarms")]
 		Alarms = 1 << 1,
 
+		/// <summary>Write to the clipboard.</summary>
 		[Field ("WKWebExtensionPermissionClipboardWrite")]
 		ClipboardWrite = 1 << 2,
 
+		/// <summary>Add items to context menus.</summary>
 		[Field ("WKWebExtensionPermissionContextMenus")]
 		ContextMenus = 1 << 3,
 
+		/// <summary>Access cookies.</summary>
 		[Field ("WKWebExtensionPermissionCookies")]
 		Cookies = 1 << 4,
 
+		/// <summary>Block or modify network requests using declarative rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequest")]
 		DeclarativeNetRequest = 1 << 5,
 
+		/// <summary>Get feedback about declarative net request rules.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestFeedback")]
 		DeclarativeNetRequestFeedback = 1 << 6,
 
+		/// <summary>Modify network requests using declarative rules, for hosts the extension has access to.</summary>
 		[Field ("WKWebExtensionPermissionDeclarativeNetRequestWithHostAccess")]
 		DeclarativeNetRequestWithHostAccess = 1 << 7,
 
+		/// <summary>Add items to menus.</summary>
 		[Field ("WKWebExtensionPermissionMenus")]
 		Menus = 1 << 8,
 
+		/// <summary>Exchange messages with native apps.</summary>
 		[Field ("WKWebExtensionPermissionNativeMessaging")]
 		NativeMessaging = 1 << 9,
 
+		/// <summary>Inject scripts and styles into web pages.</summary>
 		[Field ("WKWebExtensionPermissionScripting")]
 		Scripting = 1 << 10,
 
+		/// <summary>Use extension storage.</summary>
 		[Field ("WKWebExtensionPermissionStorage")]
 		Storage = 1 << 11,
 
+		/// <summary>Access tab properties, such as URL and title.</summary>
 		[Field ("WKWebExtensionPermissionTabs")]
 		Tabs = 1 << 12,
 
+		/// <summary>Use an unlimited amount of storage.</summary>
 		[Field ("WKWebExtensionPermissionUnlimitedStorage")]
 		UnlimitedStorage = 1 << 13,
 
+		/// <summary>Get information about navigation events.</summary>
 		[Field ("WKWebExtensionPermissionWebNavigation")]
 		WebNavigation = 1 << 14,
 
+		/// <summary>Observe network requests.</summary>
 		[Field ("WKWebExtensionPermissionWebRequest")]
 		WebRequest = 1 << 15,
 	}
 
+	/// <summary>Enumerates the types of data stored by a web view.</summary>
 	[Flags]
 	[Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
 	[Native]
 	public enum WKWebViewDataType : ulong {
+		/// <summary>Data in session storage.</summary>
 		SessionStorage = 1uL << 0,
 	}
 }

@@ -16,6 +16,7 @@ namespace Xamarin.MacDev.Tasks {
 	/// as CollectPostILTrimInformation's surviving symbols file.
 	/// See docs/code/native-symbols.md and docs/code/class-handles.md for an overview of native symbol handling.
 	/// </summary>
+	[MSBuildMultiThreadableTask]
 	public class ComputeNativeAOTSurvivingNativeSymbols : XamarinTask {
 		/// <summary>
 		/// The file listing all unresolved native symbols from the NativeAOT static library.
@@ -37,9 +38,10 @@ namespace Xamarin.MacDev.Tasks {
 
 		public override bool Execute ()
 		{
-			var unresolvedSymbols = File.Exists (UnresolvedSymbolsFile) ? File.ReadAllLines (UnresolvedSymbolsFile) : [];
-			CollectPostILTrimInformation.WriteSymbolsToFile (this, SurvivingNativeSymbolsFile, CollectPostILTrimInformation.FilterToSurvivingNativeSymbols (unresolvedSymbols));
-			CollectPostILTrimInformation.WriteSymbolsToFile (this, SurvivingClassesFile, CollectPostILTrimInformation.FilterToClassSymbols (unresolvedSymbols));
+			var unresolvedSymbolsFile = GetFullPath (UnresolvedSymbolsFile);
+			var unresolvedSymbols = File.Exists (unresolvedSymbolsFile) ? File.ReadAllLines (unresolvedSymbolsFile) : [];
+			CollectPostILTrimInformation.WriteSymbolsToFile (this, GetFullPath (SurvivingNativeSymbolsFile), CollectPostILTrimInformation.FilterToSurvivingNativeSymbols (unresolvedSymbols));
+			CollectPostILTrimInformation.WriteSymbolsToFile (this, GetFullPath (SurvivingClassesFile), CollectPostILTrimInformation.FilterToClassSymbols (unresolvedSymbols));
 			return !Log.HasLoggedErrors;
 		}
 	}

@@ -30,6 +30,7 @@
 #if MONOMAC
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Darwin {
 
@@ -66,6 +67,7 @@ namespace Darwin {
 #else
 			/// <summary>Opens the client without any options. Use <see cref="LogToStderr" /> to also write to standard error.</summary>
 			[Obsolete ("Use 'LogToStderr' instead.")]
+			[EditorBrowsable (EditorBrowsableState.Never)]
 			Stderr = None,
 			/// <summary>A legacy option that no longer has any effect.</summary>
 			NoDelay = 1,

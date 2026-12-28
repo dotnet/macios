@@ -859,17 +859,16 @@ namespace Foundation {
 		Replacement,
 	}
 
-	/// <summary>An enumeration of values indicating the operation being performed on a mutable key-value store.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how a set-valued property changes, for key-value observing.</summary>
 	[Native]
 	public enum NSKeyValueSetMutationKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Objects from another set are added to the set.</summary>
 		UnionSet = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Objects in another set are removed from the set.</summary>
 		MinusSet,
-		/// <summary>To be added.</summary>
+		/// <summary>Objects that are not in another set are removed from the set.</summary>
 		IntersectSet,
-		/// <summary>To be added.</summary>
+		/// <summary>The set is replaced with another set.</summary>
 		SetSet,
 	}
 

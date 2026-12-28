@@ -291,18 +291,17 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify different date-format styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDateFormatterStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not include the date or time component.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>A short style, typically numeric only, such as "11/23/37" or "3:30 PM" in US English.</summary>
 		Short,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium style, typically with abbreviated text, such as "Nov 23, 1937" or "3:30:32 PM" in US English.</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>A long style, typically with full text, such as "November 23, 1937" or "3:30:32 PM PST" in US English.</summary>
 		Long,
-		/// <summary>To be added.</summary>
+		/// <summary>A full style with all details, such as "Tuesday, April 12, 1952 AD" or "3:30:42 PM Pacific Standard Time" in US English.</summary>
 		Full,
 	}
 

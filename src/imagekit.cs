@@ -57,7 +57,7 @@ namespace ImageKit {
 		[Field ("IKToolModeRotate")]
 		Rotate,
 
-		/// <summary>Lets the user select a region of the image.</summary>
+		/// <summary>Lets the user select a rectangular region of the image.</summary>
 		[Field ("IKToolModeSelect")]
 		Select,
 
@@ -69,7 +69,7 @@ namespace ImageKit {
 		[Field ("IKToolModeSelectLasso")]
 		SelectLasso,
 
-		/// <summary>Lets the user select a rectangular region of the image.</summary>
+		/// <summary>Uses the same rectangular selection tool as <see cref="Select" />.</summary>
 		[Field ("IKToolModeSelectRect")]
 		SelectRect,
 	}

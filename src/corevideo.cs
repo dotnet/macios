@@ -548,37 +548,39 @@ namespace CoreVideo {
 		Linear,
 	}
 
+	/// <summary>Enumerates the color primaries that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferColorPrimaries)" /> and <see cref="CoreVideo.CVImageBuffer.GetColorPrimariesOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
 	enum CVImageBufferColorPrimaries {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The color primaries are unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The DCI-P3 color primaries, with the DCI white point.</summary>
 		[Field ("kCVImageBufferColorPrimaries_DCI_P3")]
 		DciP3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_ITU_R_2020")]
 		ItuR2020,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P3 color primaries, with the D65 white point.</summary>
 		[Field ("kCVImageBufferColorPrimaries_P3_D65")]
 		P3D65,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The EBU Tech. 3213 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_EBU_3213")]
 		Ebu3213,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE C color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_SMPTE_C")]
 		SmpteC,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P22 phosphor color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_P22")]
 		P22,
 	}

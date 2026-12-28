@@ -47766,7 +47766,6 @@ T:CoreText.CTFontManager.CTFontManagerRequestFontsHandler
 T:CoreText.CTFontManager.CTFontRegistrationHandler
 T:CoreText.CTFontManagerErrorKeys
 T:CoreVideo.CVFillExtendedPixelsCallBackDataStruct
-T:CoreVideo.CVImageBufferColorPrimaries
 T:CoreVideo.CVImageBufferDisplayMaskRectangle
 T:CoreVideo.CVImageBufferDisplayMaskRectangleKeys
 T:CoreVideo.CVImageBufferYCbCrMatrix

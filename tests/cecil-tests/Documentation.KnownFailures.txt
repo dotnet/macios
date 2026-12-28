@@ -287,8 +287,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:Intents.INPersonRelationship.Daughter
-F:Intents.INPersonRelationship.Son
 F:LocalAuthentication.LABiometryType.OpticId
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize

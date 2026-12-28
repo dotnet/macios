@@ -3219,10 +3219,12 @@ namespace Intents {
 		[Field ("INPersonRelationshipManager")]
 		Manager,
 
+		/// <summary>Identifies the person referred to as a son.</summary>
 		[NoTV]
 		[Field ("INPersonRelationshipSon")]
 		Son,
 
+		/// <summary>Identifies the person referred to as a daughter.</summary>
 		[NoTV]
 		[Field ("INPersonRelationshipDaughter")]
 		Daughter,

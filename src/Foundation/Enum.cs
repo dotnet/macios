@@ -2041,7 +2041,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates values that control the way that names are displayed.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPersonNameComponentsFormatterStyle : long {
 		/// <summary>Display a medium-length representation of the name. Equivalent to <c>Medium</c>.</summary>

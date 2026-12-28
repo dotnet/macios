@@ -2959,6 +2959,7 @@ namespace Intents {
 	/// <summary>Enumerates Intents / SiriKit intent types.</summary>
 	[NoTV]
 	public enum INIntentIdentifier {
+		/// <summary>No native intent identifier is associated with the value.</summary>
 		[Field (null)]
 		None = -1,
 
@@ -3091,14 +3092,17 @@ namespace Intents {
 		[Field ("INGetRideStatusIntentIdentifier")]
 		GetRideStatus,
 
+		/// <summary>Identifies the intent to start a call.</summary>
 		[NoMac, iOS (14, 0)]
 		[Field ("INStartCallIntentIdentifier")]
 		StartCall,
 
+		/// <summary>Identifies the intent to answer an incoming call.</summary>
 		[NoTV, iOS (16, 2)]
 		[Field ("INAnswerCallIntentIdentifier")]
 		AnswerCall,
 
+		/// <summary>Identifies the intent to end a call.</summary>
 		[NoTV, iOS (16, 2)]
 		[Field ("INHangUpCallIntentIdentifier")]
 		HangUpCall,

@@ -46411,7 +46411,6 @@ T:AppKit.NSSegmentedControl
 T:AppKit.NSSharingCollaborationModeRestriction
 T:AppKit.NSSharingService
 T:AppKit.NSSharingServiceAnchoringViewForSharingService
-T:AppKit.NSSharingServiceName
 T:AppKit.NSSharingServicePicker
 T:AppKit.NSSharingServicePickerDelegateCollaborationModeRestrictions
 T:AppKit.NSSharingServicePickerDelegateForSharingService

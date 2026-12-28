@@ -28104,97 +28104,98 @@ namespace AppKit {
 		NSUrl [] AttachmentFileUrls { get; }
 	}
 
+	/// <summary>Enumerates the names of built-in sharing services.</summary>
 	[NoMacCatalyst]
 	enum NSSharingServiceName {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Facebook. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnFacebook")]
 		PostOnFacebook,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Twitter. This service is no longer included with the system.</summary>
 		[Field ("NSSharingServiceNamePostOnTwitter")]
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		PostOnTwitter,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Sina Weibo. This service is no longer included with the system.</summary>
 		[Field ("NSSharingServiceNamePostOnSinaWeibo")]
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		PostOnSinaWeibo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that composes a new email message with the shared items.</summary>
 		[Field ("NSSharingServiceNameComposeEmail")]
 		ComposeEmail,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that composes a new message in Messages with the shared items.</summary>
 		[Field ("NSSharingServiceNameComposeMessage")]
 		ComposeMessage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that sends the shared items with AirDrop.</summary>
 		[Field ("NSSharingServiceNameSendViaAirDrop")]
 		SendViaAirDrop,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to Safari's Reading List.</summary>
 		[Field ("NSSharingServiceNameAddToSafariReadingList")]
 		AddToSafariReadingList,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to iPhoto.</summary>
 		[Field ("NSSharingServiceNameAddToIPhoto")]
 		AddToIPhoto,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to Aperture.</summary>
 		[Field ("NSSharingServiceNameAddToAperture")]
 		AddToAperture,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a Twitter profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsTwitterProfileImage")]
 		UseAsTwitterProfileImage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as the desktop picture.</summary>
 		[Field ("NSSharingServiceNameUseAsDesktopPicture")]
 		UseAsDesktopPicture,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared image on Flickr. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostImageOnFlickr")]
 		PostImageOnFlickr,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Vimeo. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnVimeo")]
 		PostVideoOnVimeo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Youku. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnYouku")]
 		PostVideoOnYouku,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Tudou. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnTudou")]
 		PostVideoOnTudou,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that starts a persistent CloudKit sharing session with other participants, instead of sending a copy of the shared items.</summary>
 		[Field ("NSSharingServiceNameCloudSharing")]
 		CloudSharing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Tencent Weibo. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnTencentWeibo")]
 		PostOnTencentWeibo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on LinkedIn. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnLinkedIn")]
 		PostOnLinkedIn,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a Facebook profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsFacebookProfileImage")]
 		UseAsFacebookProfileImage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a LinkedIn profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsLinkedInProfileImage")]
 		UseAsLinkedInProfileImage,

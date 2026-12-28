@@ -93,30 +93,29 @@ namespace Darwin {
 		Error = 0x4000,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Selects the condition that a kernel queue event monitors.</summary>
 	public enum EventFilter : short {
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a descriptor is ready for reading.</summary>
 		Read = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a descriptor is ready for writing.</summary>
 		Write = -2,
-		/// <summary>To be added.</summary>
+		/// <summary>Report completion of an asynchronous I/O request registered through the request itself.</summary>
 		Aio = -3,
-		/// <summary>To be added.</summary>
+		/// <summary>Report changes to the file or directory associated with a descriptor.</summary>
 		Vnode = -4,
-		/// <summary>To be added.</summary>
+		/// <summary>Report events for a process identified by its process ID.</summary>
 		Proc = -5,
-		/// <summary>To be added.</summary>
+		/// <summary>Report delivery of a specified signal to the calling process.</summary>
 		Signal = -6,
-		/// <summary>To be added.</summary>
+		/// <summary>Report expiration of a timer.</summary>
 		Timer = -7,
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a Mach port or port set has a message waiting.</summary>
 		MachPort = -8,
-		/// <summary>To be added.</summary>
+		/// <summary>Report filesystem events, rather than changes to a particular file or directory.</summary>
 		FS = -9,
-		/// <summary>To be added.</summary>
+		/// <summary>Report an event explicitly triggered by the application.</summary>
 		User = -10,
-		/// <summary>To be added.</summary>
+		/// <summary>A legacy binding value for virtual memory events. Its numeric value does not match the current SDK's <c>EVFILT_VM</c> constant.</summary>
 		VM = -11,
 	}
 

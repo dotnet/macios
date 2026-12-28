@@ -754,20 +754,19 @@ namespace CoreText {
 	[ObsoletedOSPlatform ("tvos")]
 	[ObsoletedOSPlatform ("maccatalyst")]
 	public class CTFontFeatureLetterCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLetterCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects letter-case glyphs without changing the underlying text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Keeps each letter in its original case.</summary>
 			UpperAndLowerCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays letters as capitals regardless of their original case.</summary>
 			AllCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays letters in lowercase regardless of their original case.</summary>
 			AllLowerCase = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters as small capitals.</summary>
 			SmallCaps = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the first letter of each word as a capital and the rest in lowercase.</summary>
 			InitialCaps = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the first letter of each word as a capital and the rest as small capitals.</summary>
 			InitialCapsAndSmallCaps = 5,
 		}
 

@@ -1404,7 +1404,7 @@ namespace Foundation {
 	[Flags]
 	[Native]
 	public enum NSFileWrapperReadingOptions : ulong {
-		/// <summary>Reads the contents of all files immediately, including the files in child directories, so later access to the contents does not fail.</summary>
+		/// <summary>Reads the contents of files immediately, including the files in child directories. Some file packages may still be read lazily.</summary>
 		Immediate = 1 << 0,
 		/// <summary>Reads file contents without memory-mapping the files.</summary>
 		WithoutMapping = 1 << 1,

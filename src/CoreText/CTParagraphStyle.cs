@@ -57,22 +57,21 @@ namespace CoreText {
 	}
 
 	// defined as uint8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
-	/// <summary>An enumeration whose values specify line-breaking options.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTParagraphStyle.LineBreakMode" />
-	///     <altmember cref="CoreText.CTParagraphStyleSettings.LineBreakMode" />
+	/// <summary>Specifies how to handle text that extends past the available line width.</summary>
+	/// <altmember cref="CoreText.CTParagraphStyle.LineBreakMode" />
+	/// <altmember cref="CoreText.CTParagraphStyleSettings.LineBreakMode" />
 	public enum CTLineBreakMode : byte {
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps at word boundaries when possible.</summary>
 		WordWrapping = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps at character boundaries without requiring a word break.</summary>
 		CharWrapping = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Clips text that extends past the line width without adding an ellipsis.</summary>
 		Clipping = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the beginning of the line and places an ellipsis before the remaining text.</summary>
 		TruncatingHead = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the end of the line and places an ellipsis after the remaining text.</summary>
 		TruncatingTail = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the middle of the line and places an ellipsis between the remaining ends.</summary>
 		TruncatingMiddle = 5,
 	}
 

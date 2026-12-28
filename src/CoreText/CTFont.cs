@@ -1640,12 +1640,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureKanaSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects full-width or proportional forms for Japanese kana.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms that occupy a full ideographic character cell.</summary>
 			FullWidthKana = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms whose advance widths vary by glyph.</summary>
 			ProportionalKana = 1,
 		}
 

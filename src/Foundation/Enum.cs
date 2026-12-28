@@ -1806,21 +1806,20 @@ namespace Foundation {
 		Pad = (1 << 16),
 	}
 
-	/// <summary>Enumerates the position of the data being formatted. Used with <see cref="Foundation.NSByteCountFormatter" /> and <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the capitalization context for a formatted string.</summary>
 	[Native]
 	public enum NSFormattingContext : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The capitalization context is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Determines the capitalization context from the position of the formatted string, for example when it is inserted into another string.</summary>
 		Dynamic = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for stand-alone use, such as an isolated name on a calendar page.</summary>
 		Standalone = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for a list or menu item.</summary>
 		ListItem = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for the beginning of a sentence.</summary>
 		BeginningOfSentence = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for the middle of a sentence.</summary>
 		MiddleOfSentence = 5,
 	}
 

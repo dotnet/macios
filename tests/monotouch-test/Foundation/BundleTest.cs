@@ -130,7 +130,7 @@ namespace MonoTouchFixtures.Foundation {
 			var path = Path.Combine (Path.GetTempPath (), $"{Guid.NewGuid ()}.bundle");
 			Directory.CreateDirectory (path);
 			try {
-				var bundle = NSBundle.FromPath (path);
+				using var bundle = NSBundle.FromPath (path);
 				Assert.That (bundle, Is.Not.Null, "Bundle");
 				Assert.That (bundle?.ExecutableArchitectures, Is.Null, "No executable");
 			} finally {

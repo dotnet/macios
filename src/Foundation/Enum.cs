@@ -912,36 +912,35 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify comparison types for use with <see cref="Foundation.NSComparisonPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPredicateOperatorType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is less than the right value.</summary>
 		LessThan,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is less than or equal to the right value.</summary>
 		LessThanOrEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is greater than the right value.</summary>
 		GreaterThan,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is greater than or equal to the right value.</summary>
 		GreaterThanOrEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is equal to the right value.</summary>
 		EqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is not equal to the right value.</summary>
 		NotEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string matches the ICU regular expression on the right.</summary>
 		Matches,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string matches the right string, where <c>?</c> matches one character and <c>*</c> matches zero or more characters.</summary>
 		Like,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string begins with the right string.</summary>
 		BeginsWith,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string ends with the right string.</summary>
 		EndsWith,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is in the right collection, or whether the left string is a substring of the right string.</summary>
 		In,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares the values with a custom Objective-C selector.</summary>
 		CustomSelector,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left collection contains the right value, or whether the left string contains the right string.</summary>
 		Contains = 99,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is between the two values in the right collection, inclusive.</summary>
 		Between,
 	}
 

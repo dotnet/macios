@@ -244,16 +244,15 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration whose values specify options in calls to <see cref="Foundation.NSMachPort.FromMachPort(System.UInt32,Foundation.NSMachPortRights)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[NativeName ("NSMachPortOptions")]
 	[Native]
 	[Flags]
 	public enum NSMachPortRights : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not deallocate any Mach port rights when the port is invalidated.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Deallocates the send right when the port is invalidated.</summary>
 		SendRight = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Deallocates the receive right when the port is invalidated.</summary>
 		ReceiveRight = (1 << 1),
 	}
 

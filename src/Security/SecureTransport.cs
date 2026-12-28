@@ -392,17 +392,17 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionState {
-		/// <summary>To be added.</summary>
+		/// <summary>The session state could not be retrieved.</summary>
 		Invalid = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>No I/O has been performed yet.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake is in progress.</summary>
 		Handshake,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake is complete, and the connection is ready for normal I/O.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection was closed normally.</summary>
 		Closed,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection was aborted.</summary>
 		Aborted,
 	}
 

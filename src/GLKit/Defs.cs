@@ -68,14 +68,13 @@ namespace GLKit {
 	}
 
 	// GLenum (32 bits on 64 bit hardware) -> GLKEffectPropertyTexture.h
-	/// <summary>An enumeration whose values specify different kinds of texture.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Texture targets supported by GLKit effects.</summary>
 	public enum GLKTextureTarget {
-		/// <summary>To be added.</summary>
+		/// <summary>A two-dimensional texture.</summary>
 		Texture2D = 0x0DE1,    // GL_TEXTURE_2D
-		/// <summary>To be added.</summary>
+		/// <summary>A cube map texture with six faces.</summary>
 		CubeMap = 0x8513, // GL_TEXTURE_CUBE_MAP
-		/// <summary>To be added.</summary>
+		/// <summary>The number of supported texture targets. This is not a texture target.</summary>
 		TargetCt = 2,
 	}
 

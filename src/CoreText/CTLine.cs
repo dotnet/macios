@@ -88,7 +88,7 @@ namespace CoreText {
 		///
 		/// 	</summary>
 		UseOpticalBounds = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes extra space for common glyph sequences across languages to help avoid clipping. Has no effect with <see cref="UseGlyphPathBounds" />.</summary>
 		IncludeLanguageExtents = 1 << 5, // iOS8 and Mac 10.11
 	}
 

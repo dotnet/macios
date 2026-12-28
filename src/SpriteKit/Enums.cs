@@ -170,23 +170,23 @@ namespace SpriteKit {
 	/// <summary>Enumeration of valid types for <see cref="SpriteKit.SKAttribute" /> values.</summary>
 	[Native]
 	public enum SKAttributeType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No type.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A single 32-bit floating-point value.</summary>
 		Float = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of two 32-bit floating-point values.</summary>
 		VectorFloat2 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of three 32-bit floating-point values.</summary>
 		VectorFloat3 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of four 32-bit floating-point values.</summary>
 		VectorFloat4 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A single 16-bit (half-precision) floating-point value.</summary>
 		HalfFloat = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of two 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat2 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of three 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat3 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of four 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat4 = 8,
 	}
 

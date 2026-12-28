@@ -49,24 +49,28 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Options for opening an Apple System Log client.</summary>
 		[Flags]
 		public enum Option {
 #if XAMCORE_5_0
-			/// <summary>To be added.</summary>
+			/// <summary>Opens the client without any options.</summary>
+			None = 0x0,
+			/// <summary>Also writes log messages to standard error.</summary>
 			Stderr = 0x1,
-			/// <summary>To be added.</summary>
+			/// <summary>A legacy option that no longer has any effect.</summary>
 			NoDelay = 0x2,
-			/// <summary>To be added.</summary>
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
 			NoRemote = 0x4,
 #else
+			/// <summary>Opens the client without any options.</summary>
+			None = int.MaxValue,
 			// Keep the original values because compiled callers embed them.
-			/// <summary>To be added.</summary>
+			/// <summary>Also writes log messages to standard error.</summary>
+			/// <remarks>This option has the value zero for compatibility and cannot be combined with other options.</remarks>
 			Stderr = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>A legacy option that no longer has any effect.</summary>
 			NoDelay = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
 			NoRemote = 2,
 #endif
 		}
@@ -83,7 +87,7 @@ namespace Darwin {
 		extern static void asl_close (IntPtr handle);
 
 		[DllImport (Constants.SystemLibrary)]
-		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, Option /* uint32_t */ options);
+		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, uint options);
 
 		static IntPtr asl_open (string ident, string facility, Option options)
 		{
@@ -93,7 +97,19 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (facility));
 			using var identStr = new TransientString (ident);
 			using var facilityStr = new TransientString (facility);
-			return asl_open (identStr, facilityStr, options);
+#if XAMCORE_5_0
+			var nativeOptions = (uint) options;
+#else
+			var nativeOptions = options switch {
+				Option.None => 0x0u,
+				Option.Stderr => 0x1u,
+				Option.NoDelay => 0x2u,
+				Option.NoRemote => 0x4u,
+				(Option.NoDelay | Option.NoRemote) => 0x6u,
+				_ => unchecked ((uint) options),
+			};
+#endif
+			return asl_open (identStr, facilityStr, nativeOptions);
 		}
 
 		SystemLog ()
@@ -107,12 +123,12 @@ namespace Darwin {
 		{
 		}
 
-		/// <param name="ident">To be added.</param>
-		///         <param name="facility">To be added.</param>
-		///         <param name="options">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
-		public SystemLog (string ident, string facility, Option options = 0)
+		/// <summary>Opens an Apple System Log client.</summary>
+		/// <param name="ident">The sender name.</param>
+		/// <param name="facility">The log facility name.</param>
+		/// <param name="options">The client options. The default is <see cref="Option.None" />.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="ident" /> or <paramref name="facility" /> is <see langword="null" />.</exception>
+		public SystemLog (string ident, string facility, Option options = Option.None)
 			: base (asl_open (ident, facility, options), true)
 		{
 		}

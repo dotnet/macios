@@ -514,15 +514,15 @@
 		<value>La '{0}' du sélecteur sur '{1}' contient des caractères non valides.</value>
 	</data>
   <data name="BI1130" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.</value>
+		<value>L’attribut [NSFastEnumeration] sur '{0}' spécifie un type d’élément non valide '{1}'. Utilisez un type d’objet natif, un type de protocole ou le nom d’un paramètre de type générique.</value>
 	</data>
   <data name="BI1131" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
+		<value>L’attribut [NSFastEnumeration] sur '{0}' ne peut pas être utilisé sur une liaison statique ou une catégorie.</value>
 	</data>
   <data name="BI1135" xml:space="preserve">
 		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
 	</data>
   <data name="BI1136" xml:space="preserve">
-		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+		<value>La liaison nullable « {0} » utilise le type [BindAs] non nullable « {1} ». Utilisez un type nullable dans [BindAs] pour préserver les valeurs null.</value>
 	</data>
 </root>

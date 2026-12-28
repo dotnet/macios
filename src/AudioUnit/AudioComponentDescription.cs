@@ -44,7 +44,7 @@ namespace AudioUnit {
 		MusicDevice = 0x61756d75, // 'aumu'
 		/// <summary>An effect audio unit that also processes MIDI control messages.</summary>
 		MusicEffect = 0x61756d66, // 'aumf'
-		/// <summary>A format converter audio unit. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeConverter" />, except <see cref="AudioTypeConverter.MultiSplitter" />, which is a mixer.</summary>
+		/// <summary>A format converter audio unit. See <see cref="AudioTypeConverter" /> for its subtypes. MultiSplitter is a <see cref="AudioTypeMixer.MultiSplitter">mixer</see>.</summary>
 		FormatConverter = 0x61756663, // 'aufc'
 		/// <summary>An effect audio unit, such as a delay or a reverb. Some of Apple's subtypes for this type are listed in <see cref="AudioTypeEffect" />.</summary>
 		Effect = 0x61756678, // 'aufx'
@@ -163,8 +163,12 @@ namespace AudioUnit {
 		AUiPodTimeOther = 0x6970746f, // 'ipto
 		/// <summary>Indicates an audio unit that handles round trip AAC data.</summary>
 		RoundTripAAC = 0x72616163, // 'raac'
-		/// <summary>Indicates an audio unit that sends its input to any number of output buses. This is more lightweight than <see cref="Splitter" />, even for two output buses. Note that this is a mixer audio unit, not a format converter.</summary>
-		MultiSplitter = 0x6d73706c, // 'mspl'
+#if !XAMCORE_5_0
+		/// <summary>A legacy alias for <see cref="AudioTypeMixer.MultiSplitter" />.</summary>
+		[Obsolete ("Use 'AudioTypeMixer.MultiSplitter' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		MultiSplitter = (int) AudioTypeMixer.MultiSplitter,
+#endif
 #if MONOMAC
 		/// <summary>An audio unit that provides high-quality time stretching and pitch shifting.</summary>
 		TimePitch = 0x746d7074, // 'tmpt'
@@ -269,6 +273,8 @@ namespace AudioUnit {
 		Matrix = 0x6d786d78, // 'mxmx'
 		/// <summary>A mixer that pans mono inputs in 3D space, and passes stereo inputs directly through to the output. It has a single output bus with 2, 4, 5, 6, 7 or 8 channels, and a built-in reverb.</summary>
 		Spacial = 0x3364656d, // Same as Embedded3D
+		/// <summary>Indicates a mixer that sends its input to any number of output buses.</summary>
+		MultiSplitter = 0x6d73706c, // 'mspl'
 #if MONOMAC
 		/// <summary>A mixer with mono or stereo inputs and a single stereo output.</summary>
 		Stereo = 0x736d7872, // 'smxr'
@@ -412,12 +418,17 @@ namespace AudioUnit {
 			return new AudioComponentDescription (AudioComponentType.MusicDevice, (int) musicDevice);
 		}
 
-		/// <param name="converter">To be added.</param>
-		///         <summary>Creates an audio converter component description.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a component description for the specified converter subtype.</summary>
+		/// <param name="converter">The subtype of the audio component.</param>
+		/// <returns>A format converter description, or a mixer description for the legacy MultiSplitter converter subtype.</returns>
+		/// <remarks>Use <see cref="CreateMixer" /> with <see cref="AudioTypeMixer.MultiSplitter" /> to create a MultiSplitter description.</remarks>
 		public static AudioComponentDescription CreateConverter (AudioTypeConverter converter)
 		{
+#if !XAMCORE_5_0
+			if (converter == (AudioTypeConverter) AudioTypeMixer.MultiSplitter)
+				return CreateMixer (AudioTypeMixer.MultiSplitter);
+#endif
+
 			return new AudioComponentDescription (AudioComponentType.FormatConverter, (int) converter);
 		}
 

@@ -141,13 +141,15 @@ namespace ARKit {
 	[Flags]
 	[Native]
 	public enum ARSessionRunOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are set. If the new configuration has the same type as the current one, tracking resumes from the last known position and existing anchors are kept. Otherwise tracking is reset and existing anchors are removed.</summary>
 		None = 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should reset its world-tracking.</summary>
 		ResetTracking = 1 << 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should remove any existing <see cref="ARKit.ARAnchor" /> objects.</summary>
 		RemoveExistingAnchors = 1 << 1,
+		/// <summary>The <see cref="ARKit.ARSession" /> should stop any active tracked raycasts.</summary>
 		StopTrackedRaycasts = 1 << 2,
+		/// <summary>The <see cref="ARKit.ARSession" /> should reset its scene reconstruction.</summary>
 		[iOS (13, 4)]
 		ResetSceneReconstruction = (1 << 3),
 	}

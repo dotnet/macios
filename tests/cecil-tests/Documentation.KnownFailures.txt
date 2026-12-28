@@ -1,5 +1,3 @@
-F:ARKit.ARSessionRunOptions.ResetSceneReconstruction
-F:ARKit.ARSessionRunOptions.StopTrackedRaycasts
 F:AudioToolbox.AudioIndependentPacketTranslation.IndependentlyDecodablePacket
 F:AudioToolbox.AudioIndependentPacketTranslation.Packet
 F:AudioToolbox.AudioPacketDependencyInfoTranslation.NumberPrerollPackets

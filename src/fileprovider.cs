@@ -181,7 +181,7 @@ namespace FileProvider {
 		NonEvictableChildren = -2006,
 		/// <summary>An item couldn't be evicted because it has edits that haven't been synced yet.</summary>
 		UnsyncedEdits = -2007,
-		/// <summary>An item couldn't be evicted because it doesn't have the <see cref="FileProvider.NSFileProviderItemCapabilities.Evicting" /> capability.</summary>
+		/// <summary>An item couldn't be evicted because it doesn't have the evicting capability.</summary>
 		NonEvictable = -2008,
 		/// <summary>The requested version of the item is no longer available.</summary>
 		VersionNoLongerAvailable = -2009,

@@ -1347,57 +1347,56 @@ namespace Foundation {
 		BottomToTop,
 	}
 
-	/// <summary>An enumeration of values used by alignment functions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to round the edges and size of a rectangle to integral values.</summary>
 	[Flags]
 	public enum NSAlignmentOptions : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate inward, toward the center of the rectangle.</summary>
 		MinXInward = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate inward, toward the center of the rectangle.</summary>
 		MinYInward = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate inward, toward the center of the rectangle.</summary>
 		MaxXInward = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate inward, toward the center of the rectangle.</summary>
 		MaxYInward = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width down.</summary>
 		WidthInward = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height down.</summary>
 		HeightInward = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate outward, away from the center of the rectangle.</summary>
 		MinXOutward = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate outward, away from the center of the rectangle.</summary>
 		MinYOutward = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate outward, away from the center of the rectangle.</summary>
 		MaxXOutward = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate outward, away from the center of the rectangle.</summary>
 		MaxYOutward = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width up.</summary>
 		WidthOutward = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height up.</summary>
 		HeightOutward = 1 << 13,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate to the nearest integral value.</summary>
 		MinXNearest = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate to the nearest integral value.</summary>
 		MinYNearest = 1 << 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate to the nearest integral value.</summary>
 		MaxXNearest = 1 << 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate to the nearest integral value.</summary>
 		MaxYNearest = 1 << 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width to the nearest integral value.</summary>
 		WidthNearest = 1 << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height to the nearest integral value.</summary>
 		HeightNearest = 1 << 21,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the rectangle is in a flipped coordinate system, so halfway values are rounded in a visually consistent way.</summary>
 		RectFlipped = unchecked((long) (1UL << 63)),
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges inward.</summary>
 		AllEdgesInward = MinXInward | MaxXInward | MinYInward | MaxYInward,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges outward.</summary>
 		AllEdgesOutward = MinXOutward | MaxXOutward | MinYOutward | MaxYOutward,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges to the nearest integral value.</summary>
 		AllEdgesNearest = MinXNearest | MaxXNearest | MinYNearest | MaxYNearest,
 	}
 

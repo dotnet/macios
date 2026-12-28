@@ -268,7 +268,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetAvailableRestaurantReservationBookingsIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetAvailableRestaurantReservationBookingsIntentCode : long {

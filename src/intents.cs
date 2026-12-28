@@ -779,7 +779,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the status of a restaurant reservation.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INRestaurantReservationUserBookingStatus : ulong {

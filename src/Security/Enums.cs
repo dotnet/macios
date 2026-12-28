@@ -881,12 +881,14 @@ namespace Security {
 
 #if !__MACOS__
 	/// <summary>Enumeration defining valid options for <see cref="SecRecord.TokenID" />.</summary>
+#else
+	/// <summary>Enumerates the tokens that can store keychain items.</summary>
 #endif
 	public enum SecTokenID {
-		/// <summary>To be added.</summary>
+		/// <summary>No token is specified.</summary>
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The item is stored in, and protected by, the device's Secure Enclave. Only 256-bit elliptic curve private keys generated in the Secure Enclave are supported.</summary>
 		[Field ("kSecAttrTokenIDSecureEnclave")]
 		SecureEnclave,
 	}

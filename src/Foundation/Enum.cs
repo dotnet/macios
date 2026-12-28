@@ -901,14 +901,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify how a <see cref="Foundation.NSComparisonPredicate" /> should apply to an n-to-many relationship.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSComparisonPredicateModifier : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Compares the left expression directly with the right expression.</summary>
 		Direct,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison must be true for all elements of the left collection.</summary>
 		All,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison must be true for at least one element of the left collection.</summary>
 		Any,
 	}
 

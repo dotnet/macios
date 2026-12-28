@@ -48559,7 +48559,6 @@ T:Intents.INPlayMediaPlaybackSpeedResolutionResult
 T:Intents.INPreferences
 T:Intents.INRelevanceProvider
 T:Intents.INRelevantShortcut
-T:Intents.INRelevantShortcutRole
 T:Intents.INRelevantShortcutStore
 T:Intents.INRentalCar
 T:Intents.INRentalCarReservation

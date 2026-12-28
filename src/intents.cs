@@ -2307,12 +2307,13 @@ namespace Intents {
 		OnlyPredictSuggestedIntents = 1,
 	}
 
+	/// <summary>Specifies whether a relevant shortcut provides information or performs an action.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INRelevantShortcutRole : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The shortcut performs an action.</summary>
 		Action,
-		/// <summary>To be added.</summary>
+		/// <summary>The shortcut provides information.</summary>
 		Information,
 	}
 

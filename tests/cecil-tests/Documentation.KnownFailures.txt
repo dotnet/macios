@@ -50879,7 +50879,6 @@ T:Vision.VNPoint
 T:Vision.VNPoint3D
 T:Vision.VNRecognizeAnimalsRequest
 T:Vision.VNRecognizedObjectObservation
-T:Vision.VNRecognizedObjectObservationRequestRevision
 T:Vision.VNRecognizedPoint
 T:Vision.VNRecognizedPoint3D
 T:Vision.VNRecognizedPoints3DObservation

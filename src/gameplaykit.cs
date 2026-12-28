@@ -29,11 +29,11 @@ namespace GameplayKit {
 	[Native]
 	[Flags]
 	public enum GKMeshGraphTriangulationMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle vertices.</summary>
 		Vertices = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle centers.</summary>
 		Centers = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at the midpoints of triangle edges.</summary>
 		EdgeMidpoints = 1 << 2,
 	}
 

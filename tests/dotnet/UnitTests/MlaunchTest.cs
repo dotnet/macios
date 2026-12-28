@@ -57,6 +57,7 @@ namespace Xamarin.Tests {
 
 		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
 		[NonParallelizable] // this changes where the shared test project is restored to
 		public void MlaunchPathInFallbackFolder (ApplePlatform platform, string runtimeIdentifiers)
 		{
@@ -70,8 +71,17 @@ namespace Xamarin.Tests {
 			// Use the current package folders as fallback folders, and restore into an empty global packages folder.
 			// This way NuGet restores every package, including Microsoft.Tools.Mlaunch, from a fallback folder.
 			var packageFolders = DotNet.GetProperty (project_path, "NuGetPackageFolders", properties).Split (';').Where (Directory.Exists);
+
+			// Add a fallback folder first where Microsoft.Tools.Mlaunch only has a .nupkg.sha512 file. NuGet ignores
+			// such packages in fallback folders, so the build must ignore it too.
+			var mlaunchVersion = DotNet.GetProperty (project_path, "_AppleMlaunchPackageVersion", properties).ToLowerInvariant ();
+			var hashOnlyFolder = Cache.CreateTemporaryDirectory ();
+			var hashOnlyPackageDirectory = Path.Combine (hashOnlyFolder, "microsoft.tools.mlaunch", mlaunchVersion);
+			Directory.CreateDirectory (hashOnlyPackageDirectory);
+			File.WriteAllText (Path.Combine (hashOnlyPackageDirectory, $"microsoft.tools.mlaunch.{mlaunchVersion}.nupkg.sha512"), "placeholder");
+
 			var restoreFolder = Cache.CreateTemporaryDirectory ();
-			properties ["RestoreFallbackFolders"] = string.Join (";", packageFolders);
+			properties ["RestoreFallbackFolders"] = string.Join (";", packageFolders.Prepend (hashOnlyFolder));
 			properties ["RestorePackagesPath"] = restoreFolder;
 
 			var rv = DotNet.Execute ("build", project_path, properties, target: "_ResolveMlaunchPath");
@@ -79,6 +89,7 @@ namespace Xamarin.Tests {
 				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
 			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
 			Assert.That (mlaunchPath, Does.Not.StartWith (restoreFolder), "mlaunch in a fallback folder");
+			Assert.That (mlaunchPath, Does.Not.StartWith (hashOnlyFolder), "mlaunch not in the hash-only fallback folder");
 
 			// The legacy and relative mlaunch paths must point to the same mlaunch.
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "_MlaunchPath", out var legacyMlaunchPath))

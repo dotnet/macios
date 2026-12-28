@@ -21,18 +21,23 @@
 
 	<!--
 		NuGet might restore Microsoft.Tools.Mlaunch from a fallback package folder instead of the global packages folder.
-		Find the package the same way NuGet does: in the first package folder where it's installed (has a .nupkg.metadata or .nupkg.sha512 file).
+		Find the package the same way NuGet does: in the global packages folder if it's installed there (has a .nupkg.metadata or .nupkg.sha512 file),
+		otherwise in the first fallback folder where it's installed (has a .nupkg.metadata file; NuGet ignores fallback folders with only a .nupkg.sha512 file).
 		Only do this if MlaunchPath still has the default value from Microsoft.Apple.Package.Sdk.template.props.
 	-->
 	<Target Name="_ResolveMlaunchPath" Condition="'$(_AppleDefaultMlaunchPath)' != '' And '$(MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">
 		<PropertyGroup>
 			<_AppleMlaunchPackageVersionLower>$(_AppleMlaunchPackageVersion.ToLowerInvariant())</_AppleMlaunchPackageVersionLower>
+			<_AppleMlaunchGlobalPackageDirectory Condition="'$(NuGetPackageRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)</_AppleMlaunchGlobalPackageDirectory>
 		</PropertyGroup>
 		<ItemGroup>
 			<_AppleNuGetPackageFolder Include="$(NuGetPackageFolders)" />
 			<_AppleMlaunchPackageDirectory
+				Include="$(_AppleMlaunchGlobalPackageDirectory)"
+				Condition="'$(_AppleMlaunchGlobalPackageDirectory)' != '' And (Exists('$(_AppleMlaunchGlobalPackageDirectory)/.nupkg.metadata') Or Exists('$(_AppleMlaunchGlobalPackageDirectory)/microsoft.tools.mlaunch.$(_AppleMlaunchPackageVersionLower).nupkg.sha512'))" />
+			<_AppleMlaunchPackageDirectory
 				Include="@(_AppleNuGetPackageFolder->'%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)')"
-				Condition="Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/.nupkg.metadata') Or Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/microsoft.tools.mlaunch.$(_AppleMlaunchPackageVersionLower).nupkg.sha512')" />
+				Condition="Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/.nupkg.metadata')" />
 		</ItemGroup>
 		<PropertyGroup>
 			<_AppleMlaunchPackageDirectories>@(_AppleMlaunchPackageDirectory)</_AppleMlaunchPackageDirectories>

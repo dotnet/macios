@@ -133,14 +133,13 @@ namespace Foundation {
 #endif
 
 	/// <summary>Comparison result in the Foundation Framework.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSComparisonResult : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The left operand is smaller than the right operand.</summary>
 		Ascending = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The two operands are equal.</summary>
 		Same,
-		/// <summary>To be added.</summary>
+		/// <summary>The left operand is larger than the right operand.</summary>
 		Descending,
 	}
 

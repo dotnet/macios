@@ -41,11 +41,13 @@ namespace VideoSubscriberAccount {
 		UserCancelled = 2,
 		/// <summary>A transient error has occurred.</summary>
 		ServiceTemporarilyUnavailable = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The user's subscription provider didn't allow the request, for example because the subscription tier doesn't include the requested resource.</summary>
 		ProviderRejected = 4,
 		/// <summary>The provider does not recognize the verification token provided by the app.</summary>
 		InvalidVerificationToken = 5,
+		/// <summary>The system rejected the request.</summary>
 		Rejected = 6,
+		/// <summary>The TV provider feature isn't supported in the device's current region.</summary>
 		Unsupported = 7,
 	}
 

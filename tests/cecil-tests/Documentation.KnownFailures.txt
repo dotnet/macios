@@ -48408,7 +48408,6 @@ T:GameKit.GKTurnBasedParticipant
 T:GameKit.GKVoiceChat
 T:GameplayKit.GKMeshGraph`1
 T:GameplayKit.GKObstacleGraph`1
-T:GameplayKit.GKRTreeSplitStrategy
 T:GameplayKit.GKSKNodeComponent
 T:GameplayKit.SCNNode_GameplayKit
 T:GameplayKit.SKNode_GameplayKit

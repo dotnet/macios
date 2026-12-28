@@ -109,10 +109,10 @@ namespace Vision {
 		ScaleFit = 1,
 		/// <summary>If the image is not of the expected size, the image is scaled to fill both dimensions, changing the aspect ratio as necessary.</summary>
 		ScaleFill = 2,
-		/// <summary>Like <see cref="ScaleFit" />, but scales the image to fit on the long side and also rotates it 90 degrees counterclockwise, so that portrait images fit better into landscape buffers for algorithms that aren't affected by rotation.</summary>
+		/// <summary>Like <see cref="ScaleFit" />, but also rotates the image 90 degrees counterclockwise. Use this to fit portrait images into landscape buffers when the algorithm isn't affected by rotation.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		ScaleFitRotate90Ccw = 256 + ScaleFit,
-		/// <summary>Like <see cref="ScaleFill" />, but also rotates the image 90 degrees counterclockwise, so that portrait images fill landscape buffers better for algorithms that aren't affected by rotation.</summary>
+		/// <summary>Like <see cref="ScaleFill" />, but also rotates the image 90 degrees counterclockwise. Use this to fill landscape buffers with portrait images when the algorithm isn't affected by rotation.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		ScaleFillRotate90Ccw = 256 + ScaleFill,
 	}

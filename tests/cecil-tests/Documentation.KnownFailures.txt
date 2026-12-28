@@ -452,8 +452,6 @@ F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:Security.SecAccessControlCreateFlags.Companion
-F:Security.SecAccessControlCreateFlags.Watch
 F:Security.SslProtocol.Dtls_1_2
 F:Security.SslStatus.SslAtsCertificateHashAlgorithmViolation
 F:Security.SslStatus.SslAtsCertificateTrustViolation

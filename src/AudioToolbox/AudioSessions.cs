@@ -59,7 +59,11 @@ namespace AudioToolbox {
 #if XAMCORE_5_0
 		UnspecifiedError = 0x77686174, // 'what'
 #else
+		[Obsolete ("Use 'UnspecifiedError2' instead.")]
 		UnspecifiedError = 0x77686371, // Preserve the legacy value for compatibility.
+
+		/// <summary>The audio session encountered an unspecified error.</summary>
+		UnspecifiedError2 = 0x77686174, // 'what'
 #endif
 	}
 

@@ -48490,7 +48490,6 @@ T:ImageKit.IKImageBrowserCell
 T:ImageKit.IKImageBrowserView
 T:ImageKit.IKImageEditPanel
 T:ImageKit.IKImageView
-T:ImageKit.IKOverlayType
 T:ImageKit.IKPictureTaker
 T:ImageKit.IKSaveOptions
 T:ImageKit.IKScannerDeviceView

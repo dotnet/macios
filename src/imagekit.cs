@@ -74,12 +74,13 @@ namespace ImageKit {
 		SelectRect,
 	}
 
+	/// <summary>Specifies where an overlay is placed in an image view.</summary>
 	enum IKOverlayType { // Constants introduced in 10.5
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies the overlay associated with the image view's background.</summary>
 		[Field ("IKOverlayTypeBackground")]
 		Background,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies the overlay associated with the displayed image.</summary>
 		[Field ("IKOverlayTypeImage")]
 		Image,
 	}

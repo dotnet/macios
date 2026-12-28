@@ -1565,7 +1565,10 @@ namespace Foundation {
 	[Native]
 	public enum NSUrlBookmarkCreationOptions : ulong {
 		/// <summary>This option is no longer supported and has no effect on bookmark resolution.</summary>
-		[Obsolete ("This option is not supported and has no effect on bookmark resolution.")]
+		[Deprecated (PlatformName.MacOSX, 10, 9, message: "Not supported.")]
+		[Deprecated (PlatformName.iOS, 7, 0, message: "Not supported.")]
+		[Deprecated (PlatformName.TvOS, 9, 0, message: "Not supported.")]
+		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Not supported.")]
 		PreferFileIDResolution = 1 << 8,
 		/// <summary>Stores less information to produce a potentially smaller bookmark, at the cost of fewer ways to resolve it.</summary>
 		MinimalBookmark = 1 << 9,

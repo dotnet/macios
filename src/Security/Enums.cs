@@ -834,7 +834,7 @@ namespace Security {
 		/// <summary>The certificate is trusted and the system is telling you to proceed with its intended usage.</summary>
 		Proceed,
 
-		/// <summary>The user must confirm the trust of the certificate before proceeding.</summary>
+		/// <summary>The user must confirm the trust of the certificate before proceeding. The system no longer returns this value.</summary>
 		[Deprecated (PlatformName.iOS, 7, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 9)]

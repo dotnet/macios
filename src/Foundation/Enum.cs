@@ -945,17 +945,16 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify the type of string comparison to be used in a <see cref="Foundation.NSComparisonPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSComparisonPredicateOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special string comparison options.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences in case.</summary>
 		CaseInsensitive = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores diacritic marks.</summary>
 		DiacriticInsensitive = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the strings are already normalized for case and diacritics, which allows a faster comparison. This option cannot be combined with <see cref="CaseInsensitive" /> or <see cref="DiacriticInsensitive" />.</summary>
 		Normalized = 1 << 2,
 	}
 

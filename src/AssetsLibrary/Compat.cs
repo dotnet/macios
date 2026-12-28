@@ -28,30 +28,29 @@ namespace AssetsLibrary {
 	public delegate void ALAssetsLibraryGroupsEnumerationResultsDelegate (ALAssetsGroup group, ref bool stop);
 
 	/// <summary>An enumeration whose values specify various errors relating to <see cref="AssetsLibrary.ALAsset" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	///     <!-- TODO: Unused? -->
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	public enum ALAssetsError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed.</summary>
 		WriteFailedError = -3300,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because writing is busy. Try again later.</summary>
 		WriteBusyError = -3301,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data is invalid.</summary>
 		WriteInvalidDataError = -3302,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data is incompatible.</summary>
 		WriteIncompatibleDataError = -3303,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data has an invalid encoding.</summary>
 		WriteDataEncodingError = -3304,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the device is out of disk space.</summary>
 		WriteDiskSpaceError = -3305,
-		/// <summary>To be added.</summary>
+		/// <summary>The data is currently unavailable.</summary>
 		DataUnavailableError = -3310,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied access.</summary>
 		AccessUserDeniedError = -3311,
-		/// <summary>To be added.</summary>
+		/// <summary>Access is denied for all apps.</summary>
 		AccessGloballyDeniedError = -3312,
 	}
 

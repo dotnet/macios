@@ -88,9 +88,9 @@ namespace ScriptingBridge {
 		LaunchInClassic = 0x00040000,
 		/// <summary>Launch a new instance of the app, even if it's already running.</summary>
 		LaunchNewInstance = 0x00080000,
-		/// <summary>Hide the app as soon as it finishes launching.</summary>
+		/// <summary>Ask the app to hide itself as soon as it checks in with the system.</summary>
 		LaunchAndHide = 0x00100000,
-		/// <summary>Hide all other apps when the app finishes launching.</summary>
+		/// <summary>Hide all other apps when the launched app checks in with the system.</summary>
 		LaunchAndHideOthers = 0x00200000,
 		/// <summary>This option is deprecated and does nothing.</summary>
 		LaunchHasUntrustedContents = 0x00400000,

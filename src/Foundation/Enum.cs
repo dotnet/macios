@@ -876,7 +876,7 @@ namespace Foundation {
 	[Flags]
 	[Native]
 	public enum NSEnumerationOptions : ulong {
-		/// <summary>Enumerates the elements concurrently. The order of invocation is not defined.</summary>
+		/// <summary>Requests concurrent enumeration. The order of invocation is not defined, and the block must be safe to call concurrently.</summary>
 		SortConcurrent = 1,
 		/// <summary>Enumerates the elements in reverse order.</summary>
 		Reverse = 2,

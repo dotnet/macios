@@ -206,13 +206,13 @@ namespace SpriteKit {
 	/// <summary>Enumerates supported tiling schemes.</summary>
 	[Native]
 	public enum SKTileSetType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Axis-aligned rectangular tiles placed in rows and columns at right angles to each other. This is the default.</summary>
 		Grid,
-		/// <summary>To be added.</summary>
+		/// <summary>Rectangular tiles that are rotated and scaled to give the appearance of a three-quarter perspective.</summary>
 		Isometric,
-		/// <summary>To be added.</summary>
+		/// <summary>Hexagonal tiles with a flat bottom.</summary>
 		HexagonalFlat,
-		/// <summary>To be added.</summary>
+		/// <summary>Hexagonal tiles with a pointed bottom.</summary>
 		HexagonalPointy,
 	}
 

@@ -308,11 +308,12 @@ namespace Vision {
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectHorizonRequest" />.</summary>
 	[Native]
 	enum VNDetectHorizonRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

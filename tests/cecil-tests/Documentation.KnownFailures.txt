@@ -50855,7 +50855,6 @@ T:Vision.VNDetectDocumentSegmentationRequest
 T:Vision.VNDetectedObjectObservationRequestRevision
 T:Vision.VNDetectedPoint
 T:Vision.VNDetectFaceCaptureQualityRequest
-T:Vision.VNDetectHorizonRequestRevision
 T:Vision.VNDetectHumanBodyPose3DRequest
 T:Vision.VNDetectHumanBodyPoseRequest
 T:Vision.VNDetectHumanHandPoseRequest

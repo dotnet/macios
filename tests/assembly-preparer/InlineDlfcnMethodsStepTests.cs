@@ -114,11 +114,11 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		}";
 
 		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var testInfo, inlineDlfcnMethods: "strict", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
-		preparer.Prepare (out var exceptions);
+		AssertPrepare (preparer);
 
-		var warnings = exceptions.OfType<ProductException> ().Where (v => v.Code == 2257).Select (v => v.Message);
-		Assert.That (warnings, Has.Exactly (1).Contains ("MyClass::get_UnknownPattern"), "MX2257");
-		Assert.That (warnings.Count (), Is.EqualTo (1), "MX2257 count");
+		var warnings = ((TestLogger) preparer.Configuration.Logger).Warnings.Where (v => v.Code == 2257).Select (v => v.Message).ToArray ();
+		Assert.That (warnings, Has.Length.EqualTo (1), "MX2257 count");
+		Assert.That (warnings [0], Does.Contain ("MyClass::get_UnknownPattern"), "MX2257");
 
 		using var assemblyDefinition = AssemblyDefinition.ReadAssembly (testInfo.OutputPath);
 		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");

@@ -24,6 +24,7 @@ Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Secu
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftDarwin.dylib
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftDispatch.dylib
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftObjectiveC.dylib
+Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple [ARM64]: LoadWeakDylib /usr/lib/swift/libswiftXPC.dylib
 Frameworks/libcoreclr.framework/libcoreclr [ARM64]: LoadDylib /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
 Frameworks/libcoreclr.framework/libcoreclr [ARM64]: LoadDylib /System/Library/Frameworks/Foundation.framework/Foundation
 Frameworks/libcoreclr.framework/libcoreclr [ARM64]: LoadDylib /usr/lib/libSystem.B.dylib

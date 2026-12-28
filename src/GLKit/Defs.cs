@@ -48,12 +48,11 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffectPropertyLight.h
-	/// <summary>An enumeration whose values specify how lighting is calculated by an effect.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how often a GLKit effect calculates lighting.</summary>
 	public enum GLKLightingType {
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate lighting at each vertex and interpolate the results between vertices.</summary>
 		PerVertex,
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate lighting per fragment using interpolated vertex data.</summary>
 		PerPixel,
 	}
 

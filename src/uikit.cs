@@ -62,7 +62,6 @@ using System.Runtime.CompilerServices;
 namespace UIKit {
 
 	/// <summary>A flagging enumeration for specifying the direction in which focus is moving.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIFocusHeading : ulong {
@@ -74,14 +73,16 @@ namespace UIKit {
 		Down = 1 << 1,
 		/// <summary>The focus is moving towards the user's left.</summary>
 		Left = 1 << 2,
-		/// <summary>The focus is moving to  the user's right.</summary>
+		/// <summary>The focus is moving to the user's right.</summary>
 		Right = 1 << 3,
 		/// <summary>The focus is moving forward through the collection.</summary>
 		Next = 1 << 4,
 		/// <summary>The focus is moving backwards through the collection.</summary>
 		Previous = 1 << 5,
+		/// <summary>The focus is moving to the first item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		First = 1uL << 8,
+		/// <summary>The focus is moving to the last item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		Last = 1uL << 9,
 	}

@@ -32,7 +32,7 @@ namespace ImageIO {
 	public enum CGImageMetadataType {
 		/// <summary>The type is invalid.</summary>
 		Invalid = -1,
-		/// <summary>The type is determined by the type of the tag's value: strings become <see cref="String" />, arrays become <see cref="ArrayOrdered" />, and dictionaries become <see cref="Structure" />. Only used when creating a tag.</summary>
+		/// <summary>The type is determined by the type of the tag's value: strings become <see cref="CGImageMetadataType.String" />, arrays become <see cref="CGImageMetadataType.ArrayOrdered" />, and dictionaries become <see cref="CGImageMetadataType.Structure" />. Only used when creating a tag.</summary>
 		Default = 0,
 		/// <summary>A string value. Numbers and Boolean values are converted to strings.</summary>
 		String = 1,

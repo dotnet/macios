@@ -1242,17 +1242,16 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options relating to reading the contents or attributes of a file or directory.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileCoordinatorReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads the item without first asking file presenters to save their unsaved changes.</summary>
 		WithoutChanges = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the item if it is a symbolic link.</summary>
 		ResolvesSymbolicLink = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Reads only metadata that is immediately available, such as the name, modification date, and tags, without waiting for the contents to download.</summary>
 		ImmediatelyAvailableMetadataOnly = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a temporary copy of the item for uploading, compressing directories into a zip archive.</summary>
 		ForUploading = 1 << 3,
 	}
 

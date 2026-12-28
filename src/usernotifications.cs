@@ -41,7 +41,7 @@ namespace UserNotifications {
 		AttachmentCorrupt,
 		/// <summary>The notification doesn't have a date.</summary>
 		NotificationInvalidNoDate = 1400,
-		/// <summary>The notification doesn't have any content.</summary>
+		/// <summary>The notification doesn't have any user-facing content, but should.</summary>
 		NotificationInvalidNoContent,
 		/// <summary>The content-providing object isn't allowed.</summary>
 		ContentProvidingObjectNotAllowed = 1500,

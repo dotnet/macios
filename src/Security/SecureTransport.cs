@@ -378,9 +378,9 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslConnectionType {
-		/// <summary>To be added.</summary>
+		/// <summary>A stream-based connection that uses TLS, such as over TCP.</summary>
 		Stream,
-		/// <summary>To be added.</summary>
+		/// <summary>A datagram-based connection that uses DTLS, such as over UDP.</summary>
 		Datagram,
 	}
 

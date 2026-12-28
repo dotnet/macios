@@ -198,8 +198,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreSpotlight.CSSearchQuerySourceOptions.AllowMail
-F:CoreSpotlight.CSSearchQuerySourceOptions.Default
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version

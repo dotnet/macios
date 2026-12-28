@@ -1700,14 +1700,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify why a data transfer was cancelled.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlErrorCancelledReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user force-quit the app.</summary>
 		UserForceQuitApplication,
-		/// <summary>To be added.</summary>
+		/// <summary>The user turned off background updates for the app.</summary>
 		BackgroundUpdatesDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>The system no longer has enough resources to run the background task.</summary>
 		InsufficientSystemResources,
 	}
 

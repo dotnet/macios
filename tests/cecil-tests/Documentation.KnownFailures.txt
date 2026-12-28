@@ -47478,7 +47478,6 @@ T:CoreAudioKit.AUAudioUnitViewConfiguration
 T:CoreAudioKit.AUAudioUnitViewControllerExtensions
 T:CoreAudioKit.AUGenericView
 T:CoreAudioKit.AUGenericViewController
-T:CoreAudioKit.AUGenericViewDisplayFlags
 T:CoreAudioKit.AUPannerView
 T:CoreAudioKit.CABtleMidiWindowController
 T:CoreAudioKit.CAInterDeviceAudioViewController

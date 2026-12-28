@@ -988,14 +988,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureDiacritics : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureDiacritics.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how diacritic marks are displayed relative to their base glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays diacritics in their usual positions on the base glyphs.</summary>
 			ShowDiacritics = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Omits diacritics from the display without changing the text.</summary>
 			HideDiacritics = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays diacritics inline as separate glyphs instead of attaching them to their bases.</summary>
 			DecomposeDiacritics = 2,
 		}
 

@@ -16,25 +16,24 @@ using MidiEndpointRef = System.Int32;
 using MidiUniqueID = System.Int32;
 
 namespace CoreMidi {
-	/// <summary>MIDI transform types.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the type of transformation in a <c>MidiTransform</c>.</summary>
 	[NativeName ("MIDITransformType")]
 	public enum MidiTransformType : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>No transformation is applied. The parameter is unused.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The event type is filtered out. The parameter is unused.</summary>
 		FilterOut = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>One control number is mapped to another. The parameter is the destination control number.</summary>
 		MapControl = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter is added to the value.</summary>
 		Add = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The value is multiplied by the parameter, which is a fixed-point number in the format <c>bbbb.bbbb bbbb bbbb</c>.</summary>
 		Scale = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter sets the minimum value.</summary>
 		MinValue = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter sets the maximum value.</summary>
 		MaxValue = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The value is transformed using a map. The parameter is the index of the map in <c>MidiThruConnectionParams.Maps</c>.</summary>
 		MapValue = 12,
 	}
 

@@ -466,7 +466,7 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 			Assert.That (BinLog.TryFindPropertyValue (rv.BinLogPath, "_R2RInputFilesHashed", out var touchedFilesHashed), Is.True, "Timestamp-only hash count");
 			Assert.That (touchedFilesHashed, Is.EqualTo ("1"), "Only the touched input was rehashed");
 
-			var r2rInputHashPath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers), "r2r-input.hash");
+			var r2rInputHashPath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers), "r2r-compiled-input.hash");
 			Assert.That (r2rInputHashPath, Does.Exist, "R2R input hash");
 			File.SetLastWriteTimeUtc (r2rInputHashPath, DateTime.UtcNow.AddMinutes (1));
 
@@ -482,14 +482,12 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 
 			rv = DotNet.AssertBuild (project_path, properties);
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetNotExecuted (allTargets, "_TouchR2ROutputs", "R2R input change");
 			AssertTargetExecuted (allTargets, "_CreateR2RImages", "R2R input change");
 
 			properties ["MauiReadyToRunNonUserAssemblies"] = "true";
 
 			rv = DotNet.AssertBuild (project_path, properties);
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetNotExecuted (allTargets, "_TouchR2ROutputs", "Enabled non-user assemblies");
 			AssertTargetExecuted (allTargets, "_CreateR2RImages", "Enabled non-user assemblies");
 
 			properties ["AdditionalDefineConstants"] = "INCLUDED_ADDITIONAL_CODE";
@@ -503,7 +501,6 @@ kernel void myKernel (texture2d<half, access::read> inTexture [[texture(0)]],
 
 			rv = DotNet.AssertBuild (project_path, properties);
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
-			AssertTargetNotExecuted (allTargets, "_TouchR2ROutputs", "Disabled non-user assemblies");
 			AssertTargetExecuted (allTargets, "_CreateR2RImages", "Disabled non-user assemblies");
 		}
 

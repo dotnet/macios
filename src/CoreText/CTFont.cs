@@ -866,12 +866,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLinguisticRearrangementConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLinguisticRearrangementConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph reordering required by a script, independently of bidirectional text ordering.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables script-specific glyph reordering, such as repositioning vowel signs in South Asian scripts.</summary>
 			LinguisticRearrangementOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables script-specific glyph reordering, such as repositioning vowel signs in South Asian scripts.</summary>
 			LinguisticRearrangementOff = 1,
 		}
 

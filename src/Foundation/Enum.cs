@@ -1411,13 +1411,12 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options to be used when writing a file-system node.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileWrapperWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Writes to an auxiliary location first, and replaces the destination only after the write succeeds.</summary>
 		Atomic = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Updates the file names of child file wrappers to match the names used when writing.</summary>
 		WithNameUpdating = 1 << 1,
 	}
 

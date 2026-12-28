@@ -122,12 +122,11 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the multisampling buffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Multisampling options for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableMultisample {
-		/// <summary>To be added.</summary>
+		/// <summary>Render without multisample antialiasing.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Render with four samples per pixel for antialiasing.</summary>
 		Sample4x,
 	}
 

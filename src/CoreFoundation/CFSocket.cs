@@ -38,22 +38,21 @@ using CoreFoundation;
 namespace CoreFoundation {
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.DisableCallBacks(CoreFoundation.CFSocketCallBackType)" /> and <see cref="CoreFoundation.CFSocket.EnableCallBacks(CoreFoundation.CFSocketCallBackType)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketCallBackType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No callback.</summary>
 		NoCallBack = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when data is available to read or a new connection is waiting to be accepted. The data isn't read and the connection isn't accepted automatically.</summary>
 		ReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Accept new connections automatically and call back with the native handle of the new child socket. Only valid for listening sockets.</summary>
 		AcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Read incoming data in the background and call back with the data that was read.</summary>
 		DataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when a connection attempt made in the background completes, with an error code if it failed.</summary>
 		ConnectCallBack = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when the socket can accept more data to write.</summary>
 		WriteCallBack = 8,
 	}
 

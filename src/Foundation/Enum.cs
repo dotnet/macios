@@ -230,8 +230,6 @@ namespace Foundation {
 		MutableContainersAndLeaves = 2,
 	}
 
-	// Should mirror NSPropertyListMutabilityOptions, but currently
-	// not implemented (always use Immutable/0)
 	/// <summary>Specifies the mutability of the objects created when reading a property list with <see cref="NSPropertyListSerialization" />.</summary>
 	[Native]
 	public enum NSPropertyListReadOptions : ulong {

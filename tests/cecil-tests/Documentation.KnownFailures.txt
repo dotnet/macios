@@ -454,13 +454,6 @@ F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:Vision.VNBarcodeSymbology.Codabar
-F:Vision.VNBarcodeSymbology.GS1DataBar
-F:Vision.VNBarcodeSymbology.GS1DataBarExpanded
-F:Vision.VNBarcodeSymbology.GS1DataBarLimited
-F:Vision.VNBarcodeSymbology.MicroPdf417
-F:Vision.VNBarcodeSymbology.MicroQR
-F:Vision.VNBarcodeSymbology.MsiPlessey
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888*,Accelerate.vImageFlags)
 M:Accelerate.vImage.BoxConvolvePlanar8(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,System.Byte,Accelerate.vImageFlags)

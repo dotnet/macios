@@ -143,7 +143,7 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyCode93")]
 		Code93,
 
-		/// <summary>Indicates the Code 93 barcode format.</summary>
+		/// <summary>Indicates the Code 93i (Full ASCII Code 93) barcode format.</summary>
 		[Field ("VNBarcodeSymbologyCode93i")]
 		Code93i,
 
@@ -187,30 +187,37 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyUPCE")]
 		Upce,
 
+		/// <summary>Indicates the Codabar barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyCodabar")]
 		Codabar,
 
+		/// <summary>Indicates the GS1 DataBar barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBar")]
 		GS1DataBar,
 
+		/// <summary>Indicates the GS1 DataBar Expanded barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarExpanded")]
 		GS1DataBarExpanded,
 
+		/// <summary>Indicates the GS1 DataBar Limited barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarLimited")]
 		GS1DataBarLimited,
 
+		/// <summary>Indicates the MicroPDF417 barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroPDF417")]
 		MicroPdf417,
 
+		/// <summary>Indicates the Micro QR code format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroQR")]
 		MicroQR,
 
+		/// <summary>Indicates the MSI Plessey barcode format.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("VNBarcodeSymbologyMSIPlessey")]
 		MsiPlessey,

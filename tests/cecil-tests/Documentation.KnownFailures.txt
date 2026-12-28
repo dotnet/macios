@@ -49396,7 +49396,6 @@ T:MLCompute.MLCYoloLossLayer
 T:ModelIO.MDLAnimatedQuaternion
 T:ModelIO.MDLAnimationBindComponent
 T:ModelIO.MDLBundleAssetResolver
-T:ModelIO.MDLDataPrecision
 T:ModelIO.MDLObjectHandler
 T:ModelIO.MDLPackedJointAnimation
 T:ModelIO.MDLPathAssetResolver

@@ -1556,14 +1556,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration that defines the valid ligature types of an <see cref="Foundation.NSAttributedString" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLigatureType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no ligatures.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default ligatures.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses all available ligatures. This value is not supported on iOS.</summary>
 		All,
 	}
 

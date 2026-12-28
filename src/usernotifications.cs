@@ -21,8 +21,7 @@ using UIKit;
 
 namespace UserNotifications {
 
-	/// <summary>Enumerates attached file errors that can occur when making a notification request.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the errors that can occur when making a notification request.</summary>
 	[ErrorDomain ("UNErrorDomain")]
 	[Native]
 	public enum UNErrorCode : long {
@@ -40,12 +39,15 @@ namespace UserNotifications {
 		AttachmentMoveIntoDataStoreFailed,
 		/// <summary>The attached file is corrupt.</summary>
 		AttachmentCorrupt,
-		/// <summary>To be added.</summary>
+		/// <summary>The notification doesn't have a date.</summary>
 		NotificationInvalidNoDate = 1400,
-		/// <summary>To be added.</summary>
+		/// <summary>The notification doesn't have any content.</summary>
 		NotificationInvalidNoContent,
+		/// <summary>The content-providing object isn't allowed.</summary>
 		ContentProvidingObjectNotAllowed = 1500,
+		/// <summary>The content-providing object isn't valid.</summary>
 		ContentProvidingInvalid = 1501,
+		/// <summary>The badge count isn't valid.</summary>
 		BadgeInputInvalid = 1600,
 	}
 

@@ -457,9 +457,6 @@ F:SensorKit.SRAmbientLightChromaticity.Y
 F:UserNotifications.UNAuthorizationOptions.Announcement
 F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNAuthorizationStatus.Ephemeral
-F:UserNotifications.UNErrorCode.BadgeInputInvalid
-F:UserNotifications.UNErrorCode.ContentProvidingInvalid
-F:UserNotifications.UNErrorCode.ContentProvidingObjectNotAllowed
 F:UserNotifications.UNNotificationCategoryOptions.AllowAnnouncement
 F:UserNotifications.UNNotificationPresentationOptions.Banner
 F:UserNotifications.UNNotificationPresentationOptions.List

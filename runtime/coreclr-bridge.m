@@ -632,13 +632,6 @@ mono_method_full_name (MonoMethod *method, mono_bool signature)
 	return rv;
 }
 
-MonoDomain *
-mono_domain_get (void)
-{
-	// This is not needed for CoreCLR.
-	return NULL;
-}
-
 MonoType *
 mono_class_get_type (MonoClass *klass)
 {
@@ -655,17 +648,17 @@ mono_class_get_type (MonoClass *klass)
 
 // returns a retained MonoReflectionAssembly *
 MonoReflectionAssembly *
-mono_assembly_get_object (MonoDomain * domain, MonoAssembly * assembly)
+mono_assembly_get_object (MonoAssembly *assembly)
 {
 	// MonoAssembly and MonoReflectionAssembly are identical in CoreCLR (both are actually MonoObjects).
 	// However, we're returning a retained object, so we need to retain here.
 	xamarin_mono_object_retain (assembly);
-	LOG_CORECLR (stderr, "mono_assembly_get_object (%p, %p): rv: %p\n", domain, assembly, assembly);
+	LOG_CORECLR (stderr, "mono_assembly_get_object (%p): rv: %p\n", assembly, assembly);
 	return assembly;
 }
 
 MonoReflectionMethod *
-mono_method_get_object (MonoDomain *domain, MonoMethod *method, MonoClass *refclass)
+mono_method_get_object (MonoMethod *method, MonoClass *refclass)
 {
 	// MonoMethod and MonoReflectionMethod are identical in CoreCLR (both are actually MonoObjects).
 	// However, we're returning a retained object, so we need to retain here.
@@ -673,7 +666,7 @@ mono_method_get_object (MonoDomain *domain, MonoMethod *method, MonoClass *refcl
 
 	xamarin_mono_object_retain (rv);
 
-	LOG_CORECLR (stderr, "%s (%p, %p, %p) => %p\n", __func__, domain, method, refclass, rv);
+	LOG_CORECLR (stderr, "%s (%p, %p) => %p\n", __func__, method, refclass, rv);
 
 	return rv;
 }
@@ -691,7 +684,7 @@ mono_reflection_type_get_type (MonoReflectionType *reftype)
 
 #if !defined (NATIVEAOT)
 int
-mono_jit_exec (MonoDomain * domain, MonoAssembly * assembly, int argc, const char** argv)
+mono_jit_exec (MonoAssembly *assembly, int argc, const char** argv)
 {
 	unsigned int exitCode = 0;
 
@@ -703,14 +696,14 @@ mono_jit_exec (MonoDomain * domain, MonoAssembly * assembly, int argc, const cha
 		argv = &argv [1];
 	}
 
-	LOG_CORECLR (stderr, "mono_jit_exec (%p, %p, %i, %p) => EXECUTING %s\n", domain, assembly, argc, argv, assemblyPath);
+	LOG_CORECLR (stderr, "mono_jit_exec (%p, %i, %p) => EXECUTING %s\n", assembly, argc, argv, assemblyPath);
 	for (int i = 0; i < argc; i++) {
 		LOG_CORECLR (stderr, "    Argument #%i: %s\n", i + 1, argv [i]);
 	}
 
 	int rv = coreclr_execute_assembly (coreclr_handle, coreclr_domainId, argc, argv, assemblyPath, &exitCode);
 
-	LOG_CORECLR (stderr, "mono_jit_exec (%p, %p, %i, %p) => EXECUTING %s rv: %i exitCode: %i\n", domain, assembly, argc, argv, assemblyPath, rv, exitCode);
+	LOG_CORECLR (stderr, "mono_jit_exec (%p, %i, %p) => EXECUTING %s rv: %i exitCode: %i\n", assembly, argc, argv, assemblyPath, rv, exitCode);
 
 	xamarin_free (assemblyPath);
 
@@ -772,10 +765,10 @@ mono_object_isinst (MonoObject * obj, MonoClass * klass)
 }
 
 MonoObject *
-mono_value_box (MonoDomain *domain, MonoClass *klass, void *val)
+mono_value_box (MonoClass *klass, void *val)
 {
 	MonoObject *rv = xamarin_bridge_box (klass, val);
-	LOG_CORECLR (stderr, "%s (%p, %p, %p) => %p\n", __func__, domain, klass, val, rv);
+	LOG_CORECLR (stderr, "%s (%p, %p) => %p\n", __func__, klass, val, rv);
 	return rv;
 }
 
@@ -886,13 +879,13 @@ mono_signature_get_return_type (MonoMethodSignature* sig)
 }
 
 MonoReflectionType *
-mono_type_get_object (MonoDomain *domain, MonoType *type)
+mono_type_get_object (MonoType *type)
 {
 	MonoReflectionType *rv = type;
 
 	xamarin_mono_object_retain (rv);
 
-	LOG_CORECLR (stderr, "%s (%p, %p) => %p\n", __func__, domain, type, rv);
+	LOG_CORECLR (stderr, "%s (%p) => %p\n", __func__, type, rv);
 
 	return rv;
 }
@@ -1084,10 +1077,10 @@ xamarin_is_class_string (MonoClass *cls)
 }
 
 MonoArray *
-mono_array_new (MonoDomain *domain, MonoClass *eclass, uintptr_t n)
+mono_array_new (MonoClass *eclass, uintptr_t n)
 {
 	MonoArray *rv = xamarin_bridge_create_array (eclass, n);
-	LOG_CORECLR (stderr, "%s (%p, %p, %" PRIdPTR ") => %p\n", __func__, domain, eclass, n, rv);
+	LOG_CORECLR (stderr, "%s (%p, %" PRIdPTR ") => %p\n", __func__, eclass, n, rv);
 	return rv;
 }
 
@@ -1110,11 +1103,11 @@ mono_string_to_utf8 (MonoString *string_obj)
 }
 
 MonoString *
-mono_string_new (MonoDomain *domain, const char *text)
+mono_string_new (const char *text)
 {
 	MonoString *rv = xamarin_bridge_new_string (text);
 
-	LOG_CORECLR (stderr, "%s (%p, %s) => %p\n", __func__, domain, text, rv);
+	LOG_CORECLR (stderr, "%s (%s) => %p\n", __func__, text, rv);
 
 	return rv;
 }

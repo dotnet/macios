@@ -1168,7 +1168,7 @@ xamarin_generate_conversion_to_managed (id value, MonoType *inputType, MonoType 
 			*(SList **) free_list = s_list_prepend (*(SList **) free_list, convertedValue);
 
 			if (isManagedNullable) {
-				convertedValue = mono_value_box (mono_domain_get (), underlyingManagedType, convertedValue);
+				convertedValue = mono_value_box (underlyingManagedType, convertedValue);
 				SList* release_list = *(SList**) release_list_ptr;
 				if (release_list != NULL)
 					*release_list_ptr = s_list_prepend (release_list, convertedValue);
@@ -1310,7 +1310,6 @@ id xamarin_uioffset_to_nsvalue               (MonoObject *value, void *context, 
 #pragma clang diagnostic pop
 
 struct conversion_data {
-	MonoDomain *domain;
 	MonoType *element_type;
 	MonoClass *element_class;
 	MonoReflectionType *element_reflection_type;
@@ -1327,7 +1326,7 @@ xamarin_convert_string_to_nsstring (MonoObject *obj, void *context, GCHandle *ex
 void *
 xamarin_convert_nsstring_to_string (id value, void *ptr, MonoClass *managedType, void *context, GCHandle *exception_gchandle)
 {
-	return xamarin_nsstring_to_string (NULL, (NSString *) value);
+	return xamarin_nsstring_to_string ((NSString *) value);
 }
 
 id
@@ -1445,10 +1444,9 @@ xamarin_nsarray_to_managed_nsobject_array (NSArray *array, MonoType *array_type,
 	}
 
 	struct conversion_data data = { };
-	data.domain = mono_domain_get ();
 	data.element_class = element_class;
 	data.element_type = mono_class_get_type (data.element_class);
-	data.element_reflection_type = mono_type_get_object (data.domain, data.element_type);
+	data.element_reflection_type = mono_type_get_object (data.element_type);
 	MonoArray *rv = xamarin_convert_nsarray_to_managed_with_func (array, data.element_class, xamarin_nsobject_to_object, &data, exception_gchandle);
 
 	xamarin_mono_object_release (&data.element_type);
@@ -1471,10 +1469,9 @@ xamarin_nsarray_to_managed_inativeobject_array (NSArray *array, MonoType *array_
 	}
 
 	struct conversion_data data = { };
-	data.domain = mono_domain_get ();
 	data.element_class = element_class;
 	data.element_type = mono_class_get_type (data.element_class);
-	data.element_reflection_type = mono_type_get_object (data.domain, data.element_type);
+	data.element_reflection_type = mono_type_get_object (data.element_type);
 	MonoArray *rv = xamarin_convert_nsarray_to_managed_with_func (array, data.element_class, xamarin_nsobject_to_inativeobject, &data, exception_gchandle);
 
 	xamarin_mono_object_release (&data.element_type);
@@ -1756,7 +1753,7 @@ xamarin_nsstring_to_smart_enum (id value, void *ptr, MonoClass *managedType, voi
 	if (context_ref == INVALID_TOKEN_REF) {
 		// This requires the dynamic registrar to invoke the correct conversion function
 		MonoType *mType = mono_class_get_type (managedType);
-		MonoReflectionType *rManagedType = mono_type_get_object (mono_domain_get (), mType);
+		MonoReflectionType *rManagedType = mono_type_get_object (mType);
 		xamarin_mono_object_release (&mType);
 		obj = xamarin_convert_nsstring_to_smart_enum (value, rManagedType, exception_gchandle);
 		xamarin_mono_object_release (&rManagedType);
@@ -1863,7 +1860,7 @@ xamarin_convert_nsarray_to_managed_with_func (NSArray *array, MonoClass *managed
 		return NULL;
 
 	unsigned long length = [array count];
-	MonoArray *rv = mono_array_new (mono_domain_get (), managedElementType, length);
+	MonoArray *rv = mono_array_new (managedElementType, length);
 
 	if (length == 0)
 		return rv;

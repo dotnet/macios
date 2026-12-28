@@ -19,16 +19,15 @@ namespace IOSurface {
 		AvoidSync = 2,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>The purgeability states of an <see cref="IOSurface" />, which determine whether the system can discard its contents to free memory.</summary>
 	public enum IOSurfacePurgeabilityState : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The surface is non-volatile: the system won't discard its contents.</summary>
 		NonVolatile = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The surface is volatile: the system may discard its contents.</summary>
 		Volatile = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents of the surface are discarded immediately. When returned as the previous state, it means the contents were discarded.</summary>
 		Empty = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't change the state; only return the current state.</summary>
 		KeepCurrent = 3,
 	}
 

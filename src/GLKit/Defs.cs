@@ -131,14 +131,13 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify the manner in which the alpha information is stored in the source image.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Describes how a loaded texture stores alpha.</summary>
 	public enum GLKTextureInfoAlphaState {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture has no alpha channel.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture stores color components independently of alpha.</summary>
 		NonPremultiplied,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture stores color components already multiplied by alpha.</summary>
 		Premultiplied,
 	}
 

@@ -1242,22 +1242,21 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureOrnamentSets : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureOrnamentSets.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects a category of decorative or specialized glyphs from the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Leaves ornament sets unselected.</summary>
 			NoOrnaments = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects miscellaneous decorative symbols such as arrows, stars, or pointing hands.</summary>
 			Dingbats = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects a related set of nonalphabetic symbols, such as those used for music or maps.</summary>
 			PiCharacters = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects floral or leaf-shaped ornaments.</summary>
 			Fleurons = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects glyphs designed to repeat or interlock as borders.</summary>
 			DecorativeBorders = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects internationally recognized icons.</summary>
 			InternationalSymbols = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects specialized glyphs for mathematical or logical notation.</summary>
 			MathSymbols = 6,
 		}
 

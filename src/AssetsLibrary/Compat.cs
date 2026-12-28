@@ -128,7 +128,6 @@ namespace AssetsLibrary {
 	}
 
 	/// <summary>The asset type.</summary>
-	///     <remarks>To be added.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	public enum ALAssetType : int {

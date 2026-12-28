@@ -49,15 +49,26 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>Legacy option values passed to Apple System Log when opening a client.</summary>
+		/// <summary>To be added.</summary>
+		///     <remarks>To be added.</remarks>
 		[Flags]
 		public enum Option {
-			/// <summary>Intended to send log output to standard error. This member has value zero and does not set the native standard-error option.</summary>
-			Stderr,
-			/// <summary>A legacy option intended for immediate connection setup. Its value instead sets the native standard-error option.</summary>
-			NoDelay,
-			/// <summary>Intended to prevent remote changes to the client's filter mask. Its value instead sets the native no-delay option, which no longer has an effect.</summary>
-			NoRemote,
+#if XAMCORE_5_0
+			/// <summary>To be added.</summary>
+			Stderr = 0x1,
+			/// <summary>To be added.</summary>
+			NoDelay = 0x2,
+			/// <summary>To be added.</summary>
+			NoRemote = 0x4,
+#else
+			// Keep the original values because compiled callers embed them.
+			/// <summary>To be added.</summary>
+			Stderr = 0,
+			/// <summary>To be added.</summary>
+			NoDelay = 1,
+			/// <summary>To be added.</summary>
+			NoRemote = 2,
+#endif
 		}
 
 		/// <inheritdoc />

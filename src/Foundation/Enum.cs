@@ -1953,13 +1953,13 @@ namespace Foundation {
 		Address = 1 << 4,
 		/// <summary>Detects links, such as URLs and email addresses.</summary>
 		Link = 1 << 5,
-		/// <summary>Replaces straight quotation marks with typographic quotation marks.</summary>
+		/// <summary>Finds straight quotation marks to replace with typographic quotation marks.</summary>
 		Quote = 1 << 6,
-		/// <summary>Replaces hyphens with dashes where appropriate.</summary>
+		/// <summary>Finds hyphens to replace with dashes.</summary>
 		Dash = 1 << 7,
-		/// <summary>Replaces text according to replacement rules, such as replacing "(c)" with "©".</summary>
+		/// <summary>Finds text to replace according to replacement rules, such as replacing "(c)" with "©".</summary>
 		Replacement = 1 << 8,
-		/// <summary>Corrects misspelled words automatically.</summary>
+		/// <summary>Finds misspelled words and suggests corrections.</summary>
 		Correction = 1 << 9,
 		/// <summary>Finds matches of a regular expression.</summary>
 		RegularExpression = 1 << 10,

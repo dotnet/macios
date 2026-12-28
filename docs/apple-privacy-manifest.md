@@ -66,7 +66,7 @@ All .NET Apps that target devices running iOS, iPadOS, or tvOS will require a `P
 * NSPrivacyAccessedAPICategorySystemBootTime - 35F9.1
 * NSPrivacyAccessedAPICategoryDiskSpace - E174.1
 
-**Note:** The .NET runtime uses `fstatfs` to decide whether it's safe to lock a file when opening it for writing, not to check available disk space. As of December 2026, none of Apple's approved reasons covers this use. Listing `E174.1` is a temporary workaround, because App Store Connect requires a reason for this category. It doesn't accurately describe what the runtime does. If your own code checks disk space, choose the reasons that match how you use it. See [dotnet/runtime#139966](https://github.com/dotnet/runtime/issues/139966) for the current status.
+**Note:** The .NET runtime uses `fstatfs` to decide whether it's safe to lock a file when opening it for writing, not to check available disk space. As of December 2026, none of Apple's approved reasons covers this use. Listing `E174.1` is a temporary workaround, because App Store Connect requires a reason for this category. It doesn't accurately describe what the runtime does. If your own code also uses disk space APIs, keep `E174.1` and add any other reasons that match how you use them. See [dotnet/runtime#139966](https://github.com/dotnet/runtime/issues/139966) for the current status.
 
 Additionally, if you use the `NSUserDefaults` APIs in your app, you will need to add the `NSPrivacyAccessedAPICategoryUserDefaults` API category, with a reason code of `CA92.1`.
 

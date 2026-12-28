@@ -441,22 +441,22 @@ namespace Security {
 		Rejected,
 	}
 
+	/// <summary>Enumerates the predefined groups of SSL cipher suites.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	// typedef CF_ENUM(int, SSLCiphersuiteGroup)
-	/// <summary>Enumerates the predefined groups of SSL cipher suites.</summary>
 	public enum SslCipherSuiteGroup {
 		/// <summary>The default group of cipher suites.</summary>
 		Default,
 		/// <summary>A group of cipher suites that favors compatibility with more servers.</summary>
 		Compatibility,
-		/// <summary>A group that also includes older, weaker cipher suites.</summary>
+		/// <summary>The group of cipher suites that use Diffie-Hellman ephemeral (DHE) key exchange.</summary>
 		Legacy,
 		/// <summary>The group of cipher suites that App Transport Security allows.</summary>
 		Ats,
-		/// <summary>The group of cipher suites that App Transport Security allows, plus some that favor compatibility.</summary>
+		/// <summary>The group of cipher suites without perfect forward secrecy (PFS), for App Transport Security exceptions that don't require PFS.</summary>
 		AtsCompatibility,
 		/// <summary>The ciphersuite group that conforms to the App Transport Security Forward Compatibility Profile version 2.1.</summary>
 		[iOS (26, 5), TV (26, 5), Mac (26, 5), MacCatalyst (26, 5)]

@@ -198,7 +198,7 @@ namespace Accelerate {
 	public enum vImageGamma {
 		/// <summary>Use the provided gamma value, with full-precision calculations.</summary>
 		kUseGammaValue = 0,
-		/// <summary>Use the provided gamma value, with half-precision calculations where possible. These are faster, but less precise.</summary>
+		/// <summary>Use the provided gamma value, with half-precision calculations where possible. These are faster, but less precise, and clamp values to the range 0.0 to 1.0.</summary>
 		kUseGammaValueHalfPrecision = 1,
 		/// <summary>A gamma of 5/9 (1/1.8), with half-precision calculations.</summary>
 		k5over9_HalfPrecision = 2,
@@ -208,17 +208,17 @@ namespace Accelerate {
 		k5over11_HalfPrecision = 4,
 		/// <summary>A gamma of 11/5 (2.2), with half-precision calculations.</summary>
 		k11ove_5_HalfPrecision = 5,
-		/// <summary>The sRGB transfer function (approximately a gamma of 2.2), with half-precision calculations.</summary>
+		/// <summary>Convert sRGB-encoded values to linear values (approximately a gamma of 2.2), with half-precision calculations.</summary>
 		ksRGB_ForwardHalfPrecision = 6,
-		/// <summary>The inverse of the sRGB transfer function (approximately a gamma of 1/2.2), with half-precision calculations.</summary>
+		/// <summary>Convert linear values to sRGB-encoded values (approximately a gamma of 1/2.2), with half-precision calculations.</summary>
 		ksRGB_ReverseHalfPrecision = 7,
 		/// <summary>A gamma of 11/9 (2.2 / 1.8), with half-precision calculations.</summary>
 		k11over9_HalfPrecision = 8,
 		/// <summary>A gamma of 9/11 (1.8 / 2.2), with half-precision calculations.</summary>
 		k9over11_HalfPrecision = 9,
-		/// <summary>The ITU-R BT.709 transfer function, with half-precision calculations.</summary>
+		/// <summary>Convert ITU-R BT.709-encoded values to linear values, with half-precision calculations.</summary>
 		kBT709_ForwardHalfPrecision = 10,
-		/// <summary>The inverse of the ITU-R BT.709 transfer function, with half-precision calculations.</summary>
+		/// <summary>Convert linear values to ITU-R BT.709-encoded values, with half-precision calculations.</summary>
 		kBT709_ReverseHalfPrecision = 11,
 	};
 

@@ -38,21 +38,20 @@ namespace CoreText {
 	#region Paragraph Style Values
 
 	// defined as uint8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
-	/// <summary>An enumeration whose values specify options for text alignment.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTParagraphStyle.Alignment" />
-	///     <altmember cref="CoreText.CTParagraphStyleSettings.Alignment" />
-	///     <altmember cref="CoreText.CTTextTab(CoreText.CTTextAlignment,System.Double)" />
+	/// <summary>Specifies how text is aligned between the paragraph margins.</summary>
+	/// <altmember cref="CoreText.CTParagraphStyle.Alignment" />
+	/// <altmember cref="CoreText.CTParagraphStyleSettings.Alignment" />
+	/// <altmember cref="CoreText.CTTextTab(CoreText.CTTextAlignment,System.Double)" />
 	public enum CTTextAlignment : byte {
-		/// <summary>To be added.</summary>
+		/// <summary>Aligns text with the left margin.</summary>
 		Left = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Aligns text with the right margin.</summary>
 		Right = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Centers text between the margins.</summary>
 		Center = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Adjusts spacing to align text with both margins.</summary>
 		Justified = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses left or right alignment according to the paragraph's natural writing direction.</summary>
 		Natural = 4,
 	}
 

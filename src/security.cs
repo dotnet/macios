@@ -344,7 +344,7 @@ namespace Security {
 
 	/// <summary>The kind of cryptographic key.</summary>
 	enum SecKeyClass {
-		/// <summary>The key class is not set or not recognized.</summary>
+		/// <summary>The key class is not set.</summary>
 		Invalid = -1,
 
 		/// <summary>Public part of an asymmetric key.</summary>

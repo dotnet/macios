@@ -1272,19 +1272,18 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSLinguisticTagger" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSLinguisticTaggerOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Omits words.</summary>
 		OmitWords = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits punctuation.</summary>
 		OmitPunctuation = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits whitespace.</summary>
 		OmitWhitespace = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits tokens that are not words, punctuation, or whitespace, such as symbols.</summary>
 		OmitOther = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats a multiword name, such as "San Francisco", as a single token.</summary>
 		JoinNames = 16,
 	}
 

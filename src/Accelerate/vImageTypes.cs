@@ -195,31 +195,30 @@ namespace Accelerate {
 
 	// anonymous enum - Transform.h
 	/// <summary>Enumerates algorithms for gamma correction.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum vImageGamma {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the provided gamma value, with full-precision calculations.</summary>
 		kUseGammaValue = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the provided gamma value, with half-precision calculations where possible. These are faster, but less precise.</summary>
 		kUseGammaValueHalfPrecision = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 5/9 (1/1.8), with half-precision calculations.</summary>
 		k5over9_HalfPrecision = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 9/5 (1.8), with half-precision calculations.</summary>
 		k9over5_HalfPrecision = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 5/11 (1/2.2), with half-precision calculations.</summary>
 		k5over11_HalfPrecision = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 11/5 (2.2), with half-precision calculations.</summary>
 		k11ove_5_HalfPrecision = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The sRGB transfer function (approximately a gamma of 2.2), with half-precision calculations.</summary>
 		ksRGB_ForwardHalfPrecision = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The inverse of the sRGB transfer function (approximately a gamma of 1/2.2), with half-precision calculations.</summary>
 		ksRGB_ReverseHalfPrecision = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 11/9 (2.2 / 1.8), with half-precision calculations.</summary>
 		k11over9_HalfPrecision = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A gamma of 9/11 (1.8 / 2.2), with half-precision calculations.</summary>
 		k9over11_HalfPrecision = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709 transfer function, with half-precision calculations.</summary>
 		kBT709_ForwardHalfPrecision = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The inverse of the ITU-R BT.709 transfer function, with half-precision calculations.</summary>
 		kBT709_ReverseHalfPrecision = 11,
 	};
 

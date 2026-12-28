@@ -54,13 +54,19 @@ namespace CoreML {
 		IO = 3,
 		/// <summary>Indicates an error relating to a custom layer.</summary>
 		CustomLayer = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an error in the custom model subsystem, such as when the custom model implementation can't be found.</summary>
 		CustomModel = 5,
+		/// <summary>Indicates an error while updating the model on the device, such as when the updated model can't be saved.</summary>
 		Update = 6,
+		/// <summary>Indicates that an unsupported model parameter was requested.</summary>
 		Parameters = 7,
+		/// <summary>Indicates that the model decryption key couldn't be downloaded, typically because of a network problem.</summary>
 		ModelDecryptionKeyFetch = 8,
+		/// <summary>Indicates an error while decrypting the model, such as when the decryption key is incorrect.</summary>
 		ModelDecryption = 9,
+		/// <summary>Indicates an error in the model collection deployment subsystem, typically because of a network problem.</summary>
 		ModelCollection = 10,
+		/// <summary>Indicates that the prediction was cancelled before it completed.</summary>
 		PredictionCancelled = 11,
 	}
 

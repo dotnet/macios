@@ -311,32 +311,32 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionOption {
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake returns <see cref="SslStatus.PeerAuthCompleted" /> when server authentication completes. This disables certificate verification, so the app can verify the server itself before continuing.</summary>
 		BreakOnServerAuth,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake returns <see cref="SslStatus.PeerClientCertRequested" /> when the server requests a client certificate.</summary>
 		BreakOnCertRequested,
-		/// <summary>To be added.</summary>
+		/// <summary>Like <see cref="BreakOnServerAuth" />, but for a server: the handshake returns when the client has presented its certificates, so the app can verify them.</summary>
 		BreakOnClientAuth,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enables TLS False Start. False Start is only used if an adequate cipher suite is negotiated.</summary>
 		FalseStart,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enables 1/n-1 record splitting to mitigate the BEAST attack. Splitting is only done for TLS 1.0 connections that use a block cipher.</summary>
 		SendOneByteRecord,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the server identity to change on renegotiation. This is disallowed by default to prevent the Triple Handshake attack.</summary>
 		AllowServerIdentityChange = 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enables fallback countermeasures. Use this option when retrying a connection with a lower protocol version after failing to connect.</summary>
 		Fallback = 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake returns when a client hello is received, so the app can check the Server Name Indication (SNI).</summary>
 		BreakOnClientHello = 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Allows renegotiation. This is disabled by default.</summary>
 		AllowRenegotiation = 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enables session tickets. This is disabled by default.</summary>
 		EnableSessionTickets = 9,
 	}
 

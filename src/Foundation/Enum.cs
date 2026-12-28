@@ -2001,19 +2001,18 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates options for use with <see cref="Foundation.NSRegularExpression" /> regular expression objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSMatchingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the block periodically during long-running match operations.</summary>
 		ReportProgress = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the block once after matching has completed.</summary>
 		ReportCompletion = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches only at the start of the search range.</summary>
 		Anchored = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows matching to look beyond the bounds of the search range, for example for lookahead and lookbehind.</summary>
 		WithTransparentBounds = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents <c>^</c> and <c>$</c> from automatically matching the start and end of the search range.</summary>
 		WithoutAnchoringBounds = 1 << 4,
 	}
 

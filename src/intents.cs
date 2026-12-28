@@ -994,7 +994,7 @@ namespace Intents {
 		FailureNoBankAccount,
 		/// <summary>Developers should use this code to indicate they failed to process the intent because the user is not eligible to perform the transaction.</summary>
 		FailureNotEligible,
-		/// <summary>To be added.</summary>
+		/// <summary>The payment could not be sent because the user must accept the terms and conditions.</summary>
 		FailureTermsAndConditionsAcceptanceRequired,
 	}
 

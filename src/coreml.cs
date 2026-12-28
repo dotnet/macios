@@ -713,28 +713,16 @@ namespace CoreML {
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> that holds metadata related to a <see cref="CoreML.MLModel" />.</summary>
 	[StrongDictionary ("MLModelMetadataKeys")]
 	interface MLModelMetadata {
-		/// <summary>A developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Description { get; }
-		/// <summary>A developer-meaningful identifier of the version of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string VersionString { get; }
-		/// <summary>The author of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Author { get; }
-		/// <summary>A name or short description of the license and link to a complete definition.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>
-		///           <para>This value should identify the license and provide a resource for the license's complete definition. For instance, "Creative Common License. More information available at http://places.csail.mit.edu"	.</para>
-		///         </remarks>
-		string License { get; }
-		/// <summary>Additional metadata defined by the model's creator.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string CreatorDefined { get; }
+		/// <summary>Gets or sets a developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
+		string Description { get; set; }
+		/// <summary>Gets or sets a developer-meaningful version identifier for the <see cref="CoreML.MLModel" />.</summary>
+		string VersionString { get; set; }
+		/// <summary>Gets or sets the author of the <see cref="CoreML.MLModel" />.</summary>
+		string Author { get; set; }
+		/// <summary>Gets or sets the name or short description of the model's license and a link to its complete definition.</summary>
+		string License { get; set; }
+		/// <summary>Gets or sets the additional metadata string defined by the model's creator.</summary>
+		string CreatorDefined { get; set; }
 	}
 
 	/// <summary>Represents an efficient multi-dimensional array.</summary>

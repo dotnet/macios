@@ -72,8 +72,11 @@ namespace Xharness.Jenkins.TestTasks {
 				Jenkins.MainLog.WriteLine ("Selected simulator: {0}", devices.Any () ? devices.First ().Name : "none");
 
 				foreach (var dev in devices) {
+					// Simulator commands hang when the GPU driver is stuck, so let the tasks fail quickly instead.
+					if (SimulatorServiceRecovery.IsHostGpuHung)
+						break;
 					using var tcclog = Logs.Create ($"prepare-simulator-{Xharness.Harness.Helpers.Timestamp}.log", "Simulator preparation");
-					var rv = await dev.PrepareSimulator (tcclog, executingTasks.Select ((v) => v.BundleIdentifier).ToArray ());
+					var rv = await SimulatorServiceRecovery.PrepareSimulatorAsync (dev, tcclog, executingTasks.Select ((v) => v.BundleIdentifier).ToArray ());
 					tcclog.Description += rv ? " ✅ " : " (failed) ⚠️";
 					foreach (var task in executingTasks.Where ((v) => v.Simulators.Contains (dev)))
 						task.Logs.Add (tcclog);
@@ -88,12 +91,14 @@ namespace Xharness.Jenkins.TestTasks {
 					}
 				}
 
-				foreach (var dev in devices)
-					await dev.Shutdown (Jenkins.MainLog);
+				if (!SimulatorServiceRecovery.IsHostGpuHung) {
+					foreach (var dev in devices)
+						await dev.Shutdown (Jenkins.MainLog);
 
-				var device = devices.FirstOrDefault ();
-				if (device is not null)
-					await device.KillEverything (Jenkins.MainLog);
+					var device = devices.FirstOrDefault ();
+					if (device is not null)
+						await device.KillEverything (Jenkins.MainLog);
+				}
 
 				runTimer.Stop ();
 			}

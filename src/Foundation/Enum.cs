@@ -1899,18 +1899,17 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates QoS values for use with <see cref="Foundation.NSOperation" /> objects and <see cref="Foundation.NSOperationQueue" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSQualityOfService : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Work that directly involves updating the user interface, such as handling events or drawing.</summary>
 		UserInteractive = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user started and is waiting for.</summary>
 		UserInitiated = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user is not actively waiting for, such as a long download.</summary>
 		Utility = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that is not visible to the user, such as indexing or backups.</summary>
 		Background = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the system infer the quality of service from other sources. When nothing else applies, the level is between <see cref="UserInitiated" /> and <see cref="Utility" />.</summary>
 		Default = -1,
 	}
 

@@ -1134,32 +1134,31 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTypographicExtras : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTypographicExtras.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls optional glyph substitutions for punctuation and digits.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays two adjacent hyphens as an em dash.</summary>
 			HyphensToEmDashOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an em dash for two adjacent hyphens.</summary>
 			HyphensToEmDashOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays a hyphen between digits or between spaces as an en dash.</summary>
 			HyphenToEnDashOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the contextual substitution of an en dash for a hyphen.</summary>
 			HyphenToEnDashOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests the slashed zero glyph when the font provides it.</summary>
 			SlashedZeroOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests the unslashed zero glyph when the font provides it.</summary>
 			SlashedZeroOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays adjacent question and exclamation marks as a single interrobang glyph.</summary>
 			FormInterrobangOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an interrobang for adjacent question and exclamation marks.</summary>
 			FormInterrobangOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays straight quotation marks as opening or closing curly quotes according to context.</summary>
 			SmartQuotesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the contextual substitution of curly quotes for straight quotes.</summary>
 			SmartQuotesOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays three consecutive periods as a single ellipsis glyph.</summary>
 			PeriodsToEllipsisOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an ellipsis for three consecutive periods.</summary>
 			PeriodsToEllipsisOff = 11,
 		}
 

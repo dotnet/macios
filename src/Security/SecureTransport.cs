@@ -4,36 +4,37 @@ namespace Security {
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
-	/// <summary>Enumerates SSL protocols.</summary>
+	/// <summary>Enumerates the SSL, TLS and DTLS protocol versions.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TlsProtocolVersion' instead.")]
 	public enum SslProtocol {
-		/// <summary>To be added.</summary>
+		/// <summary>The protocol version is unknown or not set.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 3.0.</summary>
 		Ssl_3_0 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.0.</summary>
 		Tls_1_0 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.1.</summary>
 		Tls_1_1 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.2.</summary>
 		Tls_1_2 = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTLS version 1.0.</summary>
 		Dtls_1_0 = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.3.</summary>
 		Tls_1_3 = 10,
+		/// <summary>DTLS version 1.2.</summary>
 		Dtls_1_2 = 11,
 
 		/* Obsolete on iOS */
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 2.0.</summary>
 		Ssl_2_0 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 3.0 only.</summary>
 		Ssl_3_0_only = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.0 only.</summary>
 		Tls_1_0_only = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>All supported protocol versions.</summary>
 		All = 6,
 	}
 

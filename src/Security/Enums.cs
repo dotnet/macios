@@ -915,19 +915,19 @@ namespace Security {
 	[Flags]
 	[Native]
 	public enum SecRevocation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No revocation method is specified.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Check revocation with the Online Certificate Status Protocol (OCSP).</summary>
 		OCSPMethod = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Check revocation with a Certificate Revocation List (CRL).</summary>
 		CRLMethod = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Prefer CRL checking over OCSP checking. This only matters when both methods are specified.</summary>
 		PreferCRL = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy fails unless a verified positive response is obtained. Without this flag, failing to reach the server isn't considered fatal.</summary>
 		RequirePositiveResponse = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>No network access is performed; only locally cached responses are used. This also disables fetching intermediate certificate authority certificates.</summary>
 		NetworkAccessDisabled = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Either OCSP or CRL may be used, depending on the methods specified in the certificate and whether <see cref="PreferCRL" /> is set.</summary>
 		UseAnyAvailableMethod = OCSPMethod | CRLMethod,
 	}
 }

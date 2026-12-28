@@ -783,6 +783,7 @@ namespace Intents {
 		FailureRequiringAppLaunchServiceTemporarilyUnavailable,
 		/// <summary>Developers should use this code to indicate a failure because the previous ride has not been completed.</summary>
 		FailureRequiringAppLaunchPreviousRideNeedsCompletion,
+		/// <summary>The ride is scheduled too far in advance for the intent handler; the user must open the app to continue.</summary>
 		FailureRequiringAppLaunchRideScheduledTooFar,
 	}
 

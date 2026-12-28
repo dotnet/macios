@@ -48604,7 +48604,6 @@ T:Intents.NSExtensionContext_ShareExtension
 T:IntentsUI.INUIAddVoiceShortcutViewController
 T:IntentsUI.INUIEditVoiceShortcutViewController
 T:IntentsUI.INUIHostedViewControllingConfigureViewHandler
-T:IntentsUI.INUIInteractiveBehavior
 T:IOSurface.IOSurface
 T:IOSurface.IOSurfaceOptions
 T:iTunesLibrary.ITLibAlbum

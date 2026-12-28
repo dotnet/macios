@@ -37,7 +37,7 @@ namespace Vision {
 	[ErrorDomain ("VNErrorDomain")]
 	[Native]
 	enum VNErrorCode : long {
-		/// <summary>Indicates an error in the Turi Create machine learning core.</summary>
+		/// <summary>Indicates that Create ML training failed because of an invalid transformation or image.</summary>
 		TuriCore = -1,
 		/// <summary>Indicates that no error occurred.</summary>
 		Ok = 0,

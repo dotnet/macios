@@ -52,8 +52,6 @@ namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontDescriptor.h
 	/// <summary>Font format.</summary>
-	///     <remarks>
-	///     </remarks>
 	public enum CTFontFormat : uint {
 		/// <summary>An unrecognized font format.</summary>
 		Unrecognized = 0,

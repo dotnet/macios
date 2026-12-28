@@ -342,17 +342,17 @@ namespace Security {
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
-	/// <summary>Enumerates values that control when to use SSL.</summary>
+	/// <summary>Enumerates values that control whether a server requests client authentication.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.iOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslAuthenticate {
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is skipped. This is the default.</summary>
 		Never,
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is required.</summary>
 		Always,
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is attempted, but it's not an error if the client doesn't have a certificate.</summary>
 		Try,
 	}
 

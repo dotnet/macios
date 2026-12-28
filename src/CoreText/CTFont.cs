@@ -1358,20 +1358,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureStyleOptions : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureStyleOptions.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects specialty text or capital-letter designs supplied by the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the ordinary glyph designs without a specialty style.</summary>
 			NoStyleOptions = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs designed for large display sizes.</summary>
 			DisplayText = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with contrasting strokes that resemble engraving.</summary>
 			EngravedText = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses capitals with decoration in the space around the letterform.</summary>
 			IlluminatedCaps = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses alternate capitals designed for titles.</summary>
 			TitlingCaps = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses taller forms for capitals that have them.</summary>
 			TallCaps = 5,
 		}
 

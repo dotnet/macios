@@ -1,0 +1,27 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+#nullable enable
+
+#if __MACOS__
+
+using PrintCore;
+
+namespace MonoTouchFixtures.PrintCore {
+	[TestFixture]
+	[Preserve (AllMembers = true)]
+	public class PMPrinterTest {
+		[Test]
+		public void TryGetPrinterState_InvalidPrinter ()
+		{
+			using var printer = new PMPrinter ();
+			// A null native handle makes PrintCore return InvalidPrinter without needing a configured printer.
+			printer.Dispose ();
+
+			Assert.That (printer.TryGetPrinterState (out var state), Is.EqualTo (PMStatusCode.InvalidPrinter), "Status");
+			Assert.That (state, Is.EqualTo (default (PMPrinterState)), "State");
+			Assert.That (printer.PrinterState, Is.EqualTo (unchecked ((PMPrinterState) PMStatusCode.InvalidPrinter)), "Legacy property");
+		}
+	}
+}
+#endif

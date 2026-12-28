@@ -102,14 +102,13 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the depth renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Depth buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableDepthFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Do not allocate a depth buffer.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate a depth buffer with 16 bits of precision.</summary>
 		Format16,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate a depth buffer with 24 bits of precision.</summary>
 		Format24,
 	}
 

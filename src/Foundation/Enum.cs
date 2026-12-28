@@ -1475,31 +1475,30 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify the units to be displayed by a <see cref="Foundation.NSByteCountFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSByteCountFormatterUnits : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the formatter choose the units.</summary>
 		UseDefault = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows bytes.</summary>
 		UseBytes = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows kilobytes.</summary>
 		UseKB = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows megabytes.</summary>
 		UseMB = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows gigabytes.</summary>
 		UseGB = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows terabytes.</summary>
 		UseTB = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows petabytes.</summary>
 		UsePB = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows exabytes.</summary>
 		UseEB = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows zettabytes.</summary>
 		UseZB = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows yottabytes or larger units.</summary>
 		UseYBOrHigher = 0x0FF << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows all units.</summary>
 		UseAll = 0x0FFFF,
 	}
 

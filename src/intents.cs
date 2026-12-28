@@ -426,7 +426,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the direction of information flow relative to the device.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	public enum INInteractionDirection : long {

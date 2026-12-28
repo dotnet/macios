@@ -287,7 +287,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
 F:IdentityLookup.ILMessageFilterAction.Promotion
 F:IdentityLookup.ILMessageFilterAction.Transaction
 F:Intents.INCallDestinationType.CallBack

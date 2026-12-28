@@ -3622,6 +3622,7 @@ namespace HealthKit {
 		[Field ("HKCharacteristicTypeIdentifierWheelchairUse")]
 		WheelchairUse,
 
+		/// <summary>The user's Move ring setting, which determines whether the ring tracks active energy or movement time.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCharacteristicTypeIdentifierActivityMoveMode")]
 		ActivityMoveMode,

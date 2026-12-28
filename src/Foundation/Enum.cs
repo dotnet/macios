@@ -1679,7 +1679,7 @@ namespace Foundation {
 		Running = 0,
 		/// <summary>The task is suspended.</summary>
 		Suspended = 1,
-		/// <summary>The task has been canceled, and the delegate has not yet been told that it completed.</summary>
+		/// <summary>Cancellation was requested. The delegate may or may not have been told that the task completed.</summary>
 		Canceling = 2,
 		/// <summary>The task has completed.</summary>
 		Completed = 3,

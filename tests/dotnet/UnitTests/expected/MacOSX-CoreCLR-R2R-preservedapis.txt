@@ -652,30 +652,17 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime::objc_exception_mode
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime/InitializationOptions::MarshalObjectiveCExceptionMode
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr(ObjCRuntime.ObjCSuper*, System.IntPtr, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle(ObjCRuntime.ObjCSuper*, System.IntPtr, ObjCRuntime.NativeHandle)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend(System.IntPtr, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.NativeAttribute
@@ -1898,9 +1885,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCException.get_NSException()
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCException.get_Reason()
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCException.ToString()
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCMessageSendArguments
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(ObjCRuntime.ObjCSuper*, System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(System.IntPtr, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCSuper
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ObjCSuper..ctor(Foundation.NSObject)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.ProtocolProxyAttribute
@@ -1915,8 +1899,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|306_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|305_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|303_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1959,7 +1943,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_raise_appdomain_unhandled_exception_event(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_runtime_invoke_method(ObjCRuntime.Runtime/MonoObject*, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_array_struct_value(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.Int32, System.IntPtr*)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_sizeof(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_string_to_utf8(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_type_to_class(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
@@ -2108,7 +2092,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetArrayObjectValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetArrayStructValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetFlagsForNSObject(System.IntPtr, System.UInt32)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*, System.Int32)
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SizeOf(ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SizeOf(System.Type)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SlowIsUserType(System.IntPtr)
@@ -2117,7 +2101,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.StructureToPtr(System.Object, System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.throw_ns_exception(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ThrowNSException(System.IntPtr)
-.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ThrowPendingException()
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.try_get_or_construct_nsobject(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.TryGetIsUserType(System.IntPtr, out System.Boolean&, out System.String&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.TryGetNSObject(System.IntPtr, System.Boolean)
@@ -2333,7 +2316,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.EventHandler AppKit.ActionDispatcher::DoubleActivated
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.Exception ObjCRuntime.Runtime::pendingMessageSendException
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Func`2<AppKit.NSMenuItem,System.Boolean> AppKit.ActionDispatcher::ValidateMenuItemFunc
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
@@ -2373,9 +2355,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Libraries/CoreFoundation::Handle
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.NativeHandle::handle
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.NativeHandle::Handle()
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::classHandle
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::frameLength
-.xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::receiver
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime::NSObjectClass
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_get
 .xamarin/osx-arm64/Microsoft.macOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_setref
@@ -28992,8 +28971,8 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|306_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|305_0`1(ObjCRuntime.NativeHandle)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|303_0`1(ObjCRuntime.NativeHandle)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -29036,7 +29015,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_raise_appdomain_unhandled_exception_event(System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_runtime_invoke_method(ObjCRuntime.Runtime/MonoObject*, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_array_struct_value(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.Int32, System.IntPtr*)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_sizeof(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_string_to_utf8(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.bridge_type_to_class(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
@@ -29185,7 +29164,7 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetArrayObjectValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetArrayStructValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetFlagsForNSObject(System.IntPtr, System.UInt32)
-.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*, System.Int32)
+.xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SizeOf(ObjCRuntime.Runtime/MonoObject*)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SizeOf(System.Type)
 .xamarin/osx-x64/Microsoft.macOS.dll:ObjCRuntime.Runtime.SlowIsUserType(System.IntPtr)
@@ -29409,7 +29388,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/Microsoft.macOS.dll:System.EventHandler AppKit.ActionDispatcher::DoubleActivated
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
-.xamarin/osx-x64/Microsoft.macOS.dll:System.Exception ObjCRuntime.Runtime::pendingMessageSendException
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Func`2<AppKit.NSMenuItem,System.Boolean> AppKit.ActionDispatcher::ValidateMenuItemFunc
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
 .xamarin/osx-x64/Microsoft.macOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler

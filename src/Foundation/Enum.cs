@@ -48,7 +48,7 @@ namespace Foundation {
 		ShiftJIS = 8,
 		/// <summary>8-bit ISO/IEC 8859-2, also knows as Latin2 encoding.</summary>
 		ISOLatin2 = 9,
-		/// <summary>The UTF-16 encoding, with the byte order determined by a byte order mark or the platform default.</summary>
+		/// <summary>The UTF-16 encoding. When decoding, a byte order mark determines the byte order; without one, big-endian byte order is assumed.</summary>
 		Unicode = 10,
 		/// <summary>The Windows code page 1251 encoding for Cyrillic text.</summary>
 		WindowsCP1251 = 11,

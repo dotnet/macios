@@ -50889,7 +50889,6 @@ T:Vision.VNRecognizeTextRequest
 T:Vision.VNRequestProgressHandler
 T:Vision.VNSaliencyImageObservation
 T:Vision.VNStatefulRequest
-T:Vision.VNTextObservationRequestRevision
 T:Vision.VNTrackHomographicImageRegistrationRequest
 T:Vision.VNTrackOpticalFlowRequest
 T:Vision.VNTrackTranslationalImageRegistrationRequest

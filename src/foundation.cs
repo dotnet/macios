@@ -1692,11 +1692,11 @@ namespace Foundation {
 		[return: NullAllowed]
 		NSDate FindNextDateAfterDateMatching (NSDate date, NSCalendarUnit unit, nint value, NSCalendarOptions options);
 
-		/// <summary>Finds the next weekend after the specified date.</summary>
+		/// <summary>Finds the next weekend after the specified date, or the preceding weekend when searching backwards.</summary>
 		/// <param name="date">On return, the start date of the weekend.</param>
 		/// <param name="interval">On return, the interval, in seconds.</param>
-		/// <param name="options">The options.</param>
-		/// <param name="afterDate">The date after which to search.</param>
+		/// <param name="options">The search options. Use <see cref="NSCalendarOptions.SearchBackwards" /> to find the preceding weekend.</param>
+		/// <param name="afterDate">The date from which to search in the direction specified by <paramref name="options" />.</param>
 		[Export ("nextWeekendStartDate:interval:options:afterDate:")]
 		bool FindNextWeekend (out NSDate date, out double /* NSTimeInterval */ interval, NSCalendarOptions options, NSDate afterDate);
 

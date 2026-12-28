@@ -88,7 +88,6 @@ namespace UserNotifications {
 	}
 
 	/// <summary>Enumerates ways in which the user can respond to a request for permission to post notifications.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UNAuthorizationStatus : long {
 		/// <summary>The user has not yet allowed or denied the app permission to post notifications.</summary>
@@ -99,6 +98,7 @@ namespace UserNotifications {
 		Authorized,
 		/// <summary>The user has allowed provisional noncritical notifications.</summary>
 		Provisional,
+		/// <summary>The app is temporarily allowed to post notifications. This status is only available to App Clips.</summary>
 		[iOS (14, 0)]
 		[NoMac, NoTV]
 		Ephemeral,

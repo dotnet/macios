@@ -43,13 +43,13 @@ namespace CoreFoundation {
 	// not in any enum, they're untyped.
 	/// <summary>An enumeration whose values define priorities available to <see cref="CoreFoundation.DispatchQueue" />s.</summary>
 	public enum DispatchQueuePriority : int {
-		/// <summary>Work items run before work items on default and low priority queues.</summary>
+		/// <summary>High priority. Maps to the <see cref="DispatchQualityOfService.UserInitiated" /> QoS class.</summary>
 		High = 2,
-		/// <summary>Work items run after work items on high priority queues, and before work items on low priority queues.</summary>
+		/// <summary>Default priority. Maps to the <see cref="DispatchQualityOfService.Default" /> QoS class.</summary>
 		Default = 0,
-		/// <summary>Work items run after work items on high and default priority queues.</summary>
+		/// <summary>Low priority. Maps to the <see cref="DispatchQualityOfService.Utility" /> QoS class.</summary>
 		Low = -2,
-		/// <summary>Work items run after work items on all higher priority queues, on a thread with background status (the lowest scheduling priority, with throttled disk I/O).</summary>
+		/// <summary>Background priority, the lowest priority. Maps to the <see cref="DispatchQualityOfService.Background" /> QoS class.</summary>
 		Background = Int16.MinValue,
 	}
 

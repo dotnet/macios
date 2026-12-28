@@ -47,21 +47,21 @@ namespace MediaAccessibility {
 	/// <summary>Enumerated values that control the font for the captions.</summary>
 	[Native]
 	public enum MACaptionAppearanceFontStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The default font style.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A monospaced font with serifs, similar to Courier.</summary>
 		MonospacedWithSerif = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A proportional font with serifs, similar to Times New Roman.</summary>
 		ProportionalWithSerif = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A monospaced font without serifs, similar to Helvetica Monospaced.</summary>
 		MonospacedWithoutSerif = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A proportional font without serifs, similar to Arial.</summary>
 		ProportionalWithoutSerif = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A casual font, similar to Dom and Impress.</summary>
 		Casual = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A cursive font, similar to Coronet and Marigold.</summary>
 		Cursive = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A small capitals font, similar to Engravers Gothic.</summary>
 		SmallCapital = 7,
 	}
 

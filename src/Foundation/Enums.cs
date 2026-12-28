@@ -5,32 +5,32 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration of known document types. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.DocumentType" /> property.</summary>
 	public enum NSDocumentType {
-		/// <summary>To be added.</summary>
+		/// <summary>The document type is unknown.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Plain text.</summary>
 		PlainText,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format (RTF).</summary>
 		RTF,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		RTFD,
-		/// <summary>To be added.</summary>
+		/// <summary>HTML.</summary>
 		HTML,
-		/// <summary>To be added.</summary>
+		/// <summary>The classic Mac OS SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		MacSimpleText,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word document format (<c>.doc</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		DocFormat,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word XML format (WordML).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WordML,
-		/// <summary>To be added.</summary>
+		/// <summary>Office Open XML format (<c>.docx</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OfficeOpenXml,
-		/// <summary>To be added.</summary>
+		/// <summary>Web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WebArchive,
-		/// <summary>To be added.</summary>
+		/// <summary>OpenDocument text format (<c>.odt</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OpenDocument,
 	}

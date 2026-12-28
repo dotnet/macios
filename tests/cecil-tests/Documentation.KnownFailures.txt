@@ -46299,7 +46299,6 @@ T:AppKit.NSHelpManager
 T:AppKit.NSImage
 T:AppKit.NSImageCell
 T:AppKit.NSImageHint
-T:AppKit.NSImageName
 T:AppKit.NSImageRect
 T:AppKit.NSImageRep
 T:AppKit.NSImageResizingModeExtensions

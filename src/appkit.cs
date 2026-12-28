@@ -11594,497 +11594,502 @@ namespace AppKit {
 		NSImage GetImage (string symbolName, [NullAllowed] NSBundle bundle, double variableValue);
 	}
 
+	/// <summary>Enumerates the names of standard system images.</summary>
+	/// <remarks>
+	///   <para>Images whose names end in <c>Template</c> are template images, which the system can process into variants for different situations, such as a selected table view row. Images whose names contain <c>Freestanding</c> are appropriate for borderless buttons.</para>
+	///   <para>Only use an image for its intended purpose, because the artwork can change between releases.</para>
+	/// </remarks>
 	public enum NSImageName {
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a Quick Look button.</summary>
 		[Field ("NSImageNameQuickLookTemplate")]
 		QuickLookTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that represents Bluetooth.</summary>
 		[Field ("NSImageNameBluetoothTemplate")]
 		BluetoothTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for an iChat Theater button.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameIChatTheaterTemplate")]
 		IChatTheaterTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that starts a slideshow.</summary>
 		[Field ("NSImageNameSlideshowTemplate")]
 		SlideshowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for an action button, which shows a menu with the same contents as the contextual menu of a related control.</summary>
 		[Field ("NSImageNameActionTemplate")]
 		ActionTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image to use as a badge for a smart item.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameSmartBadgeTemplate")]
 		SmartBadgeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a path button, which shows the path of an item.</summary>
 		[Field ("NSImageNamePathTemplate")]
 		PathTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image to place to the right of invalid data, for example when a required form field is empty.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameInvalidDataFreestandingTemplate")]
 		InvalidDataFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that shows a locked lock.</summary>
 		[Field ("NSImageNameLockLockedTemplate")]
 		LockLockedTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that shows an unlocked lock.</summary>
 		[Field ("NSImageNameLockUnlockedTemplate")]
 		LockUnlockedTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that always points right, regardless of the user interface layout direction.</summary>
 		[Field ("NSImageNameGoRightTemplate")]
 		GoRightTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that always points left, regardless of the user interface layout direction.</summary>
 		[Field ("NSImageNameGoLeftTemplate")]
 		GoLeftTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A generic template image of a right-facing triangle. Prefer the go-forward, go-back, go-left or go-right images when they apply.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRightFacingTriangleTemplate")]
 		RightFacingTriangleTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A generic template image of a left-facing triangle. Prefer the go-forward, go-back, go-left or go-right images when they apply.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameLeftFacingTriangleTemplate")]
 		LeftFacingTriangleTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that adds an item.</summary>
 		[Field ("NSImageNameAddTemplate")]
 		AddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that removes an item.</summary>
 		[Field ("NSImageNameRemoveTemplate")]
 		RemoveTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that reveals an item, for example in the Finder.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRevealFreestandingTemplate")]
 		RevealFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that follows a link.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameFollowLinkFreestandingTemplate")]
 		FollowLinkFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that enters full-screen mode.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameEnterFullScreenTemplate")]
 		EnterFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that exits full-screen mode.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameExitFullScreenTemplate")]
 		ExitFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that stops an operation in progress.</summary>
 		[Field ("NSImageNameStopProgressTemplate")]
 		StopProgressTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that stops an operation in progress, for example inline with a progress indicator.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStopProgressFreestandingTemplate")]
 		StopProgressFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that refreshes content.</summary>
 		[Field ("NSImageNameRefreshTemplate")]
 		RefreshTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that refreshes content.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRefreshFreestandingTemplate")]
 		RefreshFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of a folder.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameFolder")]
 		Folder,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of an empty trash can.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTrashEmpty")]
 		TrashEmpty,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of a full trash can.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTrashFull")]
 		TrashFull,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that goes to a home location.</summary>
 		[Field ("NSImageNameHomeTemplate")]
 		HomeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that shows bookmarks.</summary>
 		[Field ("NSImageNameBookmarksTemplate")]
 		BookmarksTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that alerts the user to a situation that needs attention.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameCaution")]
 		Caution,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates an available status.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusAvailable")]
 		StatusAvailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates a partially available status, such as idle or away.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusPartiallyAvailable")]
 		StatusPartiallyAvailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates an unavailable status.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusUnavailable")]
 		StatusUnavailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates that no status is set.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusNone")]
 		StatusNone,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The app's icon.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameApplicationIcon")]
 		ApplicationIcon,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The template image that a menu item shows when it is in the on state. Avoid drawing it outside of menus.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMenuOnStateTemplate")]
 		MenuOnStateTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The template image that a menu item shows when it is in the mixed state. Avoid drawing it outside of menus.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMenuMixedStateTemplate")]
 		MenuMixedStateTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that represents a guest user, for use in sharing or permissions interfaces.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameUserGuest")]
 		UserGuest,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that represents MobileMe.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMobileMe")]
 		MobileMe,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that shares content.</summary>
 		[Field ("NSImageNameShareTemplate")]
 		ShareTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that adds detail to an item.</summary>
 		[Field ("NSImageNameTouchBarAddDetailTemplate")]
 		TouchBarAddDetailTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that adds an item.</summary>
 		[Field ("NSImageNameTouchBarAddTemplate")]
 		TouchBarAddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for an alarm.</summary>
 		[Field ("NSImageNameTouchBarAlarmTemplate")]
 		TouchBarAlarmTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows a muted audio input.</summary>
 		[Field ("NSImageNameTouchBarAudioInputMuteTemplate")]
 		TouchBarAudioInputMuteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents audio input.</summary>
 		[Field ("NSImageNameTouchBarAudioInputTemplate")]
 		TouchBarAudioInputTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows a muted audio output.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputMuteTemplate")]
 		TouchBarAudioOutputMuteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a high volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeHighTemplate")]
 		TouchBarAudioOutputVolumeHighTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a low volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeLowTemplate")]
 		TouchBarAudioOutputVolumeLowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a medium volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeMediumTemplate")]
 		TouchBarAudioOutputVolumeMediumTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows that the volume is off.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeOffTemplate")]
 		TouchBarAudioOutputVolumeOffTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows bookmarks.</summary>
 		[Field ("NSImageNameTouchBarBookmarksTemplate")]
 		TouchBarBookmarksTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the fill color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerFill")]
 		TouchBarColorPickerFill,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the text color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerFont")]
 		TouchBarColorPickerFont,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the stroke color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerStroke")]
 		TouchBarColorPickerStroke,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts an audio call.</summary>
 		[Field ("NSImageNameTouchBarCommunicationAudioTemplate")]
 		TouchBarCommunicationAudioTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a video call.</summary>
 		[Field ("NSImageNameTouchBarCommunicationVideoTemplate")]
 		TouchBarCommunicationVideoTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that composes a new item, such as a message or document.</summary>
 		[Field ("NSImageNameTouchBarComposeTemplate")]
 		TouchBarComposeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that deletes an item.</summary>
 		[Field ("NSImageNameTouchBarDeleteTemplate")]
 		TouchBarDeleteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that downloads an item.</summary>
 		[Field ("NSImageNameTouchBarDownloadTemplate")]
 		TouchBarDownloadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that enters full-screen mode.</summary>
 		[Field ("NSImageNameTouchBarEnterFullScreenTemplate")]
 		TouchBarEnterFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that exits full-screen mode.</summary>
 		[Field ("NSImageNameTouchBarExitFullScreenTemplate")]
 		TouchBarExitFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that fast-forwards media.</summary>
 		[Field ("NSImageNameTouchBarFastForwardTemplate")]
 		TouchBarFastForwardTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that copies an item to a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderCopyToTemplate")]
 		TouchBarFolderCopyToTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that moves an item to a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderMoveToTemplate")]
 		TouchBarFolderMoveToTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image of a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderTemplate")]
 		TouchBarFolderTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows information about an item.</summary>
 		[Field ("NSImageNameTouchBarGetInfoTemplate")]
 		TouchBarGetInfoTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes back.</summary>
 		[Field ("NSImageNameTouchBarGoBackTemplate")]
 		TouchBarGoBackTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes down.</summary>
 		[Field ("NSImageNameTouchBarGoDownTemplate")]
 		TouchBarGoDownTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes forward.</summary>
 		[Field ("NSImageNameTouchBarGoForwardTemplate")]
 		TouchBarGoForwardTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes up.</summary>
 		[Field ("NSImageNameTouchBarGoUpTemplate")]
 		TouchBarGoUpTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows history.</summary>
 		[Field ("NSImageNameTouchBarHistoryTemplate")]
 		TouchBarHistoryTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that switches to an icon view.</summary>
 		[Field ("NSImageNameTouchBarIconViewTemplate")]
 		TouchBarIconViewTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that switches to a list view.</summary>
 		[Field ("NSImageNameTouchBarListViewTemplate")]
 		TouchBarListViewTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that sends an email message.</summary>
 		[Field ("NSImageNameTouchBarMailTemplate")]
 		TouchBarMailTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that creates a new folder.</summary>
 		[Field ("NSImageNameTouchBarNewFolderTemplate")]
 		TouchBarNewFolderTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that creates a new message.</summary>
 		[Field ("NSImageNameTouchBarNewMessageTemplate")]
 		TouchBarNewMessageTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that opens an item in a web browser.</summary>
 		[Field ("NSImageNameTouchBarOpenInBrowserTemplate")]
 		TouchBarOpenInBrowserTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that pauses media playback.</summary>
 		[Field ("NSImageNameTouchBarPauseTemplate")]
 		TouchBarPauseTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows the playhead of a seekable media control.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTouchBarPlayheadTemplate")]
 		TouchBarPlayheadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that toggles between playing and pausing media.</summary>
 		[Field ("NSImageNameTouchBarPlayPauseTemplate")]
 		TouchBarPlayPauseTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that plays media.</summary>
 		[Field ("NSImageNameTouchBarPlayTemplate")]
 		TouchBarPlayTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a Quick Look button.</summary>
 		[Field ("NSImageNameTouchBarQuickLookTemplate")]
 		TouchBarQuickLookTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts recording.</summary>
 		[Field ("NSImageNameTouchBarRecordStartTemplate")]
 		TouchBarRecordStartTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that stops recording.</summary>
 		[Field ("NSImageNameTouchBarRecordStopTemplate")]
 		TouchBarRecordStopTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that refreshes content.</summary>
 		[Field ("NSImageNameTouchBarRefreshTemplate")]
 		TouchBarRefreshTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rewinds media.</summary>
 		[Field ("NSImageNameTouchBarRewindTemplate")]
 		TouchBarRewindTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rotates an item counterclockwise.</summary>
 		[Field ("NSImageNameTouchBarRotateLeftTemplate")]
 		TouchBarRotateLeftTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rotates an item clockwise.</summary>
 		[Field ("NSImageNameTouchBarRotateRightTemplate")]
 		TouchBarRotateRightTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a search.</summary>
 		[Field ("NSImageNameTouchBarSearchTemplate")]
 		TouchBarSearchTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shares content.</summary>
 		[Field ("NSImageNameTouchBarShareTemplate")]
 		TouchBarShareTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows or hides a sidebar.</summary>
 		[Field ("NSImageNameTouchBarSidebarTemplate")]
 		TouchBarSidebarTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 15 seconds ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAhead15SecondsTemplate")]
 		TouchBarSkipAhead15SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 30 seconds ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAhead30SecondsTemplate")]
 		TouchBarSkipAhead30SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAheadTemplate")]
 		TouchBarSkipAheadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 15 seconds back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBack15SecondsTemplate")]
 		TouchBarSkipBack15SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 30 seconds back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBack30SecondsTemplate")]
 		TouchBarSkipBack30SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBackTemplate")]
 		TouchBarSkipBackTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips to the end of media.</summary>
 		[Field ("NSImageNameTouchBarSkipToEndTemplate")]
 		TouchBarSkipToEndTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips to the start of media.</summary>
 		[Field ("NSImageNameTouchBarSkipToStartTemplate")]
 		TouchBarSkipToStartTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a slideshow.</summary>
 		[Field ("NSImageNameTouchBarSlideshowTemplate")]
 		TouchBarSlideshowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that tags an item.</summary>
 		[Field ("NSImageNameTouchBarTagIconTemplate")]
 		TouchBarTagIconTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that makes text bold.</summary>
 		[Field ("NSImageNameTouchBarTextBoldTemplate")]
 		TouchBarTextBoldTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that inserts a text box.</summary>
 		[Field ("NSImageNameTouchBarTextBoxTemplate")]
 		TouchBarTextBoxTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that centers text.</summary>
 		[Field ("NSImageNameTouchBarTextCenterAlignTemplate")]
 		TouchBarTextCenterAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that makes text italic.</summary>
 		[Field ("NSImageNameTouchBarTextItalicTemplate")]
 		TouchBarTextItalicTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that justifies text.</summary>
 		[Field ("NSImageNameTouchBarTextJustifiedAlignTemplate")]
 		TouchBarTextJustifiedAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that aligns text to the left.</summary>
 		[Field ("NSImageNameTouchBarTextLeftAlignTemplate")]
 		TouchBarTextLeftAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that inserts a text list.</summary>
 		[Field ("NSImageNameTouchBarTextListTemplate")]
 		TouchBarTextListTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that aligns text to the right.</summary>
 		[Field ("NSImageNameTouchBarTextRightAlignTemplate")]
 		TouchBarTextRightAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that strikes through text.</summary>
 		[Field ("NSImageNameTouchBarTextStrikethroughTemplate")]
 		TouchBarTextStrikethroughTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that underlines text.</summary>
 		[Field ("NSImageNameTouchBarTextUnderlineTemplate")]
 		TouchBarTextUnderlineTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that adds a user.</summary>
 		[Field ("NSImageNameTouchBarUserAddTemplate")]
 		TouchBarUserAddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents a group of users.</summary>
 		[Field ("NSImageNameTouchBarUserGroupTemplate")]
 		TouchBarUserGroupTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents a user.</summary>
 		[Field ("NSImageNameTouchBarUserTemplate")]
 		TouchBarUserTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that turns the volume down.</summary>
 		[Field ("NSImageNameTouchBarVolumeDownTemplate")]
 		TouchBarVolumeDownTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that turns the volume up.</summary>
 		[Field ("NSImageNameTouchBarVolumeUpTemplate")]
 		TouchBarVolumeUpTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that removes an item.</summary>
 		[Field ("NSImageNameTouchBarRemoveTemplate")]
 		TouchBarRemoveTemplate,
 	}

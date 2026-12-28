@@ -1435,28 +1435,27 @@ namespace Foundation {
 	// macOS has defined this in AppKit as well, but starting with .NET we're going
 	// to use this one only.
 	/// <summary>An enumeration of valid styles for underlines or strikethroughs.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUnderlineStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Draws no underline or strikethrough.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a single line.</summary>
 		Single = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a single thick line.</summary>
 		Thick = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a double line.</summary>
 		Double = 0x09,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a solid line. Combine a pattern with a line style.</summary>
 		PatternSolid = 0x0000,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a dotted line. Combine a pattern with a line style.</summary>
 		PatternDot = 0x0100,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a dashed line. Combine a pattern with a line style.</summary>
 		PatternDash = 0x0200,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a line of alternating dashes and dots. Combine a pattern with a line style.</summary>
 		PatternDashDot = 0x0300,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a line of alternating dashes and pairs of dots. Combine a pattern with a line style.</summary>
 		PatternDashDotDot = 0x0400,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws the line only under words, not under whitespace.</summary>
 		ByWord = 0x8000,
 	}
 

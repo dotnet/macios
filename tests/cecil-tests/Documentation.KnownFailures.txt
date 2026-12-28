@@ -47768,7 +47768,6 @@ T:CoreText.CTFontManagerErrorKeys
 T:CoreVideo.CVFillExtendedPixelsCallBackDataStruct
 T:CoreVideo.CVImageBufferDisplayMaskRectangle
 T:CoreVideo.CVImageBufferDisplayMaskRectangleKeys
-T:CoreVideo.CVImageBufferYCbCrMatrix
 T:CoreVideo.CVMetalBufferCacheAttributes
 T:CoreVideo.CVOpenGLESTexture
 T:CoreVideo.CVOpenGLESTextureCache

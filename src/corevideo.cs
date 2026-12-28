@@ -585,25 +585,27 @@ namespace CoreVideo {
 		P22,
 	}
 
+	/// <summary>Enumerates the matrices used to convert between YCbCr and RGB that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferYCbCrMatrix)" /> and <see cref="CoreVideo.CVImageBuffer.GetYCbCrMatrixOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
 	enum CVImageBufferYCbCrMatrix {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The YCbCr matrix is unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.601-4 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_601_4")]
 		ItuR601_4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_SMPTE_240M_1995")]
 		Smpte240M1995,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The DCI-P3 YCbCr matrix. This value is no longer supported.</summary>
 		[Deprecated (PlatformName.iOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "This API is no longer supported.")]
@@ -611,7 +613,7 @@ namespace CoreVideo {
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "This API is no longer supported.")]
 		DciP3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P3 D65 YCbCr matrix. This value is no longer supported.</summary>
 		[Deprecated (PlatformName.iOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "This API is no longer supported.")]
@@ -619,7 +621,7 @@ namespace CoreVideo {
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "This API is no longer supported.")]
 		P3D65,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_2020")]
 		ItuR2020,
 	}

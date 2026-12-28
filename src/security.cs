@@ -103,7 +103,6 @@ namespace Security {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyMacAppStoreReceipt")]
 		NSString MacAppStoreReceipt { get; }
 
@@ -125,21 +124,18 @@ namespace Security {
 		///         <value>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyAppleRevocation")]
 		NSString AppleRevocation { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyApplePassbookSigning")]
 		NSString ApplePassbookSigning { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyApplePayIssuerEncryption")]
 		NSString ApplePayIssuerEncryption { get; }
 
@@ -197,21 +193,18 @@ namespace Security {
 		///         <value>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyRevocationFlags")]
 		NSString RevocationFlags { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecPolicyTeamIdentifier")]
 		NSString TeamIdentifier { get; }
 	}
 
 	/// <summary>Represents shared user name and password for a Website.</summary>
 	[Static]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV] // removed in tvOS 10
 	interface SecSharedCredential {
 		/// <summary>To be added.</summary>
@@ -244,7 +237,6 @@ namespace Security {
 	/// <summary>Contains keys that index trust data.</summary>
 	/// <remarks>To be added.</remarks>
 	[Static]
-	[MacCatalyst (13, 1)]
 	interface SecTrustResultKey {
 		/// <summary>Represents the value associated with the constant kSecTrustEvaluationDate</summary>
 		///         <value>
@@ -291,7 +283,6 @@ namespace Security {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecTrustCertificateTransparency")]
 		NSString CertificateTransparency { get; }
 
@@ -301,7 +292,6 @@ namespace Security {
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		[Field ("kSecTrustCertificateTransparencyWhiteList")]
 		NSString CertificateTransparencyWhiteList { get; }
@@ -335,33 +325,29 @@ namespace Security {
 	}
 
 	/// <summary>An enumeration whose values specify the <see cref="Security.SecRecord.KeyType" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	enum SecKeyType {
-		/// <summary>To be added.</summary>
+		/// <summary>The key type is not set.</summary>
 		Invalid = -1,
 
 		/// <summary>RSA algorithm.</summary>
 		[Field ("kSecAttrKeyTypeRSA")]
 		RSA = 0,
 
-		/// <summary>Elliptic curve DSA algorithm.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Elliptic curve algorithm. This is the legacy name for <see cref="ECSecPrimeRandom" />.</summary>
 		[Field ("kSecAttrKeyTypeEC")]
 		EC = 1,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Elliptic curve algorithm, using the P-192, P-256, P-384 or P-521 curve.</summary>
 		[Field ("kSecAttrKeyTypeECSECPrimeRandom")]
 		ECSecPrimeRandom = 2,
 	}
 
-	/// <summary>The kind of cryptographic key</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>The kind of cryptographic key.</summary>
 	enum SecKeyClass {
-		/// <summary>To be added.</summary>
+		/// <summary>The key class is not set.</summary>
 		Invalid = -1,
 
-		/// <summary>Public part of a symmetric key.</summary>
+		/// <summary>Public part of an asymmetric key.</summary>
 		[Field ("kSecAttrKeyClassPublic")]
 		Public = 0,
 
@@ -502,31 +488,24 @@ namespace Security {
 	[Static]
 	[Internal]
 	interface KeysAccessible {
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleWhenUnlocked")]
 		IntPtr WhenUnlocked { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleAfterFirstUnlock")]
 		IntPtr AfterFirstUnlock { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleAlways")]
 		IntPtr Always { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleWhenUnlockedThisDeviceOnly")]
 		IntPtr WhenUnlockedThisDeviceOnly { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly")]
 		IntPtr AfterFirstUnlockThisDeviceOnly { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleAlwaysThisDeviceOnly")]
 		IntPtr AlwaysThisDeviceOnly { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly")]
 		IntPtr WhenPasscodeSetThisDeviceOnly { get; }
 	}
@@ -616,7 +595,6 @@ namespace Security {
 		[Field ("kSecAttrEffectiveKeySize")]
 		NSString EffectiveKeySizeKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessControl")]
 		NSString AccessControlKey { get; }
 
@@ -654,7 +632,6 @@ namespace Security {
 		[Field ("kSecPublicKeyAttrs")]
 		NSString PublicKeyAttrsKey { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrTokenID")]
 		NSString TokenIDKey { get; }
 
@@ -795,23 +772,18 @@ namespace Security {
 	[Static]
 	[Internal]
 	interface SecAttributeKey {
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessible")]
 		IntPtr Accessible { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrSynchronizableAny")]
 		IntPtr SynchronizableAny { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrSynchronizable")]
 		IntPtr Synchronizable { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrSyncViewHint")]
 		IntPtr SyncViewHint { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessGroup")]
 		IntPtr AccessGroup { get; }
 
@@ -899,16 +871,13 @@ namespace Security {
 		[Field ("kSecAttrIsExtractable")]
 		IntPtr IsExtractable { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrTokenIDSecureEnclave")]
 		IntPtr SecureEnclave { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrAccessGroupToken")]
 		IntPtr AccessGroupToken { get; }
 
 		// note: 'kSecAttrPersistantReference' with the word "persistent" (correct) written with an 'a', so "persistant" (incorrect) was a typo in Xcode 9 beta 1
-		[MacCatalyst (13, 1)]
 		[Field ("kSecAttrPersistentReference")]
 		IntPtr PersistentReference { get; }
 	}
@@ -1067,14 +1036,12 @@ namespace Security {
 		[Field ("kSecUseItemList")]
 		IntPtr UseItemList { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecUseDataProtectionKeychain")]
 		IntPtr UseDataProtectionKeychain { get; }
 
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Field ("kSecUseOperationPrompt")]
 		IntPtr UseOperationPrompt { get; }
@@ -1082,16 +1049,13 @@ namespace Security {
 		[Deprecated (PlatformName.iOS, 9, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 11)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		[Field ("kSecUseNoAuthenticationUI")]
 		IntPtr UseNoAuthenticationUI { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecUseAuthenticationUI")]
 		IntPtr UseAuthenticationUI { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kSecUseAuthenticationContext")]
 		IntPtr UseAuthenticationContext { get; }
 
@@ -1130,7 +1094,6 @@ namespace Security {
 	}
 
 	/// <summary>Enumerates the algorithms that can be used with a <see cref="SecKey"/> to sign, verify, encrypt, decrypt or exchange keys.</summary>
-	[MacCatalyst (13, 1)]
 	enum SecKeyAlgorithm {
 		/// <summary>Raw RSA signing and verification. The input data can't be longer than the block size of the key; shorter data is accepted.</summary>
 		[Field ("kSecKeyAlgorithmRSASignatureRaw")]
@@ -1365,154 +1328,137 @@ namespace Security {
 		EcdhKeyExchangeCofactorX963Sha512,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-1 digest.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA1")]
 		RsaSignatureDigestPssSha1,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-224 digest.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA224")]
 		RsaSignatureDigestPssSha224,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-256 digest.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA256")]
 		RsaSignatureDigestPssSha256,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-384 digest.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA384")]
 		RsaSignatureDigestPssSha384,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input must be a SHA-512 digest.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureDigestPSSSHA512")]
 		RsaSignatureDigestPssSha512,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-1.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA1")]
 		RsaSignatureMessagePssSha1,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-224.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA224")]
 		RsaSignatureMessagePssSha224,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-256.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA256")]
 		RsaSignatureMessagePssSha256,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-384.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA384")]
 		RsaSignatureMessagePssSha384,
 
 		/// <summary>RSA signature with RSASSA-PSS padding. The input is the message, which is hashed with SHA-512.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmRSASignatureMessagePSSSHA512")]
 		RsaSignatureMessagePssSha512,
 
 		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha224AesGcm,
 
 		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha256AesGcm,
 
 		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha384AesGcm,
 
 		/// <summary>ECIES encryption and decryption with standard ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM")]
 		EciesEncryptionStandardVariableIvx963Sha512AesGcm,
 
 		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-224, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha224AesGcm,
 
 		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-256, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha256AesGcm,
 
 		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-384, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha384AesGcm,
 
 		/// <summary>ECIES encryption and decryption with cofactor ECDH key exchange, X9.63 key derivation with SHA-512, and AES-GCM. The IV is derived from the key exchange. This algorithm can encrypt data of any length.</summary>
-		[MacCatalyst (13, 1)]
 		[Field ("kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM")]
 		EciesEncryptionCofactorVariableIvx963Sha512AesGcm,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a message digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754")]
 		EcdsaSignatureDigestRfc4754,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-1 digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1")]
 		EcdsaSignatureDigestRfc4754Sha1,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-224 digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224")]
 		EcdsaSignatureDigestRfc4754Sha224,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-256 digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256")]
 		EcdsaSignatureDigestRfc4754Sha256,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-384 digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384")]
 		EcdsaSignatureDigestRfc4754Sha384,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input must be a SHA-512 digest.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512")]
 		EcdsaSignatureDigestRfc4754Sha512,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-1.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1")]
 		EcdsaSignatureMessageRfc4754Sha1,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-224.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224")]
 		EcdsaSignatureMessageRfc4754Sha224,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-256.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256")]
 		EcdsaSignatureMessageRfc4754Sha256,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-384.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384")]
 		EcdsaSignatureMessageRfc4754Sha384,
 
 		/// <summary>ECDSA signature, as the concatenated r and s values in big endian. The input is the message, which is hashed with SHA-512.</summary>
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Field ("kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512")]
 		EcdsaSignatureMessageRfc4754Sha512,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the predefined protocol version and cipher suite configurations for an <see cref="SslContext" />.</summary>
+	/// <remarks>Current systems don't enable RC4 cipher suites, even for configurations that used to include them.</remarks>
 	enum SslSessionConfig {
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The default configuration, which includes 3DES cipher suites but not RC4 cipher suites.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1520,19 +1466,19 @@ namespace Security {
 		[Field ("kSSLSessionConfig_default")]
 		Default,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration: TLS 1.2 with only perfect forward secrecy (PFS) cipher suites.</summary>
 		[Field ("kSSLSessionConfig_ATSv1")]
 		Ats1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration for TLS 1.2, where perfect forward secrecy (PFS) is optional.</summary>
 		[Field ("kSSLSessionConfig_ATSv1_noPFS")]
 		Ats1NoPfs,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites, but without 3DES or RC4.</summary>
 		[Field ("kSSLSessionConfig_standard")]
 		Standard,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and 3DES.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1540,11 +1486,11 @@ namespace Security {
 		[Field ("kSSLSessionConfig_RC4_fallback")]
 		RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 only, with the default cipher suites. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Field ("kSSLSessionConfig_TLSv1_fallback")]
 		Tls1Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus RC4 and 3DES. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1552,38 +1498,35 @@ namespace Security {
 		[Field ("kSSLSessionConfig_TLSv1_RC4_fallback")]
 		Tls1RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus older cipher suites, such as RC4.</summary>
 		[Field ("kSSLSessionConfig_legacy")]
 		Legacy,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and DHE cipher suites.</summary>
 		[Field ("kSSLSessionConfig_legacy_DHE")]
 		LegacyDhe,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.2 with only anonymous cipher suites.</summary>
 		[Field ("kSSLSessionConfig_anonymous")]
 		Anonymous,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with 3DES but not RC4.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		[Field ("kSSLSessionConfig_3DES_fallback")]
 		ThreeDesFallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus 3DES, but not RC4. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1)]
 		[Field ("kSSLSessionConfig_TLSv1_3DES_fallback")]
 		Tls1ThreeDesFallback,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Internal]
 	[Static]
 	interface SecKeyKeyExchangeParameterKey {
@@ -1594,7 +1537,6 @@ namespace Security {
 		NSString SharedInfoKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("SecKeyKeyExchangeParameterKey")]
 	interface SecKeyKeyExchangeParameter {
 
@@ -1610,7 +1552,6 @@ namespace Security {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Internal]
 	[Static]
 	interface SecSharedCredentialKeys {
@@ -1620,7 +1561,6 @@ namespace Security {
 		[Field ("kSecAttrAccount")]
 		NSString AccountKey { get; }
 
-		[MacCatalyst (14, 0)]
 		[Field ("kSecSharedPassword")]
 		NSString PasswordKey { get; }
 
@@ -1629,7 +1569,6 @@ namespace Security {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("SecSharedCredentialKeys")]
 	interface SecSharedCredentialInfo {
 

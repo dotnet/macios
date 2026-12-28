@@ -201,8 +201,6 @@ F:CoreGraphics.RMatrix3.M33
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.FillCallBack
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.UserInfo
 F:CoreVideo.CVFillExtendedPixelsCallBackDataStruct.Version
-F:FileProvider.NSFileProviderItemCapabilities.Evicting
-F:FileProvider.NSFileProviderItemCapabilities.ExcludingFromSync
 F:FileProvider.NSFileProviderTypeAndCreator.Creator
 F:FileProvider.NSFileProviderTypeAndCreator.Type
 F:Foundation.NSCalendarType.Bangla

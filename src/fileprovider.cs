@@ -275,29 +275,31 @@ namespace FileProvider {
 	[Native]
 	[Flags]
 	enum NSFileProviderItemCapabilities : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The file can be opened for reading. For a folder, this is the same as <see cref="ContentEnumerating" />.</summary>
 		Reading = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The file can be opened for writing. For a folder, this is the same as <see cref="AddingSubItems" />.</summary>
 		Writing = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be moved to another folder.</summary>
 		Reparenting = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be renamed.</summary>
 		Renaming = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be moved to the trash.</summary>
 		Trashing = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be deleted.</summary>
 		Deleting = 1 << 5,
+		/// <summary>The item can be evicted, which removes its local copy once it's fully uploaded, not in use and has no local changes.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Evicting = 1 << 6,
+		/// <summary>The item can be excluded from sync.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		ExcludingFromSync = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Items can be imported into the folder. For a file, this is the same as <see cref="Writing" />.</summary>
 		AddingSubItems = Writing,
-		/// <summary>To be added.</summary>
+		/// <summary>The folder's contents can be enumerated. For a file, this is the same as <see cref="Reading" />.</summary>
 		ContentEnumerating = Reading,
 	}
 

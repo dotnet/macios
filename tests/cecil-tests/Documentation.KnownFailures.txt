@@ -47736,7 +47736,6 @@ T:CoreMotion.CMHeadphoneDeviceMotionHandler
 T:CoreMotion.CMHeadphoneMotionManager
 T:CoreMotion.CMHighFrequencyHeartRateData
 T:CoreMotion.CMOdometerData
-T:CoreMotion.CMPedometerEventType
 T:CoreMotion.CMRecordedPressureData
 T:CoreMotion.CMRecordedRotationRateData
 T:CoreMotion.CMRotationRateData

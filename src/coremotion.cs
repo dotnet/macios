@@ -1004,12 +1004,13 @@ namespace CoreMotion {
 		CMAuthorizationStatus AuthorizationStatus { get; }
 	}
 
+	/// <summary>Enumerates the transitions in the user's walking or running activity that a pedometer reports.</summary>
 	[NoTV]
 	[Native]
 	public enum CMPedometerEventType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user paused their activity.</summary>
 		Pause,
-		/// <summary>To be added.</summary>
+		/// <summary>The user resumed their activity.</summary>
 		Resume,
 	}
 

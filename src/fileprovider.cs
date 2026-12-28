@@ -149,36 +149,53 @@ namespace FileProvider {
 	[ErrorDomain ("NSFileProviderErrorDomain")]
 	[Native ("NSFileProviderErrorCode")]
 	enum NSFileProviderError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user credentials can't be verified.</summary>
 		NotAuthenticated = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>An item with the same parent and file name (or a file name that differs only in case) already exists.</summary>
 		FilenameCollision = -1001,
-		/// <summary>To be added.</summary>
+		/// <summary>The sync anchor is too old, and the system must sync again from scratch.</summary>
 		SyncAnchorExpired = -1002,
-		/// <summary>To be added.</summary>
+		/// <summary>The page token is too old, and the system must sync again from scratch. This is the same value as <see cref="SyncAnchorExpired" />.</summary>
 		PageExpired = SyncAnchorExpired,
-		/// <summary>To be added.</summary>
+		/// <summary>The item wasn't uploaded because it would exceed the account's quota.</summary>
 		InsufficientQuota = -1003,
-		/// <summary>To be added.</summary>
+		/// <summary>The servers couldn't be reached.</summary>
 		ServerUnreachable = -1004,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested item doesn't exist.</summary>
 		NoSuchItem = -1005,
+		/// <summary>The provider rejected the deletion of the item. In Apple's headers this value is named <c>NSFileProviderErrorDeletionRejected</c>.</summary>
 		VersionOutOfDate = -1006,
+		/// <summary>A directory that isn't empty can't be deleted non-recursively.</summary>
 		DirectoryNotEmpty = -1007,
+		/// <summary>No file provider could be found in the app.</summary>
 		ProviderNotFound = -2001,
+		/// <summary>The app's file provider was disabled because of app translocation.</summary>
 		ProviderTranslocated = -2002,
+		/// <summary>The file provider registered in the system is an older version than the one in this app.</summary>
 		OlderExtensionVersionRunning = -2003,
+		/// <summary>The file provider registered in the system is a newer version than the one in this app.</summary>
 		NewerExtensionVersionFound = -2004,
+		/// <summary>Synchronization can't happen. When a provider returns this error for an item, the system doesn't retry syncing that item until the operating system or the extension is updated, or the item is modified on disk.</summary>
 		CannotSynchronize = -2005,
+		/// <summary>A directory couldn't be evicted because it contains items that can't be evicted.</summary>
 		NonEvictableChildren = -2006,
+		/// <summary>An item couldn't be evicted because it has edits that haven't been synced yet.</summary>
 		UnsyncedEdits = -2007,
+		/// <summary>An item couldn't be evicted because it doesn't have the <see cref="FileProvider.NSFileProviderItemCapabilities.Evicting" /> capability.</summary>
 		NonEvictable = -2008,
+		/// <summary>The requested version of the item is no longer available.</summary>
 		VersionNoLongerAvailable = -2009,
+		/// <summary>The provider doesn't want to sync the item, so the item is excluded from sync.</summary>
 		ExcludedFromSync = -2010,
+		/// <summary>The operation couldn't be completed because the user disabled the domain.</summary>
 		DomainDisabled = -2011,
+		/// <summary>The system is temporarily unable to handle requests for the domain. The same call is expected to succeed later.</summary>
 		ProviderDomainTemporarilyUnavailable = -2012,
+		/// <summary>No domain with the identifier used to create the file provider manager is registered in the system.</summary>
 		ProviderDomainNotFound = -2013,
+		/// <summary>The system couldn't find a launchable <c>com.apple.fileprovider-nonui</c> app extension for the domain's app bundle.</summary>
 		ApplicationExtensionNotFound = -2014,
+		/// <summary>A modification that was set to fail on conflicts failed because it conflicts with the version on the server.</summary>
 		LocalVersionConflictingWithServer = -2015,
 	}
 

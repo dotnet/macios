@@ -282,7 +282,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetRestaurantGuestIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetRestaurantGuestIntentResponseCode : long {

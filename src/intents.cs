@@ -959,6 +959,7 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 		/// <summary>Developers should use this code to indicate that the messaging service is not currently available.</summary>
 		FailureMessageServiceNotAvailable,
+		/// <summary>The message could not be sent because the user must authenticate in the app.</summary>
 		FailureRequiringInAppAuthentication,
 	}
 

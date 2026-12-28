@@ -1948,7 +1948,7 @@ namespace Intents {
 		CredentialsUnverified = 1,
 		/// <summary>The payer had no account.</summary>
 		NoAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The selected payer does not have a valid handle for the payment request.</summary>
 		NoValidHandle,
 	}
 

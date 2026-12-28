@@ -47915,7 +47915,6 @@ T:Foundation.NSFileManager
 T:Foundation.NSFileManager_NSUserInformation
 T:Foundation.NSFileManagerFetchLatestRemoteVersionOfItemHandler
 T:Foundation.NSFileManagerSyncForUbiquitousItemHandler
-T:Foundation.NSFileManagerUnmountOptions
 T:Foundation.NSFileManagerUploadLocalVersionOfUbiquitousItemHandler
 T:Foundation.NSFileProviderService
 T:Foundation.NSFileVersion

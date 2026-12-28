@@ -22350,15 +22350,16 @@ namespace Foundation {
 		PostToAllSessions = (1 << 1),
 	}
 
+	/// <summary>Enumerates the options for unmounting a volume with <see cref="Foundation.NSFileManager.UnmountVolume(Foundation.NSUrl,Foundation.NSFileManagerUnmountOptions,System.Action{Foundation.NSError})" />.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSFileManagerUnmountOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>If the volume is on a partitioned disk, all the volumes on that disk are unmounted, and then the disk is ejected (if it can be ejected).</summary>
 		AllPartitionsAndEjectDisk = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>No user interface is shown during the unmount operation.</summary>
 		WithoutUI = 1 << 1,
 	}
 

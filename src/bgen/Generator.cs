@@ -5021,10 +5021,10 @@ public partial class Generator : IMemberGatherer {
 	}
 
 	// A [FactoryMethod] can only be applied to an Objective-C 'init' selector: either "init"
-	// itself, or a selector that starts with "init" followed by an uppercase letter.
+	// itself (including "init:"), or a selector that starts with "init" followed by an uppercase letter.
 	static bool IsInitSelector (string selector)
 	{
-		if (selector == "init")
+		if (selector == "init" || selector.StartsWith ("init:", StringComparison.Ordinal))
 			return true;
 		return selector.Length > 4 && selector.StartsWith ("init", StringComparison.Ordinal) && char.IsUpper (selector [4]);
 	}

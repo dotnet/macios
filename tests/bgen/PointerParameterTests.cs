@@ -21,7 +21,7 @@ namespace GeneratorTests {
 		{
 			var bgen = BuildFile (profile, "pointer-parameters.cs");
 			var type = bgen.ApiAssembly.MainModule.GetType ("PointerParameters.PointerBindings");
-			foreach (var name in new [] { "Points", "Ranges", "Prefix", "Unsigned", "Three", "Result", "Point", "Empty", "Nullable", "Member", "StaticMember", "FieldMember", "StaticFieldMember", "ConstantMember", "TwoArrays", "Keyword" }) {
+			foreach (var name in new [] { "Points", "Ranges", "Prefix", "Unsigned", "Three", "Result", "Point", "Empty", "Nullable", "Member", "InitializePoints", "StaticMember", "FieldMember", "StaticFieldMember", "ConstantMember", "TwoArrays", "Keyword" }) {
 				var method = type.Methods.Single (method => method.Name == name);
 				Assert.That (method.IsVirtual, Is.False, name + ": outgoing only");
 				Assert.That (method.CustomAttributes.Any (attribute => attribute.AttributeType.Name == "ExportAttribute"), Is.True, name + ": selector metadata");
@@ -138,11 +138,13 @@ namespace GeneratorTests {
 		[TestCase ("", "", "NativeHandle Constructor ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member")]
 		[TestCase ("", "[FactoryMethod]", "NativeHandle Create ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:")]
 		[TestCase ("", "", "NativeHandle Initialize ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:")]
+		[TestCase ("", "", "NativeHandle Initialize ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "initWithPoints:", "Bind")]
+		[TestCase ("", "", "NativeHandle Initialize ([PointerAsArray (LengthFromMember = \"Count\")] CGPoint [] value);", "static length member", "init:")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, ref int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, out int count);", "integral parameter")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, float count);", "integral type")]
 		[TestCase ("", "", "void Method ([PointerAsArray (LengthFromParameter = \"count\")] CGPoint [] value, bool count);", "integral type")]
-		public void InvalidArrayContext (string typeAttributes, string methodAttributes, string method, string diagnostic, string selector = "method:")
+		public void InvalidArrayContext (string typeAttributes, string methodAttributes, string method, string diagnostic, string selector = "method:", string selectorAttribute = "Export")
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.macOSMobile.AsPlatform ());
 			var bgen = new BGenTool { Profile = Profile.macOSMobile };
@@ -154,7 +156,7 @@ namespace GeneratorTests {
 					{{typeAttributes}}
 					[BaseType (typeof (NSObject))]
 					interface Binding {
-						[Export ("{{selector}}")]
+						[{{selectorAttribute}} ("{{selector}}")]
 						{{methodAttributes}}
 						{{method}}
 						[Export ("count")]
@@ -191,6 +193,9 @@ namespace GeneratorTests {
 		[TestCase ("", "[Mac (14, 0)]", "", "[Mac (15, 0)]", false)]
 		[TestCase ("", "[Mac (15, 0)]", "[Mac (15, 0)]", "", true)]
 		[TestCase ("[Mac (15, 0)]", "", "[Mac (15, 0)]", "", true)]
+		[TestCase ("", "", "[Mac (14, 0)]", "", true)]
+		[TestCase ("", "", "[Mac (13, 0)]", "", true)]
+		[TestCase ("", "", "[Mac (15, 0)]", "", false)]
 		public void ArrayLengthAvailability (string typeAvailability, string methodAvailability, string propertyAvailability, string getterAvailability, bool valid)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.macOSMobile.AsPlatform ());

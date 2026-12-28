@@ -73,6 +73,9 @@ namespace PointerParameters {
 		[Export ("member:")]
 		void Member ([PointerAsArray (LengthFromMember = nameof (Count))] CGPoint [] values);
 
+		[Export ("initializePoints:")]
+		void InitializePoints ([PointerAsArray (LengthFromMember = nameof (Count))] CGPoint [] values);
+
 		[Export ("staticCount")]
 		[Static]
 		int StaticCount { get; }

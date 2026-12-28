@@ -82,13 +82,15 @@ public partial class Generator {
 		if (ReflectionExtensions.IsUnavailable (getterAvailability.ToArray (), CurrentPlatform))
 			return false;
 
-		Version? GetIntroducedVersion (AvailabilityBaseAttribute [] attributes)
+		var minimum = Xamarin.SdkVersions.GetMinVersion (CurrentPlatform.AsApplePlatform ());
+		Version GetIntroducedVersion (AvailabilityBaseAttribute [] attributes)
 		{
 			var platform = CurrentPlatform;
 			if (platform == PlatformName.MacCatalyst && !attributes.Any (attribute => attribute.Platform == platform))
 				platform = PlatformName.iOS;
-			return attributes.Where (attribute => attribute.Platform == platform && attribute.AvailabilityKind == AvailabilityKind.Introduced)
+			var version = attributes.Where (attribute => attribute.Platform == platform && attribute.AvailabilityKind == AvailabilityKind.Introduced)
 				.Select (attribute => attribute.Version).OrderByDescending (version => version).FirstOrDefault ();
+			return version is null || version < minimum ? minimum : version;
 		}
 
 		return GetIntroducedVersion (getterAvailability.ToArray ()) <= GetIntroducedVersion (methodAvailability);
@@ -146,7 +148,7 @@ public partial class Generator {
 				throw InvalidPointerParameter (parameter, "LengthFromMember must name a readable integral property or field.");
 			}
 			if ((AttributeManager.IsStatic (method) || method.Name == "Constructor" || AttributeManager.HasAttribute<FactoryMethodAttribute> (method) ||
-				IsInitSelector (GetExportAttribute (method)?.Selector ?? "")) && !isStatic)
+				IsInitSelector (GetExportAttribute (method)?.Selector ?? GetBindAttribute (method)?.Selector ?? "")) && !isStatic)
 				throw InvalidPointerParameter (parameter, "A static method or initializer requires a static length member.");
 			if (member is FieldInfo constant && constant.IsLiteral && !lengthType.IsEnum) {
 				expression = Convert.ToString (constant.GetRawConstantValue (), System.Globalization.CultureInfo.InvariantCulture) ??

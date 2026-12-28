@@ -20,8 +20,10 @@ Specify exactly one length source:
 * `LengthFromParameter`: the name of an integral, by-value parameter.
 * `LengthFromMember`: the name of a readable integral property or field. Static
   methods require a static member. Instance members are not available in
-  constructors or methods with an Objective-C initializer selector. A property's
-  getter must be available wherever the binding method is available. Fields in
+  constructors or methods with an Objective-C initializer selector, whether
+  declared with `[Export]` or `[Bind]`. A property's getter must be available
+  wherever the binding method is available; versions at or below the platform's
+  supported minimum are treated as available from that minimum. Fields in
   the API definition must be constants. Member lengths are not supported on categories.
 * `Length`: a nonnegative constant number of elements.
 

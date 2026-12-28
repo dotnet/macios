@@ -47,11 +47,11 @@ namespace CoreMidi {
 		FourteenBit = 1,
 		/// <summary>Registered parameters (RPN) with 7-bit values. Parameter numbers range from 0 to 16383.</summary>
 		SevenBitRpn = 2,
-		/// <summary>Registered parameters (RPN) with 14-bit values.</summary>
+		/// <summary>Registered parameters (RPN) with 14-bit values. Parameter numbers range from 0 to 16383.</summary>
 		FourteenBitRpn = 3,
-		/// <summary>Non-registered parameters (NRPN) with 7-bit values.</summary>
+		/// <summary>Non-registered parameters (NRPN) with 7-bit values. Parameter numbers range from 0 to 16383.</summary>
 		SevenBitNRpn = 4,
-		/// <summary>Non-registered parameters (NRPN) with 14-bit values.</summary>
+		/// <summary>Non-registered parameters (NRPN) with 14-bit values. Parameter numbers range from 0 to 16383.</summary>
 		FourteenBitNRpn = 5,
 	}
 

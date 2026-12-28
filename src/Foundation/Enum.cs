@@ -1839,16 +1839,15 @@ namespace Foundation {
 	}
 
 	/// <summary>The unit to be used by a <see cref="Foundation.NSEnergyFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSEnergyFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Joules.</summary>
 		Joule = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilojoules.</summary>
 		Kilojoule = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Calories, also called small calories.</summary>
 		Calorie = (7 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilocalories, also called large calories or food calories.</summary>
 		Kilocalorie = (7 << 8) + 2,
 	}
 

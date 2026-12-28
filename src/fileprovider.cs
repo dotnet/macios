@@ -275,9 +275,9 @@ namespace FileProvider {
 	[Native]
 	[Flags]
 	enum NSFileProviderItemCapabilities : ulong {
-		/// <summary>The file can be opened for reading. For a folder, this is the same as <see cref="ContentEnumerating" />.</summary>
+		/// <summary>The file can be opened for reading. For a folder, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.ContentEnumerating" />.</summary>
 		Reading = 1 << 0,
-		/// <summary>The file can be opened for writing. For a folder, this is the same as <see cref="AddingSubItems" />.</summary>
+		/// <summary>The file can be opened for writing. For a folder, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.AddingSubItems" />.</summary>
 		Writing = 1 << 1,
 		/// <summary>The item can be moved to another folder.</summary>
 		Reparenting = 1 << 2,
@@ -297,9 +297,9 @@ namespace FileProvider {
 		[NoTV]
 		[NoMacCatalyst]
 		ExcludingFromSync = 1 << 7,
-		/// <summary>Items can be imported into the folder. For a file, this is the same as <see cref="Writing" />.</summary>
+		/// <summary>Items can be imported into the folder. For a file, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.Writing" />.</summary>
 		AddingSubItems = Writing,
-		/// <summary>The folder's contents can be enumerated. For a file, this is the same as <see cref="Reading" />.</summary>
+		/// <summary>The folder's contents can be enumerated. For a file, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.Reading" />.</summary>
 		ContentEnumerating = Reading,
 	}
 

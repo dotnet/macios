@@ -59,38 +59,37 @@ namespace Darwin {
 		public IntPtr /* void */ UserData;
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Actions, delivery options, and status flags for kernel queue events.</summary>
 	[Flags]
 	public enum EventFlags : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>Register an event and enable it unless it is explicitly disabled.</summary>
 		Add = 0x0001,
-		/// <summary>To be added.</summary>
+		/// <summary>Remove the event registration from the queue.</summary>
 		Delete = 0x0002,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the queue to report the event.</summary>
 		Enable = 0x0004,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep the registration but stop reporting the event.</summary>
 		Disable = 0x0008,
-		/// <summary>To be added.</summary>
+		/// <summary>Report the event once, then remove its registration.</summary>
 		OneShot = 0x0010,
-		/// <summary>To be added.</summary>
+		/// <summary>Reset the event state after reporting it.</summary>
 		Clear = 0x0020,
-		/// <summary>To be added.</summary>
+		/// <summary>Return a receipt for the change without draining pending events. The receipt has <see cref="Error" /> set, with zero in its data field on success.</summary>
 		Receipt = 0x0040,
-		/// <summary>To be added.</summary>
+		/// <summary>Disable the event after reporting it, without removing the registration.</summary>
 		Dispatch = 0x0080,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The first filter-specific bit in the event flags, used for poll behavior by the read filter.</summary>
 		Flag0 = 0x1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The second filter-specific bit in the event flags, used for out-of-band data by the read filter.</summary>
 		Flag1 = 0x2000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the event flag bits reserved by the system.</summary>
 		SystemFlags = unchecked(0xf000),
 
 		// Return values.
-		/// <summary>To be added.</summary>
+		/// <summary>The event source reported an end-of-file condition.</summary>
 		EOF = 0x8000,
-		/// <summary>To be added.</summary>
+		/// <summary>The event data field contains a native error code, or zero for a successful receipt.</summary>
 		Error = 0x4000,
 	}
 

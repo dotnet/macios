@@ -3038,7 +3038,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierStairDescentSpeed")]
 		StairDescentSpeed,
 
-		/// <summary>Percentage of walking time in which the two feet show an asymmetric pattern.</summary>
+		/// <summary>Percentage of steps on flat ground in which one foot moves faster or slower than the other.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingAsymmetryPercentage")]
 		WalkingAsymmetryPercentage,
@@ -3143,7 +3143,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierCyclingSpeed")]
 		CyclingSpeed,
 
-		/// <summary>Reduction in environmental sound level, measured in A-weighted decibels.</summary>
+		/// <summary>Reduction in environmental sound level while wearing noise-reducing headphones, measured in A-weighted decibels.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierEnvironmentalSoundReduction")]
 		EnvironmentalSoundReduction,

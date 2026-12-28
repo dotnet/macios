@@ -47517,7 +47517,6 @@ T:CoreData.NSPersistentHistoryToken
 T:CoreData.NSPersistentHistoryTransaction
 T:CoreData.NSStagedMigrationManager
 T:CoreFoundation.CFArray
-T:CoreFoundation.CFStringTransform
 T:CoreFoundation.CGAffineTransformComponents
 T:CoreFoundation.OSLog
 T:CoreGraphics.CGAdaptiveKeys

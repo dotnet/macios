@@ -35,40 +35,41 @@ using System.ComponentModel;
 
 namespace ImageKit {
 
+	/// <summary>Specifies which tool handles interaction with an image view.</summary>
 	enum IKToolMode { // Constants introduced in 10.5 and 10.6
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user annotate the image.</summary>
 		[Field ("IKToolModeAnnotate")]
 		Annotate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user choose the region of the image to keep.</summary>
 		[Field ("IKToolModeCrop")]
 		Crop,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user pan the image in its view.</summary>
 		[Field ("IKToolModeMove")]
 		Move,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Disables image tools.</summary>
 		[Field ("IKToolModeNone")]
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user rotate the image interactively.</summary>
 		[Field ("IKToolModeRotate")]
 		Rotate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user select a region of the image.</summary>
 		[Field ("IKToolModeSelect")]
 		Select,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user select an elliptical region of the image.</summary>
 		[Field ("IKToolModeSelectEllipse")]
 		SelectEllipse,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user draw a freehand selection around part of the image.</summary>
 		[Field ("IKToolModeSelectLasso")]
 		SelectLasso,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the user select a rectangular region of the image.</summary>
 		[Field ("IKToolModeSelectRect")]
 		SelectRect,
 	}

@@ -48495,7 +48495,6 @@ T:ImageKit.IKPictureTaker
 T:ImageKit.IKSaveOptions
 T:ImageKit.IKScannerDeviceView
 T:ImageKit.IKSlideshow
-T:ImageKit.IKToolMode
 T:ImageKit.SaveOptionsShouldShowUTType
 T:Intents.INAddMediaIntent
 T:Intents.INAddMediaIntentResponse

@@ -13,6 +13,7 @@ using CoreFoundation;
 using CoreGraphics;
 using CoreLocation;
 using CoreMedia;
+using CoreMidi;
 using CoreVideo;
 using GameController;
 using GameplayKit;
@@ -28,7 +29,6 @@ using Darwin;
 #endif
 
 #if !TVOS
-using CoreMidi;
 using CoreMotion;
 #endif
 
@@ -487,6 +487,30 @@ namespace MonoTouchFixtures {
 			yield return Case<CMQuaternion> (new CMQuaternion (1, 0, 0, 0));
 			yield return Case<CMRotationRate> (new CMRotationRate (1, 0, 0));
 #endif
+			yield return Case<MidiEventPacket> (new MidiEventPacket { Timestamp = 1 }, new MidiEventPacket { WordCount = 1 });
+			yield return Case<MidiUniversalMessage> (WithFirstByteSet<MidiUniversalMessage> ());
+			yield return Case<MidiUniversalMessageUtility> (WithFirstByteSet<MidiUniversalMessageUtility> ());
+			yield return Case<MidiUniversalMessageSystem> (WithFirstByteSet<MidiUniversalMessageSystem> ());
+			yield return Case<MidiUniversalMessageChannelVoice1Note> (WithFirstByteSet<MidiUniversalMessageChannelVoice1Note> ());
+			yield return Case<MidiUniversalMessageChannelVoice1PolyPressure> (WithFirstByteSet<MidiUniversalMessageChannelVoice1PolyPressure> ());
+			yield return Case<MidiUniversalMessageChannelVoice1ControlChange> (WithFirstByteSet<MidiUniversalMessageChannelVoice1ControlChange> ());
+			yield return Case<MidiUniversalMessageChannelVoice1> (WithFirstByteSet<MidiUniversalMessageChannelVoice1> ());
+			yield return Case<MidiUniversalMessageSysEx> (WithFirstByteSet<MidiUniversalMessageSysEx> ());
+			yield return Case<MidiUniversalMessageChannelVoice2Note> (WithFirstByteSet<MidiUniversalMessageChannelVoice2Note> ());
+			yield return Case<MidiUniversalMessageChannelVoice2PolyPressure> (WithFirstByteSet<MidiUniversalMessageChannelVoice2PolyPressure> ());
+			yield return Case<MidiUniversalMessageChannelVoice2ControlChange> (WithFirstByteSet<MidiUniversalMessageChannelVoice2ControlChange> ());
+			yield return Case<MidiUniversalMessageChannelVoice2ProgramChange> (WithFirstByteSet<MidiUniversalMessageChannelVoice2ProgramChange> ());
+			yield return Case<MidiUniversalMessageChannelVoice2ChannelPressure> (WithFirstByteSet<MidiUniversalMessageChannelVoice2ChannelPressure> ());
+			yield return Case<MidiUniversalMessageChannelVoice2PitchBend> (WithFirstByteSet<MidiUniversalMessageChannelVoice2PitchBend> ());
+			yield return Case<MidiUniversalMessageChannelVoice2PerNoteController> (WithFirstByteSet<MidiUniversalMessageChannelVoice2PerNoteController> ());
+			yield return Case<MidiUniversalMessageChannelVoice2Controller> (WithFirstByteSet<MidiUniversalMessageChannelVoice2Controller> ());
+			yield return Case<MidiUniversalMessageChannelVoice2PerNotePitchBend> (WithFirstByteSet<MidiUniversalMessageChannelVoice2PerNotePitchBend> ());
+			yield return Case<MidiUniversalMessageChannelVoice2PerNoteManagement> (WithFirstByteSet<MidiUniversalMessageChannelVoice2PerNoteManagement> ());
+			yield return Case<MidiUniversalMessageChannelVoice2> (WithFirstByteSet<MidiUniversalMessageChannelVoice2> ());
+			yield return Case<MidiUniversalMessageSysEx8> (WithFirstByteSet<MidiUniversalMessageSysEx8> ());
+			yield return Case<MidiUniversalMessageMixedDataSet> (WithFirstByteSet<MidiUniversalMessageMixedDataSet> ());
+			yield return Case<MidiUniversalMessageData128> (WithFirstByteSet<MidiUniversalMessageData128> ());
+			yield return Case<MidiUniversalMessageUnknown> (WithFirstByteSet<MidiUniversalMessageUnknown> ());
 #if HAS_GLKIT
 			yield return Case<global::GLKit.GLKVertexAttributeParameters> (new global::GLKit.GLKVertexAttributeParameters { Size = 1 });
 #endif
@@ -534,6 +558,14 @@ namespace MonoTouchFixtures {
 #if MONOMAC || (__IOS__ && !__MACCATALYST__) || (__MACCATALYST__ && !XAMCORE_5_0)
 			yield return Case<global::FileProvider.NSFileProviderTypeAndCreator> (new global::FileProvider.NSFileProviderTypeAndCreator { Type = 1 });
 #endif
+		}
+
+		// For read-only structs that have no public way to create a non-default value.
+		static unsafe T WithFirstByteSet<T> () where T : unmanaged
+		{
+			var value = default (T);
+			*(byte*) &value = 1;
+			return value;
 		}
 
 		static NVector16b [] ByteVectors ()

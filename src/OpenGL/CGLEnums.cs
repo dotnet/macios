@@ -24,49 +24,48 @@
 #nullable enable
 
 namespace OpenGL {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Status codes returned by macOS Core OpenGL operations.</summary>
 	[SupportedOSPlatform ("macos")]
 	[ObsoletedOSPlatform ("macos10.14", "Use 'Metal' Framework instead.")]
 	[NativeName ("_CGLError")]
 	public enum CGLErrorCode : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		NoError = 0,        /* no error */
-		/// <summary>To be added.</summary>
+		/// <summary>A pixel format attribute is invalid.</summary>
 		BadAttribute = 10000,   /* invalid pixel format attribute  */
-		/// <summary>To be added.</summary>
+		/// <summary>A renderer property is invalid.</summary>
 		BadProperty = 10001,    /* invalid renderer property       */
-		/// <summary>To be added.</summary>
+		/// <summary>The pixel format is invalid.</summary>
 		BadPixelFormat = 10002, /* invalid pixel format            */
-		/// <summary>To be added.</summary>
+		/// <summary>The renderer information object is invalid.</summary>
 		BadRendererInfo = 10003,    /* invalid renderer info           */
-		/// <summary>To be added.</summary>
+		/// <summary>The OpenGL context is invalid.</summary>
 		BadContext = 10004, /* invalid context                 */
-		/// <summary>To be added.</summary>
+		/// <summary>The drawing surface is invalid.</summary>
 		BadDrawable = 10005,    /* invalid drawable                */
-		/// <summary>To be added.</summary>
+		/// <summary>The graphics device is invalid.</summary>
 		BadDisplay = 10006, /* invalid graphics device         */
-		/// <summary>To be added.</summary>
+		/// <summary>The OpenGL context is in an invalid state.</summary>
 		BadState = 10007,   /* invalid context state           */
-		/// <summary>To be added.</summary>
+		/// <summary>A numeric argument is invalid.</summary>
 		BadValue = 10008,   /* invalid numerical value         */
-		/// <summary>To be added.</summary>
+		/// <summary>The context supplied for sharing OpenGL objects is invalid.</summary>
 		BadMatch = 10009,   /* invalid share context           */
-		/// <summary>To be added.</summary>
+		/// <summary>An argument is not a valid enumeration value for this operation.</summary>
 		BadEnumeration = 10010, /* invalid enumerant               */
-		/// <summary>To be added.</summary>
+		/// <summary>The offscreen drawing surface is invalid.</summary>
 		BadOffScreen = 10011,   /* invalid offscreen drawable      */
-		/// <summary>To be added.</summary>
+		/// <summary>The fullscreen drawing surface is invalid.</summary>
 		BadFullScreen = 10012,  /* invalid offscreen drawable      */
-		/// <summary>To be added.</summary>
+		/// <summary>The window is invalid.</summary>
 		BadWindow = 10013,  /* invalid window                  */
-		/// <summary>To be added.</summary>
+		/// <summary>An argument contains an invalid pointer.</summary>
 		BadAddress = 10014, /* invalid pointer                 */
-		/// <summary>To be added.</summary>
+		/// <summary>The code module is invalid.</summary>
 		BadCodeModule = 10015,  /* invalid code module             */
-		/// <summary>To be added.</summary>
+		/// <summary>The requested memory allocation failed.</summary>
 		BadAlloc = 10016,   /* invalid memory allocation       */
-		/// <summary>To be added.</summary>
+		/// <summary>The Core Graphics connection is invalid.</summary>
 		BadConnection = 10017,  /* invalid CoreGraphics connection */
 
 	}

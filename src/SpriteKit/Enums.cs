@@ -219,75 +219,75 @@ namespace SpriteKit {
 	/// <summary>Enumerates how neighboring tiles may be automatically placed.</summary>
 	[Native]
 	public enum SKTileAdjacencyMask : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile above.</summary>
 		Up = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the upper right.</summary>
 		UpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the right.</summary>
 		Right = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the lower right.</summary>
 		LowerRight = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile below.</summary>
 		Down = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the lower left.</summary>
 		LowerLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the left.</summary>
 		Left = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the upper left.</summary>
 		UpperLeft = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>All eight neighboring tiles in a grid or isometric tile set.</summary>
 		All = Up | UpperRight | Right | LowerRight | Down | LowerLeft | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile above.</summary>
 		HexFlatUp = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the upper right.</summary>
 		HexFlatUpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the lower right.</summary>
 		HexFlatLowerRight = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile below.</summary>
 		HexFlatDown = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the lower left.</summary>
 		HexFlatLowerLeft = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the upper left.</summary>
 		HexFlatUpperLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, all six neighboring tiles.</summary>
 		HexFlatAll = HexFlatUp | HexFlatUpperRight | HexFlatLowerRight | HexFlatDown | HexFlatLowerLeft | HexFlatUpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the upper left.</summary>
 		HexPointyUpperLeft = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the upper right.</summary>
 		HexPointyUpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the right.</summary>
 		HexPointyRight = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the lower right.</summary>
 		HexPointyLowerRight = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the lower left.</summary>
 		HexPointyLowerLeft = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the left.</summary>
 		HexPointyLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, all six neighboring tiles.</summary>
 		HexPointyAll = HexPointyUpperLeft | HexPointyUpperRight | HexPointyRight | HexPointyLowerRight | HexPointyLowerLeft | HexPointyLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces up.</summary>
 		UpEdge = Right | LowerRight | Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the upper right.</summary>
 		UpperRightEdge = Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces right.</summary>
 		RightEdge = Down | LowerLeft | Left | UpperLeft | Up,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the lower right.</summary>
 		LowerRightEdge = Left | UpperLeft | Up,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces down.</summary>
 		DownEdge = Up | UpperRight | Right | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the lower left.</summary>
 		LowerLeftEdge = Up | UpperRight | Right,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces left.</summary>
 		LeftEdge = Up | UpperRight | Right | LowerRight | Down,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the upper left.</summary>
 		UpperLeftEdge = Right | LowerRight | Down,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the upper right.</summary>
 		UpperRightCorner = Up | UpperRight | Right | LowerRight | Down | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the lower right.</summary>
 		LowerRightCorner = Up | UpperRight | Right | LowerRight | Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the lower left.</summary>
 		LowerLeftCorner = Up | Right | LowerRight | Down | LowerLeft | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the upper left.</summary>
 		UpperLeftCorner = Up | UpperRight | Right | Down | LowerLeft | Left | UpperLeft,
 	}
 

@@ -15,9 +15,9 @@ namespace MediaAccessibility {
 	/// <summary>Enumerates values that indicate whether to use the system's or the user's caption appearance settings.</summary>
 	[Native]
 	public enum MACaptionAppearanceDomain : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The system defaults, which don't change during a user session. Use these for comparison, not to render captions.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The user's preferences. Use these to render captions.</summary>
 		User = 1,
 		/// <summary>Represents the caption appearance preferences for video conferencing.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]

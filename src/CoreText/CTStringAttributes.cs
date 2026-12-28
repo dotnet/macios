@@ -43,16 +43,15 @@ namespace CoreText {
 
 	#region CFAttributedStringRef AttributeKey Prototypes
 	// defined as int32_t - System/Library/Frameworks/CoreText.framework/Headers/CTStringAttributes.h
-	/// <summary>Specifies the style of an underline ornament.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the number and thickness of underline strokes.</summary>
 	public enum CTUnderlineStyle : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Draws no underline.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws one stroke of standard thickness.</summary>
 		Single = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws one stroke thicker than the standard underline.</summary>
 		Thick = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws two parallel underline strokes.</summary>
 		Double = 0x09,
 	}
 

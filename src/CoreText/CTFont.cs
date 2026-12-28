@@ -1494,22 +1494,21 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTextSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTextSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects proportional or fixed-width forms for text glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with widths that vary by character.</summary>
 			ProportionalText = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with a uniform advance width.</summary>
 			MonospacedText = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's half-width forms.</summary>
 			HalfWidthText = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's third-width forms.</summary>
 			ThirdWidthText = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's quarter-width forms.</summary>
 			QuarterWidthText = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set of proportional forms.</summary>
 			AltProportionalText = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set of half-width forms.</summary>
 			AltHalfWidthText = 6,
 		}
 

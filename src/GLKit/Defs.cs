@@ -113,12 +113,11 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the stencil renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Stencil buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableStencilFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Do not allocate a stencil buffer.</summary>
 		FormatNone,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate an 8-bit stencil buffer.</summary>
 		Format8,
 	}
 

@@ -1097,16 +1097,15 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify rounding behaviors for <see cref="Foundation.NSDecimal" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSRoundingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded away from zero.</summary>
 		Plain,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds down to the closest possible value.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds up to the closest possible value.</summary>
 		Up,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded so that the last digit is even.</summary>
 		Bankers,
 	}
 

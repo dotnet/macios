@@ -301,7 +301,7 @@ namespace Xamarin.MacDev.Tasks {
 			var tmp = Cache.CreateTemporaryDirectory ();
 			var code = Path.Combine (tmp, "foo.c");
 			File.WriteAllText (code, "int foo (void) { return 42; }\n");
-			var source = Path.Combine (tmp, "libfoo.dylib");
+			var source = Path.Combine (tmp, "libsource.dylib");
 			var rv = Execution.RunAsync ("xcrun", new List<string> { "clang", "-arch", "arm64", "-dynamiclib", "-o", source, code }).Result;
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "clang\n" + rv.Output.MergedOutput);
 
@@ -317,10 +317,14 @@ namespace Xamarin.MacDev.Tasks {
 				task.IntermediateNativeLibraryDir = root;
 				task.DynamicLibrary = [item];
 				ExecuteTask (task);
+				Assert.That (Directory.EnumerateFileSystemEntries (root, "*.tmp"), Is.Empty, "temporary directory cleaned up");
 				outputs.Add (target);
 			}
 
 			Assert.That (File.ReadAllBytes (outputs [1]), Is.EqualTo (File.ReadAllBytes (outputs [0])), "identical output");
+			rv = Execution.RunAsync ("/usr/bin/codesign", ["-d", "-v", outputs [0]]).Result;
+			Assert.That (rv.ExitCode, Is.EqualTo (0), "codesign\n" + rv.Output.MergedOutput);
+			Assert.That (rv.Output.MergedOutput, Does.Contain ("Identifier=libfoo.dylib\n"), "output signature identifier");
 		}
 	}
 }

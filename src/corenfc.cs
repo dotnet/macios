@@ -21,11 +21,17 @@ namespace CoreNFC {
 		UnsupportedFeature = 1,
 		/// <summary>The session violated a security protocol.</summary>
 		SecurityViolation,
+		/// <summary>An input parameter is invalid.</summary>
 		InvalidParameter,
+		/// <summary>The length of an input parameter, such as the size of a data container, is invalid.</summary>
 		InvalidParameterLength,
+		/// <summary>A parameter value is outside the acceptable range.</summary>
 		ParameterOutOfBound,
+		/// <summary>The NFC radio is disabled.</summary>
 		RadioDisabled = 6,
+		/// <summary>The current system settings or hardware configuration aren't eligible to use the requested reader service.</summary>
 		Ineligible = 7,
+		/// <summary>The user hasn't yet accepted or declined the app's request to use the selected service.</summary>
 		AccessNotAccepted = 8,
 
 		/// <summary>The connection to the tag was lost.</summary>
@@ -34,8 +40,11 @@ namespace CoreNFC {
 		ReaderTransceiveErrorRetryExceeded,
 		/// <summary>The tag responded with an error message.</summary>
 		ReaderTransceiveErrorTagResponseError,
+		/// <summary>The session was already invalidated.</summary>
 		ReaderTransceiveErrorSessionInvalidated,
+		/// <summary>The tag isn't connected.</summary>
 		ReaderTransceiveErrorTagNotConnected,
+		/// <summary>The packet length exceeded the limit.</summary>
 		ReaderTransceiveErrorPacketTooLong = 105,
 
 		/// <summary>The session was canceled by the user.</summary>
@@ -52,9 +61,13 @@ namespace CoreNFC {
 		/// <summary>The command configuration for the tag included invalid values.</summary>
 		TagCommandConfigurationErrorInvalidParameters = 300,
 
+		/// <summary>The NDEF tag isn't writable.</summary>
 		NdefReaderSessionErrorTagNotWritable = 400,
+		/// <summary>Writing to the NDEF tag failed.</summary>
 		NdefReaderSessionErrorTagUpdateFailure = 401,
+		/// <summary>The NDEF tag's memory is too small to store the data.</summary>
 		NdefReaderSessionErrorTagSizeTooSmall = 402,
+		/// <summary>The NDEF tag doesn't contain an NDEF message.</summary>
 		NdefReaderSessionErrorZeroLengthMessage = 403,
 
 		/// <summary>Location authorization was denied by the user.</summary>

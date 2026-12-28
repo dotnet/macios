@@ -35,6 +35,20 @@ namespace MonoTouchFixtures.HomeKit {
 
 			Assert.That (home.RequestedServiceTypes, Is.EqualTo (new [] { thermostat }));
 		}
+
+		[Test]
+		public void GetServicesWithMultipleTypes ()
+		{
+			using var home = new TestHome ();
+			var thermostat = HMServiceType.Thermostat.GetConstant ();
+			var lightBulb = HMServiceType.LightBulb.GetConstant ();
+			Assert.That (thermostat, Is.Not.Null, "Thermostat identifier");
+			Assert.That (lightBulb, Is.Not.Null, "Light bulb identifier");
+
+			home.GetServices (HMServiceType.Thermostat, HMServiceType.None, HMServiceType.LightBulb);
+
+			Assert.That (home.RequestedServiceTypes, Is.EqualTo (new [] { thermostat, lightBulb }));
+		}
 	}
 }
 #endif // HAS_HOMEKIT

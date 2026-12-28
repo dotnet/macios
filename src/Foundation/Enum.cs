@@ -176,7 +176,6 @@ namespace Foundation {
 	}
 
 	/// <summary>The current status of an NSStream.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSStreamStatus : ulong {
 		/// <summary>The stream is not yet open.</summary>

@@ -37,6 +37,7 @@ namespace Vision {
 	[ErrorDomain ("VNErrorDomain")]
 	[Native]
 	enum VNErrorCode : long {
+		/// <summary>Indicates an error in the Turi Create machine learning core.</summary>
 		TuriCore = -1,
 		/// <summary>Indicates that no error occurred.</summary>
 		Ok = 0,
@@ -70,15 +71,23 @@ namespace Vision {
 		InvalidArgument,
 		/// <summary>Indicates that the underlying CoreML model is invalid or incompatible with the request.</summary>
 		InvalidModel,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the requested revision isn't supported.</summary>
 		UnsupportedRevision,
+		/// <summary>Indicates that the requested data isn't available.</summary>
 		DataUnavailable,
+		/// <summary>Indicates that a time stamp wasn't found.</summary>
 		TimeStampNotFound,
+		/// <summary>Indicates that the request isn't supported.</summary>
 		UnsupportedRequest,
+		/// <summary>Indicates that the request timed out.</summary>
 		Timeout,
+		/// <summary>Indicates that the requested compute stage isn't supported.</summary>
 		UnsupportedComputeStage,
+		/// <summary>Indicates that the requested compute device isn't supported.</summary>
 		UnsupportedComputeDevice,
+		/// <summary>Indicates that a resource required by the request isn't available.</summary>
 		ResourceUnavailable,
+		/// <summary>Indicates that a resource required by the request is corrupted.</summary>
 		ResourceCorrupted,
 	}
 

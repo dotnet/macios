@@ -461,15 +461,6 @@ F:Vision.VNBarcodeSymbology.GS1DataBarLimited
 F:Vision.VNBarcodeSymbology.MicroPdf417
 F:Vision.VNBarcodeSymbology.MicroQR
 F:Vision.VNBarcodeSymbology.MsiPlessey
-F:Vision.VNErrorCode.DataUnavailable
-F:Vision.VNErrorCode.ResourceCorrupted
-F:Vision.VNErrorCode.ResourceUnavailable
-F:Vision.VNErrorCode.Timeout
-F:Vision.VNErrorCode.TimeStampNotFound
-F:Vision.VNErrorCode.TuriCore
-F:Vision.VNErrorCode.UnsupportedComputeDevice
-F:Vision.VNErrorCode.UnsupportedComputeStage
-F:Vision.VNErrorCode.UnsupportedRequest
 F:Vision.VNImageCropAndScaleOption.ScaleFillRotate90Ccw
 F:Vision.VNImageCropAndScaleOption.ScaleFitRotate90Ccw
 M:Accelerate.vImage.BoxConvolveARGB8888(Accelerate.vImageBuffer@,Accelerate.vImageBuffer@,System.IntPtr,System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,Accelerate.Pixel8888,Accelerate.vImageFlags)

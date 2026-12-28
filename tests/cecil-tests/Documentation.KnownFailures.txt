@@ -46157,7 +46157,6 @@ T:AppKit.NSAccessibilityPriorityLevel
 T:AppKit.NSAccessibilityRoles
 T:AppKit.NSAccessibilityRulerMarkerType
 T:AppKit.NSAccessibilitySearchKey
-T:AppKit.NSAccessibilitySortDirection
 T:AppKit.NSAccessibilitySubroles
 T:AppKit.NSAccessibilityUnits
 T:AppKit.NSActionCell

@@ -29698,14 +29698,15 @@ namespace AppKit {
 		Horizontal = 2,
 	}
 
+	/// <summary>Enumerates the sort directions of an accessibility element, such as a table column.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilitySortDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The sort direction is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are sorted in ascending order.</summary>
 		Ascending = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are sorted in descending order.</summary>
 		Descending = 2,
 	}
 

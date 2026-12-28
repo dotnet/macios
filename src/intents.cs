@@ -2170,11 +2170,11 @@ namespace Intents {
 		RequestPayment,
 		/// <summary>The code makes a payment.</summary>
 		SendPayment,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for transit that does not specify a particular mode.</summary>
 		Transit,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for bus travel.</summary>
 		Bus,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for subway travel.</summary>
 		Subway,
 	}
 

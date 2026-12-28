@@ -63,7 +63,7 @@ namespace Foundation {
 		Complete,
 		/// <summary>A file that is already open stays accessible after the device locks. An existing file that is closed cannot be reopened until the device unlocks.</summary>
 		CompleteUnlessOpen,
-		/// <summary>The file cannot be accessed until the user unlocks the device for the first time after it starts.</summary>
+		/// <summary>The file cannot be accessed until the user unlocks the device for the first time after it starts. After that, the file stays accessible, even while the device is locked, until the device restarts.</summary>
 		CompleteUntilFirstUserAuthentication,
 	}
 #endif

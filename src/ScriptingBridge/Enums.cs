@@ -43,9 +43,9 @@ namespace ScriptingBridge {
 		CanInteract = 0x00000020,
 		/// <summary>The receiving app should always interact with the user where appropriate.</summary>
 		AlwaysInteract = 0x00000030,
-		/// <summary>If the receiving app needs to interact with the user, it may be brought to the front. This only happens directly when the sender is the active app on the local computer and waits for the reply; otherwise the user is asked to bring it to the front.</summary>
+		/// <summary>Let the receiving app come to the front when it needs to interact with the user. Only applies to events sent to apps on the same computer, when both apps allow interaction, the sender is the active app and the sender waits for the reply.</summary>
 		CanSwitchLayer = 0x00000040,
-		/// <summary>Don't record the event.</summary>
+		/// <summary>Don't record the event. Used when an app sends an event to itself.</summary>
 		DontRecord = 0x00001000,
 		/// <summary>Send the event for recording only, without executing it. Used when an app sends an event to itself.</summary>
 		DontExecute = 0x00002000,

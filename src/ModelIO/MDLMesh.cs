@@ -20,12 +20,11 @@ namespace ModelIO {
 
 	partial class MDLMesh {
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies how <see cref="CreateBox(Vector3,Vector3i,MDLGeometryType,bool,IMDLMeshBufferAllocator,MDLMeshVectorType)" /> interprets its vector argument.</summary>
 		public enum MDLMeshVectorType {
-			/// <summary>To be added.</summary>
+			/// <summary>The vector specifies the dimensions of the box.</summary>
 			Dimensions,
-			/// <summary>To be added.</summary>
+			/// <summary>The vector specifies the extent of the box.</summary>
 			Extent,
 		}
 

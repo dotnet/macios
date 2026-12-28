@@ -883,21 +883,20 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that may be sent to <see cref="Foundation.NSStreamDelegate.HandleEvent(Foundation.NSStream,Foundation.NSStreamEvent)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSStreamEvent : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No event occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream finished opening.</summary>
 		OpenCompleted = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream has bytes that can be read.</summary>
 		HasBytesAvailable = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream can accept bytes for writing.</summary>
 		HasSpaceAvailable = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred on the stream.</summary>
 		ErrorOccurred = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the stream was reached.</summary>
 		EndEncountered = 1 << 4,
 	}
 

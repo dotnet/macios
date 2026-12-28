@@ -753,7 +753,7 @@ namespace Foundation {
 		ResourceUnavailable = -1008,
 		/// <summary>The device is not connected to the internet.</summary>
 		NotConnectedToInternet = -1009,
-		/// <summary>The request was redirected to a location that does not exist.</summary>
+		/// <summary>A redirect response did not include a redirect location.</summary>
 		RedirectToNonExistentLocation = -1010,
 		/// <summary>The server returned an invalid response.</summary>
 		BadServerResponse = -1011,
@@ -793,7 +793,7 @@ namespace Foundation {
 
 		/// <summary>A secure connection could not be established.</summary>
 		SecureConnectionFailed = -1200,
-		/// <summary>The server certificate has expired.</summary>
+		/// <summary>The server certificate has expired or is not yet valid.</summary>
 		ServerCertificateHasBadDate = -1201,
 		/// <summary>The server certificate is signed by an untrusted certificate authority.</summary>
 		ServerCertificateUntrusted = -1202,

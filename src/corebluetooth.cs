@@ -99,8 +99,9 @@ namespace CoreBluetooth {
 		bool EnableTransportBridging { get; set; }
 		[NoMac]
 		bool RequiresAncs { get; set; }
+		/// <summary>Gets or sets whether to reconnect automatically when the peripheral disconnects.</summary>
 		[iOS (17, 0), TV (17, 0)]
-		bool EnableAutoReconnect { get; }
+		bool EnableAutoReconnect { get; set; }
 	}
 
 	[Static]

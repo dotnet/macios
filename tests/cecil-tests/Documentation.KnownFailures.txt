@@ -17,15 +17,6 @@ F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y
 F:AVFoundation.AVCaptionSize.Height
 F:AVFoundation.AVCaptionSize.Width
-F:AVFoundation.AVCaptureDeviceType.BuiltInDualWideCamera
-F:AVFoundation.AVCaptureDeviceType.BuiltInLiDarDepthCamera
-F:AVFoundation.AVCaptureDeviceType.BuiltInTripleCamera
-F:AVFoundation.AVCaptureDeviceType.BuiltInUltraWideCamera
-F:AVFoundation.AVCaptureDeviceType.ContinuityCamera
-F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
-F:AVFoundation.AVCaptureDeviceType.External
-F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
-F:AVFoundation.AVCaptureDeviceType.Microphone
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
 F:BrowserEngineKit.BEDirectionalTextRange.Length

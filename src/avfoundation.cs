@@ -18121,43 +18121,54 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeBuiltInDualCamera")]
 		BuiltInDualCamera,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A device that combines a color camera and an infrared camera, which provides depth data that is synchronized with the color camera's frames.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTrueDepthCamera")]
 		BuiltInTrueDepthCamera,
 
+		/// <summary>A camera whose focal length is shorter than <see cref="AVFoundation.AVCaptureDeviceType.BuiltInWideAngleCamera" />.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInUltraWideCamera")]
 		BuiltInUltraWideCamera,
 
+		/// <summary>A device that combines ultra-wide, wide-angle and telephoto cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTripleCamera")]
 		BuiltInTripleCamera,
 
+		/// <summary>A device that combines ultra-wide and wide-angle cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInDualWideCamera")]
 		BuiltInDualWideCamera,
 
+		/// <summary>A deprecated synonym for <see cref="External" />. Use that value instead.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		[Field ("AVCaptureDeviceTypeExternalUnknown")]
 		ExternalUnknown,
 
+		/// <summary>A device that combines a color camera and a LiDAR camera, which provides high-accuracy depth data that is synchronized with the color camera's frames.</summary>
 		[TV (17, 0), NoMac, iOS (15, 4)]
 		[Field ("AVCaptureDeviceTypeBuiltInLiDARDepthCamera")]
 		BuiltInLiDarDepthCamera,
 
+		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification.</summary>
+		/// <remarks>On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</remarks>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("AVCaptureDeviceTypeExternal")]
 		External,
 
+		/// <summary>A microphone. On iOS and tvOS, there's only one device of this type, and the system decides which physical microphone it uses, such as the built-in microphone or a headset.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeMicrophone")]
 		Microphone,
 
+		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera.</summary>
+		/// <remarks>On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</remarks>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeContinuityCamera")]
 		ContinuityCamera,
 
+		/// <summary>A distortion-corrected view from an ultra-wide camera that approximates an overhead camera pointing at a desk.</summary>
 		[NoTV, NoMacCatalyst, NoiOS]
 		[Field ("AVCaptureDeviceTypeDeskViewCamera")]
 		DeskViewCamera,

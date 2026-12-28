@@ -268,7 +268,7 @@ namespace CloudKit {
 		RecordUpdate = 1 << 1,
 		/// <summary>The subscription fires when a record that matches the query is deleted.</summary>
 		RecordDeletion = 1 << 2,
-		/// <summary>The subscription fires only once, after which CloudKit deletes it.</summary>
+		/// <summary>The subscription fires only once, after which CloudKit deletes it. Must be combined with at least one of <see cref="RecordCreation" />, <see cref="RecordUpdate" />, or <see cref="RecordDeletion" />.</summary>
 		FiresOnce = 1 << 3,
 	}
 

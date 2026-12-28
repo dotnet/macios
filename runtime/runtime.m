@@ -2814,7 +2814,7 @@ xamarin_locate_assembly_resource_for_root (const char *root, const char *culture
 	return false;
 }
 
-// #define LOG_RESOURCELOOKUP(...) do { NSLog (@ __VA_ARGS__); } while (0);
+// #define LOG_RESOURCELOOKUP(...) do { xamarin_c_printf (__VA_ARGS__); } while (0);
 #define LOG_RESOURCELOOKUP(...)
 
 

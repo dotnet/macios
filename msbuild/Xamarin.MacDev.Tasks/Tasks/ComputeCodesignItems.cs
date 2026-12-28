@@ -171,15 +171,15 @@ namespace Xamarin.MacDev.Tasks {
 				for (var i = 1; i < all.Length; i++) {
 					var nextMetadata = all [i].CloneCustomMetadataToDictionary ();
 					if (nextMetadata.Count != firstMetadata.Count) {
-						Log.LogWarning (MSBStrings.W7095, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata for one are: '{1}', while the metadata for the other are: '{2}' */ all [0].ItemSpec, string.Join (", ", firstMetadata.Keys.OrderBy (v => v)), string.Join (", ", nextMetadata.Keys.OrderBy (v => v)));
+						Log.LogWarning (7095, null, MSBStrings.W7095, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata for one are: '{1}', while the metadata for the other are: '{2}' */ all [0].ItemSpec, string.Join (", ", firstMetadata.Keys.OrderBy (v => v)), string.Join (", ", nextMetadata.Keys.OrderBy (v => v)));
 					} else {
 						foreach (var kvp in firstMetadata) {
 							if (!nextMetadata.TryGetValue (kvp.Key, out var nextValue)) {
-								Log.LogWarning (MSBStrings.W7096, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}={2}' has been set for one item, but not the other. */ all [0].ItemSpec, kvp.Key, kvp.Value);
+								Log.LogWarning (7096, null, MSBStrings.W7096, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}={2}' has been set for one item, but not the other. */ all [0].ItemSpec, kvp.Key, kvp.Value);
 								continue;
 							}
 							if (nextValue != kvp.Value) {
-								Log.LogWarning (MSBStrings.W7097, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}' has different values for each item (once it's '{2}', another time it's '{3}'). */ all [0].ItemSpec, kvp.Key, kvp.Value, nextValue);
+								Log.LogWarning (7097, null, MSBStrings.W7097, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}' has different values for each item (once it's '{2}', another time it's '{3}'). */ all [0].ItemSpec, kvp.Key, kvp.Value, nextValue);
 								continue;
 							}
 						}
@@ -211,7 +211,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.Equals (canonicalOwner, PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (appBundlePath)), StringComparison.Ordinal) && !ValidateCodesignPath (appBundlePath, ownerPath))
 					continue;
 				if (!IsRelativeCodesignPath (path) || (!string.IsNullOrEmpty (pattern) && !IsRelativeCodesignPath (pattern))) {
-					Log.LogError (MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern")); // The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
+					Log.LogError (7229, null, MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern")); // The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
 					continue;
 				}
 
@@ -223,18 +223,18 @@ namespace Xamarin.MacDev.Tasks {
 				IEnumerable<string> files;
 				if (string.IsNullOrEmpty (pattern)) {
 					if (!File.Exists (path)) {
-						Log.LogError (MSBStrings.E7230, path); // The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
+						Log.LogError (7230, null, MSBStrings.E7230, path); // The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
 						continue;
 					}
 					files = new [] { path };
 				} else {
 					if (!Directory.Exists (path)) {
-						Log.LogError (MSBStrings.E7231, path); // The CodesignItem search directory '{0}' does not exist.
+						Log.LogError (7231, null, MSBStrings.E7231, path); // The CodesignItem search directory '{0}' does not exist.
 						continue;
 					}
 					var glob = MSBuildGlob.Parse (Path.GetFullPath (path), pattern);
 					if (!glob.IsLegal) {
-						Log.LogError (MSBStrings.E7234, item.GetMetadata ("FilePattern")); // The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
+						Log.LogError (7234, null, MSBStrings.E7234, item.GetMetadata ("FilePattern")); // The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
 						continue;
 					}
 					var segments = pattern.Split ('/').Where (v => v.Length > 0 && v != ".").ToArray ();
@@ -246,12 +246,12 @@ namespace Xamarin.MacDev.Tasks {
 					try {
 						slices = MachO.IsMachOFile (file) ? MachO.Read (file).ToArray () : [];
 					} catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is Xamarin.Bundler.ProductException) {
-						Log.LogError (MSBStrings.E7235, file, ex.Message); // Could not read the CodesignItem file '{0}': {1}
+						Log.LogError (7235, null, MSBStrings.E7235, file, ex.Message); // Could not read the CodesignItem file '{0}': {1}
 						continue;
 					}
 					if (slices.Length == 0 || !slices.All (v => v.IsExecutable || v.IsDynamicLibrary || v.IsBundle)) {
 						if (string.IsNullOrEmpty (pattern))
-							Log.LogError (MSBStrings.E7232, file); // The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
+							Log.LogError (7232, null, MSBStrings.E7232, file); // The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
 						continue;
 					}
 
@@ -293,7 +293,7 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (PathUtils.IsPathContained (ownerPath, path))
 				return true;
-			Log.LogError (MSBStrings.E7233, path, ownerPath); // The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
+			Log.LogError (7233, null, MSBStrings.E7233, path, ownerPath); // The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
 			return false;
 		}
 

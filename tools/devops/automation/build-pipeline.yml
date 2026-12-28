@@ -119,15 +119,23 @@ extends:
           - repository: self
         exclude:
           - repository: yaml-templates
-      # CodeQL only runs on main (and in the nightly pipeline). The 1ES templates are supposed to skip it on
-      # other branches, but for a GitHub repository they can't look up the default branch (the request fails
-      # with a 404), so they treat the branch being built as the default one and always run it.
+      # CodeQL for compiled languages (C# and C++) runs in the nightly pipeline (run-nightly-codeql.yml), not here.
+      # The 1ES templates add it to every job, but only the Mac job builds anything, and CodeQL can't trace a build
+      # on our Macs. In the other jobs it finds nothing to scan, or fails with "no source code was built".
+      #
+      # Turning off the compiled analysis also turns off the analysis of the interpreted languages (PowerShell,
+      # Python and JavaScript) in the SDL Sources job, unless we turn it on explicitly. We only want that on main:
+      # the 1ES templates are supposed to skip CodeQL on other branches, but for a GitHub repository they can't
+      # look up the default branch (the request fails with a 404), so they treat the branch being built as the
+      # default one and always run it.
       # See https://dev.azure.com/mseng/1ES/_workitems/edit/2479329
-      ${{ if ne(variables['Build.SourceBranch'], 'refs/heads/main') }}:
-        codeql:
-          compiled:
-            enabled: false
-            justificationForDisabling: CodeQL only runs on main
+      codeql:
+        compiled:
+          enabled: false
+          justificationForDisabling: CodeQL for compiled languages runs in the nightly pipeline (xamarin-macios-nightly-codeql)
+        ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/main') }}:
+          interpreted:
+            enabled: true
     stages:
       - template: templates/governance/devskim.yml
 

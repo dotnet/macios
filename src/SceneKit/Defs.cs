@@ -13,7 +13,6 @@
 namespace SceneKit {
 
 	/// <summary>Identifies errors reported by SceneKit.</summary>
-	[MacCatalyst (13, 1)]
 	[Native] // untyped enum (SceneKitTypes.h) but described as the value of `code` for `NSError` which is an NSInteger
 	[ErrorDomain ("SCNErrorDomain")]
 	public enum SCNErrorCode : long {
@@ -22,7 +21,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of 2D geometry primitives.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNGeometryPrimitiveType : long {
 		/// <summary>Each set of three vertices forms a separate triangle.</summary>
@@ -34,12 +32,10 @@ namespace SceneKit {
 		/// <summary>Each vertex is a separate point.</summary>
 		Point,
 		/// <summary>Each set of vertices forms a polygon. The number of vertices in each polygon is specified in the element data.</summary>
-		[MacCatalyst (13, 1)]
 		Polygon,
 	}
 
 	/// <summary>Enumerates techniques for calculating transparency.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNTransparencyMode : long {
 		/// <summary>Uses the alpha channel of colors. Alpha of 1.0 is opaque.</summary>
@@ -47,13 +43,10 @@ namespace SceneKit {
 		/// <summary>Uses the luminance of colors. A luminance of 0.0 is opaque.</summary>
 		RgbZero,
 		/// <summary>Ensures that one layer of transparency is drawn correctly.</summary>
-		[MacCatalyst (13, 1)]
 		SingleLayer = 2,
 		/// <summary>Ensures that two layers of transparency are ordered and drawn correctly. Use this for transparent convex objects, such as cubes and spheres, when you want to see both their front and back faces.</summary>
-		[MacCatalyst (13, 1)]
 		DualLayer = 3,
 		/// <summary>The default mode, which is the same as <see cref="AOne" />.</summary>
-		[MacCatalyst (13, 1)]
 		Default = AOne,
 	}
 
@@ -61,7 +54,6 @@ namespace SceneKit {
 	///     <remarks>
 	///       <para>See <see cref="SceneKit.SCNMaterial.CullMode" />.</para>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCullMode : long {
 		/// <summary>Back-facing surfaces aren't rendered.</summary>
@@ -71,7 +63,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of texture filtering modes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFilterMode : long {
 		/// <summary>No filtering is done.</summary>
@@ -83,7 +74,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates texture-wrapping techniques.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNWrapMode : long {
 		/// <summary>Clamps texture coordinates to the range [0,1].</summary>
@@ -98,7 +88,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the states of an SCNSceneSource.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNSceneSourceStatus : long {
 		/// <summary>An error occurred during loading.</summary>
@@ -114,7 +103,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the ways a <see cref="SceneKit.SCNShape" /> can be chamfered; on its front, back, or both sides.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNChamferMode : long {
 		/// <summary>Chamfer both the front and the back of the shape.</summary>
@@ -126,7 +114,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of valid interpolation formulae for <see cref="SceneKit.SCNMorpher.CalculationMode" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNMorpherCalculationMode : long {
 		/// <summary>The weights are normalized: the result is <c>(1 - w0 - w1 - ...) * BaseMesh + w0 * Target0 + w1 * Target1 + ...</c>.</summary>
@@ -136,7 +123,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates rate curves for use with <see cref="SceneKit.SCNAction" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNActionTimingMode : long {
 		/// <summary>The action runs at a constant speed.</summary>
@@ -150,7 +136,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration controlling when shadows are calculated.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNShadowMode : long {
 		/// <summary>Shadows are calculated during lighting computations.</summary>
@@ -162,7 +147,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>An enumeration specifying whether the <see cref="SceneKit.SCNPhysicsBody" /> is dynamic, kinematic, or static. Used with <see cref="SceneKit.SCNPhysicsBody.CreateBody(SceneKit.SCNPhysicsBodyType,SceneKit.SCNPhysicsShape)" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsBodyType : long {
 		/// <summary>The body isn't affected by forces or collisions, and can't move.</summary>
@@ -174,7 +158,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates values specifying whether an <see cref="SceneKit.SCNPhysicsField" /> affects objects inside or outside its border.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsFieldScope : long {
 		/// <summary>The field affects objects inside its extent.</summary>
@@ -187,7 +170,6 @@ namespace SceneKit {
 	/// <remarks>
 	///   <para>Along with <see cref="SCNParticleSystem.BlendMode" />, <see cref="SCNParticleSystem.SortingMode" /> affects the appearance of overlapping particles.</para>
 	/// </remarks>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleSortingMode : long {
 		/// <summary>Particles aren't sorted.</summary>
@@ -203,7 +185,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of the ways in which overlapping particles emitted by a <see cref="SceneKit.SCNParticleSystem" /> will be rendered.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBlendMode : long {
 		/// <summary>The particle colors are added to the colors behind them.</summary>
@@ -221,7 +202,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the alignment of particles emitted by a <see cref="SceneKit.SCNParticleSystem" />. Used with <see cref="SceneKit.SCNParticleSystem.OrientationMode" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleOrientationMode : long {
 		/// <summary>Particles are aligned with the screen.</summary>
@@ -235,7 +215,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of the initial location of particles emitted by a <see cref="SceneKit.SCNParticleSystem" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthLocation : long {
 		/// <summary>Particles are emitted on the surface of the emitter shape.</summary>
@@ -247,7 +226,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the initial direction of particles emitted by a <see cref="SceneKit.SCNParticleSystem" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleBirthDirection : long {
 		/// <summary>Particles are emitted in the emitter's emitting direction.</summary>
@@ -259,7 +237,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of playing modes for <see cref="SceneKit.SCNParticleSystem" />'s whose particles are rendered as a sequence of images.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleImageSequenceAnimationMode : long {
 		/// <summary>The animation loops.</summary>
@@ -271,7 +248,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates how a particle property is animated (over the lifetime of the particle, as the particle travels over a distance, or based on another property). Used with <see cref="SceneKit.SCNParticlePropertyController.InputMode" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleInputMode : long {
 		/// <summary>The input is how long the particle has existed.</summary>
@@ -283,7 +259,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates moments when the modifier specified in <see cref="SceneKit.SCNParticleSystem.AddModifier(Foundation.NSString[],SceneKit.SCNParticleModifierStage,SceneKit.SCNParticleModifierHandler)" /> should be applied.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleModifierStage : long {
 		/// <summary>The modifier runs before the particle system updates particle positions and velocities.</summary>
@@ -297,7 +272,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of lifecycle events for particles emitted by a <see cref="SceneKit.SCNParticleSystem" />. Used with <see cref="SceneKit.SCNParticleSystem.HandleEvent(SceneKit.SCNParticleEvent,Foundation.NSString[],SceneKit.SCNParticleEventHandler)" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNParticleEvent : long {
 		/// <summary>
@@ -364,7 +338,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates values that control antialiasing behavior.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNAntialiasingMode : ulong {
 		/// <summary>Do not antialias.</summary>
@@ -388,7 +361,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Defaults for the collision properties of a <see cref="SceneKit.SCNPhysicsBody" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNPhysicsCollisionCategory : ulong {
 		/// <summary>A category that does not collide.</summary>
@@ -402,7 +374,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of axes' locks available to nodes constrained by <see cref="SceneKit.SCNBillboardConstraint" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNBillboardAxis : ulong {
 		/// <summary>Allow the billboard to rotate about the X axis.</summary>
@@ -416,7 +387,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates possible loading policies for <see cref="SceneKit.SCNReferenceNode" /> objects.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNReferenceLoadingPolicy : long {
 		/// <summary>The scene is loaded as soon as the <see cref="SceneKit.SCNReferenceNode.ReferenceUrl" /> is initialized.</summary>
@@ -426,7 +396,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of the ways SceneKit can blend colors from a material with colors that already exist in the render target.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNBlendMode : long {
 		/// <summary>Indicates that colors will be blended by multiplying the source and destination values by their corresponding alpha values</summary>
@@ -442,12 +411,10 @@ namespace SceneKit {
 		/// <summary>Indicates that colors will be blended by replacing the destination with the source and ignoring the alpha channel.</summary>
 		Replace = 5,
 		/// <summary>Indicates that colors will be blended by using the maximum of the source and destination values, ignoring the alpha channel.</summary>
-		[MacCatalyst (13, 1)]
 		Max = 6,
 	}
 
 	/// <summary>Enumerates debug overlay options.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum SCNDebugOptions : ulong {
@@ -466,24 +433,18 @@ namespace SceneKit {
 		/// <summary>Indicates that scene geometry will be rendered as wireframes.</summary>
 		ShowWireframe = 1 << 5,
 		/// <summary>Indicates that objects will be rendered as wireframes.</summary>
-		[MacCatalyst (13, 1)]
 		RenderAsWireframe = 1 << 6,
 		/// <summary>Indicates that skinning bones will be shown.</summary>
-		[MacCatalyst (13, 1)]
 		ShowSkeletons = 1 << 7,
 		/// <summary>Indicates that subdivision creases will be shown.</summary>
-		[MacCatalyst (13, 1)]
 		ShowCreases = 1 << 8,
 		/// <summary>Indicates that slider constraints will be shown.</summary>
-		[MacCatalyst (13, 1)]
 		ShowConstraints = 1 << 9,
 		/// <summary>Indicates that cameras will be shown.</summary>
-		[MacCatalyst (13, 1)]
 		ShowCameras = 1 << 10,
 	}
 
 	/// <summary>Enumerates values that signify the Metal or OpenGLES2 APIs.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNRenderingApi : ulong {
 		/// <summary>Indicates that the Metal framework is used for rendering.</summary>
@@ -513,7 +474,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates values that control whether handlers are invoked per frame, per node per frame, or per node per frame per shaded renderable.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNBufferFrequency : long {
 		/// <summary>Indicates that handlers are invoked per frame.</summary>
@@ -525,7 +485,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates values that tell SceneKit whether nodes are expected to move over time.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNMovabilityHint : long {
 		/// <summary>Indicates that the node is not expected to move over time.</summary>
@@ -535,7 +494,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Specifies which color channels are written to or sampled.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags]
 	public enum SCNColorMask : long {
@@ -554,7 +512,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Specifies how a camera controller responds to user interaction.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNInteractionMode : long {
 		/// <summary>Moves the camera relative to the up vector, like flying.</summary>
@@ -574,7 +531,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Specifies how the primitives of a material are rasterized.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNFillMode : ulong {
 		/// <summary>Fill the primitives.</summary>
@@ -584,7 +540,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Specifies how a geometry tessellator smooths the tessellated surface.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNTessellationSmoothingMode : long {
 		/// <summary>No smoothing is done.</summary>
@@ -595,7 +550,6 @@ namespace SceneKit {
 		Phong,
 	}
 	/// <summary>Specifies which results a hit test returns.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNHitTestSearchMode : long {
 		/// <summary>Return only the closest object found.</summary>
@@ -607,7 +561,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Specifies which axis a camera's field of view applies to.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNCameraProjectionDirection : long {
 		/// <summary>The field of view is measured along the vertical axis.</summary>
@@ -617,7 +570,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the focusable states of a <see cref="SceneKit.SCNNode" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNNodeFocusBehavior : long {
 		/// <summary>The node isn't focusable, and doesn't affect other nodes that can be focused.</summary>
@@ -629,7 +581,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the kinds of light probes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNLightProbeType : long {
 		/// <summary>The probe bakes and stores spherical harmonics. This is the default.</summary>
@@ -639,7 +590,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates how often a light probe updates.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNLightProbeUpdateType : long {
 		/// <summary>SceneKit never updates the probe automatically. For example, the probe was baked in the Xcode scene editor, or it uses a provided environment.</summary>
@@ -649,7 +599,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumerates the shapes of an area light.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SCNLightAreaType : long {
 		/// <summary>The light is a rectangle. This is the default.</summary>
@@ -659,7 +608,6 @@ namespace SceneKit {
 	}
 
 	/// <summary>Enumeration of categories for <see cref="SceneKit.SCNPhysicsShape" />s.</summary>
-	[MacCatalyst (13, 1)]
 	public enum SCNPhysicsShapeType {
 		/// <summary>The shape is a convex hull around the geometry.</summary>
 		ConvexHull,

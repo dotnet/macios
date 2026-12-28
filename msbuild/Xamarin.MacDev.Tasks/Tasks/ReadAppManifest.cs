@@ -81,7 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 					// The minimum version in the Info.plist is the macOS version. However, the rest of our tooling
 					// expects the iOS version, so expose that.
 					if (!MacCatalystSupport.TryGetiOSVersion (CurrentSdk.GetSdkPath (), MinimumOSVersion!, out var convertedVersion, out var knownMacOSVersions))
-						Log.LogError (MSBStrings.E0187, MinimumOSVersion, string.Join (", ", knownMacOSVersions.OrderBy (v => v)));
+						Log.LogError (187, null, MSBStrings.E0187, MinimumOSVersion, string.Join (", ", knownMacOSVersions.OrderBy (v => v))); // Could not map the macOS version {0} to a corresponding Mac Catalyst version. Valid macOS versions are: {1}
 					MinimumOSVersion = convertedVersion;
 				}
 			}

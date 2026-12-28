@@ -7,16 +7,13 @@ using System.Threading.Tasks;
 using Microsoft.DotNet.XHarness.Common.Logging;
 
 namespace Xharness {
-	public enum SimulatorAttemptDecision {
-		// Report the result of the attempt as-is.
-		Report,
-		// The attempt ended after a launch-time SpringBoard crash; launch the app again.
-		Retry,
-		// The launch-time SpringBoard crash happened in every attempt.
-		RepeatedSpringBoardCrash,
+	enum SimulatorRetryReason {
+		None,
+		SpringBoardCrash,
+		UnresponsiveSimulatorService,
 	}
 
-	// Decides whether a simulator test run should be launched again after a launch-time SpringBoard crash.
+	// Decides whether a simulator test run should be launched again after a launch-time failure.
 	// There's at most one relaunch, and only if the first attempt hasn't reported any test results.
 	public static class SimulatorAttemptController {
 		public const int MaxAttempts = 2;
@@ -62,38 +59,22 @@ namespace Xharness {
 			return getProgress ();
 		}
 
-		public static SimulatorAttemptDecision Decide (int attempt, bool aborted)
-		{
-			if (!aborted)
-				return SimulatorAttemptDecision.Report;
-			if (attempt < MaxAttempts)
-				return SimulatorAttemptDecision.Retry;
-			return SimulatorAttemptDecision.RepeatedSpringBoardCrash;
-		}
-
-		// Runs attempts until one isn't aborted, or until the maximum number of attempts is reached.
-		// 'runAttempt' returns the attempt's state, and whether the attempt was aborted because of a launch-time SpringBoard crash.
-		// 'discardAttempt' is called for every attempt that's followed by another attempt.
-		public static async Task<(TState Final, SimulatorAttemptDecision Decision, int Attempts)> RunAsync<TState> (
-			Func<int, Task<(TState State, bool Aborted)>> runAttempt,
-			Func<int, TState, Task> discardAttempt,
+		internal static async Task<(TState Final, SimulatorRetryReason Reason, int Attempts)> RunAsync<TState> (
+			Func<int, Task<(TState State, SimulatorRetryReason Reason)>> runAttempt,
+			Func<int, TState, SimulatorRetryReason, Task> discardAttempt,
 			ILog log)
 		{
 			for (var attempt = 1; ; attempt++) {
-				var (state, aborted) = await runAttempt (attempt);
-				var decision = Decide (attempt, aborted);
-				switch (decision) {
-				case SimulatorAttemptDecision.Retry:
-					log.WriteLine ($"Attempt {attempt} ended after a launch-time SpringBoard crash. Launching the app again (attempt {attempt + 1} of {MaxAttempts}).");
-					await discardAttempt (attempt, state);
-					break;
-				case SimulatorAttemptDecision.RepeatedSpringBoardCrash:
-					log.WriteLine ($"Attempt {attempt} also ended after a launch-time SpringBoard crash. Not launching the app again.");
-					return (state, decision, attempt);
-				default:
-					return (state, decision, attempt);
-				}
+				var (state, reason) = await runAttempt (attempt);
+				if (reason == SimulatorRetryReason.None || attempt == MaxAttempts)
+					return (state, reason, attempt);
+
+				log.WriteLine ($"Launching the app again after {Describe (reason)} (attempt {attempt + 1} of {MaxAttempts}).");
+				await discardAttempt (attempt, state, reason);
 			}
 		}
+
+		internal static string Describe (SimulatorRetryReason reason)
+			=> reason == SimulatorRetryReason.SpringBoardCrash ? "a launch-time SpringBoard crash" : "CoreSimulatorService stopped responding";
 	}
 }

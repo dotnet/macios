@@ -198,7 +198,7 @@ namespace Accelerate {
 	public enum vImageGamma {
 		/// <summary>Use the provided gamma value, with full-precision calculations.</summary>
 		kUseGammaValue = 0,
-		/// <summary>Use the provided gamma value, with half-precision calculations where possible. These are faster, but less precise, and clamp values to the range 0.0 to 1.0.</summary>
+		/// <summary>Use the provided gamma value, with half-precision calculations where possible. These are faster, but less precise.</summary>
 		kUseGammaValueHalfPrecision = 1,
 		/// <summary>A gamma of 5/9 (1/1.8), with half-precision calculations.</summary>
 		k5over9_HalfPrecision = 2,

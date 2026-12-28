@@ -1179,18 +1179,17 @@ namespace Foundation {
 		CurrencyAccountingStyle = 10,
 	}
 
-	/// <summary>An enumeration whose values specify whether the number formatter should behave as it did before OS X v10.4</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the compatibility behavior of an <see cref="NSNumberFormatter" />.</summary>
 	[Native]
 	public enum NSNumberFormatterBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default number formatter behavior.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the legacy number formatter behavior from Mac OS X 10.0.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Version_10_0 = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the ICU-based number formatter behavior introduced in Mac OS X 10.4.</summary>
 		Version_10_4 = 1040,
 	}
 

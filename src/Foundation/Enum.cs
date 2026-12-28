@@ -77,26 +77,25 @@ namespace Foundation {
 	};
 
 	/// <summary>An enumeration of options available to NSString search and comparison methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSStringCompareOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences in case.</summary>
 		CaseInsensitiveSearch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares strings character by character, without treating composed character sequences as equivalent.</summary>
 		LiteralSearch = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Searches from the end of the string instead of the start.</summary>
 		BackwardsSearch = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches only at the start of the string, or at the end when combined with <see cref="BackwardsSearch" />.</summary>
 		AnchoredSearch = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares numbers in strings by their numeric value, so "Foo2.txt" sorts before "Foo25.txt". This option applies only to comparisons, not to searches.</summary>
 		NumericSearch = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores diacritic marks, so "ö" matches "o".</summary>
 		DiacriticInsensitiveSearch = 128,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences between full-width and half-width forms of the same character.</summary>
 		WidthInsensitiveSearch = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>Forces an ordered result when strings are equivalent but not identical, for example when they differ only in case, so sorting is stable.</summary>
 		ForcedOrderingSearch = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats the search string as an ICU-compatible regular expression. The only other options that can be combined with this one are <see cref="CaseInsensitiveSearch" /> and <see cref="AnchoredSearch" />.</summary>
 		RegularExpressionSearch = 1024,
 	}
 

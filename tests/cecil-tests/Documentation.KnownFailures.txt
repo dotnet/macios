@@ -454,8 +454,6 @@ F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:UserNotifications.UNAuthorizationOptions.Announcement
-F:UserNotifications.UNAuthorizationOptions.TimeSensitive
 F:UserNotifications.UNNotificationPresentationOptions.Banner
 F:UserNotifications.UNNotificationPresentationOptions.List
 F:VideoSubscriberAccount.VSErrorCode.Rejected

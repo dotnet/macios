@@ -128,7 +128,6 @@ namespace UserNotifications {
 	}
 
 	/// <summary>Enumerates user interaction authorization requests.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UNAuthorizationOptions : ulong {
@@ -148,11 +147,13 @@ namespace UserNotifications {
 		ProvidesAppNotificationSettings = (1 << 5),
 		/// <summary>Indicates authorization to make provisional noncritical notifications.</summary>
 		Provisional = (1 << 6),
+		/// <summary>Indicates authorization for Siri to announce notifications. Starting with iOS 15, this authorization is always included.</summary>
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Announcement is always included.")]
 		Announcement = (1 << 7),
+		/// <summary>Indicates authorization to send time-sensitive notifications. Use the time-sensitive notifications entitlement instead.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		TimeSensitive = (1 << 8),
 	}

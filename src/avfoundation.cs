@@ -291,7 +291,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media characteristics.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaCharacteristics {
 		/// <summary>Indicates visual media.</summary>
 		[Field ("AVMediaCharacteristicVisual")]
@@ -353,40 +352,50 @@ namespace AVFoundation {
 		[Field ("AVMediaCharacteristicVoiceOverTranslation")]
 		VoiceOverTranslation = 14,
 
+		/// <summary>Indicates content that the content author marked as original to the main production, as opposed to translated or other derived content.</summary>
 		[Field ("AVMediaCharacteristicIsOriginalContent")]
 		IsOriginalContent = 15,
 
+		/// <summary>Indicates a track that contains HDR video.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaCharacteristicContainsHDRVideo")]
 		ContainsHdrVideo = 16,
 
+		/// <summary>Indicates a track that contains an alpha channel.</summary>
 		[Field ("AVMediaCharacteristicContainsAlphaChannel")]
 		ContainsAlphaChannel = 17,
 
+		/// <summary>Indicates a video track that carries extra stereoscopic metadata, which can affect how stereoscopic views are interpreted. This doesn't mean that the video itself contains stereoscopic views; for that, see <see cref="ContainsStereoMultiviewVideo" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicCarriesVideoStereoMetadata")]
 		CarriesVideoStereoMetadata = 18,
 
+		/// <summary>Indicates a track that contains stereoscopic video in a multiview compression format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicContainsStereoMultiviewVideo")]
 		ContainsStereoMultiviewVideo = 19,
 
+		/// <summary>Indicates audio that has been processed to make speech easier to understand.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicEnhancesSpeechIntelligibility")]
 		EnhancesSpeechIntelligibility = 20,
 
+		/// <summary>Indicates a video track that carries information about its horizontal field of view.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicIndicatesHorizontalFieldOfView")]
 		IndicatesHorizontalFieldOfView = 21,
 
+		/// <summary>Indicates haptic content that the content author marked as providing minimal tactile stimulation.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicTactileMinimal")]
 		TactileMinimal = 22,
 
+		/// <summary>Indicates a video track that should be displayed with a non-rectilinear projection, such as an equirectangular projection. The format description of the track specifies the exact kind of projection.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicIndicatesNonRectilinearProjection")]
 		IndicatesNonRectilinearProjection = 23,
 
+		/// <summary>Indicates a track that was generated automatically by a machine, as opposed to content authored by a human.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicMachineGenerated")]
 		MachineGenerated = 24,

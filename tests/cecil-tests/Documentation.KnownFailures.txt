@@ -31,16 +31,6 @@ F:AVFoundation.AVFileTypes.AppleiTT
 F:AVFoundation.AVFileTypes.Dicom
 F:AVFoundation.AVFileTypes.QuickTimeAudio
 F:AVFoundation.AVFileTypes.Scc
-F:AVFoundation.AVMediaCharacteristics.CarriesVideoStereoMetadata
-F:AVFoundation.AVMediaCharacteristics.ContainsAlphaChannel
-F:AVFoundation.AVMediaCharacteristics.ContainsHdrVideo
-F:AVFoundation.AVMediaCharacteristics.ContainsStereoMultiviewVideo
-F:AVFoundation.AVMediaCharacteristics.EnhancesSpeechIntelligibility
-F:AVFoundation.AVMediaCharacteristics.IndicatesHorizontalFieldOfView
-F:AVFoundation.AVMediaCharacteristics.IndicatesNonRectilinearProjection
-F:AVFoundation.AVMediaCharacteristics.IsOriginalContent
-F:AVFoundation.AVMediaCharacteristics.MachineGenerated
-F:AVFoundation.AVMediaCharacteristics.TactileMinimal
 F:AVFoundation.AVMetadataObjectType.CatBody
 F:AVFoundation.AVMetadataObjectType.CatHead
 F:AVFoundation.AVMetadataObjectType.CodabarCode

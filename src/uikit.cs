@@ -8022,9 +8022,8 @@ namespace UIKit {
 	}
 
 	/// <summary>Enumerates font styles for parts of a document.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum UIFontTextStyle {
-		/// <summary>Indicated headline text.</summary>
+		/// <summary>Indicates headline text.</summary>
 		[Field ("UIFontTextStyleHeadline")]
 		Headline,
 
@@ -8069,10 +8068,12 @@ namespace UIKit {
 		[Field ("UIFontTextStyleLargeTitle")]
 		LargeTitle,
 
+		/// <summary>Indicates an extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle")]
 		ExtraLargeTitle,
 
+		/// <summary>Indicates an alternate extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle2")]
 		ExtraLargeTitle2,

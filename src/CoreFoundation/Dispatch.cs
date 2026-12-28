@@ -55,20 +55,19 @@ namespace CoreFoundation {
 
 	// dispatch_qos_class_t is defined in usr/include/dispatch/queue.h, but redirects to qos_class_t
 	// the qos_class_t enum is defined in usr/include/sys/qos.h (typed as 'unsigned int')
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Quality-of-service (QoS) classes, which tell the system how important work is, so it can prioritize it.</summary>
 	public enum DispatchQualityOfService : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user is directly interacting with, such as handling events or updating the user interface. This is the highest QoS class.</summary>
 		UserInteractive = 0x21,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user started and is waiting for, such as loading a document the user opened.</summary>
 		UserInitiated = 0x19,
-		/// <summary>To be added.</summary>
+		/// <summary>The default QoS class, used when no other QoS class is specified. It's between <see cref="UserInitiated" /> and <see cref="Utility" />.</summary>
 		Default = 0x15,
-		/// <summary>To be added.</summary>
+		/// <summary>Long-running work that the user isn't actively waiting for, such as a download with a progress indicator.</summary>
 		Utility = 0x11,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user isn't aware of, such as prefetching or maintenance. This is the lowest QoS class.</summary>
 		Background = 0x09,
-		/// <summary>To be added.</summary>
+		/// <summary>No QoS class is specified.</summary>
 		Unspecified = 0x00,
 	}
 

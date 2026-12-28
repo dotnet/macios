@@ -853,6 +853,7 @@ namespace PrintCore {
 			unsafe {
 				code = PMPrinterGetState (Handle, &value);
 			}
+			GC.KeepAlive (this);
 			state = code == PMStatusCode.Ok ? value : default;
 			return code;
 		}

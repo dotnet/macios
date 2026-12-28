@@ -8,6 +8,7 @@ namespace MySimpleApp {
 		static int Main (string [] args)
 		{
 			GC.KeepAlive (typeof (NSObject)); // prevent linking away the platform assembly
+			GC.KeepAlive (typeof (LibraryWithResources.AssemblyReference));
 
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 

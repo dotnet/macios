@@ -12,10 +12,35 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
-		public void DynamicRetainCountExport (ApplePlatform platform, string runtimeIdentifier)
+		// https://github.com/dotnet/macios/issues/8782
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void RuntimeErrorMessages (ApplePlatform platform)
 		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GetProjectPath ("InvalidRegistrarApp", runtimeIdentifiers, platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (!CanExecute (platform, runtimeIdentifiers))
+				return;
+
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			var result = Execute (appExecutable, out var output, out _);
+			Assert.That (result.TimedOut, Is.False, $"The app timed out:\n{output}");
+			Assert.That (result.ExitCode, Is.Not.EqualTo (0), $"Registration should have failed:\n{output}");
+			Assert.That (output, Does.Contain ("ObjCRuntime.RuntimeException"), "Exception type");
+			Assert.That (output, Does.Contain ("The registrar found an invalid type `System.DateTime` in signature for method `InvalidRegistrarApp.InvalidDateTimeClass.F`. Use `Foundation.NSDate` instead."), "Registrar diagnostic");
+			Assert.That (output, Does.Not.Contain ("MissingManifestResourceException"), "Error resource lookup");
+		}
+
+		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void DynamicRetainCountExport (ApplePlatform platform)
+		{
+			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
@@ -62,6 +87,7 @@ namespace Xamarin.Tests {
 					static void Main ()
 					{
 						var assembly = AssemblyBuilder.DefineDynamicAssembly (new AssemblyName ("RetainCountExports"), AssemblyBuilderAccess.Run);
+						AppDomain.CurrentDomain.AssemblyResolve += (sender, args) => args.Name == assembly.FullName ? assembly : null;
 						var module = assembly.DefineDynamicModule ("RetainCountExports");
 						var builder = module.DefineType ("RejectedRetainCount", TypeAttributes.Public, typeof (NSObject));
 						var method = builder.DefineMethod ("GetCount", MethodAttributes.Public, typeof (nuint), []);
@@ -72,6 +98,18 @@ namespace Xamarin.Tests {
 						il.Emit (OpCodes.Conv_U);
 						il.Emit (OpCodes.Ret);
 						var type = builder.CreateType () ?? throw new InvalidOperationException ("Could not create the test type.");
+						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
+						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
+						var rejectedTargetCategory = module.DefineType ("RejectedRetainCountTargetCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
+						rejectedTargetCategory.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [type]));
+						var rejectedTargetMethod = rejectedTargetCategory.DefineMethod ("ValidExport", MethodAttributes.Public | MethodAttributes.Static, typeof (nuint), [type]);
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (exportConstructor, ["retainCountTargetCategoryRegression"]));
+						rejectedTargetMethod.SetCustomAttribute (new CustomAttributeBuilder (extensionConstructor, []));
+						il = rejectedTargetMethod.GetILGenerator ();
+						il.Emit (OpCodes.Ldc_I4_0);
+						il.Emit (OpCodes.Conv_U);
+						il.Emit (OpCodes.Ret);
+						AssertRejected (rejectedTargetCategory.CreateType () ?? throw new InvalidOperationException ("Could not create the rejected target category test type."));
 						AssertRejected (type);
 						var derived = module.DefineType ("RejectedDerivedRetainCount", TypeAttributes.Public, type).CreateType () ?? throw new InvalidOperationException ("Could not create the derived test type.");
 						AssertRejected (derived);
@@ -94,9 +132,7 @@ namespace Xamarin.Tests {
 						var categoryClass = Class.GetHandle (typeof (NSFormatter));
 						var categoryImplementation = method_getImplementation (class_getInstanceMethod (categoryClass, selector));
 						var category = module.DefineType ("RejectedRetainCountCategory", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed);
-						var categoryConstructor = typeof (CategoryAttribute).GetConstructor ([typeof (Type)]) ?? throw new InvalidOperationException ("Missing CategoryAttribute constructor.");
 						category.SetCustomAttribute (new CustomAttributeBuilder (categoryConstructor, [typeof (NSFormatter)]));
-						var extensionConstructor = typeof (System.Runtime.CompilerServices.ExtensionAttribute).GetConstructor ([]) ?? throw new InvalidOperationException ("Missing ExtensionAttribute constructor.");
 						var validSelector = Selector.GetHandle ("retainCountCategoryRegression");
 						if (class_getInstanceMethod (categoryClass, validSelector) != IntPtr.Zero)
 							throw new InvalidOperationException ("The category test selector already exists.");
@@ -155,25 +191,41 @@ namespace Xamarin.Tests {
 			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
 		}
 
-		[TestCase (ApplePlatform.iOS, "None", "partial-static")]
-		[TestCase (ApplePlatform.iOS, "SdkOnly", "trimmable-static")]
-		public void DefaultCoreCLRSimulatorRegistrar (ApplePlatform platform, string linkMode, string expectedRegistrar)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, null, "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Debug", null, "false", "trimmable-static")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "Release", null, "true", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Debug", null, null, "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Release", null, null, "trimmable-static")]
+		public void DefaultCoreCLRRegistrar (ApplePlatform platform, string runtimeIdentifiers, string configuration, string? linkMode, string? debug, string expectedRegistrar)
 		{
-			var runtimeIdentifiers = "iossimulator-arm64";
-
 			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
 			var projectPath = GetProjectPath ("MySimpleApp", platform: platform);
-			Clean (projectPath);
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["MtouchLink"] = linkMode;
+			properties ["Configuration"] = configuration;
+			if (linkMode is not null)
+				properties [platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink"] = linkMode;
+			if (debug is not null)
+				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var result = DotNet.AssertBuild (projectPath, properties, environmentVariables: EnablePropertyTracking);
-
-			Assert.That (BinLog.TryFindPropertyValue (result.BinLogPath, "Registrar", out var registrar), Is.True, "Could not find the 'Registrar' property in the binlog.");
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
+
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 
 		[TestCase (ApplePlatform.iOS)]
@@ -205,6 +257,57 @@ namespace Xamarin.Tests {
 			var registrarItemsPath = Path.Combine (objDir, "linker-items", "_RegistrarFile.items");
 			Assert.That (registrarItemsPath, Does.Exist, "_RegistrarFile.items");
 			Assert.That (File.ReadAllText (registrarItemsPath), Does.Not.Contain ("<_RegistrarFile Include="), "_RegistrarFile.items");
+		}
+
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "PARTIALSTATIC")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static=trace")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static", "Release", "strict")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar, string configuration = "Debug", string? inlineDlfcnMethods = null)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: configuration);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = configuration;
+			properties ["UseMonoRuntime"] = "false";
+			properties ["Registrar"] = registrar;
+			properties ["MtouchLink"] = linkMode;
+			if (inlineDlfcnMethods is not null) {
+				properties ["InlineDlfcnMethods"] = inlineDlfcnMethods;
+				// Inlining this setter in user code would modify the platform assembly.
+				properties ["AdditionalDefineConstants"] = "USE_DLFCN_SETOBJECT";
+			}
+			if (platform == ApplePlatform.iOS)
+				properties ["EnableCodeSigning"] = "false";
+			var result = DotNet.AssertBuild (projectPath, properties);
+
+			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7277").ToArray ();
+			Assert.That (warnings.Length, Is.EqualTo (1), "Trimming warning count");
+			Assert.That (warnings [0].Message, Is.EqualTo ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
+			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier, configuration), platformAssemblyName);
+			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, configuration), "linked", platformAssemblyName);
+			using var originalAssembly = File.OpenRead (originalAssemblyPath);
+			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
+			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");
+
+			var nativeExecutable = GetNativeExecutable (platform, appPath);
+			var platformAssembly = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
+			using var module = ModuleDefinition.ReadModule (platformAssembly);
+			Assert.That (File.ReadAllBytes (nativeExecutable).AsSpan ().IndexOf (System.Text.Encoding.ASCII.GetBytes (module.Mvid.ToString ())), Is.GreaterThanOrEqualTo (0), "Platform registrar MVID");
+
+			var environment = new Dictionary<string, string?> {
+				{ "XAMARIN_VALIDATE_STATIC_REGISTRAR_CODE", "1" },
+			};
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, nativeExecutable, environment);
 		}
 
 		// This test does evil things that the AOT runtime complains about, so it only works when not running the AOT compiler (aka x64 when using Mono).
@@ -253,7 +356,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "27.0", false, false)]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", false, true)]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "26.0", true, true)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "27.0", false, false)]
 		public void UnavailablePlatformModelRegistrarOutput (ApplePlatform platform, string runtimeIdentifier, string deploymentTarget, bool expectNativeDeclaration, bool expectStaticProtocolLookup)
 		{

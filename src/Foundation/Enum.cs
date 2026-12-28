@@ -1809,7 +1809,7 @@ namespace Foundation {
 	public enum NSFormattingContext : long {
 		/// <summary>The capitalization context is unknown.</summary>
 		Unknown = 0,
-		/// <summary>Determines the capitalization from where native Foundation string formatting inserts the formatted string. Managed code should specify an explicit context instead.</summary>
+		/// <summary>Determines the capitalization automatically from where the formatted string is inserted into a larger string.</summary>
 		Dynamic = 1,
 		/// <summary>Uses capitalization for stand-alone use, such as an isolated name on a calendar page.</summary>
 		Standalone = 2,

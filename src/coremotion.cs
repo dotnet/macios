@@ -924,15 +924,16 @@ namespace CoreMotion {
 		void StopAbsoluteAltitudeUpdates ();
 	}
 
+	/// <summary>Enumerates the authorization states for accessing motion data.</summary>
 	[Native]
 	public enum CMAuthorizationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user hasn't been asked for authorization yet.</summary>
 		NotDetermined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Access is denied because of system-wide restrictions.</summary>
 		Restricted,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied access.</summary>
 		Denied,
-		/// <summary>To be added.</summary>
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 

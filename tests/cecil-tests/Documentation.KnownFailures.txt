@@ -47727,7 +47727,6 @@ T:CoreML.MLUpdateProgressHandlers
 T:CoreML.MLUpdateTask
 T:CoreMotion.CMAbsoluteAltitudeData
 T:CoreMotion.CMAmbientPressureData
-T:CoreMotion.CMAuthorizationStatus
 T:CoreMotion.CMBatchedSensorManager
 T:CoreMotion.CMDyskineticSymptomResult
 T:CoreMotion.CMHeadphoneActivityHandler

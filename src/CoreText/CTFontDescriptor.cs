@@ -70,20 +70,19 @@ namespace CoreText {
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontDescriptor.h
-	/// <summary>An enumeration whose values specify the priority of a <see cref="CoreText.CTFont" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies a font's priority based on its location or registration scope.</summary>
 	public enum CTFontPriority : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts installed in the system font directory.</summary>
 		System = 10000,
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts installed in the network font directory.</summary>
 		Network = 20000,
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts installed locally for all users of the computer.</summary>
 		Computer = 30000,
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts installed in the current user's font directory.</summary>
 		User = 40000,
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts registered dynamically in user or session scope outside the standard font directories.</summary>
 		Dynamic = 50000,
-		/// <summary>To be added.</summary>
+		/// <summary>Priority for fonts registered only for the current process.</summary>
 		Process = 60000,
 	}
 

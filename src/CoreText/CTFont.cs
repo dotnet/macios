@@ -642,12 +642,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAllTypographicFeatures : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values can be used as arguments for <see cref="CoreText.CTFontDescriptor.WithFeature(CoreText.CTFontFeatureVerticalSubstitutionConnection.Selector)" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls whether the font's other typographic feature settings take effect.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Allows the font's other typographic feature settings to take effect.</summary>
 			AllTypeFeaturesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Suppresses the font's other typographic features regardless of their settings.</summary>
 			AllTypeFeaturesOff = 1,
 		}
 

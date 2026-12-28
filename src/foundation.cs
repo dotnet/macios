@@ -22330,11 +22330,11 @@ namespace Foundation {
 	public enum NSNotificationSuspensionBehavior : ulong {
 		/// <summary>Matching notifications aren't queued while the notification center is suspended, so they're lost.</summary>
 		Drop = 1,
-		/// <summary>Only the last matching notification is queued while the notification center is suspended. Earlier notifications are dropped.</summary>
+		/// <summary>Only the last notification for each name and object is queued while the notification center is suspended. Earlier notifications are dropped. This is the default.</summary>
 		Coalesce = 2,
 		/// <summary>Matching notifications are held while the notification center is suspended, until the queue is full, at which point queued notifications may be delivered.</summary>
 		Hold = 3,
-		/// <summary>Matching notifications are delivered immediately, even if the notification center is suspended.</summary>
+		/// <summary>Matching notifications are delivered immediately, even if the notification center is suspended. Any queued notifications are delivered first.</summary>
 		DeliverImmediately = 4,
 	}
 

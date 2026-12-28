@@ -72,7 +72,7 @@ namespace UIKit {
 			if (Runtime.CheckForIllegalCrossThreadCalls)
 				CheckForIllegalCrossThreadCalls = true;
 
-			if (Runtime.CheckForEventAndDelegateMismatches && !Runtime.Initialized)
+			if (Runtime.CheckForEventAndDelegateMismatches)
 				CheckForEventAndDelegateMismatches = true;
 
 			SynchronizationContext.SetSynchronizationContext (new UIKitSynchronizationContext ());

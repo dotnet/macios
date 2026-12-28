@@ -73,29 +73,37 @@ namespace ARKit {
 		SensorFailed = 102,
 		/// <summary>Indicates that the user has not allowed access to the camera.</summary>
 		CameraUnauthorized = 103,
+		/// <summary>Indicates that the user has not allowed access to the microphone.</summary>
 		MicrophoneUnauthorized = 104,
+		/// <summary>Indicates that the user has not allowed access to the device's location.</summary>
 		LocationUnauthorized = 105,
+		/// <summary>A high-resolution frame was requested while another high-resolution frame was being captured.</summary>
 		HighResolutionFrameCaptureInProgress = 106,
+		/// <summary>The capture of a high-resolution frame failed.</summary>
 		HighResolutionFrameCaptureFailed = 107,
 		/// <summary>A failure relating to world tracking.</summary>
 		WorldTrackingFailed = 200,
+		/// <summary>Geotracking isn't available at the device's current location.</summary>
 		GeoTrackingNotAvailableAtLocation = 201,
+		/// <summary>Geotracking failed at runtime.</summary>
 		GeoTrackingFailed = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference image is invalid.</summary>
 		InvalidReferenceImage = 300,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference object is invalid.</summary>
 		InvalidReferenceObject = 301,
-		/// <summary>To be added.</summary>
+		/// <summary>A world map is invalid.</summary>
 		InvalidWorldMap = 302,
-		/// <summary>To be added.</summary>
+		/// <summary>The session's configuration is invalid.</summary>
 		InvalidConfiguration = 303,
+		/// <summary>The collaboration data is invalid.</summary>
 		InvalidCollaborationData = 304,
-		/// <summary>To be added.</summary>
+		/// <summary>There aren't enough features to complete the operation.</summary>
 		InsufficientFeatures = 400,
-		/// <summary>To be added.</summary>
+		/// <summary>Merging two reference objects failed.</summary>
 		ObjectMergeFailed = 401,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading from or writing to a file failed.</summary>
 		FileIOFailed = 500,
+		/// <summary>A request failed for an unspecified reason.</summary>
 		RequestFailed = 501,
 	}
 

@@ -176,7 +176,7 @@ namespace Darwin {
 		ProcSignal = 0x08000000,
 		/// <summary>Include the exit status when the caller is permitted to obtain it.</summary>
 		ProcExitStatus = 0x04000000,
-		/// <summary>Legacy notification that the monitored process reached a resource limit.</summary>
+		/// <summary>A legacy resource-limit flag whose value now corresponds to <c>NOTE_EXIT_DETAIL</c>, which requests the reason a process exited.</summary>
 		ProcResourceEnd = 0x02000000,
 
 		// iOS only

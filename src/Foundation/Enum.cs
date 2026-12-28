@@ -32,37 +32,37 @@ namespace Foundation {
 	public enum NSStringEncoding : ulong {
 		/// <summary>ASCII encoding contains, 7-bit of information stored in 8 bits.</summary>
 		ASCIIStringEncoding = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit NeXTSTEP encoding, an ASCII superset with additional characters.</summary>
 		NEXTSTEP = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit EUC encoding for Japanese text.</summary>
 		JapaneseEUC = 3,
 		/// <summary>8-bit based variable-length character encoding for Unicode. </summary>
 		UTF8 = 4,
 		/// <summary>8-bit ISO/IEC 8859-1, also knows as Latin1 encoding.</summary>
 		ISOLatin1 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit Adobe Symbol encoding, which maps characters to symbols such as Greek letters and mathematical operators.</summary>
 		Symbol = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A 7-bit ASCII encoding that represents non-ASCII characters with backslash escape sequences, so no information is lost.</summary>
 		NonLossyASCII = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit Shift JIS encoding for Japanese text.</summary>
 		ShiftJIS = 8,
 		/// <summary>8-bit ISO/IEC 8859-2, also knows as Latin2 encoding.</summary>
 		ISOLatin2 = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The UTF-16 encoding, with the byte order determined by a byte order mark or the platform default.</summary>
 		Unicode = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1251 encoding for Cyrillic text.</summary>
 		WindowsCP1251 = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1252 encoding for Western European text (WinLatin1).</summary>
 		WindowsCP1252 = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1253 encoding for Greek text.</summary>
 		WindowsCP1253 = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1254 encoding for Turkish text.</summary>
 		WindowsCP1254 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1250 encoding for Central European text (WinLatin2).</summary>
 		WindowsCP1250 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The ISO 2022 encoding for Japanese text, commonly used in email.</summary>
 		ISO2022JP = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The classic Mac OS Roman encoding.</summary>
 		MacOSRoman = 30,
 		/// <summary>16 bit-based variable length encoding, blocks are interpreted as big endian.</summary>
 		UTF16BigEndian = 0x90000100,

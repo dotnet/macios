@@ -266,35 +266,34 @@ namespace Darwin {
 			Query,
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Comparisons and modifiers for Apple System Log query conditions. Use one comparison and combine it with applicable modifiers.</summary>
 		[Flags]
 		public enum Op {
-			/// <summary>To be added.</summary>
+			/// <summary>Compare strings without regard to case.</summary>
 			CaseFold = 0x10,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the beginning of the logged value against the query value.</summary>
 			Prefix = 0x20,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the end of the logged value against the query value.</summary>
 			Suffix = 0x40,
-			/// <summary>To be added.</summary>
+			/// <summary>Look for the query value anywhere in the logged value.</summary>
 			Substring = 0x60,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare values as numbers rather than strings.</summary>
 			Numeric = 0x80,
-			/// <summary>To be added.</summary>
+			/// <summary>Interpret the query value as an extended regular expression.</summary>
 			Regex = 0x100,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value equals the query value.</summary>
 			Equal = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than the query value.</summary>
 			Greater = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than or equal to the query value.</summary>
 			GreaterEqual = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than the query value.</summary>
 			Less = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than or equal to the query value.</summary>
 			LessEqual = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value differs from the query value.</summary>
 			NotEqual = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the key exists, regardless of its value.</summary>
 			True = 7,
 		}
 

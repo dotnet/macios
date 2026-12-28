@@ -105,11 +105,11 @@ namespace HealthKit {
 	/// <summary>Enumerates the possible activity-levels associated with a heart-rate sample.</summary>
 	[Native]
 	public enum HKHeartRateMotionContext : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No motion context was recorded for the heart rate sample.</summary>
 		NotSet = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The heart rate sample was recorded while the person was stationary.</summary>
 		Sedentary,
-		/// <summary>To be added.</summary>
+		/// <summary>The heart rate sample was recorded while the person was moving.</summary>
 		Active,
 	}
 

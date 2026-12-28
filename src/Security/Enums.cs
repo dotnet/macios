@@ -855,10 +855,10 @@ namespace Security {
 	// convenience enum mapping to kSecUseAuthenticationUI* fields
 	/// <summary>Enumeration whose values represent valid options for <see cref="Security.SecRecord.AuthenticationUI" />.</summary>
 	public enum SecAuthenticationUI {
-		/// <summary>To be added.</summary>
+		/// <summary>No authentication UI option is specified. The system default (<see cref="Allow" />) is used.</summary>
 		NotSet = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The authentication UI can be shown if an item needs it.</summary>
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
@@ -866,7 +866,7 @@ namespace Security {
 		[Field ("kSecUseAuthenticationUIAllow")]
 		Allow,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The operation fails with <see cref="SecStatusCode.InteractionNotAllowed" /> if an item needs the authentication UI.</summary>
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
@@ -874,7 +874,7 @@ namespace Security {
 		[Field ("kSecUseAuthenticationUIFail")]
 		Fail,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Items that need the authentication UI are silently skipped. This value can only be used when searching for items.</summary>
 		[Field ("kSecUseAuthenticationUISkip")]
 		Skip,
 	}

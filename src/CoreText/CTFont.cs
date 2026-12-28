@@ -1134,7 +1134,7 @@ namespace CoreText {
 			HyphenToEnDashOff = 3,
 			/// <summary>Requests the slashed zero glyph when the font provides it.</summary>
 			SlashedZeroOn = 4,
-			/// <summary>Requests the unslashed zero glyph when the font provides it.</summary>
+			/// <summary>Disables substitution of a slashed zero glyph.</summary>
 			SlashedZeroOff = 5,
 			/// <summary>Displays adjacent question and exclamation marks as a single interrobang glyph.</summary>
 			FormInterrobangOn = 6,

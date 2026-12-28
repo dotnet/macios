@@ -46155,7 +46155,6 @@ T:AppKit.NSAccessibilityForSearchPredicateKey
 T:AppKit.NSAccessibilityNotificationUserInfoKeys
 T:AppKit.NSAccessibilityPriorityLevel
 T:AppKit.NSAccessibilityRoles
-T:AppKit.NSAccessibilityRulerMarkerType
 T:AppKit.NSAccessibilitySearchKey
 T:AppKit.NSAccessibilitySubroles
 T:AppKit.NSAccessibilityUnits

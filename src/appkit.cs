@@ -29710,24 +29710,25 @@ namespace AppKit {
 		Descending = 2,
 	}
 
+	/// <summary>Enumerates the types of markers on an accessibility ruler.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityRulerMarkerType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The marker type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A left-aligned tab stop.</summary>
 		TabStopLeft = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A right-aligned tab stop.</summary>
 		TabStopRight = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A center-aligned tab stop.</summary>
 		TabStopCenter = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A decimal-aligned tab stop.</summary>
 		TabStopDecimal = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A head (leading) indent marker.</summary>
 		IndentHead = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A tail (trailing) indent marker.</summary>
 		IndentTail = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A first-line indent marker.</summary>
 		IndentFirstLine = 7,
 	}
 

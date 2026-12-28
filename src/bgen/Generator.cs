@@ -642,7 +642,7 @@ public partial class Generator : IMemberGatherer {
 			ti.OpenGenericArguments = "<" + new string (',', genericParameters.Length - 1) + ">";
 			ti.GenericConstraints = GetGenericConstraints (genericParameters);
 		}
-		ti.UserDelegateTypeAttribute = TypeManager.FormatType (null, CloseTrampolineType (t));
+		ti.UserDelegateTypeAttribute = genericParameters.Length > 0 ? "U" + ti.DelegateName : TypeManager.FormatType (null, t);
 		// Nested block parameters can refer back to this delegate.
 		trampolines [t] = ti;
 
@@ -841,17 +841,21 @@ public partial class Generator : IMemberGatherer {
 		}
 	}
 
-	Type CloseTrampolineType (Type type)
+	string GetTrampolineSignatureType (Type type)
 	{
 		if (type.IsGenericParameter)
-			return type.GetGenericParameterConstraints ().FirstOrDefault (v => !v.IsInterface) ?? TypeCache.NSObject;
+			return TypeManager.FormatType (null, type.GetGenericParameterConstraints ().FirstOrDefault (v => !v.IsInterface) ?? TypeCache.NSObject);
 		if (!type.ContainsGenericParameters)
-			return type;
-		if (type.IsArray) {
-			var elementType = CloseTrampolineType (type.GetElementType ()!);
-			return type.GetArrayRank () == 1 ? elementType.MakeArrayType () : elementType.MakeArrayType (type.GetArrayRank ());
-		}
-		return type.GetGenericTypeDefinition ().MakeGenericType (type.GetGenericArguments ().Select (CloseTrampolineType).ToArray ());
+			return TypeManager.FormatType (null, type);
+		if (type.IsByRef)
+			return "ref " + GetTrampolineSignatureType (type.GetElementType ()!);
+		if (type.IsArray)
+			return GetTrampolineSignatureType (type.GetElementType ()!) + "[" + new string (',', type.GetArrayRank () - 1) + "]";
+		if (type.IsSubclassOf (TypeCache.System_Delegate))
+			return "global::System.Action";
+		if (TypeManager.IsWrappedType (type) || TypeCache.INativeObject.IsAssignableFrom (type))
+			return "global::Foundation.NSObject";
+		return TypeManager.FormatType (null, type);
 	}
 
 	string GetGenericConstraints (Type [] parameters)
@@ -1704,6 +1708,12 @@ public partial class Generator : IMemberGatherer {
 			var nativeStaticName = "S" + ti.DelegateName;
 
 			print ("");
+			if (isGeneric) {
+				// Signature metadata needs the native shape, not an instantiation of the constrained user delegate.
+				PrintExperimentalAttribute (ti.Type);
+				print ("unsafe internal delegate {0} {1} ({2});", GetTrampolineSignatureType (mi.ReturnType), ti.UserDelegateTypeAttribute,
+					string.Join (", ", parameters.Select ((v, i) => GetTrampolineSignatureType (v.ParameterType) + " arg" + i)));
+			}
 			PrintExperimentalAttribute (ti.Type);
 			print ("[UnmanagedFunctionPointerAttribute (CallingConvention.Cdecl)]");
 			print ("[UserDelegateType (typeof ({0}))]", ti.UserDelegateTypeAttribute);

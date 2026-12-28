@@ -12,6 +12,7 @@ namespace NS {
 	delegate void RecursiveGenericBlock<T> (T value, [BlockCallback] RecursiveGenericBlock<T> next) where T : NSObject;
 	delegate T GenericBlock<T> () where T : NSObject;
 	delegate T GenericTransform<T> (T value) where T : NSObject;
+	delegate T ConstrainedGenericTransform<T> (T value) where T : NSObject, INSCopying;
 	delegate T1 GenericPairBlock<T1, T2> (T1 first, T2 second) where T1 : NSObject where T2 : NSObject;
 	delegate T1 GenericNestedBlock<T1, T2> (T1 first, T2 second, [BlockCallback] GenericTransform<T1> callback) where T1 : NSObject where T2 : NSObject;
 
@@ -80,6 +81,12 @@ namespace NS {
 
 		[NullAllowed, Export ("nested", ArgumentSemantic.Copy)]
 		GenericNestedBlock<T1, T2> Nested { get; set; }
+	}
+
+	[BaseType (typeof (NSObject))]
+	interface ConstrainedGenericBlocks<T> where T : NSObject, INSCopying {
+		[Export ("transform", ArgumentSemantic.Copy)]
+		ConstrainedGenericTransform<T> Transform { get; set; }
 	}
 
 	[BaseType (typeof (NSObject))]

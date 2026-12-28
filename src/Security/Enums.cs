@@ -18,7 +18,7 @@ namespace Security {
 		OpWr = -49,
 		/// <summary>Invalid or incomplete parameters passed.</summary>
 		Param = -50,
-		/// <summary>Indicates that write permissions are already granted.</summary>
+		/// <summary>Indicates a write permissions error.</summary>
 		WritePermissions = -61,
 		/// <summary>Failure to allocate memory.</summary>
 		Allocate = -108,
@@ -280,7 +280,7 @@ namespace Security {
 		MobileMeServerError = -67659,   /* A MobileMe server error occurred. */
 		/// <summary>Indicates that a MobileMe server was not available.</summary>
 		MobileMeServerNotAvailable = -67660,    /* The MobileMe server is not available. */
-		/// <summary>Indicates that a MobileMe server already exists.</summary>
+		/// <summary>Indicates that the MobileMe server reported that the item already exists.</summary>
 		MobileMeServerAlreadyExists = -67661,   /* The MobileMe server reported that the item already exists. */
 		/// <summary>Indicates a MobileMe server service error.</summary>
 		MobileMeServerServiceErr = -67662,  /* A MobileMe service error has occurred. */

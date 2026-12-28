@@ -1787,23 +1787,22 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates how zero values should be dealt with by a <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDateComponentsFormatterZeroFormattingBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not drop or pad any zero values.</summary>
 		None = (0),
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default behavior: for positional units, drops leading zeros and pads other zeros; for all other styles, drops all zero units.</summary>
 		Default = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops leading zero units, so "0h 10m" becomes "10m".</summary>
 		DropLeading = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops zero units in the middle, so "1h 0m 10s" becomes "1h 10s".</summary>
 		DropMiddle = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops trailing zero units, so "1h 0m" becomes "1h".</summary>
 		DropTrailing = (1 << 3),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops all zero units.</summary>
 		DropAll = (DropLeading | DropMiddle | DropTrailing),
-		/// <summary>To be added.</summary>
+		/// <summary>Pads zero values with leading zeros, so "1:0:10" becomes "01:00:10".</summary>
 		Pad = (1 << 16),
 	}
 

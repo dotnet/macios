@@ -223,6 +223,9 @@ public partial class Generator : IMemberGatherer {
 		if (TypeManager.IsNativeType (mai.Type))
 			return PrimitiveType (mai.Type, formatted);
 
+		if (mai.Type == TypeCache.System_ReadOnlySpan_Char)
+			return NativeHandleType;
+
 		if (mai.Type == TypeCache.System_String) {
 			if (mai.PlainString)
 				return "string";
@@ -853,6 +856,9 @@ public partial class Generator : IMemberGatherer {
 
 		if (TypeManager.IsNativeType (pi.ParameterType))
 			return safe_name;
+
+		if (pi.ParameterType == TypeCache.System_ReadOnlySpan_Char)
+			return "ns" + pi.Name;
 
 		if (pi.ParameterType == TypeCache.System_String) {
 			var mai = new MarshalInfo (this, mi, pi);
@@ -2521,6 +2527,8 @@ public partial class Generator : IMemberGatherer {
 			return prop.DeclaringType?.Namespace;
 		case MethodInfo meth:
 			return meth.DeclaringType?.Namespace;
+		case FieldInfo field:
+			return field.DeclaringType?.Namespace;
 		default:
 			throw new NotImplementedException ($"FindNamespace on {item} of type {item.GetType ()}");
 		}
@@ -2555,28 +2563,20 @@ public partial class Generator : IMemberGatherer {
 	// As a final step, if we are on a namespace that flatly doesn't exist, drop it. Then if we don't have a not supported, add it
 	void StripIntroducedOnNamespaceNotIncluded (List<AvailabilityBaseAttribute> memberAvailability, MemberInfo context)
 	{
-		if (context is TypeInfo containingClass) {
-			var droppedPlatforms = new HashSet<PlatformName> ();
-
-			// Walk all members and look for introduced that are nonsense for our containing class's platform
-			foreach (var introduced in memberAvailability.Where (a => a.AvailabilityKind == AvailabilityKind.Introduced || a.AvailabilityKind == AvailabilityKind.Deprecated).ToList ()) {
-				// Hack - WebKit namespace has two distinct implementations with different types
-				// It can not be hacked in IsInSupportedFramework as AddUnlistedAvailability 
-				// will add iOS implied to the mac version and so on. So hard code it here...
-				if (FindNamespace (containingClass) == "WebKit" && introduced.Platform != PlatformName.TvOS) {
-					continue;
-				}
-				if (!IsInSupportedFramework (containingClass, introduced.Platform)) {
-					memberAvailability.Remove (introduced);
-					droppedPlatforms.Add (introduced.Platform);
-				}
+		var parentAvailability = GetAllParentAttributes (context);
+		foreach (var platform in BindingTouch.AllPlatformNames) {
+			// Hack - WebKit namespace has two distinct implementations with different types
+			// It can not be hacked in IsInSupportedFramework as AddUnlistedAvailability 
+			// will add iOS implied to the mac version and so on. So hard code it here...
+			if (FindNamespace (context) == "WebKit" && platform != PlatformName.TvOS) {
+				continue;
 			}
+			if (IsInSupportedFramework (context, platform) && !PlatformMarkedUnavailable (platform, parentAvailability))
+				continue;
 
-			// For each attribute we dropped, if we don't have an existing non-introduced, create one
-			foreach (var platform in droppedPlatforms) {
-				if (!memberAvailability.Any (a => platform == a.Platform && a.AvailabilityKind != AvailabilityKind.Introduced)) {
-					memberAvailability.Add (AttributeFactory.CreateUnsupportedAttribute (platform));
-				}
+			var removed = memberAvailability.RemoveAll (a => a.Platform == platform && a.AvailabilityKind != AvailabilityKind.Unavailable);
+			if (removed > 0 && !PlatformMarkedUnavailable (platform, memberAvailability)) {
+				memberAvailability.Add (AttributeFactory.CreateUnsupportedAttribute (platform));
 			}
 		}
 	}
@@ -3407,7 +3407,7 @@ public partial class Generator : IMemberGatherer {
 	// @convs: conversions to perform before the invocation
 	// @disposes: dispose operations to perform after the invocation
 	// @by_ref_processing
-	void GenerateTypeLowering (MethodInfo mi, bool null_allowed_override, out StringBuilder args, out StringBuilder convs, out StringBuilder disposes, out StringBuilder by_ref_processing, out StringBuilder by_ref_init, out StringBuilder post_return, PropertyInfo? propInfo = null, bool castEnum = true)
+	void GenerateTypeLowering (MethodInfo mi, bool null_allowed_override, out StringBuilder args, out StringBuilder convs, out StringBuilder disposes, out StringBuilder by_ref_processing, out StringBuilder by_ref_init, out StringBuilder post_return, PropertyInfo? propInfo = null, bool castEnum = true, bool exceptionSafeSpans = false)
 	{
 		args = new StringBuilder ();
 		convs = new StringBuilder ();
@@ -3443,7 +3443,9 @@ public partial class Generator : IMemberGatherer {
 			}
 
 			// Construct conversions
-			if (mai.Type == TypeCache.System_String && !mai.PlainString) {
+			if (mai.Type == TypeCache.System_ReadOnlySpan_Char && exceptionSafeSpans) {
+				convs.AppendFormat ("ns{0} = CFString.CreateNative ({1});\n", pi.Name, safe_name);
+			} else if ((mai.Type == TypeCache.System_String && !mai.PlainString) || mai.Type == TypeCache.System_ReadOnlySpan_Char) {
 				bool probe_null = null_allowed_override || AttributeManager.IsNullable (pi);
 
 				convs.AppendFormat (GenerateMarshalString (probe_null), pi.Name, pi.Name.GetSafeParamName ());
@@ -3696,7 +3698,7 @@ public partial class Generator : IMemberGatherer {
 
 		GenerateArgumentChecks (mi, false, propInfo, out bool needsGCKeepAlives);
 
-		GenerateTypeLowering (mi, null_allowed_override, out var args, out var convs, out var disposes, out var by_ref_processing, out var by_ref_init, out var post_return, propInfo);
+		GenerateTypeLowering (mi, null_allowed_override, out var args, out var convs, out var disposes, out var by_ref_processing, out var by_ref_init, out var post_return, propInfo, exceptionSafeSpans: true);
 
 		if (minfo.is_protocol_member && minfo.is_static) {
 			print ("var class_ptr = Class.GetHandle (typeof (T));");
@@ -3706,6 +3708,14 @@ public partial class Generator : IMemberGatherer {
 
 		if (by_ref_init.Length > 0)
 			print (by_ref_init.ToString ());
+
+		var spanParameters = mi.GetParameters ().Where (pi => pi.ParameterType == TypeCache.System_ReadOnlySpan_Char).ToArray ();
+		foreach (var parameter in spanParameters)
+			print ($"{NativeHandleType} ns{parameter.Name} = {NativeHandleType}.Zero;");
+		if (spanParameters.Length > 0) {
+			print ("try {");
+			indent++;
+		}
 
 		if (propInfo is not null && IsSetter (mi) && HasBindAsAttribute (propInfo)) {
 			convs.AppendFormat ("using var nsb_{0} = {1}\n", propInfo.Name, GetToBindAsWrapper (mi, minfo, null));
@@ -3904,6 +3914,15 @@ public partial class Generator : IMemberGatherer {
 		}
 		if (minfo.is_ctor)
 			WriteMarkDirtyIfDerived (sw, mi.DeclaringType!);
+		if (spanParameters.Length > 0) {
+			indent--;
+			print ("} finally {");
+			indent++;
+			foreach (var parameter in spanParameters)
+				print ($"CFString.ReleaseNative (ns{parameter.Name});");
+			indent--;
+			print ("}");
+		}
 		if (post_return?.Length > 0)
 			print (post_return.ToString ());
 		indent--;
@@ -4145,6 +4164,10 @@ public partial class Generator : IMemberGatherer {
 		var mod = minfo.GetVisibility ();
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
+
+		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null &&
+			(!minfo.is_sealed || !minfo.is_wrapper) && !AttributeManager.HasAttribute<NotImplementedAttribute> (setter))
+			throw new BindingException (1133, true, pi.DeclaringType?.FullName, setter?.Name);
 
 		var nullable = !pi.PropertyType.IsValueType && AttributeManager.IsNullable (pi);
 
@@ -4723,6 +4746,9 @@ public partial class Generator : IMemberGatherer {
 		// skip if we provide a manual implementation that would conflict with the generated code
 		if (AttributeManager.HasAttribute<ManualAttribute> (mi))
 			return;
+
+		if (minfo.is_export && mi.GetParameters ().Any (pi => pi.ParameterType == TypeCache.System_ReadOnlySpan_Char))
+			throw new BindingException (1133, true, mi.DeclaringType?.FullName, mi.Name);
 
 		foreach (var pi in mi.GetParameters ())
 			if (AttributeManager.HasAttribute<RetainAttribute> (pi)) {
@@ -6062,40 +6088,29 @@ public partial class Generator : IMemberGatherer {
 		print ($"/// <summary>Appearance proxy for the <c>{memberName}</c> member of <see cref=\"global::{type.FullName}\" />.</summary>");
 	}
 
+	/// <summary>Computes and records the native library used by a field binding.</summary>
+	/// <param name="attributeLibraryName">The library name or path specified by the field attribute, if any.</param>
+	/// <param name="type">The declaring type, whose namespace is used when no library is specified.</param>
+	/// <param name="library_name">The generated library identifier, or <see langword="null" /> if no library can be determined.</param>
+	/// <param name="library_path">The specified library name or path, or <see langword="null" /> when using the namespace.</param>
+	/// <returns><see langword="false" /> if a third-party binding does not specify a library; otherwise, <see langword="true" />.</returns>
 	public bool TryComputeLibraryName (string? attributeLibraryName, Type type, [NotNullWhen (true)] out string? library_name, out string? library_path)
 	{
-		// Keep the pseudo-library mappings in sync with Frameworks.GetFrameworkFromLibraryName.
 		library_path = null;
 
 		if (attributeLibraryName is not null) {
-			// Remapped
 			library_name = attributeLibraryName;
-			if (library_name [0] == '+') {
-				switch (library_name) {
-				case "+CoreImage":
-					library_name = CurrentPlatform.GetCoreImageMap ();
-					break;
-				case "+CoreServices":
-					library_name = CurrentPlatform.GetCoreServicesMap ();
-					break;
-				case "+PDFKit":
-					library_name = "PdfKit";
-					library_path = CurrentPlatform.GetPDFKitMap ();
-					break;
-				}
+			// we get something in LibraryName from FieldAttribute so we asume
+			// it is a path to a library, so we save the path and change library name
+			// to a valid identifier if needed
+			library_path = library_name;
+			if (BindThirdPartyLibrary /* without extension makes more sense, but we can't change it since it breaks compat */) {
+				library_name = Path.GetFileName (library_name);
 			} else {
-				// we get something in LibraryName from FieldAttribute so we asume
-				// it is a path to a library, so we save the path and change library name
-				// to a valid identifier if needed
-				library_path = library_name;
-				if (BindThirdPartyLibrary /* without extension makes more sense, but we can't change it since it breaks compat */) {
-					library_name = Path.GetFileName (library_name);
-				} else {
-					library_name = Path.GetFileNameWithoutExtension (library_name);
-				}
-				if (library_name.Contains ('.'))
-					library_name = library_name.Replace (".", string.Empty);
+				library_name = Path.GetFileNameWithoutExtension (library_name);
 			}
+			if (library_name.Contains ('.'))
+				library_name = library_name.Replace (".", string.Empty);
 		} else if (BindThirdPartyLibrary) {
 			// User should provide a LibraryName
 			library_name = null;
@@ -6817,11 +6832,12 @@ public partial class Generator : IMemberGatherer {
 						fieldTypeName = TypeManager.FormatType (field_pi.DeclaringType, field_pi.PropertyType);
 
 					bool nullable = !field_pi.PropertyType.IsValueType && AttributeManager.IsNullable (field_pi);
+					var backingFieldName = field_pi.PropertyType.IsSubclassOf (TypeCache.System_Delegate) ? $"__mt_{field_pi.Name}_var_static" : $"_{field_pi.Name}";
 					// Value types we dont cache for now, to avoid Nullable<T>
 					if (!field_pi.PropertyType.IsValueType || smartEnumTypeName is not null) {
 						print_generated_code ();
 						PrintPreserveAttribute (field_pi);
-						print ("static {0}? _{1};", fieldTypeName, field_pi.Name);
+						print ("static {0}? {1};", fieldTypeName, backingFieldName);
 					}
 
 					if (BindingTouch.SupportsXmlDocumentation) {
@@ -6934,6 +6950,8 @@ public partial class Generator : IMemberGatherer {
 
 					PrintAttributes (field_pi, platform: true);
 					PrintAttributes (field_pi.GetGetMethod (), preserve: true, advice: true);
+					if (field_pi.TryCanRead (out var fieldGetter))
+						PrintDelegateProxy (fieldGetter);
 					print ("get {");
 					indent++;
 					if (field_pi.PropertyType == TypeCache.NSString) {
@@ -6960,6 +6978,13 @@ public partial class Generator : IMemberGatherer {
 						print ("_{0} = Runtime.GetNSObject<UTType> (Dlfcn.GetIntPtr (Libraries.{2}.Handle, \"{1}\"))!;", field_pi.Name, fieldAttr.SymbolName, library_name);
 						indent--;
 						print ("return _{0};", field_pi.Name);
+					} else if (field_pi.PropertyType.IsSubclassOf (TypeCache.System_Delegate)) {
+						var trampoline = MakeTrampoline (field_pi.PropertyType);
+						print ("if ({0} is null)", backingFieldName);
+						indent++;
+						print ("{0} = global::ObjCRuntime.Trampolines.{3}.Create (Dlfcn.GetIntPtr (Libraries.{2}.Handle, \"{1}\"))!;", backingFieldName, fieldAttr.SymbolName, library_name, trampoline.NativeInvokerName);
+						indent--;
+						print ("return {0};", backingFieldName);
 					} else if (field_pi.PropertyType == TypeCache.System_Byte) {
 						print ("return Dlfcn.GetByte (Libraries.{2}.Handle, \"{1}\");", field_pi.Name, fieldAttr.SymbolName, library_name);
 					} else if (field_pi.PropertyType == TypeCache.System_SByte) {

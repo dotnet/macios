@@ -263,16 +263,15 @@ namespace PrintCore {
 		Stopped = 5,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies which sides of a sheet to print on and whether to rotate the image.</summary>
 	public enum PMDuplexMode : System.UInt32 {
-		/// <summary>To be added.</summary>
+		/// <summary>Print on one side of each sheet without rotating the image.</summary>
 		None = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Print on both sides, with pages oriented for turning along the sheet's long edge in portrait orientation.</summary>
 		NoTumble = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Print on both sides, with pages oriented for turning along the sheet's short edge in portrait orientation.</summary>
 		Tumble = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Print on one side of each sheet and rotate the image as when tumbling.</summary>
 		SimplexTumble = 4,
 	}
 

@@ -347,12 +347,6 @@ F:HealthKit.HKCategoryTypeIdentifier.VaginalDryness
 F:HealthKit.HKCategoryTypeIdentifier.Vomiting
 F:HealthKit.HKCategoryTypeIdentifier.Wheezing
 F:HealthKit.HKCharacteristicTypeIdentifier.ActivityMoveMode
-F:HealthKit.HKErrorCode.BackgroundWorkoutSessionNotAllowed
-F:HealthKit.HKErrorCode.DataSizeExceeded
-F:HealthKit.HKErrorCode.NoData
-F:HealthKit.HKErrorCode.NotPermissibleForGuestUserMode
-F:HealthKit.HKErrorCode.RequiredAuthorizationDenied
-F:HealthKit.HKErrorCode.WorkoutActivityNotAllowed
 F:HealthKit.HKQuantityTypeIdentifier.AppleMoveTime
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingBreathingDisturbances
 F:HealthKit.HKQuantityTypeIdentifier.AppleSleepingWristTemperature

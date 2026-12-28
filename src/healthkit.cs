@@ -56,11 +56,17 @@ namespace HealthKit {
 		AnotherWorkoutSessionStarted,
 		/// <summary>Indicates that the user exited the workout session.</summary>
 		UserExitedWorkoutSession,
+		/// <summary>The user has not granted access to one or more data types required by the operation.</summary>
 		RequiredAuthorizationDenied,
+		/// <summary>No data matches the requested query and predicate.</summary>
 		NoData,
+		/// <summary>The app cannot create a workout session for the requested activity type.</summary>
 		WorkoutActivityNotAllowed,
+		/// <summary>The data exceeds the permitted size for the operation.</summary>
 		DataSizeExceeded,
+		/// <summary>The app cannot start or prepare a workout session while in the background.</summary>
 		BackgroundWorkoutSessionNotAllowed,
+		/// <summary>Guest User mode does not allow changes to protected health data.</summary>
 		NotPermissibleForGuestUserMode,
 	}
 

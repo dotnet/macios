@@ -42,15 +42,15 @@ namespace NetworkExtension {
 	[NoTV]
 	[Native]
 	enum NEFilterAction : long {
-		/// <summary>The rule does not specify a valid filter action.</summary>
+		/// <summary>Indicates an invalid filter action.</summary>
 		Invalid = 0,
-		/// <summary>Allows traffic that matches the rule.</summary>
+		/// <summary>Lets the flow continue without consulting the filter data provider.</summary>
 		Allow = 1,
-		/// <summary>Drops traffic that matches the rule.</summary>
+		/// <summary>Drops the flow without consulting the filter data provider.</summary>
 		Drop = 2,
 		/// <summary>Blocks the traffic and displays a blocked-content page to the user.</summary>
 		Remediate = 3,
-		/// <summary>Sends the matching flow to the filter data provider for a verdict.</summary>
+		/// <summary>Passes the flow to the filter data provider for filtering.</summary>
 		FilterData = 4,
 	}
 

@@ -50143,7 +50143,6 @@ T:StoreKit.SKPaymentQueue
 T:StoreKit.SKPaymentTransaction
 T:StoreKit.SKProduct
 T:StoreKit.SKProductDiscount
-T:StoreKit.SKProductDiscountType
 T:StoreKit.SKProductsRequest
 T:StoreKit.SKProductsResponse
 T:StoreKit.SKProductStorePromotionController

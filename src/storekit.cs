@@ -1329,15 +1329,16 @@ namespace StoreKit {
 		NSNumber Timestamp { get; }
 	}
 
+	/// <summary>Enumerates the types of product discounts.</summary>
 	[Deprecated (PlatformName.iOS, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacOSX, 15, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Native]
 	public enum SKProductDiscountType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An introductory offer.</summary>
 		Introductory,
-		/// <summary>To be added.</summary>
+		/// <summary>A promotional offer for a subscription.</summary>
 		Subscription,
 	}
 

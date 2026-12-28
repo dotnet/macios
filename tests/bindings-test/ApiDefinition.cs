@@ -601,6 +601,23 @@ namespace Bindings.Test {
 		C,
 	}
 
+	[BackingFieldType (typeof (nfloat))]
+	enum SmartEnumNFloat {
+		[Field ("x_smart_enum_nfloat", "__Internal")]
+		Value,
+	}
+
+	[BackingFieldType (typeof (SmartEnumPair))]
+	enum SmartEnumStruct {
+		[Field ("x_smart_enum_struct", "__Internal")]
+		Value,
+	}
+
+	enum SmartEnumString {
+		[Field ("x_smart_enum_string", "__Internal")]
+		Value,
+	}
+
 	interface IBindAsProtocol { }
 
 	[BaseType (typeof (NSObject)), Model]

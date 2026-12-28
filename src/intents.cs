@@ -1140,7 +1140,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the authorization of the developer's Intent.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INSiriAuthorizationStatus : long {

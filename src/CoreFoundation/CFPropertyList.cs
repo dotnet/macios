@@ -160,7 +160,7 @@ namespace CoreFoundation {
 		Immutable = 0,
 		/// <summary>Arrays and dictionaries are mutable; all other objects are immutable.</summary>
 		MutableContainers = 1 << 0,
-		/// <summary>All the created objects are mutable, including arrays, dictionaries, strings and data objects.</summary>
+		/// <summary>Arrays, dictionaries, strings and data objects are mutable.</summary>
 		MutableContainersAndLeaves = 1 << 1,
 	}
 }

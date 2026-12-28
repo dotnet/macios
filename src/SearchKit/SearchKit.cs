@@ -37,17 +37,16 @@ namespace SearchKit {
 		InvertedVector,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies options for a search created with <see cref="SKIndex.Search" />.</summary>
 	[Flags]
 	public enum SKSearchOptions {
-		/// <summary>To be added.</summary>
+		/// <summary>The default search options.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Relevance scores are not computed, which makes the search faster.</summary>
 		NoRelevanceScores = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A space in the query means OR instead of AND.</summary>
 		SpaceMeansOr = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds documents similar to the query text.</summary>
 		FindSimilar = 1 << 2,
 	}
 

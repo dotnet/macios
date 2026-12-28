@@ -1685,17 +1685,17 @@ namespace Foundation {
 		Completed = 3,
 	}
 
-	/// <summary>An enumeration whose values specify the state of a response.</summary>
+	/// <summary>Specifies how a data task continues after it receives a response.</summary>
 	/// <remarks>An instance of this class is passed as an argument to the completion handler of the <see cref="Foundation.NSUrlSessionDataDelegate.DidReceiveResponse(Foundation.NSUrlSession,Foundation.NSUrlSessionDataTask,Foundation.NSUrlResponse,System.Action{Foundation.NSUrlSessionResponseDisposition})" /> method.</remarks>
 	[Native]
 	public enum NSUrlSessionResponseDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the load, like canceling the task.</summary>
 		Cancel = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Continues the load as a data task.</summary>
 		Allow = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts the task into a download task.</summary>
 		BecomeDownload = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts the task into a stream task.</summary>
 		BecomeStream = 3,
 	}
 

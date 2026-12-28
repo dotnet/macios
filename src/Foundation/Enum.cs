@@ -847,9 +847,6 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration indicating the type of change occurring in the <see cref="Foundation.NSObject.WillChangeValue(System.String)" /> and <see cref="Foundation.NSObject.DidChangeValue(System.String)" /> methods.</summary>
-	/// <remarks>
-	///       <para />
-	///     </remarks>
 	[Native]
 	public enum NSKeyValueChange : ulong {
 		/// <summary>The change is reported for setting a value in a property.</summary>

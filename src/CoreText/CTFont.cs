@@ -1100,12 +1100,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureOverlappingCharacters : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureOverlappingCharacters.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls whether the font prevents neighboring glyphs from overlapping.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's overlap prevention.</summary>
 			PreventOverlapOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's overlap prevention.</summary>
 			PreventOverlapOff = 1,
 		}
 

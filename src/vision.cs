@@ -364,11 +364,12 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNTrackRectangleRequest" />.</summary>
 	[Native]
 	enum VNTrackRectangleRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No specific revision; the system picks the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 

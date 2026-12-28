@@ -50896,7 +50896,6 @@ T:Vision.VNStatefulRequest
 T:Vision.VNTextObservationRequestRevision
 T:Vision.VNTrackHomographicImageRegistrationRequest
 T:Vision.VNTrackOpticalFlowRequest
-T:Vision.VNTrackRectangleRequestRevision
 T:Vision.VNTrackTranslationalImageRegistrationRequest
 T:Vision.VNTrajectoryObservation
 T:Vision.VNVector

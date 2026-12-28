@@ -1866,20 +1866,22 @@ namespace CoreAnimation {
 		CALayer HitTest (CGPoint thePoint);
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> truncates text that doesn't fit within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextTruncationMode" /> property.</remarks>
 	enum CATextLayerTruncationMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The text isn't truncated. This is the default.</summary>
 		[Field ("kCATruncationNone")]
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the start.</summary>
 		[Field ("kCATruncationStart")]
 		Start,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated in the middle.</summary>
 		[Field ("kCATruncationMiddle")]
 		Middle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the end.</summary>
 		[Field ("kCATruncationEnd")]
 		End,
 	}

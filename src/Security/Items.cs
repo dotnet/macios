@@ -168,12 +168,10 @@ namespace Security {
 	}
 
 	/// <summary>An enumeration whose values specify various types of authentication. Used with the <see cref="Security.SecRecord.AuthenticationType" /> property.</summary>
-	///     <remarks>
-	///       <para />
-	///     </remarks>
 	public enum SecAuthenticationType {
 		/// <summary>Invalid authentication setting</summary>
 		Invalid = -1,
+		/// <summary>Any authentication type is acceptable.</summary>
 		Any = 0,
 		/// <summary>NTLM authentication</summary>
 		Ntlm = 1835824238,

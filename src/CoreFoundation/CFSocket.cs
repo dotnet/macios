@@ -80,7 +80,7 @@ namespace CoreFoundation {
 		AutomaticallyReenableDataCallBack = 3,
 		/// <summary>Re-enable the write callback automatically after it's called. Not set by default.</summary>
 		AutomaticallyReenableWriteCallBack = 8,
-		/// <summary>Don't clear the socket's pending error before calling the write callback.</summary>
+		/// <summary>Don't read and clear the socket's pending error before calling the connect or write callbacks.</summary>
 		LeaveErrors = 64,
 		/// <summary>Close the native socket when the socket object is invalidated. Set by default.</summary>
 		CloseOnInvalidate = 128,

@@ -184,7 +184,9 @@ namespace UIKit {
 		Medium,
 		/// <summary>A strong impact.</summary>
 		Heavy,
+		/// <summary>A soft, flexible impact.</summary>
 		Soft,
+		/// <summary>A hard, rigid impact.</summary>
 		Rigid,
 	}
 

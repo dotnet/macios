@@ -31,8 +31,11 @@ namespace CallKit {
 	public enum CXErrorCode : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
+		/// <summary>An invalid argument was passed.</summary>
 		InvalidArgument = 2,
+		/// <summary>The app doesn't have the VoIP background mode enabled in its <c>Info.plist</c> file.</summary>
 		MissingVoIPBackgroundMode = 3,
 	}
 

@@ -69,21 +69,20 @@ namespace CoreFoundation {
 	}
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.GetSocketFlags" /> and <see cref="CoreFoundation.CFSocket.SetSocketFlags(CoreFoundation.CFSocketFlags)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// anonymous and typeless native enum - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketFlags {
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the read callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the accept callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableAcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the data callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableDataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the write callback automatically after it's called. Not set by default.</summary>
 		AutomaticallyReenableWriteCallBack = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't clear the socket's pending error before calling the write callback.</summary>
 		LeaveErrors = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Close the native socket when the socket object is invalidated. Set by default.</summary>
 		CloseOnInvalidate = 128,
 	}
 

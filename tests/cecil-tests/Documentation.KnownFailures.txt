@@ -48442,7 +48442,6 @@ T:HomeKit.HMUser
 T:HomeKit.HMZone
 T:IdentityLookup.ILMessageFilterCapabilitiesQueryRequest
 T:IdentityLookup.ILMessageFilterCapabilitiesQueryResponse
-T:IdentityLookup.ILMessageFilterError
 T:ImageCaptureCore.ICButtonType
 T:ImageCaptureCore.ICCameraDevice
 T:ImageCaptureCore.ICCameraDevice.DidDownloadDataDelegate

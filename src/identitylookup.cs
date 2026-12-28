@@ -29,20 +29,21 @@ namespace IdentityLookup {
 		Transaction = 4,
 	}
 
+	/// <summary>Errors that can occur when a message filter extension defers a query to its server.</summary>
 	[NoMac]
 	[NoTV]
 	[ErrorDomain ("ILMessageFilterErrorDomain")]
 	[Native]
 	public enum ILMessageFilterError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A system error prevented the extension from completing the request.</summary>
 		System = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension's server URL is missing from its <c>Info.plist</c> or is invalid.</summary>
 		InvalidNetworkUrl = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The containing app is not authorized to let the extension contact the configured server.</summary>
 		NetworkUrlUnauthorized = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to the message filter server failed.</summary>
 		NetworkRequestFailed = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension has already deferred this message filter query to the server.</summary>
 		RedundantNetworkDeferral = 5,
 	}
 

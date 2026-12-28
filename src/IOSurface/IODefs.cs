@@ -32,20 +32,19 @@ namespace IOSurface {
 	}
 
 	// To be used with kIOSurfaceCacheMode or IOSurfacePropertyKeyCacheMode
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>CPU cache modes for the memory of an <see cref="IOSurface" />.</summary>
 	public enum IOSurfaceMemoryMap {
-		/// <summary>To be added.</summary>
+		/// <summary>The default cache mode.</summary>
 		DefaultCache = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Caching is disabled.</summary>
 		InhibitCache = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Write-through caching: writes go to both the cache and memory.</summary>
 		WriteThruCache = 2 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Copy-back (write-back) caching: writes go to the cache and are copied to memory later.</summary>
 		CopybackCache = 3 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Write-combined memory, optimized for data that the CPU writes but never reads.</summary>
 		WriteCombineCache = 4 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Copy-back caching for the inner cache levels only.</summary>
 		CopybackInnerCache = 5 << 8,
 	};
 

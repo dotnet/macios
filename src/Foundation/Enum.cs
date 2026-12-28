@@ -2033,7 +2033,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Contains a constant that, if specified, indicates that the phonetic representation of a name should be formatted, rather than the name object's own components.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSPersonNameComponentsFormatterOptions : ulong {

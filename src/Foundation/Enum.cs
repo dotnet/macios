@@ -1110,18 +1110,17 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values indicate a specific calculation error (e.g., underflow, division by zero, loss of precision).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSCalculationError : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The result could not be represented with full precision.</summary>
 		PrecisionLoss,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is too small to be represented.</summary>
 		Underflow,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is too large to be represented.</summary>
 		Overflow,
-		/// <summary>To be added.</summary>
+		/// <summary>The calculation attempted to divide by zero.</summary>
 		DivideByZero,
 	}
 

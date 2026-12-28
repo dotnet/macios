@@ -3060,7 +3060,7 @@ namespace ObjCRuntime {
 #if !COREBUILD
 		[BindingImpl (BindingImplOptions.Optimizable)]
 		[UnconditionalSuppressMessage ("", "IL2070", Justification = "Generated block proxy factories are preserved by the registrar and DynamicDependency attributes.")]
-		[UnconditionalSuppressMessage ("", "IL2055", Justification = "Generated proxy constraints match the declared delegate. The registrar preserves native invoker factories; generated bridge initializers preserve CreateContext and TrampolineType.")]
+		[UnconditionalSuppressMessage ("", "IL2055", Justification = "Generated proxy constraints match the declared delegate. Generated bridge and native invoker initializers preserve the reflected factories and TrampolineType field.")]
 		internal static Type CloseGenericBlockProxy (Type proxyType, Type delegateType, string factoryName, bool delegateIsReturnType)
 		{
 			if (IsNativeAOT)

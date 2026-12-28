@@ -844,7 +844,7 @@ public partial class Generator : IMemberGatherer {
 	string GetTrampolineSignatureType (Type type)
 	{
 		if (type.IsGenericParameter)
-			return TypeManager.FormatType (null, type.GetGenericParameterConstraints ().FirstOrDefault (v => !v.IsInterface) ?? TypeCache.NSObject);
+			return GetTrampolineSignatureType (type.GetGenericParameterConstraints ().FirstOrDefault (v => !v.IsInterface) ?? TypeCache.NSObject);
 		if (!type.ContainsGenericParameters)
 			return TypeManager.FormatType (null, type);
 		if (type.IsByRef)
@@ -1725,6 +1725,7 @@ public partial class Generator : IMemberGatherer {
 				print ("static internal class {0} {{", nativeStaticName); indent++;
 				print ("[UnmanagedCallersOnly]");
 				print ("[UserDelegateType (typeof ({0}))]", ti.UserDelegateTypeAttribute);
+				print ("[DynamicDependency (\"Invoke\", typeof ({0}))]", ti.UserDelegateTypeAttribute);
 				print ("internal static unsafe {0} Invoke ({1}) {{", ti.ReturnType, ti.Parameters); indent++;
 				var callbackName = "callback";
 				while (parameters.Any (v => v.Name == callbackName))

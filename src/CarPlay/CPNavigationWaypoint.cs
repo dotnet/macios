@@ -49,7 +49,7 @@ namespace CarPlay {
 			ArgumentNullException.ThrowIfNull (nameVariants);
 			ArgumentNullException.ThrowIfNull (addressVariants);
 
-			return new CPNavigationWaypoint (centerPoint, locationThreshold, nameVariants, addressVariants, entryPoints, (nuint) (entryPoints?.Length ?? 0), timeZone);
+			return new CPNavigationWaypoint (centerPoint, locationThreshold, nameVariants, addressVariants, entryPoints ?? [], (nuint) (entryPoints?.Length ?? 0), timeZone);
 		}
 
 		/// <summary>Creates a navigation waypoint from a map item.</summary>
@@ -66,7 +66,7 @@ namespace CarPlay {
 		public static CPNavigationWaypoint Create (MKMapItem mapItem, NSMeasurement<NSUnitLength>? locationThreshold, CPLocationCoordinate3D []? entryPoints)
 		{
 			var obj = new CPNavigationWaypoint (NSObjectFlag.Empty);
-			obj.InitializeHandle (obj._InitWithMapItem (mapItem, locationThreshold, entryPoints, (nuint) (entryPoints?.Length ?? 0)), "initWithMapItem:locationThreshold:entryPoints:entryPointsCount:");
+			obj.InitializeHandle (obj._InitWithMapItem (mapItem, locationThreshold, entryPoints ?? [], (nuint) (entryPoints?.Length ?? 0)), "initWithMapItem:locationThreshold:entryPoints:entryPointsCount:");
 			return obj;
 		}
 

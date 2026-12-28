@@ -3589,24 +3589,24 @@ namespace CarPlay {
 		/// <param name="locationThreshold">The optional distance threshold for reaching the waypoint.</param>
 		/// <param name="nameVariants">The display names, ordered from most to least preferred.</param>
 		/// <param name="addressVariants">The addresses, ordered from most to least preferred.</param>
-		/// <param name="entryPoints">The entry points, or <see langword="null" /> when <paramref name="entryPointsCount" /> is zero.</param>
+		/// <param name="entryPoints">The entry points, or an empty array when <paramref name="entryPointsCount" /> is zero.</param>
 		/// <param name="entryPointsCount">The number of entry points to copy, at most the array length.</param>
 		/// <param name="timeZone">The optional time zone.</param>
 		[NoMacCatalyst, iOS (27, 0)]
 		[Internal]
 		[Export ("initWithCenterPoint:locationThreshold:nameVariants:addressVariants:entryPoints:entryPointsCount:timeZone:")]
 		[DesignatedInitializer]
-		NativeHandle Constructor (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, string [] nameVariants, string [] addressVariants, [NullAllowed, PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
+		NativeHandle Constructor (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, string [] nameVariants, string [] addressVariants, [PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
 
 		/// <summary>Initializes a waypoint from a map item and an entry-point buffer.</summary>
 		/// <param name="mapItem">The map item describing the waypoint.</param>
 		/// <param name="locationThreshold">The optional distance threshold for reaching the waypoint.</param>
-		/// <param name="entryPoints">The entry points, or <see langword="null" /> when <paramref name="entryPointsCount" /> is zero.</param>
+		/// <param name="entryPoints">The entry points, or an empty array when <paramref name="entryPointsCount" /> is zero.</param>
 		/// <param name="entryPointsCount">The number of entry points to copy, at most the array length.</param>
 		/// <returns>The initialized native handle.</returns>
 		[Internal]
 		[Export ("initWithMapItem:locationThreshold:entryPoints:entryPointsCount:")]
-		NativeHandle _InitWithMapItem (MKMapItem mapItem, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, [NullAllowed, PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount);
+		NativeHandle _InitWithMapItem (MKMapItem mapItem, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, [PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount);
 	}
 
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]

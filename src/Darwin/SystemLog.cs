@@ -207,13 +207,13 @@ namespace Darwin {
 
 		/// <summary>Logs formatted text with a message's attributes.</summary>
 		/// <param name="msg">The message whose attributes to copy, or <see langword="null" /> to log without copying attributes.</param>
-		/// <param name="text">A composite format string, or <see langword="null" /> to log an empty string.</param>
+		/// <param name="text">A composite format string with placeholders such as <c>{0}</c>, or <see langword="null" /> to log an empty string.</param>
 		/// <param name="args">The values to insert into <paramref name="text" />.</param>
 		/// <returns>Zero on success, or a nonzero value if allocating, preparing, or sending the message fails.</returns>
 		/// <exception cref="ArgumentNullException"><paramref name="args" /> is <see langword="null" /> and <paramref name="text" /> is not <see langword="null" />.</exception>
 		/// <exception cref="FormatException"><paramref name="text" /> contains an invalid format item or refers to an argument that is not present in <paramref name="args" />.</exception>
 		/// <remarks>
-		///   <para>The message's severity and other attributes are copied without changing <paramref name="msg" />. The formatted text replaces the copy's message text.</para>
+		///   <para>If <paramref name="msg" /> is not <see langword="null" />, its severity and other attributes are copied without changing it. The formatted text is used as the logged message text.</para>
 		///   <para>Percent signs in the formatted text are logged literally, not interpreted as <c>printf</c>-style format specifiers.</para>
 		/// </remarks>
 		public int Log (Message msg, string text, params object [] args)

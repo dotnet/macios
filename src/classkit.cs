@@ -22,7 +22,7 @@ namespace ClassKit {
 		PassFail,
 		/// <summary>Indicates an activity that results in a yes or no value</summary>
 		YesNo,
-		/// <summary>Indicates an activity that results in a correct or incorrect value.</summary>
+		/// <summary>Indicates that the binary value means correct or incorrect.</summary>
 		CorrectIncorrect,
 	}
 

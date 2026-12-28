@@ -751,7 +751,7 @@ namespace Intents {
 		/// <summary>Developers should use this code to indicate a failure because the user is not eligible to either send or receive funds via money transfer.</summary>
 		[NoMac]
 		FailureNotEligible,
-		/// <summary>To be added.</summary>
+		/// <summary>The payment request failed because the user must accept the terms and conditions.</summary>
 		[NoMac]
 		FailureTermsAndConditionsAcceptanceRequired,
 	}

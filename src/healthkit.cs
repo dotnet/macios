@@ -619,10 +619,8 @@ namespace HealthKit {
 	[StrongDictionary ("HKDetailedCdaErrorKeys")]
 	[Internal]
 	interface HKDetailedCdaErrors {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSString ValidationError { get; }
+		/// <summary>Gets or sets the Clinical Document Architecture validation error string.</summary>
+		NSString ValidationError { get; set; }
 	}
 
 	/// <summary>An <see cref="HealthKit.HKSample" /> whose value is one of an enumerated type.</summary>
@@ -1288,77 +1286,53 @@ namespace HealthKit {
 		[Export ("MenstrualCycleStart")]
 		bool MenstrualCycleStart { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the weather condition recorded in the sample's metadata.</summary>
 		[Export ("WeatherCondition")]
-		HKWeatherCondition WeatherCondition { get; }
+		HKWeatherCondition WeatherCondition { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the temperature quantity recorded in the sample's weather metadata.</summary>
 		[Export ("WeatherTemperature")]
-		HKQuantity WeatherTemperature { get; }
+		HKQuantity WeatherTemperature { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the relative humidity quantity recorded in the sample's weather metadata.</summary>
 		[Export ("WeatherHumidity")]
-		HKQuantity WeatherHumidity { get; }
+		HKQuantity WeatherHumidity { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the string stored for the swimming lap length metadata entry.</summary>
 		[Export ("LapLength")]
-		NSString LapLength { get; }
+		NSString LapLength { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the string stored for the swimming location type metadata entry.</summary>
 		[Export ("SwimmingLocationType")]
-		NSString SwimmingLocationType { get; }
+		NSString SwimmingLocationType { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the string stored for the swimming stroke style metadata entry.</summary>
 		[Export ("SwimmingStrokeStyle")]
-		NSString SwimmingStrokeStyle { get; }
+		NSString SwimmingStrokeStyle { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the identifier used to synchronize the object with an external data source.</summary>
 		[Export ("SyncIdentifier")]
-		string SyncIdentifier { get; }
+		string SyncIdentifier { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the version used to synchronize the object with an external data source.</summary>
 		[Export ("SyncVersion")]
-		int SyncVersion { get; }
+		int SyncVersion { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the reason for insulin delivery recorded in the sample's metadata.</summary>
 		[Export ("InsulinDeliveryReason")]
-		HKInsulinDeliveryReason InsulinDeliveryReason { get; }
+		HKInsulinDeliveryReason InsulinDeliveryReason { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets whether the blood glucose measurement was taken before or after a meal.</summary>
 		[Export ("BloodGlucoseMealTime")]
-		HKBloodGlucoseMealTime BloodGlucoseMealTime { get; }
+		HKBloodGlucoseMealTime BloodGlucoseMealTime { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the test type used to measure the sample's maximal oxygen consumption.</summary>
 		[Export ("VO2MaxTestType")]
-		HKVO2MaxTestType VO2MaxTestType { get; }
+		HKVO2MaxTestType VO2MaxTestType { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the motion context recorded with the heart rate sample.</summary>
 		[Export ("HeartRateMotionContext")]
-		HKHeartRateMotionContext HeartRateMotionContext { get; }
+		HKHeartRateMotionContext HeartRateMotionContext { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>

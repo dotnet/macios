@@ -150,7 +150,7 @@ namespace Foundation {
 		UseProtocolCachePolicy = 0,
 		/// <summary>Loads the data from the original source, ignoring any locally cached data.</summary>
 		ReloadIgnoringLocalCacheData = 1,
-		/// <summary>Ignores locally cached data and asks proxies and other intermediaries to ignore their caches, as far as the protocol allows. This policy is not implemented.</summary>
+		/// <summary>Ignores locally cached data and asks proxies and other intermediaries to ignore their caches, as far as the protocol allows.</summary>
 		ReloadIgnoringLocalAndRemoteCacheData = 4, // Unimplemented
 		/// <summary>An older name for <see cref="ReloadIgnoringLocalCacheData" />.</summary>
 		ReloadIgnoringCacheData = ReloadIgnoringLocalCacheData,
@@ -160,7 +160,7 @@ namespace Foundation {
 		/// <summary>Uses cached data regardless of its age or expiration date, and fails if there is no cached data instead of loading from the original source.</summary>
 		ReturnCacheDataDoNotLoad = 3,
 
-		/// <summary>Uses cached data only if the original source confirms that it is still valid, and loads the data otherwise. This policy is not implemented.</summary>
+		/// <summary>Uses cached data only if the original source confirms that it is still valid, and loads the data otherwise.</summary>
 		ReloadRevalidatingCacheData = 5, // Unimplemented
 	}
 

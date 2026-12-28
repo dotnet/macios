@@ -217,8 +217,9 @@ namespace Xamarin.Tests {
 		}
 
 		[Category ("RemoteWindows")]
-		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64")]
-		public void SelectedRuntimeOnRemoteWindows (ApplePlatform platform, string selectedRuntime, string otherRuntime)
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64", false)]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64", true)]
+		public void SelectedRuntimeOnRemoteWindows (ApplePlatform platform, string selectedRuntime, string otherRuntime, bool outerBuild)
 		{
 			Configuration.IgnoreIfNotOnWindows ();
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -247,30 +248,57 @@ namespace Xamarin.Tests {
 					</GetFileSystemEntries>
 					<Error Condition="'@(PreservedRemoteOutput -> Count())' != '2'" Text="The clean removed unselected RID outputs on the Mac." />
 				</Target>
+				<Target Name="CheckSharedRemoteClean" AfterTargets="_CleanMacBuild" Condition="'$(RuntimeIdentifiers)' != ''">
+					<GetFileSystemEntries SessionId="$(BuildSessionId)"
+						DirectoryPath="$(DeviceSpecificOutputPath)AppBundle" IncludeDirectories="false" Pattern="*" Recursive="true">
+						<Output TaskParameter="Entries" ItemName="RemainingSharedBundleOutput" />
+					</GetFileSystemEntries>
+					<GetFileSystemEntries SessionId="$(BuildSessionId)"
+						DirectoryPath="$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="$(LocalOutputReportFileName)" Recursive="false">
+						<Output TaskParameter="Entries" ItemName="RemainingSharedReport" />
+					</GetFileSystemEntries>
+					<Error Condition="'@(RemainingSharedBundleOutput)' != '' Or '@(RemainingSharedReport)' != ''" Text="Shared paired outputs remain on the Mac." />
+				</Target>
 				</Project>
 				""") + "\n");
 			var properties = GetDefaultProperties (selectedRuntime);
 			properties ["Configuration"] = "Debug";
 			properties ["EnableCodeSigning"] = "false";
 			properties ["NoNFloatUsing"] = "true";
+			properties ["CopyAppBundle"] = "true";
+			properties ["KeepLocalOutputUpToDate"] = "true";
+			if (outerBuild) {
+				properties.Remove ("RuntimeIdentifier");
+				properties ["RuntimeIdentifiers"] = selectedRuntime;
+			}
 			var otherDirectories = new [] {
 				GetBinDir (projectPath, platform, otherRuntime),
 				GetObjDir (projectPath, platform, otherRuntime),
 			};
 			properties ["OtherRuntimeDirectories"] = string.Join (";", otherDirectories.Select (v => Path.GetRelativePath (projectDirectory, v)));
 			DotNet.AssertBuild (projectPath, properties);
+			var outputRuntime = outerBuild ? "" : selectedRuntime;
+			var copiedBundle = Path.Combine (GetBinDir (projectPath, platform, outputRuntime), "AppBundle");
+			var outputReport = Path.Combine (GetObjDir (projectPath, platform, outputRuntime), "OutputAssembliesReport.txt");
+			Assert.That (Directory.GetFiles (copiedBundle, "*", SearchOption.AllDirectories), Is.Not.Empty, "Copied app before clean");
+			Assert.That (outputReport, Does.Exist, "Output report before clean");
 			foreach (var directory in otherDirectories)
 				Assert.That (Path.Combine (directory, "preserve.cache"), Does.Exist, "Unselected RID output before clean");
 			properties.Remove ("RuntimeIdentifier");
 			properties ["RuntimeIdentifiers"] = selectedRuntime;
 			var clean = DotNet.Execute ("clean", projectPath, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (clean.BinLogPath), "CheckRemoteClean", "Paired RID cleanup assertions");
+			AssertTargetExecuted (BinLog.GetAllTargets (clean.BinLogPath), "CheckSharedRemoteClean", "Shared paired cleanup assertions");
+			Assert.That (copiedBundle, Does.Not.Exist, "Copied app after clean");
+			Assert.That (outputReport, Does.Not.Exist, "Output report after clean");
 			AssertCleanDirectory (GetBinDir (projectPath, platform, selectedRuntime));
 			AssertCleanDirectory (GetObjDir (projectPath, platform, selectedRuntime));
 			foreach (var directory in otherDirectories)
 				Assert.That (Path.Combine (directory, "preserve.cache"), Does.Exist, "Unselected RID output on Windows");
-			properties.Remove ("RuntimeIdentifiers");
-			properties ["RuntimeIdentifier"] = selectedRuntime;
+			if (!outerBuild) {
+				properties.Remove ("RuntimeIdentifiers");
+				properties ["RuntimeIdentifier"] = selectedRuntime;
+			}
 			DotNet.AssertBuild (projectPath, properties);
 		}
 

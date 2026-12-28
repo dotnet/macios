@@ -87,11 +87,11 @@ namespace SpriteKit {
 		Multiply = 3,
 		/// <summary>The colors are multiplied and then doubled.</summary>
 		MultiplyX2 = 4,
-		/// <summary>The inverted source color is multiplied by the destination color, and the source color is added to the result..</summary>
+		/// <summary>The inverted source color is multiplied by the destination color, and the source color is added to the result.</summary>
 		Screen = 5,
 		/// <summary>The source color is used.</summary>
 		Replace = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The colors are multiplied, taking the source alpha value into account.</summary>
 		MultiplyAlpha = 7,
 	}
 

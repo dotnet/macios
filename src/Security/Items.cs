@@ -42,18 +42,17 @@ using UIKit;
 
 namespace Security {
 
-	/// <summary>The kind of SecRecord.</summary>
-	///     <remarks>A SecRecord can represent one of the following values.</remarks>
+	/// <summary>The kind of item that a <see cref="SecRecord" /> represents.</summary>
 	public enum SecKind {
 		/// <summary>The SecRecord stores an internet password.</summary>
 		InternetPassword,
-		/// <summary>The SecRecord stores a password.</summary>
+		/// <summary>The SecRecord stores a generic password.</summary>
 		GenericPassword,
 		/// <summary>The SecRecord represents a certificate.</summary>
 		Certificate,
 		/// <summary>The SecRecord represents a cryptographic key.</summary>
 		Key,
-		/// <summary>The SecRecord represents an identity</summary>
+		/// <summary>The SecRecord represents an identity, which is a certificate together with its private key.</summary>
 		Identity,
 	}
 

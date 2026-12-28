@@ -85,19 +85,20 @@ namespace NetworkExtension {
 		Fast = 43,
 	}
 
+	/// <summary>Specifies the authentication method used inside an EAP-TTLS tunnel.</summary>
 	[NoTV]
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationTtlsInnerAuthenticationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Password Authentication Protocol inside the tunnel.</summary>
 		Pap = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Challenge Handshake Authentication Protocol inside the tunnel.</summary>
 		Chap = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Microsoft CHAP inside the tunnel.</summary>
 		MSChap = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Microsoft CHAP version 2 inside the tunnel.</summary>
 		MSChapv2 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses EAP inside the tunnel. This is the default.</summary>
 		Eap = 4,
 	}
 

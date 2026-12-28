@@ -49491,7 +49491,6 @@ T:NetworkExtension.NEFilterRule
 T:NetworkExtension.NEFilterSettings
 T:NetworkExtension.NEHotspotConfigurationEapTlsVersion
 T:NetworkExtension.NEHotspotConfigurationManagerJoinHotspotCallback
-T:NetworkExtension.NEHotspotConfigurationTtlsInnerAuthenticationType
 T:NetworkExtension.NEHotspotHS20Settings
 T:NetworkExtension.NENetworkRule
 T:NetworkExtension.NEPrivateLteNetwork

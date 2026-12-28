@@ -13,9 +13,9 @@ namespace MonoTouchFixtures.ObjCRuntime;
 [Preserve (AllMembers = true)]
 public class SmartEnumBackingFieldTest {
 	[Test]
-	public async Task NFloatFirstAccess ()
+	public void NFloatFirstAccess ()
 	{
-		var values = await ReadConcurrently (() => SmartEnumNFloat.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
+		var values = ReadConcurrently (() => SmartEnumNFloat.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
 		foreach (var value in values) {
 			Assert.That (value, Is.EqualTo ((nfloat) (-13.25)), "GetConstant");
 			Assert.That (SmartEnumNFloatExtensions.GetValue (value), Is.EqualTo (SmartEnumNFloat.Value), "GetValue");
@@ -23,9 +23,9 @@ public class SmartEnumBackingFieldTest {
 	}
 
 	[Test]
-	public async Task StructFirstAccess ()
+	public void StructFirstAccess ()
 	{
-		var values = await ReadConcurrently (() => SmartEnumStruct.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
+		var values = ReadConcurrently (() => SmartEnumStruct.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
 		foreach (var value in values) {
 			Assert.That (value, Is.EqualTo (new SmartEnumPair (1234567890123, -9876543210123)), "GetConstant");
 			Assert.That (SmartEnumStructExtensions.GetValue (value), Is.EqualTo (SmartEnumStruct.Value), "GetValue");
@@ -33,16 +33,16 @@ public class SmartEnumBackingFieldTest {
 	}
 
 	[Test]
-	public async Task StringFirstAccess ()
+	public void StringFirstAccess ()
 	{
-		var values = await ReadConcurrently (() => SmartEnumString.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
+		var values = ReadConcurrently (() => SmartEnumString.Value.GetConstant () ?? throw new AssertionException ("GetConstant returned null."));
 		foreach (var value in values) {
 			Assert.That (value.ToString (), Is.EqualTo ("smart enum string"), "GetConstant");
 			Assert.That (SmartEnumStringExtensions.GetValue (value), Is.EqualTo (SmartEnumString.Value), "GetValue");
 		}
 	}
 
-	static async Task<T []> ReadConcurrently<T> (Func<T> read)
+	static T [] ReadConcurrently<T> (Func<T> read)
 	{
 		var readers = new Task<T> [4];
 		using var start = new Barrier (readers.Length);
@@ -54,6 +54,6 @@ public class SmartEnumBackingFieldTest {
 				return read ();
 			}, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 		}
-		return await Task.WhenAll (readers);
+		return Task.WhenAll (readers).GetAwaiter ().GetResult ();
 	}
 }

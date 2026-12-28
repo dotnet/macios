@@ -82,7 +82,9 @@ For each changed file, check against the review rules. Record issues as:
 4. **Safety** — thread safety, resource leaks, memory management issues
 5. **Performance** — O(n²) patterns, unnecessary allocations, missing caches
 6. **Missing tests for product code** — look for untested error paths, edge cases, and missing regression tests for product code outside `tests/`. The tests can live under `tests/`.
-   Do not request tests of projects under `tests/`, including `tests/xharness`. For harness changes, running the relevant tests through xharness is enough.
+   Do not request tests that check how a project under `tests/` works, whether
+   it's a test project or a tool such as `tests/xharness`. For harness changes,
+   running the relevant tests through xharness is enough.
 7. **Code duplication** — near-identical methods that should be consolidated
 8. **Consistency** — dedup patterns mixed within the same PR, API return types inconsistent with repo conventions
 9. **Documentation** — misleading comments, undocumented behavioral decisions

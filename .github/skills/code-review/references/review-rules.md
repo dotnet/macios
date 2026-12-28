@@ -173,7 +173,8 @@ non-C# text files (XML, shell scripts, YAML, etc.).
 
 ## 12. Testing
 
-Do not request tests of projects under `tests/`, including `tests/xharness`.
+Do not request tests that check how a project under `tests/` works.
+This applies to both test projects and tools such as `tests/xharness`.
 For harness changes, running the relevant tests through xharness is enough.
 
 | Check | What to look for |

@@ -2017,19 +2017,18 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates flags for use with the <see cref="Foundation.NSMatchEnumerator" /> delegate.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSMatchingFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The block was called to report progress during a long-running match operation.</summary>
 		Progress = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The block was called after matching has completed.</summary>
 		Completed = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The match operation reached the end of the search range.</summary>
 		HitEnd = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The current match depended on the location of the end of the search range.</summary>
 		RequiredEnd = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Matching failed because of an internal error.</summary>
 		InternalError = 1 << 4,
 	}
 

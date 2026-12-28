@@ -59,19 +59,19 @@ namespace Security {
 	// manually mapped to KeysAccessible
 	/// <summary>An enumeration whose values specify when a keychain item should be readable.</summary>
 	///     <remarks>
-	///       <para>There are a number of axis to consider for the accessible settings of an item.</para>
+	///       <para>There are a number of axes to consider for the accessible settings of an item.</para>
 	///       <para>Whether the information should be made accessible without entering a passcode, the device being unlocked or always available.</para>
 	///       <para>Another one is whether the information should be locked to this device, or whether the information can migrate to a new device via a backup restore.</para>
 	///       <para>This value is used by the <see cref="Security.SecAccessControl" /> constructor and surfaced as a property of the <see cref="Security.SecRecord" />.</para>
 	///     </remarks>
 	public enum SecAccessible {
-		/// <summary>Invalid value.</summary>
+		/// <summary>The value is not set or not recognized.</summary>
 		Invalid = -1,
 		/// <summary>The data is only available when the device is unlocked.</summary>
 		WhenUnlocked,
 		/// <summary>The data is only available after the first time the device has been unlocked after booting.</summary>
 		AfterFirstUnlock,
-		/// <summary>Always available.</summary>
+		/// <summary>The data is always available, whether the device is locked or not.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -81,11 +81,11 @@ namespace Security {
 		[ObsoletedOSPlatform ("tvos", "Use 'AfterFirstUnlock' or a better suited option instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'AfterFirstUnlock' or a better suited option instead.")]
 		Always,
-		/// <summary>Limits access to the item to this device and the device being unlocked.</summary>
+		/// <summary>The data is only available when the device is unlocked, and it isn't migrated to a new device.</summary>
 		WhenUnlockedThisDeviceOnly,
-		/// <summary>The data is only available after the first time the device has been unlocked after booting.</summary>
+		/// <summary>The data is only available after the first time the device has been unlocked after booting, and it isn't migrated to a new device.</summary>
 		AfterFirstUnlockThisDeviceOnly,
-		/// <summary>Always available.</summary>
+		/// <summary>The data is always available, whether the device is locked or not, and it isn't migrated to a new device.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -95,7 +95,7 @@ namespace Security {
 		[ObsoletedOSPlatform ("tvos", "Use 'AfterFirstUnlockThisDeviceOnly' or a better suited option instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'AfterFirstUnlockThisDeviceOnly' or a better suited option instead.")]
 		AlwaysThisDeviceOnly,
-		/// <summary>Limits access to the item to both this device and requires a passcode to be set and the data is only available if the device is currently unlocked.</summary>
+		/// <summary>The data is only available when the device is unlocked, and only if a passcode is set on the device. The data isn't migrated to a new device, and it's removed if the passcode is removed.</summary>
 		WhenPasscodeSetThisDeviceOnly,
 	}
 

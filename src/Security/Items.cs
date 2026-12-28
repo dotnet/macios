@@ -42,37 +42,36 @@ using UIKit;
 
 namespace Security {
 
-	/// <summary>The kind of SecRecord.</summary>
-	///     <remarks>A SecRecord can represent one of the following values.</remarks>
+	/// <summary>The kind of item that a <see cref="SecRecord" /> represents.</summary>
 	public enum SecKind {
 		/// <summary>The SecRecord stores an internet password.</summary>
 		InternetPassword,
-		/// <summary>The SecRecord stores a password.</summary>
+		/// <summary>The SecRecord stores a generic password.</summary>
 		GenericPassword,
 		/// <summary>The SecRecord represents a certificate.</summary>
 		Certificate,
 		/// <summary>The SecRecord represents a cryptographic key.</summary>
 		Key,
-		/// <summary>The SecRecord represents an identity</summary>
+		/// <summary>The SecRecord represents an identity, which is a certificate together with its private key.</summary>
 		Identity,
 	}
 
 	// manually mapped to KeysAccessible
 	/// <summary>An enumeration whose values specify when a keychain item should be readable.</summary>
 	///     <remarks>
-	///       <para>There are a number of axis to consider for the accessible settings of an item.</para>
+	///       <para>There are a number of axes to consider for the accessible settings of an item.</para>
 	///       <para>Whether the information should be made accessible without entering a passcode, the device being unlocked or always available.</para>
 	///       <para>Another one is whether the information should be locked to this device, or whether the information can migrate to a new device via a backup restore.</para>
 	///       <para>This value is used by the <see cref="Security.SecAccessControl" /> constructor and surfaced as a property of the <see cref="Security.SecRecord" />.</para>
 	///     </remarks>
 	public enum SecAccessible {
-		/// <summary>Invalid value.</summary>
+		/// <summary>The value is not set or not recognized.</summary>
 		Invalid = -1,
 		/// <summary>The data is only available when the device is unlocked.</summary>
 		WhenUnlocked,
 		/// <summary>The data is only available after the first time the device has been unlocked after booting.</summary>
 		AfterFirstUnlock,
-		/// <summary>Always available.</summary>
+		/// <summary>The data is always available, whether the device is locked or not.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -82,11 +81,11 @@ namespace Security {
 		[ObsoletedOSPlatform ("tvos", "Use 'AfterFirstUnlock' or a better suited option instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'AfterFirstUnlock' or a better suited option instead.")]
 		Always,
-		/// <summary>Limits access to the item to this device and the device being unlocked.</summary>
+		/// <summary>The data is only available when the device is unlocked, and it isn't migrated to a new device.</summary>
 		WhenUnlockedThisDeviceOnly,
-		/// <summary>The data is only available after the first time the device has been unlocked after booting.</summary>
+		/// <summary>The data is only available after the first time the device has been unlocked after booting, and it isn't migrated to a new device.</summary>
 		AfterFirstUnlockThisDeviceOnly,
-		/// <summary>Always available.</summary>
+		/// <summary>The data is always available, whether the device is locked or not, and it isn't migrated to a new device.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -96,14 +95,13 @@ namespace Security {
 		[ObsoletedOSPlatform ("tvos", "Use 'AfterFirstUnlockThisDeviceOnly' or a better suited option instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use 'AfterFirstUnlockThisDeviceOnly' or a better suited option instead.")]
 		AlwaysThisDeviceOnly,
-		/// <summary>Limits access to the item to both this device and requires a passcode to be set and the data is only available if the device is currently unlocked.</summary>
+		/// <summary>The data is only available when the device is unlocked, and only if a passcode is set on the device. The data isn't migrated to a new device, and it's removed if the passcode is removed.</summary>
 		WhenPasscodeSetThisDeviceOnly,
 	}
 
-	/// <summary>Protocol used for InternetPasswords</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>The protocol of an internet password stored in a <see cref="SecRecord" />.</summary>
 	public enum SecProtocol {
-		/// <summary>Invalid</summary>
+		/// <summary>The value is not set or not recognized.</summary>
 		Invalid = -1,
 		/// <summary>FTP service</summary>
 		Ftp,
@@ -113,7 +111,7 @@ namespace Security {
 		Http,
 		/// <summary>Internet Relay Chat</summary>
 		Irc,
-		/// <summary>NTTP</summary>
+		/// <summary>Network News Transfer Protocol (NNTP).</summary>
 		Nntp,
 		/// <summary>Post office protocol for email.</summary>
 		Pop3,
@@ -125,9 +123,9 @@ namespace Security {
 		Imap,
 		/// <summary>LDAP</summary>
 		Ldap,
-		/// <summary>AppleTalk service</summary>
+		/// <summary>Apple Filing Protocol (AFP) over AppleTalk.</summary>
 		AppleTalk,
-		/// <summary>To be added.</summary>
+		/// <summary>Apple Filing Protocol (AFP) over TCP.</summary>
 		Afp,
 		/// <summary>Telnet service</summary>
 		Telnet,
@@ -149,13 +147,13 @@ namespace Security {
 		Rtsp,
 		/// <summary>RTSP Proxy</summary>
 		RtspProxy,
-		/// <summary>To be added.</summary>
+		/// <summary>Digital Audio Access Protocol (DAAP).</summary>
 		Daap,
-		/// <summary>To be added.</summary>
+		/// <summary>Remote Apple Events (EPPC).</summary>
 		Eppc,
-		/// <summary>To be added.</summary>
+		/// <summary>Internet Printing Protocol (IPP).</summary>
 		Ipp,
-		/// <summary>NTTP over SSL/TLS.</summary>
+		/// <summary>NNTP over SSL/TLS.</summary>
 		Nntps,
 		/// <summary>Ldap over SSL/TLS.</summary>
 		Ldaps,
@@ -170,12 +168,10 @@ namespace Security {
 	}
 
 	/// <summary>An enumeration whose values specify various types of authentication. Used with the <see cref="Security.SecRecord.AuthenticationType" /> property.</summary>
-	///     <remarks>
-	///       <para />
-	///     </remarks>
 	public enum SecAuthenticationType {
 		/// <summary>Invalid authentication setting</summary>
 		Invalid = -1,
+		/// <summary>Any authentication type is acceptable. <see cref="Security.SecRecord.AuthenticationType" /> and the <see cref="SecKeyChain" /> internet password methods don't support this value.</summary>
 		Any = 0,
 		/// <summary>NTLM authentication</summary>
 		Ntlm = 1835824238,

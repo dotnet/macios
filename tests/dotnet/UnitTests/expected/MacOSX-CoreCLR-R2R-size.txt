@@ -1,9 +1,9 @@
-AppBundleSize: 45,389,890 bytes (44,326.1 KB = 43.3 MB)
+AppBundleSize: 45,389,852 bytes (44,326.0 KB = 43.3 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Contents/Info.plist:
-    754 bytes (0.7 KB = 0.0 MB)
+    748 bytes (0.7 KB = 0.0 MB)
 Contents/MacOS/SizeTestApp:
-    320,584 bytes (313.1 KB = 0.3 MB)
+    320,552 bytes (313.0 KB = 0.3 MB)
 Contents/MonoBundle/_Microsoft.macOS.TypeMaps.dll:
     2,048 bytes (2.0 KB = 0.0 MB)
 Contents/MonoBundle/.xamarin/osx-arm64/_Microsoft.macOS.TypeMap.dll:

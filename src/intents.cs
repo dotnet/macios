@@ -2016,12 +2016,13 @@ namespace Intents {
 		Offline,
 		/// <summary>Indicates that the recipient was not enabled in the messaging service.</summary>
 		MessagingServiceNotEnabledForRecipient,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient does not have a handle that the messaging service can use.</summary>
 		NoValidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The handle requested for the recipient is not valid for the messaging service.</summary>
 		RequestedHandleInvalid,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient has no handle matching the requested label.</summary>
 		NoHandleForLabel,
+		/// <summary>The app must authenticate the user before it can resolve the recipient.</summary>
 		RequiringInAppAuthentication,
 	}
 

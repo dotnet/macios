@@ -294,7 +294,6 @@ F:Intents.INIntentIdentifier.StartCall
 F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
-F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
 F:LocalAuthentication.LABiometryType.OpticId
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize

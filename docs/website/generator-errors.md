@@ -363,6 +363,11 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
+### <a name='BI1133'/>BI1133: The member '\*.\*' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C.
+
+Use `[Bind]` instead of `[Export]` for managed-only span overloads. Span parameters
+can be marshalled to native strings, but cannot be registered as native callbacks.
+
 ### <a name='BI1134'/>BI1134: Invalid pointer binding for parameter '\*' in '\*.\*': \*
 
 The parameter's `[PointerAsStruct]` or `[PointerAsArray]` declaration is invalid.

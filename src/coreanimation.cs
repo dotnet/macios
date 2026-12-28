@@ -1886,24 +1886,26 @@ namespace CoreAnimation {
 		End,
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> aligns lines of text within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextAlignmentMode" /> property.</remarks>
 	enum CATextLayerAlignmentMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the left edge.</summary>
 		[Field ("kCAAlignmentLeft")]
 		Left,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the right edge.</summary>
 		[Field ("kCAAlignmentRight")]
 		Right,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are centered.</summary>
 		[Field ("kCAAlignmentCenter")]
 		Center,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are justified, so that they fill the full width.</summary>
 		[Field ("kCAAlignmentJustified")]
 		Justified,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text use the natural alignment of the script. This is the default.</summary>
 		[Field ("kCAAlignmentNatural")]
 		Natural,
 	}

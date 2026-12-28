@@ -47475,7 +47475,6 @@ T:CoreAnimation.CARemoteLayerClient
 T:CoreAnimation.CARemoteLayerServer
 T:CoreAnimation.CARenderer
 T:CoreAnimation.CARendererOptions
-T:CoreAnimation.CATextLayerAlignmentMode
 T:CoreAudioKit.AUAudioUnitViewConfiguration
 T:CoreAudioKit.AUAudioUnitViewControllerExtensions
 T:CoreAudioKit.AUGenericView

@@ -84,19 +84,19 @@ namespace Foundation {
 
 	/// <summary>Enumerates download status values.</summary>
 	public enum NSItemDownloadingStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The downloading status is unknown.</summary>
 		[Field (null)]
 		Unknown = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The local copy of the item is the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusCurrent")]
 		Current,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A local copy of the item exists, but it may not be the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusDownloaded")]
 		Downloaded,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The item has not been downloaded.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusNotDownloaded")]
 		NotDownloaded,
 	}

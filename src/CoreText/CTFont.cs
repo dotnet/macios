@@ -938,28 +938,27 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureSmartSwash : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureSmartSwash.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls decorative glyph variants based on their position in a word or line.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the start of words.</summary>
 			WordInitialSwashesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the start of words.</summary>
 			WordInitialSwashesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the end of words.</summary>
 			WordFinalSwashesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the end of words.</summary>
 			WordFinalSwashesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests decorative forms at the start of lines. Core Text does not support this selector.</summary>
 			LineInitialSwashesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests that decorative forms at the start of lines be disabled. Core Text does not support this selector.</summary>
 			LineInitialSwashesOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests decorative forms at the end of lines. Core Text does not support this selector.</summary>
 			LineFinalSwashesOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests that decorative forms at the end of lines be disabled. Core Text does not support this selector.</summary>
 			LineFinalSwashesOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the start or in the middle of words.</summary>
 			NonFinalSwashesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the start or in the middle of words.</summary>
 			NonFinalSwashesOff = 9,
 		}
 

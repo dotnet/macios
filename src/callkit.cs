@@ -69,7 +69,7 @@ namespace CallKit {
 	public enum CXErrorCodeRequestTransactionError : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
 		/// <summary>The call provider was unknown.</summary>
 		UnknownCallProvider = 2,
@@ -77,12 +77,13 @@ namespace CallKit {
 		EmptyTransaction = 3,
 		/// <summary>The call UUID was unknown.</summary>
 		UnknownCallUuid = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The UUID for the call already exists.</summary>
 		CallUuidAlreadyExists = 5,
 		/// <summary>The action was invalid.</summary>
 		InvalidAction = 6,
 		/// <summary>The maximum number of call groups was reached.</summary>
 		MaximumCallGroupsReached = 7,
+		/// <summary>The call is protected.</summary>
 		CallIsProtected = 8,
 	}
 

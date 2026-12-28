@@ -341,11 +341,10 @@ namespace MediaToolbox {
 	// used as OSStatus (4 bytes)
 	// Not documented error codes
 	/// <summary>An enumeration whose values indicate whether there was an argument error when calling the <see cref="MediaToolbox.MTAudioProcessingTap.GetSourceAudio(System.IntPtr,AudioToolbox.AudioBuffers,out MediaToolbox.MTAudioProcessingTapFlags,out CoreMedia.CMTimeRange,out System.IntPtr)" /> method.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MTAudioProcessingTapError {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An argument was invalid.</summary>
 		InvalidArgument = -12780,
 	}
 

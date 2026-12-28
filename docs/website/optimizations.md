@@ -43,8 +43,10 @@ those still need the runtime's message-send callbacks and pending-exception chec
 Eligible imports do not require a particular declaring type, generator version,
 or `BindingImpl` attribute. Other method-level attributes prevent rewriting.
 
-This optimization leaves Mono, other architectures, untrimmed assemblies, explicit
-native-exception wrappers, and signatures with unknown native layouts unchanged.
+This optimization leaves other architectures, untrimmed assemblies, apps that use
+explicit P/Invoke wrappers (for example to convert Objective-C exceptions), apps
+built with the partial static registrar, imports declared in generic types, and
+signatures with unknown native layouts unchanged.
 It supports direct and super sends, arm64 struct returns, and calculated stack
 frames of any supported size. This includes variadic helpers with fixed P/Invoke signatures, such as
 the existing helpers that shuffle variadic arguments into native stack slots.

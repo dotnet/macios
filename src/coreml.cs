@@ -37,6 +37,7 @@ namespace CoreML {
 		Dictionary = 6,
 		/// <summary>Sequence data, such as a time series or words ordered as text.</summary>
 		Sequence = 7,
+		/// <summary>A model state that can be updated during each prediction.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		State = 8,
 	}

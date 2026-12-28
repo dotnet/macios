@@ -198,7 +198,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreML.MLFeatureType.State
 F:CoreML.MLModelError.ModelCollection
 F:CoreML.MLModelError.ModelDecryption
 F:CoreML.MLModelError.ModelDecryptionKeyFetch

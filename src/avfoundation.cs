@@ -18184,11 +18184,12 @@ namespace AVFoundation {
 		BuiltInInnerUltraWideCamera,
 	}
 
+	/// <summary>Enumerates the media types for which capture authorization can be checked or requested.</summary>
 	[TV (17, 0)] // matches API that uses it.
 	enum AVAuthorizationMediaType {
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture video.</summary>
 		Video,
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture audio.</summary>
 		Audio,
 	}
 

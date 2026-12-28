@@ -46812,7 +46812,6 @@ T:AVFoundation.AVAudioSinkNode
 T:AVFoundation.AVAudioSourceNode
 T:AVFoundation.AVAudioVoiceProcessingOtherAudioDuckingConfiguration
 T:AVFoundation.AVAUPresetEvent
-T:AVFoundation.AVAuthorizationMediaType
 T:AVFoundation.AVCameraCalibrationData
 T:AVFoundation.AVCaption
 T:AVFoundation.AVCaptionConversionAdjustment

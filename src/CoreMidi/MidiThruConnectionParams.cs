@@ -41,17 +41,17 @@ namespace CoreMidi {
 	/// <summary>Specifies how control numbers are interpreted in a MIDI control transformation.</summary>
 	[NativeName ("MIDITransformControlType")]
 	public enum MidiTransformControlType : byte {
-		/// <summary>7-bit control numbers, from 0 to 127.</summary>
+		/// <summary>Controls with 7-bit values. Control numbers range from 0 to 127.</summary>
 		SevenBit = 0,
-		/// <summary>14-bit control numbers, from 0 to 31.</summary>
+		/// <summary>Controls with 14-bit values. Control numbers range from 0 to 31.</summary>
 		FourteenBit = 1,
-		/// <summary>7-bit registered parameter numbers (RPN), from 0 to 16383.</summary>
+		/// <summary>Registered parameters (RPN) with 7-bit values. Parameter numbers range from 0 to 16383.</summary>
 		SevenBitRpn = 2,
-		/// <summary>14-bit registered parameter numbers (RPN).</summary>
+		/// <summary>Registered parameters (RPN) with 14-bit values.</summary>
 		FourteenBitRpn = 3,
-		/// <summary>7-bit non-registered parameter numbers (NRPN).</summary>
+		/// <summary>Non-registered parameters (NRPN) with 7-bit values.</summary>
 		SevenBitNRpn = 4,
-		/// <summary>14-bit non-registered parameter numbers (NRPN).</summary>
+		/// <summary>Non-registered parameters (NRPN) with 14-bit values.</summary>
 		FourteenBitNRpn = 5,
 	}
 

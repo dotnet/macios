@@ -32,37 +32,37 @@ namespace Foundation {
 	public enum NSStringEncoding : ulong {
 		/// <summary>ASCII encoding contains, 7-bit of information stored in 8 bits.</summary>
 		ASCIIStringEncoding = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit NeXTSTEP encoding, an ASCII superset with additional characters.</summary>
 		NEXTSTEP = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit EUC encoding for Japanese text.</summary>
 		JapaneseEUC = 3,
 		/// <summary>8-bit based variable-length character encoding for Unicode. </summary>
 		UTF8 = 4,
 		/// <summary>8-bit ISO/IEC 8859-1, also knows as Latin1 encoding.</summary>
 		ISOLatin1 = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit Adobe Symbol encoding, which maps characters to symbols such as Greek letters and mathematical operators.</summary>
 		Symbol = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A 7-bit ASCII encoding that represents non-ASCII characters with backslash escape sequences, so no information is lost.</summary>
 		NonLossyASCII = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The 8-bit Shift JIS encoding for Japanese text.</summary>
 		ShiftJIS = 8,
 		/// <summary>8-bit ISO/IEC 8859-2, also knows as Latin2 encoding.</summary>
 		ISOLatin2 = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The UTF-16 encoding. When decoding, a byte order mark determines the byte order; without one, big-endian byte order is assumed.</summary>
 		Unicode = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1251 encoding for Cyrillic text.</summary>
 		WindowsCP1251 = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1252 encoding for Western European text (WinLatin1).</summary>
 		WindowsCP1252 = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1253 encoding for Greek text.</summary>
 		WindowsCP1253 = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1254 encoding for Turkish text.</summary>
 		WindowsCP1254 = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The Windows code page 1250 encoding for Central European text (WinLatin2).</summary>
 		WindowsCP1250 = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The ISO 2022 encoding for Japanese text, commonly used in email.</summary>
 		ISO2022JP = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The classic Mac OS Roman encoding.</summary>
 		MacOSRoman = 30,
 		/// <summary>16 bit-based variable length encoding, blocks are interpreted as big endian.</summary>
 		UTF16BigEndian = 0x90000100,
@@ -77,31 +77,29 @@ namespace Foundation {
 	};
 
 	/// <summary>An enumeration of options available to NSString search and comparison methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSStringCompareOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences in case.</summary>
 		CaseInsensitiveSearch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares strings character by character, without treating composed character sequences as equivalent.</summary>
 		LiteralSearch = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Searches from the end of the string instead of the start.</summary>
 		BackwardsSearch = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches only at the start of the string, or at the end when combined with <see cref="BackwardsSearch" />.</summary>
 		AnchoredSearch = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares numbers in strings by their numeric value, so "Foo2.txt" sorts before "Foo25.txt". This option applies only to comparisons, not to searches.</summary>
 		NumericSearch = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores diacritic marks, so "ö" matches "o".</summary>
 		DiacriticInsensitiveSearch = 128,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences between full-width and half-width forms of the same character.</summary>
 		WidthInsensitiveSearch = 256,
-		/// <summary>To be added.</summary>
+		/// <summary>Forces an ordered result when strings are equivalent but not identical, for example when they differ only in case, so the ordering is reproducible.</summary>
 		ForcedOrderingSearch = 512,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats the search string as an ICU-compatible regular expression. The only other options that can be combined with this one are <see cref="CaseInsensitiveSearch" /> and <see cref="AnchoredSearch" />.</summary>
 		RegularExpressionSearch = 1024,
 	}
 
 	/// <summary>Determines how credentials are persisted.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlCredentialPersistence : ulong {
 		/// <summary>Not persisted.</summary>
@@ -110,7 +108,7 @@ namespace Foundation {
 		ForSession,
 		/// <summary>Permanently.</summary>
 		Permanent,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores the credential permanently and synchronizes it to the user's other devices through iCloud.</summary>
 		Synchronizable,
 	}
 
@@ -135,53 +133,49 @@ namespace Foundation {
 #endif
 
 	/// <summary>Comparison result in the Foundation Framework.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSComparisonResult : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The left operand is smaller than the right operand.</summary>
 		Ascending = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The two operands are equal.</summary>
 		Same,
-		/// <summary>To be added.</summary>
+		/// <summary>The left operand is larger than the right operand.</summary>
 		Descending,
 	}
 
 	/// <summary>NSUrlRequest caching policy.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlRequestCachePolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the caching logic defined by the protocol implementation. This is the default policy.</summary>
 		UseProtocolCachePolicy = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Loads the data from the original source, ignoring any locally cached data.</summary>
 		ReloadIgnoringLocalCacheData = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores locally cached data and asks proxies and other intermediaries to ignore their caches, as far as the protocol allows.</summary>
 		ReloadIgnoringLocalAndRemoteCacheData = 4, // Unimplemented
-		/// <summary>To be added.</summary>
+		/// <summary>An older name for <see cref="ReloadIgnoringLocalCacheData" />.</summary>
 		ReloadIgnoringCacheData = ReloadIgnoringLocalCacheData,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data regardless of its age or expiration date, and loads from the original source only if there is no cached data.</summary>
 		ReturnCacheDataElseLoad = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data regardless of its age or expiration date, and fails if there is no cached data instead of loading from the original source.</summary>
 		ReturnCacheDataDoNotLoad = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Uses cached data only if the original source confirms that it is still valid, and loads the data otherwise.</summary>
 		ReloadRevalidatingCacheData = 5, // Unimplemented
 	}
 
 	/// <summary>An enumeration of values representing valid caching strategies for use with NSUrls.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlCacheStoragePolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The response may be stored in the URL cache, both in memory and on disk.</summary>
 		Allowed,
-		/// <summary>To be added.</summary>
+		/// <summary>The response may be stored in the URL cache, but only in memory.</summary>
 		AllowedInMemoryOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The response must not be stored in the URL cache.</summary>
 		NotAllowed,
 	}
 
 	/// <summary>The current status of an NSStream.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSStreamStatus : ulong {
 		/// <summary>The stream is not yet open.</summary>
@@ -202,8 +196,7 @@ namespace Foundation {
 		Error = 7,
 	}
 
-	/// <summary>The format to use during serialization using NSKeyedArchiver.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the format of a serialized property list.</summary>
 	[Native]
 	public enum NSPropertyListFormat : ulong {
 		/// <summary>Store in the old OpenStep format.</summary>
@@ -215,55 +208,49 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values specifying mutability options for property lists.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPropertyListMutabilityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns immutable containers and values.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, but immutable leaf values.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, as well as mutable leaf values such as strings and data.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 
 	// Should mirror NSPropertyListMutabilityOptions
-	/// <summary>An enumeration of mutability options for use with property lists.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for writing a property list with <see cref="NSPropertyListSerialization" />. Property list writing does not currently use any options.</summary>
 	[Native]
 	public enum NSPropertyListWriteOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options. This is the value to use, since property list writing does not currently use any options.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used when writing property lists.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used when writing property lists.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 
-	// Should mirror NSPropertyListMutabilityOptions, but currently
-	// not implemented (always use Immutable/0)
-	/// <summary>Apple states that functionality related to this class is not implemented.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the mutability of the objects created when reading a property list with <see cref="NSPropertyListSerialization" />.</summary>
 	[Native]
 	public enum NSPropertyListReadOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns immutable containers and values.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, but immutable leaf values.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, as well as mutable leaf values such as strings and data.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 
 	/// <summary>A flagging enumeration whose values specify options in calls to <see cref="Foundation.NSMachPort.FromMachPort(System.UInt32,Foundation.NSMachPortRights)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[NativeName ("NSMachPortOptions")]
 	[Native]
 	[Flags]
 	public enum NSMachPortRights : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not deallocate any Mach port rights when the port is invalidated.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Deallocates the send right when the port is invalidated.</summary>
 		SendRight = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Deallocates the receive right when the port is invalidated.</summary>
 		ReceiveRight = (1 << 1),
 	}
 
@@ -292,29 +279,27 @@ namespace Foundation {
 	}
 
 	/// <summary>NSNetService options.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSNetServiceOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not automatically rename the service if its name conflicts with another service on the network; publishing fails instead.</summary>
 		NoAutoRename = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a TCP listener on the published port and accepts incoming connections for the service.</summary>
 		ListenForConnections = 1 << 1,
 	}
 
 	/// <summary>An enumeration of values that specify different date-format styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDateFormatterStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not include the date or time component.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>A short style, typically numeric only, such as "11/23/37" or "3:30 PM" in US English.</summary>
 		Short,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium style, typically with abbreviated text, such as "Nov 23, 1937" or "3:30:32 PM" in US English.</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>A long style, typically with full text, such as "November 23, 1937" or "3:30:32 PM PST" in US English.</summary>
 		Long,
-		/// <summary>To be added.</summary>
+		/// <summary>A full style with all details, such as "Tuesday, November 23, 1937" or "3:30:42 PM Pacific Standard Time" in US English.</summary>
 		Full,
 	}
 
@@ -333,14 +318,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify valid strategies for accepting <see cref="Foundation.NSHttpCookie" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSHttpCookieAcceptPolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Accepts all cookies.</summary>
 		Always,
-		/// <summary>To be added.</summary>
+		/// <summary>Rejects all cookies.</summary>
 		Never,
-		/// <summary>To be added.</summary>
+		/// <summary>Accepts cookies only from the main document's domain.</summary>
 		OnlyFromMainDocumentDomain,
 	}
 
@@ -463,49 +447,44 @@ namespace Foundation {
 	public delegate void NSSetEnumerator (NSObject obj, ref bool stop);
 
 	/// <summary>An enumeration of values that specify the priority of an operation, relative to others, in a <see cref="Foundation.NSOperationQueue" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSOperationQueuePriority : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The lowest priority.</summary>
 		VeryLow = -8,
-		/// <summary>To be added.</summary>
+		/// <summary>A priority lower than <see cref="Normal" />.</summary>
 		Low = -4,
-		/// <summary>To be added.</summary>
+		/// <summary>The default priority.</summary>
 		Normal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A priority higher than <see cref="Normal" />.</summary>
 		High = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The highest priority.</summary>
 		VeryHigh = 8,
 	}
 
 	/// <summary>An enumeration of ways in which <see cref="Foundation.NSNotification" />s can be coalesced.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSNotificationCoalescing : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not coalesce notifications.</summary>
 		NoCoalescing = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Coalesces notifications with the same name.</summary>
 		CoalescingOnName = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Coalesces notifications with the same sender object.</summary>
 		CoalescingOnSender = 2,
 	}
 
-	/// <summary>An enumeration of values that specify when a notification shouldbe posted.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>An enumeration of values that specify when a notification should be posted.</summary>
 	[Native]
 	public enum NSPostingStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification when the run loop is idle.</summary>
 		PostWhenIdle = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification at the end of the current run loop iteration, if the run loop is in one of the requested modes.</summary>
 		PostASAP = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification immediately, after coalescing.</summary>
 		Now = 3,
 	}
 
 	/// <summary>Flags controling the search in NSData's Find method.</summary>
-	/// <remarks>
-	///     </remarks>
 	[Flags]
 	[Native]
 	public enum NSDataSearchOptions : ulong {
@@ -516,34 +495,33 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of valid types for a <see cref="Foundation.NSExpression" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSExpressionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that always returns the same value.</summary>
 		ConstantValue = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the object being evaluated.</summary>
 		EvaluatedObject,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the value of a variable from the bindings dictionary.</summary>
 		Variable,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the value at a key path of the evaluated object.</summary>
 		KeyPath,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the result of calling a function.</summary>
 		Function,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the union of two collections.</summary>
 		UnionSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the intersection of two collections.</summary>
 		IntersectSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the elements of one collection that are not in another collection.</summary>
 		MinusSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the elements of a collection that match a predicate.</summary>
 		Subquery = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the values of a collection of expressions.</summary>
 		NSAggregate,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that matches any key, used in Spotlight queries.</summary>
 		AnyKey = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the result of calling a block.</summary>
 		Block = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the value of one of two expressions, depending on whether a predicate is true.</summary>
 		Conditional = 20,
 	}
 
@@ -740,112 +718,111 @@ namespace Foundation {
 	// they share the same values but there's more entries in CFNetworkErrors
 	// so anything new probably already exists over there
 	/// <summary>An enumeration of errors associated with creating or loading a <see cref="Foundation.NSUrl" />.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum NSUrlError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A background session in an app extension requires a shared container, but none is configured.</summary>
 		BackgroundSessionRequiresSharedContainer = -995,
-		/// <summary>To be added.</summary>
+		/// <summary>The background session is already in use by another process, such as the containing app.</summary>
 		BackgroundSessionInUseByAnotherProcess = -996,
-		/// <summary>To be added.</summary>
+		/// <summary>The app was suspended or exited while the background session was in use.</summary>
 		BackgroundSessionWasDisconnected = -997,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The request was canceled.</summary>
 		Cancelled = -999,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL is malformed.</summary>
 		BadURL = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The request timed out.</summary>
 		TimedOut = -1001,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported.</summary>
 		UnsupportedURL = -1002,
-		/// <summary>To be added.</summary>
+		/// <summary>The host name could not be resolved.</summary>
 		CannotFindHost = -1003,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection to the host failed.</summary>
 		CannotConnectToHost = -1004,
-		/// <summary>To be added.</summary>
+		/// <summary>The network connection was lost while the request was in progress.</summary>
 		NetworkConnectionLost = -1005,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS lookup failed.</summary>
 		DNSLookupFailed = -1006,
-		/// <summary>To be added.</summary>
+		/// <summary>The request was redirected too many times.</summary>
 		HTTPTooManyRedirects = -1007,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested resource could not be retrieved.</summary>
 		ResourceUnavailable = -1008,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is not connected to the internet.</summary>
 		NotConnectedToInternet = -1009,
-		/// <summary>To be added.</summary>
+		/// <summary>A redirect response did not include a redirect location.</summary>
 		RedirectToNonExistentLocation = -1010,
-		/// <summary>To be added.</summary>
+		/// <summary>The server returned an invalid response.</summary>
 		BadServerResponse = -1011,
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled a required authentication.</summary>
 		UserCancelledAuthentication = -1012,
-		/// <summary>To be added.</summary>
+		/// <summary>Authentication is required to access the resource.</summary>
 		UserAuthenticationRequired = -1013,
-		/// <summary>To be added.</summary>
+		/// <summary>The server reported a nonzero content length but closed the connection without sending any data.</summary>
 		ZeroByteResource = -1014,
-		/// <summary>To be added.</summary>
+		/// <summary>The response data could not be decoded with its known content encoding.</summary>
 		CannotDecodeRawData = -1015,
-		/// <summary>To be added.</summary>
+		/// <summary>The response data uses an unknown content encoding.</summary>
 		CannotDecodeContentData = -1016,
-		/// <summary>To be added.</summary>
+		/// <summary>The response could not be parsed.</summary>
 		CannotParseResponse = -1017,
-		/// <summary>To be added.</summary>
+		/// <summary>The request requires a cellular data connection while roaming, but international roaming is turned off.</summary>
 		InternationalRoamingOff = -1018,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed because a phone call is active on a network that does not support simultaneous voice and data.</summary>
 		CallIsActive = -1019,
-		/// <summary>To be added.</summary>
+		/// <summary>The cellular network does not allow a data connection.</summary>
 		DataNotAllowed = -1020,
-		/// <summary>To be added.</summary>
+		/// <summary>The request body stream was exhausted and a new one is needed to resend the request.</summary>
 		RequestBodyStreamExhausted = -1021,
-		/// <summary>To be added.</summary>
+		/// <summary>App Transport Security blocked the load because the connection isn't secure, for example a cleartext HTTP load. Configure exceptions in the app's <c>Info.plist</c> if needed.</summary>
 		AppTransportSecurityRequiresSecureConnection = -1022,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The file does not exist.</summary>
 		FileDoesNotExist = -1100,
-		/// <summary>To be added.</summary>
+		/// <summary>The request expected a file, but the URL refers to a directory.</summary>
 		FileIsDirectory = -1101,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to read the file.</summary>
 		NoPermissionsToReadFile = -1102,
-		/// <summary>To be added.</summary>
+		/// <summary>The resource is larger than the maximum allowed size.</summary>
 		DataLengthExceedsMaximum = -1103,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal file operation failed because the file is outside the area the URL loading system can access.</summary>
 		FileOutsideSafeArea = -1104,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A secure connection could not be established.</summary>
 		SecureConnectionFailed = -1200,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate has expired or is not yet valid.</summary>
 		ServerCertificateHasBadDate = -1201,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is signed by an untrusted certificate authority.</summary>
 		ServerCertificateUntrusted = -1202,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is not signed by any known root certificate authority.</summary>
 		ServerCertificateHasUnknownRoot = -1203,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is not yet valid.</summary>
 		ServerCertificateNotYetValid = -1204,
-		/// <summary>To be added.</summary>
+		/// <summary>The server rejected the client certificate.</summary>
 		ClientCertificateRejected = -1205,
-		/// <summary>To be added.</summary>
+		/// <summary>The server requires a client certificate.</summary>
 		ClientCertificateRequired = -1206,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The request was limited to cached data, but the data is not in the cache.</summary>
 		CannotLoadFromNetwork = -2000,
 
 		// Download and file I/O errors
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be created.</summary>
 		CannotCreateFile = -3000,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be opened.</summary>
 		CannotOpenFile = -3001,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be closed.</summary>
 		CannotCloseFile = -3002,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be written.</summary>
 		CannotWriteToFile = -3003,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be removed.</summary>
 		CannotRemoveFile = -3004,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be moved.</summary>
 		CannotMoveFile = -3005,
-		/// <summary>To be added.</summary>
+		/// <summary>Decoding the downloaded data failed while the download was in progress.</summary>
 		DownloadDecodingFailedMidStream = -3006,
-		/// <summary>To be added.</summary>
+		/// <summary>Decoding the downloaded data failed at the end of the download.</summary>
 		DownloadDecodingFailedToComplete = -3007,
 	}
 
@@ -868,9 +845,6 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration indicating the type of change occurring in the <see cref="Foundation.NSObject.WillChangeValue(System.String)" /> and <see cref="Foundation.NSObject.DidChangeValue(System.String)" /> methods.</summary>
-	/// <remarks>
-	///       <para />
-	///     </remarks>
 	[Native]
 	public enum NSKeyValueChange : ulong {
 		/// <summary>The change is reported for setting a value in a property.</summary>
@@ -883,134 +857,126 @@ namespace Foundation {
 		Replacement,
 	}
 
-	/// <summary>An enumeration of values indicating the operation being performed on a mutable key-value store.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how a set-valued property changes, for key-value observing.</summary>
 	[Native]
 	public enum NSKeyValueSetMutationKind : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Objects from another set are added to the set.</summary>
 		UnionSet = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Objects in another set are removed from the set.</summary>
 		MinusSet,
-		/// <summary>To be added.</summary>
+		/// <summary>Objects that are not in another set are removed from the set.</summary>
 		IntersectSet,
-		/// <summary>To be added.</summary>
+		/// <summary>The set is replaced with another set.</summary>
 		SetSet,
 	}
 
-	/// <summary>An enumeration of valid options for use when enumerating over Blocks.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for block-based enumeration of collections.</summary>
 	[Flags]
 	[Native]
 	public enum NSEnumerationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Requests concurrent enumeration. The order of invocation is not defined, and the block must be safe to call concurrently.</summary>
 		SortConcurrent = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Enumerates the elements in reverse order.</summary>
 		Reverse = 2,
 	}
 
 	/// <summary>An enumeration of values that may be sent to <see cref="Foundation.NSStreamDelegate.HandleEvent(Foundation.NSStream,Foundation.NSStreamEvent)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSStreamEvent : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No event occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream finished opening.</summary>
 		OpenCompleted = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream has bytes that can be read.</summary>
 		HasBytesAvailable = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream can accept bytes for writing.</summary>
 		HasSpaceAvailable = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred on the stream.</summary>
 		ErrorOccurred = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the stream was reached.</summary>
 		EndEncountered = 1 << 4,
 	}
 
 	/// <summary>An enumeration whose values specify how a <see cref="Foundation.NSComparisonPredicate" /> should apply to an n-to-many relationship.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSComparisonPredicateModifier : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Compares the left expression directly with the right expression.</summary>
 		Direct,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison must be true for all elements of the left collection.</summary>
 		All,
-		/// <summary>To be added.</summary>
+		/// <summary>The comparison must be true for at least one element of the left collection.</summary>
 		Any,
 	}
 
 	/// <summary>An enumeration of values that specify comparison types for use with <see cref="Foundation.NSComparisonPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPredicateOperatorType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is less than the right value.</summary>
 		LessThan,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is less than or equal to the right value.</summary>
 		LessThanOrEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is greater than the right value.</summary>
 		GreaterThan,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is greater than or equal to the right value.</summary>
 		GreaterThanOrEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is equal to the right value.</summary>
 		EqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is not equal to the right value.</summary>
 		NotEqualTo,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string matches the ICU regular expression on the right.</summary>
 		Matches,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string matches the right string, where <c>?</c> matches one character and <c>*</c> matches zero or more characters.</summary>
 		Like,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string begins with the right string.</summary>
 		BeginsWith,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left string ends with the right string.</summary>
 		EndsWith,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is in the right collection, or whether the left string is a substring of the right string.</summary>
 		In,
-		/// <summary>To be added.</summary>
+		/// <summary>Compares the values with a custom Objective-C selector.</summary>
 		CustomSelector,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left collection contains the right value, or whether the left string contains the right string.</summary>
 		Contains = 99,
-		/// <summary>To be added.</summary>
+		/// <summary>Tests whether the left value is between the two values in the right collection, inclusive.</summary>
 		Between,
 	}
 
 	/// <summary>An enumeration whose values specify the type of string comparison to be used in a <see cref="Foundation.NSComparisonPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSComparisonPredicateOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special string comparison options.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores differences in case.</summary>
 		CaseInsensitive = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ignores diacritic marks.</summary>
 		DiacriticInsensitive = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the strings are already normalized for case and diacritics, which allows a faster comparison. This option overrides <see cref="CaseInsensitive" /> and <see cref="DiacriticInsensitive" />.</summary>
 		Normalized = 1 << 2,
 	}
 
 	/// <summary>An enumeration whose values specify the Boolean logical operator to be applied to a <see cref="Foundation.NSCompoundPredicate" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSCompoundPredicateType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Negates its single subpredicate.</summary>
 		Not,
-		/// <summary>To be added.</summary>
+		/// <summary>Is true only if all of its subpredicates are true.</summary>
 		And,
-		/// <summary>To be added.</summary>
+		/// <summary>Is true if at least one of its subpredicates is true.</summary>
 		Or,
 	}
 
 	/// <summary>An enumeration of options for use when enumerating mounted volumes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSVolumeEnumerationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
 		// skip                  = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits hidden volumes.</summary>
 		SkipHiddenVolumes = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns file reference URLs instead of path-based URLs.</summary>
 		ProduceFileReferenceUrls = 1 << 2,
 	}
 
@@ -1033,15 +999,14 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSFileManager.Replace(Foundation.NSUrl,Foundation.NSUrl,System.String,Foundation.NSFileManagerItemReplacementOptions,out Foundation.NSUrl,out Foundation.NSError)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileManagerItemReplacementOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses only the metadata of the new item, instead of merging in the metadata of the original item.</summary>
 		UsingNewMetadataOnly = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the backup item after the original item has been replaced.</summary>
 		WithoutDeletingBackupItem = 1 << 1,
 	}
 
@@ -1130,32 +1095,30 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify rounding behaviors for <see cref="Foundation.NSDecimal" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSRoundingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded away from zero.</summary>
 		Plain,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward negative infinity, so 1.2 becomes 1 and -1.2 becomes -2.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward positive infinity, so 1.2 becomes 2 and -1.2 becomes -1.</summary>
 		Up,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded so that the last digit is even.</summary>
 		Bankers,
 	}
 
 	/// <summary>An enumeration whose values indicate a specific calculation error (e.g., underflow, division by zero, loss of precision).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSCalculationError : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The result could not be represented with full precision.</summary>
 		PrecisionLoss,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is too small to be represented.</summary>
 		Underflow,
-		/// <summary>To be added.</summary>
+		/// <summary>The result is too large to be represented.</summary>
 		Overflow,
-		/// <summary>To be added.</summary>
+		/// <summary>The calculation attempted to divide by zero.</summary>
 		DivideByZero,
 	}
 
@@ -1214,52 +1177,49 @@ namespace Foundation {
 		CurrencyAccountingStyle = 10,
 	}
 
-	/// <summary>An enumeration whose values specify whether the number formatter should behave as it did before OS X v10.4</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the compatibility behavior of an <see cref="NSNumberFormatter" />.</summary>
 	[Native]
 	public enum NSNumberFormatterBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default number formatter behavior.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the legacy number formatter behavior from Mac OS X 10.0.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		Version_10_0 = 1000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the ICU-based number formatter behavior introduced in Mac OS X 10.4.</summary>
 		Version_10_4 = 1040,
 	}
 
 	/// <summary>An enumeration whose values indicates where padding should be applied to numbers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSNumberFormatterPadPosition : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding before the prefix.</summary>
 		BeforePrefix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding after the prefix.</summary>
 		AfterPrefix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding before the suffix.</summary>
 		BeforeSuffix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding after the suffix.</summary>
 		AfterSuffix,
 	}
 
 	/// <summary>An enumeration of rounding modes that can be applied to numbers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSNumberFormatterRoundingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward positive infinity.</summary>
 		Ceiling,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward negative infinity.</summary>
 		Floor,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward zero.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds away from zero.</summary>
 		Up,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded toward the even neighbor.</summary>
 		HalfEven,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded toward zero.</summary>
 		HalfDown,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded away from zero.</summary>
 		HalfUp,
 	}
 
@@ -1280,17 +1240,16 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options relating to reading the contents or attributes of a file or directory.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileCoordinatorReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads the item without first asking file presenters to save their unsaved changes.</summary>
 		WithoutChanges = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Resolves the item if it is a symbolic link.</summary>
 		ResolvesSymbolicLink = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Reads only metadata that is immediately available, such as the name, modification date, and tags, without waiting for the contents to download.</summary>
 		ImmediatelyAvailableMetadataOnly = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a temporary copy of the item for uploading, compressing directories into a zip archive. The copy is removed when the accessor returns, so open or move it before then.</summary>
 		ForUploading = 1 << 3,
 	}
 
@@ -1311,33 +1270,31 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSLinguisticTagger" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSLinguisticTaggerOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Omits words.</summary>
 		OmitWords = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits punctuation.</summary>
 		OmitPunctuation = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits whitespace.</summary>
 		OmitWhitespace = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits tokens that are not words, punctuation, or whitespace, such as symbols.</summary>
 		OmitOther = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Treats a multiword name, such as "San Francisco", as a single token.</summary>
 		JoinNames = 16,
 	}
 
-	/// <summary>An enumeration of valid reasons for modifying the iCloud ubiquitous key store.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies why values in the iCloud key-value store changed.</summary>
 	[Native]
 	public enum NSUbiquitousKeyValueStoreChangeReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A value changed in iCloud, for example because another device changed it.</summary>
 		ServerChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The initial download from iCloud replaced values that were set locally before the first sync.</summary>
 		InitialSyncChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The app's key-value storage exceeded its quota.</summary>
 		QuotaViolationChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The user changed the iCloud account.</summary>
 		AccountChange,
 	}
 
@@ -1374,135 +1331,129 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify the direction of text for a language.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLocaleLanguageDirection : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The direction is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from left to right.</summary>
 		LeftToRight,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from right to left.</summary>
 		RightToLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from top to bottom.</summary>
 		TopToBottom,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from bottom to top.</summary>
 		BottomToTop,
 	}
 
-	/// <summary>An enumeration of values used by alignment functions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies how to round the edges and size of a rectangle to integral values.</summary>
 	[Flags]
 	public enum NSAlignmentOptions : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate inward, toward the center of the rectangle.</summary>
 		MinXInward = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate inward, toward the center of the rectangle.</summary>
 		MinYInward = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate inward, toward the center of the rectangle.</summary>
 		MaxXInward = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate inward, toward the center of the rectangle.</summary>
 		MaxYInward = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width down.</summary>
 		WidthInward = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height down.</summary>
 		HeightInward = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate outward, away from the center of the rectangle.</summary>
 		MinXOutward = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate outward, away from the center of the rectangle.</summary>
 		MinYOutward = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate outward, away from the center of the rectangle.</summary>
 		MaxXOutward = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate outward, away from the center of the rectangle.</summary>
 		MaxYOutward = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width up.</summary>
 		WidthOutward = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height up.</summary>
 		HeightOutward = 1 << 13,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum X coordinate to the nearest integral value.</summary>
 		MinXNearest = 1 << 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the minimum Y coordinate to the nearest integral value.</summary>
 		MinYNearest = 1 << 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum X coordinate to the nearest integral value.</summary>
 		MaxXNearest = 1 << 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the maximum Y coordinate to the nearest integral value.</summary>
 		MaxYNearest = 1 << 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the width to the nearest integral value.</summary>
 		WidthNearest = 1 << 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds the height to the nearest integral value.</summary>
 		HeightNearest = 1 << 21,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the rectangle is in a flipped coordinate system, so halfway values are rounded in a visually consistent way.</summary>
 		RectFlipped = unchecked((long) (1UL << 63)),
 
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges inward.</summary>
 		AllEdgesInward = MinXInward | MaxXInward | MinYInward | MaxYInward,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges outward.</summary>
 		AllEdgesOutward = MinXOutward | MaxXOutward | MinYOutward | MaxYOutward,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds all four edges to the nearest integral value.</summary>
 		AllEdgesNearest = MinXNearest | MaxXNearest | MinYNearest | MaxYNearest,
 	}
 
 	/// <summary>An enumeration of options to be used when reading a file-system node.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileWrapperReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads the contents of files immediately, including the files in child directories. Some file packages may still be read lazily.</summary>
 		Immediate = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Reads file contents without memory-mapping the files.</summary>
 		WithoutMapping = 1 << 1,
 	}
 
 	/// <summary>An enumeration of options to be used when writing a file-system node.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileWrapperWritingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Writes to an auxiliary location first, and replaces the destination only after the write succeeds.</summary>
 		Atomic = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Updates the file names of child file wrappers to match the names used when writing.</summary>
 		WithNameUpdating = 1 << 1,
 	}
 
 	/// <summary>An enumeration whose values specify the options to be used in the <see cref="Foundation.NSAttributedString.EnumerateAttribute(Foundation.NSString,Foundation.NSRange,Foundation.NSAttributedStringEnumeration,Foundation.NSAttributedStringCallback)" /> and <see cref="Foundation.NSAttributedString.EnumerateAttributes(Foundation.NSRange,Foundation.NSAttributedStringEnumeration,Foundation.NSAttributedRangeCallback)" /> methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native ("NSAttributedStringEnumerationOptions")]
 	public enum NSAttributedStringEnumeration : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enumerates the ranges in reverse order.</summary>
 		Reverse = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Does not merge adjacent ranges with the same attribute values, which can make enumeration faster.</summary>
 		LongestEffectiveRangeNotRequired = 1 << 20,
 	}
 
 	// macOS has defined this in AppKit as well, but starting with .NET we're going
 	// to use this one only.
 	/// <summary>An enumeration of valid styles for underlines or strikethroughs.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUnderlineStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Draws no underline or strikethrough.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a single line.</summary>
 		Single = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a single thick line.</summary>
 		Thick = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a double line.</summary>
 		Double = 0x09,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a solid line. Combine a pattern with a line style.</summary>
 		PatternSolid = 0x0000,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a dotted line. Combine a pattern with a line style.</summary>
 		PatternDot = 0x0100,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a dashed line. Combine a pattern with a line style.</summary>
 		PatternDash = 0x0200,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a line of alternating dashes and dots. Combine a pattern with a line style.</summary>
 		PatternDashDot = 0x0300,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws a line of alternating dashes and pairs of dots. Combine a pattern with a line style.</summary>
 		PatternDashDotDot = 0x0400,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws the line only under words, not under whitespace.</summary>
 		ByWord = 0x8000,
 	}
 
@@ -1511,57 +1462,54 @@ namespace Foundation {
 	// This is the enum we should be using.
 	// See https://github.com/dotnet/macios/issues/6573
 	/// <summary>An enumeration of valid writing directions.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSWritingDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Determines the direction with the Unicode bidirectional algorithm.</summary>
 		Natural = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is written from left to right.</summary>
 		LeftToRight = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Text is written from right to left.</summary>
 		RightToLeft = 1,
 	}
 
 	/// <summary>An enumeration whose values specify the units to be displayed by a <see cref="Foundation.NSByteCountFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSByteCountFormatterUnits : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the formatter choose the units.</summary>
 		UseDefault = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows bytes.</summary>
 		UseBytes = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows kilobytes.</summary>
 		UseKB = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows megabytes.</summary>
 		UseMB = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows gigabytes.</summary>
 		UseGB = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows terabytes.</summary>
 		UseTB = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows petabytes.</summary>
 		UsePB = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows exabytes.</summary>
 		UseEB = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows zettabytes.</summary>
 		UseZB = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows yottabytes or larger units.</summary>
 		UseYBOrHigher = 0x0FF << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows all units.</summary>
 		UseAll = 0x0FFFF,
 	}
 
 	/// <summary>An enumeration whose values specify how byte units are calculated (e.g., if "KB" indicates 1000 or 1024 bytes).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSByteCountFormatterCountStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the platform's convention for file sizes. The exact behavior can change over time; currently this is the same as <see cref="Decimal" />.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the platform's convention for memory sizes. The exact behavior can change over time; currently this is the same as <see cref="Binary" />.</summary>
 		Memory,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses 1000 bytes per kilobyte.</summary>
 		Decimal,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses 1024 bytes per kilobyte.</summary>
 		Binary,
 	}
 
@@ -1606,42 +1554,40 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration that defines the valid ligature types of an <see cref="Foundation.NSAttributedString" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLigatureType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no ligatures.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default ligatures.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses all available ligatures. This value is not supported on iOS.</summary>
 		All,
 	}
 
 	/// <summary>A flagging enumeration whose values specify options in calls to <see cref="NSCalendar.Components" /> and <see cref="Foundation.NSCalendar.DateByAddingComponents(Foundation.NSDateComponents,Foundation.NSDate,Foundation.NSCalendarOptions)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSCalendarOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps a component around when it overflows during addition, without changing larger components.</summary>
 		WrapCalendarComponents = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Searches as far as necessary for an exact match, within implementation-defined limits.</summary>
 		MatchStrictly = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Searches backward in time for the previous match.</summary>
 		SearchBackwards = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the previous existing value of the missing unit while keeping the smaller units. For example, if 2:37 AM does not exist, returns 1:37 AM.</summary>
 		MatchPreviousTimePreservingSmallerUnits = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the next existing value of the missing unit while keeping the smaller units. For example, if 2:37 AM does not exist, returns 3:37 AM.</summary>
 		MatchNextTimePreservingSmallerUnits = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the next existing time. For example, if 2:37 AM does not exist, returns 3:00 AM.</summary>
 		MatchNextTime = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>If more than one time matches, returns the first one. This is the default.</summary>
 		MatchFirst = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>If more than one time matches, returns the last one.</summary>
 		MatchLast = 1 << 13,
 	}
 
@@ -1673,96 +1619,92 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration that specifies sorting options in calls to <see cref="NSMutableOrderedSet.Sort" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSSortOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Requests a concurrent sort. The comparison must be safe to call concurrently.</summary>
 		Concurrent = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Performs a stable sort, which keeps the original order of elements that compare as equal.</summary>
 		Stable = 1 << 4,
 	}
 
 	/// <summary>A flagging enumeration that can be used with the <see cref="Foundation.NSData(Foundation.NSData,Foundation.NSDataBase64DecodingOptions)" /> constructor.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataBase64DecodingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Skips characters that are not valid Base64 characters, such as line breaks.</summary>
 		IgnoreUnknownCharacters = 1,
 	}
 
 	/// <summary>A flagging enumeration that can be used to specify options for <see cref="Foundation.NSData.GetBase64EncodedData(Foundation.NSDataBase64EncodingOptions)" /> and <see cref="Foundation.NSData.GetBase64EncodedString(Foundation.NSDataBase64EncodingOptions)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataBase64EncodingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not insert line breaks.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Inserts a line break every 64 characters.</summary>
 		SixtyFourCharacterLineLength = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Inserts a line break every 76 characters.</summary>
 		SeventySixCharacterLineLength = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Ends lines with a carriage return. If no line ending is specified, lines end with a carriage return and a line feed.</summary>
 		EndLineWithCarriageReturn = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Ends lines with a line feed. If no line ending is specified, lines end with a carriage return and a line feed.</summary>
 		EndLineWithLineFeed = 1 << 5,
 	}
 
-	/// <summary>An enumeration whose values specify the state of an authorization challenge.</summary>
+	/// <summary>Specifies how a delegate responds to an authentication challenge.</summary>
 	/// <remarks>
 	///       <para>Instances of this type are passed as an argument to the completion handler callback in <see cref="Foundation.NSUrlSessionDelegate.DidReceiveChallenge(Foundation.NSUrlSession,Foundation.NSUrlAuthenticationChallenge,System.Action{Foundation.NSUrlSessionAuthChallengeDisposition,Foundation.NSUrlCredential})" /> and its overrides.</para>
 	///     </remarks>
 	[Native]
 	public enum NSUrlSessionAuthChallengeDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the supplied credential, which may be <see langword="null" />.</summary>
 		UseCredential = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Handles the challenge as if the delegate did not implement the method. The supplied credential is ignored.</summary>
 		PerformDefaultHandling = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the entire request. The supplied credential is ignored.</summary>
 		CancelAuthenticationChallenge = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Rejects this challenge, and calls the delegate again with the next authentication protection space. The supplied credential is ignored.</summary>
 		RejectProtectionSpace = 3,
 	}
 
 	/// <summary>An enumeration whose values specify the state of a <see cref="NSUrlSessionTask" />.</summary>
 	[Native]
 	public enum NSUrlSessionTaskState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The task is running.</summary>
 		Running = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The task is suspended.</summary>
 		Suspended = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cancellation was requested. The delegate may or may not have been told that the task completed.</summary>
 		Canceling = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The task has completed.</summary>
 		Completed = 3,
 	}
 
-	/// <summary>An enumeration whose values specify the state of a response.</summary>
-	/// <remarks>An instance of this class is passed as an argument to the completion handler of the <see cref="Foundation.NSUrlSessionDataDelegate.DidReceiveResponse(Foundation.NSUrlSession,Foundation.NSUrlSessionDataTask,Foundation.NSUrlResponse,System.Action{Foundation.NSUrlSessionResponseDisposition})" /> method.</remarks>
+	/// <summary>Specifies how a data task continues after it receives a response.</summary>
+	/// <remarks>A value of this type is passed to the completion handler of the <see cref="Foundation.NSUrlSessionDataDelegate.DidReceiveResponse(Foundation.NSUrlSession,Foundation.NSUrlSessionDataTask,Foundation.NSUrlResponse,System.Action{Foundation.NSUrlSessionResponseDisposition})" /> method.</remarks>
 	[Native]
 	public enum NSUrlSessionResponseDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the load, like canceling the task.</summary>
 		Cancel = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Continues the load as a data task.</summary>
 		Allow = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts the task into a download task.</summary>
 		BecomeDownload = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts the task into a stream task.</summary>
 		BecomeStream = 3,
 	}
 
 	/// <summary>An enumeration whose values specify why a data transfer was cancelled.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlErrorCancelledReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user force-quit the app.</summary>
 		UserForceQuitApplication,
-		/// <summary>To be added.</summary>
+		/// <summary>The user turned off background updates for the app.</summary>
 		BackgroundUpdatesDisabled,
-		/// <summary>To be added.</summary>
+		/// <summary>The system no longer has enough resources to run the background task.</summary>
 		InsufficientSystemResources,
 	}
 
@@ -1794,189 +1736,178 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies styles for time-zone names.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSTimeZoneNameStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The standard name, such as "Central Standard Time".</summary>
 		Standard,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated standard name, such as "CST".</summary>
 		ShortStandard,
-		/// <summary>To be added.</summary>
+		/// <summary>The daylight saving time name, such as "Central Daylight Time".</summary>
 		DaylightSaving,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated daylight saving time name, such as "CDT".</summary>
 		ShortDaylightSaving,
-		/// <summary>To be added.</summary>
+		/// <summary>The generic name, such as "Central Time".</summary>
 		Generic,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated generic name, such as "CT".</summary>
 		ShortGeneric,
 	}
 
 	/// <summary>Enumerates errors relating to <see cref="Foundation.NSItemProvider" /> methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSItemProviderErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The item could not be loaded.</summary>
 		ItemUnavailable = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The item was loaded, but it is not of the expected class.</summary>
 		UnexpectedValueClass = -1100,
-		/// <summary>To be added.</summary>
+		/// <summary>The item could not be converted to the requested class.</summary>
 		UnavailableCoercion = -1200,
 	}
 
 	/// <summary>Enumerates <see cref="Foundation.NSDateComponentsFormatter" /> output styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDateComponentsFormatterUnitsStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a positional format, such as "1:10". It may fall back to abbreviated units in some cases, such as "3d".</summary>
 		Positional = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units, such as "1h 10m".</summary>
 		Abbreviated,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses short unit names, such as "1 hr, 10 min".</summary>
 		Short,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses full unit names, such as "1 hour, 10 minutes".</summary>
 		Full,
-		/// <summary>To be added.</summary>
+		/// <summary>Spells out the quantities and units, such as "One hour, ten minutes".</summary>
 		SpellOut,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses brief unit names, which are shorter than <see cref="Short" />, such as "1hr 10min".</summary>
 		Brief,
 	}
 
 	/// <summary>Enumerates how zero values should be dealt with by a <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDateComponentsFormatterZeroFormattingBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not drop or pad any zero values.</summary>
 		None = (0),
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default behavior: for positional units, drops leading zeros and pads other zeros; for all other styles, drops all zero units. A duration that is entirely zero still shows a zero value.</summary>
 		Default = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops leading zero units, so "0h 10m" becomes "10m".</summary>
 		DropLeading = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops zero units in the middle, so "1h 0m 10s" becomes "1h 10s".</summary>
 		DropMiddle = (1 << 2),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops trailing zero units, so "1h 0m" becomes "1h".</summary>
 		DropTrailing = (1 << 3),
-		/// <summary>To be added.</summary>
+		/// <summary>Drops all zero units. A duration that is entirely zero still shows a zero value.</summary>
 		DropAll = (DropLeading | DropMiddle | DropTrailing),
-		/// <summary>To be added.</summary>
+		/// <summary>Pads components with leading zeros as appropriate for the units style, so "1:0:10" becomes "01:00:10".</summary>
 		Pad = (1 << 16),
 	}
 
-	/// <summary>Enumerates the position of the data being formatted. Used with <see cref="Foundation.NSByteCountFormatter" /> and <see cref="Foundation.NSDateComponentsFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the capitalization context for a formatted string.</summary>
 	[Native]
 	public enum NSFormattingContext : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The capitalization context is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Determines the capitalization automatically from where the formatted string is inserted into a larger string.</summary>
 		Dynamic = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for stand-alone use, such as an isolated name on a calendar page.</summary>
 		Standalone = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for a list or menu item.</summary>
 		ListItem = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for the beginning of a sentence.</summary>
 		BeginningOfSentence = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses capitalization for the middle of a sentence.</summary>
 		MiddleOfSentence = 5,
 	}
 
 	/// <summary>Enumerates the output styles of a <see cref="Foundation.NSDateIntervalFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDateIntervalFormatterStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not include the date or time component.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A short style, typically numeric only, such as "11/23/37" or "3:30 PM" in US English.</summary>
 		Short = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A medium style, typically with abbreviated text, such as "Nov 23, 1937" or "3:30:32 PM" in US English.</summary>
 		Medium = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A long style, typically with full text, such as "November 23, 1937" or "3:30:32 PM PST" in US English.</summary>
 		Long = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A full style with all details, such as "Tuesday, November 23, 1937" or "3:30:42 PM Pacific Standard Time" in US English.</summary>
 		Full = 4,
 	}
 
 	/// <summary>The unit to be used by a <see cref="Foundation.NSEnergyFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSEnergyFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Joules.</summary>
 		Joule = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilojoules.</summary>
 		Kilojoule = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Calories, also called small calories.</summary>
 		Calorie = (7 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilocalories, also called large calories or food calories.</summary>
 		Kilocalorie = (7 << 8) + 2,
 	}
 
 	/// <summary>Enumerates the style (desired length) of an <see cref="Foundation.NSLengthFormatter" />, <see cref="Foundation.NSEnergyFormatter" />, or <see cref="Foundation.NSMassFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSFormattingUnitStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units without a space, such as "5kg".</summary>
 		Short = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units, such as "5 kg".</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses full unit names, such as "5 kilograms".</summary>
 		Long,
 	}
 
 	/// <summary>Enumerates mass units (lb, kg, stone).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSMassFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Grams.</summary>
 		Gram = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilograms.</summary>
 		Kilogram = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Ounces.</summary>
 		Ounce = (6 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Pounds.</summary>
 		Pound = (6 << 8) + 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Stones.</summary>
 		Stone = (6 << 8) + 3,
 	}
 
 	/// <summary>Enumerates units of length (foot, meter, etc.) for use with <see cref="Foundation.NSLengthFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLengthFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Millimeters.</summary>
 		Millimeter = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		Centimeter = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Meters.</summary>
 		Meter = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilometers.</summary>
 		Kilometer = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		Inch = (5 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Feet.</summary>
 		Foot = (5 << 8) + 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Yards.</summary>
 		Yard = (5 << 8) + 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Miles.</summary>
 		Mile = (5 << 8) + 4,
 	}
 
 	/// <summary>Enumerates QoS values for use with <see cref="Foundation.NSOperation" /> objects and <see cref="Foundation.NSOperationQueue" /> objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSQualityOfService : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Work that directly involves updating the user interface, such as handling events or drawing.</summary>
 		UserInteractive = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user started and is waiting for.</summary>
 		UserInitiated = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that the user is not actively waiting for, such as a long download.</summary>
 		Utility = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Work that is not visible to the user, such as indexing or backups.</summary>
 		Background = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the system infer the quality of service from other sources. When nothing else applies, the level is between <see cref="UserInitiated" /> and <see cref="Utility" />.</summary>
 		Default = -1,
 	}
 
@@ -1994,59 +1925,56 @@ namespace Foundation {
 	}
 
 	/// <summary>Defines constants defining the relationship between a directory and an item.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlRelationship : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The directory contains the item, directly or in a subdirectory.</summary>
 		Contains,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory and the item are the same.</summary>
 		Same,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory does not contain the item, and they are not the same.</summary>
 		Other,
 	}
 
 	// NSTextCheckingResult.h:typedef NS_OPTIONS(uint64_t, NSTextCheckingType)
-	/// <summary>Enumerates available predefined regular expressions for checking text.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the kinds of text checking to perform, such as spell checking or data detection.</summary>
 	[Flags]
 	public enum NSTextCheckingType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Detects the language and script of the text.</summary>
 		Orthography = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Checks spelling.</summary>
 		Spelling = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Checks grammar.</summary>
 		Grammar = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects dates.</summary>
 		Date = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects postal addresses.</summary>
 		Address = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects links, such as URLs and email addresses.</summary>
 		Link = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds straight quotation marks to replace with typographic quotation marks.</summary>
 		Quote = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds hyphens to replace with dashes.</summary>
 		Dash = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds text to replace according to replacement rules, such as replacing "(c)" with "©".</summary>
 		Replacement = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds misspelled words and suggests corrections.</summary>
 		Correction = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds matches of a regular expression.</summary>
 		RegularExpression = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects phone numbers.</summary>
 		PhoneNumber = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects transit information, such as flight numbers.</summary>
 		TransitInformation = 1 << 12,
 	}
 
 	// NSTextCheckingResult.h:typedef uint64_t NSTextCheckingTypes;
-	/// <summary>Enumerates available predefined classes of regular expressions for checking text.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies combinations of text checking types.</summary>
 	public enum NSTextCheckingTypes : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>All the checking types defined by the system, which use the lower 32 bits.</summary>
 		AllSystemTypes = 0xffffffff,
-		/// <summary>To be added.</summary>
+		/// <summary>All the custom checking types, which use the upper 32 bits. Apps can use these bits for their own purposes.</summary>
 		AllCustomTypes = 0xffffffff00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>All system and custom checking types.</summary>
 		AllTypes = 0xffffffffffffffff,
 	}
 
@@ -2071,41 +1999,38 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates options for use with <see cref="Foundation.NSRegularExpression" /> regular expression objects.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSMatchingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the block periodically during long-running match operations.</summary>
 		ReportProgress = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Calls the block once after matching has completed.</summary>
 		ReportCompletion = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Matches only at the start of the search range.</summary>
 		Anchored = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows matching to look beyond the bounds of the search range, for example for lookahead and lookbehind.</summary>
 		WithTransparentBounds = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Prevents <c>^</c> and <c>$</c> from automatically matching the start and end of the search range.</summary>
 		WithoutAnchoringBounds = 1 << 4,
 	}
 
 	/// <summary>Enumerates flags for use with the <see cref="Foundation.NSMatchEnumerator" /> delegate.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSMatchingFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The block was called to report progress during a long-running match operation.</summary>
 		Progress = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The block was called after matching has completed.</summary>
 		Completed = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The match operation reached the end of the search range.</summary>
 		HitEnd = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The current match depended on the location of the end of the search range.</summary>
 		RequiredEnd = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Matching failed because of an internal error.</summary>
 		InternalError = 1 << 4,
 	}
 
 	/// <summary>Contains a constant that, if specified, indicates that the phonetic representation of a name should be formatted, rather than the name object's own components.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum NSPersonNameComponentsFormatterOptions : ulong {
@@ -2114,7 +2039,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates values that control the way that names are displayed.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPersonNameComponentsFormatterStyle : long {
 		/// <summary>Display a medium-length representation of the name. Equivalent to <c>Medium</c>.</summary>
@@ -2130,12 +2054,11 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the manner in which a <see cref="Foundation.NSCoder" /> fails. (See <see cref="Foundation.NSCoder.DecodingFailurePolicy" />)</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDecodingFailurePolicy : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Raises an exception when decoding fails.</summary>
 		RaiseException,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores the failure in <see cref="NSCoder.Error" /> and stops further decoding, returning <see langword="null" /> or zero values instead.</summary>
 		SetErrorAndReturn,
 	}
 
@@ -2170,9 +2093,9 @@ namespace Foundation {
 		DashSeparatorInDate = 1 << 8,
 		/// <summary>Puts a colon between time components</summary>
 		ColonSeparatorInTime = 1 << 9,
-		/// <summary>Puts a colon in the time.</summary>
+		/// <summary>Puts a colon in the time zone offset, such as <c>+08:00</c>.</summary>
 		ColonSeparatorInTimeZone = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes fractional seconds in the time.</summary>
 		FractionalSeconds = 1 << 11,
 		/// <summary>Includes the date in the string.</summary>
 		FullDate = Year | Month | Day | DashSeparatorInDate,
@@ -2183,7 +2106,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the way a network resource might be loaded.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlSessionTaskMetricsResourceFetchType : long {
 		/// <summary>The manner of the resource loading is not known.</summary>
@@ -2237,16 +2159,15 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerate the linguistic units recognized by the <see cref="Foundation.NSLinguisticTagger" /> class.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLinguisticTaggerUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Tags individual words.</summary>
 		Word,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags sentences.</summary>
 		Sentence,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags paragraphs.</summary>
 		Paragraph,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags the whole document.</summary>
 		Document,
 	}
 

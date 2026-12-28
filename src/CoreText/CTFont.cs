@@ -2236,14 +2236,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureUpperCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureUpperCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the glyph style used to display uppercase letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ordinary uppercase glyphs.</summary>
 			DefaultUpperCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays uppercase letters using the font's small capitals.</summary>
 			UpperCaseSmallCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays uppercase letters using petite capitals, which are smaller than small capitals.</summary>
 			UpperCasePetiteCaps = 2,
 		}
 

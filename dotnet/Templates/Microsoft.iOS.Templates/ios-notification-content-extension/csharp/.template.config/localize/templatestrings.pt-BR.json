@@ -1,14 +1,14 @@
 {
   "author": "Microsoft",
-  "name": "iOS Notification Content Extension",
-  "description": "A project for creating a Notification Content Extension for a .NET iOS application",
-  "postActions/addProjectReference/description": "Add project reference in main app's project file",
-  "postActions/addProjectReference/manualInstructions/default/text": "The final step is to add a reference to this newly created project in the main app's project file, like this:\n\n\t<ItemGroup>\n\t\t<ProjectReference Include=\"iOSNotificationContentExtension1.csproj\">\n\t\t\t<IsAppExtension>true</IsAppExtension>\n\t\t</ProjectReference>\n\t</ItemGroup>\n",
-  "symbols/bundleId/displayName": "Bundle ID",
-  "symbols/bundleId/description": "The bundle identifier (CFBundleIdentifier from the Info.plist, or ApplicationId from the project file) for the parent iOS project",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "name": "Extensão de Conteúdo de Notificação do iOS",
+  "description": "Um projeto para criar uma Extensão de Conteúdo de Notificação para um aplicativo .NET iOS",
+  "postActions/addProjectReference/description": "Adicionar referência de projeto no arquivo de projeto do aplicativo principal",
+  "postActions/addProjectReference/manualInstructions/default/text": "A etapa final é adicionar uma referência a este projeto recém-criado no arquivo de projeto do aplicativo principal, como esta:\n\n\t<ItemGroup>\n\t\t<ProjectReference Include=\"iOSNotificationContentExtension1.csproj\">\n\t\t\t<IsAppExtension>true</IsAppExtension>\n\t\t</ProjectReference>\n\t</ItemGroup>\n",
+  "symbols/bundleId/displayName": "ID do Pacote",
+  "symbols/bundleId/description": "O identificador do pacote (CFBundleIdentifier do Info.plist ou ApplicationId do arquivo de projeto) para o projeto pai iOS",
+  "symbols/minOSVersion/displayName": "Versão mínima do sistema operacional",
+  "symbols/minOSVersion/description": "Substitui o SupportedOSPlatformVersion no arquivo de projetos",
+  "symbols/Framework/description": "A estrutura de destino para o projeto.",
+  "symbols/Framework/choices/net12.0-ios/description": "Net12.0-ios de destino",
+  "symbols/Framework/choices/net11.0-ios/description": "Destino net11.0-ios"
 }

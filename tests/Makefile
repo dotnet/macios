@@ -14,6 +14,10 @@ include $(TOP)/mk/rules.mk
 
 XHARNESS_EXECUTABLE=xharness/bin/Debug/xharness.dll
 
+.PHONY: devskim
+devskim:
+	$(Q) python3 $(TOP)/tools/devops/automation/scripts/devskim/run_devskim.py --dotnet "$(DOTNET)"
+
 ifneq ($(RELEASE),)
 CONFIG=Release
 else
@@ -115,7 +119,7 @@ $(TOP)/tools/common/SdkVersions.cs: $(TOP)/tools/common/SdkVersions.in.cs
 -include xharness/xharness.csproj.inc
 $(XHARNESS_EXECUTABLE): MSBUILD_EXE_PATH=
 $(XHARNESS_EXECUTABLE): $(xharness_dependencies) test.config $(TOP)/tools/common/SdkVersions.cs
-	$(Q_GEN) $(DOTNET) build "/bl:$@.binlog" $(MSBUILD_VERBOSITY_QUIET) xharness/xharness.csproj
+	$(Q_BUILD) $(DOTNET) build "/bl:$@.binlog" $(DOTNET_BUILD_VERBOSITY) xharness/xharness.csproj
 xharness/xharness.csproj.inc: export BUILD_VERBOSITY=$(DOTNET_BUILD_VERBOSITY)
 xharness/xharness.csproj.inc: export MSBUILD_EXE_PATH=
 
@@ -127,19 +131,22 @@ killall:
 test-msbuild run-tests-msbuild:
 	$(MAKE) test-macdev-tests test-macdev-tasks
 
+run-tests-analyzers:
+	$(MAKE) -C analyzers run-tests
+
 # Example TEST_FILTER:
 #    TEST_FILTER="--filter:FullyQualifiedName~BuildMyCocoaApp"
 # Docs: https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test#filter-option-details
 test-macdev-tests: export MSBUILD_EXE_PATH=
 test-macdev-tests: verify-system-vsmac-xcode-match
-	$(Q) $(DOTNET) test $(TOP)/tests/msbuild/Xamarin.MacDev.Tests/Xamarin.MacDev.Tests.csproj $(TEST_FILTER) /p:NuGetPackageRoot=$(abspath $(TOP)/packages)/
+	$(Q) $(DOTNET) test $(TOP)/tests/msbuild/Xamarin.MacDev.Tests/Xamarin.MacDev.Tests.csproj $(TEST_FILTER)
 
 # Example TEST_FILTER:
 #    TEST_FILTER="--filter:FullyQualifiedName~BuildMyCocoaApp"
 # Docs: https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test#filter-option-details
 test-macdev-tasks: export MSBUILD_EXE_PATH=
 test-macdev-tasks: verify-system-vsmac-xcode-match
-	$(Q) $(DOTNET) test $(TOP)/tests/msbuild/Xamarin.MacDev.Tasks.Tests/Xamarin.MacDev.Tasks.Tests.csproj $(TEST_FILTER) /p:NuGetPackageRoot=$(abspath $(TOP)/packages)/
+	$(Q) $(DOTNET) test $(TOP)/tests/msbuild/Xamarin.MacDev.Tasks.Tests/Xamarin.MacDev.Tasks.Tests.csproj $(TEST_FILTER)
 
 mac-test-package.zip:
 ifdef INCLUDE_MAC
@@ -177,6 +184,7 @@ endif
 	$(Q) mv "$@".tmp "$@"
 
 build-all:
+	$(MAKE) build -C analyzers
 	$(MAKE) build -C bgen
 	$(MAKE) build -C cecil-tests
 	$(MAKE) build -C dotnet/UnitTests

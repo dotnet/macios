@@ -3,7 +3,7 @@ using CoreFoundation;
 
 namespace Network {
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the domains that a network error can belong to.</summary>
 	[NativeName ("nw_error_domain_t")]
 	public enum NWErrorDomain {
 		/// <summary>An invalid error domain.</summary>
@@ -18,12 +18,12 @@ namespace Network {
 		[Field ("kNWErrorDomainTLS")]
 		Tls = 3,
 
+		/// <summary>A Wi-Fi Aware error domain.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("kNWErrorDomainWiFiAware")]
 		WiFiAware,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	partial interface NWContentContextConstants {
@@ -37,7 +37,6 @@ namespace Network {
 		IntPtr _DefaultStream { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	partial interface NWConnectionConstants {
@@ -46,7 +45,6 @@ namespace Network {
 		IntPtr _SendIdempotentContent { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	partial interface NWParametersConstants {
@@ -59,7 +57,6 @@ namespace Network {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Static]
 	[Internal]
 	partial interface NWPrivacyContextConstants {
@@ -68,15 +65,19 @@ namespace Network {
 		IntPtr _DefaultContext { get; }
 	}
 
+	/// <summary>Enumerates the reasons a network path is unsatisfied.</summary>
 	[iOS (14, 2)]
 	[TV (14, 2)]
-	[MacCatalyst (14, 2)]
 	// untyped `nw_path_unsatisfied_reason_t` enum
 	[NativeName ("nw_path_unsatisfied_reason_t")]
 	enum NWPathUnsatisfiedReason {
+		/// <summary>No reason is given.</summary>
 		NotAvailable = 0,
+		/// <summary>The user has disabled cellular.</summary>
 		CellularDenied = 1,
+		/// <summary>The user has disabled Wi-Fi.</summary>
 		WifiDenied = 2,
+		/// <summary>The user has disabled local network access.</summary>
 		LocalNetworkDenied = 3,
 	}
 }

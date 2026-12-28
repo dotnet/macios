@@ -33,9 +33,9 @@ namespace ScriptingBridge {
 		QueueReply = 0x00000002,
 		/// <summary>The sender wants a reply and waits for it.</summary>
 		WaitReply = 0x00000003,
-		/// <summary>Don't reconnect if the session is closed.</summary>
+		/// <summary>Deprecated and not supported on macOS.</summary>
 		DontReconnect = 0x00000080,
-		/// <summary>The sender wants a receipt when the event is received.</summary>
+		/// <summary>Deprecated and not supported on macOS.</summary>
 		WantReceipt = 0x00000200,
 		/// <summary>The receiving app must not interact with the user.</summary>
 		NeverInteract = 0x00000010,
@@ -43,13 +43,13 @@ namespace ScriptingBridge {
 		CanInteract = 0x00000020,
 		/// <summary>The receiving app should always interact with the user where appropriate.</summary>
 		AlwaysInteract = 0x00000030,
-		/// <summary>If the receiving app needs to interact with the user, it may move itself to the front.</summary>
+		/// <summary>If the receiving app needs to interact with the user, it may be brought to the front. This only happens directly when the sender is the active app on the local computer and waits for the reply; otherwise the user is asked to bring it to the front.</summary>
 		CanSwitchLayer = 0x00000040,
 		/// <summary>Don't record the event.</summary>
 		DontRecord = 0x00001000,
 		/// <summary>Send the event for recording only, without executing it. Used when an app sends an event to itself.</summary>
 		DontExecute = 0x00002000,
-		/// <summary>Allow processing of other Apple events while waiting for a synchronous reply.</summary>
+		/// <summary>Allow processing of Apple events that aren't replies while waiting for a synchronous reply.</summary>
 		ProcessNonReplyEvents = 0x00008000,
 	}
 

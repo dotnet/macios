@@ -31,20 +31,24 @@ public class OptimizeObjCMsgSendStep : AssemblyModifierStep {
 			// Rewriting makes Runtime.ThrowPendingException public, modifying the platform assembly,
 			// which the partial static registrar needs unmodified.
 			&& App.Registrar != RegistrarMode.PartialStatic
-			&& Annotations.GetAction (assembly) == AssemblyAction.Link;
+			&& Annotations.GetAction (assembly) == AssemblyAction.Link
+			&& assembly.MainModule.ModuleReferences.Any (v => v.Name == Library);
 	}
 
 	HashSet<string>? methodNames;
 
 	protected override bool ProcessType (TypeDefinition type)
 	{
-		if (type.HasGenericParameters)
+		if (type.HasGenericParameters || !type.HasMethods)
 			return false;
 
 		var modified = false;
 		methodNames = null;
-		foreach (var method in type.Methods.ToArray ())
-			modified |= ProcessMethod (method);
+		var methods = type.Methods;
+		// Rewriting only appends methods. Visit just the originals.
+		var count = methods.Count;
+		for (var i = 0; i < count; i++)
+			modified |= ProcessMethod (methods [i]);
 		methodNames = null;
 		return modified;
 	}

@@ -42,6 +42,7 @@ those still need the runtime's message-send callbacks and pending-exception chec
 
 Eligible imports do not require a particular declaring type, generator version,
 or `BindingImpl` attribute. Other method-level attributes prevent rewriting.
+The build skips scanning assemblies that do not reference `/usr/lib/libobjc.dylib`.
 
 This optimization leaves Mono, other architectures, untrimmed assemblies, explicit
 native-exception wrappers, and signatures with unknown native layouts unchanged.

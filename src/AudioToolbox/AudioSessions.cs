@@ -27,6 +27,7 @@
 //
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using CoreFoundation;
 
 #nullable enable
@@ -59,6 +60,8 @@ namespace AudioToolbox {
 #if XAMCORE_5_0
 		UnspecifiedError = 0x77686174, // 'what'
 #else
+		/// <remarks>Use <see cref="UnspecifiedError2" /> instead.</remarks>
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Obsolete ("Use 'UnspecifiedError2' instead.")]
 		UnspecifiedError = 0x77686371, // Preserve the legacy value for compatibility.
 

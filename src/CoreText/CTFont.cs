@@ -796,14 +796,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCursiveConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCursiveConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how neighboring letters join in cursive scripts.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs that do not join their neighbors.</summary>
 			Unconnected = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses predesigned joining forms without choosing them based on neighboring letters.</summary>
 			PartiallyConnected = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Chooses joining forms based on the surrounding letters.</summary>
 			Cursive = 2,
 		}
 

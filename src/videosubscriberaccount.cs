@@ -473,17 +473,18 @@ namespace VideoSubscriberAccount {
 		Api,
 	}
 
+	/// <summary>Enumerates the levels of access a subscriber has to content.</summary>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[NoMacCatalyst]
 	[Native]
 	public enum VSSubscriptionAccessLevel : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The default access level. Setting a subscription with this access level raises an exception.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber has access to content that is offered for free to users with a valid account.</summary>
 		FreeWithAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber also has access to content that is offered as part of a paid subscription.</summary>
 		Paid,
 	}
 

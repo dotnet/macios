@@ -50804,7 +50804,6 @@ T:VideoSubscriberAccount.VSAutoSignInTokenUpdateContext
 T:VideoSubscriberAccount.VSCheckAccessOptionKeys
 T:VideoSubscriberAccount.VSErrorInfo
 T:VideoSubscriberAccount.VSSubscription
-T:VideoSubscriberAccount.VSSubscriptionAccessLevel
 T:VideoSubscriberAccount.VSSubscriptionRegistrationCenter
 T:VideoSubscriberAccount.VSUserAccount
 T:VideoSubscriberAccount.VSUserAccountManager

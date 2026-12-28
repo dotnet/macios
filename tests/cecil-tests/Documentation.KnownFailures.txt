@@ -47117,7 +47117,6 @@ T:AVKit.AVCaptureEvent
 T:AVKit.AVCaptureEventInteraction
 T:AVKit.AVCaptureEventSound
 T:AVKit.AVCaptureView
-T:AVKit.AVCaptureViewControlsStyle
 T:AVKit.AVContentProposalViewController
 T:AVKit.AVContinuityDevicePickerViewController
 T:AVKit.AVCustomRoutingControllerDelegateCompletionHandler

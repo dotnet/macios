@@ -1170,18 +1170,19 @@ namespace AVKit {
 		void RestoreUserInterfaceForFullScreenExit (AVPlayerView playerView, Action<bool> completionHandler);
 	}
 
+	/// <summary>Enumerates the styles of the capture controls pane in an <see cref="AVKit.AVCaptureView" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVCaptureViewControlsStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An inline controls pane for recording media.</summary>
 		Inline,
-		/// <summary>To be added.</summary>
+		/// <summary>A floating controls pane for recording media.</summary>
 		Floating,
-		/// <summary>To be added.</summary>
+		/// <summary>An inline controls pane for selecting capture devices.</summary>
 		InlineDeviceSelection,
-		/// <summary>To be added.</summary>
+		/// <summary>The default controls pane, which is the same as <see cref="Inline" />.</summary>
 		Default = Inline,
 	}
 

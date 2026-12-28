@@ -75,13 +75,13 @@ namespace NetworkExtension {
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationEapType : long {
-		/// <summary>Uses EAP-TLS with client certificate authentication.</summary>
+		/// <summary>Uses EAP-TLS, which requires a client certificate by default.</summary>
 		Tls = 13,
 		/// <summary>Uses EAP-TTLS, which protects an inner authentication method with a TLS tunnel.</summary>
 		Ttls = 21,
 		/// <summary>Uses Protected EAP to carry an inner authentication method inside a TLS tunnel.</summary>
 		Peap = 25,
-		/// <summary>Uses EAP Flexible Authentication via Secure Tunneling.</summary>
+		/// <summary>Uses EAP-FAST.</summary>
 		Fast = 43,
 	}
 

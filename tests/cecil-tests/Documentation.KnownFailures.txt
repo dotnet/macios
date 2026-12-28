@@ -302,11 +302,6 @@ F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son
 F:Intents.INSendMessageRecipientUnsupportedReason.RequiringInAppAuthentication
-F:Intents.INVocabularyStringType.MediaAudiobookAuthorName
-F:Intents.INVocabularyStringType.MediaAudiobookTitle
-F:Intents.INVocabularyStringType.MediaMusicArtistName
-F:Intents.INVocabularyStringType.MediaPlaylistTitle
-F:Intents.INVocabularyStringType.MediaShowTitle
 F:LocalAuthentication.LABiometryType.OpticId
 F:Metal.MTLAccelerationStructureSizes.AccelerationStructureSize
 F:Metal.MTLAccelerationStructureSizes.BuildScratchBufferSize

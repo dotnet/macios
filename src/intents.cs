@@ -1294,10 +1294,15 @@ namespace Intents {
 		NotebookItemTitle = 500,
 		/// <summary>Identifies a notebook item group name.</summary>
 		NotebookItemGroupName,
+		/// <summary>The user-specific vocabulary contains playlist titles.</summary>
 		MediaPlaylistTitle = 700,
+		/// <summary>The user-specific vocabulary contains names of music artists.</summary>
 		MediaMusicArtistName,
+		/// <summary>The user-specific vocabulary contains audiobook titles.</summary>
 		MediaAudiobookTitle,
+		/// <summary>The user-specific vocabulary contains the names of audiobook authors.</summary>
 		MediaAudiobookAuthorName,
+		/// <summary>The user-specific vocabulary contains show titles.</summary>
 		MediaShowTitle,
 	}
 

@@ -73,17 +73,17 @@ namespace ImageIO {
 	/// <summary>Enumerates the style of a PNG compression filter.</summary>
 	[Flags]
 	public enum CGImagePropertyPngFilters {
-		/// <summary>To be added.</summary>
+		/// <summary>No filters are selected.</summary>
 		No = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'None' filter: the bytes of each row are stored unchanged.</summary>
 		None = 0x08,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Sub' filter: each byte is stored as the difference from the corresponding byte of the pixel to the left.</summary>
 		Sub = 0x10,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Up' filter: each byte is stored as the difference from the corresponding byte of the pixel above.</summary>
 		Up = 0x20,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the corresponding bytes of the pixels to the left and above.</summary>
 		Average = 0x40,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Paeth' filter: each byte is stored as the difference from a prediction based on the pixels to the left, above and to the upper left.</summary>
 		Paeth = 0x80,
 	}
 

@@ -238,7 +238,7 @@ namespace Vision {
 	/// <summary>Enumerates request revisions, such as the revision of the request that produced an observation.</summary>
 	[Native]
 	enum VNRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>No specific revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,

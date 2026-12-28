@@ -147,9 +147,9 @@ namespace CallKit {
 		RemoteEnded = 2,
 		/// <summary>The call went unanswered.</summary>
 		Unanswered = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The call was answered on another device.</summary>
 		AnsweredElsewhere = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The call was declined on another device.</summary>
 		DeclinedElsewhere = 5,
 	}
 

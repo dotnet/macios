@@ -15,15 +15,15 @@ namespace ImageIO {
 	/// <summary>Enumeration of errors relating to metadata manipulation.</summary>
 	[ErrorDomain ("kCFErrorDomainCGImageMetadata")]
 	public enum CGImageMetadataErrors {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The image format doesn't support the requested metadata operation.</summary>
 		UnsupportedFormat = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An argument is invalid.</summary>
 		BadArgument = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Two or more arguments conflict with each other.</summary>
 		ConflictingArguments = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A namespace prefix is already registered for a different namespace.</summary>
 		PrefixConflict = 4,
 	}
 

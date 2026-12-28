@@ -1207,22 +1207,21 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of rounding modes that can be applied to numbers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSNumberFormatterRoundingMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward positive infinity.</summary>
 		Ceiling,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward negative infinity.</summary>
 		Floor,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds toward zero.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds away from zero.</summary>
 		Up,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded toward the even neighbor.</summary>
 		HalfEven,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded toward zero.</summary>
 		HalfDown,
-		/// <summary>To be added.</summary>
+		/// <summary>Rounds to the closest value. Halfway values are rounded away from zero.</summary>
 		HalfUp,
 	}
 

@@ -339,6 +339,7 @@ namespace Xamarin.MacDev.Tasks {
 			"PublishFolderType",
 			"TargetDirectory",
 			"SourceDirectory",
+			"ArchiveIdentity",
 		};
 
 		// Returns true if 'path' is not a safe relative subpath: i.e. it's rooted/absolute, drive-qualified,
@@ -451,6 +452,13 @@ namespace Xamarin.MacDev.Tasks {
 						// in a manifest; ignore (and warn about) them rather than failing the build.
 						Log.LogWarning (7179, null, MSBStrings.W7179 /* Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest. */, attribute.Name, name, r.ItemSpec);
 					}
+				}
+
+				// Native linking doesn't track the extracted binary, so tell it which archive it came from.
+				var archive = isCompressed ? resources : (CompressionHelper.IsCompressed (name) ? Path.Combine (resources, name) : null);
+				if (archive is not null && t != r) {
+					var info = new FileInfo (archive);
+					t.SetMetadata ("ArchiveIdentity", FormattableString.Invariant ($"{info.FullName}|{info.Length}|{info.LastWriteTimeUtc.Ticks}"));
 				}
 
 				native_frameworks.Add (t);

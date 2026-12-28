@@ -2070,6 +2070,7 @@
 			<_LinkNativeExecutableCache Include="@(_MainLinkerFlags)" />
 			<_LinkNativeExecutableCache Include="@(_LinkNativeExecutableInputs)" />
 			<_LinkNativeExecutableCache Include="@(_NativeReferences)" />
+			<_LinkNativeExecutableCache Include="@(_NativeReferences->'%(ArchiveIdentity)')" />
 			<_LinkNativeExecutableCache Include="@(_NativeLinkPublishArchive->'%(FullPath)|%(Value)')" />
 			<_LinkNativeExecutableCache Include="@(_ProcessedReferenceNativeSymbol)" />
 			<_LinkNativeExecutableCache Include="@(_UseClassicLinker)" />

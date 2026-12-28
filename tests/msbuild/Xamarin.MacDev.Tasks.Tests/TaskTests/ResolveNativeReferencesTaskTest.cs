@@ -123,6 +123,58 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			}
 		}
 
+		[Test]
+		public void NestedArchiveInBindingResourceDirectoryHasArchiveIdentity ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var plist = Path.Combine (TestContext.CurrentContext.TestDirectory, "Resources", "xcf-xcode12.2.plist");
+			var resources = Directory.CreateDirectory (Path.Combine (tmpdir, "Binding.resources")).FullName;
+			var archive = Path.Combine (resources, "Universal.xcframework.zip");
+			File.WriteAllText (Path.Combine (resources, "manifest"), "<BindingAssembly><NativeReference Name=\"Universal.xcframework.zip\"><ArchiveIdentity>manifest</ArchiveIdentity></NativeReference></BindingAssembly>");
+
+			CreateArchive ("old binary");
+			var lastWriteTime = File.GetLastWriteTimeUtc (archive);
+			var oldIdentity = Resolve ("old binary");
+			CreateArchive ("longer new binary");
+			File.SetLastWriteTimeUtc (archive, lastWriteTime);
+			var newIdentity = Resolve ("longer new binary");
+
+			Assert.That (oldIdentity, Does.StartWith (archive + "|"), "Archive path");
+			Assert.That (newIdentity, Is.Not.EqualTo (oldIdentity), "A replaced archive changes the identity");
+
+			void CreateArchive (string contents)
+			{
+				File.Delete (archive);
+				using var zip = ZipFile.Open (archive, ZipArchiveMode.Create);
+				zip.CreateEntry ("Universal.xcframework/");
+				AddEntry ("Universal.xcframework/Info.plist", File.ReadAllText (plist));
+				AddEntry ("Universal.xcframework/ios-arm64_x86_64-simulator/Universal.framework/Universal", contents);
+
+				void AddEntry (string path, string text)
+				{
+					using var writer = new StreamWriter (zip.CreateEntry (path).Open ());
+					writer.Write (text);
+				}
+			}
+
+			string Resolve (string expected)
+			{
+				var task = CreateTask<ResolveNativeReferences> ();
+				task.Architectures = "arm64";
+				task.FrameworksDirectory = "Frameworks";
+				task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+				task.References = [new TaskItem (Path.Combine (tmpdir, "Binding.dll"))];
+				task.SdkIsSimulator = true;
+				task.TargetFrameworkMoniker = TargetFramework.DotNet_iOS_String;
+
+				ExecuteTask (task, expectedErrorCount: 0);
+
+				var reference = task.NativeFrameworks?.Single () ?? throw new InvalidOperationException ("No native framework was resolved.");
+				Assert.That (File.ReadAllText (reference.ItemSpec), Is.EqualTo (expected), "Extracted binary");
+				return reference.GetMetadata ("ArchiveIdentity");
+			}
+		}
+
 		[TestCase (".framework", false)]
 		[TestCase (".Framework", true)]
 		[TestCase (".FRAMEWORK", true)]

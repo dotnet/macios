@@ -107,6 +107,45 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			File.WriteAllText (archive, "archive");
 			var lastWriteTime = File.GetLastWriteTimeUtc (archive);
 
+			var root = CreateNativeLinkProject (tmpdir);
+			root.AddItem (itemName, archive);
+			var project = new Project (root, null, null, Engine.ProjectCollection);
+
+			BuildNativeLink (project);
+			File.WriteAllText (linkOutput, "executable");
+			BuildNativeLink (project);
+			Assert.That (linkOutput, Does.Exist, "Unchanged archive keeps the previous executable");
+
+			File.AppendAllText (archive, "changed");
+			File.SetLastWriteTimeUtc (archive, lastWriteTime);
+			BuildNativeLink (project);
+			Assert.That (linkOutput, Does.Not.Exist, "Changed archive forces a relink");
+		}
+
+		[Test]
+		public void ChangedNativeReferenceArchiveIdentityForcesNativeRelink ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var linkOutput = Path.Combine (tmpdir, "App");
+			var root = CreateNativeLinkProject (tmpdir);
+			var reference = root.AddItem ("_FrameworkNativeReference", Path.Combine (tmpdir, "Foo.framework", "Foo"));
+			var identity = reference.AddMetadata ("ArchiveIdentity", "1");
+			root.AddItem ("_FrameworkNativeReference", Path.Combine (tmpdir, "Bar.framework", "Bar"));
+			var project = new Project (root, null, null, Engine.ProjectCollection);
+
+			BuildNativeLink (project);
+			File.WriteAllText (linkOutput, "executable");
+			BuildNativeLink (project);
+			Assert.That (linkOutput, Does.Exist, "Unchanged archive keeps the previous executable");
+
+			identity.Value = "2";
+			project.ReevaluateIfNecessary ();
+			BuildNativeLink (project);
+			Assert.That (linkOutput, Does.Not.Exist, "Changed archive forces a relink");
+		}
+
+		ProjectRootElement CreateNativeLinkProject (string tmpdir)
+		{
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			var properties = root.AddPropertyGroup ();
 			properties.AddProperty ("_TaskAssemblyName", typeof (GetFileIdentities).Assembly.Location);
@@ -118,24 +157,13 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			root.AddUsingTask ("Hash", typeof (Microsoft.Build.Tasks.Hash).Assembly.Location, "");
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Xamarin.Shared.Sdk.targets"));
-			root.AddItem (itemName, archive);
-			var project = new Project (root, null, null, Engine.ProjectCollection);
+			return root;
+		}
 
-			Build ();
-			File.WriteAllText (linkOutput, "executable");
-			Build ();
-			Assert.That (linkOutput, Does.Exist, "Unchanged archive keeps the previous executable");
-
-			File.AppendAllText (archive, "changed");
-			File.SetLastWriteTimeUtc (archive, lastWriteTime);
-			Build ();
-			Assert.That (linkOutput, Does.Not.Exist, "Changed archive forces a relink");
-
-			void Build ()
-			{
-				var logger = new ErrorLogger ();
-				Assert.That (project.CreateProjectInstance ().Build (["_ComputeLinkNativeExecutableInputs", "_ForceLinkNativeExecutable"], [logger]), Is.True, string.Join ("\n", logger.Errors));
-			}
+		static void BuildNativeLink (Project project)
+		{
+			var logger = new ErrorLogger ();
+			Assert.That (project.CreateProjectInstance ().Build (["_ComputeLinkNativeExecutableInputs", "_ForceLinkNativeExecutable"], [logger]), Is.True, string.Join ("\n", logger.Errors));
 		}
 	}
 }

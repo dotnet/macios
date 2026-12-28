@@ -50849,7 +50849,6 @@ T:Vision.VNCircle
 T:Vision.VNClassifyImageRequest
 T:Vision.VNContour
 T:Vision.VNContoursObservation
-T:Vision.VNCoreMLRequestRevision
 T:Vision.VNDetectAnimalBodyPoseRequest
 T:Vision.VNDetectContoursRequest
 T:Vision.VNDetectDocumentSegmentationRequest

@@ -1641,19 +1641,18 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration that can be used to specify options for <see cref="Foundation.NSData.GetBase64EncodedData(Foundation.NSDataBase64EncodingOptions)" /> and <see cref="Foundation.NSData.GetBase64EncodedString(Foundation.NSDataBase64EncodingOptions)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSDataBase64EncodingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not insert line breaks.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Inserts a line break every 64 characters.</summary>
 		SixtyFourCharacterLineLength = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Inserts a line break every 76 characters.</summary>
 		SeventySixCharacterLineLength = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Ends lines with a carriage return. If no line ending is specified, lines end with a carriage return and a line feed.</summary>
 		EndLineWithCarriageReturn = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Ends lines with a line feed. If no line ending is specified, lines end with a carriage return and a line feed.</summary>
 		EndLineWithLineFeed = 1 << 5,
 	}
 

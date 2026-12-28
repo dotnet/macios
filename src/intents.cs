@@ -2257,16 +2257,17 @@ namespace Intents {
 		FailureMaxStreamLimitReached = 11,
 	}
 
+	/// <summary>Specifies how media playback repeats.</summary>
 	[TV (14, 0), NoMac]
 	[Native]
 	public enum INPlaybackRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The repeat setting is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Plays the media without repeating it.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the entire playback queue.</summary>
 		All,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the current item.</summary>
 		One,
 	}
 

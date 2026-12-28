@@ -48551,7 +48551,6 @@ T:Intents.INObjectSection`1
 T:Intents.INOutgoingMessageTypeResolutionResult
 T:Intents.INPaymentMethodResolutionResult
 T:Intents.INPlaybackQueueLocationResolutionResult
-T:Intents.INPlaybackRepeatMode
 T:Intents.INPlaybackRepeatModeResolutionResult
 T:Intents.INPlayMediaIntent
 T:Intents.INPlayMediaIntentResponse

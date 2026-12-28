@@ -46157,7 +46157,6 @@ T:AppKit.NSAccessibilityPriorityLevel
 T:AppKit.NSAccessibilityRoles
 T:AppKit.NSAccessibilitySearchKey
 T:AppKit.NSAccessibilitySubroles
-T:AppKit.NSAccessibilityUnits
 T:AppKit.NSActionCell
 T:AppKit.NSAdaptiveImageGlyph
 T:AppKit.NSAlert

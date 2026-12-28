@@ -29732,18 +29732,19 @@ namespace AppKit {
 		IndentFirstLine = 7,
 	}
 
+	/// <summary>Enumerates the measurement units that an accessibility element, such as a ruler, can use.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityUnits : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The units are unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		Inches = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		Centimeters = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Points.</summary>
 		Points = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Picas.</summary>
 		Picas = 4,
 	}
 

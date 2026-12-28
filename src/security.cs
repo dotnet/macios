@@ -1485,11 +1485,11 @@ namespace Security {
 		[Field ("kSSLSessionConfig_RC4_fallback")]
 		RC4Fallback,
 
-		/// <summary>TLS 1.0 only, with the default cipher suites and the fallback signaling cipher suite value (SCSV).</summary>
+		/// <summary>TLS 1.0 only, with the default cipher suites. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Field ("kSSLSessionConfig_TLSv1_fallback")]
 		Tls1Fallback,
 
-		/// <summary>TLS 1.0, with the default cipher suites plus RC4 and 3DES, and the fallback signaling cipher suite value (SCSV).</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus RC4 and 3DES. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1517,7 +1517,7 @@ namespace Security {
 		[Field ("kSSLSessionConfig_3DES_fallback")]
 		ThreeDesFallback,
 
-		/// <summary>TLS 1.0, with the default cipher suites plus 3DES, but not RC4.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus 3DES, but not RC4. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]

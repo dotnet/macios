@@ -1802,7 +1802,7 @@ namespace Foundation {
 		DropTrailing = (1 << 3),
 		/// <summary>Drops all zero units.</summary>
 		DropAll = (DropLeading | DropMiddle | DropTrailing),
-		/// <summary>Pads zero values with leading zeros, so "1:0:10" becomes "01:00:10".</summary>
+		/// <summary>Pads components with leading zeros as appropriate for the units style, so "1:0:10" becomes "01:00:10".</summary>
 		Pad = (1 << 16),
 	}
 

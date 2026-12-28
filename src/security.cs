@@ -342,13 +342,12 @@ namespace Security {
 		ECSecPrimeRandom = 2,
 	}
 
-	/// <summary>The kind of cryptographic key</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>The kind of cryptographic key.</summary>
 	enum SecKeyClass {
-		/// <summary>To be added.</summary>
+		/// <summary>The key class is not set or not recognized.</summary>
 		Invalid = -1,
 
-		/// <summary>Public part of a symmetric key.</summary>
+		/// <summary>Public part of an asymmetric key.</summary>
 		[Field ("kSecAttrKeyClassPublic")]
 		Public = 0,
 

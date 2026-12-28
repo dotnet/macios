@@ -190,15 +190,14 @@ namespace NewsstandKit {
 	} /* class NKIssue */
 
 	/// <summary>An enumeration whose values specify the <see cref="NewsstandKit.NKIssue.Status" /> property of a <see cref="NewsstandKit.NKIssue" /> object.</summary>
-	///     <remarks>To be added.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.NewsstandKitRemoved)]
 	public enum NKIssueContentStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The issue has no downloaded content.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The issue's content is being downloaded.</summary>
 		Downloading = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The issue's content is available.</summary>
 		Available = 2,
 	}
 

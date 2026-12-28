@@ -1064,14 +1064,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureFractions : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureFractions.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects whether and how the font displays fraction glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Leaves fraction sequences as ordinary text.</summary>
 			NoFractions = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses built-in fraction glyphs with the numerator above the denominator.</summary>
 			VerticalFractions = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Builds diagonal fractions from raised and lowered glyphs or dedicated numerator and denominator forms.</summary>
 			DiagonalFractions = 2,
 		}
 

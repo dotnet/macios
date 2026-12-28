@@ -275,16 +275,15 @@ namespace PrintCore {
 		SimplexTumble = 4,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>The orientation of a printed page.</summary>
 	public enum PMOrientation : System.UInt16 {
-		/// <summary>To be added.</summary>
+		/// <summary>A vertical page in its standard orientation.</summary>
 		Portrait = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A horizontal page in its standard orientation.</summary>
 		Landscape = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A vertical page rotated 180 degrees from portrait.</summary>
 		ReversePortrait = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A horizontal page rotated 180 degrees from landscape.</summary>
 		ReverseLandscape = 4,
 	}
 

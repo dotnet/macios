@@ -233,14 +233,13 @@ namespace Accelerate {
 
 	// vImage_InterpolationMethod (untyped) - Transform.h
 	/// <summary>Enumerates algorithms for image interpolation.</summary>
-	///     <remarks>To be added.</remarks>
 	[NativeName ("vImage_InterpolationMethod")]
 	public enum vImageInterpolationMethod : int {
-		/// <summary>To be added.</summary>
+		/// <summary>No interpolation: use the nearest table entry. This is fast, but can cause banding.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Full linear interpolation between all the neighboring table entries.</summary>
 		Full = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Partial linear interpolation between the table entries on the gray axis and the nearest other entries.</summary>
 		Half = 2,
 	}
 

@@ -68,7 +68,7 @@ namespace ModelIO {
 		Zyx,
 	}
 
-	/// <summary>Describes the floating-point precision of Model I/O animation data.</summary>
+	/// <summary>Describes the floating-point precision of Model I/O data, such as animated values and matrix arrays.</summary>
 	[Native]
 	enum MDLDataPrecision : ulong {
 		/// <summary>The data has no defined floating-point precision.</summary>

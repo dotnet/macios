@@ -1318,18 +1318,17 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureDesignComplexity : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureDesignComplexity.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects one of the font's levels of glyph design complexity.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyph designs.</summary>
 			DesignLevel1 = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 2.</summary>
 			DesignLevel2 = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 3.</summary>
 			DesignLevel3 = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 4.</summary>
 			DesignLevel4 = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 5.</summary>
 			DesignLevel5 = 4,
 		}
 

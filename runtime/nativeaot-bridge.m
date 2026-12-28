@@ -34,7 +34,7 @@ xamarin_bridge_vm_initialize (int propertyCount, const char **propertyKeys, cons
 }
 
 int
-mono_jit_exec (MonoDomain * domain, MonoAssembly * assembly, int argc, const char** argv)
+mono_jit_exec (MonoAssembly *assembly, int argc, const char** argv)
 {
 	return __managed__Main (argc, argv);
 }

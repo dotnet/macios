@@ -108,7 +108,7 @@ namespace CallKit {
 		ExtensionDisabled = 6,
 		/// <summary>The directory extension is already loading.</summary>
 		CurrentlyLoading = 7,
-		/// <summary>The extension tried to remove entries during a load that isn't incremental.</summary>
+		/// <summary>The extension tried to remove entries without first confirming that the load is incremental.</summary>
 		UnexpectedIncrementalRemoval = 8,
 	}
 

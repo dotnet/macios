@@ -34,6 +34,11 @@ Native libraries and frameworks (`.xcframework`, `.framework`, `.a`, and `.dylib
 
    When an `@(XcodeProject)` item is added to a .NET for iOS, Mac Catalyst, macOS, or tvOS binding project, the build process creates an XCFramework from the specified Xcode project. The XCFramework output is automatically added as a [`@(NativeReference)`](building-apps/build-items.md#nativereference) to the .NET project so that it can be bound and have its API surfaced via an [API definition][0] file.
 
+   Frameworks installed in the Xcode archive, including dynamic framework dependencies,
+   are each packaged as a separate XCFramework and added as a `@(NativeReference)`.
+   This ensures that dynamic dependencies are also included in applications consuming the binding.
+   The Xcode project must be configured to include these dependencies in its archive.
+
 Please see the [build-items](building-apps/build-items.md#nativereference) and [build-properties](building-apps/build-properties.md#nobindingembedding) documentation for more information about `@(NativeReference)`, `@(XcodeProject)`, and binding resource packages.
 
 Additional documentation and references can be found below:

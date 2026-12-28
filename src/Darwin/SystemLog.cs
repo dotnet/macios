@@ -49,15 +49,14 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Legacy option values passed to Apple System Log when opening a client.</summary>
 		[Flags]
 		public enum Option {
-			/// <summary>To be added.</summary>
+			/// <summary>Intended to send log output to standard error. This member has value zero and does not set the native standard-error option.</summary>
 			Stderr,
-			/// <summary>To be added.</summary>
+			/// <summary>A legacy option intended for immediate connection setup. Its value instead sets the native standard-error option.</summary>
 			NoDelay,
-			/// <summary>To be added.</summary>
+			/// <summary>Intended to prevent remote changes to the client's filter mask. Its value instead sets the native no-delay option, which no longer has an effect.</summary>
 			NoRemote,
 		}
 
@@ -260,44 +259,42 @@ namespace Darwin {
 	/// <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
 	public class Message : DisposableObject, ICreatableNativeObject<Message> {
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies whether to create an Apple System Log entry or a search query.</summary>
 		public enum Kind {
-			/// <summary>To be added.</summary>
+			/// <summary>An entry containing fields to log.</summary>
 			Message,
-			/// <summary>To be added.</summary>
+			/// <summary>A message containing conditions for a log search.</summary>
 			Query,
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Operations and modifiers for Apple System Log query conditions. Use one operation per condition with any applicable modifiers.</summary>
 		[Flags]
 		public enum Op {
-			/// <summary>To be added.</summary>
+			/// <summary>Compare strings without regard to case.</summary>
 			CaseFold = 0x10,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the beginning of the logged value against the query value.</summary>
 			Prefix = 0x20,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the end of the logged value against the query value.</summary>
 			Suffix = 0x40,
-			/// <summary>To be added.</summary>
+			/// <summary>Look for the query value anywhere in the logged value.</summary>
 			Substring = 0x60,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare values as numbers rather than strings.</summary>
 			Numeric = 0x80,
-			/// <summary>To be added.</summary>
+			/// <summary>Match the logged value against an extended regular expression. The only applicable modifier is <see cref="CaseFold" />.</summary>
 			Regex = 0x100,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value equals the query value.</summary>
 			Equal = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than the query value.</summary>
 			Greater = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than or equal to the query value.</summary>
 			GreaterEqual = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than the query value.</summary>
 			Less = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than or equal to the query value.</summary>
 			LessEqual = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value differs from the query value.</summary>
 			NotEqual = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the key exists, regardless of its value.</summary>
 			True = 7,
 		}
 

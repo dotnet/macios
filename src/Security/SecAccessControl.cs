@@ -20,7 +20,6 @@ using CoreFoundation;
 namespace Security {
 
 	/// <summary>Contains access control flags for creating keychain entries.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	// changed to CFOptionFlags in Xcode 8 SDK
@@ -46,7 +45,7 @@ namespace Security {
 
 		// Added in iOS 11.3 and macOS 10.13.4 but keeping initial availability attribute because it's using the value
 		// of 'TouchIDAny' which iOS 9 / macOS 10.12.1 will accept.
-		/// <summary>Require any biometric for access.</summary>
+		/// <summary>Requires Touch ID (with any enrolled finger) or Face ID. The item stays accessible if fingers are added or removed, or if Face ID is re-enrolled.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
@@ -55,20 +54,21 @@ namespace Security {
 
 		// Added in iOS 11.3 and macOS 10.13.4 but keeping initial availability attribute because it's using the value
 		// of 'TouchIDCurrentSet' which iOS 9 / macOS 10.12.1 will accept.
-		/// <summary>Require the currently set biometric for access.</summary>
+		/// <summary>Requires Touch ID with one of the currently enrolled fingers, or Face ID. The item is invalidated if fingers are added or removed, or if Face ID is re-enrolled.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		BiometryCurrentSet = 1 << 3,
 
-		/// <summary>Validation via the device passcode.</summary>
+		/// <summary>Requires the device passcode.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		DevicePasscode = 1 << 4,
 
+		/// <summary>Requires a paired Apple Watch. Use <see cref="Companion" /> instead.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos", "Use 'Companion' instead.")]
@@ -77,34 +77,35 @@ namespace Security {
 		[UnsupportedOSPlatform ("tvos")]
 		Watch = 1 << 5,
 
+		/// <summary>Requires a paired companion device.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[UnsupportedOSPlatform ("ios")]
 		[UnsupportedOSPlatform ("tvos")]
 		Companion = 1 << 5,
 
-		/// <summary>An "OR" operation applied to other flags.</summary>
+		/// <summary>When more than one constraint is specified, at least one of them must be satisfied.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		Or = 1 << 14,
 
-		/// <summary>An "And" operation applied to other flags.</summary>
+		/// <summary>When more than one constraint is specified, all of them must be satisfied.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		And = 1 << 15,
 
-		/// <summary>Require a private key for access.</summary>
+		/// <summary>Creates access control for private key operations, such as signing.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
 		PrivateKeyUsage = 1 << 30,
 
-		/// <summary>Require an application password for access.</summary>
+		/// <summary>An application-provided password is used to generate the data encryption key. This isn't a constraint, but an additional protection for the item.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]

@@ -142,28 +142,26 @@ namespace CoreFoundation {
 		}
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Serialization formats for property lists.</summary>
 	[Native]
 	public enum CFPropertyListFormat : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The legacy OpenStep text format. Core Foundation can read this format, but can't write it.</summary>
 		OpenStep = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The XML format, version 1.0.</summary>
 		XmlFormat1 = 100,
-		/// <summary>To be added.</summary>
+		/// <summary>The binary format, version 1.0.</summary>
 		BinaryFormat1 = 200,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Options that control the mutability of the objects created when reading a property list.</summary>
 	[Flags]
 	[Native]
 	public enum CFPropertyListMutabilityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>All the created objects are immutable.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Arrays and dictionaries are mutable; all other objects are immutable.</summary>
 		MutableContainers = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Arrays, dictionaries, strings and data objects are mutable.</summary>
 		MutableContainersAndLeaves = 1 << 1,
 	}
 }

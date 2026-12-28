@@ -475,15 +475,14 @@ namespace Foundation {
 		CoalescingOnSender = 2,
 	}
 
-	/// <summary>An enumeration of values that specify when a notification shouldbe posted.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>An enumeration of values that specify when a notification should be posted.</summary>
 	[Native]
 	public enum NSPostingStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification when the run loop is idle.</summary>
 		PostWhenIdle = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification at the end of the current run loop iteration.</summary>
 		PostASAP = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Posts the notification immediately, after coalescing.</summary>
 		Now = 3,
 	}
 

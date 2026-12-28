@@ -716,8 +716,8 @@ namespace PrintCore {
 			throw new PMPrintException (code);
 		}
 
-		/// <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a generic printer that is not tied to a configured printer.</summary>
+		/// <exception cref="PMPrintException">PrintCore could not create the generic printer.</exception>
 		public PMPrinter ()
 			: base (Create (), true)
 		{
@@ -1135,10 +1135,11 @@ namespace PrintCore {
 
 		[DllImport (Constants.PrintCoreLibrary)]
 		unsafe extern static PMStatusCode PMServerCreatePrinterList (IntPtr server, IntPtr* printerListArray);
-		/// <param name="printerList">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+
+		/// <summary>Gets the printers configured on the local print server.</summary>
+		/// <param name="printerList">The configured printers, or <see langword="null"/> if PrintCore did not return a list.</param>
+		/// <returns><see cref="PMStatusCode.Ok"/> on success, or the native error code on failure.</returns>
+		/// <remarks>Dispose each returned printer when you no longer need it.</remarks>
 		public static PMStatusCode CreatePrinterList (out PMPrinter []? printerList)
 		{
 			PMStatusCode code;

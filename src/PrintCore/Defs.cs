@@ -253,14 +253,13 @@ namespace PrintCore {
 		ReadGotZeroData = -9788,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>The current operating state of a printer.</summary>
 	public enum PMPrinterState : System.UInt16 {
-		/// <summary>To be added.</summary>
+		/// <summary>The printer is idle and ready for jobs.</summary>
 		Idle = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The printer is processing a job.</summary>
 		Processing = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The printer is stopped and cannot process jobs.</summary>
 		Stopped = 5,
 	}
 

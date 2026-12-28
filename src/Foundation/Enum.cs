@@ -1287,17 +1287,16 @@ namespace Foundation {
 		JoinNames = 16,
 	}
 
-	/// <summary>An enumeration of valid reasons for modifying the iCloud ubiquitous key store.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies why values in the iCloud key-value store changed.</summary>
 	[Native]
 	public enum NSUbiquitousKeyValueStoreChangeReason : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A value changed in iCloud, for example because another device changed it.</summary>
 		ServerChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The initial download from iCloud replaced values that were set locally before the first sync.</summary>
 		InitialSyncChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The app's key-value storage exceeded its quota.</summary>
 		QuotaViolationChange,
-		/// <summary>To be added.</summary>
+		/// <summary>The user changed the iCloud account.</summary>
 		AccountChange,
 	}
 

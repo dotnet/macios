@@ -43,7 +43,7 @@ static partial class BindingSyntaxFactory {
 					IsPatternExpression (IdentifierName (auxVariableName),
 						ConstantPattern (LiteralExpression (SyntaxKind.NullLiteralExpression))),
 					MemberAccessExpression (SyntaxKind.SimpleMemberAccessExpression, NativeHandle, IdentifierName ("Zero")),
-					RetainAndAutoreleaseNSObject ([Argument (NSArrayFromNSObjects ([Argument (IdentifierName (auxVariableName))]))])),
+					RetainAndAutoreleaseNSObject ([Argument (NSArrayFromNSObjects ([Argument (IdentifierName (auxVariableName))]))])).NormalizeWhitespace (),
 
 			// Runtime.RetainAndAutoreleaseNativeObject (auxVariable)
 			{ IsArray: false, IsINativeObject: true, IsNSObject: false, IsInterface: false}

@@ -6,10 +6,12 @@ using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Macios.Generator.Attributes;
 using Microsoft.Macios.Generator.DataModel;
 using Microsoft.Macios.Generator.Emitters;
 using Microsoft.Macios.Generator.Formatters;
+using Xamarin.Utils;
 using Xunit;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 using static Microsoft.Macios.Generator.Emitters.BindingSyntaxFactory;
@@ -19,7 +21,7 @@ using TypeInfo = Microsoft.Macios.Generator.DataModel.TypeInfo;
 
 namespace Microsoft.Macios.Generator.Tests.Emitters;
 
-public class NativeObjectFactoryTests {
+public class NativeObjectFactoryTests : BaseGeneratorTestClass {
 	const string factorySource = """
 		#nullable enable
 		namespace ObjCRuntime {
@@ -102,8 +104,6 @@ public class NativeObjectFactoryTests {
 				public T Parameter;
 			}
 			public class Constrained<T> where T : ObjCRuntime.INativeObject, ObjCRuntime.ICreatableNativeObject<T> { }
-			public delegate ThirdParty.Native[] FactoryArrayCallback ();
-			public delegate ThirdParty.Native[]? NullableFactoryArrayCallback ();
 			""", runtimeReference, EmitReference (wrappers));
 	});
 
@@ -285,20 +285,49 @@ public class NativeObjectFactoryTests {
 	[InlineData (true)]
 	public void CompilesFactoryArrayCallbackReturn (bool nullable)
 	{
-		var type = GetTypeInfo (nullable ? "NullableFactoryArrayCallback" : "FactoryArrayCallback");
-		var conversion = GetTrampolineInvokeReturnType (type, "retval");
-		Assert.NotNull (conversion);
-		Assert.Equal ("retval is null ? global::ObjCRuntime.NativeHandle.Zero : global::ObjCRuntime.Runtime.RetainAndAutoreleaseNSObject(global::Foundation.NSArray.FromNSObjects(retval))",
-			Text (conversion));
-		var method = ((Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax) GetTrampolineInvokeSignature (type))
-			.WithBody (Block (ParseStatement ("var retval = Callback ();"), ReturnStatement (conversion)));
-		AssertGeneratedSourceCompiles ($$"""
-			public static class Generated {
-				static {{type.Delegate!.ReturnType.GetIdentifierSyntax ()}} Callback () => {{(nullable ? "null" : "[]")}};
-				[System.Runtime.InteropServices.UnmanagedCallersOnly]
-				{{Text (method)}}
+		var delegateSource = $$"""
+			#nullable enable
+			using CoreGraphics;
+			namespace FactoryCallbacks;
+			public delegate CGPath[]{{(nullable ? "?" : "")}} FactoryArrayCallback ();
+			""";
+		var (input, _) = base.CreateCompilation (ApplePlatform.MacOSX, sources: [delegateSource, """
+			#pragma warning disable APL0003
+			using Foundation;
+			using ObjCBindings;
+			using ObjCRuntime;
+			namespace FactoryCallbacks;
+			[BindingType<Class>]
+			public partial class Consumer : NSObject {
+				[Export<Property> ("callback", ArgumentSemantic.Copy)]
+				public partial FactoryArrayCallback Callback { get; set; }
 			}
-			""");
+			"""]);
+		var driver = CSharpGeneratorDriver.Create (new BindingSourceGeneratorGenerator ());
+		driver.RunGeneratorsAndUpdateCompilation (input, out var output, out var diagnostics);
+		Assert.Empty (diagnostics);
+		var trampoline = output.SyntaxTrees.Single (v => v.FilePath.EndsWith ("Trampolines.g.cs", StringComparison.Ordinal));
+		var bridge = trampoline.GetRoot ().DescendantNodes ().OfType<ClassDeclarationSyntax> ()
+			.Single (v => v.Identifier.Text == "SDFactoryArrayCallback");
+		var generated = input.RemoveAllSyntaxTrees ().AddSyntaxTrees (input.SyntaxTrees.First (), CSharpSyntaxTree.ParseText ($$"""
+			#nullable enable
+			using System;
+			using System.Runtime.InteropServices;
+			using Foundation;
+			using ObjCRuntime;
+			namespace ObjCRuntime {
+				static class ErrorHelper {
+					public static Exception CreateError (int code, string message, params object[] arguments) => new Exception (message);
+				}
+				static class Errors {
+					public const string MX8059 = "Missing callback";
+				}
+				static class Trampolines {
+					{{bridge.ToFullString ()}}
+				}
+			}
+			"""));
+		EmitReference (generated);
 	}
 
 	[Fact]

@@ -29686,14 +29686,15 @@ namespace AppKit {
 	interface INSAccessibility { };
 	interface INSAccessibilityElement { };
 
+	/// <summary>Enumerates the orientations of an accessibility element.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The orientation is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The element is oriented vertically.</summary>
 		Vertical = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The element is oriented horizontally.</summary>
 		Horizontal = 2,
 	}
 

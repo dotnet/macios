@@ -46153,7 +46153,6 @@ T:AppKit.NSAccessibilityElement
 T:AppKit.NSAccessibilityFontKeys
 T:AppKit.NSAccessibilityForSearchPredicateKey
 T:AppKit.NSAccessibilityNotificationUserInfoKeys
-T:AppKit.NSAccessibilityOrientation
 T:AppKit.NSAccessibilityPriorityLevel
 T:AppKit.NSAccessibilityRoles
 T:AppKit.NSAccessibilityRulerMarkerType

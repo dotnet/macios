@@ -219,15 +219,14 @@ namespace Foundation {
 	}
 
 	// Should mirror NSPropertyListMutabilityOptions
-	/// <summary>An enumeration of mutability options for use with property lists.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for writing a property list with <see cref="NSPropertyListSerialization" />. Property list writing does not currently use any options.</summary>
 	[Native]
 	public enum NSPropertyListWriteOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options. This is the value to use, since property list writing does not currently use any options.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used when writing property lists.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Not used when writing property lists.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 

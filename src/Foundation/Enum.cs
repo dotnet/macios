@@ -1421,15 +1421,14 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify the options to be used in the <see cref="Foundation.NSAttributedString.EnumerateAttribute(Foundation.NSString,Foundation.NSRange,Foundation.NSAttributedStringEnumeration,Foundation.NSAttributedStringCallback)" /> and <see cref="Foundation.NSAttributedString.EnumerateAttributes(Foundation.NSRange,Foundation.NSAttributedStringEnumeration,Foundation.NSAttributedRangeCallback)" /> methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native ("NSAttributedStringEnumerationOptions")]
 	public enum NSAttributedStringEnumeration : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Enumerates the ranges in reverse order.</summary>
 		Reverse = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Does not merge adjacent ranges with the same attribute values, which can make enumeration faster.</summary>
 		LongestEffectiveRangeNotRequired = 1 << 20,
 	}
 

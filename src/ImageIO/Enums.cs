@@ -30,21 +30,21 @@ namespace ImageIO {
 	// untyped enum -> CGImageMetadata.h
 	/// <summary>Enumerates the type-forms of image metadata.</summary>
 	public enum CGImageMetadataType {
-		/// <summary>To be added.</summary>
+		/// <summary>The type is invalid.</summary>
 		Invalid = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The type is determined by the type of the tag's value: strings become <see cref="String" />, arrays become <see cref="ArrayOrdered" />, and dictionaries become <see cref="Structure" />. Only used when creating a tag.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A string value. Numbers and Boolean values are converted to strings.</summary>
 		String = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An array where the order doesn't matter, serialized in XMP as <c>rdf:Bag</c>.</summary>
 		ArrayUnordered = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An array where the order is preserved, serialized in XMP as <c>rdf:Seq</c>.</summary>
 		ArrayOrdered = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An ordered array where all the elements are alternatives for the same value, serialized in XMP as <c>rdf:Alt</c>.</summary>
 		AlternateArray = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate array where all the elements are localized versions of the same string, distinguished by their <c>xml:lang</c> qualifiers.</summary>
 		AlternateText = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A collection of keys and values. Unlike array elements, the fields of a structure can belong to different namespaces.</summary>
 		Structure = 6,
 	}
 

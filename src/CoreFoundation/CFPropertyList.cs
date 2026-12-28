@@ -141,15 +141,14 @@ namespace CoreFoundation {
 		}
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Serialization formats for property lists.</summary>
 	[Native]
 	public enum CFPropertyListFormat : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The legacy OpenStep text format. Core Foundation can read this format, but can't write it.</summary>
 		OpenStep = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The XML format, version 1.0.</summary>
 		XmlFormat1 = 100,
-		/// <summary>To be added.</summary>
+		/// <summary>The binary format, version 1.0.</summary>
 		BinaryFormat1 = 200,
 	}
 

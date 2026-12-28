@@ -49,15 +49,14 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Legacy option values passed to Apple System Log when opening a client.</summary>
 		[Flags]
 		public enum Option {
-			/// <summary>To be added.</summary>
+			/// <summary>Intended to send log output to standard error. This member has value zero and does not set the native standard-error option.</summary>
 			Stderr,
-			/// <summary>To be added.</summary>
+			/// <summary>A legacy option intended for immediate connection setup. Its value instead sets the native standard-error option.</summary>
 			NoDelay,
-			/// <summary>To be added.</summary>
+			/// <summary>Intended to prevent remote changes to the client's filter mask. Its value instead sets the native no-delay option, which no longer has an effect.</summary>
 			NoRemote,
 		}
 

@@ -17,6 +17,7 @@ using MidiUniqueID = System.Int32;
 
 namespace CoreMidi {
 	/// <summary>Specifies the type of transformation in a <c>MidiTransform</c>.</summary>
+	/// <remarks>Control change transformations use 14-bit values, even for 7-bit controls. For example, to add 10 to a 7-bit control value, the parameter must be <c>10 &lt;&lt; 7</c> (1280).</remarks>
 	[NativeName ("MIDITransformType")]
 	public enum MidiTransformType : ushort {
 		/// <summary>No transformation is applied. The parameter is unused.</summary>

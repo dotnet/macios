@@ -6962,6 +6962,29 @@ namespace UIKit {
 #endif
 		string [] WritableTypeIdentifiers { get; }
 
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
+
 		// From UIColor (DynamicColors)
 
 		[Static]
@@ -10440,6 +10463,29 @@ namespace UIKit {
 		new
 #endif
 		string [] WritableTypeIdentifiers { get; }
+
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
 
 		[Static]
 		[Export ("systemImageNamed:")]
@@ -15705,6 +15751,13 @@ namespace UIKit {
 		, NSCoding
 #endif
 	{
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("encodeWithCoder:")]
+		new void EncodeTo (NSCoder encoder);
+#endif
+
 #if TVOS
 		[TV (26, 0)]
 		[Export ("init")]
@@ -32489,29 +32542,27 @@ namespace UIKit {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[Static, Partial]
+	[Static]
 	interface UIConfigurationColorTransformer {
 
-		// Manually bound inside UIKit/UIConfigurationColorTransformer.cs
-		[Internal]
 		[Field ("UIConfigurationColorTransformerGrayscale")]
-		IntPtr _Grayscale { get; }
+		UIConfigurationColorTransformerHandler Grayscale { get; }
 
-#if XAMCORE_5_0
-		[Internal]
-#else
+		[Field ("UIConfigurationColorTransformerPreferredTint")]
+		UIConfigurationColorTransformerHandler PreferredTint { get; }
+
+		[Field ("UIConfigurationColorTransformerMonochromeTint")]
+		UIConfigurationColorTransformerHandler MonochromeTint { get; }
+
+#if !XAMCORE_5_0
 		[Obsolete ("Use the 'PreferredTint' property instead.")]
-#endif
 		[Field ("UIConfigurationColorTransformerPreferredTint")]
 		IntPtr _PreferredTint { get; }
 
-#if XAMCORE_5_0
-		[Internal]
-#else
 		[Obsolete ("Use the 'MonochromeTint' property instead.")]
-#endif
 		[Field ("UIConfigurationColorTransformerMonochromeTint")]
 		IntPtr _MonochromeTint { get; }
+#endif
 	}
 
 	[TV (14, 0), iOS (16, 0)]

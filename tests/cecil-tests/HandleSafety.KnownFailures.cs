@@ -17,7 +17,7 @@ namespace Cecil.Tests {
 			"Foundation.DictionaryContainerHelper.GetHandle (Foundation.DictionaryContainer)",
 			"Foundation.NSArray.FromNativeObjectsImpl`1 (T[], System.IntPtr, System.Boolean)",
 			"Foundation.NSArray.FromNSObjects (System.Collections.Generic.IList`1<Foundation.NSObject>)",
-			"Foundation.NSArray`1.FromNSObjects`0 (System.Int32, TKey[])",
+			"Foundation.NSArray`1.FromNSObjects (System.Int32, TKey[])",
 			"ObjCRuntime.BackingField.Save`1 (T&, T)",
 			"ObjCRuntime.BindAs.ConvertManagedArrayToNSArray2`2 (T[], method U *(T), method System.IntPtr *(U))",
 			"ObjCRuntime.BindAs.xamarin_bool_to_nsnumber (System.Boolean)",

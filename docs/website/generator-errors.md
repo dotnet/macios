@@ -371,6 +371,11 @@ runtime cache. Use it only for concrete Objective-C binding classes with an
 accessible native-handle constructor. Nullable results remain null, and retained
 return values are released after the new wrapper takes its own reference.
 
+### <a name='BI1133'/>BI1133: The member '\*.\*' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C.
+
+Use `[Bind]` instead of `[Export]` for managed-only span overloads. Span parameters
+can be marshalled to native strings, but cannot be registered as native callbacks.
+
 ### <a name='BI1135'/>BI1135: The availability attributes on '\*' are contradictory: it is both introduced and unavailable on '\*'. Remove one of the conflicting attributes.
 
 A binding type or member cannot be both introduced and unavailable on the same

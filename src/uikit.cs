@@ -213,18 +213,19 @@ namespace UIKit {
 		Failed = long.MaxValue,
 	}
 
+	/// <summary>Enumerates the accessibility features that an app locked into Single App Mode can turn on or off.</summary>
 	[Flags, NoTV]
 	[Native]
 	public enum UIGuidedAccessAccessibilityFeature : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The VoiceOver screen reader.</summary>
 		VoiceOver = 1uL << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The Zoom screen magnifier.</summary>
 		Zoom = 1uL << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The AssistiveTouch feature, which provides an on-screen menu for device controls and gestures.</summary>
 		AssistiveTouch = 1uL << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The color inversion display filter.</summary>
 		InvertColors = 1uL << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The grayscale display filter.</summary>
 		GrayscaleDisplay = 1uL << 4,
 	}
 

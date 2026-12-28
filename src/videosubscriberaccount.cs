@@ -66,12 +66,15 @@ namespace VideoSubscriberAccount {
 	}
 
 #if !XAMCORE_5_0
+	/// <summary>Enumerates options for querying user accounts. Use <see cref="VSUserAccountQueryOptions" /> instead.</summary>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete ("Use 'VSUserAccountQueryOptions' instead.")]
 	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
 	[Native]
 	enum VSUserAccountQueryOption : ulong {
+		/// <summary>Return only the user accounts registered on the current device.</summary>
 		None = 0,
+		/// <summary>Also return the user accounts registered on other devices signed in to the user's iCloud account.</summary>
 		AllDevices,
 	}
 #endif // !XAMCORE_5_0

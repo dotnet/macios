@@ -454,8 +454,6 @@ F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
-F:VideoSubscriberAccount.VSUserAccountQueryOption.AllDevices
-F:VideoSubscriberAccount.VSUserAccountQueryOption.None
 F:Vision.VNBarcodeSymbology.Codabar
 F:Vision.VNBarcodeSymbology.GS1DataBar
 F:Vision.VNBarcodeSymbology.GS1DataBarExpanded

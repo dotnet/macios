@@ -81,7 +81,7 @@ For each changed file, check against the review rules. Record issues as:
 3. **Binding correctness** — wrong `[Export]` selectors, missing `[NullAllowed]`, incorrect return types, missing platform attributes
 4. **Safety** — thread safety, resource leaks, memory management issues
 5. **Performance** — O(n²) patterns, unnecessary allocations, missing caches
-6. **Missing tests** — untested error paths, edge cases, missing regression tests for bug fixes
+6. **Missing tests** — untested error paths, edge cases, missing regression tests for bug fixes. Do not request tests for projects under `tests/` themselves, including `tests/xharness`.
 7. **Code duplication** — near-identical methods that should be consolidated
 8. **Consistency** — dedup patterns mixed within the same PR, API return types inconsistent with repo conventions
 9. **Documentation** — misleading comments, undocumented behavioral decisions

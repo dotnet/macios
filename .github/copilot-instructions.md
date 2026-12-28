@@ -90,6 +90,10 @@ Use these attributes to specify platform availability:
 
 ## Testing Strategy
 
+Do not add or request tests for projects under `tests/` themselves. This includes
+`tests/xharness`, the test harness: running the relevant tests through it is enough.
+This rule does not apply to test cases under `tests/` that cover product code.
+
 ### Test Types
 
 1. **Unit Tests**: NUnit-based regression tests for specific functionality

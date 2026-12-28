@@ -173,9 +173,13 @@ non-C# text files (XML, shell scripts, YAML, etc.).
 
 ## 12. Testing
 
+Do not request tests for projects under `tests/` themselves. For `tests/xharness`,
+running the relevant tests through the harness is enough. Review tests under
+`tests/` for coverage of product code as usual.
+
 | Check | What to look for |
 |-------|-----------------|
-| **Bug fixes need regression tests** | Every PR that fixes a bug should include a test. If the PR says "fixes #1234" but adds no test, ask for one. |
+| **Bug fixes need regression tests** | For bug fixes outside `tests/`, ask for a regression test if one is missing. |
 | **Test assertions must be specific** | Avoid `Assert.That (a == b, Is.True)` — it gives poor failure messages. Prefer `Assert.That (a, Is.EqualTo (b))`. One exception: when testing a specific comparison operator. |
 | **NUnit conventions** | Use `[TestFixture]`, `[Test]`, `[TestCase]`. Use `Assert.That` with NUnit constraints for rich failure messages. |
 | **Platform-specific test guards** | Use `TestRuntime.AssertXcodeVersion()` to skip tests on older OS versions. Scope the guard to the right platform — if a test works on iOS but not macOS, wrap in `#if MONOMAC` not a blanket skip. |

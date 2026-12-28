@@ -325,31 +325,29 @@ namespace Security {
 	}
 
 	/// <summary>An enumeration whose values specify the <see cref="Security.SecRecord.KeyType" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	enum SecKeyType {
-		/// <summary>To be added.</summary>
+		/// <summary>The key type is not set.</summary>
 		Invalid = -1,
 
 		/// <summary>RSA algorithm.</summary>
 		[Field ("kSecAttrKeyTypeRSA")]
 		RSA = 0,
 
-		/// <summary>Elliptic curve DSA algorithm.</summary>
+		/// <summary>Elliptic curve algorithm. This is the legacy name for <see cref="ECSecPrimeRandom" />.</summary>
 		[Field ("kSecAttrKeyTypeEC")]
 		EC = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve algorithm, using the P-192, P-256, P-384 or P-521 curve.</summary>
 		[Field ("kSecAttrKeyTypeECSECPrimeRandom")]
 		ECSecPrimeRandom = 2,
 	}
 
-	/// <summary>The kind of cryptographic key</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>The kind of cryptographic key.</summary>
 	enum SecKeyClass {
-		/// <summary>To be added.</summary>
+		/// <summary>The key class is not set.</summary>
 		Invalid = -1,
 
-		/// <summary>Public part of a symmetric key.</summary>
+		/// <summary>Public part of an asymmetric key.</summary>
 		[Field ("kSecAttrKeyClassPublic")]
 		Public = 0,
 
@@ -1457,8 +1455,10 @@ namespace Security {
 		EcdsaSignatureMessageRfc4754Sha512,
 	}
 
+	/// <summary>Enumerates the predefined protocol version and cipher suite configurations for an <see cref="SslContext" />.</summary>
+	/// <remarks>Current systems don't enable RC4 cipher suites, even for configurations that used to include them.</remarks>
 	enum SslSessionConfig {
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The default configuration, which includes 3DES cipher suites but not RC4 cipher suites.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1466,19 +1466,19 @@ namespace Security {
 		[Field ("kSSLSessionConfig_default")]
 		Default,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration: TLS 1.2 with only perfect forward secrecy (PFS) cipher suites.</summary>
 		[Field ("kSSLSessionConfig_ATSv1")]
 		Ats1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration for TLS 1.2, where perfect forward secrecy (PFS) is optional.</summary>
 		[Field ("kSSLSessionConfig_ATSv1_noPFS")]
 		Ats1NoPfs,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites, but without 3DES or RC4.</summary>
 		[Field ("kSSLSessionConfig_standard")]
 		Standard,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and 3DES.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1486,11 +1486,11 @@ namespace Security {
 		[Field ("kSSLSessionConfig_RC4_fallback")]
 		RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 only, with the default cipher suites. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Field ("kSSLSessionConfig_TLSv1_fallback")]
 		Tls1Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus RC4 and 3DES. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1498,19 +1498,19 @@ namespace Security {
 		[Field ("kSSLSessionConfig_TLSv1_RC4_fallback")]
 		Tls1RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus older cipher suites, such as RC4.</summary>
 		[Field ("kSSLSessionConfig_legacy")]
 		Legacy,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and DHE cipher suites.</summary>
 		[Field ("kSSLSessionConfig_legacy_DHE")]
 		LegacyDhe,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.2 with only anonymous cipher suites.</summary>
 		[Field ("kSSLSessionConfig_anonymous")]
 		Anonymous,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with 3DES but not RC4.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1518,7 +1518,7 @@ namespace Security {
 		[Field ("kSSLSessionConfig_3DES_fallback")]
 		ThreeDesFallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus 3DES, but not RC4. The client tells the server that it's retrying with an older TLS version.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]

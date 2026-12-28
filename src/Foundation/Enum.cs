@@ -1194,16 +1194,15 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values indicates where padding should be applied to numbers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSNumberFormatterPadPosition : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding before the prefix.</summary>
 		BeforePrefix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding after the prefix.</summary>
 		AfterPrefix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding before the suffix.</summary>
 		BeforeSuffix,
-		/// <summary>To be added.</summary>
+		/// <summary>Adds the padding after the suffix.</summary>
 		AfterSuffix,
 	}
 

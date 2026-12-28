@@ -1938,35 +1938,34 @@ namespace Foundation {
 	}
 
 	// NSTextCheckingResult.h:typedef NS_OPTIONS(uint64_t, NSTextCheckingType)
-	/// <summary>Enumerates available predefined regular expressions for checking text.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the kinds of text checking to perform, such as spell checking or data detection.</summary>
 	[Flags]
 	public enum NSTextCheckingType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Detects the language and script of the text.</summary>
 		Orthography = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Checks spelling.</summary>
 		Spelling = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Checks grammar.</summary>
 		Grammar = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects dates.</summary>
 		Date = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects postal addresses.</summary>
 		Address = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects links, such as URLs and email addresses.</summary>
 		Link = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Replaces straight quotation marks with typographic quotation marks.</summary>
 		Quote = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Replaces hyphens with dashes where appropriate.</summary>
 		Dash = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Replaces text according to replacement rules, such as replacing "(c)" with "©".</summary>
 		Replacement = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Corrects misspelled words automatically.</summary>
 		Correction = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds matches of a regular expression.</summary>
 		RegularExpression = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects phone numbers.</summary>
 		PhoneNumber = 1 << 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Detects transit information, such as flight numbers.</summary>
 		TransitInformation = 1 << 12,
 	}
 

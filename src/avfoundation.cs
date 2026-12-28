@@ -435,7 +435,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates universal type information for AVFoundation file types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVFileTypes {
 		/// <summary>Indicates the Apple QuickTime Movie format</summary>
 		[Field ("AVFileTypeQuickTimeMovie")]
@@ -449,7 +448,7 @@ namespace AVFoundation {
 		[Field ("AVFileTypeAppleM4V")]
 		AppleM4V = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates the 3GPP format.</summary>
 		[Field ("AVFileType3GPP")]
 		ThreeGpp = 3,
 
@@ -521,23 +520,28 @@ namespace AVFoundation {
 		[Field ("AVFileTypeTIFF")]
 		Tiff = 20,
 
+		/// <summary>Indicates the Apple iTunes Timed Text (iTT) caption format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeAppleiTT")]
 		AppleiTT = 21,
 
+		/// <summary>Indicates the Scenarist Closed Caption (SCC) format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeSCC")]
 		Scc = 22,
 
+		/// <summary>Indicates the Apple Haptics Audio Pattern (AHAP) format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVFileTypeAHAP")]
 		Ahap = 23,
 
 		// DICOM = Digital Imaging and Communications in Medicine
+		/// <summary>Indicates the Digital Imaging and Communications in Medicine (DICOM) format.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVFileTypeDICOM")]
 		Dicom = 24,
 
+		/// <summary>Indicates the QuickTime audio format.</summary>
 		[MacCatalyst (26, 1), TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		[Field ("AVFileTypeQuickTimeAudio")]
 		QuickTimeAudio = 25,

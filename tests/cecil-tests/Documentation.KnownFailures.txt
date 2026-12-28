@@ -26,11 +26,6 @@ F:AVFoundation.AVCaptureDeviceType.DeskViewCamera
 F:AVFoundation.AVCaptureDeviceType.External
 F:AVFoundation.AVCaptureDeviceType.ExternalUnknown
 F:AVFoundation.AVCaptureDeviceType.Microphone
-F:AVFoundation.AVFileTypes.Ahap
-F:AVFoundation.AVFileTypes.AppleiTT
-F:AVFoundation.AVFileTypes.Dicom
-F:AVFoundation.AVFileTypes.QuickTimeAudio
-F:AVFoundation.AVFileTypes.Scc
 F:AVFoundation.AVMetadataObjectType.CatBody
 F:AVFoundation.AVMetadataObjectType.CatHead
 F:AVFoundation.AVMetadataObjectType.CodabarCode

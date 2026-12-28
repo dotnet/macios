@@ -420,7 +420,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNTextObservation" />.</summary>
 	[Native]
 	enum VNTextObservationRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,

@@ -49930,7 +49930,6 @@ T:QuickLookUI.QLPreviewReplyDataCreationHandler
 T:QuickLookUI.QLPreviewReplyDrawingHandler
 T:QuickLookUI.QLPreviewReplyUIDocumentCreationHandler
 T:QuickLookUI.QLPreviewView
-T:QuickLookUI.QLPreviewViewStyle
 T:ReplayKit.NSExtensionContext_RPBroadcastExtension
 T:ReplayKit.RPBroadcastActivityController
 T:ReplayKit.RPSystemBroadcastPickerView

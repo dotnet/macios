@@ -2095,7 +2095,7 @@ namespace Foundation {
 		DashSeparatorInDate = 1 << 8,
 		/// <summary>Puts a colon between time components</summary>
 		ColonSeparatorInTime = 1 << 9,
-		/// <summary>Puts a colon in the time.</summary>
+		/// <summary>Puts a colon in the time zone offset, such as <c>+08:00</c>.</summary>
 		ColonSeparatorInTimeZone = 1 << 10,
 		/// <summary>Includes fractional seconds in the time.</summary>
 		FractionalSeconds = 1 << 11,

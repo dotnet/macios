@@ -464,15 +464,14 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of ways in which <see cref="Foundation.NSNotification" />s can be coalesced.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSNotificationCoalescing : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not coalesce notifications.</summary>
 		NoCoalescing = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Coalesces notifications with the same name.</summary>
 		CoalescingOnName = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Coalesces notifications with the same sender object.</summary>
 		CoalescingOnSender = 2,
 	}
 

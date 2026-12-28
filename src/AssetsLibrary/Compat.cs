@@ -106,26 +106,24 @@ namespace AssetsLibrary {
 	}
 
 	/// <summary>Describes the group type.</summary>
-	///     <remarks>
-	///     </remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	[Flags]
 	[Native]
 	public enum ALAssetsGroupType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The library group, which includes all assets.</summary>
 		Library = 1,
-		/// <summary>A regular album.</summary>
+		/// <summary>All albums synced from iTunes or created on the device.</summary>
 		Album = 2,
-		/// <summary>Event assets</summary>
+		/// <summary>All events synced from iTunes.</summary>
 		Event = 4,
-		/// <summary>Organized by Faces</summary>
+		/// <summary>All Faces albums synced from iTunes.</summary>
 		Faces = 8,
-		/// <summary>Saved Photos.</summary>
+		/// <summary>The Saved Photos album.</summary>
 		SavedPhotos = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The Photo Stream album.</summary>
 		GroupPhotoStream = 32,
-		/// <summary>All asset group types.</summary>
+		/// <summary>All group types combined.</summary>
 		All = 4294967295,
 	}
 

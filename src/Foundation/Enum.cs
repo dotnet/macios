@@ -954,7 +954,7 @@ namespace Foundation {
 		CaseInsensitive = 1 << 0,
 		/// <summary>Ignores diacritic marks.</summary>
 		DiacriticInsensitive = 1 << 1,
-		/// <summary>Indicates that the strings are already normalized for case and diacritics, which allows a faster comparison. This option cannot be combined with <see cref="CaseInsensitive" /> or <see cref="DiacriticInsensitive" />.</summary>
+		/// <summary>Indicates that the strings are already normalized for case and diacritics, which allows a faster comparison. This option overrides <see cref="CaseInsensitive" /> and <see cref="DiacriticInsensitive" />.</summary>
 		Normalized = 1 << 2,
 	}
 

@@ -1665,7 +1665,7 @@ namespace Intents {
 		Voicemail,
 		/// <summary>Indicates that the call destination is a redial of an earlier call.</summary>
 		Redial,
-		/// <summary>Returns a previous incoming call.</summary>
+		/// <summary>Indicates that the destination is the caller from a previous incoming call.</summary>
 		CallBack,
 	}
 

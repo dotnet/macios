@@ -320,14 +320,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify valid strategies for accepting <see cref="Foundation.NSHttpCookie" />s.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSHttpCookieAcceptPolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Accepts all cookies.</summary>
 		Always,
-		/// <summary>To be added.</summary>
+		/// <summary>Rejects all cookies.</summary>
 		Never,
-		/// <summary>To be added.</summary>
+		/// <summary>Accepts cookies only from the main document's domain.</summary>
 		OnlyFromMainDocumentDomain,
 	}
 

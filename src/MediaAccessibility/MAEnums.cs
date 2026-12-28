@@ -68,17 +68,17 @@ namespace MediaAccessibility {
 	/// <summary>Enumerates values that indicate whether to raise caption text, use drop shadows on them, or etc.</summary>
 	[Native]
 	public enum MACaptionAppearanceTextEdgeStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The text edge style isn't defined.</summary>
 		Undefined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The text edges have no special style.</summary>
 		None = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The text appears raised.</summary>
 		Raised = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The text appears depressed (engraved).</summary>
 		Depressed = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The text has a uniform outline.</summary>
 		Uniform = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The text has a drop shadow.</summary>
 		DropShadow = 5,
 	}
 }

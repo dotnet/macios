@@ -364,9 +364,9 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslProtocolSide {
-		/// <summary>To be added.</summary>
+		/// <summary>The context is the server side of the connection.</summary>
 		Server,
-		/// <summary>To be added.</summary>
+		/// <summary>The context is the client side of the connection.</summary>
 		Client,
 	}
 

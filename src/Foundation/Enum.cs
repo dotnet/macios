@@ -1738,20 +1738,19 @@ namespace Foundation {
 	}
 
 	/// <summary>Specifies styles for time-zone names.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSTimeZoneNameStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The standard name, such as "Central Standard Time".</summary>
 		Standard,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated standard name, such as "CST".</summary>
 		ShortStandard,
-		/// <summary>To be added.</summary>
+		/// <summary>The daylight saving time name, such as "Central Daylight Time".</summary>
 		DaylightSaving,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated daylight saving time name, such as "CDT".</summary>
 		ShortDaylightSaving,
-		/// <summary>To be added.</summary>
+		/// <summary>The generic name, such as "Central Time".</summary>
 		Generic,
-		/// <summary>To be added.</summary>
+		/// <summary>The abbreviated generic name, such as "CT".</summary>
 		ShortGeneric,
 	}
 

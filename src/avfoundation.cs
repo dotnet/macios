@@ -159,7 +159,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaTypes {
 		/// <summary>Indicates video.</summary>
 		[Field ("AVMediaTypeVideo")]
@@ -202,10 +201,12 @@ namespace AVFoundation {
 		[Field ("AVMediaTypeDepthData")]
 		DepthData = 10,
 
+		/// <summary>Indicates an auxiliary picture track, which contains video samples that aren't meant to be displayed.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaTypeAuxiliaryPicture")]
 		AuxiliaryPicture = 11,
 
+		/// <summary>Indicates haptic content.</summary>
 		[Field ("AVMediaTypeHaptic")]
 		Haptic = 12,
 	}

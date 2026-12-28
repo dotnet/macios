@@ -41,8 +41,6 @@ F:AVFoundation.AVMediaCharacteristics.IndicatesNonRectilinearProjection
 F:AVFoundation.AVMediaCharacteristics.IsOriginalContent
 F:AVFoundation.AVMediaCharacteristics.MachineGenerated
 F:AVFoundation.AVMediaCharacteristics.TactileMinimal
-F:AVFoundation.AVMediaTypes.AuxiliaryPicture
-F:AVFoundation.AVMediaTypes.Haptic
 F:AVFoundation.AVMetadataObjectType.CatBody
 F:AVFoundation.AVMetadataObjectType.CatHead
 F:AVFoundation.AVMetadataObjectType.CodabarCode

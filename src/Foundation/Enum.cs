@@ -1770,20 +1770,19 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates <see cref="Foundation.NSDateComponentsFormatter" /> output styles.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDateComponentsFormatterUnitsStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a positional format, such as "1:10". It may fall back to abbreviated units in some cases, such as "3d".</summary>
 		Positional = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units, such as "1h 10m".</summary>
 		Abbreviated,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses short unit names, such as "1 hr, 10 min".</summary>
 		Short,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses full unit names, such as "1 hour, 10 minutes".</summary>
 		Full,
-		/// <summary>To be added.</summary>
+		/// <summary>Spells out the quantities and units, such as "One hour, ten minutes".</summary>
 		SpellOut,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses brief unit names, which are shorter than <see cref="Short" />, such as "1hr 10min".</summary>
 		Brief,
 	}
 

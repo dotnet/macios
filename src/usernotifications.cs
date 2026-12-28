@@ -105,7 +105,6 @@ namespace UserNotifications {
 	}
 
 	/// <summary>Enumerates notification states.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UNNotificationSetting : long {
 		/// <summary>The notification type is not supported by the target application.</summary>

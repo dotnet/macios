@@ -1020,7 +1020,6 @@ namespace StoreKit {
 	}
 
 	/// <summary>Enumerates cloud service setup message identifiers.</summary>
-	/// <remarks>To be added.</remarks>
 	[Deprecated (PlatformName.iOS, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.MacCatalyst, 18, 0 /* Apple's replacement requires Swift */ )]
 	[Deprecated (PlatformName.TvOS, 18, 0 /* Apple's replacement requires Swift */ )]

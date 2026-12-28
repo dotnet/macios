@@ -50029,7 +50029,6 @@ T:Security.SecTrustCallback
 T:Security.SecTrustWithErrorCallback
 T:Security.SslCipherSuiteGroup
 T:Security.SslSessionConfig
-T:Security.SslSessionStrengthPolicy
 T:SecurityUI.SFCertificatePresentation
 T:SensitiveContentAnalysis.SCSensitivityAnalysis
 T:SensitiveContentAnalysis.SCSensitivityAnalyzer

@@ -408,16 +408,18 @@ namespace Security {
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
+	/// <summary>Enumerates the session strength policies for an <see cref="SslContext" />.</summary>
+	/// <remarks>Apple removed the native API that used these values, so they have no effect.</remarks>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.iOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionStrengthPolicy {
-		/// <summary>To be added.</summary>
+		/// <summary>The default session strength policy.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy required by version 1 of App Transport Security (ATS).</summary>
 		ATSv1,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy required by version 1 of App Transport Security (ATS), without requiring perfect forward secrecy (PFS).</summary>
 		ATSv1NoPFS,
 	}
 

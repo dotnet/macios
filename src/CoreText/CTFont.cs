@@ -1752,10 +1752,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureRubyKana : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureRubyKana.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls use of kana glyphs designed for small pronunciation annotations (ruby text).</summary>
 		public enum Selector {
-			/// <summary>Developers should not use this deprecated field. </summary>
+			/// <summary>Uses ordinary kana forms rather than ruby forms (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1763,7 +1762,7 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			NoRubyKana = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms designed for ruby text (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1771,9 +1770,9 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			RubyKana = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables kana glyph forms designed for ruby text.</summary>
 			RubyKanaOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ruby glyph forms for kana.</summary>
 			RubyKanaOff = 3,
 		}
 

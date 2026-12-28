@@ -3148,7 +3148,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierEnvironmentalSoundReduction")]
 		EnvironmentalSoundReduction,
 
-		/// <summary>Rate of energy expenditure during activity, measured in kilocalories per kilogram of body mass per hour.</summary>
+		/// <summary>Estimated physical effort during activity, measured in metabolic equivalents of task (METs).</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierPhysicalEffort")]
 		PhysicalEffort,

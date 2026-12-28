@@ -368,10 +368,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(IntermediateOutputPath)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInIntermediate" />
 		</FindUnderPath>
+		<!-- Like CoreClean, Clean only warns when it can't delete a file. A reset fails instead, so that the next build starts over again. -->
+		<PropertyGroup>
+			<_TreatCleanErrorsAsWarnings>true</_TreatCleanErrorsAsWarnings>
+			<_TreatCleanErrorsAsWarnings Condition="'$(_ResettingBuild)' == 'true'">false</_TreatCleanErrorsAsWarnings>
+		</PropertyGroup>
 		<Delete
 			SessionId="$(BuildSessionId)"
 			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)"
-			TreatErrorsAsWarnings="true" />
+			TreatErrorsAsWarnings="$(_TreatCleanErrorsAsWarnings)" />
 	</Target>
 
 	<Target Name="_CleanIntermediateDirectory">

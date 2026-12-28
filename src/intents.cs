@@ -2120,14 +2120,15 @@ namespace Intents {
 		Completed,
 	}
 
+	/// <summary>Specifies whether a task supports being marked complete.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INTaskType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the task supports completion is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The task does not support being marked complete.</summary>
 		NotCompletable,
-		/// <summary>To be added.</summary>
+		/// <summary>The task can be marked complete.</summary>
 		Completable,
 	}
 

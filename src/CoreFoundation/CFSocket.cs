@@ -58,14 +58,13 @@ namespace CoreFoundation {
 
 	// defined as CFIndex (long [long] = nint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreFoundation.CFSocket" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	[Native]
 	public enum CFSocketError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed.</summary>
 		Error = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation timed out.</summary>
 		Timeout = -2,
 	}
 

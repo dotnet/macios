@@ -59,343 +59,343 @@ using System.ComponentModel;
 
 namespace PdfKit {
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Keys for entries in a PDF annotation dictionary.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationKey {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyAppearanceDictionary", "+PDFKit")]
+		/// <summary>The key for the annotation's appearance dictionary.</summary>
+		[Field ("PDFAnnotationKeyAppearanceDictionary")]
 		AppearanceDictionary,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyAppearanceState", "+PDFKit")]
+		/// <summary>The key for the annotation's appearance state.</summary>
+		[Field ("PDFAnnotationKeyAppearanceState")]
 		AppearanceState,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyBorder", "+PDFKit")]
+		/// <summary>The key for the annotation's border.</summary>
+		[Field ("PDFAnnotationKeyBorder")]
 		Border,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyColor", "+PDFKit")]
+		/// <summary>The key for the annotation's color.</summary>
+		[Field ("PDFAnnotationKeyColor")]
 		Color,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyContents", "+PDFKit")]
+		/// <summary>The key for the annotation's text contents.</summary>
+		[Field ("PDFAnnotationKeyContents")]
 		Contents,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyFlags", "+PDFKit")]
+		/// <summary>The key for the annotation's flags.</summary>
+		[Field ("PDFAnnotationKeyFlags")]
 		Flags,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyDate", "+PDFKit")]
+		/// <summary>The key for the annotation's modification date.</summary>
+		[Field ("PDFAnnotationKeyDate")]
 		Date,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyName", "+PDFKit")]
+		/// <summary>The key for the annotation's name.</summary>
+		[Field ("PDFAnnotationKeyName")]
 		Name,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyPage", "+PDFKit")]
+		/// <summary>The key for the page containing the annotation.</summary>
+		[Field ("PDFAnnotationKeyPage")]
 		Page,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyRect", "+PDFKit")]
+		/// <summary>The key for the annotation's bounding rectangle.</summary>
+		[Field ("PDFAnnotationKeyRect")]
 		Rect,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeySubtype", "+PDFKit")]
+		/// <summary>The key for the annotation's subtype.</summary>
+		[Field ("PDFAnnotationKeySubtype")]
 		Subtype,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyAction", "+PDFKit")]
+		/// <summary>The key for the annotation's action.</summary>
+		[Field ("PDFAnnotationKeyAction")]
 		Action,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyAdditionalActions", "+PDFKit")]
+		/// <summary>The key for the annotation's additional actions.</summary>
+		[Field ("PDFAnnotationKeyAdditionalActions")]
 		AdditionalActions,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyBorderStyle", "+PDFKit")]
+		/// <summary>The key for the annotation's border style.</summary>
+		[Field ("PDFAnnotationKeyBorderStyle")]
 		BorderStyle,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyDefaultAppearance", "+PDFKit")]
+		/// <summary>The key for the annotation's default appearance.</summary>
+		[Field ("PDFAnnotationKeyDefaultAppearance")]
 		DefaultAppearance,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyDestination", "+PDFKit")]
+		/// <summary>The key for the annotation's destination.</summary>
+		[Field ("PDFAnnotationKeyDestination")]
 		Destination,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyHighlightingMode", "+PDFKit")]
+		/// <summary>The key for the annotation's highlighting mode.</summary>
+		[Field ("PDFAnnotationKeyHighlightingMode")]
 		HighlightingMode,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyInklist", "+PDFKit")]
+		/// <summary>The key for the paths in an ink annotation.</summary>
+		[Field ("PDFAnnotationKeyInklist")]
 		Inklist,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyInteriorColor", "+PDFKit")]
+		/// <summary>The key for the annotation's interior color.</summary>
+		[Field ("PDFAnnotationKeyInteriorColor")]
 		InteriorColor,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyLinePoints", "+PDFKit")]
+		/// <summary>The key for the endpoints of a line annotation.</summary>
+		[Field ("PDFAnnotationKeyLinePoints")]
 		LinePoints,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyLineEndingStyles", "+PDFKit")]
+		/// <summary>The key for the endpoint styles of a line annotation.</summary>
+		[Field ("PDFAnnotationKeyLineEndingStyles")]
 		LineEndingStyles,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyIconName", "+PDFKit")]
+		/// <summary>The key for the annotation's icon name.</summary>
+		[Field ("PDFAnnotationKeyIconName")]
 		IconName,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyOpen", "+PDFKit")]
+		/// <summary>The key indicating whether a pop-up annotation is open.</summary>
+		[Field ("PDFAnnotationKeyOpen")]
 		Open,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyParent", "+PDFKit")]
+		/// <summary>The key for the annotation's parent.</summary>
+		[Field ("PDFAnnotationKeyParent")]
 		Parent,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The key for the annotation's pop-up annotation.</summary>
 		[Field ("PDFAnnotationKeyPopup")]
 		Popup,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyQuadding", "+PDFKit")]
+		/// <summary>The key for the annotation's text alignment.</summary>
+		[Field ("PDFAnnotationKeyQuadding")]
 		Quadding,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyQuadPoints", "+PDFKit")]
+		/// <summary>The key for the annotation's quadrilateral points.</summary>
+		[Field ("PDFAnnotationKeyQuadPoints")]
 		QuadPoints,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyTextLabel", "+PDFKit")]
+		/// <summary>The key for the annotation's text label.</summary>
+		[Field ("PDFAnnotationKeyTextLabel")]
 		TextLabel,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetDownCaption", "+PDFKit")]
+		/// <summary>The key for a widget's caption when pressed.</summary>
+		[Field ("PDFAnnotationKeyWidgetDownCaption")]
 		WidgetDownCaption,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetBorderColor", "+PDFKit")]
+		/// <summary>The key for a widget's border color.</summary>
+		[Field ("PDFAnnotationKeyWidgetBorderColor")]
 		WidgetBorderColor,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetBackgroundColor", "+PDFKit")]
+		/// <summary>The key for a widget's background color.</summary>
+		[Field ("PDFAnnotationKeyWidgetBackgroundColor")]
 		WidgetBackgroundColor,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetCaption", "+PDFKit")]
+		/// <summary>The key for a widget's normal caption.</summary>
+		[Field ("PDFAnnotationKeyWidgetCaption")]
 		WidgetCaption,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetDefaultValue", "+PDFKit")]
+		/// <summary>The key for a widget field's default value.</summary>
+		[Field ("PDFAnnotationKeyWidgetDefaultValue")]
 		WidgetDefaultValue,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetFieldFlags", "+PDFKit")]
+		/// <summary>The key for a widget field's flags.</summary>
+		[Field ("PDFAnnotationKeyWidgetFieldFlags")]
 		WidgetFieldFlags,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetFieldType", "+PDFKit")]
+		/// <summary>The key for a widget field's type.</summary>
+		[Field ("PDFAnnotationKeyWidgetFieldType")]
 		WidgetFieldType,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetAppearanceDictionary", "+PDFKit")]
+		/// <summary>The key for a widget's appearance characteristics dictionary.</summary>
+		[Field ("PDFAnnotationKeyWidgetAppearanceDictionary")]
 		WidgetAppearanceDictionary,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetMaxLen", "+PDFKit")]
+		/// <summary>The key for the maximum length of a widget's text.</summary>
+		[Field ("PDFAnnotationKeyWidgetMaxLen")]
 		WidgetMaxLen,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetOptions", "+PDFKit")]
+		/// <summary>The key for a choice widget's options.</summary>
+		[Field ("PDFAnnotationKeyWidgetOptions")]
 		WidgetOptions,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetRotation", "+PDFKit")]
+		/// <summary>The key for a widget's rotation.</summary>
+		[Field ("PDFAnnotationKeyWidgetRotation")]
 		WidgetRotation,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetRolloverCaption", "+PDFKit")]
+		/// <summary>The key for a widget's caption when the pointer is over it.</summary>
+		[Field ("PDFAnnotationKeyWidgetRolloverCaption")]
 		WidgetRolloverCaption,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetTextLabelUI", "+PDFKit")]
+		/// <summary>The key for a widget field's alternate text label.</summary>
+		[Field ("PDFAnnotationKeyWidgetTextLabelUI")]
 		WidgetTextLabelUI,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationKeyWidgetValue", "+PDFKit")]
+		/// <summary>The key for a widget field's value.</summary>
+		[Field ("PDFAnnotationKeyWidgetValue")]
 		WidgetValue,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Types of PDF annotations supported by PDFKit.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationSubtype {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeText", "+PDFKit")]
+		/// <summary>A text annotation.</summary>
+		[Field ("PDFAnnotationSubtypeText")]
 		Text,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeLink", "+PDFKit")]
+		/// <summary>A link annotation.</summary>
+		[Field ("PDFAnnotationSubtypeLink")]
 		Link,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeFreeText", "+PDFKit")]
+		/// <summary>A free-text annotation.</summary>
+		[Field ("PDFAnnotationSubtypeFreeText")]
 		FreeText,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeLine", "+PDFKit")]
+		/// <summary>A line annotation.</summary>
+		[Field ("PDFAnnotationSubtypeLine")]
 		Line,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeSquare", "+PDFKit")]
+		/// <summary>A square annotation.</summary>
+		[Field ("PDFAnnotationSubtypeSquare")]
 		Square,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeCircle", "+PDFKit")]
+		/// <summary>A circular annotation.</summary>
+		[Field ("PDFAnnotationSubtypeCircle")]
 		Circle,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeHighlight", "+PDFKit")]
+		/// <summary>A text-highlight annotation.</summary>
+		[Field ("PDFAnnotationSubtypeHighlight")]
 		Highlight,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeUnderline", "+PDFKit")]
+		/// <summary>An underline annotation.</summary>
+		[Field ("PDFAnnotationSubtypeUnderline")]
 		Underline,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeStrikeOut", "+PDFKit")]
+		/// <summary>A strikeout annotation.</summary>
+		[Field ("PDFAnnotationSubtypeStrikeOut")]
 		StrikeOut,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeInk", "+PDFKit")]
+		/// <summary>An ink annotation.</summary>
+		[Field ("PDFAnnotationSubtypeInk")]
 		Ink,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeStamp", "+PDFKit")]
+		/// <summary>A stamp annotation.</summary>
+		[Field ("PDFAnnotationSubtypeStamp")]
 		Stamp,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypePopup", "+PDFKit")]
+		/// <summary>A pop-up annotation.</summary>
+		[Field ("PDFAnnotationSubtypePopup")]
 		Popup,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationSubtypeWidget", "+PDFKit")]
+		/// <summary>A form widget annotation.</summary>
+		[Field ("PDFAnnotationSubtypeWidget")]
 		Widget,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Types of PDF form widget annotations.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationWidgetSubtype {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationWidgetSubtypeButton", "+PDFKit")]
+		/// <summary>A button widget.</summary>
+		[Field ("PDFAnnotationWidgetSubtypeButton")]
 		Button,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationWidgetSubtypeChoice", "+PDFKit")]
+		/// <summary>A choice widget.</summary>
+		[Field ("PDFAnnotationWidgetSubtypeChoice")]
 		Choice,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationWidgetSubtypeSignature", "+PDFKit")]
+		/// <summary>A signature widget.</summary>
+		[Field ("PDFAnnotationWidgetSubtypeSignature")]
 		Signature,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationWidgetSubtypeText", "+PDFKit")]
+		/// <summary>A text widget.</summary>
+		[Field ("PDFAnnotationWidgetSubtypeText")]
 		Text,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Styles for the ends of a PDF line annotation.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationLineEndingStyle {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleNone", "+PDFKit")]
+		/// <summary>No line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleNone")]
 		None,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleSquare", "+PDFKit")]
+		/// <summary>A square line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleSquare")]
 		Square,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleCircle", "+PDFKit")]
+		/// <summary>A circular line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleCircle")]
 		Circle,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleDiamond", "+PDFKit")]
+		/// <summary>A diamond line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleDiamond")]
 		Diamond,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleOpenArrow", "+PDFKit")]
+		/// <summary>An open arrow line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleOpenArrow")]
 		OpenArrow,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationLineEndingStyleClosedArrow", "+PDFKit")]
+		/// <summary>A closed arrow line ending.</summary>
+		[Field ("PDFAnnotationLineEndingStyleClosedArrow")]
 		ClosedArrow,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Icons used to represent PDF text annotations.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationTextIconType {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeComment", "+PDFKit")]
+		/// <summary>A comment icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeComment")]
 		Comment,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeKey", "+PDFKit")]
+		/// <summary>A key icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeKey")]
 		Key,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeNote", "+PDFKit")]
+		/// <summary>A note icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeNote")]
 		Note,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeHelp", "+PDFKit")]
+		/// <summary>A help icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeHelp")]
 		Help,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeNewParagraph", "+PDFKit")]
+		/// <summary>A new-paragraph icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeNewParagraph")]
 		NewParagraph,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeParagraph", "+PDFKit")]
+		/// <summary>A paragraph icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeParagraph")]
 		Paragraph,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationTextIconTypeInsert", "+PDFKit")]
+		/// <summary>An insertion icon.</summary>
+		[Field ("PDFAnnotationTextIconTypeInsert")]
 		Insert,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Highlighting modes for PDF annotations.</summary>
 	[TV (18, 2)]
 	enum PdfAnnotationHighlightingMode {
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationHighlightingModeNone", "+PDFKit")]
+		/// <summary>No highlighting.</summary>
+		[Field ("PDFAnnotationHighlightingModeNone")]
 		None,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationHighlightingModeInvert", "+PDFKit")]
+		/// <summary>Highlighting that inverts the annotation's contents.</summary>
+		[Field ("PDFAnnotationHighlightingModeInvert")]
 		Invert,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationHighlightingModeOutline", "+PDFKit")]
+		/// <summary>Highlighting that inverts the annotation's outline.</summary>
+		[Field ("PDFAnnotationHighlightingModeOutline")]
 		Outline,
 
-		/// <summary>To be added.</summary>
-		[Field ("PDFAnnotationHighlightingModePush", "+PDFKit")]
+		/// <summary>Highlighting that displays a pressed appearance.</summary>
+		[Field ("PDFAnnotationHighlightingModePush")]
 		Push,
 	}
 
 	/// <summary>Enumerates the actions that a PDF document's permissions can allow.</summary>
 	[Native]
-	[iOS (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0)]
 	[TV (18, 2)]
 	public enum PdfAccessPermissions : ulong {
 		/// <summary>Printing at up to 150 DPI is allowed.</summary>
@@ -429,104 +429,85 @@ namespace PdfKit {
 		Line,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Keys for the appearance characteristics of a PDF widget annotation.</summary>
 	[TV (18, 2)]
 	[Static]
 	interface PdfAppearanceCharacteristicsKeys {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyBackgroundColor", "+PDFKit")]
+		/// <summary>Gets the key for a widget's background color.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyBackgroundColor")]
 		NSString BackgroundColorKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyBorderColor", "+PDFKit")]
+		/// <summary>Gets the key for a widget's border color.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyBorderColor")]
 		NSString BorderColorKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyRotation", "+PDFKit")]
+		/// <summary>Gets the key for a widget's rotation.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyRotation")]
 		NSString RotationKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyCaption", "+PDFKit")]
+		/// <summary>Gets the key for a widget's normal caption.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyCaption")]
 		NSString CaptionKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyRolloverCaption", "+PDFKit")]
+		/// <summary>Gets the key for a widget's caption when the pointer is over it.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyRolloverCaption")]
 		NSString RolloverCaptionKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFAppearanceCharacteristicsKeyDownCaption", "+PDFKit")]
+		/// <summary>Gets the key for a widget's caption when pressed.</summary>
+		[Field ("PDFAppearanceCharacteristicsKeyDownCaption")]
 		NSString DownCaptionKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Keys for the properties of a PDF annotation border.</summary>
 	[TV (18, 2)]
 	[Static]
 	interface PdfBorderKeys {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFBorderKeyLineWidth", "+PDFKit")]
+		/// <summary>Gets the key for a border's line width.</summary>
+		[Field ("PDFBorderKeyLineWidth")]
 		NSString LineWidthKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFBorderKeyStyle", "+PDFKit")]
+		/// <summary>Gets the key for a border's style.</summary>
+		[Field ("PDFBorderKeyStyle")]
 		NSString StyleKey { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("PDFBorderKeyDashPattern", "+PDFKit")]
+		/// <summary>Gets the key for a border's dash pattern.</summary>
+		[Field ("PDFBorderKeyDashPattern")]
 		NSString DashPatternKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[Internal]
 	[Static]
 	interface PdfDocumentAttributeKeys {
 
-		[Field ("PDFDocumentTitleAttribute", "+PDFKit")]
+		[Field ("PDFDocumentTitleAttribute")]
 		NSString TitleKey { get; }
 
-		[Field ("PDFDocumentAuthorAttribute", "+PDFKit")]
+		[Field ("PDFDocumentAuthorAttribute")]
 		NSString AuthorKey { get; }
 
-		[Field ("PDFDocumentSubjectAttribute", "+PDFKit")]
+		[Field ("PDFDocumentSubjectAttribute")]
 		NSString SubjectKey { get; }
 
-		[Field ("PDFDocumentCreatorAttribute", "+PDFKit")]
+		[Field ("PDFDocumentCreatorAttribute")]
 		NSString CreatorKey { get; }
 
-		[Field ("PDFDocumentProducerAttribute", "+PDFKit")]
+		[Field ("PDFDocumentProducerAttribute")]
 		NSString ProducerKey { get; }
 
-		[Field ("PDFDocumentCreationDateAttribute", "+PDFKit")]
+		[Field ("PDFDocumentCreationDateAttribute")]
 		NSString CreationDateKey { get; }
 
-		[Field ("PDFDocumentModificationDateAttribute", "+PDFKit")]
+		[Field ("PDFDocumentModificationDateAttribute")]
 		NSString ModificationDateKey { get; }
 
-		[Field ("PDFDocumentKeywordsAttribute", "+PDFKit")]
+		[Field ("PDFDocumentKeywordsAttribute")]
 		NSString KeywordsKey { get; }
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0)]
 	[TV (18, 2)]
 	[StrongDictionary ("PdfPageImageInitializationOptionKeys")]
 	interface PdfPageImageInitializationOption {
@@ -536,7 +517,7 @@ namespace PdfKit {
 		double CompressionQuality { get; set; }
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0)]
 	[TV (18, 2)]
 	[Static]
 	interface PdfPageImageInitializationOptionKeys {
@@ -553,7 +534,6 @@ namespace PdfKit {
 		NSString CompressionQualityKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[StrongDictionary ("PdfDocumentAttributeKeys")]
 	interface PdfDocumentAttributes {
@@ -592,40 +572,38 @@ namespace PdfKit {
 		string [] Keywords { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[Internal]
 	[Static]
 	interface PdfDocumentWriteOptionKeys {
 
-		[Field ("PDFDocumentOwnerPasswordOption", "+PDFKit")]
+		[Field ("PDFDocumentOwnerPasswordOption")]
 		NSString OwnerPasswordKey { get; }
 
-		[Field ("PDFDocumentUserPasswordOption", "+PDFKit")]
+		[Field ("PDFDocumentUserPasswordOption")]
 		NSString UserPasswordKey { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
-		[Field ("PDFDocumentAccessPermissionsOption", "+PDFKit")]
+		[iOS (15, 0)]
+		[Field ("PDFDocumentAccessPermissionsOption")]
 		NSString AccessPermissionsKey { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
-		[Field ("PDFDocumentBurnInAnnotationsOption", "+PDFKit")]
+		[iOS (16, 0)]
+		[Field ("PDFDocumentBurnInAnnotationsOption")]
 		NSString BurnInAnnotationsKey { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
-		[Field ("PDFDocumentSaveTextFromOCROption", "+PDFKit")]
+		[iOS (16, 0)]
+		[Field ("PDFDocumentSaveTextFromOCROption")]
 		NSString SaveTextFromOcrKey { get; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
-		[Field ("PDFDocumentSaveImagesAsJPEGOption", "+PDFKit")]
+		[iOS (16, 4)]
+		[Field ("PDFDocumentSaveImagesAsJPEGOption")]
 		NSString SaveImagesAsJpegKey { get; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
-		[Field ("PDFDocumentOptimizeImagesForScreenOption", "+PDFKit")]
+		[iOS (16, 4)]
+		[Field ("PDFDocumentOptimizeImagesForScreenOption")]
 		NSString OptimizeImagesForScreenKey { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[StrongDictionary ("PdfDocumentWriteOptionKeys")]
 	interface PdfDocumentWriteOptions {
@@ -639,23 +617,22 @@ namespace PdfKit {
 		///         <remarks>To be added.</remarks>
 		string UserPassword { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		string AccessPermissions { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		bool BurnInAnnotations { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		bool SaveTextFromOcr { get; set; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		bool SaveImagesAsJpeg { get; set; }
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		bool OptimizeImagesForScreen { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFAppearanceCharacteristics")]
 	interface PdfAppearanceCharacteristics : NSCopying {
@@ -725,7 +702,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>Base class for actions that can be performed on a PDF.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFAction")]
 	[Abstract]
@@ -742,7 +718,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>An action that contains data for going to a location within a PDF.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (PdfAction), Name = "PDFActionGoTo")]
 	interface PdfActionGoTo {
@@ -762,7 +737,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>An named PDF action.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (PdfAction), Name = "PDFActionNamed")]
 	interface PdfActionNamed {
@@ -782,7 +756,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>An action that contains data for going to a location in another document.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (PdfAction), Name = "PDFActionRemoteGoTo")]
 	interface PdfActionRemoteGoTo {
@@ -816,7 +789,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>An action that resets a form in a PDF.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (PdfAction), Name = "PDFActionResetForm")]
@@ -846,7 +818,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A PDF action for visiting a URL.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (PdfAction), Name = "PDFActionURL")]
 	interface PdfActionUrl {
@@ -866,7 +837,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>Notes, highlights, or other additions to a PDF file.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFAnnotation")]
 	interface PdfAnnotation : NSCoding, NSCopying {
@@ -879,7 +849,6 @@ namespace PdfKit {
 		///         </param>
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("initWithBounds:forType:withProperties:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (CGRect bounds, NSString annotationType, [NullAllowed] NSDictionary properties);
@@ -889,7 +858,6 @@ namespace PdfKit {
 		/// <param name="properties">To be added.</param>
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("this (bounds, annotationType.GetConstant ()!, properties)")]
 		NativeHandle Constructor (CGRect bounds, PdfAnnotationKey annotationType, [NullAllowed] NSDictionary properties);
 
@@ -1035,14 +1003,12 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("action", ArgumentSemantic.Strong), NullAllowed]
 		PdfAction Action { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("highlighted")]
 		bool Highlighted { [Bind ("isHighlighted")] get; set; }
 
@@ -1050,17 +1016,14 @@ namespace PdfKit {
 		///         <param name="context">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("drawWithBox:inContext:")]
 		void Draw (PdfDisplayBox box, CGContext context);
 
 		[Internal]
-		[MacCatalyst (13, 1)]
 		[Export ("setValue:forAnnotationKey:")]
 		bool _SetValue (IntPtr value, NSString key);
 
 		[Internal]
-		[MacCatalyst (13, 1)]
 		[Export ("valueForAnnotationKey:")]
 		[return: NullAllowed]
 		IntPtr _GetValue (NSString key);
@@ -1071,7 +1034,6 @@ namespace PdfKit {
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
 		[Protected]
-		[MacCatalyst (13, 1)]
 		[Export ("setBoolean:forAnnotationKey:")]
 		bool SetValue (bool boolean, NSString key);
 
@@ -1080,7 +1042,6 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("SetValue (boolean, key.GetConstant ()!)")]
 		bool SetValue (bool boolean, PdfAnnotationKey key);
 
@@ -1090,7 +1051,6 @@ namespace PdfKit {
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
 		[Protected]
-		[MacCatalyst (13, 1)]
 		[Export ("setRect:forAnnotationKey:")]
 		bool SetValue (CGRect rect, NSString key);
 
@@ -1099,14 +1059,12 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("SetValue (rect, key.GetConstant ()!)")]
 		bool SetValue (CGRect rect, PdfAnnotationKey key);
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("annotationKeyValues", ArgumentSemantic.Copy)]
 		NSDictionary AnnotationKeyValues { get; }
 
@@ -1114,14 +1072,12 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
 		[Protected]
-		[MacCatalyst (13, 1)]
 		[Export ("removeValueForAnnotationKey:")]
 		void RemoveValue (NSString key);
 
 		/// <param name="key">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("RemoveValue (key.GetConstant ()!)")]
 		void RemoveValue (PdfAnnotationKey key);
 
@@ -1133,7 +1089,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("font", ArgumentSemantic.Copy)]
 		NSFont Font { get; set; }
 
@@ -1143,7 +1098,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("fontColor", ArgumentSemantic.Copy)]
 		NSColor FontColor { get; set; }
 
@@ -1153,42 +1107,36 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("interiorColor", ArgumentSemantic.Copy)]
 		NSColor InteriorColor { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("alignment", ArgumentSemantic.Assign)]
 		NSTextAlignment Alignment { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("startPoint", ArgumentSemantic.Assign)]
 		CGPoint StartPoint { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("endPoint", ArgumentSemantic.Assign)]
 		CGPoint EndPoint { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("startLineStyle", ArgumentSemantic.Assign)]
 		PdfLineStyle StartLineStyle { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("endLineStyle", ArgumentSemantic.Assign)]
 		PdfLineStyle EndLineStyle { get; set; }
 
@@ -1196,7 +1144,6 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("lineStyleFromName:")]
 		PdfLineStyle GetLineStyle (string fromName);
@@ -1205,7 +1152,6 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("nameForLineStyle:")]
 		string GetName (PdfLineStyle style);
@@ -1213,61 +1159,52 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("iconType", ArgumentSemantic.Assign)]
 		PdfTextAnnotationIconType IconType { get; set; }
 
 		[Internal]
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("quadrilateralPoints", ArgumentSemantic.Copy)]
 		IntPtr _QuadrilateralPoints { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("markupType", ArgumentSemantic.Assign)]
 		PdfMarkupType MarkupType { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("widgetFieldType")]
 		string WidgetFieldType { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("widgetControlType", ArgumentSemantic.Assign)]
 		PdfWidgetControlType WidgetControlType { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("multiline")]
 		bool Multiline { [Bind ("isMultiline")] get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("isPasswordField")]
 		bool IsPasswordField { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("comb")]
 		bool Comb { [Bind ("hasComb")] get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("maximumLength")]
 		nint MaximumLength { get; set; }
 
@@ -1277,7 +1214,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("widgetStringValue")]
 		string WidgetStringValue { get; set; }
 
@@ -1287,35 +1223,30 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("widgetDefaultStringValue")]
 		string WidgetDefaultStringValue { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsToggleToOff")]
 		bool AllowsToggleToOff { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("radiosInUnison")]
 		bool RadiosInUnison { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("readOnly")]
 		bool ReadOnly { [Bind ("isReadOnly")] get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("listChoice")]
 		bool ListChoice { [Bind ("isListChoice")] get; set; }
 
@@ -1325,7 +1256,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("choices", ArgumentSemantic.Copy)]
 		string [] Choices { get; set; }
 
@@ -1335,28 +1265,24 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("values", ArgumentSemantic.Copy)]
 		string [] Values { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("buttonWidgetState", ArgumentSemantic.Assign)]
 		PdfWidgetCellState ButtonWidgetState { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("buttonWidgetStateString")]
 		string ButtonWidgetStateString { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("open")]
 		bool Open { [Bind ("isOpen")] get; set; }
 
@@ -1366,21 +1292,18 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("paths")]
 		NSBezierPath [] Paths { get; }
 
 		/// <param name="path">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("addBezierPath:")]
 		void AddBezierPath (NSBezierPath path);
 
 		/// <param name="path">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("removeBezierPath:")]
 		void RemoveBezierPath (NSBezierPath path);
 
@@ -1390,7 +1313,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("destination", ArgumentSemantic.Strong)]
 		PdfDestination Destination { get; set; }
 
@@ -1400,7 +1322,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("URL", ArgumentSemantic.Copy)]
 		NSUrl Url { get; set; }
 
@@ -1410,7 +1331,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("fieldName")]
 		string FieldName { get; set; }
 
@@ -1420,7 +1340,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("caption")]
 		string Caption { get; set; }
 
@@ -1430,7 +1349,6 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("backgroundColor", ArgumentSemantic.Copy)]
 		NSColor BackgroundColor { get; set; }
 
@@ -1440,11 +1358,10 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("stampName")]
 		string StampName { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("activatableTextField")]
 		bool ActivatableTextField { [Bind ("isActivatableTextField")] get; }
 	}
@@ -1824,7 +1741,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A border that may be drawn within the rectangle of an annotation.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFBorder")]
 	interface PdfBorder : NSCoding, NSCopying {
@@ -1852,7 +1768,6 @@ namespace PdfKit {
 		/// <summary>Gets or sets a weak reference to the border properties dictionary.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("borderKeyValues", ArgumentSemantic.Copy)]
 		NSDictionary WeakBorderKeyValues { get; }
 
@@ -1864,7 +1779,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A destination for a go-to PDF action.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFDestination")]
 	interface PdfDestination : NSCopying {
@@ -1872,7 +1786,6 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kPDFDestinationUnspecifiedValue")]
 		nfloat UnspecifiedValue { get; }
 
@@ -1914,57 +1827,76 @@ namespace PdfKit {
 
 	//Add attributes for delegates/events
 	/// <summary>Class for working with PDF documents.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject), Name = "PDFDocument", Delegates = new string [] { "WeakDelegate" }, Events = new Type [] { typeof (PdfDocumentDelegate) })]
 	interface PdfDocument : NSCopying {
 
-		[Field ("PDFDocumentDidUnlockNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a document is unlocked.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidUnlockNotification")]
 		[Notification]
 		NSString DidUnlockNotification { get; }
 
-		[Field ("PDFDocumentDidBeginFindNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a document search begins.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidBeginFindNotification")]
 		[Notification]
 		NSString DidBeginFindNotification { get; }
 
-		[Field ("PDFDocumentDidEndFindNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a document search ends.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidEndFindNotification")]
 		[Notification]
 		NSString DidEndFindNotification { get; }
 
-		[Field ("PDFDocumentDidBeginPageFindNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a search of a page begins.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidBeginPageFindNotification")]
 		[Notification]
 		NSString DidBeginPageFindNotification { get; }
 
-		[Field ("PDFDocumentDidEndPageFindNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a search of a page ends.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidEndPageFindNotification")]
 		[Notification]
 		NSString DidEndPageFindNotification { get; }
 
-		[Field ("PDFDocumentDidFindMatchNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a search finds a match.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidFindMatchNotification")]
 		[Notification]
 		NSString DidFindMatchNotification { get; }
 
-		[Field ("PDFDocumentDidBeginWriteNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when writing a document begins.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidBeginWriteNotification")]
 		[Notification]
 		NSString DidBeginWriteNotification { get; }
 
-		[Field ("PDFDocumentDidEndWriteNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when writing a document ends.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidEndWriteNotification")]
 		[Notification]
 		NSString DidEndWriteNotification { get; }
 
-		[Field ("PDFDocumentDidBeginPageWriteNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when writing a page begins.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidBeginPageWriteNotification")]
 		[Notification]
 		NSString DidBeginPageWriteNotification { get; }
 
-		[Field ("PDFDocumentDidEndPageWriteNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when writing a page ends.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFDocumentDidEndPageWriteNotification")]
 		[Notification]
 		NSString DidEndPageWriteNotification { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("PDFDocumentFoundSelectionKey")]
 		NSString FoundSelectionKey { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("PDFDocumentPageIndexKey")]
 		NSString PageIndexKey { get; }
 
@@ -2011,7 +1943,7 @@ namespace PdfKit {
 		[NullAllowed]
 		NSDictionary DocumentAttributes { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("accessPermissions")]
 		PdfAccessPermissions AccessPermissions { get; }
 
@@ -2073,35 +2005,30 @@ namespace PdfKit {
 		/// <summary>Gets a Boolean value that tells whether the document allows changes.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsDocumentChanges")]
 		bool AllowsDocumentChanges { get; }
 
 		/// <summary>Gets a Boolean value that tells whether the document allows document assembly.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsDocumentAssembly")]
 		bool AllowsDocumentAssembly { get; }
 
 		/// <summary>Gets a Boolean value that tells whether the document allows content accessibility.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsContentAccessibility")]
 		bool AllowsContentAccessibility { get; }
 
 		/// <summary>Gets a Boolean value that tells whether the document allows comments.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsCommenting")]
 		bool AllowsCommenting { get; }
 
 		/// <summary>Gets a Boolean value that tells whether the document allows form field entry.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("allowsFormFieldEntry")]
 		bool AllowsFormFieldEntry { get; }
 
@@ -2173,7 +2100,6 @@ namespace PdfKit {
 		///         <summary>Writes the document to the specified path with the specified options.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("Write (path, options.GetDictionary ()!)")]
 		bool Write (string path, PdfDocumentWriteOptions options);
 
@@ -2197,7 +2123,6 @@ namespace PdfKit {
 		///         <summary>Writes the document to the specified URL with the specified options.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("Write (url, options.GetDictionary ()!)")]
 		bool Write (NSUrl url, PdfDocumentWriteOptions options);
 
@@ -2370,7 +2295,6 @@ namespace PdfKit {
 	interface IPdfDocumentDelegate { }
 
 	/// <summary>Delegate object for the <see cref="PdfKit.PdfDocument" /> class, presenting methods relating to search process and results.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFDocumentDelegate")]
 #if IOS
@@ -2423,7 +2347,6 @@ namespace PdfKit {
 			<value>To be added.</value>
 			<remarks>Developers assign a function, delegate or anonymous method to this property to return a value to the object.   If developers assign a value to this property, it this will reset the value for the WeakDelegate property to an internal handler that maps delegates to events.</remarks>
 			""")]
-		[MacCatalyst (13, 1)]
 		[DelegateName ("ClassForAnnotationTypeDelegate"), DefaultValue (null)]
 		[Export ("classForAnnotationType:")]
 		Class GetClassForAnnotationType (string annotationType);
@@ -2473,7 +2396,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A node in a logical outline of a PDF document.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject), Name = "PDFOutline")]
@@ -2562,13 +2484,11 @@ namespace PdfKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("action"), NullAllowed]
 		PdfAction Action { get; set; }
 	}
 
 	/// <summary>Class for working with and rendering PDF pages.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject), Name = "PDFPage")]
@@ -2588,12 +2508,12 @@ namespace PdfKit {
 		NativeHandle Constructor (NSImage image);
 
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		[DesignatedInitializer]
 		[Export ("initWithImage:options:")]
 		NativeHandle Constructor (NSImage image, NSDictionary options);
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		[Wrap ("this (image, options.GetDictionary ()!)")]
 		NativeHandle Constructor (NSImage image, PdfPageImageInitializationOption options);
 
@@ -2683,7 +2603,6 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("transformForBox:")]
 		CGAffineTransform GetTransform (PdfDisplayBox box);
 
@@ -2701,7 +2620,6 @@ namespace PdfKit {
 		///         <param name="context">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("drawWithBox:toContext:")]
 		void Draw (PdfDisplayBox box, CGContext context);
 
@@ -2709,14 +2627,12 @@ namespace PdfKit {
 		///         <param name="box">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("transformContext:forBox:")]
 		void TransformContext (CGContext context, PdfDisplayBox box);
 
 		/// <summary>Get a thumbnail for this page of the specified <paramref name="size" />.</summary>
 		/// <param name="size">The size of the returned thumbnail.</param>
 		/// <param name="box">The box type where the thumbnail will be rendered.</param>
-		[MacCatalyst (13, 1)]
 		[Export ("thumbnailOfSize:forBox:")]
 		NSImage GetThumbnail (CGSize size, PdfDisplayBox box);
 
@@ -2816,7 +2732,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A text selection in a PDF document.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFSelection")]
 	[DisableDefaultCtor] // An uncaught exception was raised: init: not a valid initializer for PDFSelection
@@ -2916,7 +2831,6 @@ namespace PdfKit {
 
 		/// <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("extendSelectionForLineBoundaries")]
 		void ExtendSelectionForLineBoundaries ();
 
@@ -2937,7 +2851,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A list of thumbnail images for each page of a document.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSView), Name = "PDFThumbnailView")]
 	interface PdfThumbnailView : NSCoding {
@@ -2951,7 +2864,9 @@ namespace PdfKit {
 		[Export ("initWithFrame:")]
 		NativeHandle Constructor (CGRect frame);
 
-		[Field ("PDFThumbnailViewDocumentEditedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the document is edited.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFThumbnailViewDocumentEditedNotification")]
 		[Notification]
 		NSString DocumentEditedNotification { get; }
 
@@ -2975,7 +2890,6 @@ namespace PdfKit {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("layoutMode")]
 		PdfThumbnailLayoutMode LayoutMode { get; set; }
 
@@ -2983,7 +2897,6 @@ namespace PdfKit {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("contentInset")]
 		NSEdgeInsets ContentInset { get; set; }
 
@@ -3042,7 +2955,6 @@ namespace PdfKit {
 	}
 
 	/// <summary>A viewer for PDF files.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSView), Name = "PDFView", Delegates = new string [] { "WeakDelegate" }, Events = new Type [] { typeof (PdfViewDelegate) })]
 #if TVOS
@@ -3196,7 +3108,6 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("displayDirection")]
 		PdfDisplayDirection DisplayDirection { get; set; }
 
@@ -3209,7 +3120,6 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("pageBreakMargins")]
 		NSEdgeInsets PageBreakMargins { get; set; }
 
@@ -3228,7 +3138,6 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("displaysRTL")]
 		bool DisplaysRtl { get; set; }
 
@@ -3277,7 +3186,6 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("pageShadowsEnabled")]
 		bool PageShadowsEnabled { get; [Bind ("enablePageShadows:")] set; }
 
@@ -3289,7 +3197,6 @@ namespace PdfKit {
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("usePageViewController:withViewOptions:")]
 		void UsePageViewController (bool enable, [NullAllowed] NSDictionary viewOptions);
 
@@ -3297,7 +3204,6 @@ namespace PdfKit {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("isUsingPageViewController")]
 		bool IsUsingPageViewController { get; }
 
@@ -3330,14 +3236,12 @@ namespace PdfKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("minScaleFactor")]
 		nfloat MinScaleFactor { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("maxScaleFactor")]
 		nfloat MaxScaleFactor { get; set; }
 
@@ -3374,7 +3278,6 @@ namespace PdfKit {
 		/// <summary>Gets the scale factor that would fit the current PDF page(s) in the view.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("scaleFactorForSizeToFit")]
 		nfloat ScaleFactorForSizeToFit { get; }
 
@@ -3389,7 +3292,6 @@ namespace PdfKit {
 		///         <summary>Returns the area of interest for the specified point.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("areaOfInterestForPoint:")]
 		PdfAreaOfInterest GetAreaOfInterest (CGPoint point);
 
@@ -3473,7 +3375,6 @@ namespace PdfKit {
 		///         <param name="context">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("drawPage:toContext:")]
 		void DrawPage (PdfPage page, CGContext context);
 
@@ -3481,7 +3382,6 @@ namespace PdfKit {
 		///         <param name="context">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("drawPagePost:toContext:")]
 		void DrawPagePost (PdfPage page, CGContext context);
 
@@ -3619,51 +3519,75 @@ namespace PdfKit {
 		[Export ("enableDataDetectors")]
 		bool EnableDataDetectors { get; set; }
 
-		[Field ("PDFViewChangedHistoryNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the page history changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewChangedHistoryNotification")]
 		[Notification]
 		NSString ChangedHistoryNotification { get; }
 
-		[Field ("PDFViewDocumentChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the view's document changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewDocumentChangedNotification")]
 		[Notification]
 		NSString DocumentChangedNotification { get; }
 
-		[Field ("PDFViewPageChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the current page changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewPageChangedNotification")]
 		[Notification]
 		NSString PageChangedNotification { get; }
 
-		[Field ("PDFViewScaleChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the view's scale changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewScaleChangedNotification")]
 		[Notification]
 		NSString ScaleChangedNotification { get; }
 
-		[Field ("PDFViewAnnotationHitNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when a user clicks or taps an annotation.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewAnnotationHitNotification")]
 		[Notification (typeof (PdfViewAnnotationHitEventArgs))]
 		NSString AnnotationHitNotification { get; }
 
-		[Field ("PDFViewCopyPermissionNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when copying is denied by document permissions.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewCopyPermissionNotification")]
 		[Notification]
 		NSString CopyPermissionNotification { get; }
 
-		[Field ("PDFViewPrintPermissionNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when printing is denied by document permissions.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewPrintPermissionNotification")]
 		[Notification]
 		NSString PrintPermissionNotification { get; }
 
-		[Field ("PDFViewAnnotationWillHitNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted before a user clicks or taps an annotation.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewAnnotationWillHitNotification")]
 		[Notification]
 		NSString AnnotationWillHitNotification { get; }
 
-		[Field ("PDFViewSelectionChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the current selection changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewSelectionChangedNotification")]
 		[Notification]
 		NSString SelectionChangedNotification { get; }
 
-		[Field ("PDFViewDisplayModeChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the display mode changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewDisplayModeChangedNotification")]
 		[Notification]
 		NSString DisplayModeChangedNotification { get; }
 
-		[Field ("PDFViewDisplayBoxChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the display box changes.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewDisplayBoxChangedNotification")]
 		[Notification]
 		NSString DisplayBoxChangedNotification { get; }
 
-		[Field ("PDFViewVisiblePagesChangedNotification", "+PDFKit")]
+		/// <summary>Gets the notification name posted when the visible pages change.</summary>
+		/// <remarks>Use the notification name with <see cref="Foundation.NSNotificationCenter" /> or the strongly typed observer methods in the nested <c>Notifications</c> class.</remarks>
+		[Field ("PDFViewVisiblePagesChangedNotification")]
 		[Notification]
 		NSString VisiblePagesChangedNotification { get; }
 
@@ -3676,19 +3600,19 @@ namespace PdfKit {
 		[Export ("acceptsDraggedFiles")]
 		bool AcceptsDraggedFiles { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		[NullAllowed, Export ("pageOverlayViewProvider", ArgumentSemantic.Weak)]
 		IPdfPageOverlayViewProvider PageOverlayViewProvider { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		[Export ("inMarkupMode")]
 		bool InMarkupMode { [Bind ("isInMarkupMode")] get; set; }
 
-		[iOS (16, 0), NoMac, MacCatalyst (16, 0), NoTV]
+		[iOS (16, 0), NoMac, NoTV]
 		[Export ("findInteraction")]
 		UIFindInteraction FindInteraction { get; }
 
-		[iOS (16, 0), NoMac, MacCatalyst (16, 0)]
+		[iOS (16, 0), NoMac]
 		[Export ("findInteractionEnabled")]
 		bool FindInteractionEnabled { [Bind ("isFindInteractionEnabled")] get; set; }
 	}
@@ -3706,7 +3630,6 @@ namespace PdfKit {
 	//Verify delegate methods.  There are default actions (not just return null ) that should occur
 	//if the delegate does not implement the method.
 	/// <summary>Delegate object for <see cref="PdfKit.PdfView" /> objects, allowing the developer to respond to navigation, printing, and linking events.</summary>
-	[MacCatalyst (13, 1)]
 	[TV (18, 2)]
 	[BaseType (typeof (NSObject), Name = "PDFViewDelegate")]
 #if IOS || TV
@@ -3802,16 +3725,15 @@ namespace PdfKit {
 		void OpenPdf (PdfView sender, PdfActionRemoteGoTo action);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("PDFViewParentViewController")]
 		UIViewController ParentViewController { get; }
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0)]
 	[TV (18, 2)]
 	interface IPdfPageOverlayViewProvider { }
 
-	[iOS (16, 0), MacCatalyst (16, 0)]
+	[iOS (16, 0)]
 	[TV (18, 2)]
 	[Protocol (Name = "PDFPageOverlayViewProvider")]
 	interface PdfPageOverlayViewProvider {

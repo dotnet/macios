@@ -514,12 +514,18 @@
 		<value>Selektor „{0}" w przypadku „{1}” zawiera nieprawidłowe znaki.</value>
 	</data>
   <data name="BI1130" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' specifies an invalid element type '{1}'. Use a native object type, a protocol type, or the name of a generic type parameter.</value>
+		<value>Atrybut [NSFastEnumeration] w '{0}' określa nieprawidłowy typ elementu '{1}'. Użyj natywnego typu obiektu, typu protokołu lub nazwy parametru typu ogólnego.</value>
 	</data>
   <data name="BI1131" xml:space="preserve">
-		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
+		<value>Atrybutu [NSFastEnumeration] w '{0}' nie można użyć w powiązaniu statycznym ani w kategorii.</value>
+	</data>
+  <data name="BI1133" xml:space="preserve">
+		<value>Członek „{0}.{1}” ma parametr typu ReadOnlySpan&lt;char&gt; i nie można go eksportować do środowiska Objective-C. W przypadku przeciążeń typu span przeznaczonych wyłącznie dla kodu zarządzanego użyj elementu [Bind] zamiast [Export].</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>Atrybuty dostępności elementu „{0}” są sprzeczne: został on zarówno wprowadzony, jak i oznaczony jako niedostępny w elemencie „{1}”. Usuń jeden ze sprzecznych atrybutów.</value>
 	</data>
   <data name="BI1136" xml:space="preserve">
-		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
+		<value>Powiązanie dopuszczające wartość null „{0}” używa typu [BindAs] niedopuszczającego wartości null „{1}”. Użyj w [BindAs] typu dopuszczającego wartość null, aby zachować wartości null.</value>
 	</data>
 </root>

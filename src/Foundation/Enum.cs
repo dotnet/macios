@@ -196,8 +196,7 @@ namespace Foundation {
 		Error = 7,
 	}
 
-	/// <summary>The format to use during serialization using NSKeyedArchiver.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the format of a serialized property list.</summary>
 	[Native]
 	public enum NSPropertyListFormat : ulong {
 		/// <summary>Store in the old OpenStep format.</summary>

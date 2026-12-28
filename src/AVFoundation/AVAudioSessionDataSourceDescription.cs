@@ -10,32 +10,30 @@
 
 namespace AVFoundation {
 	/// <summary>Enumerates physical locations of data sources on AV devices.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVAudioDataSourceLocation {
-		/// <summary>To be added.</summary>
+		/// <summary>The location is unavailable or unrecognized.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source is on the upper part of the device.</summary>
 		Upper,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source is on the lower part of the device.</summary>
 		Lower,
 	}
 
 	/// <summary>Enumerates physical orientations of data sources on AV devices.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVAudioDataSourceOrientation {
-		/// <summary>To be added.</summary>
+		/// <summary>The orientation is unavailable or unrecognized.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the top of the device.</summary>
 		Top,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the bottom of the device.</summary>
 		Bottom,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the front of the device.</summary>
 		Front,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the back of the device.</summary>
 		Back,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the left side of the device.</summary>
 		Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The data source faces the right side of the device.</summary>
 		Right,
 	}
 

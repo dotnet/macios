@@ -16,80 +16,79 @@
 # Added in UIAccessibility, this is later inlined in UIView, else we will
 # add all of the properties to all objects which is not correct.
 
+!missing-selector! UIResponder::accessibilityPerformMagicTap not bound
 !missing-selector! NSObject::accessibilityDragSourceDescriptors not bound
 !missing-selector! NSObject::accessibilityDropPointDescriptors not bound
 !missing-selector! NSObject::setAccessibilityDragSourceDescriptors: not bound
 !missing-selector! NSObject::setAccessibilityDropPointDescriptors: not bound
-!missing-selector! NSObject::accessibilityActivateBlock not bound
-!missing-selector! NSObject::accessibilityActivationPointBlock not bound
-!missing-selector! NSObject::accessibilityAttributedHintBlock not bound
-!missing-selector! NSObject::accessibilityAttributedLabelBlock not bound
-!missing-selector! NSObject::accessibilityAttributedUserInputLabelsBlock not bound
-!missing-selector! NSObject::accessibilityAttributedValueBlock not bound
-!missing-selector! NSObject::accessibilityContainerTypeBlock not bound
-!missing-selector! NSObject::accessibilityCustomActionsBlock not bound
+!missing-selector! UIView::accessibilityActivateBlock not bound
+!missing-selector! UIView::accessibilityActivationPointBlock not bound
+!missing-selector! UIView::accessibilityAttributedHintBlock not bound
+!missing-selector! UIView::accessibilityAttributedLabelBlock not bound
+!missing-selector! UIView::accessibilityAttributedUserInputLabelsBlock not bound
+!missing-selector! UIView::accessibilityAttributedValueBlock not bound
+!missing-selector! UIView::accessibilityContainerTypeBlock not bound
+!missing-selector! UIView::accessibilityCustomActionsBlock not bound
 !missing-selector! NSObject::accessibilityCustomRotorsBlock not bound
-!missing-selector! NSObject::accessibilityDecrementBlock not bound
-!missing-selector! NSObject::accessibilityDirectTouchOptions not bound
-!missing-selector! NSObject::accessibilityElementsBlock not bound
-!missing-selector! NSObject::accessibilityElementsHiddenBlock not bound
-!missing-selector! NSObject::accessibilityFrameBlock not bound
-!missing-selector! NSObject::accessibilityHeaderElementsBlock not bound
-!missing-selector! NSObject::accessibilityHintBlock not bound
-!missing-selector! NSObject::accessibilityIdentifierBlock not bound
-!missing-selector! NSObject::accessibilityIncrementBlock not bound
-!missing-selector! NSObject::accessibilityLabelBlock not bound
-!missing-selector! NSObject::accessibilityLanguageBlock not bound
-!missing-selector! NSObject::accessibilityMagicTapBlock not bound
-!missing-selector! NSObject::accessibilityNavigationStyleBlock not bound
-!missing-selector! NSObject::accessibilityPathBlock not bound
-!missing-selector! NSObject::accessibilityPerformEscapeBlock not bound
-!missing-selector! NSObject::accessibilityRespondsToUserInteractionBlock not bound
-!missing-selector! NSObject::accessibilityShouldGroupAccessibilityChildrenBlock not bound
-!missing-selector! NSObject::accessibilityTextualContextBlock not bound
-!missing-selector! NSObject::accessibilityTraitsBlock not bound
-!missing-selector! NSObject::accessibilityUserInputLabelsBlock not bound
-!missing-selector! NSObject::accessibilityValueBlock not bound
-!missing-selector! NSObject::accessibilityViewIsModalBlock not bound
-!missing-selector! NSObject::accessibilityZoomInAtPoint: not bound
-!missing-selector! NSObject::accessibilityZoomOutAtPoint: not bound
+!missing-selector! UIView::accessibilityDecrementBlock not bound
+!missing-selector! UIView::accessibilityElementsBlock not bound
+!missing-selector! UIView::accessibilityElementsHiddenBlock not bound
+!missing-selector! UIView::accessibilityFrameBlock not bound
+!missing-selector! UIView::accessibilityHeaderElementsBlock not bound
+!missing-selector! UIView::accessibilityHintBlock not bound
+!missing-selector! UIView::accessibilityIdentifierBlock not bound
+!missing-selector! UIView::accessibilityIncrementBlock not bound
+!missing-selector! UIView::accessibilityLabelBlock not bound
+!missing-selector! UIView::accessibilityLanguageBlock not bound
+!missing-selector! UIView::accessibilityMagicTapBlock not bound
+!missing-selector! UIView::accessibilityNavigationStyleBlock not bound
+!missing-selector! UIView::accessibilityPathBlock not bound
+!missing-selector! UIView::accessibilityPerformEscapeBlock not bound
+!missing-selector! UIView::accessibilityRespondsToUserInteractionBlock not bound
+!missing-selector! UIView::accessibilityShouldGroupAccessibilityChildrenBlock not bound
+!missing-selector! UIView::accessibilityTextualContextBlock not bound
+!missing-selector! UIView::accessibilityTraitsBlock not bound
+!missing-selector! UIView::accessibilityUserInputLabelsBlock not bound
+!missing-selector! UIView::accessibilityValueBlock not bound
+!missing-selector! UIView::accessibilityViewIsModalBlock not bound
+!missing-selector! UIResponder::accessibilityZoomInAtPoint: not bound
+!missing-selector! UIResponder::accessibilityZoomOutAtPoint: not bound
 !missing-selector! NSObject::automationElements not bound
-!missing-selector! NSObject::automationElementsBlock not bound
-!missing-selector! NSObject::isAccessibilityElementBlock not bound
-!missing-selector! NSObject::setAccessibilityActivateBlock: not bound
-!missing-selector! NSObject::setAccessibilityActivationPointBlock: not bound
-!missing-selector! NSObject::setAccessibilityAttributedHintBlock: not bound
-!missing-selector! NSObject::setAccessibilityAttributedLabelBlock: not bound
-!missing-selector! NSObject::setAccessibilityAttributedUserInputLabelsBlock: not bound
-!missing-selector! NSObject::setAccessibilityAttributedValueBlock: not bound
-!missing-selector! NSObject::setAccessibilityContainerTypeBlock: not bound
-!missing-selector! NSObject::setAccessibilityCustomActionsBlock: not bound
+!missing-selector! UIView::automationElementsBlock not bound
+!missing-selector! UIView::isAccessibilityElementBlock not bound
+!missing-selector! UIView::setAccessibilityActivateBlock: not bound
+!missing-selector! UIView::setAccessibilityActivationPointBlock: not bound
+!missing-selector! UIView::setAccessibilityAttributedHintBlock: not bound
+!missing-selector! UIView::setAccessibilityAttributedLabelBlock: not bound
+!missing-selector! UIView::setAccessibilityAttributedUserInputLabelsBlock: not bound
+!missing-selector! UIView::setAccessibilityAttributedValueBlock: not bound
+!missing-selector! UIView::setAccessibilityContainerTypeBlock: not bound
+!missing-selector! UIView::setAccessibilityCustomActionsBlock: not bound
 !missing-selector! NSObject::setAccessibilityCustomRotorsBlock: not bound
-!missing-selector! NSObject::setAccessibilityDecrementBlock: not bound
-!missing-selector! NSObject::setAccessibilityDirectTouchOptions: not bound
-!missing-selector! NSObject::setAccessibilityElementsBlock: not bound
-!missing-selector! NSObject::setAccessibilityElementsHiddenBlock: not bound
-!missing-selector! NSObject::setAccessibilityFrameBlock: not bound
-!missing-selector! NSObject::setAccessibilityHeaderElementsBlock: not bound
-!missing-selector! NSObject::setAccessibilityHintBlock: not bound
-!missing-selector! NSObject::setAccessibilityIdentifierBlock: not bound
-!missing-selector! NSObject::setAccessibilityIncrementBlock: not bound
-!missing-selector! NSObject::setAccessibilityLabelBlock: not bound
-!missing-selector! NSObject::setAccessibilityLanguageBlock: not bound
-!missing-selector! NSObject::setAccessibilityMagicTapBlock: not bound
-!missing-selector! NSObject::setAccessibilityNavigationStyleBlock: not bound
-!missing-selector! NSObject::setAccessibilityPathBlock: not bound
-!missing-selector! NSObject::setAccessibilityPerformEscapeBlock: not bound
-!missing-selector! NSObject::setAccessibilityRespondsToUserInteractionBlock: not bound
-!missing-selector! NSObject::setAccessibilityShouldGroupAccessibilityChildrenBlock: not bound
-!missing-selector! NSObject::setAccessibilityTextualContextBlock: not bound
-!missing-selector! NSObject::setAccessibilityTraitsBlock: not bound
-!missing-selector! NSObject::setAccessibilityUserInputLabelsBlock: not bound
-!missing-selector! NSObject::setAccessibilityValueBlock: not bound
-!missing-selector! NSObject::setAccessibilityViewIsModalBlock: not bound
+!missing-selector! UIView::setAccessibilityDecrementBlock: not bound
+!missing-selector! UIView::setAccessibilityElementsBlock: not bound
+!missing-selector! UIView::setAccessibilityElementsHiddenBlock: not bound
+!missing-selector! UIView::setAccessibilityFrameBlock: not bound
+!missing-selector! UIView::setAccessibilityHeaderElementsBlock: not bound
+!missing-selector! UIView::setAccessibilityHintBlock: not bound
+!missing-selector! UIView::setAccessibilityIdentifierBlock: not bound
+!missing-selector! UIView::setAccessibilityIncrementBlock: not bound
+!missing-selector! UIView::setAccessibilityLabelBlock: not bound
+!missing-selector! UIView::setAccessibilityLanguageBlock: not bound
+!missing-selector! UIView::setAccessibilityMagicTapBlock: not bound
+!missing-selector! UIView::setAccessibilityNavigationStyleBlock: not bound
+!missing-selector! UIView::setAccessibilityPathBlock: not bound
+!missing-selector! UIView::setAccessibilityPerformEscapeBlock: not bound
+!missing-selector! UIView::setAccessibilityRespondsToUserInteractionBlock: not bound
+!missing-selector! UIView::setAccessibilityShouldGroupAccessibilityChildrenBlock: not bound
+!missing-selector! UIView::setAccessibilityTextualContextBlock: not bound
+!missing-selector! UIView::setAccessibilityTraitsBlock: not bound
+!missing-selector! UIView::setAccessibilityUserInputLabelsBlock: not bound
+!missing-selector! UIView::setAccessibilityValueBlock: not bound
+!missing-selector! UIView::setAccessibilityViewIsModalBlock: not bound
 !missing-selector! NSObject::setAutomationElements: not bound
-!missing-selector! NSObject::setAutomationElementsBlock: not bound
-!missing-selector! NSObject::setIsAccessibilityElementBlock: not bound
+!missing-selector! UIView::setAutomationElementsBlock: not bound
+!missing-selector! UIView::setIsAccessibilityElementBlock: not bound
 
 ## https://github.com/dotnet/macios/issues/3213 should be fixed before conformance to 'UIStateRestoring' is restored.
 !missing-protocol-conformance! UIViewController should conform to UIStateRestoring (defined in 'UIStateRestoration' category)
@@ -329,10 +328,6 @@
 !missing-null-allowed! 'UIKit.UIViewController[] UIKit.UINavigationController::PopToViewController(UIKit.UIViewController,System.Boolean)' is missing an [NullAllowed] on return type
 !missing-null-allowed! 'UIKit.UIViewController[] UIKit.UIPageViewController::get_ViewControllers()' is missing an [NullAllowed] on return type
 !missing-null-allowed! 'UIKit.UIWindow UIKit.UITouch::get_Window()' is missing an [NullAllowed] on return type
-
-## These are inlined by protocol adoption so you can't really add such decoration
-!missing-requires-super! UIControl::contextMenuInteraction:willDisplayMenuForConfiguration:animator: is missing an [RequiresSuper] attribute
-!missing-requires-super! UIControl::contextMenuInteraction:willEndForConfiguration:animator: is missing an [RequiresSuper] attribute
 
 ## Grouped nint constants
 !unknown-native-enum! UIFocusGroupPriority bound

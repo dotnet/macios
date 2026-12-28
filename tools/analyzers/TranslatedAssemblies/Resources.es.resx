@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>No use el constructor de UIButton respaldado por una fábrica al crear subclases</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) no puede inicializar una subclase de UIButton porque encapsula un objeto devuelto por una fábrica nativa. Use un constructor base compatible al crear subclases.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) llama al buttonWithType nativo: fábrica en UIButton, en lugar de inicializar una instancia nativa de la subclase administrada. Al crear una subclase, use el constructor predeterminado u otro inicializador compatible. La construcción directa con UIButton(type) nuevo es válida.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Declarar un constructor NativeHandle en las subclases de NSCell</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>La subclase de NSCell "{0}" no tiene un constructor que reciba un único argumento de tipo ObjCRuntime.NativeHandle. Agregue este constructor para que las celdas nativas copiadas se puedan envolver en instancias administradas.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>La copia nativa de NSCell puede crear una instancia sin llamar a un constructor administrado. Cada subclase administrada concreta necesita su propio constructor NativeHandle, ya que los constructores no se heredan.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implementar la copia administrada en las subclases de NSCell</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>La subclase de NSCell "{0}" no implementa Copy(NSZone). Invalide este método para copiar el estado administrado cuando se copie la celda nativa.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>La copia nativa de NSCell no copia los campos administrados. Implemente o herede una implementación administrada de copyWithZone: que copie el estado administrado necesario.</value>
+  </data>
+</root>

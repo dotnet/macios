@@ -119,106 +119,106 @@ namespace Darwin {
 		VM = -11,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Filter-specific flags for kernel queue events. Some values have different meanings depending on the event filter.</summary>
 	[Flags]
 	public enum FilterFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use <c>poll</c> readiness rules for the read filter. Set this in the event's general flags, not its filter flags.</summary>
 		ReadPoll = EventFlags.Flag0,
-		/// <summary>To be added.</summary>
+		/// <summary>Request read notifications for out-of-band data, or indicate that such data is present on return. This bit belongs in the event's general flags.</summary>
 		ReadOutOfBand = EventFlags.Flag1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the event data field to specify how many bytes must be available before the read filter reports readiness.</summary>
 		ReadLowWaterMark = 0x00000001,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use the event data field to specify the minimum available space for a write notification.</summary>
 		WriteLowWaterMark = ReadLowWaterMark,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Trigger the registered user event so that the queue reports it.</summary>
 		NoteTrigger = 0x01000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Leave the stored user-event flag bits unchanged.</summary>
 		NoteFFNop = 0x00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep only the stored user-event flag bits that are also set in the supplied value.</summary>
 		NoteFFAnd = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Set the supplied user-event flag bits without clearing existing ones.</summary>
 		NoteFFOr = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Replace the stored user-event flag bits with the supplied bits.</summary>
 		NoteFFCopy = 0xc0000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the bits that select how to update the stored user-event flags.</summary>
 		NoteFFCtrlMask = 0xc0000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the user-event flag bits stored by the filter.</summary>
 		NoteFFlagsMask = 0x00ffffff,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory was removed.</summary>
 		VNodeDelete = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents of the file or directory changed.</summary>
 		VNodeWrite = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory increased in size.</summary>
 		VNodeExtend = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory attributes changed.</summary>
 		VNodeAttrib = 0x00000008,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory link count changed.</summary>
 		VNodeLink = 0x00000010,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory was renamed.</summary>
 		VNodeRename = 0x00000020,
-		/// <summary>To be added.</summary>
+		/// <summary>Access through the file descriptor was revoked.</summary>
 		VNodeRevoke = 0x00000040,
-		/// <summary>To be added.</summary>
+		/// <summary>Request no specific vnode event when testing read-filter activation.</summary>
 		VNodeNone = 0x00000080,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process exited.</summary>
 		ProcExit = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process created a child process by forking.</summary>
 		ProcFork = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process replaced its program image with an <c>exec</c> call.</summary>
 		ProcExec = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy notification that the exited process was reaped.</summary>
 		ProcReap = 0x10000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A signal was delivered to the monitored process.</summary>
 		ProcSignal = 0x08000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Include the exit status when the caller is permitted to obtain it.</summary>
 		ProcExitStatus = 0x04000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy notification that the monitored process reached a resource limit.</summary>
 		ProcResourceEnd = 0x02000000,
 
 		// iOS only
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became active.</summary>
 		ProcAppActive = 0x00800000,
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="ProcAppActive" />.</summary>
 		[Obsolete ("Use 'ProcAppActive' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		ProcAppactive = ProcAppActive,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app entered the background.</summary>
 		ProcAppBackground = 0x00400000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became active without a user interface.</summary>
 		ProcAppNonUI = 0x00200000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became inactive.</summary>
 		ProcAppInactive = 0x00100000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for all legacy iOS app-state notifications.</summary>
 		ProcAppAllStates = 0x00f00000,
 
 		// Masks
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for signal or exit-status data in a process notification.</summary>
 		ProcPDataMask = 0x000fffff,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the control bits in a process notification.</summary>
 		ProcControlMask = 0xfff00000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Ask the virtual memory filter for a notification when the system is under memory pressure.</summary>
 		VMPressure = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the process will exit under memory pressure, possibly after cleaning up.</summary>
 		VMPressureTerminate = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the process will exit immediately under memory pressure.</summary>
 		VMPressureSuddenTerminate = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The virtual memory filter reported an error.</summary>
 		VMError = 0x10000000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in seconds instead of milliseconds.</summary>
 		TimerSeconds = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in microseconds instead of milliseconds.</summary>
 		TimerMicroSeconds = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in nanoseconds instead of milliseconds.</summary>
 		TimerNanoSeconds = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>Treat the timer's data value as an absolute deadline rather than an interval, and fire once.</summary>
 		TimerAbsolute = 0x00000008,
 	}
 

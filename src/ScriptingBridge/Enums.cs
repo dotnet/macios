@@ -58,7 +58,7 @@ namespace ScriptingBridge {
 	/// <summary>Options that control how an app is launched, used by <see cref="SBApplication.LaunchFlags" />.</summary>
 	[Flags]
 	public enum LSLaunchFlags : uint {
-		/// <summary>Launch in the default way, as if only <see cref="LaunchNoParams" />, <see cref="LaunchAsync" /> and <see cref="LaunchStartClassic" /> were set.</summary>
+		/// <summary>Launch in the default way: open the items asynchronously.</summary>
 		LaunchDefaults = 0x00000001,
 		/// <summary>Print the items instead of opening them.</summary>
 		LaunchAndPrint = 0x00000002,
@@ -72,19 +72,19 @@ namespace ScriptingBridge {
 		LaunchReserved5 = 0x00000020,
 		/// <summary>Show launch and open failures to the user.</summary>
 		LaunchAndDisplayErrors = 0x00000040,
-		/// <summary>Fail the launch if the app is background-only. This option is obsolete.</summary>
+		/// <summary>This option is deprecated and does nothing.</summary>
 		LaunchInhibitBGOnly = 0x00000080,
 		/// <summary>Don't add the app or documents to the recent items menus.</summary>
 		LaunchDontAddToRecents = 0x00000100,
 		/// <summary>Don't bring the launched app to the foreground.</summary>
 		LaunchDontSwitch = 0x00000200,
-		/// <summary>Use the app's information property list to determine the launch parameters. This option is obsolete.</summary>
+		/// <summary>This option is deprecated and does nothing.</summary>
 		LaunchNoParams = 0x00000800,
 		/// <summary>Launch asynchronously: return as soon as the app starts launching.</summary>
 		LaunchAsync = 0x00010000,
-		/// <summary>Start the Classic environment if the app requires it. This option is obsolete.</summary>
+		/// <summary>This option is deprecated and does nothing, because the Classic environment is no longer supported.</summary>
 		LaunchStartClassic = 0x00020000,
-		/// <summary>Force the app to launch in the Classic environment. This option is obsolete.</summary>
+		/// <summary>This option is deprecated and always makes the launch fail, because the Classic environment is no longer supported.</summary>
 		LaunchInClassic = 0x00040000,
 		/// <summary>Launch a new instance of the app, even if it's already running.</summary>
 		LaunchNewInstance = 0x00080000,
@@ -92,7 +92,7 @@ namespace ScriptingBridge {
 		LaunchAndHide = 0x00100000,
 		/// <summary>Hide all other apps when the app finishes launching.</summary>
 		LaunchAndHideOthers = 0x00200000,
-		/// <summary>Mark the items being opened as untrusted. This option is obsolete.</summary>
+		/// <summary>This option is deprecated and does nothing.</summary>
 		LaunchHasUntrustedContents = 0x00400000,
 	}
 

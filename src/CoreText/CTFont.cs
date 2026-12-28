@@ -832,12 +832,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureVerticalSubstitutionConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureVerticalSubstitutionConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph substitutions for vertically laid out text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of glyph forms designed for vertical text.</summary>
 			SubstituteVerticalFormsOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of glyph forms designed for vertical text.</summary>
 			SubstituteVerticalFormsOff = 1,
 		}
 

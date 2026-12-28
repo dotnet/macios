@@ -33,9 +33,9 @@ namespace ScriptingBridge {
 		QueueReply = 0x00000002,
 		/// <summary>The sender wants a reply and waits for it.</summary>
 		WaitReply = 0x00000003,
-		/// <summary>Don't reconnect if the session is closed. This option is obsolete.</summary>
+		/// <summary>Don't reconnect if the session is closed.</summary>
 		DontReconnect = 0x00000080,
-		/// <summary>The sender wants a receipt when the event is received. This option is obsolete.</summary>
+		/// <summary>The sender wants a receipt when the event is received.</summary>
 		WantReceipt = 0x00000200,
 		/// <summary>The receiving app must not interact with the user.</summary>
 		NeverInteract = 0x00000010,

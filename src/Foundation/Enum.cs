@@ -281,13 +281,12 @@ namespace Foundation {
 	}
 
 	/// <summary>NSNetService options.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSNetServiceOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Does not automatically rename the service if its name conflicts with another service on the network; publishing fails instead.</summary>
 		NoAutoRename = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Creates a TCP listener on the published port and accepts incoming connections for the service.</summary>
 		ListenForConnections = 1 << 1,
 	}
 

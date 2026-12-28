@@ -872,14 +872,13 @@ namespace Foundation {
 		SetSet,
 	}
 
-	/// <summary>An enumeration of valid options for use when enumerating over Blocks.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies options for block-based enumeration of collections.</summary>
 	[Flags]
 	[Native]
 	public enum NSEnumerationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Enumerates the elements concurrently. The order of invocation is not defined.</summary>
 		SortConcurrent = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Enumerates the elements in reverse order.</summary>
 		Reverse = 2,
 	}
 

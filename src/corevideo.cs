@@ -504,7 +504,7 @@ namespace CoreVideo {
 	}
 
 	/// <summary>Enumerates the transfer functions that can be specified for an image buffer.</summary>
-	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferTransferFunction)" /> and <see cref="CoreVideo.CVImageBuffer.GetTransferFunctionOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferTransferFunction)" /> and <see cref="CoreVideo.CVImageBuffer.GetTransferFunctionOption(System.Int32)" /> to convert between these values and their standard integer code points. Some values don't have their own code point, so converting a value to a code point and back doesn't always return the original value.</remarks>
 	enum CVImageBufferTransferFunction {
 
 		/// <summary>The transfer function is unknown. This corresponds to code point 2.</summary>

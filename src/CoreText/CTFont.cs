@@ -900,16 +900,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureNumberSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureNumberSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how much horizontal space digit glyphs occupy.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Gives each digit the same width so columns of numbers can line up.</summary>
 			MonospacedNumbers = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Lets digit widths vary with their glyph shapes.</summary>
 			ProportionalNumbers = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses narrow digit forms designed for third-width spacing.</summary>
 			ThirdWidthNumbers = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses narrow digit forms designed for quarter-width spacing.</summary>
 			QuarterWidthNumbers = 3,
 		}
 

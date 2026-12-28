@@ -487,8 +487,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Flags controling the search in NSData's Find method.</summary>
-	/// <remarks>
-	///     </remarks>
 	[Flags]
 	[Native]
 	public enum NSDataSearchOptions : ulong {

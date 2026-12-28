@@ -199,7 +199,7 @@ namespace CloudKit {
 		Query = 1,
 		/// <summary>The subscription tracks data lifecycle events for records in a particular record zone.</summary>
 		RecordZone = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription tracks changes to all records in a database.</summary>
 		Database = 3,
 	}
 

@@ -105,16 +105,24 @@ namespace apitest {
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (null, events, null), "a1");
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (events, null, null), "a2");
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (null, null, null), "a3");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, empty, null), "a4");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (empty, events, null), "a5");
+					var emptyEventList = Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, empty, null), "a4");
+					Assert.That (emptyEventList.ParamName, Is.EqualTo ("eventList"), "a4 ParamName");
+					Assert.That (emptyEventList.Message, Does.StartWith ("eventList must contain at least one element"), "a4 Message");
+					var emptyChangeList = Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (empty, events, null), "a5");
+					Assert.That (emptyChangeList.ParamName, Is.EqualTo ("changeList"), "a5 ParamName");
+					Assert.That (emptyChangeList.Message, Does.StartWith ("changeList must contain at least one element"), "a5 Message");
 
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (null, 1, events, 1, null), "b1");
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (events, 1, null, 1, null), "b2");
 					Assert.Throws<ArgumentNullException> (() => kqueue.KEvent (null, 1, null, 1, null), "b3");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 1, empty, 1, null), "b4");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (empty, 1, events, 1, null), "b5");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 1, events, 2, null), "b6");
-					Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 2, events, 1, null), "b7");
+					emptyEventList = Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 1, empty, 1, null), "b4");
+					Assert.That (emptyEventList.ParamName, Is.EqualTo ("eventList"), "b4 ParamName");
+					Assert.That (emptyEventList.Message, Does.StartWith ("eventList must contain at least one element"), "b4 Message");
+					emptyChangeList = Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (empty, 1, events, 1, null), "b5");
+					Assert.That (emptyChangeList.ParamName, Is.EqualTo ("changeList"), "b5 ParamName");
+					Assert.That (emptyChangeList.Message, Does.StartWith ("changeList must contain at least one element"), "b5 Message");
+					Assert.That (Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 1, events, 2, null)).ParamName, Is.EqualTo ("nEvents"), "b6");
+					Assert.That (Assert.Throws<ArgumentOutOfRangeException> (() => kqueue.KEvent (events, 2, events, 1, null)).ParamName, Is.EqualTo ("nChanges"), "b7");
 				}
 			}
 		}

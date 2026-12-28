@@ -1,10 +1,10 @@
 {
   "author": "Microsoft",
-  "name": "tvOS Test Project",
-  "description": "A project for creating a .NET tvOS test project using MSTest",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/bundleId/description": "Overrides the ApplicationId in the project file",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
+  "name": "Proyecto de prueba de tvOS",
+  "description": "Un proyecto para crear un proyecto de pruebas de .NET para tvOS utilizando MSTest",
+  "symbols/Framework/description": "Marco de destino del proyecto.",
+  "symbols/bundleId/description": "Invalida ApplicationId en el archivo de proyecto",
+  "symbols/minOSVersion/description": "Invalida SupportedOSPlatformVersion en el archivo de proyecto",
   "symbols/Framework/choices/net12.0-tvos/description": "Target net12.0-tvos",
-  "symbols/Framework/choices/net11.0-tvos/description": "Target net11.0-tvos"
+  "symbols/Framework/choices/net11.0-tvos/description": "Destino net11.0-tvos"
 }

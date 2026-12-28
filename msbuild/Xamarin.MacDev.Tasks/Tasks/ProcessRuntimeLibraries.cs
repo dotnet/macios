@@ -42,19 +42,19 @@ public class ProcessRuntimeLibraries : XamarinTask, ICancelableTask {
 	{
 		if (!string.Equals (DotNetRuntime, "coreclr", StringComparison.OrdinalIgnoreCase) &&
 			!string.Equals (DotNetRuntime, "nativeaot", StringComparison.OrdinalIgnoreCase)) {
-			Log.LogError (MSBStrings.E7165 /* Invalid DotNetRuntime value: '{0}' */, DotNetRuntime);
+			Log.LogError (7165, null, MSBStrings.E7165 /* Invalid DotNetRuntime value: '{0}' */, DotNetRuntime);
 			return false;
 		}
 
 		if (!string.Equals (RuntimeLibLinkMode, "static", StringComparison.OrdinalIgnoreCase) &&
 			!string.Equals (RuntimeLibLinkMode, "dylib", StringComparison.OrdinalIgnoreCase)) {
-			Log.LogError (MSBStrings.E7170 /* Invalid RuntimeLibLinkMode value: '{0}' */, RuntimeLibLinkMode);
+			Log.LogError (7170, null, MSBStrings.E7170 /* Invalid RuntimeLibLinkMode value: '{0}' */, RuntimeLibLinkMode);
 			return false;
 		}
 
 		if (string.Equals (DotNetRuntime, "nativeaot", StringComparison.OrdinalIgnoreCase) &&
 			string.Equals (RuntimeLibLinkMode, "dylib", StringComparison.OrdinalIgnoreCase)) {
-			Log.LogError (MSBStrings.E7166 /* Unexpected RuntimeLibLinkMode value for 'NativeAOT': '{0}' */, RuntimeLibLinkMode);
+			Log.LogError (7166, null, MSBStrings.E7166 /* Unexpected RuntimeLibLinkMode value for 'NativeAOT': '{0}' */, RuntimeLibLinkMode);
 			return false;
 		}
 

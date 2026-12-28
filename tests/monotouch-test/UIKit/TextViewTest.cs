@@ -69,6 +69,31 @@ namespace MonoTouchFixtures.UIKit {
 			}
 		}
 
+		class SelectionTextView : UITextView {
+			public override UITextSelectionRect [] GetSelectionRects (UITextRange? range)
+			{
+				return base.GetSelectionRects (range);
+			}
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void GetSelectionRects_Null (bool subclass)
+		{
+			using (UITextView tv = subclass ? new SelectionTextView () : new UITextView ()) {
+				tv.Frame = new CGRect (0, 0, 300, 200);
+				tv.Text = "Hello world, some text to select.";
+				tv.SelectedRange = new NSRange (0, 5);
+				// Older Mac Catalyst versions throw in UIKit after receiving the null range.
+				if (OperatingSystem.IsMacCatalyst () && !OperatingSystem.IsMacCatalystVersionAtLeast (26, 0)) {
+					var exception = Assert.Throws<ObjCException> (() => tv.GetSelectionRects (null));
+					Assert.That (exception?.Name, Is.EqualTo ("NSInternalInconsistencyException"));
+				} else {
+					Assert.That (tv.GetSelectionRects (null), Is.Not.Null, "SelectionRects");
+				}
+			}
+		}
+
 		[Test]
 		// if this fails ping lobrien (or doc team) since it means Apple changed the defaults we documented
 		public void LayoutManager ()

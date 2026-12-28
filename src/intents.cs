@@ -360,11 +360,11 @@ namespace Intents {
 		NoHandlerProvidedForIntent = 2003,
 		/// <summary>The extension's intent does not match the intent names provided in info.plist.</summary>
 		InvalidIntentName = 2004,
-		/// <summary>To be added.</summary>
+		/// <summary>No app is available to handle the intent.</summary>
 		NoAppAvailable = 2005,
 		/// <summary>Too much time has elapsed for the underlying request.</summary>
 		RequestTimedOut = 3001,
-		/// <summary>To be added.</summary>
+		/// <summary>Information needed to process the intent is missing.</summary>
 		MissingInformation = 3002,
 		/// <summary>The user vocabulary file is not at the specified location.</summary>
 		InvalidUserVocabularyFileLocation = 4000,
@@ -372,41 +372,43 @@ namespace Intents {
 		ExtensionLaunchingTimeout = 5000,
 		/// <summary>An error occurred while trying to start communication with an extension.</summary>
 		ExtensionBringUpFailed = 5001,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred while handling an intent image.</summary>
 		ImageGeneric = 6000,
-		/// <summary>To be added.</summary>
+		/// <summary>No service is available to handle the intent image.</summary>
 		ImageNoServiceAvailable = 6001,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be saved.</summary>
 		ImageStorageFailed = 6002,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be loaded.</summary>
 		ImageLoadingFailed = 6003,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be retrieved.</summary>
 		ImageRetrievalFailed = 6004,
-		/// <summary>To be added.</summary>
+		/// <summary>The image proxy repeatedly referred image requests back to a proxy already in the chain.</summary>
 		ImageProxyLoop = 6005,
-		/// <summary>To be added.</summary>
+		/// <summary>The proxy for the intent image is invalid.</summary>
 		ImageProxyInvalid = 6006,
-		/// <summary>To be added.</summary>
+		/// <summary>The image proxy did not respond before the timeout.</summary>
 		ImageProxyTimeout = 6007,
-		/// <summary>To be added.</summary>
+		/// <summary>The service that handles intent images failed.</summary>
 		ImageServiceFailure = 6008,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be resized.</summary>
 		ImageScalingFailed = 6009,
-		/// <summary>To be added.</summary>
+		/// <summary>The app was denied permission to perform the operation.</summary>
 		PermissionDenied = 6010,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be created.</summary>
 		VoiceShortcutCreationFailed = 7000,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be retrieved.</summary>
 		VoiceShortcutGetFailed = 7001,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be deleted.</summary>
 		VoiceShortcutDeleteFailed = 7002,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified encoding error occurred.</summary>
 		EncodingGeneric = 8000,
-		/// <summary>To be added.</summary>
+		/// <summary>The data could not be encoded.</summary>
 		EncodingFailed = 8001,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified decoding error occurred.</summary>
 		DecodingGeneric = 9000,
+		/// <summary>The system could not create an App Intent representation of the intent.</summary>
 		UnableToCreateAppIntentRepresentation = 10000,
+		/// <summary>No corresponding App Intent is available.</summary>
 		NoAppIntent = 10001,
 	}
 

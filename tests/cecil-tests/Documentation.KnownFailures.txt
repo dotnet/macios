@@ -291,8 +291,6 @@ F:Intents.INCallDestinationType.CallBack
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing
-F:Intents.INIntentErrorCode.NoAppIntent
-F:Intents.INIntentErrorCode.UnableToCreateAppIntentRepresentation
 F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None

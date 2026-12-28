@@ -2008,16 +2008,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAlternateKana : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureAlternateKana.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls alternate kana glyphs separately for horizontal and vertical layout.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate Hiragana and Katakana glyphs in horizontal text.</summary>
 			AlternateHorizKanaOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate Hiragana and Katakana glyphs in horizontal text.</summary>
 			AlternateHorizKanaOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate Hiragana and Katakana glyphs in vertical text.</summary>
 			AlternateVertKanaOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate Hiragana and Katakana glyphs in vertical text.</summary>
 			AlternateVertKanaOff = 3,
 		}
 

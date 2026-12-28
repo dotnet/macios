@@ -76,7 +76,7 @@ namespace CoreML {
 		/// <summary>The array stores double-precision (64-bit) floating-point values.</summary>
 		Double = 0x10000 | 64,
 		// added in xcode12 but it's the same a `Double` and can be used in earlier versions
-		/// <summary>The array stores double-precision (64-bit) floating-point values. This is the same as <see cref="Double" />.</summary>
+		/// <summary>The array stores double-precision (64-bit) floating-point values. This is the same as <see cref="CoreML.MLMultiArrayDataType.Double" />.</summary>
 		Float64 = 0x10000 | 64,
 		/// <summary>The array stores single-precision (32-bit) floating point values.</summary>
 		Float32 = 0x10000 | 32,
@@ -84,7 +84,7 @@ namespace CoreML {
 		[iOS (16, 0), TV (16, 0)]
 		Float16 = 0x10000 | 16,
 		// added in xcode12 but it's the same a `Float32` and can be used in earlier versions
-		/// <summary>The array stores single-precision (32-bit) floating-point values. This is the same as <see cref="Float32" />.</summary>
+		/// <summary>The array stores single-precision (32-bit) floating-point values. This is the same as <see cref="CoreML.MLMultiArrayDataType.Float32" />.</summary>
 		Float = 0x10000 | 32,
 		/// <summary>The array stores 32-bit integer values.</summary>
 		Int32 = 0x20000 | 32,

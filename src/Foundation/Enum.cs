@@ -100,7 +100,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Determines how credentials are persisted.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlCredentialPersistence : ulong {
 		/// <summary>Not persisted.</summary>
@@ -109,7 +108,7 @@ namespace Foundation {
 		ForSession,
 		/// <summary>Permanently.</summary>
 		Permanent,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores the credential permanently and synchronizes it to the user's other devices through iCloud.</summary>
 		Synchronizable,
 	}
 

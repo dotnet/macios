@@ -331,7 +331,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates errors associated with Intents / SiriKit.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	[ErrorDomain ("INIntentErrorDomain")]
@@ -376,7 +375,7 @@ namespace Intents {
 		ImageLoadingFailed = 6003,
 		/// <summary>The intent image could not be retrieved.</summary>
 		ImageRetrievalFailed = 6004,
-		/// <summary>The image proxy repeatedly referred image requests back to a proxy already in the chain.</summary>
+		/// <summary>An image proxy loop occurred while handling the intent image.</summary>
 		ImageProxyLoop = 6005,
 		/// <summary>The proxy for the intent image is invalid.</summary>
 		ImageProxyInvalid = 6006,

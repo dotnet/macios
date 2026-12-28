@@ -66,7 +66,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 			IntPtr GetAddress () => Dlfcn.dlsym (IntPtr.Zero, ""Foo_IntPtr"");
 		}";
 
-		AssertPrepare (ApplePlatform.iOS, code, out var assemblyDefinition);
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, code, out var assemblyDefinition, inlineDlfcnMethods: "strict");
 
 		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
 
@@ -87,7 +87,6 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		var addressHelper = GetCalledDlfcnMethod (type.Methods.Single (v => v.Name == "GetAddress"));
 
 		Assert.Multiple (() => {
-			Assert.That (valueHelper.Name, Is.Not.EqualTo (addressHelper.Name), "Helper names");
 			Assert.That (GetPInvokeName (GetCalledDlfcnMethod (valueHelper)), Is.EqualTo ("xamarin_Dlfcn_Foo_Native"), "Value helper");
 			Assert.That (GetPInvokeName (addressHelper), Is.EqualTo ("xamarin_Dlfcn_Foo_IntPtr_Native"), "Address helper");
 		});

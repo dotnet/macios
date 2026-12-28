@@ -95,6 +95,7 @@ namespace ClassKit {
 		InvalidUpdate,
 		/// <summary>More than one error occurred, so the topmost error has an underlying error or errors.</summary>
 		PartialFailure,
+		/// <summary>The operation failed because the user's Managed Apple Account credentials are invalid.</summary>
 		InvalidAccountCredentials,
 	}
 

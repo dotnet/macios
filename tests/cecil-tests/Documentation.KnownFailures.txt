@@ -74,7 +74,6 @@ F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
 F:ClassKit.CLSContextTopic.None
-F:ClassKit.CLSErrorCode.InvalidAccountCredentials
 F:CoreAnimation.CAFrameRateRange.Maximum
 F:CoreAnimation.CAFrameRateRange.Minimum
 F:CoreAnimation.CAFrameRateRange.Preferred

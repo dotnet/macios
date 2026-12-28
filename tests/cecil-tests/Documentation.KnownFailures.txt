@@ -50886,7 +50886,6 @@ T:Vision.VNRecognizedPointsObservation
 T:Vision.VNRecognizedText
 T:Vision.VNRecognizedTextObservation
 T:Vision.VNRecognizeTextRequest
-T:Vision.VNRectangleObservationRequestRevision
 T:Vision.VNRequestProgressHandler
 T:Vision.VNSaliencyImageObservation
 T:Vision.VNStatefulRequest

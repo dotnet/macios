@@ -287,8 +287,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:IdentityLookup.ILMessageFilterAction.Promotion
-F:IdentityLookup.ILMessageFilterAction.Transaction
 F:Intents.INCallDestinationType.CallBack
 F:Intents.INCallRecordType.InProgress
 F:Intents.INCallRecordType.OnHold

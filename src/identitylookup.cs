@@ -21,8 +21,10 @@ namespace IdentityLookup {
 		Allow = 1,
 		/// <summary>Indicates that the message will be filtered.</summary>
 		Junk = 2,
+		/// <summary>Filters the message into the promotions category instead of showing it normally.</summary>
 		[iOS (14, 0)]
 		Promotion = 3,
+		/// <summary>Filters the message into the transactions category instead of showing it normally.</summary>
 		[iOS (14, 0)]
 		Transaction = 4,
 	}

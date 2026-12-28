@@ -12,8 +12,6 @@ F:AudioToolbox.MidiData.data
 F:AudioToolbox.MidiData.len
 F:AudioToolbox.MidiData.start
 F:AudioUnit.AudioComponentValidationParameter.LoadOutOfProcess
-F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextInvalid
-F:AuthenticationServices.ASWebAuthenticationSessionErrorCode.PresentationContextNotProvided
 F:AVFoundation.AVCaptionDimension.Value
 F:AVFoundation.AVCaptionPoint.X
 F:AVFoundation.AVCaptionPoint.Y

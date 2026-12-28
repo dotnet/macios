@@ -79,14 +79,15 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates errors associated with a <see cref="AuthenticationServices.ASWebAuthenticationSession" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (16, 0)]
 	[Native]
 	[ErrorDomain ("ASWebAuthenticationSessionErrorDomain")]
 	public enum ASWebAuthenticationSessionErrorCode : long {
 		/// <summary>The login was cancelled.</summary>
 		CanceledLogin = 1,
+		/// <summary>The session didn't have a presentation context provider when <see cref="AuthenticationServices.ASWebAuthenticationSession.Start" /> was called.</summary>
 		PresentationContextNotProvided = 2,
+		/// <summary>The presentation context can't show the authentication UI. On iOS, make sure the window is in a foreground scene.</summary>
 		PresentationContextInvalid = 3,
 	}
 

@@ -893,17 +893,19 @@ namespace Security {
 		SecureEnclave,
 	}
 
+	/// <summary>Enumerates the cryptographic operations that can be performed with a <see cref="SecKey" />.</summary>
+	/// <remarks>Use with <see cref="SecKey.IsAlgorithmSupported (SecKeyOperationType, SecKeyAlgorithm)" /> to check whether a key supports an algorithm for a specific operation.</remarks>
 	[Native]
 	public enum SecKeyOperationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Creating a digital signature.</summary>
 		Sign = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Verifying a digital signature.</summary>
 		Verify = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Encrypting data.</summary>
 		Encrypt = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Decrypting data.</summary>
 		Decrypt = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Performing a key exchange.</summary>
 		KeyExchange = 4,
 	}
 

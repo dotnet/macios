@@ -50028,7 +50028,6 @@ T:ScriptingBridge.SBObject
 T:SearchKit.SKTextAnalysis
 T:SearchKit.SKTextAnalysisKeys
 T:Security.SecKeyKeyExchangeParameter
-T:Security.SecKeyOperationType
 T:Security.SecProtocolChallenge
 T:Security.SecProtocolChallengeComplete
 T:Security.SecProtocolKeyUpdate

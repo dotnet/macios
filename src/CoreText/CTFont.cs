@@ -1802,20 +1802,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKSymbolAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKSymbolAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate glyph sets for Chinese, Japanese, and Korean symbols.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyphs for CJK symbols.</summary>
 			NoCJKSymbolAlternatives = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 1 for CJK symbols.</summary>
 			CJKSymbolAltOne = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 2 for CJK symbols.</summary>
 			CJKSymbolAltTwo = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 3 for CJK symbols.</summary>
 			CJKSymbolAltThree = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 4 for CJK symbols.</summary>
 			CJKSymbolAltFour = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 5 for CJK symbols.</summary>
 			CJKSymbolAltFive = 5,
 		}
 

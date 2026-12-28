@@ -2158,20 +2158,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureContextualAlternates : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureContextualAlternates.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls alternate glyphs and decorative swashes selected according to surrounding text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables context-dependent substitution of alternate glyphs.</summary>
 			ContextualAlternatesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables context-dependent substitution of alternate glyphs.</summary>
 			ContextualAlternatesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables swash glyph substitutions.</summary>
 			SwashAlternatesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables swash glyph substitutions.</summary>
 			SwashAlternatesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables swash substitutions specifically selected according to surrounding glyphs.</summary>
 			ContextualSwashAlternatesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables swash substitutions specifically selected according to surrounding glyphs.</summary>
 			ContextualSwashAlternatesOff = 5,
 		}
 

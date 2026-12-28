@@ -141,11 +141,11 @@ namespace NetworkExtension {
 		Internal = 8,
 		/// <summary>A Wi-Fi configuration request is already pending.</summary>
 		Pending = 9,
-		/// <summary>The system could not configure the Wi-Fi network.</summary>
+		/// <summary>The app cannot change a Wi-Fi configuration managed by a carrier or device management system.</summary>
 		SystemConfiguration = 10,
 		/// <summary>The Wi-Fi operation failed for an unknown reason.</summary>
 		Unknown = 11,
-		/// <summary>The configuration does not support joining the network temporarily.</summary>
+		/// <summary>The <c>JoinOnce</c> option is not supported for EAP configurations.</summary>
 		JoinOnceNotSupported = 12,
 		/// <summary>The device is already associated with the network.</summary>
 		AlreadyAssociated = 13,
@@ -153,9 +153,9 @@ namespace NetworkExtension {
 		ApplicationIsNotInForeground = 14,
 		/// <summary>The network name prefix is invalid.</summary>
 		InvalidSsidPrefix = 15,
-		/// <summary>The user is not authorized to apply the Wi-Fi configuration.</summary>
+		/// <summary>The user has not authorized the accessory.</summary>
 		UserUnauthorized = 16,
-		/// <summary>The system refused to apply the Wi-Fi configuration.</summary>
+		/// <summary>The system refused to configure the accessory network.</summary>
 		SystemDenied = 17,
 	}
 

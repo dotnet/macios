@@ -121,38 +121,41 @@ namespace NetworkExtension {
 	[Native]
 	[ErrorDomain ("NEHotspotConfigurationErrorDomain")]
 	public enum NEHotspotConfigurationError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi configuration is invalid.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The network name (SSID) is invalid.</summary>
 		InvalidSsid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi Protected Access passphrase is invalid.</summary>
 		InvalidWpaPassphrase = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wired Equivalent Privacy passphrase is invalid.</summary>
 		InvalidWepPassphrase = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The Extensible Authentication Protocol settings are invalid.</summary>
 		InvalidEapSettings = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The Hotspot 2.0 settings are invalid.</summary>
 		InvalidHS20Settings = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The Hotspot 2.0 domain name is invalid.</summary>
 		InvalidHS20DomainName = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied the request to apply the Wi-Fi configuration.</summary>
 		UserDenied = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal error prevented the Wi-Fi operation from completing.</summary>
 		Internal = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A Wi-Fi configuration request is already pending.</summary>
 		Pending = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The system could not configure the Wi-Fi network.</summary>
 		SystemConfiguration = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi operation failed for an unknown reason.</summary>
 		Unknown = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The configuration does not support joining the network temporarily.</summary>
 		JoinOnceNotSupported = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is already associated with the network.</summary>
 		AlreadyAssociated = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The app must be in the foreground to apply the Wi-Fi configuration.</summary>
 		ApplicationIsNotInForeground = 14,
+		/// <summary>The network name prefix is invalid.</summary>
 		InvalidSsidPrefix = 15,
+		/// <summary>The user is not authorized to apply the Wi-Fi configuration.</summary>
 		UserUnauthorized = 16,
+		/// <summary>The system refused to apply the Wi-Fi configuration.</summary>
 		SystemDenied = 17,
 	}
 

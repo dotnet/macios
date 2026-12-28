@@ -105,6 +105,33 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void HardenedRuntimeCustomDependency (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values (2u, 6u, 8u)] uint fileType,
+			[Values] bool disableLibraryValidation)
+		{
+			var task = CreateComputeTask (CustomItem ("Contents/Helpers/plugin.so"));
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			var path = WriteMachO (task.AppBundleDir, "Contents/Helpers/plugin.so", fileType);
+			var bundle = new TaskItem ("App.app");
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			var entitlementsPath = Path.Combine (task.AppBundleDir, "Entitlements.plist");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (disableLibraryValidation) },
+			}.Save (entitlementsPath);
+			bundle.SetMetadata ("CodesignEntitlements", entitlementsPath);
+			task.CodesignBundle = new [] { bundle };
+			// Skipping re-signing a dependency does not remove it from the bundle.
+			task.SkipCodesignItems = new [] { new TaskItem (path) };
+
+			var expectError = fileType != 2 && !disableLibraryValidation;
+			ExecuteTask (task, expectError ? 1 : 0);
+			if (expectError)
+				Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (path), "Custom dependency diagnostic");
+		}
+
+		[Test]
 		public void DiscoversFromBundleRoot ()
 		{
 			var task = CreateComputeTask (CustomItem (".", "**/*"));
@@ -182,6 +209,7 @@ namespace Xamarin.MacDev.Tasks {
 			var task = CreateComputeTask (CustomItem (path, pattern));
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("must be relative paths without '..' segments"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7229"), "Diagnostic code");
 			Assert.That (task.OutputCodesignItems, Is.Empty, "No signing output");
 		}
 
@@ -212,6 +240,7 @@ namespace Xamarin.MacDev.Tasks {
 			Directory.CreateDirectory (Path.Combine (task.AppBundleDir, "Contents"));
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (diagnostic), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo (string.IsNullOrEmpty (pattern) ? "MT7230" : "MT7231"), "Diagnostic code");
 		}
 
 		[TestCase (1u)]
@@ -222,6 +251,7 @@ namespace Xamarin.MacDev.Tasks {
 			WriteMachO (task.AppBundleDir, "file", type);
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("not a Mach-O executable"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7232"), "Diagnostic code");
 		}
 
 		[Test]
@@ -243,6 +273,7 @@ namespace Xamarin.MacDev.Tasks {
 				stream.SetLength (4);
 			ExecuteTask (task, 1);
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("Could not read the CodesignItem file"), "Diagnostic");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7235"), "Diagnostic code");
 			Assert.That (task.OutputCodesignItems, Is.Empty, "No signing output");
 		}
 

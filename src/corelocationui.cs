@@ -4,7 +4,7 @@ using UIKit;
 namespace CoreLocationUI {
 
 	/// <summary>Enumerates the icons that a <see cref="CLLocationButton" /> can show.</summary>
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum CLLocationButtonIcon : long {
 		/// <summary>The button shows no icon.</summary>
@@ -16,7 +16,7 @@ namespace CoreLocationUI {
 	}
 
 	/// <summary>Enumerates the titles that a <see cref="CLLocationButton" /> can show.</summary>
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum CLLocationButtonLabel : long {
 		/// <summary>The button shows no title.</summary>
@@ -33,7 +33,7 @@ namespace CoreLocationUI {
 		ShareMyCurrentLocation,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[BaseType (typeof (UIControl))]
 	interface CLLocationButton : NSSecureCoding {
 

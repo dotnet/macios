@@ -50852,7 +50852,6 @@ T:Vision.VNContoursObservation
 T:Vision.VNDetectAnimalBodyPoseRequest
 T:Vision.VNDetectContoursRequest
 T:Vision.VNDetectDocumentSegmentationRequest
-T:Vision.VNDetectedObjectObservationRequestRevision
 T:Vision.VNDetectedPoint
 T:Vision.VNDetectFaceCaptureQualityRequest
 T:Vision.VNDetectHumanBodyPose3DRequest

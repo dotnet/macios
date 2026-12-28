@@ -431,13 +431,13 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslClientCertificateState {
-		/// <summary>To be added.</summary>
+		/// <summary>The server hasn't asked for a client certificate, and the client hasn't sent one.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The server asked for a client certificate, but the client didn't send one.</summary>
 		Requested,
-		/// <summary>To be added.</summary>
+		/// <summary>On the server, the client sent a certificate that was validated successfully. On the client, the server asked for a certificate and the client sent it.</summary>
 		Sent,
-		/// <summary>To be added.</summary>
+		/// <summary>The client sent a certificate, but it failed validation. This value is only used on the server.</summary>
 		Rejected,
 	}
 

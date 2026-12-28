@@ -455,13 +455,6 @@ F:ObjCRuntime.NMath.PI
 F:Security.SecAccessControlCreateFlags.Companion
 F:Security.SecAccessControlCreateFlags.Watch
 F:Security.SecAuthenticationType.Any
-F:Security.SecStatusCode.CertificateDuplicateExtension
-F:Security.SecStatusCode.CertificateIsCA
-F:Security.SecStatusCode.CertificateNameNotAllowed
-F:Security.SecStatusCode.CertificatePolicyNotAllowed
-F:Security.SecStatusCode.CertificateValidityPeriodTooLong
-F:Security.SecStatusCode.MissingQualifiedCertStatement
-F:Security.SecStatusCode.RestrictedApi
 F:Security.SslProtocol.Dtls_1_2
 F:Security.SslStatus.SslAtsCertificateHashAlgorithmViolation
 F:Security.SslStatus.SslAtsCertificateTrustViolation

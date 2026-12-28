@@ -42,15 +42,14 @@ namespace CoreFoundation {
 	// The native constants are defined in usr/include/dispatch/queue.h, but since they're
 	// not in any enum, they're untyped.
 	/// <summary>An enumeration whose values define priorities available to <see cref="CoreFoundation.DispatchQueue" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum DispatchQueuePriority : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Work items run before work items on default and low priority queues.</summary>
 		High = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Work items run after work items on high priority queues, and before work items on low priority queues.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Work items run after work items on high and default priority queues.</summary>
 		Low = -2,
-		/// <summary>To be added.</summary>
+		/// <summary>Work items run after work items on all higher priority queues, on a thread with background status (the lowest scheduling priority, with throttled disk I/O).</summary>
 		Background = Int16.MinValue,
 	}
 

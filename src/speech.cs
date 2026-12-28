@@ -54,7 +54,7 @@ namespace Speech {
 		NotDetermined,
 		/// <summary>The user has denied permission for speech recognition.</summary>
 		Denied,
-		/// <summary>To be added.</summary>
+		/// <summary>The device prevents the app from performing speech recognition.</summary>
 		Restricted,
 		/// <summary>The user has allowed speech recognition.</summary>
 		Authorized,

@@ -233,14 +233,15 @@ namespace MetalKit {
 		Vertical,
 	}
 
+	/// <summary>Controls whether the texture loader flips the source image vertically.</summary>
 	enum MTKTextureLoaderOrigin {
-		/// <summary>To be added.</summary>
+		/// <summary>Flips the texture if source metadata identifies a bottom-left origin.</summary>
 		[Field ("MTKTextureLoaderOriginTopLeft")]
 		TopLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Flips the texture if source metadata identifies a top-left origin.</summary>
 		[Field ("MTKTextureLoaderOriginBottomLeft")]
 		BottomLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Always flips the texture vertically, regardless of the source origin.</summary>
 		[Field ("MTKTextureLoaderOriginFlippedVertically")]
 		FlippedVertically,
 	}

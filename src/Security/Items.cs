@@ -172,6 +172,7 @@ namespace Security {
 		/// <summary>Invalid authentication setting</summary>
 		Invalid = -1,
 		/// <summary>Any authentication type is acceptable.</summary>
+		/// <remarks>This value isn't supported by <see cref="Security.SecRecord.AuthenticationType" /> or by the <see cref="SecKeyChain" /> internet password methods.</remarks>
 		Any = 0,
 		/// <summary>NTLM authentication</summary>
 		Ntlm = 1835824238,

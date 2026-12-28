@@ -1024,18 +1024,17 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureVerticalPosition : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureVerticalPosition.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects normal, raised, or lowered glyph forms relative to the baseline.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the normal glyph forms without vertical displacement.</summary>
 			NormalPosition = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's raised glyph forms where available.</summary>
 			Superiors = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's lowered glyph forms where available.</summary>
 			Inferiors = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses raised glyph forms for letters in ordinal expressions where appropriate.</summary>
 			Ordinals = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses lowered glyph forms designed for technical notation, such as subscripts in chemical formulas.</summary>
 			ScientificInferiors = 4,
 		}
 

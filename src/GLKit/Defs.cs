@@ -57,14 +57,13 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffectPropertyTexture.h
-	/// <summary>An enumeration of ways in which texture can be combined with other color components.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how a GLKit effect combines a sampled texture with its incoming color.</summary>
 	public enum GLKTextureEnvMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the texture color in place of the incoming color.</summary>
 		Replace,
-		/// <summary>To be added.</summary>
+		/// <summary>Multiply the incoming color by the texture color.</summary>
 		Modulate,
-		/// <summary>To be added.</summary>
+		/// <summary>Blend the texture color over the incoming color using the texture alpha.</summary>
 		Decal,
 	}
 

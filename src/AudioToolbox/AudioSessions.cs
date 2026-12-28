@@ -56,7 +56,11 @@ namespace AudioToolbox {
 		/// <summary>The operation requires an explicitly set audio session category, but none was set.</summary>
 		NoCategorySet = 0x3f636174, // '?cat'
 		/// <summary>The audio session encountered an unspecified error.</summary>
+#if XAMCORE_5_0
 		UnspecifiedError = 0x77686174, // 'what'
+#else
+		UnspecifiedError = 0x77686371, // Preserve the legacy value for compatibility.
+#endif
 	}
 
 	/// <summary>An enumeration whose values represent the beginning and end of an audio session interruption.</summary>

@@ -1970,16 +1970,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCaseSensitiveLayout : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph forms and spacing designed for use with capital letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate glyph forms positioned to match capital letters, such as raised punctuation.</summary>
 			CaseSensitiveLayoutOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate glyph forms positioned to match capital letters, such as raised punctuation.</summary>
 			CaseSensitiveLayoutOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate spacing designed for capital-letter text.</summary>
 			CaseSensitiveSpacingOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate spacing designed for capital-letter text.</summary>
 			CaseSensitiveSpacingOff = 3,
 		}
 

@@ -102,15 +102,16 @@ namespace NetworkExtension {
 		Eap = 4,
 	}
 
+	/// <summary>Specifies a TLS version for the EAP handshake when joining a Wi-Fi network.</summary>
 	[NoTV]
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationEapTlsVersion : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.0 for the EAP handshake.</summary>
 		Tls1_0 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.1 for the EAP handshake.</summary>
 		Tls1_1 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.2 for the EAP handshake. This is the default.</summary>
 		Tls1_2 = 2,
 	}
 

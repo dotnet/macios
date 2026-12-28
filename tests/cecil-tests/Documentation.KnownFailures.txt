@@ -49489,7 +49489,6 @@ T:NetworkExtension.NEFilterPacketHandler
 T:NetworkExtension.NEFilterPacketProvider
 T:NetworkExtension.NEFilterRule
 T:NetworkExtension.NEFilterSettings
-T:NetworkExtension.NEHotspotConfigurationEapTlsVersion
 T:NetworkExtension.NEHotspotConfigurationManagerJoinHotspotCallback
 T:NetworkExtension.NEHotspotHS20Settings
 T:NetworkExtension.NENetworkRule

@@ -449,18 +449,17 @@ namespace Foundation {
 	public delegate void NSSetEnumerator (NSObject obj, ref bool stop);
 
 	/// <summary>An enumeration of values that specify the priority of an operation, relative to others, in a <see cref="Foundation.NSOperationQueue" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSOperationQueuePriority : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The lowest priority.</summary>
 		VeryLow = -8,
-		/// <summary>To be added.</summary>
+		/// <summary>A priority lower than <see cref="Normal" />.</summary>
 		Low = -4,
-		/// <summary>To be added.</summary>
+		/// <summary>The default priority.</summary>
 		Normal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A priority higher than <see cref="Normal" />.</summary>
 		High = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The highest priority.</summary>
 		VeryHigh = 8,
 	}
 

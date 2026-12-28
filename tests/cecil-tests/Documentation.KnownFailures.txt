@@ -47981,7 +47981,6 @@ T:Foundation.NSNotification
 T:Foundation.NSNotificationCenter
 T:Foundation.NSNotificationFlags
 T:Foundation.NSNotificationQueue
-T:Foundation.NSNotificationSuspensionBehavior
 T:Foundation.NSNull
 T:Foundation.NSNumber
 T:Foundation.NSNumberFormatter

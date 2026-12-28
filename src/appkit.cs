@@ -16166,21 +16166,22 @@ namespace AppKit {
 		NSView AccessoryView { get; set; }
 	}
 
+	/// <summary>Enumerates the measurement units that an <see cref="AppKit.NSRulerView" /> can use.</summary>
 	[NoMacCatalyst]
 	enum NSRulerViewUnits {
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		[Field ("NSRulerViewUnitInches")]
 		Inches,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		[Field ("NSRulerViewUnitCentimeters")]
 		Centimeters,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Points.</summary>
 		[Field ("NSRulerViewUnitPoints")]
 		Points,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Picas.</summary>
 		[Field ("NSRulerViewUnitPicas")]
 		Picas,
 	}

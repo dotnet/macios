@@ -46388,7 +46388,6 @@ T:AppKit.NSRulerEditorPredicateParts
 T:AppKit.NSRulerMarker
 T:AppKit.NSRulerMarkerClientViewDelegation
 T:AppKit.NSRulerView
-T:AppKit.NSRulerViewUnits
 T:AppKit.NSRunningApplication
 T:AppKit.NSSavePanel
 T:AppKit.NSScreen

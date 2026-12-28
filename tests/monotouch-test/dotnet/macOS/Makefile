@@ -19,10 +19,14 @@ TARGETS=prepare
 
 LOGFILENAME:=$(TMPDIR)/monotouch-test/$(shell date +%Y-%m-%d--%H:%M:%S).log
 
+run: export RUNTIMEIDENTIFIER=
+run: export RUNTIMEIDENTIFIERS=
 run: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 	$(Q) $(MAKE) exec
 
+build: export RUNTIMEIDENTIFIER=
+build: export RUNTIMEIDENTIFIERS=
 build: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 

@@ -81,13 +81,13 @@ namespace CoreText {
 		All = 2,
 	}
 
-	/// <summary>Specifies whether to raise or lower attributed text relative to the baseline.</summary>
+	/// <summary>Specifies whether to use the font's superscript or subscript forms.</summary>
 	public enum CTSuperscriptStyle {
 		/// <summary>Leaves text at its normal baseline.</summary>
 		None = 0,
-		/// <summary>Raises text above the baseline.</summary>
+		/// <summary>Uses superscript forms if the font supports them.</summary>
 		Superscript = 1,
-		/// <summary>Lowers text below the baseline.</summary>
+		/// <summary>Uses subscript forms if the font supports them.</summary>
 		Subscript = -1,
 	}
 	#endregion

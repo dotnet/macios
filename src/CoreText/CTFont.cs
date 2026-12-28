@@ -676,52 +676,51 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLigatures : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLigatures.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls which kinds of ligature glyphs the font can substitute for character sequences.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures required by the script.</summary>
 			RequiredLigaturesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures required by the script.</summary>
 			RequiredLigaturesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures normally used in the script, such as the fi ligature in Latin text.</summary>
 			CommonLigaturesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures normally used in the script, such as the fi ligature in Latin text.</summary>
 			CommonLigaturesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables discretionary ligatures for less common letter combinations.</summary>
 			RareLigaturesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables discretionary ligatures for less common letter combinations.</summary>
 			RareLigaturesOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of logo glyphs for character sequences.</summary>
 			LogosOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of logo glyphs for character sequences.</summary>
 			LogosOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of picture glyphs for words or syllables.</summary>
 			RebusPicturesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of picture glyphs for words or syllables.</summary>
 			RebusPicturesOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures for diphthongs, such as the joined forms of A and E.</summary>
 			DiphthongLigaturesOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures for diphthongs, such as the joined forms of A and E.</summary>
 			DiphthongLigaturesOff = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures that arrange their components in a square the size of a single character.</summary>
 			SquaredLigaturesOn = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures that arrange their components in a square the size of a single character.</summary>
 			SquaredLigaturesOff = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables abbreviated forms of squared ligatures.</summary>
 			AbbrevSquaredLigaturesOn = 14,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables abbreviated forms of squared ligatures.</summary>
 			AbbrevSquaredLigaturesOff = 15,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of graphic symbols, such as emoji, for character sequences.</summary>
 			SymbolLigaturesOn = 16,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of graphic symbols, such as emoji, for character sequences.</summary>
 			SymbolLigaturesOff = 17,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures that depend on the surrounding text.</summary>
 			ContextualLigaturesOn = 18,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures that depend on the surrounding text.</summary>
 			ContextualLigaturesOff = 19,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures used in historical typography.</summary>
 			HistoricalLigaturesOn = 20,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures used in historical typography.</summary>
 			HistoricalLigaturesOff = 21,
 		}
 

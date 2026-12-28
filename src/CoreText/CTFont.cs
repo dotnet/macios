@@ -2046,90 +2046,89 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureStylisticAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls numbered, font-specific sets of stylistic glyph alternatives.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's standard glyph mapping rather than a stylistic set.</summary>
 			NoStylisticAlternates = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 1.</summary>
 			StylisticAltOneOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 1.</summary>
 			StylisticAltOneOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 2.</summary>
 			StylisticAltTwoOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 2.</summary>
 			StylisticAltTwoOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 3.</summary>
 			StylisticAltThreeOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 3.</summary>
 			StylisticAltThreeOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 4.</summary>
 			StylisticAltFourOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 4.</summary>
 			StylisticAltFourOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 5.</summary>
 			StylisticAltFiveOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 5.</summary>
 			StylisticAltFiveOff = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 6.</summary>
 			StylisticAltSixOn = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 6.</summary>
 			StylisticAltSixOff = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 7.</summary>
 			StylisticAltSevenOn = 14,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 7.</summary>
 			StylisticAltSevenOff = 15,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 8.</summary>
 			StylisticAltEightOn = 16,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 8.</summary>
 			StylisticAltEightOff = 17,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 9.</summary>
 			StylisticAltNineOn = 18,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 9.</summary>
 			StylisticAltNineOff = 19,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 10.</summary>
 			StylisticAltTenOn = 20,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 10.</summary>
 			StylisticAltTenOff = 21,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 11.</summary>
 			StylisticAltElevenOn = 22,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 11.</summary>
 			StylisticAltElevenOff = 23,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 12.</summary>
 			StylisticAltTwelveOn = 24,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 12.</summary>
 			StylisticAltTwelveOff = 25,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 13.</summary>
 			StylisticAltThirteenOn = 26,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 13.</summary>
 			StylisticAltThirteenOff = 27,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 14.</summary>
 			StylisticAltFourteenOn = 28,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 14.</summary>
 			StylisticAltFourteenOff = 29,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 15.</summary>
 			StylisticAltFifteenOn = 30,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 15.</summary>
 			StylisticAltFifteenOff = 31,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 16.</summary>
 			StylisticAltSixteenOn = 32,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 16.</summary>
 			StylisticAltSixteenOff = 33,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 17.</summary>
 			StylisticAltSeventeenOn = 34,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 17.</summary>
 			StylisticAltSeventeenOff = 35,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 18.</summary>
 			StylisticAltEighteenOn = 36,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 18.</summary>
 			StylisticAltEighteenOff = 37,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 19.</summary>
 			StylisticAltNineteenOn = 38,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 19.</summary>
 			StylisticAltNineteenOff = 39,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 20.</summary>
 			StylisticAltTwentyOn = 40,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 20.</summary>
 			StylisticAltTwentyOff = 41,
 		}
 

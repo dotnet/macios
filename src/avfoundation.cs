@@ -4204,7 +4204,7 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionCategoryAudioProcessing")]
 		AudioProcessing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use this category to send separate audio streams to several outputs at the same time, for example a USB output and headphones. It can be used for playback, recording, or both. By default, recording uses the most recently connected eligible input.</summary>
 		[Field ("AVAudioSessionCategoryMultiRoute")]
 		MultiRoute,
 	}

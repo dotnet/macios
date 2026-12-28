@@ -12,10 +12,6 @@ Run the test suite:
 make run-perftest
 ```
 
-```shell
-make run-perftest
-```
-
 ## Results
 
 At the end of the test run, something like this will be printed:
@@ -26,5 +22,5 @@ and that's where you'll find log files. Console output from the executable is
 stored as perflog-[timestamp].log, while BenchmarkDotNet results are exported
 to the results/ subfolder (in json, markdown, csv and html formats).
 
-There's no easy way to compare results across variations or runs (yet), the
+There's no easy way to compare results across CoreCLR runs (yet), the
 exported results will have to be examined by a human and compared that way.

@@ -31,7 +31,6 @@ build-specific:
 	$(Q) echo "BUILD    monotouch-test.csproj (binlog: $(abspath $@.binlog))"
 	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(BUILD_PARAMETERS) /p:Configuration=CoreCLR /p:UseMonoRuntime=false $(DOTNET_BUILD_VERBOSITY)
 
-exec:
 exec: $(TARGETS)
 	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/CoreCLR/$(DOTNET_TFM)-macos/osx-*/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"
 	$(Q) echo "Writing output to: $(COLOR_GRAY)$(LOGFILENAME)$(COLOR_CLEAR)"

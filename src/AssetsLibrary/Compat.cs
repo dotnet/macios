@@ -140,7 +140,6 @@ namespace AssetsLibrary {
 	}
 
 	/// <summary>An enumeration whose values specify the authorization status of a <see cref="AssetsLibrary.ALAssetsLibrary" />. Retrieved by the <see cref="AssetsLibrary.ALAssetsLibrary.AuthorizationStatus" /> property.</summary>
-	///     <remarks>To be added.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	[Native]

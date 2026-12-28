@@ -1401,13 +1401,12 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options to be used when reading a file-system node.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileWrapperReadingOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads the contents of all files immediately, including the files in child directories, so later access to the contents does not fail.</summary>
 		Immediate = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Reads file contents without memory-mapping the files.</summary>
 		WithoutMapping = 1 << 1,
 	}
 

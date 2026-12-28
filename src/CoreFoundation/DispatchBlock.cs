@@ -266,24 +266,23 @@ namespace CoreFoundation {
 		}
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags that control how a <see cref="DispatchBlock" /> is created and executed.</summary>
 	[Flags]
 	[Native]
 	public enum DispatchBlockFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No flags.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The block acts as a barrier when submitted to a concurrent queue.</summary>
 		Barrier = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The block runs without the execution context attributes (such as the activity and the properties of the current IPC request) of the code that submits it. For the QoS class, this behaves like <see cref="NoQosClass" />.</summary>
 		Detached = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The block is assigned the execution context attributes, including the QoS class, that are current when the block is created.</summary>
 		AssignCurrent = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The block isn't assigned a QoS class. When invoked directly, it runs with the QoS class of the calling thread; when submitted to a queue, it uses the queue's QoS class.</summary>
 		NoQosClass = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The block prefers the QoS class of the queue it's submitted to over its own QoS class. This is the default when the block is submitted to a queue asynchronously.</summary>
 		InheritQosClass = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The block prefers its own QoS class over the QoS class of the queue it's submitted to, as long as that doesn't lower the QoS class. This is the default when the block is run synchronously or invoked directly.</summary>
 		EnforceQosClass = 32,
 	}
 #endif // !COREBUILD

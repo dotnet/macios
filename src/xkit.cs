@@ -263,7 +263,7 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSLayoutFormatOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are specified.</summary>
 		None = 0,
 
 		/// <summary>Aligns all elements using their <see cref="NSLayoutAttribute.Left" /> properties.</summary>

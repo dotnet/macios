@@ -291,9 +291,6 @@ F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None
 F:Intents.INIntentIdentifier.StartCall
-F:Intents.INMessageType.MediaAnimatedImage
-F:Intents.INMessageType.Reaction
-F:Intents.INMessageType.ThirdPartyAttachment
 F:Intents.INPersonHandleLabel.School
 F:Intents.INPersonRelationship.Daughter
 F:Intents.INPersonRelationship.Son

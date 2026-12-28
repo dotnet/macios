@@ -1857,24 +1857,27 @@ namespace Intents {
 		MediaPass,
 		/// <summary>Indicates media with audio data.</summary>
 		MediaAudio,
-		/// <summary>To be added.</summary>
+		/// <summary>The message reports that a payment was sent.</summary>
 		PaymentSent,
-		/// <summary>To be added.</summary>
+		/// <summary>The message asks its recipient for a payment.</summary>
 		PaymentRequest,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a note associated with a payment.</summary>
 		PaymentNote,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains an Animoji.</summary>
 		Animoji,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a shared activity snippet.</summary>
 		ActivitySnippet,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a file attachment.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a link.</summary>
 		Link,
+		/// <summary>The message represents a reaction to another message.</summary>
 		[iOS (17, 0)]
 		Reaction,
+		/// <summary>The message contains an animated image, such as a GIF.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0)]
 		MediaAnimatedImage,
+		/// <summary>The message contains an attachment from a third-party app.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0)]
 		ThirdPartyAttachment,
 	}

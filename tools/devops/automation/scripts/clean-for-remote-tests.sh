@@ -38,7 +38,7 @@ fi
 rm -rf /tmp/com.xamarin.*
 
 # Make sure we don't have stuff from earlier builds.
-rm -rf ~/remote_build_testing
+safe_rm ~/remote_build_testing
 
 # Kill any existing brokers and builders
 ps auxww || true

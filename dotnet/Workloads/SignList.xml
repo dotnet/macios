@@ -3,6 +3,8 @@
   <ItemGroup>
     <Skip Include="Microsoft.Apple.Tools.MaciOS.dll" />
     <Skip Include="System.Reflection.MetadataLoadContext.dll" />
+    <!-- Microsoft.Tools.Mlaunch is redistributed as-is from the mlaunch repository -->
+    <Skip Include="Microsoft.Tools.Mlaunch.dll" />
     <!-- Microsoft.iOS.Windows.Sdk content -->
     <Skip Include="tools\msbuild\iOS\Microsoft.Win32.Registry.dll" />
     <Skip Include="tools\msbuild\iOS\System.Buffers.dll" />

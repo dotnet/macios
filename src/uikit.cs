@@ -6962,6 +6962,29 @@ namespace UIKit {
 #endif
 		string [] WritableTypeIdentifiers { get; }
 
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
+
 		// From UIColor (DynamicColors)
 
 		[Static]
@@ -10579,6 +10602,29 @@ namespace UIKit {
 		new
 #endif
 		string [] WritableTypeIdentifiers { get; }
+
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
 
 		[Static]
 		[Export ("systemImageNamed:")]
@@ -15844,6 +15890,13 @@ namespace UIKit {
 		, NSCoding
 #endif
 	{
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("encodeWithCoder:")]
+		new void EncodeTo (NSCoder encoder);
+#endif
+
 #if TVOS
 		[TV (26, 0)]
 		[Export ("init")]
@@ -32186,10 +32239,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSectionSnapshot<ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial section snapshot to the final section snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 	}
 
 	[TV (14, 0), iOS (14, 0)]
@@ -32204,10 +32256,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial snapshot to the final snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 
 		[Export ("sectionTransactions")]
 		NSDiffableDataSourceSectionTransaction<SectionIdentifierType, ItemIdentifierType> [] SectionTransactions { get; }

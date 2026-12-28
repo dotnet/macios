@@ -1886,12 +1886,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKVerticalRomanPlacement : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKVerticalRomanPlacement.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the alignment of Roman glyphs in a vertical CJK run.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Aligns the vertical centers of Roman glyphs with the centers of ideographs.</summary>
 			CJKVerticalRomanCentered = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Places Roman glyphs on the standard Roman baseline.</summary>
 			CJKVerticalRomanHBaseline = 1,
 		}
 

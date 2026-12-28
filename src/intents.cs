@@ -1696,8 +1696,11 @@ namespace Intents {
 		Latest = (1 << 3),
 		/// <summary>Indicates that voicemails should be searched.</summary>
 		Voicemail = (1 << 4),
+		/// <summary>Includes calls that are ringing.</summary>
 		Ringing = (1 << 5),
+		/// <summary>Includes calls that are in progress.</summary>
 		InProgress = (1 << 6),
+		/// <summary>Includes calls that are on hold.</summary>
 		OnHold = (1 << 7),
 	}
 

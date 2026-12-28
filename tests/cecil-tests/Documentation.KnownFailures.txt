@@ -287,9 +287,6 @@ F:GameController.GCQuaternion.Z
 F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
-F:Intents.INCallRecordTypeOptions.InProgress
-F:Intents.INCallRecordTypeOptions.OnHold
-F:Intents.INCallRecordTypeOptions.Ringing
 F:Intents.INIntentIdentifier.AnswerCall
 F:Intents.INIntentIdentifier.HangUpCall
 F:Intents.INIntentIdentifier.None

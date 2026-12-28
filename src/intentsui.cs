@@ -27,7 +27,7 @@ namespace IntentsUI {
 		MapsCard,
 	}
 
-	/// <summary>Describes the interaction that the system should present with an intent's hosted view.</summary>
+	/// <summary>Describes the user interaction the hosted view should represent.</summary>
 	[NoMac]
 	[Native]
 	public enum INUIInteractiveBehavior : ulong {

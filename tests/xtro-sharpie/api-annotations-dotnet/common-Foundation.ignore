@@ -423,7 +423,6 @@
 !missing-selector! NSArray::sortedArrayWithOptions:usingComparator: not bound
 !missing-selector! NSArray::subarrayWithRange: not bound
 !missing-selector! NSAutoreleasePool::addObject: not bound
-!missing-selector! NSBundle::executableArchitectures not bound
 !missing-selector! NSBundle::loadAndReturnError: not bound
 !missing-selector! NSBundle::localizedInfoDictionary not bound
 !missing-selector! NSBundle::preflightAndReturnError: not bound

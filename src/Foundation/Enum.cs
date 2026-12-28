@@ -1878,24 +1878,23 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates units of length (foot, meter, etc.) for use with <see cref="Foundation.NSLengthFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLengthFormatterUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Millimeters.</summary>
 		Millimeter = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		Centimeter = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Meters.</summary>
 		Meter = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Kilometers.</summary>
 		Kilometer = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		Inch = (5 << 8) + 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Feet.</summary>
 		Foot = (5 << 8) + 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Yards.</summary>
 		Yard = (5 << 8) + 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Miles.</summary>
 		Mile = (5 << 8) + 4,
 	}
 

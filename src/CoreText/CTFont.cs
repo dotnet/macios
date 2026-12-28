@@ -1844,20 +1844,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureIdeographicAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureIdeographicAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate glyph sets for ideographs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyphs for ideographs.</summary>
 			NoIdeographicAlternatives = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 1 for ideographs.</summary>
 			IdeographicAltOne = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 2 for ideographs.</summary>
 			IdeographicAltTwo = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 3 for ideographs.</summary>
 			IdeographicAltThree = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 4 for ideographs.</summary>
 			IdeographicAltFour = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 5 for ideographs.</summary>
 			IdeographicAltFive = 5,
 		}
 

@@ -1503,16 +1503,15 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration whose values specify how byte units are calculated (e.g., if "KB" indicates 1000 or 1024 bytes).</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSByteCountFormatterCountStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the platform's convention for file sizes. The exact behavior can change over time; currently this is the same as <see cref="Decimal" />.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the platform's convention for memory sizes. The exact behavior can change over time; currently this is the same as <see cref="Binary" />.</summary>
 		Memory,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses 1000 bytes per kilobyte.</summary>
 		Decimal,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses 1024 bytes per kilobyte.</summary>
 		Binary,
 	}
 

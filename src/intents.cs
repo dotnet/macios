@@ -3151,6 +3151,7 @@ namespace Intents {
 		[Field ("INPersonHandleLabelOther")]
 		Other,
 
+		/// <summary>Labels a person's contact handle as a school contact.</summary>
 		[iOS (14, 0)]
 		[Field ("INPersonHandleLabelSchool")]
 		School,

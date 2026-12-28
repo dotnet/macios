@@ -40,88 +40,85 @@ using AudioFileStreamID = System.IntPtr;
 
 namespace AudioToolbox {
 
-	/// <summary>An enumeration whose values flag whether a <see cref="AudioToolbox.AudioFileStreamProperty" /> is cached.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags used to report or request caching of an <see cref="AudioFileStreamProperty" /> value.</summary>
 	[Flags]
 	[NativeName ("AudioFileStreamPropertyFlags")]
 	public enum AudioFileStreamPropertyFlag { // UInt32 in AudioFileStream_PropertyListenerProc
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is cached and can be retrieved after the property callback returns.</summary>
 		PropertyIsCached = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests that the parser cache the property data until the full value is available.</summary>
 		CacheProperty = 2,
 	}
 
 	/// <summary>An enumeration whose values indicate the status following calls to the <see cref="AudioToolbox.AudioFileStream.Seek(System.Int64,out System.Int64,out System.Boolean)" /> or <see cref="AudioToolbox.AudioFileStream.ParseBytes(System.Byte[],System.Int32,System.Int32,System.Boolean)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioFileStreamStatus { // Implictly cast to OSType
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The file type is not supported.</summary>
 		UnsupportedFileType = 0x7479703f,
-		/// <summary>To be added.</summary>
+		/// <summary>The file type does not support the audio data format.</summary>
 		UnsupportedDataFormat = 0x666d743f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is not supported.</summary>
 		UnsupportedProperty = 0x7074793f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property data size is invalid.</summary>
 		BadPropertySize = 0x2173697a,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser cannot produce packets because required information is missing or comes after the audio data.</summary>
 		NotOptimized = 0x6f70746d,
-		/// <summary>To be added.</summary>
+		/// <summary>A packet offset is out of range, or an invalid packet size was read while building the packet table.</summary>
 		InvalidPacketOffset = 0x70636b3f,
-		/// <summary>To be added.</summary>
+		/// <summary>The file is malformed or is not recognized as a valid audio file.</summary>
 		InvalidFile = 0x6474613f,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is not present before the audio data in the file.</summary>
 		ValueUnknown = 0x756e6b3f,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser has not received enough data to produce a result.</summary>
 		DataUnavailable = 0x6d6f7265,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation is not allowed.</summary>
 		IllegalOperation = 0x6e6f7065,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred.</summary>
 		UnspecifiedError = 0x7768743f,
-		/// <summary>To be added.</summary>
+		/// <summary>The parser cannot recover from a discontinuity in the input data.</summary>
 		DiscontinuityCantRecover = 0x64736321,
 	}
 
 	/// <summary>An enumeration whose values represent properties of <see cref="AudioToolbox.AudioFileStream" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioFileStreamProperty { // UInt32 AudioFileStreamPropertyID
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the parser has reached the audio data and is ready to produce packets.</summary>
 		ReadyToProducePackets = 0x72656479,
-		/// <summary>To be added.</summary>
+		/// <summary>The container type of the stream, represented by an <see cref="AudioFileType" /> value.</summary>
 		FileFormat = 0x66666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>An <see cref="AudioStreamBasicDescription" /> describing the audio data format.</summary>
 		DataFormat = 0x64666d74,
-		/// <summary>To be added.</summary>
+		/// <summary>The formats into which the audio data can be decoded.</summary>
 		FormatList = 0x666c7374,
-		/// <summary>To be added.</summary>
+		/// <summary>The codec-specific configuration bytes needed to decode the audio data, if present.</summary>
 		MagicCookieData = 0x6d676963,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of bytes of audio data in the stream.</summary>
 		AudioDataByteCount = 0x62636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of audio packets in the stream.</summary>
 		AudioDataPacketCount = 0x70636e74,
-		/// <summary>To be added.</summary>
+		/// <summary>The size in bytes of the largest audio packet in the stream.</summary>
 		MaximumPacketSize = 0x70737a65,
-		/// <summary>To be added.</summary>
+		/// <summary>The byte offset from the start of the stream to the start of the audio data.</summary>
 		DataOffset = 0x646f6666,
-		/// <summary>To be added.</summary>
+		/// <summary>The layout of the audio channels.</summary>
 		ChannelLayout = 0x636d6170,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to the index of its first frame.</summary>
 		PacketToFrame = 0x706b6672,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a frame index to a packet index and a frame offset within that packet.</summary>
 		FrameToPacket = 0x6672706b,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a packet index to a byte offset in the audio data. The result may be an estimate.</summary>
 		PacketToByte = 0x706b6279,
-		/// <summary>To be added.</summary>
+		/// <summary>Converts a byte offset in the audio data to a packet index and a byte offset within that packet. The packet index may be an estimate.</summary>
 		ByteToPacket = 0x6279706b,
-		/// <summary>To be added.</summary>
+		/// <summary>The counts of valid, priming, and remainder frames for file formats that support a packet table.</summary>
 		PacketTableInfo = 0x706e666f,
-		/// <summary>To be added.</summary>
+		/// <summary>An upper bound on packet size in bytes.</summary>
 		PacketSizeUpperBound = 0x706b7562,
-		/// <summary>To be added.</summary>
+		/// <summary>The average number of bytes per packet. If the bit rate varies and no packet table is available, this is a running average of the packets parsed so far.</summary>
 		AverageBytesPerPacket = 0x61627070,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio bit rate in bits per second.</summary>
 		BitRate = 0x62726174,
-		/// <summary>To be added.</summary>
+		/// <summary>A dictionary of metadata about the stream's audio content.</summary>
 		InfoDictionary = 0x696e666f,
 	}
 

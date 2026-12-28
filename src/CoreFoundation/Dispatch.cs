@@ -43,33 +43,33 @@ namespace CoreFoundation {
 
 	// The native constants are defined in usr/include/dispatch/queue.h, but since they're
 	// not in any enum, they're untyped.
-	/// <summary>Specifies the scheduling priority of a global dispatch queue.</summary>
+	/// <summary>An enumeration whose values define priorities available to <see cref="CoreFoundation.DispatchQueue" />s.</summary>
 	public enum DispatchQueuePriority : int {
-		/// <summary>A high-priority queue.</summary>
+		/// <summary>High priority. Maps to the <see cref="DispatchQualityOfService.UserInitiated" /> QoS class.</summary>
 		High = 2,
-		/// <summary>The default-priority queue.</summary>
+		/// <summary>Default priority. Maps to the <see cref="DispatchQualityOfService.Default" /> QoS class.</summary>
 		Default = 0,
-		/// <summary>A low-priority queue.</summary>
+		/// <summary>Low priority. Maps to the <see cref="DispatchQualityOfService.Utility" /> QoS class.</summary>
 		Low = -2,
-		/// <summary>A queue for work that does not require timely execution.</summary>
+		/// <summary>Background priority, the lowest priority. Maps to the <see cref="DispatchQualityOfService.Background" /> QoS class.</summary>
 		Background = Int16.MinValue,
 	}
 
 	// dispatch_qos_class_t is defined in usr/include/dispatch/queue.h, but redirects to qos_class_t
 	// the qos_class_t enum is defined in usr/include/sys/qos.h (typed as 'unsigned int')
-	/// <summary>Specifies the quality-of-service class used to schedule dispatch work.</summary>
+	/// <summary>Quality-of-service (QoS) classes, which tell the system how important work is, so it can prioritize it.</summary>
 	public enum DispatchQualityOfService : uint {
-		/// <summary>Work needed immediately to update the user interface.</summary>
+		/// <summary>Work that the user is directly interacting with, such as handling events or updating the user interface. This is the highest QoS class.</summary>
 		UserInteractive = 0x21,
-		/// <summary>Work initiated by the user whose result is needed promptly.</summary>
+		/// <summary>Work that the user started and is waiting for, such as loading a document the user opened.</summary>
 		UserInitiated = 0x19,
-		/// <summary>Work scheduled with the system's default quality of service.</summary>
+		/// <summary>The default QoS class, used when no other QoS class is specified. It's between <see cref="UserInitiated" /> and <see cref="Utility" />.</summary>
 		Default = 0x15,
-		/// <summary>Long-running work whose progress may be visible to the user.</summary>
+		/// <summary>Long-running work that the user isn't actively waiting for, such as a download with a progress indicator.</summary>
 		Utility = 0x11,
-		/// <summary>Work that is not time-sensitive or directly visible to the user.</summary>
+		/// <summary>Work that the user isn't aware of, such as prefetching or maintenance. This is the lowest QoS class.</summary>
 		Background = 0x09,
-		/// <summary>No explicit quality-of-service class is specified.</summary>
+		/// <summary>No QoS class is specified.</summary>
 		Unspecified = 0x00,
 	}
 
@@ -975,7 +975,7 @@ namespace CoreFoundation {
 			static extern /* dispatch_queue_attr_t */ IntPtr dispatch_queue_attr_make_with_qos_class (/* dispatch_queue_attr_t _Nullable */ IntPtr attr, /* dispatch_qos_class_t */ DispatchQualityOfService qos_class, int relative_priority);
 		}
 
-		/// <summary>Specifies how a dispatch queue manages autorelease pools for its work items.</summary>
+		/// <summary>Specifies how a dispatch queue creates autorelease pools for the work items it runs.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
@@ -983,11 +983,11 @@ namespace CoreFoundation {
 		[Native]
 		public enum AutoreleaseFrequency : ulong /* unsigned long */
 		{
-			/// <summary>Inherit autorelease-pool behavior from the target queue.</summary>
+			/// <summary>Use the autorelease behavior of the queue's target queue. This is the default for queues created by the app.</summary>
 			Inherit = 0,
-			/// <summary>Create and drain an autorelease pool around each work item.</summary>
+			/// <summary>Wrap each work item that's submitted asynchronously in its own autorelease pool. Work items submitted synchronously don't get a pool.</summary>
 			WorkItem = 1,
-			/// <summary>Do not create autorelease pools for work items; the application must manage them as needed.</summary>
+			/// <summary>Don't create autorelease pools for individual work items.</summary>
 			Never = 2,
 		}
 #endif // !COREBUILD

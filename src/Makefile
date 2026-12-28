@@ -570,9 +570,8 @@ $(DOTNET_BUILD_DIR)/%/Constants.generated.cs: Makefile $(GENERATE_FRAMEWORKS_CON
 build-csproj: $(CSPROJECTS) $(foreach platform,$(DOTNET_PLATFORMS),$($(call uppercase,$(platform))_DOTNET_PLATFORM_ASSEMBLY_DEPENDENCIES))
 	$(Q) set -e; \
 	for csproj in $(CSPROJECTS); do \
-		echo "Building $$csproj..."; \
+		echo "BUILD    $$csproj"; \
 		$(DOTNET) build $$csproj /bl:"$$(dirname $$csproj)/$$(basename -s .csproj $$csproj).binlog" $(DOTNET_BUILD_VERBOSITY); \
-		echo "Built $$csproj successfully."; \
 	done
 
 # This targets runs 'dotnet format' on the generated project files.
@@ -585,23 +584,23 @@ format-csproj: $(CSPROJECTS) $(foreach platform,$(DOTNET_PLATFORMS),$($(call upp
 	done
 
 # This builds the project files, enabling C# analyzers
+DOTNET_ANALYZE_VERBOSITY=$(if $(BUILD_REVISION)$(JENKINS_HOME),$(DOTNET_BUILD_VERBOSITY),$(MSBUILD_VERBOSITY))
+
 analyze:
 	$(Q) $(MAKE) -j $(CSPROJECTS) $(foreach platform,$(DOTNET_PLATFORMS),$($(call uppercase,$(platform))_DOTNET_PLATFORM_ASSEMBLY_DEPENDENCIES))
 	$(Q) set -e; \
 	for csproj in $(CSPROJECTS); do \
-		echo "Analyzing $$csproj..."; \
+		echo "BUILD    $$csproj (analyzers)"; \
 		$(DOTNET) clean $$csproj; \
-		$(DOTNET) build $$csproj /p:ANALYZE_CSPROJ=true /p:TreatWarningsAsErrors=false /p:DOTNET_ANALYZERS_DIR=$(DOTNET_ANALYZERS_DIR) /bl:$$csproj-analyze.binlog; \
-		echo "Analyzed $$csproj successfully."; \
+		$(DOTNET) build $$csproj $(DOTNET_ANALYZE_VERBOSITY) /p:ANALYZE_CSPROJ=true /p:TreatWarningsAsErrors=false /p:DOTNET_ANALYZERS_DIR=$(DOTNET_ANALYZERS_DIR) /bl:$$csproj-analyze.binlog; \
 	done
 
 # This target builds the generated project files with StyleCop enabled.
 stylecop-csproj: $(CSPROJECTS) $(foreach platform,$(DOTNET_PLATFORMS),$($(call uppercase,$(platform))_DOTNET_PLATFORM_ASSEMBLY_DEPENDENCIES))
 	$(Q) set -e; \
 	for csproj in $(CSPROJECTS); do \
-		echo "Building $$csproj with StyleCop enabled..."; \
-		$(DOTNET) build $$csproj $(DOTNET_BUILD_VERBOSITY) /p:EnableStyleCop=true; \
-		echo "Built $$csproj with StyleCop successfully."; \
+		echo "BUILD    $$csproj (StyleCop)"; \
+		$(DOTNET) build $$csproj $(DOTNET_ANALYZE_VERBOSITY) /bl:$$csproj-stylecop.binlog /p:EnableStyleCop=true; \
 	done
 
 csproj:: $(CSPROJECTS)

@@ -103,11 +103,14 @@ namespace CarPlay {
 		Lists = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the content styles that are available for the light and dark appearance.</summary>
 	[NoTV, NoMac]
 	[Flags]
 	[Native]
 	enum CPContentStyle : ulong {
+		/// <summary>Content for the light appearance.</summary>
 		Light = 1uL << 0,
+		/// <summary>Content for the dark appearance.</summary>
 		Dark = 1uL << 1,
 	}
 
@@ -149,176 +152,285 @@ namespace CarPlay {
 		Dark,
 	}
 
+	/// <summary>Enumerates the styles of a bar button.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPBarButtonStyle : long {
+		/// <summary>The button has no background.</summary>
 		None,
+		/// <summary>The button has a rounded background.</summary>
 		Rounded,
 	}
 
+	/// <summary>Enumerates the layouts of an information template.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPInformationTemplateLayout : long {
+		/// <summary>The items are laid out in a single column aligned to the leading edge.</summary>
 		Leading = 0,
+		/// <summary>The items are laid out in two columns.</summary>
 		TwoColumn,
 	}
 
+	/// <summary>Enumerates the accessories a list item can show.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPListItemAccessoryType : long {
+		/// <summary>No accessory.</summary>
 		None = 0,
+		/// <summary>A disclosure indicator, which shows that selecting the item shows more content.</summary>
 		DisclosureIndicator,
+		/// <summary>A cloud icon, which shows that the item is available for download.</summary>
 		Cloud,
 	}
 
+	/// <summary>Enumerates where a list item shows its playing indicator.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPListItemPlayingIndicatorLocation : long {
+		/// <summary>At the leading edge of the item.</summary>
 		Leading = 0,
+		/// <summary>At the trailing edge of the item.</summary>
 		Trailing,
 	}
 
+	/// <summary>Enumerates the items shown at the leading edge of a message list item.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPMessageLeadingItem : long {
+		/// <summary>No item.</summary>
 		None = 0,
+		/// <summary>A pin icon.</summary>
 		Pin,
+		/// <summary>A star icon.</summary>
 		Star,
 	}
 
+	/// <summary>Enumerates the items shown at the trailing edge of a message list item.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPMessageTrailingItem : long {
+		/// <summary>No item.</summary>
 		None,
+		/// <summary>A mute icon.</summary>
 		Mute,
 	}
 
+	/// <summary>Enumerates the styles of a text button.</summary>
 	[NoTV, NoMac, iOS (14, 0)]
 	[Native]
 	public enum CPTextButtonStyle : long {
+		/// <summary>The normal style.</summary>
 		Normal = 0,
+		/// <summary>The style for a button that cancels an action.</summary>
 		Cancel,
+		/// <summary>The style for a button that confirms an action.</summary>
 		Confirm,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates where an assistant cell is shown in a list.</summary>
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum CPAssistantCellPosition : long {
+		/// <summary>At the top of the list.</summary>
 		Top = 0,
+		/// <summary>At the bottom of the list.</summary>
 		Bottom,
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates when an assistant cell is shown.</summary>
+	[NoTV, NoMac, iOS (15, 0)]
 	[Native]
 	public enum CPAssistantCellVisibility : long {
+		/// <summary>The assistant cell is never shown.</summary>
 		Off = 0,
+		/// <summary>The assistant cell is shown only while a limited user interface is active.</summary>
 		WhileLimitedUIActive,
+		/// <summary>The assistant cell is always shown.</summary>
 		Always,
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), NoMac, NoTV]
+	/// <summary>Enumerates the actions an assistant cell can start when tapped.</summary>
+	[iOS (15, 0), NoMac, NoTV]
 	[Native]
 	public enum CPAssistantCellActionType : long {
+		/// <summary>Plays media.</summary>
 		PlayMedia = 0,
+		/// <summary>Starts a call.</summary>
 		StartCall,
 	}
 
-	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
+	/// <summary>Enumerates the settings of an instrument cluster feature, such as the speed limit or the compass.</summary>
+	[NoTV, NoMac, iOS (15, 4)]
 	[Native]
 	public enum CPInstrumentClusterSetting : ulong {
+		/// <summary>The setting isn't specified.</summary>
 		Unspecified,
+		/// <summary>The feature is enabled in the instrument cluster.</summary>
 		Enabled,
+		/// <summary>The feature is disabled in the instrument cluster.</summary>
 		Disabled,
+		/// <summary>The feature follows the user's preference.</summary>
 		UserPreference,
 	}
 
+	/// <summary>Enumerates how well a lane suits the planned route.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPLaneStatus : long {
+		/// <summary>The lane isn't a good choice for the route.</summary>
 		NotGood = 0,
+		/// <summary>The lane is a good choice for the route.</summary>
 		Good,
+		/// <summary>The lane is the preferred choice for the route.</summary>
 		Preferred,
 	}
 
+	/// <summary>Enumerates the types of navigation maneuvers.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPManeuverType : ulong {
+		/// <summary>No turn.</summary>
 		NoTurn = 0,
+		/// <summary>Turn left.</summary>
 		LeftTurn = 1,
+		/// <summary>Turn right.</summary>
 		RightTurn = 2,
+		/// <summary>Continue straight ahead.</summary>
 		StraightAhead = 3,
+		/// <summary>Make a U-turn.</summary>
 		UTurn = 4,
+		/// <summary>Follow the road.</summary>
 		FollowRoad = 5,
+		/// <summary>Enter a roundabout.</summary>
 		EnterRoundabout = 6,
+		/// <summary>Exit a roundabout.</summary>
 		ExitRoundabout = 7,
+		/// <summary>Take an off-ramp.</summary>
 		OffRamp = 8,
+		/// <summary>Take an on-ramp.</summary>
 		OnRamp = 9,
+		/// <summary>Arrive at the end of the navigation.</summary>
 		ArriveEndOfNavigation = 10,
+		/// <summary>Start the route.</summary>
 		StartRoute = 11,
+		/// <summary>Arrive at the destination.</summary>
 		ArriveAtDestination = 12,
+		/// <summary>Keep to the left.</summary>
 		KeepLeft = 13,
+		/// <summary>Keep to the right.</summary>
 		KeepRight = 14,
+		/// <summary>Enter a ferry.</summary>
 		EnterFerry = 15,
+		/// <summary>Exit a ferry.</summary>
 		ExitFerry = 16,
+		/// <summary>Change to another ferry.</summary>
 		ChangeFerry = 17,
+		/// <summary>Start the route by making a U-turn.</summary>
 		StartRouteWithUTurn = 18,
+		/// <summary>Make a U-turn at a roundabout.</summary>
 		UTurnAtRoundabout = 19,
+		/// <summary>Turn left at the end of the road.</summary>
 		LeftTurnAtEnd = 20,
+		/// <summary>Turn right at the end of the road.</summary>
 		RightTurnAtEnd = 21,
+		/// <summary>Take the highway off-ramp on the left.</summary>
 		HighwayOffRampLeft = 22,
+		/// <summary>Take the highway off-ramp on the right.</summary>
 		HighwayOffRampRight = 23,
+		/// <summary>Arrive at the destination, which is on the left.</summary>
 		ArriveAtDestinationLeft = 24,
+		/// <summary>Arrive at the destination, which is on the right.</summary>
 		ArriveAtDestinationRight = 25,
+		/// <summary>Make a U-turn when possible.</summary>
 		UTurnWhenPossible = 26,
+		/// <summary>Arrive at the end of the directions.</summary>
 		ArriveEndOfDirections = 27,
+		/// <summary>Take the first exit of a roundabout.</summary>
 		RoundaboutExit1 = 28,
+		/// <summary>Take the second exit of a roundabout.</summary>
 		RoundaboutExit2 = 29,
+		/// <summary>Take the third exit of a roundabout.</summary>
 		RoundaboutExit3 = 30,
+		/// <summary>Take the fourth exit of a roundabout.</summary>
 		RoundaboutExit4 = 31,
+		/// <summary>Take the fifth exit of a roundabout.</summary>
 		RoundaboutExit5 = 32,
+		/// <summary>Take the sixth exit of a roundabout.</summary>
 		RoundaboutExit6 = 33,
+		/// <summary>Take the seventh exit of a roundabout.</summary>
 		RoundaboutExit7 = 34,
+		/// <summary>Take the eighth exit of a roundabout.</summary>
 		RoundaboutExit8 = 35,
+		/// <summary>Take the ninth exit of a roundabout.</summary>
 		RoundaboutExit9 = 36,
+		/// <summary>Take the tenth exit of a roundabout.</summary>
 		RoundaboutExit10 = 37,
+		/// <summary>Take the eleventh exit of a roundabout.</summary>
 		RoundaboutExit11 = 38,
+		/// <summary>Take the twelfth exit of a roundabout.</summary>
 		RoundaboutExit12 = 39,
+		/// <summary>Take the thirteenth exit of a roundabout.</summary>
 		RoundaboutExit13 = 40,
+		/// <summary>Take the fourteenth exit of a roundabout.</summary>
 		RoundaboutExit14 = 41,
+		/// <summary>Take the fifteenth exit of a roundabout.</summary>
 		RoundaboutExit15 = 42,
+		/// <summary>Take the sixteenth exit of a roundabout.</summary>
 		RoundaboutExit16 = 43,
+		/// <summary>Take the seventeenth exit of a roundabout.</summary>
 		RoundaboutExit17 = 44,
+		/// <summary>Take the eighteenth exit of a roundabout.</summary>
 		RoundaboutExit18 = 45,
+		/// <summary>Take the nineteenth exit of a roundabout.</summary>
 		RoundaboutExit19 = 46,
+		/// <summary>Make a sharp left turn.</summary>
 		SharpLeftTurn = 47,
+		/// <summary>Make a sharp right turn.</summary>
 		SharpRightTurn = 48,
+		/// <summary>Make a slight left turn.</summary>
 		SlightLeftTurn = 49,
+		/// <summary>Make a slight right turn.</summary>
 		SlightRightTurn = 50,
+		/// <summary>Change to another highway.</summary>
 		ChangeHighway = 51,
+		/// <summary>Change to another highway on the left.</summary>
 		ChangeHighwayLeft = 52,
+		/// <summary>Change to another highway on the right.</summary>
 		ChangeHighwayRight = 53,
 	}
 
+	/// <summary>Enumerates the types of junctions in a maneuver.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPJunctionType : ulong {
+		/// <summary>An intersection.</summary>
 		Intersection = 0,
+		/// <summary>A roundabout.</summary>
 		Roundabout = 1,
 	}
 
+	/// <summary>Enumerates the side of the road that traffic drives on.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPTrafficSide : ulong {
+		/// <summary>Traffic drives on the right.</summary>
 		Right = 0,
+		/// <summary>Traffic drives on the left.</summary>
 		Left = 1,
 	}
 
+	/// <summary>Enumerates the states of a navigation maneuver.</summary>
 	[NoTV, NoMac, iOS (17, 4), MacCatalyst (17, 4)]
 	[Native]
 	public enum CPManeuverState : long {
+		/// <summary>The driver should continue on the current road.</summary>
 		Continue = 0,
+		/// <summary>The maneuver is far away, and the driver doesn't need to act yet.</summary>
 		Initial,
+		/// <summary>The maneuver is getting close, and the driver should get ready.</summary>
 		Prepare,
+		/// <summary>The driver should perform the maneuver now.</summary>
 		Execute,
 	}
 
@@ -476,15 +588,15 @@ namespace CarPlay {
 		[Export ("title")]
 		string Title { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("updateGridButtons:")]
 		void UpdateGridButtons (CPGridButton [] gridButtons);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("updateTitle:")]
 		void UpdateTitle (string title);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("CPGridTemplateMaximumItems")]
 		nuint MaximumItems { get; }
 
@@ -810,7 +922,7 @@ namespace CarPlay {
 		[Export ("initWithItems:")]
 		NativeHandle Constructor (ICPListTemplateItem [] items);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("initWithItems:header:headerSubtitle:headerImage:headerButton:sectionIndexTitle:")]
 		NativeHandle Constructor (ICPListTemplateItem [] items, string header, [NullAllowed] string headerSubtitle, [NullAllowed] UIImage headerImage, [NullAllowed] CPButton headerButton, [NullAllowed] string sectionIndexTitle);
 
@@ -844,22 +956,22 @@ namespace CarPlay {
 		[Export ("itemAtIndex:")]
 		ICPListTemplateItem GetItem (nuint index);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[NullAllowed]
 		[Export ("headerSubtitle")]
 		string HeaderSubtitle { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[NullAllowed]
 		[Export ("headerImage", ArgumentSemantic.Copy)]
 		UIImage HeaderImage { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[NullAllowed]
 		[Export ("headerButton", ArgumentSemantic.Copy)]
 		CPButton HeaderButton { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Field ("CPMaximumListSectionImageSize")]
 		CGSize MaximumImageSize { get; }
 	}
@@ -874,7 +986,7 @@ namespace CarPlay {
 		[Export ("initWithTitle:sections:")]
 		NativeHandle Constructor ([NullAllowed] string title, CPListSection [] sections);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("initWithTitle:sections:assistantCellConfiguration:")]
 		NativeHandle Constructor ([NullAllowed] string title, CPListSection [] sections, [NullAllowed] CPAssistantCellConfiguration assistantCellConfiguration);
 
@@ -945,7 +1057,7 @@ namespace CarPlay {
 		string [] EmptyViewSubtitleVariants { get; set; }
 
 		[NullAllowed]
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("assistantCellConfiguration", ArgumentSemantic.Strong)]
 		CPAssistantCellConfiguration AssistantCellConfiguration { get; set; }
 
@@ -1007,7 +1119,7 @@ namespace CarPlay {
 		CPImageSet SymbolSet { get; set; }
 
 		[NullAllowed]
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("cardBackgroundColor", ArgumentSemantic.Strong)]
 		UIColor CardBackgroundColor { get; set; }
 
@@ -1607,7 +1719,7 @@ namespace CarPlay {
 		[Export ("pauseTripForReason:description:")]
 		void PauseTrip (CPTripPauseReason reason, [NullAllowed] string description);
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("pauseTripForReason:description:turnCardColor:")]
 		void PauseTrip (CPTripPauseReason reason, [NullAllowed] string description, [NullAllowed] UIColor turnCardColor);
 
@@ -2006,7 +2118,7 @@ namespace CarPlay {
 		[Export ("templateApplicationScene:didDisconnectInterfaceController:")]
 		void DidDisconnect (CPTemplateApplicationScene templateApplicationScene, CPInterfaceController interfaceController);
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("contentStyleDidChange:")]
 		void ContentStyleDidChange (UIUserInterfaceStyle contentStyle);
 	}
@@ -2030,7 +2142,7 @@ namespace CarPlay {
 		[Export ("carWindow", ArgumentSemantic.Strong)]
 		CPWindow CarWindow { get; }
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("contentStyle")]
 		UIUserInterfaceStyle ContentStyle { get; }
 
@@ -2933,7 +3045,7 @@ namespace CarPlay {
 		NSObject UserInfo { get; set; }
 
 		[Abstract]
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("enabled")]
 		bool Enabled { [Bind ("isEnabled")] get; set; }
 	}
@@ -2965,7 +3077,7 @@ namespace CarPlay {
 		NSNumber MaximumRating { get; }
 	}
 
-	[NoTV, NoMac, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, NoMac, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CPAssistantCellConfiguration : NSSecureCoding {
@@ -2982,7 +3094,7 @@ namespace CarPlay {
 		CPAssistantCellActionType AssistantAction { get; }
 	}
 
-	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
+	[NoTV, NoMac, iOS (15, 4)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CPInstrumentClusterController {
@@ -3012,7 +3124,7 @@ namespace CarPlay {
 
 	interface ICPInstrumentClusterControllerDelegate { }
 
-	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
+	[NoTV, NoMac, iOS (15, 4)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface CPInstrumentClusterControllerDelegate {
@@ -3040,7 +3152,7 @@ namespace CarPlay {
 
 	interface ICPTemplateApplicationInstrumentClusterSceneDelegate { }
 
-	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
+	[NoTV, NoMac, iOS (15, 4)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface CPTemplateApplicationInstrumentClusterSceneDelegate : UISceneDelegate {
@@ -3055,7 +3167,7 @@ namespace CarPlay {
 		void ContentStyleDidChange (UIUserInterfaceStyle contentStyle);
 	}
 
-	[NoTV, NoMac, iOS (15, 4), MacCatalyst (15, 4)]
+	[NoTV, NoMac, iOS (15, 4)]
 	[BaseType (typeof (UIScene))]
 	[DisableDefaultCtor]
 	interface CPTemplateApplicationInstrumentClusterScene {

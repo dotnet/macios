@@ -1621,13 +1621,12 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration that specifies sorting options in calls to <see cref="NSMutableOrderedSet.Sort" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSSortOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Sorts concurrently.</summary>
 		Concurrent = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Performs a stable sort, which keeps the original order of elements that compare as equal.</summary>
 		Stable = 1 << 4,
 	}
 

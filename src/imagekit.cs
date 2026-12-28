@@ -758,10 +758,10 @@ namespace ImageKit {
 		[Export ("foregroundLayer")]
 		CALayer ForegroundLayer { get; set; }
 
-		/// <param name="representedItem">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a cell to display an item in the image browser.</summary>
+		/// <param name="representedItem">The item the cell will represent.</param>
+		/// <returns>A new image browser cell for <paramref name="representedItem" />.</returns>
+		/// <remarks>Override this method to return a custom cell.</remarks>
 		[Export ("newCellForRepresentedItem:")]
 		[return: Release]
 		IKImageBrowserCell NewCell (IIKImageBrowserItem representedItem);

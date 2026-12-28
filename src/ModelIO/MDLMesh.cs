@@ -72,6 +72,13 @@ namespace ModelIO {
 
 		// Note: we turn these constructors into static constructors because we don't want to lose the shape name. Also, the signatures of these constructors differ so it would not be possible to use an enum to differentiate the shapes.
 
+		/// <summary>Creates a rectangular box mesh.</summary>
+		/// <param name="dimensions">The dimensions of the box.</param>
+		/// <param name="segments">The number of subdivisions along each axis.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new box mesh.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]
@@ -81,13 +88,14 @@ namespace ModelIO {
 			return CreateBox (dimensions, segments, geometryType, inwardNormals, allocator, MDLMeshVectorType.Dimensions);
 		}
 
-		/// <summary>Creates a right rectangular box from the <paramref name="vector" />, with the specified number of segments and geometry kind.</summary>
-		/// <param name="vector">To be added.</param>
-		/// <param name="segments">The number of divisions to create in each dimension.</param>
-		/// <param name="geometryType">Whether to create triangles, quadrilaterals, or lines.</param>
-		/// <param name="inwardNormals">Whether to generate inward-pointing normals.</param>
-		/// <param name="allocator">The allocator to use instead of the default, internal allocator.</param>
-		/// <param name="type">The mesh vector type.</param>
+		/// <summary>Creates a rectangular box mesh using dimensions or extents.</summary>
+		/// <param name="vector">The box size, interpreted according to <paramref name="type" />.</param>
+		/// <param name="segments">The number of subdivisions along each axis.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <param name="type">Whether <paramref name="vector" /> specifies dimensions or extents.</param>
+		/// <returns>A new box mesh.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]

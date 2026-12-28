@@ -586,7 +586,7 @@ namespace CoreVideo {
 	}
 
 	/// <summary>Enumerates the matrices used to convert between YCbCr and RGB that can be specified for an image buffer.</summary>
-	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferYCbCrMatrix)" /> and <see cref="CoreVideo.CVImageBuffer.GetYCbCrMatrixOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferYCbCrMatrix)" /> and <see cref="CoreVideo.CVImageBuffer.GetYCbCrMatrixOption(System.Int32)" /> to convert between these values and their standard integer code points. Some values don't have their own code point, so converting a value to a code point and back doesn't always return the original value.</remarks>
 	enum CVImageBufferYCbCrMatrix {
 
 		/// <summary>The YCbCr matrix is unknown. This corresponds to code point 2.</summary>

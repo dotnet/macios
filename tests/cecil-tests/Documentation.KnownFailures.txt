@@ -50900,7 +50900,6 @@ T:Vision.VNTrackOpticalFlowRequest
 T:Vision.VNTrackRectangleRequestRevision
 T:Vision.VNTrackTranslationalImageRegistrationRequest
 T:Vision.VNTrajectoryObservation
-T:Vision.VNTranslationalImageRegistrationRequestRevision
 T:Vision.VNVector
 T:Vision.VNVideoProcessor
 T:Vision.VNVideoProcessorCadence

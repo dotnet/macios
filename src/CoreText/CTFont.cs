@@ -1920,10 +1920,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureItalicCJKRoman : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureItalicCJKRoman.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls use of italic Roman glyphs in CJK text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses nonitalic Roman glyphs (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1931,7 +1930,7 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			NoCJKItalicRoman = 0,
-			/// <summary>Developers should not use this deprecated field. </summary>
+			/// <summary>Uses italic Roman glyphs where available (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1939,9 +1938,9 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			CJKItalicRoman = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables italic forms for Roman glyphs in CJK text.</summary>
 			CJKItalicRomanOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables italic forms for Roman glyphs in CJK text.</summary>
 			CJKItalicRomanOff = 3,
 		}
 

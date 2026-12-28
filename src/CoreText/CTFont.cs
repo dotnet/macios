@@ -2130,13 +2130,13 @@ namespace CoreText {
 			ContextualAlternatesOn = 0,
 			/// <summary>Disables context-dependent substitution of alternate glyphs.</summary>
 			ContextualAlternatesOff = 1,
-			/// <summary>Enables swash glyph substitutions.</summary>
+			/// <summary>Enables decorative swash variants supplied by the font.</summary>
 			SwashAlternatesOn = 2,
-			/// <summary>Disables swash glyph substitutions.</summary>
+			/// <summary>Disables decorative swash variants supplied by the font.</summary>
 			SwashAlternatesOff = 3,
-			/// <summary>Enables swash substitutions specifically selected according to surrounding glyphs.</summary>
+			/// <summary>Enables alternate glyphs and swashes that the font chooses based on surrounding text.</summary>
 			ContextualSwashAlternatesOn = 4,
-			/// <summary>Disables swash substitutions specifically selected according to surrounding glyphs.</summary>
+			/// <summary>Disables alternate glyphs and swashes that the font chooses based on surrounding text.</summary>
 			ContextualSwashAlternatesOff = 5,
 		}
 

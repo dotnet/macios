@@ -597,18 +597,14 @@
 			<_AssemblyPublishDirectories>
 				<SpecificSubDirectory>.xamarin/%(RuntimeIdentifier)</SpecificSubDirectory>
 			</_AssemblyPublishDirectories>
-			<_AssemblyPublishInputs Include="%(_AssemblyPublishDirectories.Identity)/**" />
 		</ItemGroup>
 
 		<!-- We need to these files, so that they don't confuse incremental builds. They're only meant to convey information from an outer universal build to inner rid-specific builds, not between different outer builds. -->
 		<Delete Files="@(_ProcessedPaths)" Condition="Exists('%(Identity)')" />
 	</Target>
 
-	<Target Name="_CreateMergedAppBundle"
-		Inputs="@(_AssemblyPublishInputs)"
-		Outputs="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp"
-		DependsOnTargets="_RunRidSpecificBuild"
-		>
+	<!-- Let the task check individual files: Windows placeholders do not describe every remote input or output. -->
+	<Target Name="_CreateMergedAppBundle" DependsOnTargets="_RunRidSpecificBuild">
 		<!-- The merged app is signed separately; ignore signatures left by earlier single-RID builds. -->
 		<MergeAppBundles
 			SessionId="$(BuildSessionId)"
@@ -619,15 +615,6 @@
 			SdkDevPath="$(_SdkDevPath)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		/>
-
-		<Touch
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			AlwaysCreate="true"
-			Files="$(DeviceSpecificIntermediateOutputPath)$(_AppBundleName).mergestamp"
-			>
-			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
-		</Touch>
 	</Target>
 
 	<PropertyGroup>

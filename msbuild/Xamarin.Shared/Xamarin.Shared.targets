@@ -370,11 +370,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" />
+			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)"
+			TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<Target Name="_CleanIntermediateDirectory">
-		<Delete SessionId="$(BuildSessionId)" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile);$(_BuildInputsFile)" />
+		<Delete
+			SessionId="$(BuildSessionId)"
+			Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile);$(_BuildInputsFile)"
+			TreatErrorsAsWarnings="true" />
 		<!-- The outer universal build shares its intermediate directory with every RID. -->
 		<RemoveDir
 			SessionId="$(BuildSessionId)"

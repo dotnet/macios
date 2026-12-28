@@ -146,12 +146,14 @@ namespace CarPlay {
 		Red,
 	}
 
+	/// <summary>Enumerates the visual styles of the trip estimates panel in a map template.</summary>
+	/// <remarks>This is the type of the <see cref="CarPlay.CPMapTemplate.TripEstimateStyle" /> property.</remarks>
 	[NoTV, NoMac]
 	[Native]
 	enum CPTripEstimateStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The trip estimates use a light style.</summary>
 		Light = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The trip estimates use a dark style.</summary>
 		Dark,
 	}
 

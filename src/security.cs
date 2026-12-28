@@ -326,7 +326,7 @@ namespace Security {
 
 	/// <summary>An enumeration whose values specify the <see cref="Security.SecRecord.KeyType" /> property.</summary>
 	enum SecKeyType {
-		/// <summary>The key type is not set or not recognized.</summary>
+		/// <summary>The key type is not set.</summary>
 		Invalid = -1,
 
 		/// <summary>RSA algorithm.</summary>

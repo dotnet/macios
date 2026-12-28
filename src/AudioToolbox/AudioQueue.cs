@@ -45,59 +45,58 @@ using AudioQueueTimelineRef = System.IntPtr;
 namespace AudioToolbox {
 
 	/// <summary>An enumeration whose values specify the status of an audio queue.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueStatus { // Implictly cast to OSType 
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Ok = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer does not belong to this queue.</summary>
 		InvalidBuffer = -66687,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer contains no audio data.</summary>
 		BufferEmpty = -66686,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation cannot proceed because the queue is being disposed of asynchronously.</summary>
 		DisposalPending = -66685,
-		/// <summary>To be added.</summary>
+		/// <summary>The property identifier is invalid.</summary>
 		InvalidProperty = -66684,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the property data is invalid.</summary>
 		InvalidPropertySize = -66683,
-		/// <summary>To be added.</summary>
+		/// <summary>The parameter identifier is invalid.</summary>
 		InvalidParameter = -66682,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue could not start.</summary>
 		CannotStart = -66681,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue's audio device is missing or incorrectly configured.</summary>
 		InvalidDevice = -66680,
-		/// <summary>To be added.</summary>
+		/// <summary>The buffer cannot be freed while it is enqueued.</summary>
 		BufferInQueue = -66679,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue is running when the operation requires it to be stopped, or vice versa.</summary>
 		InvalidRunState = -66678,
-		/// <summary>To be added.</summary>
+		/// <summary>An input-only operation was attempted on an output queue, or vice versa.</summary>
 		InvalidQueueType = -66677,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to perform the operation.</summary>
 		Permissions = -66676,
-		/// <summary>To be added.</summary>
+		/// <summary>The property value is invalid.</summary>
 		InvalidPropertyValue = -66675,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue's converter could not process the requested number of frames during priming.</summary>
 		PrimeTimedOut = -66674,
-		/// <summary>To be added.</summary>
+		/// <summary>The required codec was not found.</summary>
 		CodecNotFound = -66673,
-		/// <summary>To be added.</summary>
+		/// <summary>Access to the required codec is not permitted.</summary>
 		InvalidCodecAccess = -66672,
-		/// <summary>To be added.</summary>
+		/// <summary>The audio server exited, invalidating the queue.</summary>
 		QueueInvalidated = -66671,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue already has a processing tap. Only one tap is allowed per queue.</summary>
 		TooManyTaps = -66670,
-		/// <summary>To be added.</summary>
+		/// <summary>Source audio was requested outside the processing tap callback.</summary>
 		InvalidTapContext = -66669,
-		/// <summary>To be added.</summary>
+		/// <summary>Recorded audio was lost because no buffer was enqueued to receive it.</summary>
 		RecordUnderrun = -66668,
-		/// <summary>To be added.</summary>
+		/// <summary>Queue time was requested from a processing tap that is not on an output queue.</summary>
 		InvalidTapType = -66667,
-		/// <summary>To be added.</summary>
+		/// <summary>A buffer was enqueued while the queue was being reset, stopped, or disposed of.</summary>
 		EnqueueDuringReset = -66632,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue is in offline mode when the operation requires it to be online, or vice versa.</summary>
 		InvalidOfflineMode = -66626,
-		/// <summary>To be added.</summary>
+		/// <summary>An input buffer was enqueued again before the queue returned it.</summary>
 		BufferEnqueuedTwice = -66666,
-		/// <summary>To be added.</summary>
+		/// <summary>The queue could not start because reconfiguration was in progress. Retry after a short delay.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
@@ -105,15 +104,15 @@ namespace AudioToolbox {
 		CannotStartYet = -66665,
 
 		// There is countless of not well documented error codes returned
-		/// <summary>To be added.</summary>
+		/// <summary>The audio queue has stopped.</summary>
 		QueueStopped = 0x73746f70,  // 'stop'
-		/// <summary>To be added.</summary>
+		/// <summary>The audio data format is not supported.</summary>
 		DataFormatError = 0x666d743f,   // 'fmt?'
-		/// <summary>To be added.</summary>
+		/// <summary>The property is not supported.</summary>
 		UnsupportedProperty = 0x70726F70,  // 'prop'
 
 		// From kAudio_
-		/// <summary>To be added.</summary>
+		/// <summary>An argument to the operation is invalid.</summary>
 		GeneralParamError = -50,
 	}
 
@@ -215,68 +214,65 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>An enumeration whose values specify properties of audio queues.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueProperty : uint // UInt32 AudioQueuePropertyID
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the queue is running.</summary>
 		IsRunning = 0x6171726e,
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the queue's audio device, in hertz.</summary>
 		DeviceSampleRate = 0x61717372,          // 'aqsr'
-		/// <summary>To be added.</summary>
+		/// <summary>The number of channels on the queue's audio device.</summary>
 		DeviceNumberChannels = 0x61716463,
-		/// <summary>To be added.</summary>
+		/// <summary>The unique identifier of the queue's audio device.</summary>
 		CurrentDevice = 0x61716364,
-		/// <summary>To be added.</summary>
+		/// <summary>The format-specific configuration data required by some codecs.</summary>
 		MagicCookie = 0x61716d63,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum size of an output packet, in bytes.</summary>
 		MaximumOutputPacketSize = 0x786f7073,   // 'xops'
-		/// <summary>To be added.</summary>
+		/// <summary>The description of the queue's audio stream format.</summary>
 		StreamDescription = 0x61716674,         // 'aqft'
-		/// <summary>To be added.</summary>
+		/// <summary>The layout and ordering of the queue's audio channels.</summary>
 		ChannelLayout = 0x6171636c,             // 'aqcl'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether audio level metering is enabled.</summary>
 		EnableLevelMetering = 0x61716d65,
-		/// <summary>To be added.</summary>
+		/// <summary>The current audio levels for each channel, on a scale from 0 to 1.</summary>
 		CurrentLevelMeter = 0x61716d76,
-		/// <summary>To be added.</summary>
+		/// <summary>The current audio levels for each channel, in decibels.</summary>
 		CurrentLevelMeterDB = 0x61716d64,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the output queue's decode buffer, in frames.</summary>
 		DecodeBufferSizeFrames = 0x64636266,
-		/// <summary>To be added.</summary>
+		/// <summary>The most recent error from the queue's encoder or decoder, if any.</summary>
 		ConverterError = 0x71637665,            // 'qcve'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether a time and pitch processor is in the queue's signal chain. Set this only while the queue is stopped.</summary>
 		EnableTimePitch = 0x715f7470,   // 'q_tp'
-		/// <summary>To be added.</summary>
+		/// <summary>The algorithm used by the queue's time and pitch processor. Change it only while the queue is stopped.</summary>
 		TimePitchAlgorithm = 0x71747061,    // 'qtpa'
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the time and pitch processor is bypassed.</summary>
 		TimePitchBypass = 0x71747062,   // 'qtpb'
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>How the queue chooses between hardware and software codecs.</summary>
 		HardwareCodecPolicy = 0x61716370,   // 'aqcp'
-		/// <summary>To be added.</summary>
+		/// <summary>The device channel assignment for each channel in the queue's format.</summary>
 		ChannelAssignments = 0x61716361,    // 'aqca'
 #endif
 	}
 
 	/// <summary>An enumeration whose values specify the Time Pitch algorithm. Used with <see cref="AudioToolbox.AudioQueueProperty.TimePitchAlgorithm" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueTimePitchAlgorithm : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the highest-quality algorithm, suitable for music. This is the most computationally expensive option and the default on macOS.</summary>
 		Spectral = 0x73706563,                  // spec
-		/// <summary>To be added.</summary>
+		/// <summary>Use a less computationally expensive algorithm suitable for voice.</summary>
 		TimeDomain = 0x7469646f,                // tido
 #if !MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>Use a low-cost, zero-latency algorithm suitable for brief fast-forward or rewind effects or low-quality voice. This is the default on iOS.</summary>
 		LowQualityZeroLatency = 0x6c717a6c,     // lqzl
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>Use a high-quality algorithm that changes pitch along with playback speed.</summary>
 		Varispeed = 0x76737064,                 // vspd
 	}
 
 #if !(XAMCORE_5_0 && __MACOS__)
-#if !__MACOS__
-	/// <summary>An enumeration whose values are used for the <see cref="AudioToolbox.AudioQueue.HardwareCodecPolicy" /> property.</summary>
-#endif
+	/// <summary>Specifies how an audio queue chooses between hardware and software codecs.</summary>
+	/// <remarks>This policy is legacy. Audio queues no longer support hardware codecs.</remarks>
 #if XAMCORE_5_0
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("tvos")]
@@ -284,41 +280,39 @@ namespace AudioToolbox {
 	[UnsupportedOSPlatform ("macos")]
 #endif // XAMCORE_5_0
 	public enum AudioQueueHardwareCodecPolicy { // A AudioQueuePropertyID (UInt32)
-		/// <summary>To be added.</summary>
+		/// <summary>When both implementations are available, use hardware if the audio session permits it, or software otherwise. When only one is available, use it.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a software codec only.</summary>
 		UseSoftwareOnly = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use a hardware codec only, if available and permitted by the audio session.</summary>
 		UseHardwareOnly = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Use software if available; otherwise use hardware if available and permitted by the audio session.</summary>
 		PreferSoftware = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Use hardware if available and permitted by the audio session; otherwise use software if available.</summary>
 		PreferHardware = 4,
 	}
 #endif // !(XAMCORE_5_0 && __MACOS__)
 
 	/// <summary>An enumeration whose values specify various parameters of an audio queue.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueParameter : uint // UInt32 AudioQueueParameterID
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The linear volume gain, from 0 (silent) to 1 (unchanged).</summary>
 		Volume = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The playback rate, from 0.5 to 2.0, where 1.0 is normal speed. Requires the time and pitch processor.</summary>
 		PlayRate = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The pitch shift, from -2400 to 2400 cents. Requires the spectral time and pitch algorithm.</summary>
 		Pitch = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The time in seconds over which subsequent volume changes take effect.</summary>
 		VolumeRampTime = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The mono pan position or stereo balance, from -1 (left) to 1 (right), with 0 centered. Has no effect on sources with more than two channels.</summary>
 		Pan = 13,
 	}
 
 	/// <summary>An enumeration whose values specify properties of an audio queue device (number of channels and sample rate).</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AudioQueueDeviceProperty { // UInt32 AudioQueueParameterID
-		/// <summary>To be added.</summary>
+		/// <summary>The sample rate of the audio device, in hertz.</summary>
 		SampleRate = 0x61717372,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of channels on the audio device.</summary>
 		NumberChannels = 0x61716463,
 	}
 

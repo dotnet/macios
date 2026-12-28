@@ -11,7 +11,7 @@ using NMatrix4 = global::CoreGraphics.NMatrix4;
 namespace Phase {
 
 	/// <summary>Enumerates how the engine is updated.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseUpdateMode : long {
 		/// <summary>The engine is updated automatically.</summary>
@@ -21,7 +21,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the rendering states of a sound event or an engine.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseRenderingState : long {
 		/// <summary>Rendering is stopped.</summary>
@@ -33,7 +33,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the spatialization modes.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseSpatializationMode : long {
 		/// <summary>Choose the mode automatically.</summary>
@@ -45,7 +45,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the reverb presets.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseReverbPreset : long {
 		/// <summary>No reverb.</summary>
@@ -77,7 +77,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the general errors of the engine.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEErrorDomain")]
 	public enum PhaseError : long {
@@ -88,7 +88,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the errors of sound events.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASESoundEventErrorDomain")]
 	public enum PhaseSoundEventError : long {
@@ -107,7 +107,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the errors of asset operations.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	[ErrorDomain ("PHASEAssetErrorDomain")]
 	public enum PhaseAssetError : long {
@@ -126,7 +126,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the reasons the prepare handler of a sound event is called.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareHandlerReason : long {
 		/// <summary>An error occurred.</summary>
@@ -138,7 +138,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the reasons the start handler of a sound event is called.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseSoundEventStartHandlerReason : long {
 		/// <summary>An error occurred.</summary>
@@ -150,7 +150,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the reasons the seek handler of a sound event is called.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseSoundEventSeekHandlerReason : long {
 		/// <summary>An error occurred.</summary>
@@ -162,7 +162,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the prepare states of a sound event.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseSoundEventPrepareState : long {
 		/// <summary>Preparation hasn't started.</summary>
@@ -174,7 +174,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the types of asset.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseAssetType : long {
 		/// <summary>The asset is loaded into memory.</summary>
@@ -184,7 +184,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the types of curves used for values that change over time.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseCurveType : long {
 		/// <summary>A linear curve.</summary>
@@ -206,15 +206,15 @@ namespace Phase {
 		/// <summary>An inverse sigmoid curve.</summary>
 		InverseSigmoid = 1668434247,
 		/// <summary>Holds the start value for the whole duration.</summary>
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		HoldStartValue = 1668434003,
 		/// <summary>Jumps to the end value immediately.</summary>
-		[iOS (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0)]
 		JumpToEndValue = 1668434501,
 	}
 
 	/// <summary>Enumerates how a sound is culled when it can't be played.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseCullOption : long {
 		/// <summary>The sound is terminated.</summary>
@@ -230,7 +230,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the playback modes of a sound.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhasePlaybackMode : long {
 		/// <summary>The sound plays once.</summary>
@@ -240,7 +240,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the normalization modes of a sound.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseNormalizationMode : long {
 		/// <summary>No normalization.</summary>
@@ -250,7 +250,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the calibration modes of a generator.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseCalibrationMode : long {
 		/// <summary>No calibration.</summary>
@@ -262,7 +262,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the options of a buffer scheduled on a push stream.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhasePushStreamBufferOptions : ulong {
@@ -277,7 +277,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates when the completion callback of a push stream buffer is called.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhasePushStreamCompletionCallbackCondition : long {
 		/// <summary>When the data has been rendered.</summary>
@@ -285,7 +285,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the medium presets used to model how sound travels.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseMediumPreset : long {
 		/// <summary>Air.</summary>
@@ -293,7 +293,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the material presets used to model how sound reflects off a surface.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Native]
 	public enum PhaseMaterialPreset : long {
 		/// <summary>Cardboard.</summary>
@@ -311,7 +311,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the categories of the spatial pipeline.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	public enum PhaseSpatialCategory {
 		/// <summary>Sound that travels directly from the source to the listener.</summary>
 		[Field ("PHASESpatialCategoryDirectPathTransmission")]
@@ -325,7 +325,7 @@ namespace Phase {
 	}
 
 	/// <summary>Enumerates the parts of the spatial pipeline.</summary>
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[Flags]
 	[Native]
 	public enum PhaseSpatialPipelineFlags : ulong {
@@ -351,7 +351,7 @@ namespace Phase {
 		Position = 1uL << 1
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASENumericPair")]
 #if TVOS
 	[DisableDefaultCtor]
@@ -367,7 +367,7 @@ namespace Phase {
 		double Second { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEEnvelopeSegment")]
 #if TVOS
 	[DisableDefaultCtor]
@@ -390,7 +390,7 @@ namespace Phase {
 	}
 
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEEnvelope")]
 	[DisableDefaultCtor]
 	interface PhaseEnvelope {
@@ -418,7 +418,7 @@ namespace Phase {
 		PhaseNumericPair Range { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseDefinition {
@@ -426,7 +426,7 @@ namespace Phase {
 		string Identifier { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseDefinition), Name = "PHASEMetaParameterDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseMetaParameterDefinition {
@@ -434,7 +434,7 @@ namespace Phase {
 		NSObject Value { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMetaParameterDefinition), Name = "PHASENumberMetaParameterDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseNumberMetaParameterDefinition {
@@ -458,7 +458,7 @@ namespace Phase {
 		double Maximum { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMetaParameterDefinition), Name = "PHASEStringMetaParameterDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseStringMetaParameterDefinition {
@@ -470,7 +470,7 @@ namespace Phase {
 		NativeHandle Constructor (string value);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseNumberMetaParameterDefinition), Name = "PHASEMappedMetaParameterDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseMappedMetaParameterDefinition {
@@ -495,7 +495,7 @@ namespace Phase {
 		PhaseNumberMetaParameterDefinition InputMetaParameterDefinition { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEMetaParameter")]
 	[DisableDefaultCtor]
 	interface PhaseMetaParameter {
@@ -506,12 +506,12 @@ namespace Phase {
 		NSObject Value { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMetaParameter), Name = "PHASEStringMetaParameter")]
 	[DisableDefaultCtor]
 	interface PhaseStringMetaParameter { }
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMetaParameter), Name = "PHASENumberMetaParameter")]
 	[DisableDefaultCtor]
 	interface PhaseNumberMetaParameter {
@@ -525,7 +525,7 @@ namespace Phase {
 		void Fade (double value, double duration);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseDefinition), Name = "PHASEMixerDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseMixerDefinition {
@@ -536,7 +536,7 @@ namespace Phase {
 		PhaseNumberMetaParameterDefinition GainMetaParameterDefinition { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMixerDefinition), Name = "PHASESpatialMixerDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseSpatialMixerDefinition {
@@ -560,7 +560,7 @@ namespace Phase {
 		PhaseDirectivityModelParameters SourceDirectivityModelParameters { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMixerDefinition), Name = "PHASEAmbientMixerDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseAmbientMixerDefinition {
@@ -583,7 +583,7 @@ namespace Phase {
 		AVAudioChannelLayout InputChannelLayout { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseMixerDefinition), Name = "PHASEChannelMixerDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseChannelMixerDefinition {
@@ -598,7 +598,7 @@ namespace Phase {
 		AVAudioChannelLayout InputChannelLayout { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEMixer")]
 	[DisableDefaultCtor]
 	interface PhaseMixer {
@@ -612,7 +612,7 @@ namespace Phase {
 		PhaseMetaParameter GainMetaParameter { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEMixerParameters")]
 #if TVOS
 	[DisableDefaultCtor]
@@ -625,7 +625,7 @@ namespace Phase {
 		void AddAmbientMixerParameters (string identifier, PhaseListener listener);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEGroup")]
 	[DisableDefaultCtor]
 	interface PhaseGroup {
@@ -673,7 +673,7 @@ namespace Phase {
 		bool Soloed { [Bind ("isSoloed")] get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseDefinition), Name = "PHASESoundEventNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseSoundEventNodeDefinition {
@@ -681,7 +681,7 @@ namespace Phase {
 		PhaseSoundEventNodeDefinition [] Children { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseSoundEventNodeDefinition), Name = "PHASEGeneratorNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseGeneratorNodeDefinition {
@@ -710,7 +710,7 @@ namespace Phase {
 		PhaseMixerDefinition MixerDefinition { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseGeneratorNodeDefinition), Name = "PHASESamplerNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseSamplerNodeDefinition {
@@ -731,7 +731,7 @@ namespace Phase {
 		PhasePlaybackMode PlaybackMode { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (PhaseSoundEventNodeDefinition), Name = "PHASEContainerNodeDefinition")]
 	interface PhaseContainerNodeDefinition {
 		[Static]
@@ -746,7 +746,7 @@ namespace Phase {
 		void Add (PhaseSoundEventNodeDefinition subtree);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseSoundEventNodeDefinition), Name = "PHASEBlendNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseBlendNodeDefinition {
@@ -783,7 +783,7 @@ namespace Phase {
 		void AddRange (PhaseEnvelope envelope, PhaseSoundEventNodeDefinition subtree);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseSoundEventNodeDefinition), Name = "PHASESwitchNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseSwitchNodeDefinition {
@@ -801,7 +801,7 @@ namespace Phase {
 		PhaseStringMetaParameterDefinition SwitchMetaParameterDefinition { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (PhaseSoundEventNodeDefinition), Name = "PHASERandomNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhaseRandomNodeDefinition {
@@ -836,7 +836,7 @@ namespace Phase {
 		AVAudioFormat Format { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseGeneratorNodeDefinition), Name = "PHASEPushStreamNodeDefinition")]
 	[DisableDefaultCtor]
 	interface PhasePushStreamNodeDefinition {
@@ -854,7 +854,7 @@ namespace Phase {
 		bool Normalize { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseStreamNode), Name = "PHASEPushStreamNode")]
 	[DisableDefaultCtor]
 	interface PhasePushStreamNode {
@@ -885,7 +885,7 @@ namespace Phase {
 		void ScheduleBuffer (AVAudioPcmBuffer buffer, [NullAllowed] AVAudioTime when, PhasePushStreamBufferOptions options, PhasePushStreamCompletionCallbackCondition completionCallbackCondition, Action<PhasePushStreamCompletionCallbackCondition> completionHandler);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEAsset")]
 	[DisableDefaultCtor]
 	interface PhaseAsset {
@@ -893,12 +893,12 @@ namespace Phase {
 		string Identifier { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseAsset), Name = "PHASEGlobalMetaParameterAsset")]
 	[DisableDefaultCtor]
 	interface PhaseGlobalMetaParameterAsset { }
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseAsset), Name = "PHASESoundAsset")]
 	[DisableDefaultCtor]
 	interface PhaseSoundAsset {
@@ -912,12 +912,12 @@ namespace Phase {
 		PhaseAssetType Type { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseAsset), Name = "PHASESoundEventNodeAsset")]
 	[DisableDefaultCtor]
 	interface PhaseSoundEventNodeAsset { }
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEAssetRegistry")]
 	[DisableDefaultCtor]
 	interface PhaseAssetRegistry {
@@ -949,7 +949,7 @@ namespace Phase {
 		NSDictionary<NSString, PhaseMetaParameter> GlobalMetaParameters { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASECardioidDirectivityModelSubbandParameters")]
 	interface PhaseCardioidDirectivityModelSubbandParameters {
 		[Export ("frequency")]
@@ -962,7 +962,7 @@ namespace Phase {
 		double Sharpness { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEConeDirectivityModelSubbandParameters")]
 	interface PhaseConeDirectivityModelSubbandParameters {
 		[Export ("setInnerAngle:outerAngle:")]
@@ -981,12 +981,12 @@ namespace Phase {
 		double OuterGain { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEDirectivityModelParameters")]
 	[DisableDefaultCtor]
 	interface PhaseDirectivityModelParameters { }
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (PhaseDirectivityModelParameters), Name = "PHASECardioidDirectivityModelParameters")]
 	[DisableDefaultCtor]
 	interface PhaseCardioidDirectivityModelParameters {
@@ -997,7 +997,7 @@ namespace Phase {
 		PhaseCardioidDirectivityModelSubbandParameters [] SubbandParameters { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (PhaseDirectivityModelParameters), Name = "PHASEConeDirectivityModelParameters")]
 	[DisableDefaultCtor] // doesn't have init itself, and the base class has it marked as unavailable
 	interface PhaseConeDirectivityModelParameters {
@@ -1008,7 +1008,7 @@ namespace Phase {
 		PhaseConeDirectivityModelSubbandParameters [] SubbandParameters { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEDistanceModelFadeOutParameters")]
 	[DisableDefaultCtor]
 	interface PhaseDistanceModelFadeOutParameters {
@@ -1020,7 +1020,7 @@ namespace Phase {
 		double CullDistance { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEDistanceModelParameters")]
 	[DisableDefaultCtor]
 	interface PhaseDistanceModelParameters {
@@ -1028,14 +1028,14 @@ namespace Phase {
 		PhaseDistanceModelFadeOutParameters FadeOutParameters { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (PhaseDistanceModelParameters), Name = "PHASEGeometricSpreadingDistanceModelParameters")]
 	interface PhaseGeometricSpreadingDistanceModelParameters {
 		[Export ("rolloffFactor")]
 		double RolloffFactor { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseDistanceModelParameters), Name = "PHASEEnvelopeDistanceModelParameters")]
 	[DisableDefaultCtor]
 	interface PhaseEnvelopeDistanceModelParameters {
@@ -1047,7 +1047,7 @@ namespace Phase {
 		PhaseEnvelope Envelope { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEDucker")]
 	[DisableDefaultCtor]
 	interface PhaseDucker {
@@ -1088,7 +1088,7 @@ namespace Phase {
 		string Identifier { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEGroupPresetSetting")]
 	[DisableDefaultCtor]
 	interface PhaseGroupPresetSetting {
@@ -1108,7 +1108,7 @@ namespace Phase {
 		PhaseCurveType RateCurveType { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEGroupPreset")]
 	[DisableDefaultCtor]
 	interface PhaseGroupPreset {
@@ -1138,7 +1138,7 @@ namespace Phase {
 		void Deactivate (double timeToResetOverride);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEMedium")]
 	[DisableDefaultCtor]
 	interface PhaseMedium {
@@ -1146,7 +1146,7 @@ namespace Phase {
 		NativeHandle Constructor (PhaseEngine engine, PhaseMediumPreset preset);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEObject")]
 	[DisableDefaultCtor]
 	interface PhaseObject : NSCopying {
@@ -1207,7 +1207,7 @@ namespace Phase {
 		}
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASESoundEvent")]
 	[DisableDefaultCtor]
 	interface PhaseSoundEvent {
@@ -1282,7 +1282,7 @@ namespace Phase {
 		void Resume ([NullAllowed] AVAudioTime time);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEEngine")]
 	[DisableDefaultCtor]
 	interface PhaseEngine {
@@ -1344,7 +1344,7 @@ namespace Phase {
 		AVAudioTime LastRenderTime { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseObject), Name = "PHASEListener")]
 	[DisableDefaultCtor]
 	interface PhaseListener {
@@ -1360,7 +1360,7 @@ namespace Phase {
 		PhaseAutomaticHeadTrackingFlags AutomaticHeadTrackingFlags { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEMaterial")]
 	[DisableDefaultCtor]
 	interface PhaseMaterial {
@@ -1368,7 +1368,7 @@ namespace Phase {
 		NativeHandle Constructor (PhaseEngine engine, PhaseMaterialPreset preset);
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEShapeElement")]
 	[DisableDefaultCtor]
 	interface PhaseShapeElement {
@@ -1376,7 +1376,7 @@ namespace Phase {
 		PhaseMaterial Material { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASEShape")]
 	[DisableDefaultCtor]
 	interface PhaseShape : NSCopying {
@@ -1391,7 +1391,7 @@ namespace Phase {
 		PhaseShapeElement [] Elements { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseObject), Name = "PHASEOccluder")]
 	[DisableDefaultCtor]
 	interface PhaseOccluder {
@@ -1407,7 +1407,7 @@ namespace Phase {
 		PhaseShape [] Shapes { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (PhaseObject), Name = "PHASESource")]
 	[DisableDefaultCtor]
 	interface PhaseSource {
@@ -1426,7 +1426,7 @@ namespace Phase {
 		PhaseShape [] Shapes { get; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASESpatialPipelineEntry")]
 #if TVOS
 	[DisableDefaultCtor]
@@ -1439,7 +1439,7 @@ namespace Phase {
 		PhaseNumberMetaParameterDefinition SendLevelMetaParameterDefinition { get; set; }
 	}
 
-	[TV (17, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (17, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject), Name = "PHASESpatialPipeline")]
 	[DisableDefaultCtor]
 	interface PhaseSpatialPipeline {

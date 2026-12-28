@@ -855,7 +855,7 @@ namespace Security {
 	// convenience enum mapping to kSecUseAuthenticationUI* fields
 	/// <summary>Enumeration whose values represent valid options for <see cref="Security.SecRecord.AuthenticationUI" />.</summary>
 	public enum SecAuthenticationUI {
-		/// <summary>No authentication UI option is specified. The system default (<see cref="Allow" />) is used.</summary>
+		/// <summary>No authentication UI option is set, so the system default (<see cref="Allow" />) is used. <see cref="SecRecord.AuthenticationUI" /> returns this value, but it can't be assigned.</summary>
 		NotSet = -1,
 
 		/// <summary>The authentication UI can be shown if an item needs it.</summary>

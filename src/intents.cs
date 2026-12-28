@@ -3306,15 +3306,15 @@ namespace Intents {
 		[Field ("INWorkoutNameIdentifierExercise")]
 		Exercise,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a hiking workout.</summary>
 		[Field ("INWorkoutNameIdentifierHike")]
 		Hike,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a workout that alternates high-intensity exercise with recovery intervals.</summary>
 		[Field ("INWorkoutNameIdentifierHighIntensityIntervalTraining")]
 		HighIntensityIntervalTraining,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a swimming workout.</summary>
 		[Field ("INWorkoutNameIdentifierSwim")]
 		Swim,
 	}

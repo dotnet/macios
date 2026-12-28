@@ -407,28 +407,29 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates metadata formats.</summary>
 	enum AVMetadataFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>HTTP Live Streaming metadata.</summary>
 		[Field ("AVMetadataFormatHLSMetadata")]
 		FormatHlsMetadata = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>iTunes metadata.</summary>
 		[Field ("AVMetadataFormatiTunesMetadata")]
 		FormatiTunesMetadata = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ID3 metadata.</summary>
 		[Field ("AVMetadataFormatID3Metadata")]
 		FormatID3Metadata = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ISO user data.</summary>
 		[Field ("AVMetadataFormatISOUserData")]
 		FormatISOUserData = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>QuickTime user data.</summary>
 		[Field ("AVMetadataFormatQuickTimeUserData")]
 		FormatQuickTimeUserData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Metadata of unknown origin, for example metadata provided by a generic interface such as the AudioToolbox audio file API.</summary>
 		[Field ("AVMetadataFormatUnknown")]
 		Unknown = 5,
 	}

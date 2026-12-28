@@ -46940,7 +46940,6 @@ T:AVFoundation.AVMetadataCatHeadObject
 T:AVFoundation.AVMetadataDogBodyObject
 T:AVFoundation.AVMetadataDogHeadObject
 T:AVFoundation.AVMetadataFaceObject
-T:AVFoundation.AVMetadataFormat
 T:AVFoundation.AVMetadataGroup
 T:AVFoundation.AVMetadataHumanBodyObject
 T:AVFoundation.AVMetadataHumanFullBodyObject

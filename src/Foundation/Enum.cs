@@ -232,15 +232,14 @@ namespace Foundation {
 
 	// Should mirror NSPropertyListMutabilityOptions, but currently
 	// not implemented (always use Immutable/0)
-	/// <summary>Apple states that functionality related to this class is not implemented.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Specifies the mutability of the objects created when reading a property list with <see cref="NSPropertyListSerialization" />.</summary>
 	[Native]
 	public enum NSPropertyListReadOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns immutable containers and values.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, but immutable leaf values.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, as well as mutable leaf values such as strings and data.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 

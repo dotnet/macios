@@ -825,7 +825,7 @@ namespace Security {
 
 	// typedef uint32_t SecTrustResultType;
 	// values are defined in Security.framework/Headers/SecTrust.h 
-	/// <summary>Result code for SecTrust.Evaluate</summary>
+	/// <summary>The result of evaluating the trust of a certificate with <see cref="SecTrust" />.</summary>
 	///     <remarks>In general both Proceed and Unspecified means you can trust the certificate, other values means it should not be trusted.</remarks>
 	[NativeName ("SecTrustResultType")]
 	public enum SecTrustResult {
@@ -834,7 +834,7 @@ namespace Security {
 		/// <summary>The certificate is trusted and the system is telling you to proceed with its intended usage.</summary>
 		Proceed,
 
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The user must confirm the trust of the certificate before proceeding.</summary>
 		[Deprecated (PlatformName.iOS, 7, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 9)]

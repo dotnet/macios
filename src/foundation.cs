@@ -1799,46 +1799,57 @@ namespace Foundation {
 		[Field ("NSCalendarIdentifierIslamicUmmAlQura")]
 		IslamicUmmAlQura = 15,
 
+		/// <summary>Bangla (Bengali) calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierBangla")]
 		Bangla,
 
+		/// <summary>Gujarati calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierGujarati")]
 		Gujarati,
 
+		/// <summary>Kannada calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierKannada")]
 		Kannada,
 
+		/// <summary>Malayalam calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierMalayalam")]
 		Malayalam,
 
+		/// <summary>Marathi calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierMarathi")]
 		Marathi,
 
+		/// <summary>Odia calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierOdia")]
 		Odia,
 
+		/// <summary>Tamil calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierTamil")]
 		Tamil,
 
+		/// <summary>Telugu calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierTelugu")]
 		Telugu,
 
+		/// <summary>Vikram Samvat calendar, used in India and Nepal.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierVikram")]
 		Vikram,
 
+		/// <summary>Dangi calendar, the traditional Korean calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierDangi")]
 		Dangi,
 
+		/// <summary>Vietnamese lunar calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierVietnamese")]
 		Vietnamese,

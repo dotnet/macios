@@ -68,16 +68,16 @@ namespace MonoTouchFixtures.Darwin {
 			}
 		}
 
-		[TestCase ("100% %s %n {0} caf\u00e9")]
-		[TestCase ("")]
-		public void LogText (string text)
+		[TestCase ("100% %s %n {0} caf\u00e9", "100% %s %n {0} caf\u00e9")]
+		[TestCase ("", null)]
+		public void LogText (string text, string expected)
 		{
 			var values = Capture (log => Assert.That (log.Log (text), Is.Zero, "Send text"));
-			Assert.That (values [0], Is.EqualTo (text), "Literal text");
+			Assert.That (values [0], Is.EqualTo (expected), "Literal text");
 		}
 
 		[TestCase ("{0}: 100% %s %n caf\u00e9", "value: 100% %s %n caf\u00e9")]
-		[TestCase (null, "")]
+		[TestCase (null, null)]
 		public void LogFormattedTextPreservesMessage (string format, string expected)
 		{
 			using var message = new Message (Message.Kind.Message);

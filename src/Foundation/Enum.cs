@@ -480,7 +480,7 @@ namespace Foundation {
 	public enum NSPostingStyle : ulong {
 		/// <summary>Posts the notification when the run loop is idle.</summary>
 		PostWhenIdle = 1,
-		/// <summary>Posts the notification at the end of the current run loop iteration.</summary>
+		/// <summary>Posts the notification at the end of the current run loop iteration, if the run loop is in one of the requested modes.</summary>
 		PostASAP = 2,
 		/// <summary>Posts the notification immediately, after coalescing.</summary>
 		Now = 3,

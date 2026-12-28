@@ -12559,124 +12559,137 @@ namespace AVFoundation {
 		AVTimedMetadataGroup TimedMetadataGroup { get; }
 	}
 
-	/// <summary>Enumerates barcode descriptions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the types of metadata objects, such as faces, bodies and machine-readable codes, that can be detected during capture.</summary>
 	[Flags]
 	enum AVMetadataObjectType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No metadata object type.</summary>
 		[Field (null)]
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a detected face.</summary>
 		[Field ("AVMetadataObjectTypeFace")]
 		Face = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Aztec code.</summary>
 		[Field ("AVMetadataObjectTypeAztecCode")]
 		AztecCode = 1 << 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 128 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode128Code")]
 		Code128Code = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Code")]
 		Code39Code = 1 << 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 mod 43 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Mod43Code")]
 		Code39Mod43Code = 1 << 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 93 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode93Code")]
 		Code93Code = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-13 barcode, including UPC-A.</summary>
 		[Field ("AVMetadataObjectTypeEAN13Code")]
 		EAN13Code = 1 << 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-8 barcode.</summary>
 		[Field ("AVMetadataObjectTypeEAN8Code")]
 		EAN8Code = 1 << 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a PDF417 code.</summary>
 		[Field ("AVMetadataObjectTypePDF417Code")]
 		PDF417Code = 1 << 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a QR code.</summary>
 		[Field ("AVMetadataObjectTypeQRCode")]
 		QRCode = 1 << 9,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a UPC-E barcode.</summary>
 		[Field ("AVMetadataObjectTypeUPCECode")]
 		UPCECode = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Interleaved 2 of 5 barcode.</summary>
 		[Field ("AVMetadataObjectTypeInterleaved2of5Code")]
 		Interleaved2of5Code = 1 << 11,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an ITF-14 barcode.</summary>
 		[Field ("AVMetadataObjectTypeITF14Code")]
 		ITF14Code = 1 << 12,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Data Matrix code.</summary>
 		[Field ("AVMetadataObjectTypeDataMatrixCode")]
 		DataMatrixCode = 1 << 13,
 
+		/// <summary>Identifies a detected cat's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeCatBody")]
 		CatBody = 1 << 14,
 
+		/// <summary>Identifies a detected dog's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeDogBody")]
 		DogBody = 1 << 15,
 
+		/// <summary>Identifies a detected human body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanBody")]
 		HumanBody = 1 << 16,
 
+		/// <summary>Identifies a detected salient object, which is an object that is likely to draw attention.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeSalientObject")]
 		SalientObject = 1 << 17,
 
+		/// <summary>Identifies a Codabar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeCodabarCode")]
 		CodabarCode = 1 << 18,
 
+		/// <summary>Identifies a GS1 DataBar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarCode")]
 		GS1DataBarCode = 1 << 19,
 
+		/// <summary>Identifies a GS1 DataBar Expanded barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarExpandedCode")]
 		GS1DataBarExpandedCode = 1 << 20,
 
+		/// <summary>Identifies a GS1 DataBar Limited barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarLimitedCode")]
 		GS1DataBarLimitedCode = 1 << 21,
 
+		/// <summary>Identifies a Micro QR code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroQRCode")]
 		MicroQRCode = 1 << 22,
 
+		/// <summary>Identifies a MicroPDF417 code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroPDF417Code")]
 		MicroPdf417Code = 1 << 23,
 
+		/// <summary>Identifies a detected full human body.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanFullBody")]
 		HumanFullBody = 1 << 24,
 
 #if !XAMCORE_5_0
+		/// <summary>Use <see cref="CatHead" /> instead.</summary>
 		[Obsolete ("Use 'CatHead' instead.")]
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		AVMetadataObjectTypeCatHead = 1 << 25,
 #endif
 
+		/// <summary>Identifies a detected cat's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeCatHead")]
 		CatHead = 1 << 25,
 
+		/// <summary>Identifies a detected dog's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeDogHead")]
 		DogHead = 1 << 26,

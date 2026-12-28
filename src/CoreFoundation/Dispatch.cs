@@ -840,8 +840,7 @@ namespace CoreFoundation {
 			static extern /* dispatch_queue_attr_t */ IntPtr dispatch_queue_attr_make_with_qos_class (/* dispatch_queue_attr_t _Nullable */ IntPtr attr, /* dispatch_qos_class_t */ DispatchQualityOfService qos_class, int relative_priority);
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies how a dispatch queue creates autorelease pools for the work items it runs.</summary>
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("tvos")]
@@ -849,11 +848,11 @@ namespace CoreFoundation {
 		[Native]
 		public enum AutoreleaseFrequency : ulong /* unsigned long */
 		{
-			/// <summary>To be added.</summary>
+			/// <summary>Use the autorelease behavior of the queue's target queue. This is the default for queues created by the app.</summary>
 			Inherit = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Wrap each work item in its own autorelease pool.</summary>
 			WorkItem = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Don't create autorelease pools for individual work items.</summary>
 			Never = 2,
 		}
 #endif // !COREBUILD

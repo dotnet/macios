@@ -2048,7 +2048,7 @@ namespace Intents {
 		InsufficientFunds,
 		/// <summary>Indicates that the payee has no account.</summary>
 		NoAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The selected payee does not have a valid handle for receiving the payment.</summary>
 		NoValidHandle,
 	}
 

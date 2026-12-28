@@ -28,11 +28,11 @@ namespace AuthenticationServices {
 	[Native]
 	[ErrorDomain ("ASCredentialIdentityStoreErrorDomain")]
 	public enum ASCredentialIdentityStoreErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because of an internal error.</summary>
 		InternalError = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is disabled.</summary>
 		StoreDisabled = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is busy. Try the operation again later.</summary>
 		StoreBusy = 2,
 	}
 

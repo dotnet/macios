@@ -114,19 +114,20 @@ namespace CarPlay {
 		Dark = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the layouts that CarPlay can use to display a maneuver.</summary>
 	[NoTV, NoMac]
 	[Flags]
 	[Native]
 	enum CPManeuverDisplayStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The system chooses the layout.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>The maneuver symbol is displayed before the instructions.</summary>
 		LeadingSymbol,
-		/// <summary>To be added.</summary>
+		/// <summary>The maneuver symbol is displayed after the instructions.</summary>
 		TrailingSymbol,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the maneuver symbol is displayed.</summary>
 		SymbolOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the maneuver instructions are displayed.</summary>
 		InstructionOnly,
 	}
 

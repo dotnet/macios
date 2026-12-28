@@ -47272,7 +47272,6 @@ T:CarPlay.CPListImageRowItemImageGridElement
 T:CarPlay.CPListImageRowItemRowElement
 T:CarPlay.CPListTemplateDetailsHeader
 T:CarPlay.CPLocationCoordinate3D
-T:CarPlay.CPManeuverDisplayStyle
 T:CarPlay.CPMapPanel
 T:CarPlay.CPMapPanelButtonConfiguration
 T:CarPlay.CPMapPanelItem

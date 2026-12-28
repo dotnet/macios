@@ -2161,16 +2161,15 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerate the linguistic units recognized by the <see cref="Foundation.NSLinguisticTagger" /> class.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLinguisticTaggerUnit : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Tags individual words.</summary>
 		Word,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags sentences.</summary>
 		Sentence,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags paragraphs.</summary>
 		Paragraph,
-		/// <summary>To be added.</summary>
+		/// <summary>Tags the whole document.</summary>
 		Document,
 	}
 

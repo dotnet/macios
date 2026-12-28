@@ -40,6 +40,10 @@ If you are interested in fixing issues and contributing directly to the code bas
 - [Coding Guidelines](https://github.com/dotnet/macios/wiki/How-to-Contribute#coding-guidelines)
 - [Submitting pull requests](https://github.com/dotnet/macios/wiki/How-to-Contribute#pull-requests)
 
+Build-only recipes print a single `BUILD` line for each .NET build and save
+diagnostics in a `.binlog` file. CI collects binlogs as build artifacts.
+Use `make V=1` to print detailed build output as well.
+
 ## Downloads
 
 Install the .NET workloads for Apple platforms using the .NET CLI:

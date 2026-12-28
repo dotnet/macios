@@ -151,6 +151,7 @@ namespace Introspection {
 			{ "Bsln", All }, // OpenType baseline tag
 			{ "Bssid", All & ~ApplePlatform.TVOS }, // wireless network identifier
 			{ "Btle", ApplePlatform.MacOSX }, // Bluetooth Low Energy
+			{ "Bto", All }, // CIConvertRGBtoLab follows the native filter name
 			{ "Cabac", All }, // video coding acronym
 			{ "Caf", All }, // acronym: Core Audio Format
 			{ "Callables", All }, // valid English plural
@@ -224,7 +225,6 @@ namespace Introspection {
 			{ "Depthwise", All }, // ML convolution term
 			{ "Dequantize", All }, // signal processing term
 			{ "Despeckle", All }, // image noise correction term
-			{ "Dfsi", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // Apple API abbreviation
 			{ "Dhe", All }, // Diffie–Hellman key exchange
 			{ "Dhs", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // Apple API abbreviation
 			{ "Dhwio", All }, // tensor layout abbrev

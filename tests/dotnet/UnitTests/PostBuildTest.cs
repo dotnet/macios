@@ -72,7 +72,7 @@ namespace Xamarin.Tests {
 			// framework bundles and uses the plist bundle identifier.
 			var project = "MySimpleApp";
 			var configuration = "Release";
-			var assemblyName = "My Simple.App-Test";
+			var assemblyName = "My Simple.App_T\u00e9st";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
@@ -112,7 +112,7 @@ namespace Xamarin.Tests {
 				var fwBundleId = plist!.GetString ("CFBundleIdentifier")?.Value;
 				Assert.That (fwBundleId, Does.StartWith (bundleIdentifier + "."), $"CFBundleIdentifier for {fwName}.framework should start with the app bundle identifier");
 				if (fwDir == r2rFramework)
-					Assert.That (fwBundleId, Is.EqualTo (bundleIdentifier + ".r2r.My-Simple.App-Test"), "ReadyToRun framework CFBundleIdentifier");
+					Assert.That (fwBundleId, Is.EqualTo (bundleIdentifier + ".r2r.My-Simple.App-T-st"), "ReadyToRun framework CFBundleIdentifier");
 
 				var bundleExe = plist.GetString ("CFBundleExecutable")?.Value;
 				Assert.That (bundleExe, Is.EqualTo (fwName), $"CFBundleExecutable for {fwName}.framework");
@@ -470,7 +470,7 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath);
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
 			Clean (project_path);
 
 			string packageExtension;
@@ -498,6 +498,7 @@ namespace Xamarin.Tests {
 
 			var result = DotNet.AssertPublish (project_path, properties);
 
+			Assert.That (appPath, Does.Exist, "App existence");
 			Assert.That (pkgPath, Does.Exist, "ipa/pkg creation");
 			AssertApplicationArtifact (result.BinLogPath, pkgPath, platform, packageExtension, isDirectory: false);
 		}
@@ -594,6 +595,44 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties ();
 			var rv = DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-x64;maccatalyst-arm64")]
+		public void DefaultPublishUniversalApp (ApplePlatform platform, string expectedRuntimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, expectedRuntimeIdentifiers);
+
+			var project_path = GetProjectPath (project, expectedRuntimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties ();
+			// Release builds are universal by default when the minimum OS version is lower than 27.0
+			properties ["SupportedOSPlatformVersion"] = SdkVersions.DotNetMinMacCatalyst;
+			DotNet.AssertPublish (project_path, properties);
+			Assert.That (appPath, Does.Exist, "App existence");
+		}
+
+		[TestCase (ApplePlatform.MacOSX)]
+		public void PublishWithManualSelfContained (ApplePlatform platform)
+		{
+			// Publish a universal app with SelfContained=true. The .NET SDK used to put the host's RID
+			// in the output path of the outer build, so the universal app ended up in the wrong place.
+			var project = "MySimpleApp";
+			var configuration = "Release";
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform, configuration);
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath (project, runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["SelfContained"] = "true";
+			DotNet.AssertPublish (project_path, properties);
 			Assert.That (appPath, Does.Exist, "App existence");
 		}
 
@@ -969,6 +1008,7 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64")]
 		public void StaticFrameworksNotInPostProcessing (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			// https://github.com/dotnet/macios/issues/24840
@@ -984,9 +1024,11 @@ namespace Xamarin.Tests {
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = configuration;
-			// macOS and Mac Catalyst default to NoDSymUtil=true (dSYMs only generated when archiving),
-			// so explicitly disable it to test dSYM generation.
+			// macOS and Mac Catalyst default to NoDSymUtil=true and NoSymbolStrip=true (dSYMs are only generated and
+			// binaries only stripped when archiving), and simulator builds aren't stripped by default,
+			// so explicitly enable both to test dSYM generation and stripping.
 			properties ["NoDSymUtil"] = "false";
+			properties ["NoSymbolStrip"] = "false";
 
 			var result = DotNet.AssertBuild (project_path, properties);
 			var postProcessingItems = GetPostProcessingItems (result.BinLogPath);
@@ -999,6 +1041,17 @@ namespace Xamarin.Tests {
 			// because it's a static library and won't be in the app bundle.
 			var staticFrameworkItems = postProcessingItems.Where (i => i.ItemSpec.Contains ("XStaticArTest")).ToList ();
 			Assert.That (staticFrameworkItems, Is.Empty, $"Static framework XStaticArTest should not be in post-processing items. All items:\n\t{string.Join ("\n\t", postProcessingItems.Select (i => i.ItemSpec))}");
+
+			var framework = Path.Combine (appPath, GetFrameworksRelativePath (platform), "XTest.framework", "XTest");
+			var localSymbols = Configuration.CallNM (framework, "-m", "all").Where (v => v.Contains (" non-external ", StringComparison.Ordinal));
+			Assert.That (localSymbols, Is.Empty, "Framework should be stripped");
+
+			var dsym = Path.Combine (appPath, "..", "XTest.framework.dSYM");
+			Assert.That (dsym, Does.Exist, "Framework dSYM");
+			var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+			var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
+			var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsymBinary).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+			Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Framework dSYM UUIDs");
 		}
 
 		[Test]
@@ -1204,6 +1257,7 @@ namespace Xamarin.Tests {
 		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64")]
 		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			// https://github.com/dotnet/macios/issues/23076

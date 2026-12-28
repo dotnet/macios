@@ -2056,12 +2056,11 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the manner in which a <see cref="Foundation.NSCoder" /> fails. (See <see cref="Foundation.NSCoder.DecodingFailurePolicy" />)</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSDecodingFailurePolicy : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Raises an exception when decoding fails.</summary>
 		RaiseException,
-		/// <summary>To be added.</summary>
+		/// <summary>Stores the failure in <see cref="NSCoder.Error" /> and stops further decoding, returning <see langword="null" /> or zero values instead.</summary>
 		SetErrorAndReturn,
 	}
 

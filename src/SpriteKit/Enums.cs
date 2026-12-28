@@ -193,13 +193,13 @@ namespace SpriteKit {
 	/// <summary>Enumerates how a <see cref="SpriteKit.SKTileDefinition" /> kind may be rotated.</summary>
 	[Native]
 	public enum SKTileDefinitionRotation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image isn't rotated.</summary>
 		Angle0 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 90 degrees.</summary>
 		Angle90,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 180 degrees.</summary>
 		Angle180,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 270 degrees.</summary>
 		Angle270,
 	}
 

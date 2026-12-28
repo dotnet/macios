@@ -1456,6 +1456,7 @@ namespace Security {
 	}
 
 	/// <summary>Enumerates the predefined protocol version and cipher suite configurations for an <see cref="SslContext" />.</summary>
+	/// <remarks>Current systems don't enable RC4 cipher suites, even for configurations that used to include them.</remarks>
 	enum SslSessionConfig {
 		/// <summary>The default configuration, which includes 3DES cipher suites but not RC4 cipher suites.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]

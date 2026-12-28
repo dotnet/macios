@@ -51,19 +51,20 @@ namespace ModelIO {
 		Linear,
 	}
 
+	/// <summary>Specifies the order of the X, Y, and Z axes in a rotation transform operation.</summary>
 	[Native]
 	enum MDLTransformOpRotationOrder : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the X, Y, Z axis order.</summary>
 		Xyz = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the X, Z, Y axis order.</summary>
 		Xzy,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Y, X, Z axis order.</summary>
 		Yxz,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Y, Z, X axis order.</summary>
 		Yzx,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Z, X, Y axis order.</summary>
 		Zxy,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Z, Y, X axis order.</summary>
 		Zyx,
 	}
 

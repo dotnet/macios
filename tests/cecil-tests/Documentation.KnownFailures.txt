@@ -49403,7 +49403,6 @@ T:ModelIO.MDLPathAssetResolver
 T:ModelIO.MDLRelativeAssetResolver
 T:ModelIO.MDLSkeleton
 T:ModelIO.MDLTransformMatrixOp
-T:ModelIO.MDLTransformOpRotationOrder
 T:ModelIO.MDLTransformOrientOp
 T:ModelIO.MDLTransformRotateOp
 T:ModelIO.MDLTransformRotateXOp

@@ -1333,18 +1333,17 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values that specify the direction of text for a language.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSLocaleLanguageDirection : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The direction is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from left to right.</summary>
 		LeftToRight,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from right to left.</summary>
 		RightToLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from top to bottom.</summary>
 		TopToBottom,
-		/// <summary>To be added.</summary>
+		/// <summary>Text runs from bottom to top.</summary>
 		BottomToTop,
 	}
 

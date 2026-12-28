@@ -27,11 +27,11 @@ namespace MediaAccessibility {
 	/// <summary>Enumerates values that indicate whether to display captions only for translation, always, or only if an audio track language differs from the system.</summary>
 	[Native]
 	public enum MACaptionAppearanceDisplayType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Display only forced captions, such as translations of foreign-language dialog.</summary>
 		ForcedOnly = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Display captions in the system language when the language of the audio track is different, if such captions are available.</summary>
 		Automatic = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Always display the best available captions, whether closed captions, SDH or subtitles.</summary>
 		AlwaysOn = 2,
 	}
 

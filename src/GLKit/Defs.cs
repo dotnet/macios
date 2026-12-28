@@ -142,14 +142,13 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify the origin in the original source image.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Describes the position of the origin in a loaded texture.</summary>
 	public enum GLKTextureInfoOrigin {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture's origin is not known.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin is at the top-left corner of the texture.</summary>
 		TopLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin is at the bottom-left corner of the texture.</summary>
 		BottomLeft,
 	}
 

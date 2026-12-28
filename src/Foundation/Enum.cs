@@ -970,16 +970,15 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use when enumerating mounted volumes.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSVolumeEnumerationOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
 		// skip                  = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Omits hidden volumes.</summary>
 		SkipHiddenVolumes = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns file reference URLs instead of path-based URLs.</summary>
 		ProduceFileReferenceUrls = 1 << 2,
 	}
 

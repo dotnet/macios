@@ -148,7 +148,7 @@ namespace CloudKit {
 		RecordZone = 2,
 		/// <summary>A notification was marked as having been read.</summary>
 		ReadNotification = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A <see cref="CloudKit.CKDatabaseSubscription" /> detected a change in a database.</summary>
 		Database = 4,
 	}
 

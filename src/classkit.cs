@@ -62,8 +62,10 @@ namespace ClassKit {
 		Audio,
 		/// <summary>Indicates a context for a video.</summary>
 		Video,
+		/// <summary>Indicates a context for a course.</summary>
 		[iOS (13, 4)]
 		Course,
+		/// <summary>Indicates a custom context type, whose user-visible name is stored in <see cref="ClassKit.CLSContext.CustomTypeName" />.</summary>
 		[iOS (13, 4)]
 		Custom,
 	}

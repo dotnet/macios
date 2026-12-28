@@ -267,7 +267,7 @@ namespace Accelerate {
 		GetTempBufferSize = 128,
 		/// <summary>Log a human-readable diagnostic message when an error occurs. Only supported by some functions.</summary>
 		PrintDiagnosticsToConsole = 256,
-		/// <summary>Use the memory provided by the caller instead of allocating new memory.</summary>
+		/// <summary>Use the memory provided by the caller instead of allocating new memory. Some functions take ownership of the provided buffer; see the documentation of each function.</summary>
 		NoAllocate = 512,
 	}
 

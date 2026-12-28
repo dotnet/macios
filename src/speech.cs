@@ -32,6 +32,7 @@ namespace Speech {
 		Completed = 4,
 	}
 
+	/// <summary>Enumerates the types of tasks for which speech recognition is used.</summary>
 	[Native]
 	[TV (18, 0)]
 	public enum SFSpeechRecognitionTaskHint : long {

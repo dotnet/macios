@@ -50120,7 +50120,6 @@ T:Speech.SFSpeechLanguageModel
 T:Speech.SFSpeechLanguageModelConfiguration
 T:Speech.SFSpeechLanguageModelPrepareCustomModelHandler
 T:Speech.SFSpeechRecognitionMetadata
-T:Speech.SFSpeechRecognitionTaskHint
 T:Speech.SFVoiceAnalytics
 T:SpriteKit.SKNodeEvent_NSEvent
 T:SpriteKit.SKTextureAtlasLoadCallback

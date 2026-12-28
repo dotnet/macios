@@ -153,48 +153,47 @@ namespace GLKit {
 	}
 
 	// GLuint (we'll keep `int` for compatibility) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify errors relating to texture loading.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Error codes reported by the GLKit texture loader.</summary>
 	public enum GLKTextureLoaderError {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not locate the specified file or URL.</summary>
 		FileOrURLNotFound = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The supplied data object is not valid input for the texture loader.</summary>
 		InvalidNSData = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The supplied Core Graphics image is not valid input for the texture loader.</summary>
 		InvalidCGImage = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not determine how to interpret the supplied path.</summary>
 		UnknownPathType = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader did not recognize the file format.</summary>
 		UnknownFileType = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the PVR texture atlas.</summary>
 		PVRAtlasUnsupported = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The file list for a cube map does not contain one file for each of its six faces.</summary>
 		CubeMapInvalidNumFiles = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Uploading the compressed texture to OpenGL failed.</summary>
 		CompressedTextureUpload = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Uploading the uncompressed texture to OpenGL failed.</summary>
 		UncompressedTextureUpload = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The dimensions supplied for the cube map are unsupported.</summary>
 		UnsupportedCubeMapDimensions = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the source image's bit depth.</summary>
 		UnsupportedBitDepth = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the format used in the PVR file.</summary>
 		UnsupportedPVRFormat = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not prepare the source data for upload.</summary>
 		DataPreprocessingFailure = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Mipmaps are not supported for this texture.</summary>
 		MipmapUnsupported = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the image orientation.</summary>
 		UnsupportedOrientation = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not change the image orientation.</summary>
 		ReorientationFailure = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not multiply the image's color components by alpha.</summary>
 		AlphaPremultiplicationFailure = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The OpenGL ES rendering context is invalid.</summary>
 		InvalidEAGLContext = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture format is incompatible with sRGB loading.</summary>
 		IncompatibleFormatSRGB = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested OpenGL texture target is unsupported.</summary>
 		UnsupportedTextureTarget = 19,
 	}
 

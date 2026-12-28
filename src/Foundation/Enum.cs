@@ -1099,9 +1099,9 @@ namespace Foundation {
 	public enum NSRoundingMode : ulong {
 		/// <summary>Rounds to the closest value. Halfway values are rounded away from zero.</summary>
 		Plain,
-		/// <summary>Rounds down to the closest possible value.</summary>
+		/// <summary>Rounds toward negative infinity, so 1.2 becomes 1 and -1.2 becomes -2.</summary>
 		Down,
-		/// <summary>Rounds up to the closest possible value.</summary>
+		/// <summary>Rounds toward positive infinity, so 1.2 becomes 2 and -1.2 becomes -1.</summary>
 		Up,
 		/// <summary>Rounds to the closest value. Halfway values are rounded so that the last digit is even.</summary>
 		Bankers,

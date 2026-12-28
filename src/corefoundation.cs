@@ -275,7 +275,7 @@ namespace CoreFoundation {
 		[Field ("kCFStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>Converts characters to their Unicode names, such as <c>\N{LATIN SMALL LETTER A}</c>.</summary>
+		/// <summary>Converts characters that aren't ASCII to their Unicode names, such as <c>\N{LATIN CAPITAL LETTER U WITH DIAERESIS}</c>.</summary>
 		[Field ("kCFStringTransformToUnicodeName")]
 		ToUnicodeName,
 

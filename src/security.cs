@@ -1457,8 +1457,9 @@ namespace Security {
 		EcdsaSignatureMessageRfc4754Sha512,
 	}
 
+	/// <summary>Enumerates the predefined protocol version and cipher suite configurations for an <see cref="SslContext" />.</summary>
 	enum SslSessionConfig {
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The default configuration, which includes 3DES cipher suites but not RC4 cipher suites.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1466,19 +1467,19 @@ namespace Security {
 		[Field ("kSSLSessionConfig_default")]
 		Default,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration: TLS 1.2 with only perfect forward secrecy (PFS) cipher suites.</summary>
 		[Field ("kSSLSessionConfig_ATSv1")]
 		Ats1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration without perfect forward secrecy (PFS): TLS 1.2, including cipher suites without PFS.</summary>
 		[Field ("kSSLSessionConfig_ATSv1_noPFS")]
 		Ats1NoPfs,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites, but without 3DES or RC4.</summary>
 		[Field ("kSSLSessionConfig_standard")]
 		Standard,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and 3DES.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1486,11 +1487,11 @@ namespace Security {
 		[Field ("kSSLSessionConfig_RC4_fallback")]
 		RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 only, with the default cipher suites and the fallback signaling cipher suite value (SCSV).</summary>
 		[Field ("kSSLSessionConfig_TLSv1_fallback")]
 		Tls1Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus RC4 and 3DES, and the fallback signaling cipher suite value (SCSV).</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1498,19 +1499,19 @@ namespace Security {
 		[Field ("kSSLSessionConfig_TLSv1_RC4_fallback")]
 		Tls1RC4Fallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus older cipher suites, such as RC4.</summary>
 		[Field ("kSSLSessionConfig_legacy")]
 		Legacy,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with the default cipher suites plus RC4 and DHE cipher suites.</summary>
 		[Field ("kSSLSessionConfig_legacy_DHE")]
 		LegacyDhe,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.2 with only anonymous cipher suites.</summary>
 		[Field ("kSSLSessionConfig_anonymous")]
 		Anonymous,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0 through TLS 1.2, with 3DES but not RC4.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]
@@ -1518,7 +1519,7 @@ namespace Security {
 		[Field ("kSSLSessionConfig_3DES_fallback")]
 		ThreeDesFallback,
 
-		/// <summary>To be added.</summary>
+		/// <summary>TLS 1.0, with the default cipher suites plus 3DES, but not RC4.</summary>
 		[Deprecated (PlatformName.iOS, 11, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Deprecated (PlatformName.TvOS, 11, 0)]

@@ -1001,15 +1001,14 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of options for use with <see cref="Foundation.NSFileManager.Replace(Foundation.NSUrl,Foundation.NSUrl,System.String,Foundation.NSFileManagerItemReplacementOptions,out Foundation.NSUrl,out Foundation.NSError)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSFileManagerItemReplacementOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses only the metadata of the new item, instead of merging in the metadata of the original item.</summary>
 		UsingNewMetadataOnly = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Keeps the backup item after the original item has been replaced.</summary>
 		WithoutDeletingBackupItem = 1 << 1,
 	}
 

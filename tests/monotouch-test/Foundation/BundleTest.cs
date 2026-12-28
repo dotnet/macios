@@ -125,7 +125,9 @@ namespace MonoTouchFixtures.Foundation {
 		public void ExecutableArchitectures ()
 		{
 			var expected = RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? NSBundleExecutableArchitecture.ARM64 : NSBundleExecutableArchitecture.X86_64;
-			Assert.That (main.ExecutableArchitectures, Does.Contain (expected), "MainBundle");
+			// Avoid NUnit's collection constraints: they need generic code that NativeAOT doesn't generate for this enum array.
+			var architectures = main.ExecutableArchitectures ?? [];
+			Assert.That (Array.IndexOf (architectures, expected), Is.GreaterThanOrEqualTo (0), $"MainBundle: {string.Join (", ", architectures)}");
 
 			var path = Path.Combine (Path.GetTempPath (), $"{Guid.NewGuid ()}.bundle");
 			Directory.CreateDirectory (path);

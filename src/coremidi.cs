@@ -47,14 +47,14 @@ namespace CoreMidi {
 
 
 	/// <summary>An enumeration whose values specify which hosts are eligible to connect to a MIDI network session.</summary>
-	/// <remarks>This is the type of the <see cref="CoreMidi.MidiNetworkSession.ConnectionPolicy" /> property.</remarks>
+	/// <remarks>This is the type of the <c>MidiNetworkSession.ConnectionPolicy</c> property.</remarks>
 	[TV (15, 0)]
 	// NSUInteger -> MIDINetworkSession.h
 	[Native]
 	public enum MidiNetworkConnectionPolicy : ulong {
 		/// <summary>No hosts can connect to the session.</summary>
 		NoOne,
-		/// <summary>Only hosts in the session's contacts list (<see cref="CoreMidi.MidiNetworkSession.Contacts" />) can connect to the session.</summary>
+		/// <summary>Only hosts in the session's contacts list (<c>MidiNetworkSession.Contacts</c>) can connect to the session.</summary>
 		HostsInContactsList,
 		/// <summary>Any host can connect to the session.</summary>
 		Anyone,

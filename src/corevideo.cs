@@ -523,7 +523,7 @@ namespace CoreVideo {
 		[Field ("kCVImageBufferTransferFunction_UseGamma")]
 		UseGamma,
 
-		/// <summary>The ITU-R BT.2020 transfer function. This is equivalent to <see cref="ItuR709_2" />, which is preferred.</summary>
+		/// <summary>The ITU-R BT.2020 transfer function. This is equivalent to <see cref="CoreVideo.CVImageBufferTransferFunction.ItuR709_2" />, which is preferred.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_2020")]
 		ItuR2020,
 

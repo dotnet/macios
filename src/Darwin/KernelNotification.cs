@@ -286,10 +286,10 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (eventList));
 
 			if (changeList.Length < 1)
-				throw new ArgumentOutOfRangeException ("eventList must contain at least one element", nameof (eventList));
+				throw new ArgumentOutOfRangeException (nameof (changeList), "changeList must contain at least one element");
 
 			if (eventList.Length < 1)
-				throw new ArgumentOutOfRangeException ("changeList must contain at least one element", nameof (changeList));
+				throw new ArgumentOutOfRangeException (nameof (eventList), "eventList must contain at least one element");
 
 			return KEvent (changeList, changeList.Length, eventList, eventList.Length, ToTimespec (timeout));
 		}
@@ -311,16 +311,16 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (eventList));
 
 			if (changeList.Length < 1)
-				throw new ArgumentOutOfRangeException ("eventList must contain at least one element", nameof (eventList));
+				throw new ArgumentOutOfRangeException (nameof (changeList), "changeList must contain at least one element");
 
 			if (eventList.Length < 1)
-				throw new ArgumentOutOfRangeException ("changeList must contain at least one element", nameof (changeList));
+				throw new ArgumentOutOfRangeException (nameof (eventList), "eventList must contain at least one element");
 
 			if (changeList.Length < nChanges)
-				throw new ArgumentOutOfRangeException ("nChanges is larger than the number of elements in changeList", nameof (nChanges));
+				throw new ArgumentOutOfRangeException (nameof (nChanges), "nChanges is larger than the number of elements in changeList");
 
 			if (eventList.Length < nEvents)
-				throw new ArgumentOutOfRangeException ("nEvents is larger than the number of elements in eventList", nameof (nEvents));
+				throw new ArgumentOutOfRangeException (nameof (nEvents), "nEvents is larger than the number of elements in eventList");
 
 			unsafe {
 				fixed (KernelEvent* cp = changeList)

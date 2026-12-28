@@ -2097,7 +2097,7 @@ namespace Foundation {
 		ColonSeparatorInTime = 1 << 9,
 		/// <summary>Puts a colon in the time.</summary>
 		ColonSeparatorInTimeZone = 1 << 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes fractional seconds in the time.</summary>
 		FractionalSeconds = 1 << 11,
 		/// <summary>Includes the date in the string.</summary>
 		FullDate = Year | Month | Day | DashSeparatorInDate,

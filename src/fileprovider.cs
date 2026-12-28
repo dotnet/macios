@@ -165,7 +165,7 @@ namespace FileProvider {
 		NoSuchItem = -1005,
 		/// <summary>The provider rejected the deletion of the item. In Apple's headers this value is named <c>NSFileProviderErrorDeletionRejected</c>.</summary>
 		VersionOutOfDate = -1006,
-		/// <summary>A directory that isn't empty can't be deleted non-recursively.</summary>
+		/// <summary>The directory couldn't be deleted because it isn't empty.</summary>
 		DirectoryNotEmpty = -1007,
 		/// <summary>No file provider could be found in the app.</summary>
 		ProviderNotFound = -2001,
@@ -175,7 +175,7 @@ namespace FileProvider {
 		OlderExtensionVersionRunning = -2003,
 		/// <summary>The file provider registered in the system is a newer version than the one in this app.</summary>
 		NewerExtensionVersionFound = -2004,
-		/// <summary>Synchronization can't happen. When a provider returns this error for an item, the system doesn't retry syncing that item until the operating system or the extension is updated, or the item is modified on disk.</summary>
+		/// <summary>Synchronization can't happen. When a provider returns this error while creating or updating an item, the system doesn't retry syncing that item until the operating system or the extension is updated, or the item is modified on disk.</summary>
 		CannotSynchronize = -2005,
 		/// <summary>A directory couldn't be evicted because it contains items that can't be evicted.</summary>
 		NonEvictableChildren = -2006,

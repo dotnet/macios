@@ -28,13 +28,13 @@ namespace NetworkExtension {
 	[ErrorDomain ("NEDNSProxyErrorDomain")]
 	[Native]
 	enum NEDnsProxyManagerError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration is invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration is not enabled.</summary>
 		Disabled = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration needs to be loaded from preferences.</summary>
 		Stale = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration cannot be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 

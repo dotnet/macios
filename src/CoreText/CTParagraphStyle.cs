@@ -49,9 +49,9 @@ namespace CoreText {
 		Right = 1,
 		/// <summary>Centers text between the margins.</summary>
 		Center = 2,
-		/// <summary>Adjusts spacing to align text with both margins.</summary>
+		/// <summary>Aligns text with both margins, except for the last line, which uses natural alignment.</summary>
 		Justified = 3,
-		/// <summary>Uses left or right alignment according to the paragraph's natural writing direction.</summary>
+		/// <summary>Uses left or right alignment based on the direction of the first script in the paragraph.</summary>
 		Natural = 4,
 	}
 

@@ -1982,9 +1982,9 @@ namespace Intents {
 		FailureCredentialsUnverified,
 		/// <summary>Developers should use this code to indicate a failure in finding the account.</summary>
 		FailureAccountNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>The account search failed because the user must accept the terms and conditions.</summary>
 		FailureTermsAndConditionsAcceptanceRequired,
-		/// <summary>To be added.</summary>
+		/// <summary>The account search failed because the user is not eligible to use the service.</summary>
 		FailureNotEligible,
 	}
 

@@ -46,7 +46,7 @@ namespace CallKit {
 	public enum CXErrorCodeIncomingCallError : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
 		/// <summary>The UUID for the call already exists.</summary>
 		CallUuidAlreadyExists = 2,
@@ -54,8 +54,11 @@ namespace CallKit {
 		FilteredByDoNotDisturb = 3,
 		/// <summary>The caller is blocked.</summary>
 		FilteredByBlockList = 4,
+		/// <summary>The call was filtered because the device is in restricted sharing mode.</summary>
 		FilteredDuringRestrictedSharingMode = 5,
+		/// <summary>The call is protected.</summary>
 		CallIsProtected = 6,
+		/// <summary>The call was filtered because it includes sensitive participants.</summary>
 		FilteredBySensitiveParticipants = 7,
 	}
 

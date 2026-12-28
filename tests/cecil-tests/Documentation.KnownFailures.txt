@@ -73,9 +73,6 @@ F:AVFoundation.AVSampleCursorAudioDependencyInfo.IsIndependentlyDecodable
 F:AVFoundation.AVSampleCursorAudioDependencyInfo.PacketRefreshCount
 F:BrowserEngineKit.BEDirectionalTextRange.Length
 F:BrowserEngineKit.BEDirectionalTextRange.Offset
-F:CallKit.CXErrorCodeIncomingCallError.CallIsProtected
-F:CallKit.CXErrorCodeIncomingCallError.FilteredBySensitiveParticipants
-F:CallKit.CXErrorCodeIncomingCallError.FilteredDuringRestrictedSharingMode
 F:CallKit.CXErrorCodeRequestTransactionError.CallIsProtected
 F:ClassKit.CLSContextTopic.None
 F:ClassKit.CLSContextType.Course

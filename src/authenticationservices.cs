@@ -49,6 +49,7 @@ namespace AuthenticationServices {
 		UserInteractionRequired = 100,
 		/// <summary>The identity could not be found.</summary>
 		CredentialIdentityNotFound = 101,
+		/// <summary>A passkey registration request was rejected because one of the request's excluded credentials matches a known passkey.</summary>
 		MatchedExcludedCredential = 102,
 	}
 

@@ -91,8 +91,10 @@ Write-Host "INCLUDE_MAC=$includeMac, INCLUDE_MACCATALYST=$includeMacCatalyst, DO
 # Build the run-packaged-macos-tests tool
 $scriptDir = "$packageRoot/scripts/run-packaged-macos-tests"
 $toolDll = "$scriptDir/bin/Debug/run-packaged-macos-tests.dll"
-Write-Host "Building run-packaged-macos-tests tool..."
-dotnet build "$scriptDir/run-packaged-macos-tests.csproj"
+$toolBinlog = "$Env:SYSTEM_DEFAULTWORKINGDIRECTORY/$Env:BUILD_REPOSITORY_TITLE/jenkins-results/tests/run-packaged-macos-tests.binlog"
+$Env:DOTNET_NOLOGO = "1"
+Write-Host "BUILD    run-packaged-macos-tests.csproj"
+dotnet build "$scriptDir/run-packaged-macos-tests.csproj" "-bl:$toolBinlog" --nologo -noconsolelogger -tl:off
 if ($LASTEXITCODE -ne 0) {
   Write-Host "##vso[task.logissue type=error]Failed to build run-packaged-macos-tests tool"
   exit 1

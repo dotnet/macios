@@ -1228,6 +1228,15 @@ namespace bgen {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The member &apos;{0}.{1}&apos; has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads..
+        /// </summary>
+        internal static string BI1133 {
+            get {
+                return ResourceManager.GetString("BI1133", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The availability attributes on &apos;{0}&apos; are contradictory: it is both introduced and unavailable on &apos;{1}&apos;. Remove one of the conflicting attributes..
         /// </summary>
         internal static string BI1135 {

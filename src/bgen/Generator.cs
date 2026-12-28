@@ -3838,11 +3838,10 @@ public partial class Generator : IMemberGatherer {
 		if (disposes.Length > 0)
 			print (sw, disposes.ToString ());
 		if ((postget is not null) && (postget.Length > 0)) {
-			print ("#pragma warning disable 168");
 			for (int i = 0; i < postget.Length; i++) {
-				if (IsDisableForNewRefCount (postget [i], type))
+				var field = GetPostGetField (postget [i], type);
+				if (field is null)
 					continue;
-
 
 				bool version_check = false;
 				if (CurrentPlatform != PlatformName.MacOSX) {
@@ -3854,8 +3853,8 @@ public partial class Generator : IMemberGatherer {
 						var caller_avail = GetIntroduced (mi, propInfo!) ?? iOSIntroducedDefault;
 						if (caller_avail.Version < postget_avail.Version) {
 							version_check = true;
-							print ("var postget{0} = {4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null;",
-								i,
+							print ("{0} = {4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null;",
+								field,
 								postget_avail.Version!.Major,
 								postget_avail.Version.Minor,
 								postget [i].MethodName,
@@ -3864,9 +3863,9 @@ public partial class Generator : IMemberGatherer {
 					}
 				}
 				if (!version_check)
-					print ("var postget{0} = {1};", i, postget [i].MethodName);
+					print ("{0} = {1};", field, postget [i].MethodName);
+				print ("MarkDirty ();");
 			}
-			print ("#pragma warning restore 168");
 		}
 
 		if (AttributeManager.HasAttribute<FactoryAttribute> (mi))
@@ -3934,12 +3933,22 @@ public partial class Generator : IMemberGatherer {
 		return GetProperty (@this, ReflectionExtensions.GetBaseType (type, this));
 	}
 
-	bool IsDisableForNewRefCount (PostGetAttribute @this, Type type)
+	// Fields for [PostGet] properties declared in a base class, whose own backing fields are private.
+	readonly SortedSet<string> inherited_postget_fields = new (StringComparer.Ordinal);
+
+	// Returns the field that keeps the property's value alive, or null if the value doesn't need to be kept alive.
+	string? GetPostGetField (PostGetAttribute @this, Type type)
 	{
-		var p = GetProperty (@this, type);
-		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p);
-		var sem = ea [0].ArgumentSemantic;
-		return (sem != ArgumentSemantic.Assign && sem != ArgumentSemantic.Weak); // also cover UnsafeUnretained
+		var p = GetProperty (@this, type) ?? throw new InvalidOperationException ($"Could not find the property '{@this.MethodName}' specified by [PostGet] in '{type.FullName}'.");
+		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p) [0];
+		if (!DoesPropertyNeedBackingField (p) || DoesPropertyNeedDirtyCheck (p, ea) || AttributeManager.HasAttribute<StaticAttribute> (p))
+			return null;
+		if (p.DeclaringType == type)
+			return $"__mt_{p.Name}_var";
+
+		var field = $"__mt_{p.Name}_postget_var";
+		inherited_postget_fields.Add (field);
+		return field;
 	}
 
 	public IEnumerable<MethodInfo> GetTypeContractMethods (Type source)
@@ -6168,6 +6177,7 @@ public partial class Generator : IMemberGatherer {
 
 		string TypeName = Nomenclator.GetGeneratedTypeName (type);
 		indent = 0;
+		inherited_postget_fields.Clear ();
 		var instance_fields_to_clear_on_dispose = new List<string> ();
 		var gtype = GeneratedTypes.Lookup (type);
 		var appearance_selectors = gtype.ImplementsAppearance ? gtype.AppearanceSelectors : null;
@@ -7505,6 +7515,12 @@ public partial class Generator : IMemberGatherer {
 						}
 					}
 				}
+			}
+
+			foreach (var field in inherited_postget_fields) {
+				print_generated_code ();
+				print ("object? {0};", field);
+				instance_fields_to_clear_on_dispose.Add (field);
 			}
 
 			//

@@ -965,12 +965,21 @@ namespace Test {
 			Assert.That (contents, Does.Not.Contain ("does not derive from NSObject"), "Protocol wrappers are accepted");
 
 			var owner = bgen.ApiAssembly.MainModule.Types.Single (v => v.FullName == "WrappedProtocol.DelegateOwner");
+			var constructor = owner.Methods.Single (v => v.IsConstructor && v.Parameters.Count == 2);
 			foreach (var name in new [] { "WeakDelegate", "WeakDataSource" }) {
 				var property = owner.Properties.Single (v => v.Name == name);
+				var fieldName = $"__mt_{name}_var";
 				Assert.That (property.GetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld), Is.False, $"{name} getter must not cache native values");
-				Assert.That (property.SetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == $"__mt_{name}_var"), Is.True, $"{name} setter must keep managed assignments alive");
+				Assert.That (property.SetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == fieldName), Is.True, $"{name} setter must keep managed assignments alive");
+				Assert.That (constructor.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == fieldName), Is.True, $"PostGet must keep constructor assignments to {name} alive");
 				bgen.AssertApiCallsMethod (property.SetMethod, "MarkDirty", $"{name} setter must preserve the managed wrapper");
 			}
+			bgen.AssertApiCallsMethod (constructor, "MarkDirty", "PostGet must preserve the managed wrapper");
+
+			var derivedOwner = bgen.ApiAssembly.MainModule.Types.Single (v => v.FullName == "WrappedProtocol.DerivedDelegateOwner");
+			var derivedConstructor = derivedOwner.Methods.Single (v => v.IsConstructor && v.Parameters.Count == 1 && v.Parameters [0].ParameterType.FullName == "Foundation.NSObject");
+			Assert.That (derivedConstructor.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.DeclaringType.FullName == derivedOwner.FullName), Is.True, "PostGet must keep the value of an inherited property alive");
+			bgen.AssertApiCallsMethod (derivedConstructor, "MarkDirty", "PostGet must preserve the derived managed wrapper");
 		}
 
 		[Test]

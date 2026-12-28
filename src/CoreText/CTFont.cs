@@ -2200,14 +2200,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLowerCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLowerCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the glyph style used to display lowercase letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ordinary lowercase glyphs.</summary>
 			DefaultLowerCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters using the font's small capitals.</summary>
 			LowerCaseSmallCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters using petite capitals, which are smaller than small capitals.</summary>
 			LowerCasePetiteCaps = 2,
 		}
 

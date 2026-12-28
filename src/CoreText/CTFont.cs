@@ -1132,9 +1132,10 @@ namespace CoreText {
 			HyphenToEnDashOn = 2,
 			/// <summary>Disables the contextual substitution of an en dash for a hyphen.</summary>
 			HyphenToEnDashOff = 3,
-			/// <summary>Requests the slashed zero glyph when the font provides it.</summary>
+			/// <summary>Enables the font's zero-glyph substitution.</summary>
+			/// <remarks>Apple's Font Feature Registry defines this selector as requesting an unslashed zero when the font provides one.</remarks>
 			SlashedZeroOn = 4,
-			/// <summary>Disables substitution of a slashed zero glyph.</summary>
+			/// <summary>Disables the font's zero-glyph substitution.</summary>
 			SlashedZeroOff = 5,
 			/// <summary>Displays adjacent question and exclamation marks as a single interrobang glyph.</summary>
 			FormInterrobangOn = 6,

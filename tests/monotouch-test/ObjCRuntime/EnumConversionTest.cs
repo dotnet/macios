@@ -64,9 +64,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			using var callbacks = new EnumCallbacks ();
 			var value = NSImageInterpolation.Medium;
 			var pointer = (IntPtr) (&value);
-			var result = Messaging.IntPtr_objc_msgSend_IntPtr (callbacks.Handle, Selector.GetHandle ("echoEnumPointer:"), pointer);
+			Messaging.void_objc_msgSend_IntPtr (callbacks.Handle, Selector.GetHandle ("setEnumPointer:"), pointer);
 			Assert.That (callbacks.ReceivedPointer, Is.EqualTo (pointer), "Pointer argument");
-			Assert.That (result, Is.EqualTo (pointer), "Pointer return");
+			Assert.That (callbacks.ReceivedValue, Is.EqualTo (value), "Pointed value");
 		}
 
 #if !XAMCORE_5_0
@@ -199,11 +199,11 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			public NSImageResizingMode ResizingMode { get; set; }
 			public IntPtr ReceivedPointer { get; private set; }
 
-			[Export ("echoEnumPointer:")]
-			public unsafe NSImageInterpolation* EchoEnumPointer (NSImageInterpolation* value)
+			[Export ("setEnumPointer:")]
+			public unsafe void SetEnumPointer (NSImageInterpolation* value)
 			{
 				ReceivedPointer = (IntPtr) value;
-				return value;
+				ReceivedValue = *value;
 			}
 
 			public long Increment (long value)

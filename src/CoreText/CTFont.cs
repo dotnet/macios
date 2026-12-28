@@ -1538,28 +1538,27 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTransliteration : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTransliteration.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects a different script or reading for display without changing the underlying text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays glyphs in the original script.</summary>
 			NoTransliteration = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hanja using their Hangul readings.</summary>
 			HanjaToHangul = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hiragana using corresponding Katakana forms.</summary>
 			HiraganaToKatakana = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Katakana using corresponding Hiragana forms.</summary>
 			KatakanaToHiragana = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hiragana or Katakana using Roman letters.</summary>
 			KanaToRomanization = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays romanized Japanese using Hiragana forms.</summary>
 			RomanizationToHiragana = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays romanized Japanese using Katakana forms.</summary>
 			RomanizationToKatakana = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the second Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltOne = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the third Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltTwo = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the fourth Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltThree = 9,
 		}
 

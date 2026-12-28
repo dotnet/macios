@@ -65,7 +65,6 @@ typedef enum {
 
 /* metadata/metadata.h */
 typedef struct _MonoObject MonoClass;
-typedef struct _MonoDomain MonoDomain;
 typedef struct _MonoObject MonoMethod;
 typedef struct _MonoMethodSignature MonoMethodSignature;
 typedef struct _MonoObject MonoType;

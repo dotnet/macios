@@ -91,19 +91,17 @@ namespace VideoToolbox {
 		/// <summary>The session malfunctioned.</summary>
 		SessionMalfunction = -17691,
 		/// <summary>The video decoder requires Rosetta to run.</summary>
-		[MacCatalyst (13, 1)]
 		DecoderNeedsRosetta = -17692,
 		/// <summary>The video encoder requires Rosetta to run.</summary>
-		[MacCatalyst (13, 1)]
 		EncoderNeedsRosetta = -17693,
 		/// <summary>The video decoder is missing a reference frame needed to decode the frame.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		VideoDecoderReferenceMissing = -17694,
 		/// <summary>The video decoder couldn't send a message to the output callback.</summary>
-		[iOS (15, 0), MacCatalyst (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0)]
 		VideoDecoderCallbackMessaging = -17695,
 		/// <summary>The video decoder failed with an unknown error.</summary>
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		VideoDecoderUnknownErr = -17696,
 		/// <summary>The video decoder or encoder extension is disabled.</summary>
 		ExtensionDisabledErr = -17697,
@@ -274,10 +272,8 @@ namespace VideoToolbox {
 		/// <summary>The H.263 compression format, profile 3, level 4.5.</summary>
 		H263Profile3Level45,
 		/// <summary>The HEVC compression format, main profile. Determine the level automatically.</summary>
-		[MacCatalyst (13, 1)]
 		HevcMainAutoLevel,
 		/// <summary>The HEVC compression format, main 10 profile. Determine the level automatically.</summary>
-		[MacCatalyst (13, 1)]
 		HevcMain10AutoLevel,
 	}
 
@@ -436,7 +432,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Image scaling options.</summary>
-	[MacCatalyst (13, 1)]
 	public enum VTScalingMode {
 		/// <summary>The scaling mode isn't set.</summary>
 		Unset,
@@ -451,7 +446,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Chroma downsampling techniques.</summary>
-	[MacCatalyst (13, 1)]
 	public enum VTDownsamplingMode {
 		/// <summary>The downsampling mode isn't set.</summary>
 		Unset,
@@ -463,7 +457,6 @@ namespace VideoToolbox {
 
 	/// <summary>Enumerates how HDR metadata is inserted into encoded video.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum HdrMetadataInsertionMode {
 		/// <summary>Don't insert HDR metadata.</summary>
 		[Field ("kVTHDRMetadataInsertionMode_None")]
@@ -480,7 +473,7 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Enumerates the rotations of video.</summary>
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	public enum VTRotation {
 		/// <summary>No rotation.</summary>
 		[DefaultEnumValue]

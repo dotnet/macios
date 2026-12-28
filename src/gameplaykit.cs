@@ -42,7 +42,7 @@ namespace GameplayKit {
 	public enum GKRTreeSplitStrategy : long {
 		/// <summary>Divides the entries in half by insertion order.</summary>
 		Halve = 0,
-		/// <summary>Finds a spatial dividing line with half the entries on each side.</summary>
+		/// <summary>Splits the node along the axis that best separates the entries.</summary>
 		Linear = 1,
 		/// <summary>Chooses the split whose resulting groups occupy the least area.</summary>
 		Quadratic = 2,

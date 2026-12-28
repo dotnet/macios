@@ -41,7 +41,7 @@ namespace VideoSubscriberAccount {
 		UserCancelled = 2,
 		/// <summary>A transient error has occurred.</summary>
 		ServiceTemporarilyUnavailable = 3,
-		/// <summary>The user's subscription provider didn't allow the request, for example because the subscription tier doesn't include the requested resource.</summary>
+		/// <summary>The user's subscription provider didn't allow the request. For example, the subscription tier doesn't include the requested resource, or the user must sign in again but the request doesn't allow interruption.</summary>
 		ProviderRejected = 4,
 		/// <summary>The provider does not recognize the verification token provided by the app.</summary>
 		InvalidVerificationToken = 5,

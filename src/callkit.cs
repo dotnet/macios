@@ -98,17 +98,17 @@ namespace CallKit {
 		NoExtensionFound = 1,
 		/// <summary>The loading of the directory extension was interrupted.</summary>
 		LoadingInterrupted = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory entries weren't added in ascending order of phone number.</summary>
 		EntriesOutOfOrder = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The same directory entry was added more than once.</summary>
 		DuplicateEntries = 4,
 		/// <summary>The maximum number of directory entries was exceeded.</summary>
 		MaximumEntriesExceeded = 5,
 		/// <summary>The directory extension was disabled.</summary>
 		ExtensionDisabled = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory extension is already loading.</summary>
 		CurrentlyLoading = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension removed entries during a load that wasn't incremental.</summary>
 		UnexpectedIncrementalRemoval = 8,
 	}
 

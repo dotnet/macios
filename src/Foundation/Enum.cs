@@ -1675,13 +1675,13 @@ namespace Foundation {
 	/// <summary>An enumeration whose values specify the state of a <see cref="NSUrlSessionTask" />.</summary>
 	[Native]
 	public enum NSUrlSessionTaskState : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The task is running.</summary>
 		Running = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The task is suspended.</summary>
 		Suspended = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The task has been canceled, and the delegate has not yet been told that it completed.</summary>
 		Canceling = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The task has completed.</summary>
 		Completed = 3,
 	}
 

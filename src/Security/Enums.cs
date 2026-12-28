@@ -14,7 +14,7 @@ namespace Security {
 		DiskFull = -34,
 		/// <summary>Indicates an IO error.</summary>
 		IO = -36,
-		/// <summary>Indicates that a file is already open with read and write privileges.</summary>
+		/// <summary>Indicates that a file is already open with write permission.</summary>
 		OpWr = -49,
 		/// <summary>Invalid or incomplete parameters passed.</summary>
 		Param = -50,
@@ -204,7 +204,7 @@ namespace Security {
 		CRLPolicyFailed = -67621,   /* The CRL policy failed. */
 		/// <summary>Indicates that the issuing distribution point was not valid.</summary>
 		IDPFailure = -67622,    /* The issuing distribution point was not valid. */
-		/// <summary>Indicates that a email addresses could not be found.</summary>
+		/// <summary>Indicates an email address mismatch.</summary>
 		SMIMEEmailAddressesNotFound = -67623,   /* An email address mismatch was encountered. */
 		/// <summary>Indicates that a bad SMIME extended key usage was encountered.</summary>
 		SMIMEBadExtendedKeyUsage = -67624,  /* The appropriate extended key usage for SMIME was not found. */

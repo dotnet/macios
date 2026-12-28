@@ -155,7 +155,7 @@ namespace FileProvider {
 		FilenameCollision = -1001,
 		/// <summary>The sync anchor is too old, and the system must sync again from scratch.</summary>
 		SyncAnchorExpired = -1002,
-		/// <summary>The page token is too old, and the system must sync again from scratch. This is the same value as <see cref="SyncAnchorExpired" />.</summary>
+		/// <summary>The page token is too old, and the system must sync again from scratch. This is the same value as <see cref="FileProvider.NSFileProviderError.SyncAnchorExpired" />.</summary>
 		PageExpired = SyncAnchorExpired,
 		/// <summary>The item wasn't uploaded because it would exceed the account's quota.</summary>
 		InsufficientQuota = -1003,

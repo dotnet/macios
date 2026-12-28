@@ -2297,12 +2297,13 @@ namespace Intents {
 		PhysicalActivityIncomplete,
 	}
 
+	/// <summary>Controls how the system predicts upcoming media actions for an app.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INUpcomingMediaPredictionMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the system's default media prediction behavior.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Limits media predictions to intents the app explicitly suggests.</summary>
 		OnlyPredictSuggestedIntents = 1,
 	}
 

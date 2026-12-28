@@ -48598,7 +48598,6 @@ T:Intents.INTrainTrip
 T:Intents.INUnsendMessagesIntent
 T:Intents.INUnsendMessagesIntentResponse
 T:Intents.INUpcomingMediaManager
-T:Intents.INUpcomingMediaPredictionMode
 T:Intents.INUpdateMediaAffinityIntent
 T:Intents.INUpdateMediaAffinityIntentResponse
 T:Intents.INUpdateMediaAffinityMediaItemResolutionResult

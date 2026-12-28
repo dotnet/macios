@@ -224,11 +224,10 @@ namespace Accelerate {
 
 	// vImageMDTableUsageHint (untyped) - Transform.h
 	/// <summary>Enumerates hints for using a multi-dimensional table.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum vImageMDTableUsageHint : int {
-		/// <summary>To be added.</summary>
+		/// <summary>The table will be used with 16Q12 fixed-point data.</summary>
 		k16Q12 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The table will be used with 32-bit floating-point data.</summary>
 		kFloat = 2,
 	}
 

@@ -86,8 +86,11 @@ namespace Intents {
 		Latest,
 		/// <summary>A voicemail.</summary>
 		Voicemail,
+		/// <summary>The call is ringing.</summary>
 		Ringing,
+		/// <summary>The call is connected and in progress.</summary>
 		InProgress,
+		/// <summary>The call is on hold.</summary>
 		OnHold,
 	}
 

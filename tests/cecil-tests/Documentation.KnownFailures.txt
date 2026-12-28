@@ -288,9 +288,6 @@ F:GameController.GCRotationRate.X
 F:GameController.GCRotationRate.Y
 F:GameController.GCRotationRate.Z
 F:Intents.INCallDestinationType.CallBack
-F:Intents.INCallRecordType.InProgress
-F:Intents.INCallRecordType.OnHold
-F:Intents.INCallRecordType.Ringing
 F:Intents.INCallRecordTypeOptions.InProgress
 F:Intents.INCallRecordTypeOptions.OnHold
 F:Intents.INCallRecordTypeOptions.Ringing

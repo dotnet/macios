@@ -406,7 +406,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the state of an intent handling response.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	public enum INIntentHandlingStatus : long {

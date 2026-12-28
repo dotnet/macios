@@ -165,14 +165,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values representing valid caching strategies for use with NSUrls.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlCacheStoragePolicy : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The response may be stored in the URL cache, both in memory and on disk.</summary>
 		Allowed,
-		/// <summary>To be added.</summary>
+		/// <summary>The response may be stored in the URL cache, but only in memory.</summary>
 		AllowedInMemoryOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>The response must not be stored in the URL cache.</summary>
 		NotAllowed,
 	}
 

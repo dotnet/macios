@@ -50843,7 +50843,6 @@ T:VideoToolbox.VTSuperResolutionScalerParameters
 T:VideoToolbox.VTTemporalNoiseFilterConfiguration
 T:VideoToolbox.VTTemporalNoiseFilterParameters
 T:Vision.VNAnimalBodyPoseObservation
-T:Vision.VNBarcodeObservationRequestRevision
 T:Vision.VNCalculateImageAestheticsScoresRequest
 T:Vision.VNCircle
 T:Vision.VNClassifyImageRequest

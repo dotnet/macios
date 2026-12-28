@@ -3,7 +3,7 @@
 using System.IO;
 using System.Xml;
 
-var expectedArgumentCount = 10;
+var expectedArgumentCount = 11;
 if (args.Length != expectedArgumentCount) {
 	Console.WriteLine ($"Need {expectedArgumentCount} arguments, got {args.Length}");
 	return 1;
@@ -21,6 +21,7 @@ var currentApiVersion = args [argumentIndex++];
 var supportedApiVersions = args [argumentIndex++].Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 var versionsPropsPath = args [argumentIndex++];
 var ridNoArch = args [argumentIndex++];
+var mlaunchVersion = args [argumentIndex++];
 
 var platformLowerCase = platform.ToLowerInvariant ();
 
@@ -49,31 +50,56 @@ var sortedAllApiVersions = allApiVersions.
 				ToArray ();
 var earliestDotNetVersion = sortedAllApiVersions.First ().Major;
 var latestDotNetVersion = sortedAllApiVersions.Last ().Major;
+var useLibraryPacks = latestDotNetVersion >= 12;
+var sdkApiVersions = allApiVersions.Where (v => Version.Parse (v.Split ('_') [0].Replace ("net", "")).Major < 12).ToArray ();
+if (!useLibraryPacks)
+	sdkApiVersions = allApiVersions.ToArray ();
+var libraryPacks = new List<string> ();
+if (useLibraryPacks) {
+	var tfm = currentApiVersion.Split ('_') [0];
+	var api = currentApiVersion.Split ('_') [1];
+	libraryPacks.Add ($"Microsoft.{platform}");
+	libraryPacks.Add ($"Microsoft.{platform}.{tfm}");
+	libraryPacks.Add ($"Microsoft.{platform}.{tfm}.Ref.{api}");
+	foreach (var rid in runtimeIdentifiers)
+		libraryPacks.Add ($"Microsoft.{platform}.{tfm}.Runtime.{rid}.{api}");
+	if (hasWindows)
+		libraryPacks.Add ($"Microsoft.{platform}.{tfm}.Windows");
+}
 
 var failed = false;
 using (TextWriter writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"{{");
 	writer.WriteLine ($"	\"version\": \"{version}\",");
+	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS")) {
+		writer.WriteLine ($"	\"depends-on\": {{ \"Microsoft.NET.Sdk.Apple\": \"{mlaunchVersion}\" }},");
+	}
 	writer.WriteLine ($"	\"workloads\": {{");
 	writer.WriteLine ($"		\"{platformLowerCase}\": {{");
 	writer.WriteLine ($"			\"description\": \".NET SDK Workload for building {platform} applications.\",");
 	writer.WriteLine ($"			\"packs\": [");
-	foreach (var tfm in allApiVersions) {
+	foreach (var package in libraryPacks)
+		writer.WriteLine ($"				\"{package}\",");
+	foreach (var tfm in sdkApiVersions) {
 		writer.WriteLine ($"				\"Microsoft.{platform}.Sdk.{(tfm == "net8.0" ? "net8" : tfm)}\",");
 	}
 	if (hasWindows) {
-		foreach (var tfm in allApiVersions) {
+		foreach (var tfm in sdkApiVersions) {
 			writer.WriteLine ($"				\"Microsoft.{platform}.Windows.Sdk.Aliased.{(tfm == "net8.0" ? "net8" : tfm)}\",");
 		}
 	}
-	writer.WriteLine ($"				\"Microsoft.{platform}.Ref.{currentApiVersion}\",");
-	writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{ridNoArch}.{currentApiVersion}\",");
-	foreach (var rid in runtimeIdentifiers) {
-		writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\",");
+	if (!useLibraryPacks) {
+		writer.WriteLine ($"				\"Microsoft.{platform}.Ref.{currentApiVersion}\",");
+		writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{ridNoArch}.{currentApiVersion}\",");
+		foreach (var rid in runtimeIdentifiers) {
+			writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\",");
+		}
 	}
 	writer.WriteLine ($"				\"Microsoft.{platform}.Templates.net9\"");
 	writer.WriteLine ($"			],");
 	writer.WriteLine ($"			\"extends\": [");
+	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS"))
+		writer.WriteLine ($"				\"microsoft-net-sdk-apple-tools\",");
 	if (platform == "macOS") {
 		// Hopefully when https://github.com/dotnet/runtime/issues/122264 is done we can use the versioned workload for every version
 		writer.WriteLine ($"				\"microsoft-net-runtime-mono-tooling\",");
@@ -91,7 +117,13 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 	writer.WriteLine ($"		}},");
 	writer.WriteLine ($"	}},");
 	writer.WriteLine ($"	\"packs\": {{");
-	foreach (var tfmVersion in allApiVersions) {
+	foreach (var package in libraryPacks) {
+		writer.WriteLine ($"		\"{package}\": {{");
+		writer.WriteLine ($"			\"kind\": \"library\",");
+		writer.WriteLine ($"			\"version\": \"{version}\"");
+		writer.WriteLine ($"		}},");
+	}
+	foreach (var tfmVersion in sdkApiVersions) {
 		string? apiVersion = null;
 		var tfm = tfmVersion;
 		if (tfm == currentApiVersion) {
@@ -133,19 +165,21 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"		}},");
 		}
 	}
-	writer.WriteLine ($"		\"Microsoft.{platform}.Ref.{currentApiVersion}\": {{");
-	writer.WriteLine ($"			\"kind\": \"framework\",");
-	writer.WriteLine ($"			\"version\": \"{version}\"");
-	writer.WriteLine ($"		}},");
-	writer.WriteLine ($"		\"Microsoft.{platform}.Runtime.{ridNoArch}.{currentApiVersion}\": {{");
-	writer.WriteLine ($"			\"kind\": \"framework\",");
-	writer.WriteLine ($"			\"version\": \"{version}\"");
-	writer.WriteLine ($"		}},");
-	foreach (var rid in runtimeIdentifiers) {
-		writer.WriteLine ($"		\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\": {{");
+	if (!useLibraryPacks) {
+		writer.WriteLine ($"		\"Microsoft.{platform}.Ref.{currentApiVersion}\": {{");
 		writer.WriteLine ($"			\"kind\": \"framework\",");
 		writer.WriteLine ($"			\"version\": \"{version}\"");
 		writer.WriteLine ($"		}},");
+		writer.WriteLine ($"		\"Microsoft.{platform}.Runtime.{ridNoArch}.{currentApiVersion}\": {{");
+		writer.WriteLine ($"			\"kind\": \"framework\",");
+		writer.WriteLine ($"			\"version\": \"{version}\"");
+		writer.WriteLine ($"		}},");
+		foreach (var rid in runtimeIdentifiers) {
+			writer.WriteLine ($"		\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\": {{");
+			writer.WriteLine ($"			\"kind\": \"framework\",");
+			writer.WriteLine ($"			\"version\": \"{version}\"");
+			writer.WriteLine ($"		}},");
+		}
 	}
 	writer.WriteLine ($"		\"Microsoft.{platform}.Templates.net9\": {{");
 	writer.WriteLine ($"			\"kind\": \"template\",");

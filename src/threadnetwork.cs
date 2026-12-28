@@ -15,14 +15,14 @@ namespace ThreadNetwork {
 	[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
 	delegate void THClientRetrieveNearbyNetworkCredentialsCompletionHandler ([NullAllowed] NSSet<THNearbyNetworkCredentials> credentials, [NullAllowed] NSError error);
 
-	[iOS (15, 0), MacCatalyst (16, 1), NoTV]
+	[iOS (15, 0), NoTV]
 	[BaseType (typeof (NSObject))]
 	interface THClient {
 		[Async]
 		[Export ("retrieveAllCredentials:")]
 		void RetrieveAllCredentials (Action<NSSet<THCredentials>, NSError> completion);
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Async]
 		[Export ("retrieveAllActiveCredentials:")]
 		void RetrieveAllActiveCredentials (Action<NSSet<THCredentials>, NSError> completion);
@@ -71,12 +71,11 @@ namespace ThreadNetwork {
 		void RetrieveCredentialsForExtendedPanId (NSData extendedPanId, Action<THCredentials, NSError> completion);
 
 		[iOS (16, 0)] // was added in xcode14 targeting iOS 15, intro says otherthings.
-		[MacCatalyst (16, 1)]
 		[Async]
 		[Export ("checkPreferredNetworkForActiveOperationalDataset:completion:")]
 		void CheckPreferredNetwork (NSData activeOperationalDataSet, Action<bool> completion);
 
-		[iOS (16, 4), MacCatalyst (16, 4)]
+		[iOS (16, 4)]
 		[Async]
 		[Export ("isPreferredNetworkAvailableWithCompletion:")]
 		void IsPreferredNetworkAvailable (Action<bool> completion);
@@ -87,7 +86,7 @@ namespace ThreadNetwork {
 		void EnableCredentialSharingMode (NSData extendedPanId, THClientEnableCredentialSharingModeCompletionHandler completion);
 	}
 
-	[iOS (15, 0), MacCatalyst (16, 1), NoTV]
+	[iOS (15, 0), NoTV]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface THCredentials : NSSecureCoding {

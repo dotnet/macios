@@ -903,15 +903,8 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					// return *(IntPtr *) ptr;
 					//
 
-					if (!IsGeneratedCachePointerMethod (method, out var cachePointerSymbolName, out var failureMessage)) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
+					if (!IsGeneratedCacheMethod (method, symbolName))
 						continue;
-					}
-
-					if (cachePointerSymbolName != symbolName) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
-						continue;
-					}
 
 					ClearMethodBody (method);
 					var il = method.Body.GetILProcessor ();
@@ -951,15 +944,8 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					}
 
 					// The generated code for CacheStruct has the same IL sequence as for CachePointer.
-					if (!IsGeneratedCachePointerMethod (method, out var cacheStructSymbolName, out var cacheStructFailureMessage)) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, cacheStructFailureMessage, FormatMethod (method)));
+					if (!IsGeneratedCacheMethod (method, symbolName))
 						continue;
-					}
-
-					if (cacheStructSymbolName != symbolName) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
-						continue;
-					}
 
 					//
 					// we're going to replace the entire method body (including the caching) with:
@@ -1003,6 +989,18 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		}
 
 		return modified;
+	}
+
+	// Reports MX2257 and returns false if the method doesn't match the generated Dlfcn.CachePointer/CacheStruct IL sequence for the given symbol.
+	bool IsGeneratedCacheMethod (MethodDefinition method, string symbolName)
+	{
+		if (IsGeneratedCachePointerMethod (method, out var cacheSymbolName, out var failureMessage)) {
+			if (cacheSymbolName == symbolName)
+				return true;
+			failureMessage = "Could not determine symbol name";
+		}
+		Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
+		return false;
 	}
 
 	static bool IsGeneratedCachePointerMethod (MethodDefinition method, [NotNullWhen (true)] out string? fieldName, [NotNullWhen (false)] out string? failureMessage)

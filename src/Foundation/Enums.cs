@@ -59,15 +59,15 @@ namespace Foundation {
 		Common,
 
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while waiting for a reply on an <c>NSConnection</c>.</summary>
 		[Field ("NSConnectionReplyMode")]
 		ConnectionReply = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while running a modal panel.</summary>
 		[Field ("NSModalPanelRunLoopMode", "AppKit")]
 		ModalPanel,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while tracking events modally, such as during a mouse drag.</summary>
 		[Field ("NSEventTrackingRunLoopMode", "AppKit")]
 		EventTracking,
 #else
@@ -77,7 +77,7 @@ namespace Foundation {
 		UITracking = 100,
 #endif
 		// If it is not part of these enumerations
-		/// <summary>To be added.</summary>
+		/// <summary>A run loop mode that is not represented by another value of this enumeration.</summary>
 		[Field (null)]
 		Other = 1000,
 	}

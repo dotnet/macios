@@ -1755,18 +1755,17 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates errors relating to <see cref="Foundation.NSItemProvider" /> methods.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSItemProviderErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The item could not be loaded.</summary>
 		ItemUnavailable = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The item was loaded, but it is not of the expected class.</summary>
 		UnexpectedValueClass = -1100,
-		/// <summary>To be added.</summary>
+		/// <summary>The item could not be converted to the requested class.</summary>
 		UnavailableCoercion = -1200,
 	}
 

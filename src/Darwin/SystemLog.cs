@@ -52,26 +52,27 @@ namespace Darwin {
 		/// <summary>Options for opening an Apple System Log client.</summary>
 		[Flags]
 		public enum Option {
-#if XAMCORE_5_0
 			/// <summary>Opens the client without any options.</summary>
 			None = 0x0,
+#if XAMCORE_5_0
 			/// <summary>Also writes log messages to standard error.</summary>
-			Stderr = 0x1,
+			LogToStderr = 0x1,
+			/// <summary>Also writes log messages to standard error.</summary>
+			Stderr = LogToStderr,
 			/// <summary>A legacy option that no longer has any effect.</summary>
 			NoDelay = 0x2,
 			/// <summary>Prevents remote changes to the client's log filter.</summary>
 			NoRemote = 0x4,
 #else
-			/// <summary>Opens the client without any options.</summary>
-			None = int.MaxValue,
-			// Keep the original values because compiled callers embed them.
-			/// <summary>Also writes log messages to standard error.</summary>
-			/// <remarks>This option has the value zero for compatibility and cannot be combined with other options.</remarks>
-			Stderr = 0,
+			/// <summary>Opens the client without any options. Use <see cref="LogToStderr" /> to also write to standard error.</summary>
+			[Obsolete ("Use 'LogToStderr' instead.")]
+			Stderr = None,
 			/// <summary>A legacy option that no longer has any effect.</summary>
 			NoDelay = 1,
 			/// <summary>Prevents remote changes to the client's log filter.</summary>
 			NoRemote = 2,
+			/// <summary>Also writes log messages to standard error.</summary>
+			LogToStderr = 0x8,
 #endif
 		}
 
@@ -100,14 +101,14 @@ namespace Darwin {
 #if XAMCORE_5_0
 			var nativeOptions = (uint) options;
 #else
-			var nativeOptions = options switch {
-				Option.None => 0x0u,
-				Option.Stderr => 0x1u,
-				Option.NoDelay => 0x2u,
-				Option.NoRemote => 0x4u,
-				(Option.NoDelay | Option.NoRemote) => 0x6u,
-				_ => unchecked ((uint) options),
-			};
+			// Translate the managed flags and pass through any other bits.
+			var nativeOptions = unchecked ((uint) (options & ~(Option.LogToStderr | Option.NoDelay | Option.NoRemote)));
+			if ((options & Option.LogToStderr) != 0)
+				nativeOptions |= 0x1;
+			if ((options & Option.NoDelay) != 0)
+				nativeOptions |= 0x2;
+			if ((options & Option.NoRemote) != 0)
+				nativeOptions |= 0x4;
 #endif
 			return asl_open (identStr, facilityStr, nativeOptions);
 		}

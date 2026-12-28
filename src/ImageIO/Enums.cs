@@ -77,13 +77,13 @@ namespace ImageIO {
 		No = 0,
 		/// <summary>The 'None' filter: the bytes of each row are stored unchanged.</summary>
 		None = 0x08,
-		/// <summary>The 'Sub' filter: each byte is stored as the difference from the corresponding byte of the pixel to the left.</summary>
+		/// <summary>The 'Sub' filter: each byte is stored as the difference from the byte one pixel to the left (or the previous byte, for images with less than one byte per pixel).</summary>
 		Sub = 0x10,
-		/// <summary>The 'Up' filter: each byte is stored as the difference from the corresponding byte of the pixel above.</summary>
+		/// <summary>The 'Up' filter: each byte is stored as the difference from the byte at the same position in the previous row.</summary>
 		Up = 0x20,
-		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the corresponding bytes of the pixels to the left and above.</summary>
+		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the bytes used by the 'Sub' and 'Up' filters.</summary>
 		Average = 0x40,
-		/// <summary>The 'Paeth' filter: each byte is stored as the difference from a prediction based on the pixels to the left, above and to the upper left.</summary>
+		/// <summary>The 'Paeth' filter: each byte is stored as the difference from a prediction based on the bytes used by the 'Sub' and 'Up' filters, and the byte above the one used by 'Sub'.</summary>
 		Paeth = 0x80,
 	}
 

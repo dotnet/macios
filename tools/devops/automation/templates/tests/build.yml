@@ -124,10 +124,6 @@ steps:
     condition: always()
 
   - download: macios
-    displayName: Download WorkloadRollback.json
-    artifact: WorkloadRollback
-
-  - download: macios
     displayName: Download packages
     artifact: not-signed-package
 
@@ -149,13 +145,6 @@ steps:
     displayName: Move artifacts to the expected location
 
 - ${{ else }}:
-  - task: DownloadPipelineArtifact@2
-    displayName: Download WorkloadRollback.json
-    inputs:
-      allowFailedBuilds: true
-      patterns: '**/WorkloadRollback.json'
-      path: $(Build.SourcesDirectory)/artifacts
-
   - task: DownloadPipelineArtifact@2
     displayName: Download packages
     inputs:

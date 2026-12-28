@@ -405,11 +405,11 @@ namespace Xamarin.Tests {
 
 		public static string GetNuGetVersionNoMetadata (ApplePlatform platform)
 		{
-			var workloadVersion =
-				Environment.GetEnvironmentVariable ($"{platform.AsString ().ToUpper ()}_WORKLOAD_VERSION");
-			return string.IsNullOrEmpty (workloadVersion)
+			var packageVersion =
+				Environment.GetEnvironmentVariable ($"{platform.AsString ().ToUpperInvariant ()}_PLATFORM_PACKAGE_VERSION");
+			return string.IsNullOrEmpty (packageVersion)
 				? GetVariable ($"{platform.AsString ().ToUpper ()}_NUGET_VERSION_NO_METADATA", string.Empty)
-				: workloadVersion;
+				: packageVersion;
 		}
 
 		// This is only applicable for .NET

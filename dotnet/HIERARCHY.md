@@ -1,6 +1,6 @@
 # File layout
 
-## Microsoft.NET.Sdk._platform_
+## Microsoft.NET.Sdk._platform_ (.NET 11 and earlier)
 
 * WorkloadManifest.json: workload manifest that describes the different
   workloads for _platform_.
@@ -31,9 +31,9 @@ Files are imported in the following order:
 
 3. Some early parts of `Microsoft.NET.Sdk` / `Sdk.targets`.
 
-4. WorkloadManifest.targets:
+4. `Sdk/Sdk.props`: imported by the platform NuGet package on .NET 12 and
+   by `WorkloadManifest.targets` on earlier versions.
 
-    * Sdk/Sdk.props: imported by WorkloadManifest.targets
     * targets/Microsoft._platform_.Sdk.SupportedTargetPlatforms.props: lists which
       versions of _platform_ are supported
     * targets/Xamarin.Shared.Sdk.TargetFrameworkInference.props: some TargetFramework
@@ -91,27 +91,31 @@ simulator native libraries are not mixed by NuGet's RID fallback.
 
 `Microsoft.Tools.Mlaunch` currently comes from the public `dotnet-eng` feed.
 It must also be published to nuget.org before iOS and tvOS packages can be
-consumed with only nuget.org configured. The transitional workload includes a
-copy in `library-packs` for offline restore.
-The shared `Microsoft.NET.Sdk.Apple` manifest declares this pack once; the iOS
-and tvOS manifests depend on it.
-The installer bundles include the library-pack feed and shared manifest, and
-the shared manifest is also listed in VS insertion and workload rollback files.
+consumed with only nuget.org configured. The local build includes a copy in
+the SDK's `library-packs` feed for offline restore.
 
 `make -C dotnet platform-packages` packages the existing `_build` staging
-directories and writes the new packages to `_build/nupkgs`. The existing workload
-packs and installers are still produced. .NET 11 continues to use workload SDK
-imports. For .NET 12, the transitional workload installs the new packages as
-library packs and supplies defaults needed during restore, when package build
-imports are unavailable.
+directories and writes the packages to `_build/nupkgs`. .NET 11 continues to
+use the workloads bundled with the .NET SDK. The .NET 12 SDK provides platform
+defaults during restore, before it can import the packages' build files.
 
 After editing build targets, run `make -C dotnet`. This also refreshes the local
 SDK's `library-packs` feed and removes extracted copies of these package versions
-from the repository's NuGet cache.
+from the repository's NuGet cache. `make -C dotnet install-local-packages`
+refreshes just the feed.
 
-Fully workload-free restore also requires the separate dotnet/sdk changes that
-infer the target platform package and version and skip workload checks. Those
-changes are not implemented in this repository.
+To use the packages with a separate .NET 12 SDK, add the local `library-packs`
+directory as a NuGet package source and install a template explicitly:
+
+```sh
+dotnet nuget add source /path/to/macios/builds/downloads/dotnet/library-packs --name macios-local
+dotnet new install /path/to/macios/_build/nupkgs/Microsoft.iOS.Templates.*.nupkg
+dotnet new ios -o MyApp
+dotnet restore MyApp
+```
+
+Keep the usual .NET feeds enabled for runtime and tooling packages. To restore
+offline, add those packages to the local feed and restore using only that feed.
 
 Windows remoting uses the Mac's NuGet cache rather than its workload pack
 directory. The packages must also be restored on the Mac. The cache defaults to

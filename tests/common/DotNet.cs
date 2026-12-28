@@ -124,6 +124,7 @@ namespace Xamarin.Tests {
 			var env = new Dictionary<string, string?> ();
 			env ["MSBuildSDKsPath"] = null;
 			env ["MSBUILD_EXE_PATH"] = null;
+			env ["DOTNET_CLI_HOME"] = Path.Combine (Path.GetDirectoryName (Executable) ?? Configuration.DOTNET_DIR, "cli-home");
 			var rv = Execution.RunAsync (Executable, args, env, Console.Out, workingDirectory: outputDirectory, timeout: TimeSpan.FromMinutes (10)).Result;
 			var output = rv.Output.MergedOutput;
 			if (rv.ExitCode != 0) {

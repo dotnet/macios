@@ -1,4 +1,6 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<Import Project="$(MSBuildToolsPath)/../../library-packs/ApplePlatformPackageVersions.props"
+	        Condition="Exists('$(MSBuildToolsPath)/../../library-packs/ApplePlatformPackageVersions.props')" />
 	<ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(TargetFrameworkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion)', '12.0')) And '$(TargetPlatformIdentifier)' == 'ios' And '@(PackageReference->WithMetadataValue('Identity', 'Microsoft.iOS'))' == ''">
 		<PackageReference Include="Microsoft.iOS" Version="$(MicrosoftiOSPackageVersion)" />
 	</ItemGroup>

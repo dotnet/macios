@@ -19,6 +19,9 @@ namespace WrappedProtocol {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
+		[NullAllowed, Export ("dataSource", ArgumentSemantic.Assign)]
+		NSObject WeakDataSource { get; set; }
+
 		[NullAllowed, Wrap ("WeakDelegate")]
 		INSUserActivityDelegate Delegate { get; set; }
 

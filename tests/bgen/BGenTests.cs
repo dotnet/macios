@@ -963,6 +963,14 @@ namespace Test {
 			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<LocalDelegate>"), "No local model fallback");
 			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<NSUserActivityDelegate>"), "No imported model fallback");
 			Assert.That (contents, Does.Not.Contain ("does not derive from NSObject"), "Protocol wrappers are accepted");
+
+			var owner = bgen.ApiAssembly.MainModule.Types.Single (v => v.FullName == "WrappedProtocol.DelegateOwner");
+			foreach (var name in new [] { "WeakDelegate", "WeakDataSource" }) {
+				var property = owner.Properties.Single (v => v.Name == name);
+				Assert.That (property.GetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld), Is.False, $"{name} getter must not cache native values");
+				Assert.That (property.SetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == $"__mt_{name}_var"), Is.True, $"{name} setter must keep managed assignments alive");
+				bgen.AssertApiCallsMethod (property.SetMethod, "MarkDirty", $"{name} setter must preserve the managed wrapper");
+			}
 		}
 
 		[Test]

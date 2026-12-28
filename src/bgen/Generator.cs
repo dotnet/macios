@@ -3670,7 +3670,7 @@ public partial class Generator : IMemberGatherer {
 	// The NullAllowed can be applied on a property, to avoid the ugly syntax, we allow it on the property
 	// So we need to pass this as `null_allowed_override',   This should only be used by setters.
 	//
-	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, string? var_name, BodyOption body_options, PropertyInfo? propInfo = null)
+	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, BodyOption body_options, PropertyInfo? propInfo = null)
 	{
 		var type = minfo.type;
 		var category_type = minfo.category_extension_type;
@@ -3837,15 +3837,6 @@ public partial class Generator : IMemberGatherer {
 			GenerateArgumentGCKeepAlives (mi, propInfo);
 		if (disposes.Length > 0)
 			print (sw, disposes.ToString ());
-		if ((body_options & BodyOption.StoreRet) == BodyOption.StoreRet) {
-			// nothing to do
-		} else if ((body_options & BodyOption.CondStoreRet) == BodyOption.CondStoreRet) {
-			// nothing to do
-		} else if ((body_options & BodyOption.MarkRetDirty) == BodyOption.MarkRetDirty) {
-			print ("MarkDirty ();");
-			print ("{0} = ret;", var_name);
-		}
-
 		if ((postget is not null) && (postget.Length > 0)) {
 			print ("#pragma warning disable 168");
 			for (int i = 0; i < postget.Length; i++) {
@@ -4379,16 +4370,8 @@ public partial class Generator : IMemberGatherer {
 						indent++;
 						print ("using (var autorelease_pool = new NSAutoreleasePool ()) {");
 					}
-					if (is_interface_impl || minfo.is_protocol_member || !DoesPropertyNeedBackingField (pi)) {
-						GenerateMethodBody (minfo, getter!, sel, false, null, BodyOption.None, pi);
-					} else if (minfo.is_static) {
-						GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.StoreRet, pi);
-					} else {
-						if (DoesPropertyNeedDirtyCheck (pi, export))
-							GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.CondStoreRet, pi);
-						else
-							GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.MarkRetDirty, pi);
-					}
+					var bodyOptions = is_interface_impl || minfo.is_protocol_member || !DoesPropertyNeedBackingField (pi) ? BodyOption.None : BodyOption.NeedsTempReturn;
+					GenerateMethodBody (minfo, getter!, sel, false, bodyOptions, pi);
 					if (minfo.is_autorelease) {
 						print ("}");
 						indent--;
@@ -4443,9 +4426,10 @@ public partial class Generator : IMemberGatherer {
 				else if (minfo.is_abstract && !minfo.is_protocol_member && !minfo.is_protocol_implementation_method)
 					print ("throw new You_Should_Not_Call_base_In_This_Method ();");
 				else {
-					GenerateMethodBody (minfo, setter!, sel, null_allowed, null, BodyOption.None, pi);
+					GenerateMethodBody (minfo, setter!, sel, null_allowed, BodyOption.None, pi);
 					if (!minfo.is_static && !is_interface_impl && !minfo.is_protocol_member && DoesPropertyNeedBackingField (pi)) {
 						if (!DoesPropertyNeedDirtyCheck (pi, export)) {
+							// Keep managed assignments alive without retaining values supplied by native code.
 							print ("\tMarkDirty ();");
 							print ("\t{0} = value;", var_name);
 						}
@@ -4886,7 +4870,7 @@ public partial class Generator : IMemberGatherer {
 					if (pinfo is not null)
 						null_allowed = AttributeManager.IsNullable (pinfo);
 				}
-				GenerateMethodBody (minfo, mi, minfo.selector, null_allowed, null, BodyOption.None, pinfo);
+				GenerateMethodBody (minfo, mi, minfo.selector, null_allowed, BodyOption.None, pinfo);
 				if (minfo.is_autorelease) {
 					print ("}");
 					indent--;

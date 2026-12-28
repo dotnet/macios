@@ -1186,14 +1186,15 @@ namespace AVKit {
 		Default = Inline,
 	}
 
+	/// <summary>Enumerates the results of a trimming operation started with <see cref="AVKit.AVPlayerView.BeginTrimming(System.Action{AVKit.AVPlayerViewTrimResult})" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]
 	[Native]
 	public enum AVPlayerViewTrimResult : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user selected the Trim button.</summary>
 		OKButton,
-		/// <summary>To be added.</summary>
+		/// <summary>The user selected the Cancel button.</summary>
 		CancelButton,
 	}
 

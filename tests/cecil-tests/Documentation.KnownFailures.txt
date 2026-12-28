@@ -47139,7 +47139,6 @@ T:AVKit.AVPlaybackUserInterfaceMediaSelectionOption
 T:AVKit.AVPlaybackUserInterfacePlaybackPosition
 T:AVKit.AVPlaybackUserInterfaceTimelineSegment
 T:AVKit.AVPlayerView
-T:AVKit.AVPlayerViewTrimResult
 T:AVKit.AVRoutePickerView
 T:AVKit.UIWindow_AVAdditions
 T:AVRouting.AVCustomDeviceRoute

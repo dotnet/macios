@@ -299,7 +299,6 @@ namespace Xamarin.Bundler {
 		public Version? NativeSdkVersion; // this is the same as SdkVersion, except that for Mac Catalyst it's the macOS SDK version.
 
 		Abi abi;
-		public bool IsLLVM { get { return IsArchEnabled (Abi.LLVM); } }
 
 		bool? package_managed_debug_symbols;
 		public bool PackageManagedDebugSymbols {
@@ -577,8 +576,6 @@ namespace Xamarin.Bundler {
 
 			if (!package_managed_debug_symbols.HasValue) {
 				package_managed_debug_symbols = EnableDebug;
-			} else if (package_managed_debug_symbols.Value && IsLLVM) {
-				ErrorHelper.Warning (this, 3007, Errors.MX3007);
 			}
 
 			Optimizations.Initialize (this, out var messages);
@@ -692,7 +689,6 @@ namespace Xamarin.Bundler {
 			case ApplePlatform.iOS:
 				if (IsDeviceBuild) {
 					validAbis.Add (Abi.ARM64);
-					validAbis.Add (Abi.ARM64 | Abi.LLVM);
 				} else {
 					validAbis.Add (Abi.x86_64);
 				}
@@ -700,7 +696,6 @@ namespace Xamarin.Bundler {
 			case ApplePlatform.TVOS:
 				if (IsDeviceBuild) {
 					validAbis.Add (Abi.ARM64);
-					validAbis.Add (Abi.ARM64 | Abi.LLVM);
 				} else {
 					validAbis.Add (Abi.x86_64);
 				}
@@ -733,9 +728,6 @@ namespace Xamarin.Bundler {
 				break;
 			case "arm64":
 				value = Abi.ARM64;
-				break;
-			case "arm64+llvm":
-				value = Abi.ARM64 | Abi.LLVM;
 				break;
 			default:
 				throw ErrorHelper.CreateError (15, Errors.MT0015, abi);

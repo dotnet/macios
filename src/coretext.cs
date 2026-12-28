@@ -501,14 +501,22 @@ namespace CoreText {
 
 	[StrongDictionary ("CTFontDescriptorMatchingKeys")]
 	interface CTFontDescriptorMatchingProgress {
-		CTFontDescriptor SourceDescriptor { get; }
-		CTFontDescriptor [] Descriptors { get; }
-		CTFontDescriptor [] Result { get; }
-		double Percentage { get; }
-		long CurrentAssetSize { get; }
-		long TotalDownloadedSize { get; }
-		long TotalAssetSize { get; }
-		NSError Error { get; }
+		/// <summary>Gets or sets the source font descriptor for the current match in the progress dictionary.</summary>
+		CTFontDescriptor SourceDescriptor { get; set; }
+		/// <summary>Gets or sets the font descriptors to query in the progress dictionary.</summary>
+		CTFontDescriptor [] Descriptors { get; set; }
+		/// <summary>Gets or sets the matched font descriptors in the progress dictionary.</summary>
+		CTFontDescriptor [] Result { get; set; }
+		/// <summary>Gets or sets the download progress percentage, from 0 to 100, in the progress dictionary.</summary>
+		double Percentage { get; set; }
+		/// <summary>Gets or sets the byte size to download for the current font descriptor in the progress dictionary.</summary>
+		long CurrentAssetSize { get; set; }
+		/// <summary>Gets or sets the total number of downloaded bytes in the progress dictionary.</summary>
+		long TotalDownloadedSize { get; set; }
+		/// <summary>Gets or sets the total byte size of the font assets to download in the progress dictionary.</summary>
+		long TotalAssetSize { get; set; }
+		/// <summary>Gets or sets the font matching error in the progress dictionary.</summary>
+		NSError Error { get; set; }
 	}
 
 	/// <summary>A class whose static properties can be used as keys for the <see cref="Foundation.NSDictionary" /> used by <see cref="CoreText.CTStringAttributes" />.</summary>

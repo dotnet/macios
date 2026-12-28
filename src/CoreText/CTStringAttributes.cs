@@ -57,18 +57,17 @@ namespace CoreText {
 	}
 
 	// defined as int32_t - System/Library/Frameworks/CoreText.framework/Headers/CTStringAttributes.h
-	/// <summary>An enumeration whose values specify options for <see cref="CoreText.CTUnderlineStyle" />s.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the stroke pattern to combine with a <see cref="CTUnderlineStyle" />.</summary>
 	public enum CTUnderlineStyleModifiers : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a continuous stroke.</summary>
 		PatternSolid = 0x0000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a repeating row of dots.</summary>
 		PatternDot = 0x0100,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a repeating row of dashes.</summary>
 		PatternDash = 0x0200,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternates one dash and one dot.</summary>
 		PatternDashDot = 0x0300,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats one dash followed by two dots.</summary>
 		PatternDashDotDot = 0x0400,
 	}
 

@@ -915,6 +915,7 @@ namespace Intents {
 		FailureMessageServiceNotAvailable,
 		/// <summary>Developers should use this code to indicate that they failed to process the intent because too many results were returned.</summary>
 		FailureMessageTooManyResults,
+		/// <summary>The search failed because the user must authenticate in the app.</summary>
 		[iOS (17, 0)]
 		FailureRequiringInAppAuthentication,
 	}

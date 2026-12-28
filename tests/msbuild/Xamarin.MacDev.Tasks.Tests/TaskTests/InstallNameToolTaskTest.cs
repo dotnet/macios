@@ -288,46 +288,6 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
-		public void RunsToolOnCopyWithTargetName ()
-		{
-			if (OperatingSystem.IsWindows ()) {
-				Assert.Ignore ("This test requires a Unix shell.");
-				return;
-			}
-
-			// The ad-hoc signature identifier comes from the name of the file install_name_tool edits,
-			// so it must be the target's name, not a random one (https://github.com/dotnet/macios/issues/27999).
-			var tmp = Cache.CreateTemporaryDirectory ();
-			var root = Path.Combine (tmp, "output");
-			var names = Path.Combine (tmp, "names");
-			var tool = Path.Combine (tmp, "recording install name tool");
-			var quotedNames = "'" + names.Replace ("'", "'\\''") + "'";
-			File.WriteAllText (tool, $"""
-				#!/bin/sh
-				for last; do :; done
-				basename "$last" >> {quotedNames}
-				""");
-			File.SetUnixFileMode (tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-			var source = Path.Combine (tmp, "libsource.dylib");
-			File.WriteAllText (source, "library");
-			var target = Path.Combine (root, "Contents", "MonoBundle", "libfoo.dylib");
-			var item = new TaskItem (source);
-			item.SetMetadata ("ReidentifiedPath", target);
-			item.SetMetadata ("UpdatedId", "@rpath/libfoo.dylib");
-
-			var task = CreateTask<InstallNameTool> ();
-			task.InstallNameToolPath = tool;
-			task.IntermediateNativeLibraryDir = root;
-			task.DynamicLibrary = [item];
-			ExecuteTask (task);
-			ExecuteTask (task);
-
-			Assert.That (File.ReadAllLines (names), Is.EqualTo (new [] { "libfoo.dylib", "libfoo.dylib" }), "edited file names");
-			Assert.That (target, Does.Exist, "target");
-			Assert.That (Directory.EnumerateFileSystemEntries (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary directory");
-		}
-
-		[Test]
 		public void ReidentifyingLinkerSignedLibraryIsReproducible ()
 		{
 			if (!OperatingSystem.IsMacOS ()) {

@@ -775,7 +775,7 @@ namespace Foundation {
 		DataNotAllowed = -1020,
 		/// <summary>The request body stream was exhausted and a new one is needed to resend the request.</summary>
 		RequestBodyStreamExhausted = -1021,
-		/// <summary>App Transport Security blocked a cleartext HTTP load. Configure exceptions in the app's <c>Info.plist</c> if needed.</summary>
+		/// <summary>App Transport Security blocked the load because the connection isn't secure, for example a cleartext HTTP load. Configure exceptions in the app's <c>Info.plist</c> if needed.</summary>
 		AppTransportSecurityRequiresSecureConnection = -1022,
 
 		/// <summary>The file does not exist.</summary>

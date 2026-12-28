@@ -48957,7 +48957,6 @@ T:MetalFX.MTLFXSpatialScalerDescriptor
 T:MetalFX.MTLFXTemporalDenoisedScalerDescriptor
 T:MetalFX.MTLFXTemporalScalerDescriptor
 T:MetalKit.MTKTextureLoaderArrayCallback
-T:MetalKit.MTKTextureLoaderCubeLayout
 T:MetalKit.MTKTextureLoaderOrigin
 T:MetalPerformanceShaders.MPSAccelerationStructure
 T:MetalPerformanceShaders.MPSAccelerationStructureCompletionHandler

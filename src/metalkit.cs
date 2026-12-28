@@ -226,8 +226,9 @@ namespace MetalKit {
 
 	}
 
+	/// <summary>Specifies how the input image arranges the faces of a cube texture.</summary>
 	enum MTKTextureLoaderCubeLayout {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads six square faces stacked in one image, in +X, -X, +Y, -Y, +Z, -Z order from top to bottom.</summary>
 		[Field ("MTKTextureLoaderCubeLayoutVertical")]
 		Vertical,
 	}

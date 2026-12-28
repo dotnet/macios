@@ -1183,6 +1183,9 @@ namespace Registrar {
 
 		public bool HasNativeEnumConversion (TypeReference type)
 		{
+			if (type is TypeSpecification)
+				return false;
+
 			var td = type.Resolve ();
 			if (td is null || !td.IsEnum || !TryGetAttribute (td, ObjCRuntime, StringConstants.NativeAttribute, out var attribute))
 				return false;

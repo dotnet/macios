@@ -50,21 +50,21 @@ namespace ImageIO {
 
 	/// <summary>Enumerates orientation values.</summary>
 	public enum CGImagePropertyOrientation {
-		/// <summary>To be added.</summary>
+		/// <summary>The default orientation: the first row is at the top and the first column is on the left.</summary>
 		Up = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Flipped horizontally: the first row is at the top and the first column is on the right.</summary>
 		UpMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 180 degrees: the first row is at the bottom and the first column is on the right.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Flipped vertically: the first row is at the bottom and the first column is on the left.</summary>
 		DownMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>The first row is on the left and the first column is at the top.</summary>
 		LeftMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 90 degrees clockwise: the first row is on the right and the first column is at the top.</summary>
 		Right,
-		/// <summary>To be added.</summary>
+		/// <summary>The first row is on the right and the first column is at the bottom.</summary>
 		RightMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 90 degrees counterclockwise: the first row is on the left and the first column is at the bottom.</summary>
 		Left,
 	}
 

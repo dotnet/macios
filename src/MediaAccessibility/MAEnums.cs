@@ -38,9 +38,9 @@ namespace MediaAccessibility {
 	/// <summary>Enumerates values that indicate whether to override a setting with the value that is supplied by the media, if present.</summary>
 	[Native]
 	public enum MACaptionAppearanceBehavior : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The preference value overrides any value defined by the content, the app or elsewhere.</summary>
 		UseValue = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A value defined by the content, the app or elsewhere overrides the preference value; the preference value is only used when no other value is defined.</summary>
 		UseContentIfAvailable = 1,
 	}
 

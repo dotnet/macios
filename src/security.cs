@@ -325,20 +325,19 @@ namespace Security {
 	}
 
 	/// <summary>An enumeration whose values specify the <see cref="Security.SecRecord.KeyType" /> property.</summary>
-	/// <remarks>To be added.</remarks>
 	enum SecKeyType {
-		/// <summary>To be added.</summary>
+		/// <summary>The key type is not set or not recognized.</summary>
 		Invalid = -1,
 
 		/// <summary>RSA algorithm.</summary>
 		[Field ("kSecAttrKeyTypeRSA")]
 		RSA = 0,
 
-		/// <summary>Elliptic curve DSA algorithm.</summary>
+		/// <summary>Elliptic curve algorithm. This is the legacy name for <see cref="ECSecPrimeRandom" />.</summary>
 		[Field ("kSecAttrKeyTypeEC")]
 		EC = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Elliptic curve algorithm, using the P-192, P-256, P-384 or P-521 curve.</summary>
 		[Field ("kSecAttrKeyTypeECSECPrimeRandom")]
 		ECSecPrimeRandom = 2,
 	}

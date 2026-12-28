@@ -13,6 +13,7 @@ using Microsoft.DotNet.XHarness.Common.CLI;
 using Microsoft.DotNet.XHarness.Common.Execution;
 using Microsoft.DotNet.XHarness.Common.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Execution;
+using Microsoft.DotNet.XHarness.iOS.Shared.Hardware;
 using Microsoft.DotNet.XHarness.iOS.Shared.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
 
@@ -26,31 +27,53 @@ namespace Xharness {
 
 		public static bool IsHostGpuHung => Volatile.Read (ref hostGpuHung) != 0;
 
-		public async Task EnableVerboseLoggingAsync ()
-		{
-			await RetryOnTimeoutAsync (async () => {
-				using var process = new Process ();
-				var args = new MlaunchArguments {
-					new SimulatorUDIDArgument (udid),
-					new LaunchSimulatorArgument (),
-				};
-				var timeout = TimeSpan.FromMinutes (2);
-				var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
-				var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
-				CheckResult (boot, "mlaunch boot");
+		static readonly SemaphoreSlim verboseLoggingSetup = new (1);
+		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
 
-				await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
-				await ShutdownAsync ();
-			});
+		public static async Task<bool> PrepareSimulatorAsync (ISimulatorDevice simulator, ILog log, params string [] bundleIdentifiers)
+		{
+			await verboseLoggingSetup.WaitAsync ();
+			try {
+				// Preparing the simulator erases its data, including logging settings.
+				verboseLoggingEnabled.Remove (simulator.UDID);
+				return await simulator.PrepareSimulator (log, bundleIdentifiers);
+			} finally {
+				verboseLoggingSetup.Release ();
+			}
 		}
 
-		public async Task DisableVerboseLoggingAsync ()
+		public async Task EnableVerboseLoggingAsync ()
 		{
+			await verboseLoggingSetup.WaitAsync ();
 			try {
-				await RetryOnTimeoutAsync (() => RunSimctlAsync (log, queryTimeout, "logverbose", udid, "disable"));
-			} catch (Exception ex) when (ex is TimeoutException or InvalidOperationException or Win32Exception or HostGpuHangException) {
-				log.WriteLine ($"Could not disable verbose simulator logging: {ex.Message}");
+				if (verboseLoggingEnabled.Contains (udid)) {
+					log.WriteLine ($"Verbose logging already enabled for simulator {udid}; skipping setup.");
+					return;
+				}
+
+				log.WriteLine ("Enabling verbose logging");
+				await RetryOnTimeoutAsync (EnableVerboseLoggingCoreAsync);
+				verboseLoggingEnabled.Add (udid);
+				log.WriteLine ("Enabled verbose logging");
+			} finally {
+				verboseLoggingSetup.Release ();
 			}
+		}
+
+		async Task EnableVerboseLoggingCoreAsync ()
+		{
+			using var process = new Process ();
+			var args = new MlaunchArguments {
+				new SimulatorUDIDArgument (udid),
+				new LaunchSimulatorArgument (),
+			};
+			var timeout = TimeSpan.FromMinutes (2);
+			var execution = processManager.RunAsync (process, args, log, timeout + diagnosticTime, verbosity: 2, diagnostics: false);
+			var boot = await WaitForCommandAsync (process, execution, timeout, "mlaunch boot");
+			CheckResult (boot, "mlaunch boot");
+
+			await RunSimctlAsync (log, queryTimeout, "logverbose", udid, "enable");
+			await ShutdownAsync ();
 		}
 
 		public async Task<bool> IsServiceUnresponsiveAsync (Process mlaunch)

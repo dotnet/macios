@@ -39,9 +39,9 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration that specifies how a document is being viewed. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.ViewMode" /> property.</summary>
 	public enum NSDocumentViewMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in normal view mode.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in page layout mode.</summary>
 		PageLayout,
 
 	}

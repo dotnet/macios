@@ -88,7 +88,6 @@ namespace UIKit {
 	}
 
 	/// <summary>An enumeration whose values reflect the status of a background refresh. Available from <see cref="UIKit.UIApplication.BackgroundRefreshStatus" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSInteger -> UIApplication.h
 	public enum UIBackgroundRefreshStatus : long {
 		/// <summary>Indicates that backgrounding is implicitly restricted and cannot be enabled (e.g., due to parental restrictions).</summary>

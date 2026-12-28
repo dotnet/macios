@@ -517,13 +517,13 @@ namespace Foundation {
 		MinusSet,
 		/// <summary>An expression that returns the elements of a collection that match a predicate.</summary>
 		Subquery = 13,
-		/// <summary>An expression that returns a collection of expressions.</summary>
+		/// <summary>An expression that returns the values of a collection of expressions.</summary>
 		NSAggregate,
 		/// <summary>An expression that matches any key, used in Spotlight queries.</summary>
 		AnyKey = 15,
 		/// <summary>An expression that returns the result of calling a block.</summary>
 		Block = 19,
-		/// <summary>An expression that returns one of two expressions, depending on whether a predicate is true.</summary>
+		/// <summary>An expression that returns the value of one of two expressions, depending on whether a predicate is true.</summary>
 		Conditional = 20,
 	}
 

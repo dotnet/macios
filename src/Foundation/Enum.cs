@@ -1792,7 +1792,7 @@ namespace Foundation {
 	public enum NSDateComponentsFormatterZeroFormattingBehavior : ulong {
 		/// <summary>Does not drop or pad any zero values.</summary>
 		None = (0),
-		/// <summary>Uses the default behavior: for positional units, drops leading zeros and pads other zeros; for all other styles, drops all zero units.</summary>
+		/// <summary>Uses the default behavior: for positional units, drops leading zeros and pads other zeros; for all other styles, drops all zero units. A duration that is entirely zero still shows a zero value.</summary>
 		Default = (1 << 0),
 		/// <summary>Drops leading zero units, so "0h 10m" becomes "10m".</summary>
 		DropLeading = (1 << 1),
@@ -1800,7 +1800,7 @@ namespace Foundation {
 		DropMiddle = (1 << 2),
 		/// <summary>Drops trailing zero units, so "1h 0m" becomes "1h".</summary>
 		DropTrailing = (1 << 3),
-		/// <summary>Drops all zero units.</summary>
+		/// <summary>Drops all zero units. A duration that is entirely zero still shows a zero value.</summary>
 		DropAll = (DropLeading | DropMiddle | DropTrailing),
 		/// <summary>Pads components with leading zeros as appropriate for the units style, so "1:0:10" becomes "01:00:10".</summary>
 		Pad = (1 << 16),

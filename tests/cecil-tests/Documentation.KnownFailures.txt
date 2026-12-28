@@ -49504,7 +49504,6 @@ T:NetworkExtension.NETransparentProxyNetworkSettings
 T:NetworkExtension.NETransparentProxyProvider
 T:NetworkExtension.NEUrlFilter
 T:NetworkExtension.NEVpnIkev2PpkConfiguration
-T:NetworkExtension.NEVpnIkev2TlsVersion
 T:NotificationCenter.NCWidgetListViewController
 T:NotificationCenter.NCWidgetListViewControllerShouldRemoveRow
 T:NotificationCenter.NCWidgetListViewControllerShouldReorderRow

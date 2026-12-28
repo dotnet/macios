@@ -54,15 +54,16 @@ namespace NetworkExtension {
 		FilterData = 4,
 	}
 
+	/// <summary>Specifies a TLS version bound for EAP-TLS authentication in an IKEv2 VPN.</summary>
 	[Native]
 	enum NEVpnIkev2TlsVersion : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the system's default TLS version for the configured bound.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies TLS 1.0 as the version bound.</summary>
 		Tls1_0 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies TLS 1.1 as the version bound.</summary>
 		Tls1_1 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies TLS 1.2 as the version bound.</summary>
 		Tls1_2 = 3,
 		/// <summary>Uses TLS 1.3.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]

@@ -84,14 +84,13 @@ namespace CoreText {
 		All = 2,
 	}
 
-	/// <summary>An enumeration whose values describe the style of super- and sub- -scripts.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies whether to raise or lower attributed text relative to the baseline.</summary>
 	public enum CTSuperscriptStyle {
-		/// <summary>To be added.</summary>
+		/// <summary>Leaves text at its normal baseline.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Raises text above the baseline.</summary>
 		Superscript = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Lowers text below the baseline.</summary>
 		Subscript = -1,
 	}
 	#endregion

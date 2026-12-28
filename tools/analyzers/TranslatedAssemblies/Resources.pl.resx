@@ -22,21 +22,21 @@
     <value>Konstruktor UIButton(UIButtonType) wywołuje natywną fabryki buttonWithType: w przypadku UIButton zamiast inicjować natywne wystąpienie zarządzanej podklasy. Podczas tworzenia podklasy użyj konstruktora domyślnego lub innego obsługiwanego inicjatora. Bezpośrednie utworzenie obiektu za pomocą nowego UIButton(type) jest prawidłowe.</value>
   </data>
   <data name="NSCellConstructorTitle" xml:space="preserve">
-    <value>Declare a NativeHandle constructor in NSCell subclasses</value>
+    <value>Zadeklaruj konstruktor NativeHandle w podklasach NSCell</value>
   </data>
   <data name="NSCellConstructorMessage" xml:space="preserve">
-    <value>The NSCell subclass '{0}' does not have a constructor that takes a single ObjCRuntime.NativeHandle argument. Add this constructor so that copied native cells can be wrapped in managed instances.</value>
+    <value>Podklasa NSCell „{0}” nie ma konstruktora, który przyjmuje pojedynczy argument typu ObjCRuntime.NativeHandle. Dodaj ten konstruktor, aby skopiowane natywne komórki można było opakować w zarządzane wystąpienia.</value>
   </data>
   <data name="NSCellConstructorDescription" xml:space="preserve">
-    <value>Native NSCell copying can create an instance without calling a managed constructor. Each concrete managed subclass needs its own NativeHandle constructor; constructors are not inherited.</value>
+    <value>Natywne kopiowanie obiektu NSCell może utworzyć wystąpienie bez wywołania konstruktora zarządzanego. Każda konkretna zarządzana podklasa musi mieć własny konstruktor NativeHandle — konstruktory nie są dziedziczone.</value>
   </data>
   <data name="NSCellCopyTitle" xml:space="preserve">
-    <value>Implement managed copying in NSCell subclasses</value>
+    <value>Zaimplementuj zarządzane kopiowanie w podklasach NSCell</value>
   </data>
   <data name="NSCellCopyMessage" xml:space="preserve">
-    <value>The NSCell subclass '{0}' does not implement Copy (NSZone). Override this method to copy the managed state when the native cell is copied.</value>
+    <value>Podklasa NSCell „{0}” nie implementuje metody Copy (NSZone). Zastąp tę metodę, aby kopiowała zarządzany stan podczas kopiowania natywnej komórki.</value>
   </data>
   <data name="NSCellCopyDescription" xml:space="preserve">
-    <value>Native NSCell copying does not copy managed fields. Implement or inherit a managed copyWithZone: implementation that copies the required managed state.</value>
+    <value>Natywne kopiowanie obiektu NSCell nie kopiuje zarządzanych pól. Zaimplementuj metodę copyWithZone: lub odziedzicz jej implementację, aby skopiować wymagany zarządzany stan.</value>
   </data>
 </root>

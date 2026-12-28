@@ -33,16 +33,16 @@ namespace MetalPerformanceShadersGraph {
 		/// <summary>Height, width.</summary>
 		Hw = 6,
 		/// <summary>Batch, channels, depth, height, width.</summary>
-		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
+		[iOS (16, 3), TV (16, 3)]
 		Ncdhw = 7,
 		/// <summary>Batch, depth, height, width, channels.</summary>
-		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
+		[iOS (16, 3), TV (16, 3)]
 		Ndhwc = 8,
 		/// <summary>Output channels, input channels, depth, height, width.</summary>
-		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
+		[iOS (16, 3), TV (16, 3)]
 		Oidhw = 9,
 		/// <summary>Depth, height, width, input channels, output channels.</summary>
-		[iOS (16, 3), TV (16, 3), MacCatalyst (16, 3)]
+		[iOS (16, 3), TV (16, 3)]
 		Dhwio = 10,
 	}
 
@@ -58,7 +58,7 @@ namespace MetalPerformanceShadersGraph {
 		/// <summary>The padding values are given explicitly, with an offset.</summary>
 		ExplicitOffset = 3,
 		/// <summary>Like <see cref="MPSGraphPaddingStyle.Same" />, but any extra padding is added at the beginning (the ONNX SAME_LOWER behavior).</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		OnnxSameLower = 4,
 	}
 
@@ -174,7 +174,7 @@ namespace MetalPerformanceShadersGraph {
 	}
 
 	/// <summary>Enumerates the optimization levels of a graph.</summary>
-	[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
+	[TV (15, 4), iOS (15, 4)]
 	public enum MPSGraphOptimization : ulong {
 		/// <summary>The graph performs core optimizations only.</summary>
 		Level0 = 0,
@@ -183,7 +183,7 @@ namespace MetalPerformanceShadersGraph {
 	}
 
 	/// <summary>Enumerates the optimization profiles of a graph.</summary>
-	[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
+	[TV (15, 4), iOS (15, 4)]
 	public enum MPSGraphOptimizationProfile : ulong {
 		/// <summary>Optimizes for performance.</summary>
 		Performance = 0,

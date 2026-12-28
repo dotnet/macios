@@ -862,6 +862,36 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void RuntimeIdentifiersOverridesRuntimeIdentifierInProjectFile (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
+			Clean (projectPath);
+			var rids = runtimeIdentifiers.Split (';');
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["file:RuntimeIdentifier"] = rids [0];
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The universal app must not end up in (and overwrite the app in) the output directory for the RuntimeIdentifier from the project file.
+			AssertArchitectures (appPath, rids);
+			foreach (var rid in rids)
+				AssertArchitectures (GetAppPath (projectPath, platform, rid), rid);
+
+			void AssertArchitectures (string path, params string [] expectedRuntimeIdentifiers)
+			{
+				var executable = GetNativeExecutable (platform, path);
+				Assert.That (executable, Does.Exist, "Executable");
+				var architectures = MachO.GetArchitectures (Xamarin.Bundler.ConsoleLog.Instance, executable).OrderBy (v => v);
+				var expectedArchitectures = expectedRuntimeIdentifiers.SelectMany (v => Configuration.GetArchitectures (v)).Select (v => Enum.Parse<Abi> (v, true)).OrderBy (v => v);
+				Assert.That (architectures, Is.EqualTo (expectedArchitectures), $"Architectures in {executable}");
+			}
+		}
+
+		[Test]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.MacOSX, "osx-x64")]
 		[TestCase ("NativeFileReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]
@@ -3159,6 +3189,7 @@ namespace Xamarin.Tests {
 		// Ported from the legacy mmp test suite.
 		[Test]
 		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
 		public void HardenedRuntimeCodesign (ApplePlatform platform)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -3178,6 +3209,16 @@ namespace Xamarin.Tests {
 			// Then build with the hardened runtime, and verify codesign is asked to use it.
 			Clean (project_path);
 			properties ["UseHardenedRuntime"] = "true";
+			result = DotNet.AssertBuildFailure (project_path, properties);
+			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
+			Assert.That (errors, Has.Length.EqualTo (1), "Hardened ad-hoc signing errors");
+			Assert.That (errors [0].Message, Does.Contain ("Set 'CodesignKey' to a valid Apple signing identity."), "Hardened ad-hoc signing diagnostic");
+
+			var entitlementsPath = Path.Combine (Cache.CreateTemporaryDirectory (), "Entitlements.plist");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (true) },
+			}.Save (entitlementsPath);
+			properties ["CodesignEntitlements"] = entitlementsPath;
 			result = DotNet.AssertBuild (project_path, properties);
 			var hardenedCodesign = GetLastCodesignInvocation (result.BinLogPath);
 			Assert.That (hardenedCodesign, Does.Contain (" -o runtime"), "Hardened codesign hardened runtime");
@@ -4315,6 +4356,7 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog",
 			"/System/Library/Frameworks/PassKit.framework/Versions/A/PassKit",
 			"/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+			"/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
 			"/System/Library/Frameworks/PHASE.framework/Versions/A/PHASE",
 			"/System/Library/Frameworks/Photos.framework/Versions/A/Photos",
 			"/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",

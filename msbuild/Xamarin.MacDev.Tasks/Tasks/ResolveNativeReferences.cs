@@ -331,22 +331,22 @@ namespace Xamarin.MacDev.Tasks {
 		// out, reidentified or published (and could otherwise redirect output outside the intended output
 		// directory). Everything else - including binding-defined metadata such as 'NoDSymUtil' or
 		// 'NoSymbolStrip' - is legitimate native-reference content and is copied as-is.
-		static readonly HashSet<string> blockedManifestMetadata = new HashSet<string> (StringComparer.OrdinalIgnoreCase) {
-			"RelativePath",
-			"ReidentifiedPath",
-			"ComputedRelativePath",
-			"DynamicLibraryId",
-			"PublishFolderType",
-			"TargetDirectory",
-			"SourceDirectory",
-			"StampFile",
-			"TargetPath",
-			"Link",
-			"DestinationSubDirectory",
-		};
-
 		internal static void ApplyManifestMetadata (TaskLoggingHelper log, ITaskItem item, XmlNode referenceNode, string manifest)
 		{
+			var blockedManifestMetadata = new HashSet<string> (StringComparer.OrdinalIgnoreCase) {
+				"RelativePath",
+				"ReidentifiedPath",
+				"ComputedRelativePath",
+				"DynamicLibraryId",
+				"PublishFolderType",
+				"TargetDirectory",
+				"SourceDirectory",
+				"StampFile",
+				"TargetPath",
+				"Link",
+				"DestinationSubDirectory",
+			};
+
 			foreach (XmlNode attribute in referenceNode.ChildNodes) {
 				if (attribute.NodeType != XmlNodeType.Element)
 					continue;

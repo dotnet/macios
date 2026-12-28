@@ -844,9 +844,9 @@ namespace Security {
 		Deny,
 		/// <summary>The certificate is trusted and the default system action should be executed. In general it means it's trusted and you can go on.</summary>
 		Unspecified,
-		/// <summary>Not enough information is available to trust this certificate. If extra information is supplied then it could be trusted (or not).</summary>
+		/// <summary>Trust evaluation failed, but the user can override the failure.</summary>
 		RecoverableTrustFailure,
-		/// <summary>The certificate could not be traced back to a trusted root.</summary>
+		/// <summary>Trust evaluation failed, and the user can't override the failure.</summary>
 		FatalTrustFailure,
 		/// <summary>An error occurred while trying to determine the certificate trust.</summary>
 		ResultOtherError,

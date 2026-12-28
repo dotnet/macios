@@ -11,12 +11,11 @@
 
 namespace IOSurface {
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Options for locking and unlocking an <see cref="IOSurface" />.</summary>
 	public enum IOSurfaceLockOptions : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The data won't be modified while the lock is held, so existing caches of the contents don't need to be invalidated. Pass this option both when locking and when unlocking.</summary>
 		ReadOnly = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Fail the lock instead of doing a potentially expensive synchronization, such as reading the contents back from the GPU into system memory.</summary>
 		AvoidSync = 2,
 	}
 

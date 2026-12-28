@@ -33,18 +33,17 @@ using ModelIO;
 namespace GLKit {
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffects.h
-	/// <summary>An enumeration whose values specify various components of a vertex.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Vertex attribute indices used to provide geometry and texture data to GLKit effects.</summary>
 	public enum GLKVertexAttrib {
-		/// <summary>To be added.</summary>
+		/// <summary>The vertex's position.</summary>
 		Position,
-		/// <summary>To be added.</summary>
+		/// <summary>The surface normal at the vertex, used in lighting calculations.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>The color supplied for the vertex.</summary>
 		Color,
-		/// <summary>To be added.</summary>
+		/// <summary>The first set of texture coordinates for the vertex.</summary>
 		TexCoord0,
-		/// <summary>To be added.</summary>
+		/// <summary>The second set of texture coordinates for the vertex.</summary>
 		TexCoord1,
 	}
 

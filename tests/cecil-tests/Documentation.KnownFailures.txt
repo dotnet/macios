@@ -47769,7 +47769,6 @@ T:CoreVideo.CVFillExtendedPixelsCallBackDataStruct
 T:CoreVideo.CVImageBufferColorPrimaries
 T:CoreVideo.CVImageBufferDisplayMaskRectangle
 T:CoreVideo.CVImageBufferDisplayMaskRectangleKeys
-T:CoreVideo.CVImageBufferTransferFunction
 T:CoreVideo.CVImageBufferYCbCrMatrix
 T:CoreVideo.CVMetalBufferCacheAttributes
 T:CoreVideo.CVOpenGLESTexture

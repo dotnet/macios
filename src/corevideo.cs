@@ -503,45 +503,47 @@ namespace CoreVideo {
 		NSString HorizontalDisparityAdjustmentKey { get; }
 	}
 
+	/// <summary>Enumerates the transfer functions that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferTransferFunction)" /> and <see cref="CoreVideo.CVImageBuffer.GetTransferFunctionOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
 	enum CVImageBufferTransferFunction {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function is unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_240M_1995")]
 		Smpte240M1995,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function is a gamma curve, whose value is specified by the <see cref="CoreVideo.CVImageBuffer.GammaLevelKey" /> attachment.</summary>
 		[Field ("kCVImageBufferTransferFunction_UseGamma")]
 		UseGamma,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 transfer function. This is equivalent to <see cref="ItuR709_2" />, which is preferred.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_2020")]
 		ItuR2020,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE ST 428-1 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_ST_428_1")]
 		SmpteST428_1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The IEC 61966-2-1 sRGB or sYCC transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_sRGB")]
 		SRgb,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE ST 2084 perceptual quantizer (PQ) transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ")]
 		SmpteST2084PQ,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2100 hybrid log-gamma (HLG) transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_2100_HLG")]
 		ItuR2100Hlg,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A linear transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_Linear")]
 		Linear,
 	}

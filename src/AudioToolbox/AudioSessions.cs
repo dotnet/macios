@@ -56,10 +56,11 @@ namespace AudioToolbox {
 		IncompatibleCategory = 0x21636174, // '!cat'
 		/// <summary>The operation requires an explicitly set audio session category, but none was set.</summary>
 		NoCategorySet = 0x3f636174, // '?cat'
-		/// <summary>The audio session encountered an unspecified error.</summary>
 #if XAMCORE_5_0
+		/// <summary>The audio session encountered an unspecified error.</summary>
 		UnspecifiedError = 0x77686174, // 'what'
 #else
+		/// <summary>The audio session encountered an unspecified error.</summary>
 		/// <remarks>Use <see cref="UnspecifiedError2" /> instead.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Obsolete ("Use 'UnspecifiedError2' instead.")]

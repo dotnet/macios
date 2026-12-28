@@ -152,16 +152,15 @@ namespace CoreFoundation {
 		BinaryFormat1 = 200,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Options that control the mutability of the objects created when reading a property list.</summary>
 	[Flags]
 	[Native]
 	public enum CFPropertyListMutabilityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>All the created objects are immutable.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Arrays and dictionaries are mutable; all other objects are immutable.</summary>
 		MutableContainers = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>All the created objects are mutable, including arrays, dictionaries, strings and data objects.</summary>
 		MutableContainersAndLeaves = 1 << 1,
 	}
 }

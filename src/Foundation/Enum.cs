@@ -497,34 +497,33 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of valid types for a <see cref="Foundation.NSExpression" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSExpressionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that always returns the same value.</summary>
 		ConstantValue = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the object being evaluated.</summary>
 		EvaluatedObject,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the value of a variable from the bindings dictionary.</summary>
 		Variable,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the value at a key path of the evaluated object.</summary>
 		KeyPath,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the result of calling a function.</summary>
 		Function,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the union of two collections.</summary>
 		UnionSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the intersection of two collections.</summary>
 		IntersectSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the elements of one collection that are not in another collection.</summary>
 		MinusSet,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the elements of a collection that match a predicate.</summary>
 		Subquery = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns a collection of expressions.</summary>
 		NSAggregate,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that matches any key, used in Spotlight queries.</summary>
 		AnyKey = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns the result of calling a block.</summary>
 		Block = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>An expression that returns one of two expressions, depending on whether a predicate is true.</summary>
 		Conditional = 20,
 	}
 

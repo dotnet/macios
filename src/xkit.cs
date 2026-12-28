@@ -403,7 +403,7 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSTextLayoutOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are rendered horizontally, extending from top to bottom.</summary>
 		Horizontal,
 		/// <summary>Lines are rendered vertically, extending from right to left.</summary>
 		Vertical,

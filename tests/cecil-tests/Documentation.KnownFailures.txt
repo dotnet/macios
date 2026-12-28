@@ -49490,7 +49490,6 @@ T:NetworkExtension.NEFilterPacketProvider
 T:NetworkExtension.NEFilterRule
 T:NetworkExtension.NEFilterSettings
 T:NetworkExtension.NEHotspotConfigurationEapTlsVersion
-T:NetworkExtension.NEHotspotConfigurationEapType
 T:NetworkExtension.NEHotspotConfigurationManagerJoinHotspotCallback
 T:NetworkExtension.NEHotspotConfigurationTtlsInnerAuthenticationType
 T:NetworkExtension.NEHotspotHS20Settings

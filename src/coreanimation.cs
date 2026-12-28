@@ -2966,16 +2966,18 @@ namespace CoreAnimation {
 		NSString WeakLayerType { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of gradient that a <see cref="CoreAnimation.CAGradientLayer" /> can draw.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CAGradientLayer.LayerType" /> property.</remarks>
 	enum CAGradientLayerType {
-		/// <summary>To be added.</summary>
+		/// <summary>An axial (linear) gradient that varies along the line from <see cref="CoreAnimation.CAGradientLayer.StartPoint" /> to <see cref="CoreAnimation.CAGradientLayer.EndPoint" />. This is the default.</summary>
 		[Field ("kCAGradientLayerAxial")]
 		Axial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A radial gradient, drawn as an ellipse centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose width and height are twice the distance to <see cref="CoreAnimation.CAGradientLayer.EndPoint" /> along each axis.</summary>
 		[Field ("kCAGradientLayerRadial")]
 		Radial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A conic gradient, centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose 0-degree direction points toward <see cref="CoreAnimation.CAGradientLayer.EndPoint" />.</summary>
 		[Field ("kCAGradientLayerConic")]
 		Conic,
 	}

@@ -47467,7 +47467,6 @@ T:CoreAnimation.CAConstraint
 T:CoreAnimation.CAConstraintLayoutManager
 T:CoreAnimation.CAEdrMetadata
 T:CoreAnimation.CAFrameRateRange
-T:CoreAnimation.CAGradientLayerType
 T:CoreAnimation.CAMetalDisplayLink
 T:CoreAnimation.CAMetalDisplayLinkUpdate
 T:CoreAnimation.CAOpenGLLayer

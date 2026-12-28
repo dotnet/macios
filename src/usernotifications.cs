@@ -82,6 +82,7 @@ namespace UserNotifications {
 		HiddenPreviewsShowTitle = (1 << 2),
 		/// <summary>Display subtitles for notification previews, even when hidden.</summary>
 		HiddenPreviewsShowSubtitle = (1 << 3),
+		/// <summary>Whether to allow Siri to announce notifications in this category. The system ignores this option starting with iOS 15.</summary>
 		[NoMac]
 		AllowAnnouncement = (1 << 4),
 	}

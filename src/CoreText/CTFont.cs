@@ -1710,20 +1710,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureUnicodeDecomposition : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureUnicodeDecomposition.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls composition and legacy transcoding when choosing glyphs for Unicode text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables display of canonically decomposed sequences as composed glyphs.</summary>
 			CanonicalCompositionOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables display of canonically decomposed sequences as composed glyphs.</summary>
 			CanonicalCompositionOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables display of sequences from compatibility decomposition as composed glyphs.</summary>
 			CompatibilityCompositionOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables display of sequences from compatibility decomposition as composed glyphs.</summary>
 			CompatibilityCompositionOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables use of private-use controls for round-tripping legacy Macintosh text encodings.</summary>
 			TranscodingCompositionOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables use of private-use controls for round-tripping legacy Macintosh text encodings.</summary>
 			TranscodingCompositionOff = 5,
 		}
 

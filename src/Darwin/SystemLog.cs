@@ -258,12 +258,11 @@ namespace Darwin {
 	/// <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
 	public class Message : DisposableObject {
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies whether to create an Apple System Log entry or a search query.</summary>
 		public enum Kind {
-			/// <summary>To be added.</summary>
+			/// <summary>An entry containing fields to log.</summary>
 			Message,
-			/// <summary>To be added.</summary>
+			/// <summary>A message containing conditions for a log search.</summary>
 			Query,
 		}
 

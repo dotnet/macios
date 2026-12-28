@@ -46679,7 +46679,6 @@ T:ARKit.ARMatteGenerator
 T:ARKit.ARMeshAnchor
 T:ARKit.ARMeshGeometry
 T:ARKit.ARParticipantAnchor
-T:ARKit.ARPlaneClassificationStatus
 T:ARKit.ARPlaneExtent
 T:ARKit.ARPositionalTrackingConfiguration
 T:ARKit.ARQuickLookPreviewItem

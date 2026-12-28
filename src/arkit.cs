@@ -205,16 +205,17 @@ namespace ARKit {
 		Mapped,
 	}
 
+	/// <summary>Enumerates the states of plane classification for an <see cref="ARKit.ARPlaneAnchor" />.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum ARPlaneClassificationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Plane classification isn't currently available.</summary>
 		NotAvailable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit hasn't determined the plane's classification yet.</summary>
 		Undetermined,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit is confident that the plane doesn't belong to any of the known classifications.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit has a classification for the plane that it is confident in.</summary>
 		Known,
 	}
 

@@ -50474,7 +50474,6 @@ T:UIKit.UIGraphicsRendererContext
 T:UIKit.UIGraphicsRendererFormat
 T:UIKit.UIGravityBehavior
 T:UIKit.UIGuidedAccessAccessibilityFeature
-T:UIKit.UIGuidedAccessErrorCode
 T:UIKit.UIHinge
 T:UIKit.UIHingeInteraction
 T:UIKit.UIHingeInteractionUpdate

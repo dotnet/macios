@@ -202,13 +202,14 @@ namespace UIKit {
 		Error,
 	}
 
+	/// <summary>Enumerates the errors returned by Guided Access functions.</summary>
 	[Native]
 	[ErrorDomain ("UIGuidedAccessErrorDomain")]
 	[NoTV]
 	public enum UIGuidedAccessErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to perform the requested action. For example, the app requested a configuration change but isn't locked into Single App Mode by a configuration profile.</summary>
 		PermissionDenied,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed for an unspecified reason.</summary>
 		Failed = long.MaxValue,
 	}
 

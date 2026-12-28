@@ -39,14 +39,13 @@ using CoreGraphics;
 namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontDescriptor.h
-	/// <summary>An enumeration whose values specify the orientation of a <see cref="CoreText.CTFont" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the rendering orientation to use when obtaining glyph metrics.</summary>
 	public enum CTFontOrientation : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the font's native orientation.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests metrics for horizontal rendering.</summary>
 		Horizontal = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Requests metrics for vertical rendering.</summary>
 		Vertical = 2,
 	}
 

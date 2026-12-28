@@ -793,32 +793,32 @@ namespace Security {
 		[NoMac]
 		OAEP = 2,
 
-		/// <summary>Only for raw signing and verification: the ECDSA signature is in raw byte format, with the big-endian r value followed by the s value.</summary>
+		/// <summary>For raw signing and verification of ECDSA signatures. The signature is in raw format: the big-endian r value followed by the s value.</summary>
 		Raw = 0x4000,
 
-		/// <summary>Only for raw signing and verification: the data is an MD2 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of MD2 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[Obsolete ("Don't use hash algorithm.")]
 		[NoTV]
 		PKCS1MD2 = 0x8000,
 
-		/// <summary>Only for raw signing and verification: the data is an MD5 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of MD5 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[Obsolete ("Don't use hash algorithm.")]
 		[NoTV]
 		PKCS1MD5 = 0x8001,
 
-		/// <summary>Only for raw signing and verification: the data is a SHA-1 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of SHA-1 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		PKCS1SHA1 = 0x8002,
 
-		/// <summary>Only for raw signing and verification: the data is a SHA-224 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of SHA-224 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA224 = 0x8003,
-		/// <summary>Only for raw signing and verification: the data is a SHA-256 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of SHA-256 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA256 = 0x8004,
-		/// <summary>Only for raw signing and verification: the data is a SHA-384 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of SHA-384 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA384 = 0x8005,
-		/// <summary>Only for raw signing and verification: the data is a SHA-512 hash, and ASN.1 and PKCS #1 padding are added.</summary>
+		/// <summary>For raw signing and verification of SHA-512 hashes. The system adds ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA512 = 0x8006,
 	}

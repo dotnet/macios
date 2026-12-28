@@ -16,12 +16,15 @@ using CoreVideo;
 
 namespace VideoToolbox {
 	public partial class VTDecompressionProperties {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the pixel buffer pool stored in the decompression properties dictionary.</summary>
+		/// <value>The pixel buffer pool, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
+		/// <remarks>Changing this dictionary entry does not replace a decompression session's pixel buffer pool.</remarks>
 		public CVPixelBufferPool? PixelBufferPool {
 			get {
 				return GetNativeValue<CVPixelBufferPool> (VTDecompressionPropertyKey.PixelBufferPool);
+			}
+			set {
+				SetNativeValue (VTDecompressionPropertyKey.PixelBufferPool, value);
 			}
 		}
 

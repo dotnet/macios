@@ -90,9 +90,9 @@ Use these attributes to specify platform availability:
 
 ## Testing Strategy
 
-Do not add or request tests for projects under `tests/` themselves. This includes
-`tests/xharness`, the test harness: running the relevant tests through it is enough.
-This rule does not apply to test cases under `tests/` that cover product code.
+Do not add or request tests of projects under `tests/`, including `tests/xharness`.
+For harness changes, running the relevant tests through xharness is enough.
+Continue adding or requesting tests under `tests/` for product code outside that directory.
 
 ### Test Types
 

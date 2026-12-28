@@ -720,112 +720,111 @@ namespace Foundation {
 	// they share the same values but there's more entries in CFNetworkErrors
 	// so anything new probably already exists over there
 	/// <summary>An enumeration of errors associated with creating or loading a <see cref="Foundation.NSUrl" />.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum NSUrlError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A background session in an app extension requires a shared container, but none is configured.</summary>
 		BackgroundSessionRequiresSharedContainer = -995,
-		/// <summary>To be added.</summary>
+		/// <summary>The background session is already in use by another process, such as the containing app.</summary>
 		BackgroundSessionInUseByAnotherProcess = -996,
-		/// <summary>To be added.</summary>
+		/// <summary>The app was suspended or exited while the background session was in use.</summary>
 		BackgroundSessionWasDisconnected = -997,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The request was canceled.</summary>
 		Cancelled = -999,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL is malformed.</summary>
 		BadURL = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The request timed out.</summary>
 		TimedOut = -1001,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL scheme is not supported.</summary>
 		UnsupportedURL = -1002,
-		/// <summary>To be added.</summary>
+		/// <summary>The host name could not be resolved.</summary>
 		CannotFindHost = -1003,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection to the host failed.</summary>
 		CannotConnectToHost = -1004,
-		/// <summary>To be added.</summary>
+		/// <summary>The network connection was lost while the request was in progress.</summary>
 		NetworkConnectionLost = -1005,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS lookup failed.</summary>
 		DNSLookupFailed = -1006,
-		/// <summary>To be added.</summary>
+		/// <summary>The request was redirected too many times.</summary>
 		HTTPTooManyRedirects = -1007,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested resource could not be retrieved.</summary>
 		ResourceUnavailable = -1008,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is not connected to the internet.</summary>
 		NotConnectedToInternet = -1009,
-		/// <summary>To be added.</summary>
+		/// <summary>The request was redirected to a location that does not exist.</summary>
 		RedirectToNonExistentLocation = -1010,
-		/// <summary>To be added.</summary>
+		/// <summary>The server returned an invalid response.</summary>
 		BadServerResponse = -1011,
-		/// <summary>To be added.</summary>
+		/// <summary>The user canceled a required authentication.</summary>
 		UserCancelledAuthentication = -1012,
-		/// <summary>To be added.</summary>
+		/// <summary>Authentication is required to access the resource.</summary>
 		UserAuthenticationRequired = -1013,
-		/// <summary>To be added.</summary>
+		/// <summary>The server reported a nonzero content length but closed the connection without sending any data.</summary>
 		ZeroByteResource = -1014,
-		/// <summary>To be added.</summary>
+		/// <summary>The response data could not be decoded with its known content encoding.</summary>
 		CannotDecodeRawData = -1015,
-		/// <summary>To be added.</summary>
+		/// <summary>The response data uses an unknown content encoding.</summary>
 		CannotDecodeContentData = -1016,
-		/// <summary>To be added.</summary>
+		/// <summary>The response could not be parsed.</summary>
 		CannotParseResponse = -1017,
-		/// <summary>To be added.</summary>
+		/// <summary>The request requires a cellular data connection while roaming, but international roaming is turned off.</summary>
 		InternationalRoamingOff = -1018,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection failed because a phone call is active on a network that does not support simultaneous voice and data.</summary>
 		CallIsActive = -1019,
-		/// <summary>To be added.</summary>
+		/// <summary>The cellular network does not allow a data connection.</summary>
 		DataNotAllowed = -1020,
-		/// <summary>To be added.</summary>
+		/// <summary>The request body stream was exhausted and a new one is needed to resend the request.</summary>
 		RequestBodyStreamExhausted = -1021,
-		/// <summary>To be added.</summary>
+		/// <summary>App Transport Security blocked a cleartext HTTP load. Configure exceptions in the app's <c>Info.plist</c> if needed.</summary>
 		AppTransportSecurityRequiresSecureConnection = -1022,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The file does not exist.</summary>
 		FileDoesNotExist = -1100,
-		/// <summary>To be added.</summary>
+		/// <summary>The request expected a file, but the URL refers to a directory.</summary>
 		FileIsDirectory = -1101,
-		/// <summary>To be added.</summary>
+		/// <summary>The caller does not have permission to read the file.</summary>
 		NoPermissionsToReadFile = -1102,
-		/// <summary>To be added.</summary>
+		/// <summary>The resource is larger than the maximum allowed size.</summary>
 		DataLengthExceedsMaximum = -1103,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal file operation failed because the file is outside the area the URL loading system can access.</summary>
 		FileOutsideSafeArea = -1104,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A secure connection could not be established.</summary>
 		SecureConnectionFailed = -1200,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate has expired.</summary>
 		ServerCertificateHasBadDate = -1201,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is signed by an untrusted certificate authority.</summary>
 		ServerCertificateUntrusted = -1202,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is not signed by any known root certificate authority.</summary>
 		ServerCertificateHasUnknownRoot = -1203,
-		/// <summary>To be added.</summary>
+		/// <summary>The server certificate is not yet valid.</summary>
 		ServerCertificateNotYetValid = -1204,
-		/// <summary>To be added.</summary>
+		/// <summary>The server rejected the client certificate.</summary>
 		ClientCertificateRejected = -1205,
-		/// <summary>To be added.</summary>
+		/// <summary>The server requires a client certificate.</summary>
 		ClientCertificateRequired = -1206,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The request was limited to cached data, but the data is not in the cache.</summary>
 		CannotLoadFromNetwork = -2000,
 
 		// Download and file I/O errors
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be created.</summary>
 		CannotCreateFile = -3000,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be opened.</summary>
 		CannotOpenFile = -3001,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be closed.</summary>
 		CannotCloseFile = -3002,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be written.</summary>
 		CannotWriteToFile = -3003,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be removed.</summary>
 		CannotRemoveFile = -3004,
-		/// <summary>To be added.</summary>
+		/// <summary>The download file could not be moved.</summary>
 		CannotMoveFile = -3005,
-		/// <summary>To be added.</summary>
+		/// <summary>Decoding the downloaded data failed while the download was in progress.</summary>
 		DownloadDecodingFailedMidStream = -3006,
-		/// <summary>To be added.</summary>
+		/// <summary>Decoding the downloaded data failed at the end of the download.</summary>
 		DownloadDecodingFailedToComplete = -3007,
 	}
 

@@ -81,9 +81,9 @@ namespace ImageIO {
 		Sub = 0x10,
 		/// <summary>The 'Up' filter: each byte is stored as the difference from the byte above it (at the same position in the previous row).</summary>
 		Up = 0x20,
-		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the bytes to its left and above it.</summary>
+		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the byte to its left (as for 'Sub') and the byte above it.</summary>
 		Average = 0x40,
-		/// <summary>The 'Paeth' filter: each byte is stored as the difference from whichever of the bytes to its left, above it and to its upper left best predicts it.</summary>
+		/// <summary>The 'Paeth' filter: each byte is stored as the difference from the byte to its left (as for 'Sub'), above it or to its upper left, whichever is closest to <c>left + above - upper left</c>.</summary>
 		Paeth = 0x80,
 	}
 

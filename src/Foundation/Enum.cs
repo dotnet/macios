@@ -1624,7 +1624,7 @@ namespace Foundation {
 	[Flags]
 	[Native]
 	public enum NSSortOptions : ulong {
-		/// <summary>Sorts concurrently.</summary>
+		/// <summary>Requests a concurrent sort. The comparison must be safe to call concurrently.</summary>
 		Concurrent = 1 << 0,
 		/// <summary>Performs a stable sort, which keeps the original order of elements that compare as equal.</summary>
 		Stable = 1 << 4,

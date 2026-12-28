@@ -79,13 +79,16 @@ namespace CoreNFC {
 	}
 
 	//[NoTV, NoMac]
-	/// <summary>Enumerates the kinds of NFC tags that can be read (currently only ISO-15693).</summary>
+	/// <summary>Enumerates the kinds of NFC tags that can be read.</summary>
 	[Native]
 	public enum NFCTagType : ulong {
 		/// <summary>An ISO-15693 vicinity card.</summary>
 		Iso15693 = 1,
+		/// <summary>A FeliCa tag.</summary>
 		FeliCa = 2,
+		/// <summary>An ISO 14443-4 type A or type B tag that uses ISO 7816 communication.</summary>
 		Iso7816Compatible = 3,
+		/// <summary>A MIFARE tag based on ISO 14443, such as MIFARE Plus, MIFARE Ultralight or MIFARE DESFire.</summary>
 		MiFare = 4,
 	}
 

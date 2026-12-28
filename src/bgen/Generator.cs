@@ -4438,7 +4438,7 @@ public partial class Generator : IMemberGatherer {
 					GenerateMethodBody (minfo, setter!, sel, null_allowed, BodyOption.None, pi);
 					if (!minfo.is_static && !is_interface_impl && !minfo.is_protocol_member && DoesPropertyNeedBackingField (pi)) {
 						if (!DoesPropertyNeedDirtyCheck (pi, export)) {
-							// Keep managed assignments alive without retaining values supplied by native code.
+							// Keep the assigned value alive. The getter must not do this, because that can create a reference cycle.
 							print ("\tMarkDirty ();");
 							print ("\t{0} = value;", var_name);
 						}

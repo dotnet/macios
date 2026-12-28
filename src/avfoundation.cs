@@ -19403,25 +19403,26 @@ namespace AVFoundation {
 		// any new fields must set a single new bit, since this is a [Flags] enum
 	}
 
+	/// <summary>Enumerates the levels of system pressure, such as thermal load, that can affect capture.</summary>
 	[TV (17, 0), NoMac]
 	enum AVCaptureSystemPressureLevel {
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is normal.</summary>
 		[Field ("AVCaptureSystemPressureLevelNominal")]
 		Nominal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is slightly elevated.</summary>
 		[Field ("AVCaptureSystemPressureLevelFair")]
 		Fair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is highly elevated. Capture performance may be affected, so reducing the frame rate is advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelSerious")]
 		Serious,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is critically elevated. Capture quality and performance are significantly affected, so reducing the frame rate is highly advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelCritical")]
 		Critical,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is beyond critical, and capture must stop immediately.</summary>
 		[Field ("AVCaptureSystemPressureLevelShutdown")]
 		Shutdown,
 	}

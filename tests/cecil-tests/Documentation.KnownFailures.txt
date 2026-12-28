@@ -46852,7 +46852,6 @@ T:AVFoundation.AVCaptureSlider
 T:AVFoundation.AVCaptureSmartFramingMonitor
 T:AVFoundation.AVCaptureSpatialAudioMetadataSampleGenerator
 T:AVFoundation.AVCaptureSystemExposureBiasSlider
-T:AVFoundation.AVCaptureSystemPressureLevel
 T:AVFoundation.AVCaptureSystemPressureState
 T:AVFoundation.AVCaptureSystemZoomSlider
 T:AVFoundation.AVCaptureTimecodeGenerator

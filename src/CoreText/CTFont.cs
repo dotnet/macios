@@ -1188,32 +1188,31 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureMathematicalExtras : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureMathematicalExtras.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls optional glyph substitutions for mathematical notation.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a minus sign for a hyphen between digits or between spaces.</summary>
 			HyphenToMinusOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a minus sign for a hyphen between digits or between spaces.</summary>
 			HyphenToMinusOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a multiplication sign for an asterisk surrounded by spaces.</summary>
 			AsteriskToMultiplyOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a multiplication sign for an asterisk surrounded by spaces.</summary>
 			AsteriskToMultiplyOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a division sign for a slash surrounded by spaces.</summary>
 			SlashToDivideOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a division sign for a slash surrounded by spaces.</summary>
 			SlashToDivideOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of single inequality glyphs for less-than or greater-than signs followed by an equals sign.</summary>
 			InequalityLigaturesOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of single inequality glyphs for less-than or greater-than signs followed by an equals sign.</summary>
 			InequalityLigaturesOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables use of raised digits immediately after a caret.</summary>
 			ExponentsOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables use of raised digits immediately after a caret.</summary>
 			ExponentsOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables Greek glyph forms designed for mathematical rather than ordinary Greek text.</summary>
 			MathematicalGreekOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables Greek glyph forms designed for mathematical rather than ordinary Greek text.</summary>
 			MathematicalGreekOff = 11,
 		}
 

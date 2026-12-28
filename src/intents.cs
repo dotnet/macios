@@ -429,7 +429,7 @@ namespace Intents {
 		Failure,
 		/// <summary>Developers should use this code to indicate that processing of the intent should be done in the app.</summary>
 		DeferredToApplication,
-		/// <summary>To be added.</summary>
+		/// <summary>The user must confirm the interaction before the intent can be handled.</summary>
 		UserConfirmationRequired,
 	}
 

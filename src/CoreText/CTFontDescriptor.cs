@@ -88,26 +88,25 @@ namespace CoreText {
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontDescriptor.h
-	/// <summary>An enumeration whose values can be used as parameters for the <see cref="CoreText.CTFontDescriptor.MatchFontDescriptors(CoreText.CTFontDescriptor[],Foundation.NSSet,System.Func{CoreText.CTFontDescriptorMatchingState,System.IntPtr,System.Boolean})" /> method.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Reports progress while Core Text matches font descriptors and downloads fonts as needed.</summary>
 	public enum CTFontDescriptorMatchingState : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The matching operation has begun.</summary>
 		Started,
-		/// <summary>To be added.</summary>
+		/// <summary>The matching operation has ended.</summary>
 		Finished,
-		/// <summary>To be added.</summary>
+		/// <summary>Core Text is about to query the font server.</summary>
 		WillBeginQuerying,
-		/// <summary>To be added.</summary>
+		/// <summary>Matching has paused, for example while Core Text waits for the server.</summary>
 		Stalled,
-		/// <summary>To be added.</summary>
+		/// <summary>Core Text is about to download assets for a font descriptor.</summary>
 		WillBeginDownloading,
-		/// <summary>To be added.</summary>
+		/// <summary>Assets for a font descriptor are downloading.</summary>
 		Downloading,
-		/// <summary>To be added.</summary>
+		/// <summary>The download for a font descriptor has finished.</summary>
 		DownloadingFinished,
-		/// <summary>To be added.</summary>
+		/// <summary>Core Text found a match for a font descriptor.</summary>
 		Matched,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred during matching. This state can be reported more than once.</summary>
 		FailedWithError,
 	}
 

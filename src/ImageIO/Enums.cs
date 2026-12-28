@@ -17,13 +17,13 @@ namespace ImageIO {
 	public enum CGImageMetadataErrors {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>The image format doesn't support the requested metadata operation.</summary>
+		/// <summary>The metadata format isn't supported.</summary>
 		UnsupportedFormat = 1,
 		/// <summary>An argument is invalid.</summary>
 		BadArgument = 2,
-		/// <summary>Two or more arguments conflict with each other.</summary>
+		/// <summary>The metadata values conflict with each other.</summary>
 		ConflictingArguments = 3,
-		/// <summary>A namespace prefix is already registered for a different namespace.</summary>
+		/// <summary>The namespace is already registered with a different prefix.</summary>
 		PrefixConflict = 4,
 	}
 

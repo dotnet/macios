@@ -91,14 +91,13 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the color renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Color buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableColorFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Eight bits each for red, green, blue, and alpha.</summary>
 		RGBA8888 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Five bits for red, six for green, and five for blue, with no alpha channel.</summary>
 		RGB565,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight bits each for red, green, blue, and alpha, with the color channels encoded as sRGB.</summary>
 		SRGBA8888,
 	}
 

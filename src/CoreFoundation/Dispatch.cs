@@ -850,7 +850,7 @@ namespace CoreFoundation {
 		{
 			/// <summary>Use the autorelease behavior of the queue's target queue. This is the default for queues created by the app.</summary>
 			Inherit = 0,
-			/// <summary>Wrap each work item in its own autorelease pool.</summary>
+			/// <summary>Wrap each work item that's submitted asynchronously in its own autorelease pool. Work items submitted synchronously don't get a pool.</summary>
 			WorkItem = 1,
 			/// <summary>Don't create autorelease pools for individual work items.</summary>
 			Never = 2,

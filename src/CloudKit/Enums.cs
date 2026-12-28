@@ -262,13 +262,13 @@ namespace CloudKit {
 	/// <summary>Enumerates the time or times when a <see cref="CloudKit.CKSubscription" /> fires a notification.</summary>
 	[Native]
 	public enum CKQuerySubscriptionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is created.</summary>
 		RecordCreation = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is updated.</summary>
 		RecordUpdate = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is deleted.</summary>
 		RecordDeletion = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires only once, after which CloudKit deletes it.</summary>
 		FiresOnce = 1 << 3,
 	}
 

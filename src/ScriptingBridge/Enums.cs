@@ -55,45 +55,44 @@ namespace ScriptingBridge {
 
 	// LaunchServices.framework/Headers/LSOpen.h:typedef OptionBits LSLaunchFlags;
 	// DirectoryService.framework/Headers/DirServicesTypes.h:typedef UInt32 OptionBits;
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Options that control how an app is launched, used by <see cref="SBApplication.LaunchFlags" />.</summary>
 	[Flags]
 	public enum LSLaunchFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Launch in the default way, as if only <see cref="LaunchNoParams" />, <see cref="LaunchAsync" /> and <see cref="LaunchStartClassic" /> were set.</summary>
 		LaunchDefaults = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>Print the items instead of opening them.</summary>
 		LaunchAndPrint = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved.</summary>
 		LaunchReserved2 = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved.</summary>
 		LaunchReserved3 = 0x00000008,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved.</summary>
 		LaunchReserved4 = 0x00000010,
-		/// <summary>To be added.</summary>
+		/// <summary>Reserved.</summary>
 		LaunchReserved5 = 0x00000020,
-		/// <summary>To be added.</summary>
+		/// <summary>Show launch and open failures to the user.</summary>
 		LaunchAndDisplayErrors = 0x00000040,
-		/// <summary>To be added.</summary>
+		/// <summary>Fail the launch if the app is background-only. This option is obsolete.</summary>
 		LaunchInhibitBGOnly = 0x00000080,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't add the app or documents to the recent items menus.</summary>
 		LaunchDontAddToRecents = 0x00000100,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't bring the launched app to the foreground.</summary>
 		LaunchDontSwitch = 0x00000200,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the app's information property list to determine the launch parameters. This option is obsolete.</summary>
 		LaunchNoParams = 0x00000800,
-		/// <summary>To be added.</summary>
+		/// <summary>Launch asynchronously: return as soon as the app starts launching.</summary>
 		LaunchAsync = 0x00010000,
-		/// <summary>To be added.</summary>
+		/// <summary>Start the Classic environment if the app requires it. This option is obsolete.</summary>
 		LaunchStartClassic = 0x00020000,
-		/// <summary>To be added.</summary>
+		/// <summary>Force the app to launch in the Classic environment. This option is obsolete.</summary>
 		LaunchInClassic = 0x00040000,
-		/// <summary>To be added.</summary>
+		/// <summary>Launch a new instance of the app, even if it's already running.</summary>
 		LaunchNewInstance = 0x00080000,
-		/// <summary>To be added.</summary>
+		/// <summary>Hide the app as soon as it finishes launching.</summary>
 		LaunchAndHide = 0x00100000,
-		/// <summary>To be added.</summary>
+		/// <summary>Hide all other apps when the app finishes launching.</summary>
 		LaunchAndHideOthers = 0x00200000,
-		/// <summary>To be added.</summary>
+		/// <summary>Mark the items being opened as untrusted. This option is obsolete.</summary>
 		LaunchHasUntrustedContents = 0x00400000,
 	}
 

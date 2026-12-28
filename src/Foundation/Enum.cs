@@ -1656,19 +1656,19 @@ namespace Foundation {
 		EndLineWithLineFeed = 1 << 5,
 	}
 
-	/// <summary>An enumeration whose values specify the state of an authorization challenge.</summary>
+	/// <summary>Specifies how a delegate responds to an authentication challenge.</summary>
 	/// <remarks>
 	///       <para>Instances of this type are passed as an argument to the completion handler callback in <see cref="Foundation.NSUrlSessionDelegate.DidReceiveChallenge(Foundation.NSUrlSession,Foundation.NSUrlAuthenticationChallenge,System.Action{Foundation.NSUrlSessionAuthChallengeDisposition,Foundation.NSUrlCredential})" /> and its overrides.</para>
 	///     </remarks>
 	[Native]
 	public enum NSUrlSessionAuthChallengeDisposition : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the supplied credential, which may be <see langword="null" />.</summary>
 		UseCredential = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Handles the challenge as if the delegate did not implement the method. The supplied credential is ignored.</summary>
 		PerformDefaultHandling = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cancels the entire request. The supplied credential is ignored.</summary>
 		CancelAuthenticationChallenge = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Rejects this challenge, and calls the delegate again with the next authentication protection space. The supplied credential is ignored.</summary>
 		RejectProtectionSpace = 3,
 	}
 

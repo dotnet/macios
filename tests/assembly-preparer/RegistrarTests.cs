@@ -7,6 +7,21 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
+	[Test]
+	public void NativeEnumPointerConversion ()
+	{
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.Static,
+			"class Consumer { public AppKit.NSImageInterpolation Value; }", out _);
+		var context = preparer.Configuration.DerivedLinkContext;
+		new LoadAssembliesStep ().Process (context);
+		var platformAssembly = context.GetAssemblies ().Single (v => v.Name.Name == "Microsoft.macOS");
+		var enumType = platformAssembly.MainModule.GetType ("AppKit.NSImageInterpolation");
+		var registrar = new Registrar.StaticRegistrar (preparer.Configuration.Application);
+
+		Assert.That (registrar.HasNativeEnumConversion (enumType), Is.True, "Scalar enum");
+		Assert.That (registrar.HasNativeEnumConversion (new PointerType (enumType)), Is.False, "Enum pointer");
+	}
+
 	[TestCase ("", "", true)]
 	[TestCase ("", ".0", true)]
 	[TestCase ("", ".0.0", true)]

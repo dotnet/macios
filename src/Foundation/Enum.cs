@@ -1251,7 +1251,7 @@ namespace Foundation {
 		ResolvesSymbolicLink = 1 << 1,
 		/// <summary>Reads only metadata that is immediately available, such as the name, modification date, and tags, without waiting for the contents to download.</summary>
 		ImmediatelyAvailableMetadataOnly = 1 << 2,
-		/// <summary>Creates a temporary copy of the item for uploading, compressing directories into a zip archive.</summary>
+		/// <summary>Creates a temporary copy of the item for uploading, compressing directories into a zip archive. The copy is removed when the accessor returns, so open or move it before then.</summary>
 		ForUploading = 1 << 3,
 	}
 

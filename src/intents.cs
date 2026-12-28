@@ -654,15 +654,15 @@ namespace Intents {
 		FadeFilter = (1 << 22),
 		/// <summary>The Process image effect.</summary>
 		ProcessFilter = (1 << 23),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches photos taken in Portrait mode.</summary>
 		PortraitPhoto = (1uL << 24),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos.</summary>
 		LivePhoto = (1uL << 25),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Loop effect applied.</summary>
 		LoopPhoto = (1uL << 26),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Bounce effect applied.</summary>
 		BouncePhoto = (1uL << 27),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Long Exposure effect applied.</summary>
 		LongExposurePhoto = (1uL << 28),
 	}
 

@@ -319,12 +319,12 @@ namespace MediaToolbox {
 
 	// uint32_t -> MTAudioProcessingTap.h
 	/// <summary>An enumeration that specifies the flags to be used with calls to the <see cref="MediaToolbox.MTAudioProcessingTap.MTAudioProcessingTap(MediaToolbox.MTAudioProcessingTapCallbacks,MediaToolbox.MTAudioProcessingTapCreationFlags)" /> constructor.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <remarks>Either <see cref="PreEffects" /> or <see cref="PostEffects" /> must be set, but not both.</remarks>
 	[Flags]
 	public enum MTAudioProcessingTapCreationFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The processing tap is inserted before any effects.</summary>
 		PreEffects = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The processing tap is inserted after any effects.</summary>
 		PostEffects = (1 << 1),
 	}
 

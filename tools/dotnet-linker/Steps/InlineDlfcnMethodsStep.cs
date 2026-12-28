@@ -968,7 +968,10 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					// return Get__{symbolName}_{T} ();
 					//
 
-					var libraryHandleField = (FieldReference) ldstr.Previous.Operand;
+					var libraryHandleLoad = ldstr.Previous;
+					while (libraryHandleLoad.OpCode == OpCodes.Nop)
+						libraryHandleLoad = libraryHandleLoad.Previous;
+					var libraryHandleField = (FieldReference) libraryHandleLoad.Operand;
 					ClearMethodBody (method);
 					var cacheStructIL = method.Body.GetILProcessor ();
 					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ldsfld, libraryHandleField));

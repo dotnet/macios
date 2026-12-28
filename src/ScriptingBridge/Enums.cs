@@ -47,7 +47,7 @@ namespace ScriptingBridge {
 		CanSwitchLayer = 0x00000040,
 		/// <summary>Don't record the event.</summary>
 		DontRecord = 0x00001000,
-		/// <summary>Don't send the event for recording.</summary>
+		/// <summary>Send the event for recording only; the receiving app doesn't execute it.</summary>
 		DontExecute = 0x00002000,
 		/// <summary>Allow processing of other Apple events while waiting for a synchronous reply.</summary>
 		ProcessNonReplyEvents = 0x00008000,

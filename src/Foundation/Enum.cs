@@ -1834,7 +1834,7 @@ namespace Foundation {
 		Medium = 2,
 		/// <summary>A long style, typically with full text, such as "November 23, 1937" or "3:30:32 PM PST" in US English.</summary>
 		Long = 3,
-		/// <summary>A full style with all details, such as "Tuesday, April 12, 1952 AD" or "3:30:42 PM Pacific Standard Time" in US English.</summary>
+		/// <summary>A full style with all details, such as "Tuesday, November 23, 1937" or "3:30:42 PM Pacific Standard Time" in US English.</summary>
 		Full = 4,
 	}
 

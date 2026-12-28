@@ -41,7 +41,6 @@ namespace Intents {
 	interface NSUnitPower : NSUnit { }
 
 	/// <summary>Enumerates the results of an <see cref="Intents.INBookRestaurantReservationIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INBookRestaurantReservationIntentCode : long {

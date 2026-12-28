@@ -1400,38 +1400,37 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCharacterShape : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCharacterShape.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate ideograph shapes for regional or historical conventions.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses traditional forms for ideographs with variants.</summary>
 			TraditionalCharacters = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses simplified forms for ideographs with variants.</summary>
 			SimplifiedCharacters = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS C 6226-1978.</summary>
 			JIS1978Characters = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0208-1983.</summary>
 			JIS1983Characters = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0208-1990.</summary>
 			JIS1990Characters = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 1 of traditional ideograph forms.</summary>
 			TraditionalAltOne = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 2 of traditional ideograph forms.</summary>
 			TraditionalAltTwo = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 3 of traditional ideograph forms.</summary>
 			TraditionalAltThree = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 4 of traditional ideograph forms.</summary>
 			TraditionalAltFour = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 5 of traditional ideograph forms.</summary>
 			TraditionalAltFive = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses expert ideograph forms, such as those in the Fujitsu FMR character set.</summary>
 			ExpertCharacters = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0213:2004.</summary>
 			JIS2004Characters = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the JIS X 0212-1990 glyph shapes where they differ from the encoded forms.</summary>
 			HojoCharacters = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyph shapes specified by Japan's National Language Council in 2000.</summary>
 			NLCCharacters = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses traditional glyph forms intended for personal names.</summary>
 			TraditionalNamesCharacters = 14,
 		}
 

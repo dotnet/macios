@@ -231,7 +231,7 @@ namespace Xamarin.Tests {
 				<ItemGroup>
 					<OtherRuntimeDirectory Include="$(OtherRuntimeDirectories)" />
 				</ItemGroup>
-				<Target Name="SeedOtherRuntime" AfterTargets="Build">
+				<Target Name="SeedOtherRuntime" BeforeTargets="BeforeDisconnect">
 					<MakeDir SessionId="$(BuildSessionId)" Directories="@(OtherRuntimeDirectory)" />
 					<Touch SessionId="$(BuildSessionId)" AlwaysCreate="true" Files="@(OtherRuntimeDirectory -> '%(Identity)/preserve.cache')" />
 				</Target>

@@ -84,8 +84,8 @@ These pipelines are triggered after the main build completes:
 | `run-post-pr-build-tests.yml` | PR build | Run simulator tests after PR build |
 | `run-ci-api-diff.yml` | CI configure stage | Generate API diff for CI |
 | `run-pr-api-diff.yml` | PR configure stage | Generate API diff for PR |
-| `run-post-ci-build-api-scan.yml` | CI build | Run APIScan security checks |
-| `run-post-pr-build-api-scan.yml` | PR build | Run APIScan security checks |
+| `run-post-ci-build-api-scan.yml` | CI build on `main` | Run APIScan security checks |
+| `run-post-pr-build-api-scan.yml` | Disabled | PR APIScan pipeline |
 | `run-post-ci-build-vs-insertion.yml` | CI build | Sign and prepare for VS insertion |
 
 ### 4. VS Insertion Pipeline (`vs-insertion.yml`)
@@ -108,6 +108,16 @@ Scheduled security analysis pipeline.
 
 **Purpose:** Run CodeQL security analysis without blocking builds
 
+**Branch:** CodeQL only runs on the branch in the `CodeQLSourceBranch` parameter (`refs/heads/main` by default). Set it when queueing the pipeline on another branch to test changes to the pipeline; keep such runs to a minimum, because CodeQL can file duplicate bugs when it analyzes more than one branch.
+
+**How:** CodeQL reads the source code on a Linux agent, without building it (build mode `none`). It can't trace a build on our Macs: on Apple silicon it runs the traced build as x86_64 (using Rosetta 2), and the Xcode we use is arm64 only.
+
+**Languages:** C#, C/C++, PowerShell, Python, JavaScript and GitHub Actions workflows. Swift isn't analyzed, because CodeQL needs a traced build for it. CodeQL doesn't support Objective-C.
+
+**CI pipeline:** C# and C/C++ are analyzed here, not in the CI pipeline (see the comment in `build-pipeline.yml` for why). The CI pipeline only analyzes PowerShell, Python and JavaScript, in its SDL Sources job on `main`.
+
+**Note:** CodeQL scans each repository, branch and language at most every 72 hours. Between scans the pipeline does nothing and still succeeds, so look at the table in the log of the `CodeQL 3000 Finalize` step to see what was uploaded.
+
 ## Core Templates
 
 ### DevSkim banned-API analysis
@@ -116,11 +126,11 @@ Both `build-pipeline.yml` and `build-pull-request.yml` include the independent
 `templates/governance/devskim.yml` stage. It runs without Xcode or a product build,
 using `Microsoft.CST.DevSkim.CLI` **1.0.100** on a Linux agent with .NET 10.
 It follows the existing pipelines' branch and path triggers.
-The test pipelines include the same scan stage, and the simulator tests stage
-depends on it. A failed scan prevents simulator tests from running and fails the
-test pipeline, blocking PRs until the DevSkim issues are fixed. Test-pipeline
-scans retain their reports in pipeline artifacts; VSDrops and GitHub publication
-remain in the main CI and PR build pipelines.
+The test pipelines include the same scan stage. It runs in parallel with build
+and test stages. A failed scan still fails the pipeline and blocks PRs without
+preventing simulator tests from running. Test-pipeline scans retain their reports
+in pipeline artifacts; VSDrops and GitHub publication remain in the main CI and
+PR build pipelines.
 Installation explicitly uses the repository's top-level `NuGet.config`, which
 includes the `dotnet-public` Azure Artifacts mirror and clears inherited sources.
 This avoids direct nuget.org access on network-isolated agents.
@@ -261,7 +271,7 @@ stages:
 |----------|---------|
 | `checkout.yml` | Checkout code with GitHub merge handling |
 | `configure.yml` | Parse labels, configure platforms, create matrices |
-| `setup.yml` | Agent cleanup, CodeQL setup, environment prep |
+| `setup.yml` | Agent cleanup, environment prep |
 | `teardown.yml` | Post-build cleanup, certificate removal |
 | `load_configuration.yml` | Load configuration from previous pipeline |
 | `install-qa-provisioning-profiles.yml` | Install Apple provisioning profiles |
@@ -321,8 +331,6 @@ Core variables used across all pipelines:
 - Build pools: `PRBuildPool`, `CIBuildPool`
 - Environment: `xcodeChannel`, `minimumMacOSVersion`
 - Azure DevOps groups: `XamarinCompatLab`, `Xamarin-Secrets`, etc.
-
-`AGENT_USE_NODE20_1` makes the agent run all Node-based tasks on Node.js 20, so older extension tasks that only support Node.js 16 (such as "Show keychains") can still run. Agent 5.283+ no longer includes Node.js 20, so `AGENT_USE_NODE24` is also set; it takes precedence and runs all Node-based tasks on Node.js 24 (otherwise Node 24 tasks, such as AzureKeyVault in the signing job, fail). This is a temporary workaround.
 
 For test pipelines, `useACES: true` selects `CIBuildPoolACES` (`AcesShared`) with `CIBuildPoolACESImage` for simulator tests, macOS test builds, and package builds when `buildPackages: true`. Set `useACES: false` to retain the traditional pool and demands. These jobs skip `agent-cleanser` on ACES and retain it on traditional pools.
 
@@ -424,7 +432,7 @@ testConfigurations:
 The 1ES pipeline template includes:
 - **CredScan** - Credential scanning
 - **PoliCheck** - Policy compliance checking
-- **CodeQL** - Static code analysis (nightly)
+- **CodeQL** - Static code analysis: in the CI pipeline, the SDL Sources job analyzes PowerShell, Python and JavaScript, only on `main` (the nightly pipeline analyzes C# and C/C++, see "Nightly CodeQL" above)
 - **APIScan** - API security scanning
 - **TSA** - Security analysis reporting
 
@@ -574,7 +582,7 @@ build-pipeline.yml (Entry Point - CI)
     │   │           └─► templates/build/build.yml
     │   │               ├─► templates/common/checkout.yml
     │   │               ├─► templates/common/setup.yml
-    │   │               │   └─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
+    │   │               │   └─► templates/common/agent-cleanser.yml (non-ACES only)
     │   │               ├─► install-certificates.yml@yaml-templates
     │   │               ├─► scripts/bash/build-macios.sh
     │   │               ├─► scripts/bash/build-nugets.sh
@@ -665,7 +673,7 @@ run-post-ci-build-vs-insertion.yml ───────────────
                                                                              │
 run-nightly-codeql.yml ──────────────────────────────────────────────────────┘
 │
-└─► templates/build/build.yml (with disableCodeQL: false)
+└─► CodeQL3000Init@0 + CodeQL3000Finalize@0 (no templates, nothing is built)
 ```
 
 ### PR Build YAML Structure
@@ -711,8 +719,7 @@ build-pull-request.yml (Entry Point - PR)
                             ├─► templates/common/checkout.yml
                             │
                             ├─► templates/common/setup.yml
-                            │   ├─► agent-cleanser/v1.yml@yaml-templates (non-ACES only)
-                            │   ├─► scripts/disable-codeql-arm64.sh
+                            │   ├─► templates/common/agent-cleanser.yml (non-ACES only)
                             │   ├─► scripts/bash/fix-github-ssh-key.sh
                             │   ├─► scripts/show_bot_info.ps1
                             │   ├─► scripts/bash/clean-bot.sh
@@ -833,25 +840,7 @@ run-pr-api-diff.yml ────────────────────
                         └─► Upload to VSDrops, post GitHub comment           │
                                                                              │
 run-post-pr-build-api-scan.yml ──────────────────────────────────────────────┘
-│
-└─► extends: templates/pipelines/run-api-scan.yml
-    │
-    ├─► Stage: configure_build
-    │   └─► templates/common/configure.yml
-    │
-    └─► Stage: governance_checks
-        └─► templates/governance/stage.yml
-            │   strategy: matrix from APISCAN_MATRIX
-            │
-            └─► Job: apiscan
-                └─► templates/governance/apiscan.yml
-                    ├─► templates/common/checkout.yml
-                    ├─► Download: not-signed-package
-                    ├─► scripts/prepare_workload_apiscan.ps1
-                    ├─► APIScan@2 task
-                    ├─► PublishSecurityAnalysisLogs@3
-                    ├─► SdtReport@2
-                    └─► TSAUpload@2
+└─► Disabled
 ```
 
 ### Legend

@@ -48,6 +48,7 @@ for source in \
 	src/Resources.resx \
 	src/rgen/Microsoft.Macios.Generator/Resources.resx \
 	src/rgen/Microsoft.Macios.Bindings.Analyzer/Resources.resx \
+	tools/analyzers/Resources.resx \
 	tools/sharpie/Sharpie.Bind/Resources.resx
 do
 	emit_loc_item "$source" "${source%/*}/TranslatedAssemblies"

@@ -1567,30 +1567,29 @@ namespace Foundation {
 	}
 
 	/// <summary>A flagging enumeration whose values specify options in calls to <see cref="NSCalendar.Components" /> and <see cref="Foundation.NSCalendar.DateByAddingComponents(Foundation.NSDateComponents,Foundation.NSDate,Foundation.NSCalendarOptions)" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	public enum NSCalendarOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses no special options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps a component around when it overflows during addition, without changing larger components.</summary>
 		WrapCalendarComponents = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Searches as far as necessary for an exact match, within implementation-defined limits.</summary>
 		MatchStrictly = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Searches backward in time for the previous match.</summary>
 		SearchBackwards = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the previous existing value of the missing unit while keeping the smaller units. For example, if 2:37 AM does not exist, returns 1:37 AM.</summary>
 		MatchPreviousTimePreservingSmallerUnits = 1 << 8,
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the next existing value of the missing unit while keeping the smaller units. For example, if 2:37 AM does not exist, returns 3:37 AM.</summary>
 		MatchNextTimePreservingSmallerUnits = 1 << 9,
-		/// <summary>To be added.</summary>
+		/// <summary>If no exact match exists, returns the next existing time. For example, if 2:37 AM does not exist, returns 3:00 AM.</summary>
 		MatchNextTime = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>If more than one time matches, returns the first one. This is the default.</summary>
 		MatchFirst = 1 << 12,
-		/// <summary>To be added.</summary>
+		/// <summary>If more than one time matches, returns the last one.</summary>
 		MatchLast = 1 << 13,
 	}
 

@@ -1187,7 +1187,9 @@ namespace CoreMotion {
 		NotEntitled,
 		/// <summary>The app is not currently authorized to access motion data.</summary>
 		NotAuthorized,
+		/// <summary>The data was <see langword="null" />.</summary>
 		NilData,
+		/// <summary>The size was invalid.</summary>
 		Size,
 	}
 

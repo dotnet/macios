@@ -198,8 +198,6 @@ F:CoreGraphics.RMatrix3.M23
 F:CoreGraphics.RMatrix3.M31
 F:CoreGraphics.RMatrix3.M32
 F:CoreGraphics.RMatrix3.M33
-F:CoreMotion.CMError.NilData
-F:CoreMotion.CMError.Size
 F:CoreNFC.NFCReaderError.AccessNotAccepted
 F:CoreNFC.NFCReaderError.Ineligible
 F:CoreNFC.NFCReaderError.InvalidParameter

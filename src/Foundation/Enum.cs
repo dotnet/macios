@@ -208,14 +208,13 @@ namespace Foundation {
 	}
 
 	/// <summary>An enumeration of values specifying mutability options for property lists.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSPropertyListMutabilityOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Returns immutable containers and values.</summary>
 		Immutable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, but immutable leaf values.</summary>
 		MutableContainers = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Returns mutable arrays and dictionaries, as well as mutable leaf values such as strings and data.</summary>
 		MutableContainersAndLeaves = 2,
 	}
 

@@ -2947,223 +2947,263 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierDietaryCaffeine")]
 		DietaryCaffeine,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Body temperature at rest, measured in degrees Celsius.</summary>
 		[Field ("HKQuantityTypeIdentifierBasalBodyTemperature")]
 		BasalBodyTemperature,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Volume of water consumed, measured in milliliters.</summary>
 		[Field ("HKQuantityTypeIdentifierDietaryWater")]
 		DietaryWater,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Exposure to ultraviolet radiation, recorded as a UV index.</summary>
 		[Field ("HKQuantityTypeIdentifierUVExposure")]
 		UVExposure,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Electrical conductance of the skin, measured in siemens.</summary>
 		[Field ("HKQuantityTypeIdentifierElectrodermalActivity")]
 		ElectrodermalActivity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Time counted toward the Exercise ring, measured in minutes.</summary>
 		[Field ("HKQuantityTypeIdentifierAppleExerciseTime")]
 		AppleExerciseTime,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled using a wheelchair, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceWheelchair")]
 		DistanceWheelchair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total number of wheelchair pushes.</summary>
 		[Field ("HKQuantityTypeIdentifierPushCount")]
 		PushCount,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled while swimming, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceSwimming")]
 		DistanceSwimming,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total number of strokes taken while swimming.</summary>
 		[Field ("HKQuantityTypeIdentifierSwimmingStrokeCount")]
 		SwimmingStrokeCount,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Distance around the waist, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierWaistCircumference")]
 		WaistCircumference,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Maximum oxygen consumption in milliliters per kilogram of body mass per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierVO2Max")]
 		VO2Max,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled during downhill snow sports, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceDownhillSnowSports")]
 		DistanceDownhillSnowSports,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Amount of insulin delivered, measured in international units.</summary>
 		[Field ("HKQuantityTypeIdentifierInsulinDelivery")]
 		InsulinDelivery,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Heart rate at rest, measured in beats per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierRestingHeartRate")]
 		RestingHeartRate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Average heart rate while walking, measured in beats per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierWalkingHeartRateAverage")]
 		WalkingHeartRateAverage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Standard deviation of normal-to-normal heartbeat intervals, measured in milliseconds.</summary>
 		[Field ("HKQuantityTypeIdentifierHeartRateVariabilitySDNN")]
 		HeartRateVariabilitySdnn,
 
+		/// <summary>Total time spent standing, measured in minutes.</summary>
 		[Field ("HKQuantityTypeIdentifierAppleStandTime")]
 		AppleStandTime,
 
+		/// <summary>Equivalent continuous sound level of the surrounding environment, measured in A-weighted decibels.</summary>
 		[Field ("HKQuantityTypeIdentifierEnvironmentalAudioExposure")]
 		EnvironmentalAudioExposure,
 
+		/// <summary>Equivalent continuous sound level from headphone playback, measured in A-weighted decibels.</summary>
 		[Field ("HKQuantityTypeIdentifierHeadphoneAudioExposure")]
 		HeadphoneAudioExposure,
 
+		/// <summary>Distance covered in a six-minute walk test, measured in meters.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierSixMinuteWalkTestDistance")]
 		SixMinuteWalkTestDistance,
 
+		/// <summary>Speed while climbing stairs, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierStairAscentSpeed")]
 		StairAscentSpeed,
 
+		/// <summary>Speed while descending stairs, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierStairDescentSpeed")]
 		StairDescentSpeed,
 
+		/// <summary>Percentage of walking time in which the two feet show an asymmetric pattern.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingAsymmetryPercentage")]
 		WalkingAsymmetryPercentage,
 
+		/// <summary>Percentage of the walking cycle during which both feet touch the ground.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingDoubleSupportPercentage")]
 		WalkingDoubleSupportPercentage,
 
+		/// <summary>Speed while walking, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingSpeed")]
 		WalkingSpeed,
 
+		/// <summary>Distance between foot placements during walking, measured in meters.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingStepLength")]
 		WalkingStepLength,
 
+		/// <summary>Time counted toward the Move ring when it tracks movement time, measured in minutes.</summary>
 		[iOS (14, 5)]
 		[Field ("HKQuantityTypeIdentifierAppleMoveTime")]
 		AppleMoveTime,
 
+		/// <summary>A percentage score describing how steady a person's gait is.</summary>
 		[iOS (15, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleWalkingSteadiness")]
 		AppleWalkingSteadiness,
 
+		/// <summary>Total number of standard alcoholic drinks consumed.</summary>
 		[iOS (15, 0)]
 		[Field ("HKQuantityTypeIdentifierNumberOfAlcoholicBeverages")]
 		NumberOfAlcoholicBeverages,
 
+		/// <summary>Decrease in heart rate during the first minute after exercise, measured in beats per minute.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierHeartRateRecoveryOneMinute")]
 		HeartRateRecoveryOneMinute,
 
+		/// <summary>Time a foot spends on the ground during a running step, measured in milliseconds.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningGroundContactTime")]
 		RunningGroundContactTime,
 
+		/// <summary>Distance covered by a step while running, measured in meters.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningStrideLength")]
 		RunningStrideLength,
 
+		/// <summary>Vertical movement of the torso during running, measured in centimeters.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningVerticalOscillation")]
 		RunningVerticalOscillation,
 
+		/// <summary>Power output while running, measured in watts.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningPower")]
 		RunningPower,
 
+		/// <summary>Speed while running, measured in meters per second.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningSpeed")]
 		RunningSpeed,
 
+		/// <summary>Estimated percentage of time the heart shows signs of atrial fibrillation.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierAtrialFibrillationBurden")]
 		AtrialFibrillationBurden,
 
+		/// <summary>Temperature at the wrist during sleep, measured in degrees Celsius.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleSleepingWristTemperature")]
 		AppleSleepingWristTemperature,
 
+		/// <summary>Distance below the water's surface, measured in meters.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierUnderwaterDepth")]
 		UnderwaterDepth,
 
+		/// <summary>Temperature of the surrounding water, measured in degrees Celsius.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierWaterTemperature")]
 		WaterTemperature,
 
+		/// <summary>Pedal revolutions per minute during cycling.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingCadence")]
 		CyclingCadence,
 
+		/// <summary>Estimated highest cycling power a person can sustain for about an hour, measured in watts.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingFunctionalThresholdPower")]
 		CyclingFunctionalThresholdPower,
 
+		/// <summary>Power output while cycling, measured in watts.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingPower")]
 		CyclingPower,
 
+		/// <summary>Speed while cycling, measured in meters per second.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingSpeed")]
 		CyclingSpeed,
 
+		/// <summary>Reduction in environmental sound level, measured in A-weighted decibels.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierEnvironmentalSoundReduction")]
 		EnvironmentalSoundReduction,
 
+		/// <summary>Rate of energy expenditure during activity, measured in kilocalories per kilogram of body mass per hour.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierPhysicalEffort")]
 		PhysicalEffort,
 
+		/// <summary>Total time spent in daylight, measured in minutes.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierTimeInDaylight")]
 		TimeInDaylight,
 
+		/// <summary>A reported effort rating for a workout, measured using the HealthKit effort score unit.</summary>
 		[Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HKQuantityTypeIdentifierWorkoutEffortScore")]
 		WorkoutEffortScore,
 
+		/// <summary>Speed during cross-country skiing, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierCrossCountrySkiingSpeed")]
 		CrossCountrySkiingSpeed,
 
+		/// <summary>Total distance traveled during cross-country skiing, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceCrossCountrySkiing")]
 		DistanceCrossCountrySkiing,
 
+		/// <summary>Total distance traveled during paddle sports, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistancePaddleSports")]
 		DistancePaddleSports,
 
+		/// <summary>Total distance traveled while rowing, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceRowing")]
 		DistanceRowing,
 
+		/// <summary>Total distance traveled during skating sports, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceSkatingSports")]
 		DistanceSkatingSports,
 
+		/// <summary>An estimated effort rating for a workout, measured using the HealthKit effort score unit.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierEstimatedWorkoutEffortScore")]
 		EstimatedWorkoutEffortScore,
 
+		/// <summary>Speed during paddle sports, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierPaddleSportsSpeed")]
 		PaddleSportsSpeed,
 
+		/// <summary>Speed while rowing, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierRowingSpeed")]
 		RowingSpeed,
 
+		/// <summary>A count of observed breathing disturbances during sleep.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances")]
 		AppleSleepingBreathingDisturbances,

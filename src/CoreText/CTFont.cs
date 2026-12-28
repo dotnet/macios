@@ -1460,12 +1460,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureNumberCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureNumberCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects old-style or lining forms for digits.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses old-style digits, some of which extend below the baseline.</summary>
 			LowerCaseNumbers = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses lining digits, which do not extend below the baseline.</summary>
 			UpperCaseNumbers = 1,
 		}
 

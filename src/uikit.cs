@@ -99,7 +99,6 @@ namespace UIKit {
 	}
 
 	/// <summary>An enumeration whose values specify the results of a <see cref="UIKit.UIApplicationDelegate.DidReceiveRemoteNotification(UIKit.UIApplication,Foundation.NSDictionary,System.Action{UIKit.UIBackgroundFetchResult})" /> completion handler.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSUInteger -> UIApplication.h
 	public enum UIBackgroundFetchResult : ulong {
 		/// <summary>New data was downloaded successfully.</summary>

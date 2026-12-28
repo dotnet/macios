@@ -1469,7 +1469,7 @@ namespace Security {
 		[Field ("kSSLSessionConfig_ATSv1")]
 		Ats1,
 
-		/// <summary>The App Transport Security (ATS) version 1 configuration without perfect forward secrecy (PFS): TLS 1.2, including cipher suites without PFS.</summary>
+		/// <summary>The App Transport Security (ATS) version 1 configuration for TLS 1.2, where perfect forward secrecy (PFS) is optional.</summary>
 		[Field ("kSSLSessionConfig_ATSv1_noPFS")]
 		Ats1NoPfs,
 

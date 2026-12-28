@@ -8,18 +8,25 @@ namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
 	[Test]
-	public void NativeEnumPointerConversion ()
+	public void StaticRegistrarDoesNotConvertEnumPointers ()
 	{
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.Static,
-			"class Consumer { public AppKit.NSImageInterpolation Value; }", out _);
-		var context = preparer.Configuration.DerivedLinkContext;
-		new LoadAssembliesStep ().Process (context);
-		var platformAssembly = context.GetAssemblies ().Single (v => v.Name.Name == "Microsoft.macOS");
-		var enumType = platformAssembly.MainModule.GetType ("AppKit.NSImageInterpolation");
-		var registrar = new Registrar.StaticRegistrar (preparer.Configuration.Application);
+		var code = """
+			using AppKit;
+			using Foundation;
 
-		Assert.That (registrar.HasNativeEnumConversion (enumType), Is.True, "Scalar enum");
-		Assert.That (registrar.HasNativeEnumConversion (new PointerType (enumType)), Is.False, "Enum pointer");
+			class Consumer : NSObject {
+				[Export ("consume:")]
+				public unsafe void Consume (NSImageInterpolation* value) {}
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.Static,
+			code, out _, extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		AssertPrepare (preparer);
+		new RegistrarStep ().Process (preparer.Configuration.DerivedLinkContext);
+
+		var registrar = File.ReadAllText (Path.Combine (preparer.Configuration.CacheDirectory, "registrar.mm"));
+		Assert.That (registrar, Does.Contain ("consume:"), "Exported callback");
+		Assert.That (registrar, Does.Not.Contain ("xamarin_convert_native_enum_value"), "Enum pointer is not a scalar enum");
 	}
 
 	[TestCase ("", "", true)]

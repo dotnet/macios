@@ -186,6 +186,7 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			public NSImageInterpolation ReturnValue { get; set; }
 			public NSImageResizingMode ReceivedResizingMode { get; private set; }
 			public NSImageResizingMode ResizingMode { get; set; }
+
 			public long Increment (long value)
 			{
 				return value + 1;

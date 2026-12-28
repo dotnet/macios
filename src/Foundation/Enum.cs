@@ -2108,7 +2108,6 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the way a network resource might be loaded.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSUrlSessionTaskMetricsResourceFetchType : long {
 		/// <summary>The manner of the resource loading is not known.</summary>

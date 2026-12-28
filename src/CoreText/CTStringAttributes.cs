@@ -72,15 +72,14 @@ namespace CoreText {
 		PatternDashDotDot = 0x0400,
 	}
 
-	/// <summary>An enumeration whose values specify the importance of ligatures in a <see cref="CoreText.CTStringAttributes" />.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTStringAttributes.LigatureFormation" />
+	/// <summary>Controls which ligatures may be used when displaying attributed text.</summary>
+	/// <altmember cref="CoreText.CTStringAttributes.LigatureFormation" />
 	public enum CTLigatureFormation {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses only ligatures needed to render the script correctly.</summary>
 		Essential = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses essential ligatures and those normally used by the script and font. This is the default.</summary>
 		Standard = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses all available ligatures, including discretionary ones.</summary>
 		All = 2,
 	}
 

@@ -50870,7 +50870,6 @@ T:Vision.VNGenerateOpticalFlowRequest
 T:Vision.VNGeneratePersonInstanceMaskRequest
 T:Vision.VNGeneratePersonSegmentationRequest
 T:Vision.VNGeometryUtils
-T:Vision.VNHomographicImageRegistrationRequestRevision
 T:Vision.VNHumanBodyPose3DObservation
 T:Vision.VNHumanBodyPoseObservation
 T:Vision.VNHumanBodyRecognizedPoint3D

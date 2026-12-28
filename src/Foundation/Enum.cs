@@ -1852,14 +1852,13 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the style (desired length) of an <see cref="Foundation.NSLengthFormatter" />, <see cref="Foundation.NSEnergyFormatter" />, or <see cref="Foundation.NSMassFormatter" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum NSFormattingUnitStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units without a space, such as "5kg".</summary>
 		Short = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses abbreviated units, such as "5 kg".</summary>
 		Medium,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses full unit names, such as "5 kilograms".</summary>
 		Long,
 	}
 

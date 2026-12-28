@@ -281,9 +281,9 @@ namespace PrintCore {
 		Portrait = 1,
 		/// <summary>A horizontal page in its standard orientation.</summary>
 		Landscape = 2,
-		/// <summary>A vertical page rotated 180 degrees from portrait.</summary>
+		/// <summary>A vertical page rotated 180 degrees from portrait. Printer drivers may fall back to standard portrait.</summary>
 		ReversePortrait = 3,
-		/// <summary>A horizontal page rotated 180 degrees from landscape.</summary>
+		/// <summary>A horizontal page rotated 180 degrees from landscape. Printer drivers may fall back to standard landscape.</summary>
 		ReverseLandscape = 4,
 	}
 

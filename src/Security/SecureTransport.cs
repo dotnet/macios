@@ -152,7 +152,7 @@ namespace Security {
 		Success = 0,        // errSecSuccess in SecBase.h
 		/// <summary>A general SSL protocol error.</summary>
 		Protocol = -9800,
-		/// <summary>Cipher suite negotation failed.</summary>
+		/// <summary>Cipher suite negotiation failed.</summary>
 		Negotiation = -9801,
 		/// <summary>Fatal alert.</summary>
 		FatalAlert = -9802,
@@ -164,7 +164,7 @@ namespace Security {
 		ClosedGraceful = -9805,
 		/// <summary>The connection was closed due to an error.</summary>
 		ClosedAbort = -9806,
-		/// <summary>The verification of the common name field in the peer's certificate failed.</summary>
+		/// <summary>The peer's certificate chain is not valid.</summary>
 		XCertChainInvalid = -9807,
 		/// <summary>Bad certificate format.</summary>
 		BadCert = -9808,
@@ -228,7 +228,7 @@ namespace Security {
 		PeerInsufficientSecurity = -9837,
 		/// <summary>There was an internal error at the peer.</summary>
 		PeerInternalError = -9838,
-		/// <summary>The used cancelled the operation.</summary>
+		/// <summary>The user canceled the operation.</summary>
 		PeerUserCancelled = -9839,
 		/// <summary>Renegotiation is not allowed.</summary>
 		PeerNoRenegotiation = -9840,
@@ -240,9 +240,9 @@ namespace Security {
 		HostNameMismatch = -9843,
 		/// <summary>The peer dropped the connection prior to responding.</summary>
 		ConnectionRefused = -9844,
-		/// <summary>Decrytion failed.</summary>
+		/// <summary>Decryption failed.</summary>
 		DecryptionFail = -9845,
-		/// <summary>Bad Method Authentication Code.</summary>
+		/// <summary>Bad Message Authentication Code (MAC).</summary>
 		BadRecordMac = -9846,
 		/// <summary>A record overflow was encountered.</summary>
 		RecordOverflow = -9847,
@@ -284,14 +284,22 @@ namespace Security {
 		SSLUnrecognizedName = -9865,
 
 		// xcode 11
+		/// <summary>The connection violates App Transport Security (ATS) requirements.</summary>
 		SslAtsViolation = -9880,
+		/// <summary>The minimum protocol version doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsMinimumVersionViolation = -9881,
+		/// <summary>The selected cipher suite doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsCiphersuiteViolation = -9882,
+		/// <summary>The peer's key size doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsMinimumKeySizeViolation = -9883,
+		/// <summary>The hash algorithm of the peer's leaf certificate doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsLeafCertificateHashAlgorithmViolation = -9884,
+		/// <summary>The hash algorithm of a peer certificate doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsCertificateHashAlgorithmViolation = -9885,
+		/// <summary>The peer's certificate isn't issued by a trusted certificate authority, as App Transport Security (ATS) requires.</summary>
 		SslAtsCertificateTrustViolation = -9886,
 		// xcode 12
+		/// <summary>The peer rejected the early application data.</summary>
 		SslEarlyDataRejected = -9890,
 	}
 

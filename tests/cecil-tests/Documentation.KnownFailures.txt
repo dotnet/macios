@@ -452,14 +452,6 @@ F:NetworkExtension.NEHotspotConfigurationError.UserUnauthorized
 F:ObjCRuntime.NativeHandle.Zero
 F:ObjCRuntime.NMath.E
 F:ObjCRuntime.NMath.PI
-F:Security.SslStatus.SslAtsCertificateHashAlgorithmViolation
-F:Security.SslStatus.SslAtsCertificateTrustViolation
-F:Security.SslStatus.SslAtsCiphersuiteViolation
-F:Security.SslStatus.SslAtsLeafCertificateHashAlgorithmViolation
-F:Security.SslStatus.SslAtsMinimumKeySizeViolation
-F:Security.SslStatus.SslAtsMinimumVersionViolation
-F:Security.SslStatus.SslAtsViolation
-F:Security.SslStatus.SslEarlyDataRejected
 F:SensorKit.SRAmbientLightChromaticity.X
 F:SensorKit.SRAmbientLightChromaticity.Y
 F:UIKit.UIFocusHeading.First

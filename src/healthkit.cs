@@ -3296,7 +3296,7 @@ namespace HealthKit {
 		[Field ("HKCategoryTypeIdentifierIrregularHeartRhythmEvent")]
 		IrregularHeartRhythmEvent,
 
-		/// <summary>An event marking high environmental sound exposure. Use <see cref="EnvironmentalAudioExposureEvent" /> instead.</summary>
+		/// <summary>An audio exposure event. HealthKit replaced this identifier with <see cref="EnvironmentalAudioExposureEvent" />.</summary>
 		[Field ("HKCategoryTypeIdentifierAudioExposureEvent")]
 		AudioExposureEvent,
 

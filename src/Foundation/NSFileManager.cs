@@ -56,15 +56,14 @@ namespace Foundation {
 
 #if !MONOMAC
 	/// <summary>Enumerates file protection levels.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum NSFileProtection {
-		/// <summary>To be added.</summary>
+		/// <summary>The file has no special protection.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The file can be accessed only while the device is unlocked.</summary>
 		Complete,
-		/// <summary>To be added.</summary>
+		/// <summary>A file that is already open stays accessible after the device locks. An existing file that is closed cannot be reopened until the device unlocks.</summary>
 		CompleteUnlessOpen,
-		/// <summary>To be added.</summary>
+		/// <summary>The file cannot be accessed until the user unlocks the device for the first time after it starts.</summary>
 		CompleteUntilFirstUserAuthentication,
 	}
 #endif

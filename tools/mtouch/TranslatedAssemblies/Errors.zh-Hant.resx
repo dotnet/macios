@@ -69,7 +69,7 @@
 		<value>iOS {0} SDK 不支援建置以 {1} 為目標的應用程式。</value>
 	</data>
   <data name="MT0015" xml:space="preserve">
-		<value>ABI 無效: {0}。支援的 ABI 為: i386、x86_64、armv7、armv7 + llvm、armv7 + llvm + thumb2、armv7s、armv7s + llvm、armv7s + llvm + thumb2、armv7k、armv7k + llvm、arm64、arm64 + llvm、arm64_32，以及 arm64_32 + llvm。</value>
+		<value>Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.</value>
 	</data>
   <data name="MX0016" xml:space="preserve">
 		<value>已取代選項 '{0}'。</value>

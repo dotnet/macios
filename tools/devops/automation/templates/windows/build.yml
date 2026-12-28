@@ -217,16 +217,20 @@ steps:
   continueOnError: true
 
 - pwsh: |
+    $Env:DOTNET_NOLOGO = "1"
+    Write-Host "BUILD    InstallDotNet.csproj"
     & dotnet build "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/InstallDotNet.csproj" `
-    --verbosity quiet `
+    --nologo -noconsolelogger -tl:off `
     "-bl:$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/install.binlog" `
     -p:DisableImplicitNuGetFallbackFolder=true
   displayName: 'Install custom .NET'
 
 - pwsh: |
     $Env:DOTNET = "$(Build.SourcesDirectory)\$(BUILD_REPOSITORY_TITLE)\\tests\dotnet\Windows\\bin\dotnet\dotnet.exe"
+    $Env:DOTNET_NOLOGO = "1"
+    Write-Host "BUILD    InstallDotNet.csproj (Install)"
     & dotnet build "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/InstallDotNet.csproj" `
-      --verbosity quiet `
+      --nologo -noconsolelogger -tl:off `
       "-bl:$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/install-workloads.binlog" `
       -p:DisableImplicitNuGetFallbackFolder=true `
       -t:Install

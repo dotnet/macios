@@ -1588,30 +1588,29 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAnnotation : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureAnnotation.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects enclosed, numbered, or other annotated glyph forms supplied by the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs without annotation.</summary>
 			NoAnnotation = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a rectangular box.</summary>
 			BoxAnnotation = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a box with rounded corners.</summary>
 			RoundedBoxAnnotation = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a circle.</summary>
 			CircleAnnotation = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses circled glyphs with the foreground and background reversed.</summary>
 			InvertedCircleAnnotation = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in parentheses.</summary>
 			ParenthesisAnnotation = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with a trailing period.</summary>
 			PeriodAnnotation = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman numeral forms.</summary>
 			RomanNumeralAnnotation = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a diamond.</summary>
 			DiamondAnnotation = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses boxed glyphs with the foreground and background reversed.</summary>
 			InvertedBoxAnnotation = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses rounded-box glyphs with the foreground and background reversed.</summary>
 			InvertedRoundedBoxAnnotation = 10,
 		}
 

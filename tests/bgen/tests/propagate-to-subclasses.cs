@@ -106,6 +106,15 @@ namespace Propagation {
 	[Model]
 	[BaseType (typeof (RootStaticProtocol))]
 	interface StaticProtocol {
+		[New]
+		[Static]
+		[Export ("derivedProtocolValue")]
+		int ProtocolValue { get; }
+
+		[New]
+		[Static]
+		[Export ("supportsDerivedProtocolValue:")]
+		bool SupportsProtocolValue (int value);
 	}
 
 	[Protocol]

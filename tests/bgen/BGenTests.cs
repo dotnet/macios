@@ -100,12 +100,12 @@ namespace GeneratorTests {
 				var property = type.Properties.Single (p => p.Name == "ProtocolValue");
 				Assert.That (property.PropertyType.MetadataType, Is.EqualTo (specialized ? MetadataType.Int64 : MetadataType.Int32), $"{name}.ProtocolValue type");
 				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
-					Is.EqualTo (specialized ? "specializedProtocolValue" : "protocolValue"), $"{name}.ProtocolValue selector");
+					Is.EqualTo (specialized ? "specializedProtocolValue" : "derivedProtocolValue"), $"{name}.ProtocolValue selector");
 				var methods = type.Methods.Where (m => m.Name == "SupportsProtocolValue").ToArray ();
 				Assert.That (methods, Has.Length.EqualTo (2), $"{name}.SupportsProtocolValue overload count");
 				var intMethod = methods.Single (m => m.Parameters [0].ParameterType.MetadataType == MetadataType.Int32);
 				Assert.That ((string) intMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
-					Is.EqualTo (specialized ? "supportsSpecializedProtocolValue:" : "supportsProtocolValue:"), $"{name}.SupportsProtocolValue selector");
+					Is.EqualTo (specialized ? "supportsSpecializedProtocolValue:" : "supportsDerivedProtocolValue:"), $"{name}.SupportsProtocolValue selector");
 				foreach (var method in methods.Append (property.GetMethod)) {
 					Assert.That (method.IsStatic, Is.True, $"{name}.{method.Name} static");
 					var receivers = method.Body.Instructions.Where (i => i.OpCode == OpCodes.Ldsfld && i.Operand is FieldReference f && f.Name == "class_ptr")

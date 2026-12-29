@@ -37,9 +37,11 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 
 	<!-- Run for each selected RID, including internal cleans that do not call AfterClean. -->
 	<Target Name="_CleanMacBuild"
-		Condition="'$(IsRemoteBuild)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
+		Condition="'$(IsRemoteBuild)' == 'true'"
 		AfterTargets="_CleanAppleBuild">
-		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(DeviceSpecificOutputPath)AppBundle" ContinueOnError="true" />
+		<Delete SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Files="$(IntermediateOutputPath)$(LocalOutputReportFileName)" TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<!-- Target meant to run locally (Windows), as part of a remote build, to obtain information of the OutputPath for .dll files, generating a resulting report file with it -->

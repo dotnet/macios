@@ -5,32 +5,32 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration of known document types. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.DocumentType" /> property.</summary>
 	public enum NSDocumentType {
-		/// <summary>To be added.</summary>
+		/// <summary>The document type is unknown.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Plain text.</summary>
 		PlainText,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format (RTF).</summary>
 		RTF,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		RTFD,
-		/// <summary>To be added.</summary>
+		/// <summary>HTML.</summary>
 		HTML,
-		/// <summary>To be added.</summary>
+		/// <summary>The classic Mac OS SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		MacSimpleText,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word document format (<c>.doc</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		DocFormat,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word XML format (WordML).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WordML,
-		/// <summary>To be added.</summary>
+		/// <summary>Office Open XML format (<c>.docx</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OfficeOpenXml,
-		/// <summary>To be added.</summary>
+		/// <summary>Web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WebArchive,
-		/// <summary>To be added.</summary>
+		/// <summary>OpenDocument text format (<c>.odt</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OpenDocument,
 	}
@@ -39,9 +39,9 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration that specifies how a document is being viewed. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.ViewMode" /> property.</summary>
 	public enum NSDocumentViewMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in normal view mode.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in page layout mode.</summary>
 		PageLayout,
 
 	}
@@ -59,15 +59,15 @@ namespace Foundation {
 		Common,
 
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while waiting for a reply on an <c>NSConnection</c>.</summary>
 		[Field ("NSConnectionReplyMode")]
 		ConnectionReply = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while running a modal panel.</summary>
 		[Field ("NSModalPanelRunLoopMode", "AppKit")]
 		ModalPanel,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while tracking events modally, such as during a mouse drag.</summary>
 		[Field ("NSEventTrackingRunLoopMode", "AppKit")]
 		EventTracking,
 #else
@@ -77,109 +77,108 @@ namespace Foundation {
 		UITracking = 100,
 #endif
 		// If it is not part of these enumerations
-		/// <summary>To be added.</summary>
+		/// <summary>A run loop mode that is not represented by another value of this enumeration.</summary>
 		[Field (null)]
 		Other = 1000,
 	}
 
 	/// <summary>Enumerates download status values.</summary>
-	[MacCatalyst (13, 1)]
 	public enum NSItemDownloadingStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The downloading status is unknown.</summary>
 		[Field (null)]
 		Unknown = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The local copy of the item is the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusCurrent")]
 		Current,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A local copy of the item exists, but it may not be the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusDownloaded")]
 		Downloaded,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The item has not been downloaded.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusNotDownloaded")]
 		NotDownloaded,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Specifies transliteration and character conversion operations for Foundation strings.</summary>
 	public enum NSStringTransform {
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Japanese katakana.</summary>
 		[Field ("NSStringTransformLatinToKatakana")]
 		LatinToKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Japanese hiragana.</summary>
 		[Field ("NSStringTransformLatinToHiragana")]
 		LatinToHiragana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Korean Hangul.</summary>
 		[Field ("NSStringTransformLatinToHangul")]
 		LatinToHangul,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Arabic script.</summary>
 		[Field ("NSStringTransformLatinToArabic")]
 		LatinToArabic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Hebrew script.</summary>
 		[Field ("NSStringTransformLatinToHebrew")]
 		LatinToHebrew,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Thai script.</summary>
 		[Field ("NSStringTransformLatinToThai")]
 		LatinToThai,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Cyrillic script.</summary>
 		[Field ("NSStringTransformLatinToCyrillic")]
 		LatinToCyrillic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Latin-script text into Greek script.</summary>
 		[Field ("NSStringTransformLatinToGreek")]
 		LatinToGreek,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates text from supported scripts into Latin script.</summary>
 		[Field ("NSStringTransformToLatin")]
 		ToLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Romanizes Chinese characters using Mandarin Pinyin.</summary>
 		[Field ("NSStringTransformMandarinToLatin")]
 		MandarinToLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts Japanese hiragana to the corresponding katakana.</summary>
 		[Field ("NSStringTransformHiraganaToKatakana")]
 		HiraganaToKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts fullwidth characters to their halfwidth equivalents where available.</summary>
 		[Field ("NSStringTransformFullwidthToHalfwidth")]
 		FullwidthToHalfwidth,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters such as accented letters into hexadecimal XML character references. Printable ASCII, including XML markup characters, is unchanged.</summary>
 		[Field ("NSStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters such as accented letters into escape sequences containing their Unicode names. Printable ASCII is unchanged.</summary>
 		[Field ("NSStringTransformToUnicodeName")]
 		ToUnicodeName,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Removes nonspacing combining marks, including marks from decomposed characters.</summary>
 		[Field ("NSStringTransformStripCombiningMarks")]
 		StripCombiningMarks,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Removes diacritics from characters.</summary>
 		[Field ("NSStringTransformStripDiacritics")]
 		StripDiacritics,
 	}
 
+	/// <summary>Specifies whether a URL session uses Multipath TCP and when it uses additional network paths.</summary>
 	[NoTV, NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSUrlSessionMultipathServiceType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a single network flow. This is the default.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a secondary path when the primary path no longer performs adequately. Requires the Multipath entitlement.</summary>
 		Handover = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Brings up a secondary path sooner than <see cref="Handover" /> when conditions such as latency or packet loss worsen. Requires the Multipath entitlement.</summary>
 		Interactive = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses multiple paths at once to increase bandwidth. This mode is for experiments on devices configured for development.</summary>
 		Aggregate = 3,
 	}
 
@@ -214,99 +213,129 @@ namespace Foundation {
 		Script,
 	}
 
-	/// <summary>Contains read-only static properties corresponding to the parts of speech recognized by a <see cref="Foundation.NSLinguisticTagger" />.</summary>
-	/// <summary>Enumerates tag values for linguistic units.</summary>
+	/// <summary>Enumerates token classifications returned by <see cref="NSLinguisticTagger" />.</summary>
 	public enum NSLinguisticTag {
+		/// <summary>A token classified as a word.</summary>
 		[Field ("NSLinguisticTagWord")]
 		Word,
 
+		/// <summary>A token made up of punctuation.</summary>
 		[Field ("NSLinguisticTagPunctuation")]
 		Punctuation,
 
+		/// <summary>A token made up of whitespace.</summary>
 		[Field ("NSLinguisticTagWhitespace")]
 		Whitespace,
 
+		/// <summary>A token that is not classified as a word, punctuation, or whitespace.</summary>
 		[Field ("NSLinguisticTagOther")]
 		Other,
 
+		/// <summary>A word that names a person, place, thing, or idea.</summary>
 		[Field ("NSLinguisticTagNoun")]
 		Noun,
 
+		/// <summary>A word that expresses an action, occurrence, or state.</summary>
 		[Field ("NSLinguisticTagVerb")]
 		Verb,
 
+		/// <summary>A word that describes or modifies a noun.</summary>
 		[Field ("NSLinguisticTagAdjective")]
 		Adjective,
 
+		/// <summary>A word that modifies a verb, adjective, or another adverb.</summary>
 		[Field ("NSLinguisticTagAdverb")]
 		Adverb,
 
+		/// <summary>A word used in place of a noun or noun phrase.</summary>
 		[Field ("NSLinguisticTagPronoun")]
 		Pronoun,
 
+		/// <summary>A word that specifies a noun's reference or quantity, such as an article.</summary>
 		[Field ("NSLinguisticTagDeterminer")]
 		Determiner,
 
+		/// <summary>A grammatical particle, such as the infinitive marker "to" in English.</summary>
 		[Field ("NSLinguisticTagParticle")]
 		Particle,
 
+		/// <summary>A word that expresses a relation, such as location or direction, to another part of a sentence.</summary>
 		[Field ("NSLinguisticTagPreposition")]
 		Preposition,
 
+		/// <summary>A token that represents a number.</summary>
 		[Field ("NSLinguisticTagNumber")]
 		Number,
 
+		/// <summary>A word that connects words, phrases, or clauses.</summary>
 		[Field ("NSLinguisticTagConjunction")]
 		Conjunction,
 
+		/// <summary>A standalone expression such as "oh" or "wow".</summary>
 		[Field ("NSLinguisticTagInterjection")]
 		Interjection,
 
+		/// <summary>A word that groups a noun by category, often when counting.</summary>
 		[Field ("NSLinguisticTagClassifier")]
 		Classifier,
 
+		/// <summary>An expression whose meaning is not apparent from its individual words.</summary>
 		[Field ("NSLinguisticTagIdiom")]
 		Idiom,
 
+		/// <summary>A word that does not fit another lexical category.</summary>
 		[Field ("NSLinguisticTagOtherWord")]
 		OtherWord,
 
+		/// <summary>Punctuation that ends a sentence, such as a period or question mark.</summary>
 		[Field ("NSLinguisticTagSentenceTerminator")]
 		Terminator,
 
+		/// <summary>A quotation mark that starts quoted text.</summary>
 		[Field ("NSLinguisticTagOpenQuote")]
 		OpenQuote,
 
+		/// <summary>A quotation mark that ends quoted text.</summary>
 		[Field ("NSLinguisticTagCloseQuote")]
 		CloseQuote,
 
+		/// <summary>Punctuation that starts a parenthetical expression.</summary>
 		[Field ("NSLinguisticTagOpenParenthesis")]
 		OpenParenthesis,
 
+		/// <summary>Punctuation that ends a parenthetical expression.</summary>
 		[Field ("NSLinguisticTagCloseParenthesis")]
 		CloseParenthesis,
 
+		/// <summary>Punctuation that joins parts of a word, such as a hyphen in a compound.</summary>
 		[Field ("NSLinguisticTagWordJoiner")]
 		WordJoiner,
 
+		/// <summary>A dash used as punctuation, rather than to join parts of a word.</summary>
 		[Field ("NSLinguisticTagDash")]
 		Dash,
 
+		/// <summary>Punctuation that does not fit another punctuation category. On macOS, this has the same native string as <see cref="Punctuation" /> and is read back as <see cref="Punctuation" />.</summary>
 		[Field ("NSLinguisticTagOtherPunctuation")]
 		OtherPunctuation,
 
+		/// <summary>Whitespace that separates paragraphs.</summary>
 		[Field ("NSLinguisticTagParagraphBreak")]
 		ParagraphBreak,
 
+		/// <summary>Whitespace that does not mark a paragraph break. On macOS, this has the same native string as <see cref="Whitespace" /> and is read back as <see cref="Whitespace" />.</summary>
 		[Field ("NSLinguisticTagOtherWhitespace")]
 		OtherWhitespace,
 
+		/// <summary>A token identified as part of a person's name.</summary>
 		[Field ("NSLinguisticTagPersonalName")]
 		PersonalName,
 
+		/// <summary>A token identified as part of an organization's name.</summary>
 		[Field ("NSLinguisticTagOrganizationName")]
 		OrganizationName,
 
+		/// <summary>A token identified as part of a place name.</summary>
 		[Field ("NSLinguisticTagPlaceName")]
 		PlaceName,
 	}
@@ -338,7 +367,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the options for creating an attributed string from a format string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Flags]
 	[Native]
 	public enum NSAttributedStringFormattingOptions : ulong {
@@ -349,7 +378,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates how much Markdown syntax is interpreted when creating an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownInterpretedSyntax : long {
 		/// <summary>Interprets all Markdown syntax, including block-level elements.</summary>
@@ -361,7 +390,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates what happens when Markdown can't be parsed.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSAttributedStringMarkdownParsingFailurePolicy : long {
 		/// <summary>Parsing fails with an error.</summary>
@@ -371,7 +400,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical genders.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalGender : long {
 		/// <summary>The gender isn't set.</summary>
@@ -385,7 +414,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical numbers.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalNumber : long {
 		/// <summary>The number isn't set.</summary>
@@ -405,7 +434,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates grammatical parts of speech.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSGrammaticalPartOfSpeech : long {
 		/// <summary>The part of speech isn't set.</summary>
@@ -441,7 +470,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the presentation intents of inline text in an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSInlinePresentationIntent : ulong {
 		/// <summary>Emphasized text, usually shown in italics.</summary>
@@ -463,7 +492,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the kinds of block-level presentation intents in an attributed string.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSPresentationIntentKind : long {
 		/// <summary>A paragraph.</summary>
@@ -493,7 +522,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates the alignment of the content of a table column.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSPresentationIntentTableColumnAlignment : long {
 		/// <summary>Content is aligned to the left.</summary>
@@ -505,7 +534,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Enumerates who a URL request is attributed to.</summary>
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum NSURLRequestAttribution : ulong {
 		/// <summary>The request was made by the developer's code.</summary>

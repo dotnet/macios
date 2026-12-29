@@ -155,6 +155,10 @@ must come from an English `.resx` resource, such as
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
 
+When adding or modifying a `Log.LogError` call that uses a localized resource,
+append the resource's English error text as a `//` comment at the end of the call.
+Keep the comment in sync with the resource text, including its format placeholders.
+
 ### Diagnostic Codes in MSBuild Tasks
 
 When logging SDK warnings or errors in `msbuild/Xamarin.MacDev.Tasks`, use the
@@ -202,6 +206,10 @@ the numbers in the meantime.
 ### FileWrites
 
 If a target or task creates a file, that file must be added to the `FileWrites` item group. This ensures MSBuild's incremental clean can delete generated files. Additionally, if a target produces multiple output files, all of them should be listed in the target's `Outputs` attribute for correct incremental build behavior.
+
+### Private MSBuild Names
+
+Don't document private MSBuild targets, item groups or properties (those whose names start with an underscore), for instance in `docs/`.
 
 ### Project Templates
 

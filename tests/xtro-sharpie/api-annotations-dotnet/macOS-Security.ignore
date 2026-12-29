@@ -496,3 +496,9 @@
 !missing-pinvoke! SecCodeValidateFileResource is not bound
 !missing-field! kSecCFErrorResourceRecursive not bound
 !missing-field! kSecCodeInfoStapledNotarizationTicket not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! SecKeychainAddInternetPassword (Security.SecStatusCode Security.SecKeyChain::SecKeychainAddInternetPassword(System.IntPtr,System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int16,System.IntPtr,System.IntPtr,System.Int32,System.Byte[],System.IntPtr)): parameter 11: native enum SecProtocolType, managed System.IntPtr
+!wrong-pinvoke-signature! SecKeychainAddInternetPassword (Security.SecStatusCode Security.SecKeyChain::SecKeychainAddInternetPassword(System.IntPtr,System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int32,System.Byte[],System.Int16,System.IntPtr,System.IntPtr,System.Int32,System.Byte[],System.IntPtr)): parameter 12: native enum SecAuthenticationType, managed System.IntPtr
+!wrong-pinvoke-signature! SecKeychainFindInternetPassword (Security.SecStatusCode Security.SecKeyChain::SecKeychainFindInternetPassword(System.IntPtr,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int16,System.IntPtr,System.IntPtr,System.Int32*,System.IntPtr*,System.IntPtr)): parameter 11: native enum SecProtocolType, managed System.IntPtr
+!wrong-pinvoke-signature! SecKeychainFindInternetPassword (Security.SecStatusCode Security.SecKeyChain::SecKeychainFindInternetPassword(System.IntPtr,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int32,System.Byte*,System.Int16,System.IntPtr,System.IntPtr,System.Int32*,System.IntPtr*,System.IntPtr)): parameter 12: native enum SecAuthenticationType, managed System.IntPtr

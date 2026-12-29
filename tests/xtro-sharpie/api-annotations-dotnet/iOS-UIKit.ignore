@@ -452,3 +452,6 @@
 !missing-null-allowed! 'System.Void UIKit.UINavigationItem::set_TitleMenuProvider(System.Func`2<Foundation.NSArray`1<UIKit.UIMenuElement>,UIKit.UIMenu>)' is missing a '?' on parameter 'value' block return type
 !missing-null-allowed! 'System.Void UIKit.UITableViewDropPlaceholder::set_PreviewParametersProvider(System.Func`2<UIKit.UITableViewCell,UIKit.UIDragPreviewParameters>)' is missing a '?' on parameter 'value' block return type
 !missing-null-allowed! 'UIKit.UIViewControllerTransition UIKit.UIViewControllerTransition::Zoom(UIKit.UIZoomTransitionOptions,System.Func`2<UIKit.UIZoomTransitionSourceViewProviderContext,UIKit.UIView>)' is missing a '?' on parameter 'sourceViewProvider' block return type
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! UIGraphicsBeginPDFContextToFile (System.Void UIKit.UIGraphics::UIGraphicsBeginPDFContextToFile(System.IntPtr,CoreGraphics.CGRect,System.IntPtr)): return type: native BOOL, managed System.Void

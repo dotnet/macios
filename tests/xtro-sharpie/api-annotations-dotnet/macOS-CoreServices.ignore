@@ -1,0 +1,7 @@
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! FSEventStreamCreateRelativeToDevice (System.IntPtr CoreServices.FSEventStream::FSEventStreamCreateRelativeToDevice(System.IntPtr,method System.Void *(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr),CoreServices.FSEventStreamContext*,System.UInt64,System.IntPtr,System.UInt64,System.Double,CoreServices.FSEventStreamCreateFlags)): parameter 4: native int, managed System.UInt64
+!wrong-pinvoke-signature! FSEventStreamFlushAsync (System.UInt32 CoreServices.FSEventStream::FSEventStreamFlushAsync(System.IntPtr)): return type: native FSEventStreamEventId, managed System.UInt32
+!wrong-pinvoke-signature! FSEventStreamGetDeviceBeingWatched (System.UInt64 CoreServices.FSEventStream::FSEventStreamGetDeviceBeingWatched(System.IntPtr)): return type: native dev_t, managed System.UInt64
+!wrong-pinvoke-signature! FSEventsCopyUUIDForDevice (System.IntPtr CoreServices.FSEvent::FSEventsCopyUUIDForDevice(System.UInt64)): parameter 1: native int, managed System.UInt64
+!wrong-pinvoke-signature! FSEventsGetLastEventIdForDeviceBeforeTime (System.UInt64 CoreServices.FSEvent::FSEventsGetLastEventIdForDeviceBeforeTime(System.UInt64,System.Double)): parameter 1: native int, managed System.UInt64
+!wrong-pinvoke-signature! FSEventsPurgeEventsForDeviceUpToEventId (System.Byte CoreServices.FSEvent::FSEventsPurgeEventsForDeviceUpToEventId(System.UInt64,System.UInt64)): parameter 1: native int, managed System.UInt64

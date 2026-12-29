@@ -64,3 +64,6 @@
 !missing-selector! CATapDescription::stream not bound
 !missing-selector! CATapDescription::UUID not bound
 !missing-type! CATapDescription not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! AudioObjectGetPropertyData (System.Int32 AudioUnit.AudioUnit::AudioObjectGetPropertyData(System.UInt32,AudioUnit.AudioObjectPropertyAddress*,System.UInt32*,System.IntPtr*,System.UInt32*,System.UInt32*)): parameter 3: native unsigned int, managed System.UInt32*

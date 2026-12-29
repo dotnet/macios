@@ -6,3 +6,7 @@
 !missing-pinvoke! SCCopyLastError is not bound
 
 ## *GetTypeID are generally not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! SCNetworkReachabilityGetFlags (System.Int32 SystemConfiguration.NetworkReachability::SCNetworkReachabilityGetFlags(System.IntPtr,SystemConfiguration.NetworkReachabilityFlags*)): return type: native Boolean, managed System.Int32
+!wrong-pinvoke-signature! SCNetworkReachabilityUnscheduleFromRunLoop (System.Int32 SystemConfiguration.NetworkReachability::SCNetworkReachabilityUnscheduleFromRunLoop(System.IntPtr,System.IntPtr,System.IntPtr)): return type: native Boolean, managed System.Int32

@@ -25,3 +25,6 @@
 !missing-protocol! OS_sec_protocol_metadata not bound
 !missing-protocol! OS_sec_protocol_options not bound
 !missing-protocol! OS_sec_trust not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! sec_protocol_options_add_pre_shared_key (System.Void Security.SecProtocolOptions::sec_protocol_options_add_pre_shared_key(System.IntPtr,System.IntPtr)): parameter count: native 3, managed 2

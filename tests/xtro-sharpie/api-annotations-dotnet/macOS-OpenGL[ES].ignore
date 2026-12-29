@@ -380,3 +380,7 @@
 
 # updated sharpie results
 !missing-enum! CGLCPContextPriorityRequest not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! CGLRetainContext (System.Void OpenGL.CGLContext::CGLRetainContext(System.IntPtr)): return type: native CGLContextObj _Nonnull, managed System.Void
+!wrong-pinvoke-signature! CGLRetainPixelFormat (System.Void OpenGL.CGLPixelFormat::CGLRetainPixelFormat(System.IntPtr)): return type: native CGLPixelFormatObj _Nonnull, managed System.Void

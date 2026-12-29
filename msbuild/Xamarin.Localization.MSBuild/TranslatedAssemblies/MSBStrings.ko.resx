@@ -536,6 +536,9 @@
             Do not translate: 'SupportedPlatform', 'SupportedPlatformVariant', 'SupportedArchitectures' (they're keys inside a file with key/value pairs))
         </comment>
     </data>
+  <data name="E0175a" xml:space="preserve">
+        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+    </data>
   <data name="W0176" xml:space="preserve">
         <value>'{0}' 옵션과 '{1}' 옵션이 충돌합니다. '{1}'은(는) 무시됩니다.</value>
     </data>

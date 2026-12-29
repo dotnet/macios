@@ -18,8 +18,8 @@ Xamarin.iOS and Xamarin.Mac apps.
 
 For trimmed arm64 assemblies using CoreCLR or NativeAOT, the build rewrites eligible
 `objc_msgSend` and `objc_msgSendSuper` imports to call a shared trampoline linked into
-the app (`__Internal`). Each wrapper passes the calculated stack size, receiver,
-and direct/super dispatch flag in a descriptor. The trampoline copies the stack
+the app (`__Internal`). Each wrapper passes the receiver, the class (for super sends)
+and the calculated stack size in a descriptor. The trampoline copies the stack
 arguments instead of looking up the Objective-C method signature on every call.
 Rewritten sends retain the native exception-catching
 boundary and normal GC transitions.
@@ -44,8 +44,10 @@ Eligible imports do not require a particular declaring type, generator version,
 or `BindingImpl` attribute. Other method-level attributes prevent rewriting.
 The build skips scanning assemblies that do not reference `/usr/lib/libobjc.dylib`.
 
-This optimization leaves Mono, other architectures, untrimmed assemblies, explicit
-native-exception wrappers, and signatures with unknown native layouts unchanged.
+This optimization leaves other architectures, untrimmed assemblies, apps that use
+explicit P/Invoke wrappers (for example to convert Objective-C exceptions), apps
+built with the partial static registrar, imports declared in generic types, and
+signatures with unknown native layouts unchanged.
 It supports direct and super sends, arm64 struct returns, and calculated stack
 frames of any supported size. This includes variadic helpers with fixed P/Invoke signatures, such as
 the existing helpers that shuffle variadic arguments into native stack slots.

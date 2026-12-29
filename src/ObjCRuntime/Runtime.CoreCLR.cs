@@ -301,19 +301,15 @@ namespace ObjCRuntime {
 		}
 
 		[SupportedOSPlatform ("macos")]
-		static unsafe void SetPendingException (MonoObject* exception_obj)
+		static unsafe void SetPendingException (MonoObject* exception_obj, int managed_pending)
 		{
-			var managedPending = xamarin_is_managed_pending_exception () != 0;
 			var exc = (Exception?) GetMonoObjectTarget (exception_obj);
-			log_coreclr ($"Runtime.SetPendingException ({exc})");
-			if (managedPending)
+			log_coreclr ($"Runtime.SetPendingException ({exc}, {managed_pending})");
+			if (managed_pending != 0)
 				pendingMessageSendException = exc;
 			else
 				ObjectiveCMarshal.SetMessageSendPendingException (exc);
 		}
-
-		[DllImport ("__Internal")]
-		static extern byte xamarin_is_managed_pending_exception ();
 
 		[ThreadStatic]
 		static Exception? pendingMessageSendException;

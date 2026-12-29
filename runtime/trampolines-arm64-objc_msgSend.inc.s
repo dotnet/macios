@@ -27,11 +27,15 @@ Lfunc_begin2:
 Lbeforeinvoke:
 
 #if defined (KNOWN_FRAME_LENGTH)
-	; The descriptor contains the aligned frame length, receiver and super flag.
+	; x0 points to an ObjCMessageSendArguments struct: receiver, class handle and aligned frame length.
+	; The first two fields have the layout of objc_super, so for super sends (non-zero class handle)
+	; x0 is passed on unchanged; for direct sends x0 is replaced with the receiver.
 	; x8 is the indirect struct-return address and must not be used as scratch.
-	ldr x20, [x0]
-	ldr x11, [x0, #16]
-	ldr x0, [x0, #8]
+	ldr x20, [x0, #16]
+	ldr x11, [x0, #8]
+	cbnz x11, Lfixed_receiver_end
+	ldr x0, [x0]
+Lfixed_receiver_end:
 	sub sp, sp, x20
 	mov x9, x20
 	cbz x9, Lfixed_copy_end

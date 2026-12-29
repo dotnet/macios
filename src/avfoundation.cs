@@ -18151,8 +18151,7 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeBuiltInLiDARDepthCamera")]
 		BuiltInLiDarDepthCamera,
 
-		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification.</summary>
-		/// <remarks>On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</remarks>
+		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification. On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("AVCaptureDeviceTypeExternal")]
 		External,
@@ -18162,8 +18161,7 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeMicrophone")]
 		Microphone,
 
-		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera.</summary>
-		/// <remarks>On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</remarks>
+		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera. On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeContinuityCamera")]
 		ContinuityCamera,

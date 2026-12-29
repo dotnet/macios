@@ -13820,6 +13820,12 @@ namespace Foundation {
 		[NullAllowed]
 		string ExecutablePath { get; }
 
+		/// <summary>Gets the processor architectures supported by the bundle's executable, or <see langword="null" /> if the bundle has no Mach-O executable.</summary>
+		[Export ("executableArchitectures", ArgumentSemantic.Copy)]
+		[NullAllowed]
+		[BindAs (typeof (NSBundleExecutableArchitecture []))]
+		NSNumber [] ExecutableArchitectures { get; }
+
 		[Export ("pathForAuxiliaryExecutable:")]
 		[return: NullAllowed]
 		string PathForAuxiliaryExecutable (string s);

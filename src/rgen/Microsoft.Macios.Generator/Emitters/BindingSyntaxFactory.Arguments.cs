@@ -299,6 +299,16 @@ static partial class BindingSyntaxFactory {
 						value: DefaultExpression (NativeHandle))
 				],
 
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true, Type.IsNullable: true }
+				=> [
+					VariableInitialization (
+						variableName: GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!,
+						value: InvocationExpression (MemberAccessExpression (
+							SyntaxKind.SimpleMemberAccessExpression,
+							IdentifierName (argumentInfo.Name),
+							IdentifierName ("GetHandle"))))
+				],
+
 			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true }
 				=> [GetHandleAuxVariable (argumentInfo)!],
 			

@@ -24,6 +24,7 @@ namespace Xamarin.Tests {
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
 			var projectPath = GetProjectPath ("NativeObjectFactories", runtimeIdentifiers: runtimeIdentifier, platform: platform, out _);
+			Clean (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Registrar"] = registrar;
 			properties ["UseMonoRuntime"] = "false";

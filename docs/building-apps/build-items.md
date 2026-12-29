@@ -441,6 +441,9 @@ When building an app, the supplied symbols for bundled native frameworks and
 dynamic libraries are copied next to the app's dSYM and included when archiving.
 Multi-runtime builds merge same-named symbol bundles to preserve each architecture's symbols.
 Supplying symbols does not require running `dsymutil` on the native reference.
+If a dynamic library has vendor symbols for only some runtimes, the build also
+generates symbols for the merged library. The partial vendor symbols are kept in
+`libMyLibrary.dylib.dSYM`, separate from the generated `libMyLibrary.dSYM`.
 
 The following metadata can be set on `NativeReference` items:
 

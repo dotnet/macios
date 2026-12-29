@@ -213,7 +213,7 @@ namespace ARKit {
 		NotAvailable = 0,
 		/// <summary>ARKit hasn't determined the plane's classification yet.</summary>
 		Undetermined,
-		/// <summary>ARKit is confident that the plane doesn't belong to any of the known classifications.</summary>
+		/// <summary>ARKit completed plane classification but couldn't determine the plane's classification with confidence. The plane might not belong to any of the supported classifications, or ARKit might not have recognized a supported one.</summary>
 		Unknown,
 		/// <summary>ARKit has a classification for the plane that it is confident in.</summary>
 		Known,

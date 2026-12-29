@@ -115,7 +115,7 @@ namespace AssetsLibrary {
 		Library = 1,
 		/// <summary>All albums synced from iTunes or created on the device.</summary>
 		Album = 2,
-		/// <summary>All events synced from iTunes.</summary>
+		/// <summary>All events, including those synced from iTunes and those created during Camera Connection Kit imports.</summary>
 		Event = 4,
 		/// <summary>All Faces albums synced from iTunes.</summary>
 		Faces = 8,

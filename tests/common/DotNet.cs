@@ -169,12 +169,42 @@ namespace Xamarin.Tests {
 			return installed;
 		}
 
-		public static ExecutionResult RunTool (string tool, params string [] args) => ExecuteCommand (tool, args);
+		public static ExecutionResult RunTool (string tool, params string [] args)
+		{
+			var env = new Dictionary<string, string?> {
+				["DOTNET_ROLL_FORWARD"] = "Major",
+				["DOTNET_ROLL_FORWARD_TO_PRERELEASE"] = "1",
+			};
+			return ExecuteCommand (tool, env, args);
+		}
+
+		// Evaluating a project without running any targets doesn't restore it, and without a restore
+		// any build files from NuGet packages (such as the platform packages in .NET 12+) aren't imported.
+		static void RestoreForEvaluation (string projectPath, Dictionary<string, string>? properties, Dictionary<string, string?>? environment = null)
+		{
+			var args = new List<string> ();
+			args.Add ("restore");
+			args.Add (projectPath);
+			args.Add ("-nologo");
+			args.Add ("-verbosity:quiet");
+			if (properties is not null) {
+				foreach (var prop in properties) {
+					if (prop.Value.IndexOfAny (new char [] { ';' }) >= 0) {
+						args.Add ($"/p:{prop.Key}=\"{prop.Value}\"");
+					} else {
+						args.Add ($"/p:{prop.Key}={prop.Value}");
+					}
+				}
+			}
+			ExecuteCommand (Executable, environment, args.ToArray ());
+		}
 
 		public static string GetProperty (string projectPath, string propertyName, Dictionary<string, string>? properties = null)
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
+
+			RestoreForEvaluation (projectPath, properties);
 
 			var args = new List<string> ();
 			args.Add ("build");
@@ -401,7 +431,8 @@ namespace Xamarin.Tests {
 
 		public static string GetProperty (string projectPath, string name, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null)
 		{
-			return Get (projectPath, name, "Property", target, properties, environment);
+			// MSBuild writes a trailing newline after the value in the result file.
+			return Get (projectPath, name, "Property", target, properties, environment).Trim ();
 		}
 
 		// returns json
@@ -414,6 +445,9 @@ namespace Xamarin.Tests {
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
+
+			if (string.IsNullOrEmpty (target))
+				RestoreForEvaluation (projectPath, properties, environment);
 
 			var outputFile = Path.Combine (Cache.CreateTemporaryDirectory (), "evaluateOutput.txt");
 
@@ -475,8 +509,6 @@ namespace Xamarin.Tests {
 						return false; // ICU data file only present on .NET
 					case "runtime-options.plist":
 						return false; // the .NET runtime will deal with selecting the http handler, no need for us to do anything
-					case "runtimeconfig.bin":
-						return false; // this file is present for .NET apps, but not legacy apps.
 					case "embedded.mobileprovision":
 					case "CodeResources":
 						return false; // sometimes we don't sign in .NET when we do in legacy (if there's an empty Entitlements.plist file)

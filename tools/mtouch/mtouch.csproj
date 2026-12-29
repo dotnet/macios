@@ -78,12 +78,6 @@
     <Compile Include="..\common\OSPlatformAttributeExtensions.cs">
       <Link>external/tools/common/OSPlatformAttributeExtensions.cs</Link>
     </Compile>
-    <Compile Include="..\common\CSToObjCMap.cs">
-      <Link>external/tools/common/CSToObjCMap.cs</Link>
-    </Compile>
-    <Compile Include="..\common\ObjCNameIndex.cs">
-      <Link>external/tools/common/ObjCNameIndex.cs</Link>
-    </Compile>
     <Compile Include="..\common\StaticRegistrar.cs">
       <Link>external/tools/common/StaticRegistrar.cs</Link>
     </Compile>
@@ -128,12 +122,6 @@
     </Compile>
     <Compile Include="..\..\src\ObjCRuntime\NativeNameAttribute.cs">
       <Link>external/src/ObjCRuntime/NativeNameAttribute.cs</Link>
-    </Compile>
-    <Compile Include="..\..\external\Xamarin.MacDev\Xamarin.MacDev\PListObject.cs">
-      <Link>external/Xamarin.MacDev/Xamarin.MacDev/PListObject.cs</Link>
-    </Compile>
-    <Compile Include="..\..\external\Xamarin.MacDev\Xamarin.MacDev\MacCatalystSupport.cs">
-      <Link>external/Xamarin.MacDev/Xamarin.MacDev/MacCatalystSupport.cs</Link>
     </Compile>
     <Compile Include="..\..\src\ObjCRuntime\Registrar.cs">
       <Link>external/src/ObjCRuntime/Registrar.cs</Link>
@@ -187,6 +175,7 @@
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" Version="$(MonoCecilPackageVersion)" />
     <PackageReference Include="Mono.Options" Version="6.12.0.148" />
+    <PackageReference Include="Microsoft.Apple.Tools.MaciOS" Version="$(MicrosoftAppleToolsMaciOSPackageVersion)" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Errors.resx">

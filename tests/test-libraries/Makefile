@@ -51,7 +51,7 @@ TESTGENERATOR=bin/Debug/testgenerator.dll
 $(TESTGENERATOR): export RUNTIMEIDENTIFIER=
 $(TESTGENERATOR): export RUNTIMEIDENTIFIERS=
 $(TESTGENERATOR): testgenerator.cs Makefile
-	$(Q) unset MSBUILD_EXE_PATH && $(DOTNET) build testgenerator.csproj $(DOTNET_BUILD_VERBOSITY) /bl:$@.binlog
+	$(Q_BUILD) unset MSBUILD_EXE_PATH && $(DOTNET) build testgenerator.csproj $(DOTNET_BUILD_VERBOSITY) /bl:$@.binlog
 
 $(GENERATED_FILES_PATTERN): $(TESTGENERATOR)
 	$(Q) $(DOTNET) exec $<
@@ -288,7 +288,7 @@ $(1)_TARGETS = \
 
 all-local:: $$($(1)_TARGETS) $(GENERATED_FILES)
 
-EXTRA_DEPENDENCIES = libtest.h $(GENERATED_FILES) rename.h
+EXTRA_DEPENDENCIES = libtest.h $(GENERATED_FILES) rename.h $(TOP)/runtime/native-support.h
 
 .libs/$(1)/lib%.a: .libs/$(1)/lib%.o
 	$(Q) rm -f $$@

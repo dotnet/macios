@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Tasks;
@@ -20,6 +21,12 @@ namespace Xamarin.MacDev.Tasks {
 		public string IntermediateOutputPath { get; set; } = string.Empty;
 
 		public string TargetFrameworkIdentifier { get; set; } = string.Empty;
+
+		// The version of the Microsoft.<platform> package, when the project gets the platform from NuGet instead of a workload.
+		public string? ApplePackageVersion { get; set; }
+
+		// The NuGet package root on the Mac (where builds from Windows expect the Microsoft.<platform> packages).
+		public string? NuGetPackageRoot { get; set; }
 
 		public string UseFloatingTargetPlatformVersion { get; set; } = string.Empty;
 
@@ -63,12 +70,29 @@ namespace Xamarin.MacDev.Tasks {
 				Directory.Delete (projectDir, true);
 			Directory.CreateDirectory (projectDir);
 
+			var packageReference = "";
+			if (!string.IsNullOrEmpty (ApplePackageVersion)) {
+				// The PackageReference is split across multiple lines so that builds/create-csproj-for-all-packagereferences.sh doesn't pick it up.
+				packageReference = $@"
+	<ItemGroup>
+		<PackageReference
+			Include=""Microsoft.{PlatformName}""
+			Version=""{ApplePackageVersion}"" />
+	</ItemGroup>";
+				if (!string.IsNullOrEmpty (NuGetPackageRoot)) {
+					packageReference += $@"
+	<PropertyGroup>
+		<RestorePackagesPath>{SecurityElement.Escape (NuGetPackageRoot)}</RestorePackagesPath>
+	</PropertyGroup>";
+				}
+			}
+
 			csproj = $@"<?xml version=""1.0"" encoding=""utf-8""?>
 <Project Sdk=""Microsoft.NET.Sdk"">
 	<PropertyGroup>
 		<TargetFramework>net{TargetFramework.Version}-{PlatformName.ToLower ()}</TargetFramework>
 		<IsBindingProject>true</IsBindingProject>
-	</PropertyGroup>
+	</PropertyGroup>{packageReference}
 </Project>";
 
 			File.WriteAllText (projectPath, csproj);
@@ -99,7 +123,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteAsync (executable, arguments, workingDirectory: workingDirectory, environment: environment).Wait ();
 			if (!File.Exists (outputFile)) {
-				Log.LogError (MSBStrings.E7120 /* Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0} */, binlog);
+				Log.LogError (7120, null, MSBStrings.E7120 /* Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0} */, binlog);
 				return;
 			}
 			var computedPropertes = File.ReadAllLines (outputFile);
@@ -126,7 +150,7 @@ namespace Xamarin.MacDev.Tasks {
 					GeneratorAttributeAssembly = value;
 					break;
 				default:
-					Log.LogError (MSBStrings.E7101 /* Unknown property '{0}' with value '{1}'. */, property, value);
+					Log.LogError (7101, null, MSBStrings.E7101 /* Unknown property '{0}' with value '{1}'. */, property, value);
 					break;
 				}
 			}

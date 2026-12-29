@@ -35,6 +35,19 @@ namespace MonoTouchFixtures.AudioToolbox {
 		}
 
 		[Test]
+		public void SimpleName ()
+		{
+			var acl = AudioChannelLayout.FromAudioChannelLayoutTag (AudioChannelLayoutTag.AudioUnit_6_1);
+			var simpleName = acl.SimpleName;
+			Assert.That (simpleName, Is.Not.Null.And.Not.Empty);
+#if XAMCORE_5_0
+			Assert.That (simpleName, Is.Not.EqualTo (acl.Name));
+#else
+			Assert.That (simpleName, Is.EqualTo (acl.Name));
+#endif
+		}
+
+		[Test]
 		public void GetTagForChannelLayout ()
 		{
 			var acl = AudioChannelLayout.FromAudioChannelLayoutTag (AudioChannelLayoutTag.AudioUnit_6_1);

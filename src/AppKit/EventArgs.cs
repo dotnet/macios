@@ -69,14 +69,13 @@ namespace AppKit {
 		}
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies why a popover closed.</summary>
 	public enum NSPopoverCloseReason {
-		/// <summary>To be added.</summary>
+		/// <summary>The reason is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The popover closed normally.</summary>
 		Standard,
-		/// <summary>To be added.</summary>
+		/// <summary>The popover closed because it was detached to a window.</summary>
 		DetachToWindow,
 	}
 

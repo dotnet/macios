@@ -28,30 +28,29 @@ namespace AssetsLibrary {
 	public delegate void ALAssetsLibraryGroupsEnumerationResultsDelegate (ALAssetsGroup group, ref bool stop);
 
 	/// <summary>An enumeration whose values specify various errors relating to <see cref="AssetsLibrary.ALAsset" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	///     <!-- TODO: Unused? -->
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	public enum ALAssetsError : int {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		UnknownError = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed.</summary>
 		WriteFailedError = -3300,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because writing is busy. Try again later.</summary>
 		WriteBusyError = -3301,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data is invalid.</summary>
 		WriteInvalidDataError = -3302,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data is incompatible.</summary>
 		WriteIncompatibleDataError = -3303,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because the data has an invalid encoding.</summary>
 		WriteDataEncodingError = -3304,
-		/// <summary>To be added.</summary>
+		/// <summary>The write operation failed because there is not enough disk space to write the data.</summary>
 		WriteDiskSpaceError = -3305,
-		/// <summary>To be added.</summary>
+		/// <summary>The data is currently unavailable.</summary>
 		DataUnavailableError = -3310,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied access.</summary>
 		AccessUserDeniedError = -3311,
-		/// <summary>To be added.</summary>
+		/// <summary>Access is denied for all apps.</summary>
 		AccessGloballyDeniedError = -3312,
 	}
 
@@ -107,31 +106,28 @@ namespace AssetsLibrary {
 	}
 
 	/// <summary>Describes the group type.</summary>
-	///     <remarks>
-	///     </remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	[Flags]
 	[Native]
 	public enum ALAssetsGroupType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The library group, which includes all assets synced from iTunes.</summary>
 		Library = 1,
-		/// <summary>A regular album.</summary>
+		/// <summary>All albums synced from iTunes or created on the device, except Photo Stream and Shared Streams.</summary>
 		Album = 2,
-		/// <summary>Event assets</summary>
+		/// <summary>All events, including those synced from iTunes and those created during Camera Connection Kit imports.</summary>
 		Event = 4,
-		/// <summary>Organized by Faces</summary>
+		/// <summary>All Faces albums synced from iTunes.</summary>
 		Faces = 8,
-		/// <summary>Saved Photos.</summary>
+		/// <summary>The Saved Photos album.</summary>
 		SavedPhotos = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The Photo Stream album.</summary>
 		GroupPhotoStream = 32,
-		/// <summary>All asset group types.</summary>
+		/// <summary>All group types except <see cref="Library" />.</summary>
 		All = 4294967295,
 	}
 
 	/// <summary>The asset type.</summary>
-	///     <remarks>To be added.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	public enum ALAssetType : int {
@@ -144,7 +140,6 @@ namespace AssetsLibrary {
 	}
 
 	/// <summary>An enumeration whose values specify the authorization status of a <see cref="AssetsLibrary.ALAssetsLibrary" />. Retrieved by the <see cref="AssetsLibrary.ALAssetsLibrary.AuthorizationStatus" /> property.</summary>
-	///     <remarks>To be added.</remarks>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete (Constants.AssetsLibraryRemoved)]
 	[Native]

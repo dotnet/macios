@@ -3539,6 +3539,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<dSYMSourcePath>$([System.IO.Path]::GetDirectoryName('%(Identity)')).dSYM</dSYMSourcePath>
 			</_DSymSourceItem>
+			<_MultiRidDylibDSymSource Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Dynamic' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != ''" />
+			<_DSymSourceItem Include="@(_MultiRidDylibDSymSource)" />
+			<_DSymSourceItem>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_DSymSourceItem>
+			<_GenerateDSymItems>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_GenerateDSymItems>
 			<!-- Compute the potential dSYMs directory for each framework in the post-processing items.
 			     For a framework at path/to/xcframework/ios-arm64/MyFramework.framework/MyFramework,
 			     the dSYMs directory would be at path/to/xcframework/ios-arm64/dSYMs -->
@@ -3573,21 +3582,33 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="Entries" ItemName="_XCFrameworkDSymToCopy" />
 		</GetFileSystemEntries>
 
-		<GetDirectories
+		<GetFileSystemEntries
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '@(_AdjacentDSymCandidate)' != ''"
-			Path="%(_AdjacentDSymCandidate.DSymSourceDir)"
+			DirectoryPath="@(_AdjacentDSymCandidate->'%(DSymSourceDir)')"
+			IncludeDirectories="true"
 			Pattern="$([System.IO.Path]::GetFileName('%(_AdjacentDSymCandidate.dSYMSourcePath)'))"
+			Recursive="false"
 			>
-			<Output TaskParameter="Directories" ItemName="_XCFrameworkDSymToCopy" />
-		</GetDirectories>
+			<Output TaskParameter="Entries" ItemName="_XCFrameworkDSymToCopy" />
+		</GetFileSystemEntries>
 
 		<ItemGroup>
+			<!-- Keep generation enabled if any contributing runtime lacks vendor symbols. -->
+			<_MultiRidDylibWithSymbols Include="@(_XCFrameworkDSymToCopy)" Condition="'$(RuntimeIdentifiers)' != '' And '%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' And '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))'" />
+			<_MultiRidDylibWithoutSymbols Include="@(_MultiRidDylibDSymSource)" />
+			<_MultiRidDylibWithoutSymbols Remove="@(_MultiRidDylibWithSymbols)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidDylibWithoutSymbols>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_MultiRidDylibWithoutSymbols>
+			<_MultiRidDylibWithSymbols Remove="@(_MultiRidDylibWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_GenerateDSymItems Remove="@(_MultiRidDylibWithSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" Condition="'%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' And '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))'" />
 			<!-- The dSYM directory is named the same as the DSymName metadata used for the copy destination. -->
 			<_XCFrameworkDSymToCopy>
 				<DSymName>%(Filename)%(Extension)</DSymName>
 				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
+				<SpecificSubdirectory>%(Filename)%(Extension)</SpecificSubdirectory>
 			</_XCFrameworkDSymToCopy>
 			<_XCFrameworkDSymToCopy Remove="@(_MultiRidFrameworkWithDifferentSources)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="DSymName" />
@@ -3625,12 +3646,19 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<Ditto
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == ''"
 			Source="%(_XCFrameworkDSymToCopy.Identity)"
 			Destination="$(_OutputDsymLocation)%(_XCFrameworkDSymToCopy.DSymName)"
 			>
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
 		</Ditto>
+		<MergeAppBundles
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' != '' And '@(_XCFrameworkDSymToCopy)' != ''"
+			InputAppBundles="@(_XCFrameworkDSymToCopy->Distinct())"
+			OutputAppBundle="$(_OutputDsymLocation)%(_XCFrameworkDSymToCopy.DSymName)"
+			SdkDevPath="$(_SdkDevPath)"
+		/>
 		<ItemGroup>
 			<FileWrites Include="@(_XCFrameworkDSymFilesToCopy->'$(_OutputDsymLocation)%(DSymName)/%(RecursiveDir)')" />
 		</ItemGroup>

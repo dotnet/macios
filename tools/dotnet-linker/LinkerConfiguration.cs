@@ -638,7 +638,7 @@ namespace Xamarin.Linker {
 				)},
 				{ "XamarinRuntime", (
 					new LoadValue ((key, value) => {
-						if (!Enum.TryParse<XamarinRuntime> (value, out var rv))
+						if (!Enum.TryParse<XamarinRuntime> (value, out var rv) || Enum.GetName (typeof (XamarinRuntime), rv) != value)
 							throw new InvalidOperationException ($"Invalid XamarinRuntime '{value}' in {linker_file}");
 						Application.XamarinRuntime = rv;
 					}),

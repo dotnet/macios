@@ -71,7 +71,7 @@ namespace AppKit {
 			if (Runtime.CheckForIllegalCrossThreadCalls)
 				CheckForIllegalCrossThreadCalls = true;
 
-			if (Runtime.CheckForEventAndDelegateMismatches && !Runtime.Initialized)
+			if (Runtime.CheckForEventAndDelegateMismatches)
 				CheckForEventAndDelegateMismatches = true;
 
 			SynchronizationContext.SetSynchronizationContext (new AppKitSynchronizationContext ());
@@ -94,8 +94,6 @@ namespace AppKit {
 		public static void Main (string [] args)
 #endif
 		{
-			InitializeApplication ();
-
 			var argsPtr = TransientString.AllocStringArray (args);
 			try {
 #if XAMCORE_5_0

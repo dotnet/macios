@@ -519,6 +519,9 @@
   <data name="BI1131" xml:space="preserve">
 		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
 	</data>
+  <data name="BI1133" xml:space="preserve">
+		<value>The member '{0}.{1}' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.</value>
+	</data>
   <data name="BI1135" xml:space="preserve">
 		<value>The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.</value>
 	</data>

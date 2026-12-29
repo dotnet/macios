@@ -10,4 +10,9 @@
     <Compile Include="SceneDelegate.fs" />
     <Compile Include="Main.fs" />
   </ItemGroup>
+  <!--#if (Framework == "net12.0-ios") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.iOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

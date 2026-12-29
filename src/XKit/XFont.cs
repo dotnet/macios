@@ -314,6 +314,7 @@ namespace UIKit {
 		/// <param name="glyphs">The legacy glyph identifiers.</param>
 		/// <returns>The bounding rectangles in the same order as the glyphs.</returns>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.13", "Use 'GetBoundingRects' with Core Graphics glyphs instead.")]
 		public unsafe CGRect [] GetBoundingRects (uint [] glyphs)
 		{
@@ -331,6 +332,7 @@ namespace UIKit {
 		/// <param name="glyphs">The legacy glyph identifiers.</param>
 		/// <returns>The advancements in the same order as the glyphs.</returns>
 		[SupportedOSPlatform ("macos")]
+		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.13", "Use 'GetAdvancements' with Core Graphics glyphs instead.")]
 		public unsafe CGSize [] GetAdvancements (uint [] glyphs)
 		{

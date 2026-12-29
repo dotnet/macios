@@ -67,7 +67,11 @@ namespace Messages {
 
 	/// <summary>Enumerates iMessage presentation contexts.</summary>
 	[Native]
+#if XAMCORE_5_0
+	public enum MSMessagesAppPresentationContext : ulong {
+#else
 	public enum MSMessagesAppPresentationContext : long {
+#endif
 		/// <summary>Indicates that iMessage appears in Messages only.</summary>
 		Messages,
 		/// <summary>Indicates that iMessage appears in Messages and FaceTime.</summary>

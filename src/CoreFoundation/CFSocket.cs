@@ -38,54 +38,51 @@ using CoreFoundation;
 namespace CoreFoundation {
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.DisableCallBacks(CoreFoundation.CFSocketCallBackType)" /> and <see cref="CoreFoundation.CFSocket.EnableCallBacks(CoreFoundation.CFSocketCallBackType)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketCallBackType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No callback.</summary>
 		NoCallBack = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when data is available to read or a new connection is waiting to be accepted. The data isn't read and the connection isn't accepted automatically.</summary>
 		ReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Accept new connections automatically and call back with the native handle of the new child socket. Only valid for listening sockets.</summary>
 		AcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Read incoming data in the background and call back with the data that was read.</summary>
 		DataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when a connection attempt made in the background completes, with an error code if it failed.</summary>
 		ConnectCallBack = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when the socket can accept more data to write.</summary>
 		WriteCallBack = 8,
 	}
 
 	// defined as CFIndex (long [long] = nint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreFoundation.CFSocket" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	[Native]
 	public enum CFSocketError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed.</summary>
 		Error = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation timed out.</summary>
 		Timeout = -2,
 	}
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.GetSocketFlags" /> and <see cref="CoreFoundation.CFSocket.SetSocketFlags(CoreFoundation.CFSocketFlags)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// anonymous and typeless native enum - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketFlags {
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the read callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the accept callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableAcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the data callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableDataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the write callback automatically after it's called. Not set by default.</summary>
 		AutomaticallyReenableWriteCallBack = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't read and clear the socket's pending error before calling the connect or write callbacks.</summary>
 		LeaveErrors = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Close the native socket when the socket object is invalidated. Set by default.</summary>
 		CloseOnInvalidate = 128,
 	}
 

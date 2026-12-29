@@ -1855,42 +1855,46 @@ namespace CoreAnimation {
 		CALayer HitTest (CGPoint thePoint);
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> truncates text that doesn't fit within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextTruncationMode" /> property.</remarks>
 	enum CATextLayerTruncationMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The text isn't truncated. This is the default.</summary>
 		[Field ("kCATruncationNone")]
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the start.</summary>
 		[Field ("kCATruncationStart")]
 		Start,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated in the middle.</summary>
 		[Field ("kCATruncationMiddle")]
 		Middle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the end.</summary>
 		[Field ("kCATruncationEnd")]
 		End,
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> aligns lines of text within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextAlignmentMode" /> property.</remarks>
 	enum CATextLayerAlignmentMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the left edge.</summary>
 		[Field ("kCAAlignmentLeft")]
 		Left,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the right edge.</summary>
 		[Field ("kCAAlignmentRight")]
 		Right,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are centered.</summary>
 		[Field ("kCAAlignmentCenter")]
 		Center,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are justified, so that they fill the full width.</summary>
 		[Field ("kCAAlignmentJustified")]
 		Justified,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text use the natural alignment of the script. This is the default.</summary>
 		[Field ("kCAAlignmentNatural")]
 		Natural,
 	}
@@ -2954,16 +2958,18 @@ namespace CoreAnimation {
 		NSString WeakLayerType { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of gradient that a <see cref="CoreAnimation.CAGradientLayer" /> can draw.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CAGradientLayer.LayerType" /> property.</remarks>
 	enum CAGradientLayerType {
-		/// <summary>To be added.</summary>
+		/// <summary>An axial (linear) gradient that varies along the line from <see cref="CoreAnimation.CAGradientLayer.StartPoint" /> to <see cref="CoreAnimation.CAGradientLayer.EndPoint" />. This is the default.</summary>
 		[Field ("kCAGradientLayerAxial")]
 		Axial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A radial gradient, drawn as an ellipse centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose width and height are twice the distance to <see cref="CoreAnimation.CAGradientLayer.EndPoint" /> along each axis.</summary>
 		[Field ("kCAGradientLayerRadial")]
 		Radial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A conic gradient, centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose 0-degree direction points toward <see cref="CoreAnimation.CAGradientLayer.EndPoint" />.</summary>
 		[Field ("kCAGradientLayerConic")]
 		Conic,
 	}

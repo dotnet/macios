@@ -35,9 +35,9 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<LocalOutputReportFileName>OutputAssembliesReport.txt</LocalOutputReportFileName>
 	</PropertyGroup>
 
-	<!-- Run for each selected RID, including internal cleans that do not call AfterClean. -->
+	<!-- Run for each selected RID, including internal cleans that do not call AfterClean, but not in a build reset, which keeps the output and intermediate directories. -->
 	<Target Name="_CleanMacBuild"
-		Condition="'$(IsRemoteBuild)' == 'true'"
+		Condition="'$(IsRemoteBuild)' == 'true' And '$(_ResettingBuild)' != 'true'"
 		BeforeTargets="_CleanAppleFileWrites">
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(DeviceSpecificOutputPath)AppBundle" ContinueOnError="true" />

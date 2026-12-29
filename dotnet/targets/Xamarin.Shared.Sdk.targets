@@ -748,12 +748,6 @@
 			-->
 			<SuppressTrimAnalysisWarnings Condition="'$(PublishAot)' == 'true' And '$(_IsPublishing)' != 'true' And '$(TrimMode)' != 'full'">true</SuppressTrimAnalysisWarnings>
 
-			<!--
-				There's nothing to trim if there's no connection to a Mac (because then we won't create an app bundle), so don't run the trimmer.
-				This has to be done in a target, because on Windows we only know if there's a connection to a Mac after trying to connect.
-			-->
-			<RunILLink Condition="'$(IsMacEnabled)' != 'true'">false</RunILLink>
-
 			<!-- Pass the custom options to our custom steps -->
 			<_CustomLinkerOptionsFile>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)custom-linker-options.txt'))</_CustomLinkerOptionsFile>
 			<_CustomLinkerOptionsFile Condition="'$(BuildSessionId)' != ''">$(IntermediateOutputPath)custom-linker-options.txt</_CustomLinkerOptionsFile>
@@ -2407,8 +2401,6 @@
 		</ItemGroup>
 
 		<ComputeBundleLocation
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
 			AssemblyDirectory="$(_AppContentsRelativePath)"
 			BundleResource="@(BundleResource)"
 			BundlerDebug="$(_BundlerDebug)"
@@ -2516,6 +2508,16 @@
 			<Output TaskParameter="NativeFrameworks" ItemName="_FrameworkNativeReference" />
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</ResolveNativeReferences>
+	</Target>
+
+	<!--
+		We can't create an app bundle without a connection to a Mac, so there's nothing more to do once the assemblies have been trimmed.
+		Clear the list of files to publish, so that we don't run the ReadyToRun compiler, nor create an incomplete app bundle.
+	-->
+	<Target Name="_ClearFilesToPublishWithoutMac" Condition="'$(IsMacEnabled)' != 'true'" AfterTargets="ILLink">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_ComputeCodesignItems"

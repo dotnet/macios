@@ -349,7 +349,7 @@ install-templates-system:
 	done
 
 clean-templates:
-	$(Q) rm -f -- $(TEMPLATE_PACKS)
+	$(Q) rm -f -- $(TEMPLATE_PACKS) $(foreach platform,$(DOTNET_PLATFORMS),nupkgs/Microsoft.$(platform).Templates.*.nupkg)
 
 all-local:: $(TARGETS)
 ifneq ($(strip $(DOTNET_PLATFORMS)),)

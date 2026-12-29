@@ -44,6 +44,7 @@ NSString *StrongEnumA = @"A";
 NSString *StrongEnumB = @"B";
 NSString *StrongEnumC = @"C";
 
+#ifndef PREFIX
 CGFloat x_smart_enum_nfloat = -13.25;
 
 typedef struct {
@@ -53,6 +54,7 @@ typedef struct {
 
 SmartEnumPair x_smart_enum_struct = { 1234567890123, -9876543210123 };
 NSString *x_smart_enum_string = @"smart enum string";
+#endif
 
 // Strong dictionary keys
 

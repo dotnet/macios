@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,6 +13,16 @@ namespace MonoTouchFixtures.ObjCRuntime;
 [TestFixture]
 [Preserve (AllMembers = true)]
 public class SmartEnumBackingFieldTest {
+	[OneTimeSetUp]
+	public void InitializeBindings ()
+	{
+		// Initialize the library handle and extension types without reading the constants under test.
+		_ = Globals.GlobalString;
+		RuntimeHelpers.RunClassConstructor (typeof (SmartEnumNFloatExtensions).TypeHandle);
+		RuntimeHelpers.RunClassConstructor (typeof (SmartEnumStructExtensions).TypeHandle);
+		RuntimeHelpers.RunClassConstructor (typeof (SmartEnumStringExtensions).TypeHandle);
+	}
+
 	[Test]
 	public void NFloatFirstAccess ()
 	{

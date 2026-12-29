@@ -111,9 +111,9 @@ namespace AssetsLibrary {
 	[Flags]
 	[Native]
 	public enum ALAssetsGroupType : ulong {
-		/// <summary>The library group, which includes all assets.</summary>
+		/// <summary>The library group, which includes all assets synced from iTunes.</summary>
 		Library = 1,
-		/// <summary>All albums synced from iTunes or created on the device.</summary>
+		/// <summary>All albums synced from iTunes or created on the device, except Photo Stream and Shared Streams.</summary>
 		Album = 2,
 		/// <summary>All events, including those synced from iTunes and those created during Camera Connection Kit imports.</summary>
 		Event = 4,
@@ -123,7 +123,7 @@ namespace AssetsLibrary {
 		SavedPhotos = 16,
 		/// <summary>The Photo Stream album.</summary>
 		GroupPhotoStream = 32,
-		/// <summary>All group types combined.</summary>
+		/// <summary>All group types except <see cref="Library" />.</summary>
 		All = 4294967295,
 	}
 

@@ -216,6 +216,61 @@ namespace Xamarin.Tests {
 			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
 		}
 
+		[TestCase (false)]
+		[TestCase (true)]
+		public void RetryFailedDeletions (bool offline)
+		{
+			Configuration.IgnoreIfNotOnMacOS ();
+			var platform = ApplePlatform.iOS;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
+			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
+				<Target Name="AddCleanRetryFile" BeforeTargets="_CleanAppleFileWrites">
+					<ItemGroup>
+						<FileWrites Include="$(CleanRetryFile)" />
+					</ItemGroup>
+				</Target>
+				</Project>
+				""") + "\n");
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["EnableCodeSigning"] = "false";
+			properties ["NoNFloatUsing"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
+			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier);
+			var managedFile = Path.Combine (binDirectory, "locked-managed.dll");
+			var nativeFile = Path.Combine (binDirectory, "locked-native.cache");
+			var currentFile = Path.Combine (binDirectory, "locked-current.cache");
+			var lockedFiles = new [] { managedFile, nativeFile, currentFile };
+			foreach (var file in lockedFiles)
+				File.WriteAllText (file, "Retry after unlocking.\n");
+			var managedList = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".FileListAbsolute.txt");
+			var appleList = Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
+			File.AppendAllLines (managedList, new [] { managedFile });
+			File.AppendAllLines (appleList, new [] { nativeFile });
+			properties ["CleanRetryFile"] = currentFile;
+			if (offline)
+				properties ["IsMacEnabled"] = "false";
+			try {
+				var result = ExecutionHelper.Execute ("/usr/bin/chflags", new [] { "uchg" }.Concat (lockedFiles).ToArray (), out var output);
+				Assert.That (result, Is.EqualTo (0), output);
+				DotNet.Execute ("clean", projectPath, properties);
+				Assert.That (File.ReadAllLines (managedList), Does.Contain (managedFile), "Managed retry list");
+				Assert.That (File.ReadAllLines (appleList), Is.EquivalentTo (new [] { nativeFile, currentFile }), "Apple retry list");
+			} finally {
+				var result = ExecutionHelper.Execute ("/usr/bin/chflags", new [] { "nouchg" }.Concat (lockedFiles).ToArray (), out var output);
+				Assert.That (result, Is.EqualTo (0), output);
+			}
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (binDirectory);
+			AssertCleanDirectory (objDirectory);
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (objDirectory);
+		}
+
 		[Category ("RemoteWindows")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64", false)]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "ios-arm64", true)]

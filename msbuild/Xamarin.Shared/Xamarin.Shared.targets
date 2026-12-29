@@ -355,6 +355,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
 			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
 		</ReadLinesFromFile>
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
+			<Output TaskParameter="Lines" ItemName="_AppleManagedFileWritesToClean" />
+		</ReadLinesFromFile>
 	</Target>
 
 	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
@@ -367,10 +370,36 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(IntermediateOutputPath)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInIntermediate" />
 		</FindUnderPath>
+		<ItemGroup>
+			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+			<_AppleFilesToClean Include="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
+		</ItemGroup>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate);$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)"
-			TreatErrorsAsWarnings="true" />
+			Files="@(_AppleFilesToClean)"
+			TreatErrorsAsWarnings="true">
+			<Output TaskParameter="DeletedFiles" ItemName="_AppleDeletedFileWrites" />
+		</Delete>
+		<!-- Retry failed local deletions, without tracking remote-only files across offline cleans. -->
+		<ItemGroup>
+			<_AppleRemainingFileWrites Include="@(_AppleFilesToClean)" Exclude="@(_AppleDeletedFileWrites)" Condition="Exists('%(Identity)')" />
+			<_AppleRemainingManagedFileWrites Include="@(_AppleManagedFileWritesToClean)" Condition="Exists('%(Identity)')" />
+		</ItemGroup>
+		<MakeDir Condition="'@(_AppleRemainingFileWrites)' != '' Or '@(_AppleRemainingManagedFileWrites)' != ''" Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile
+			Condition="'@(_AppleRemainingFileWrites)' != ''"
+			File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt"
+			Lines="@(_AppleRemainingFileWrites -> Distinct())"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<WriteLinesToFile
+			Condition="'@(_AppleRemainingManagedFileWrites)' != ''"
+			File="$(IntermediateOutputPath)$(CleanFile)"
+			Lines="@(_AppleRemainingManagedFileWrites)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<Delete Condition="'@(_AppleRemainingFileWrites)' == ''" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" TreatErrorsAsWarnings="true" />
+		<Delete Condition="'@(_AppleRemainingManagedFileWrites)' == ''" Files="$(IntermediateOutputPath)$(CleanFile)" TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">

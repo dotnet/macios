@@ -6661,8 +6661,8 @@ namespace AppKit {
 	[NoMacCatalyst]
 	[BaseType (typeof (NSArrayController))]
 	interface NSDictionaryController {
-		/// <summary>Creates a key-value pair using the controller's initial key and value.</summary>
-		/// <value>A new key-value pair that has not been added to the controller.</value>
+		/// <summary>Creates a key-value pair for a dictionary entry.</summary>
+		/// <value>A new key-value pair.</value>
 		// -(NSDictionaryControllerKeyValuePair * __nonnull)newObject;
 		[Export ("newObject")]
 		// [Verify (MethodToProperty)]

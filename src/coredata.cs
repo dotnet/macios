@@ -1400,7 +1400,7 @@ namespace CoreData {
 		/// <param name="context">The managed object context requesting the values.</param>
 		/// <param name="error">On failure, contains an error describing why the values could not be loaded.</param>
 		/// <returns>A node containing the object's values, or <see langword="null" /> if loading fails.</returns>
-		/// <remarks>Subclasses must override this method. The node must include all attribute values and may include to-one relationships as object identifiers.</remarks>
+		/// <remarks>Subclasses must override this method. The node should include all attribute values and may include to-one relationships as object identifiers.</remarks>
 		[Export ("newValuesForObjectWithID:withContext:error:")]
 		[return: Release]
 		[return: NullAllowed]

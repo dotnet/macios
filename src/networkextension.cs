@@ -2191,7 +2191,7 @@ namespace NetworkExtension {
 		NETunnelProviderManager CreatePerAppVpn ();
 
 		/// <summary>Copies the rules that determine which apps use this VPN tunnel.</summary>
-		/// <returns>A copy of the app rules, or <see langword="null" /> if no rules are configured.</returns>
+		/// <returns>A copy of the app rules, or <see langword="null" />.</returns>
 		[NoTV]
 		[return: NullAllowed]
 		[Export ("copyAppRules")]

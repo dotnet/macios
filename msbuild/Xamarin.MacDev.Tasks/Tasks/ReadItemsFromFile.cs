@@ -51,8 +51,11 @@ namespace Xamarin.MacDev.Tasks {
 					?.SelectMany (element => element.Elements ())
 					?.Select (element => {
 						var item = this.CreateItemFromElement (element, file.ItemSpec);
-						foreach (var name in MetadataToCopy)
-							item.SetMetadata (name, file.GetMetadata (name));
+						foreach (var name in MetadataToCopy) {
+							var value = file.GetMetadata (name);
+							if (!string.IsNullOrEmpty (value))
+								item.SetMetadata (name, value);
+						}
 						return item;
 					})
 					?.ToList ();

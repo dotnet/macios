@@ -421,11 +421,13 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (ExecutionHelper.Execute ("/usr/bin/codesign", new [] { "--verify", "--deep", "--strict", task.AppBundleDir }, out verifyOutput), Is.EqualTo (0), verifyOutput.ToString ());
 		}
 
-		[TestCase (false, "")]
-		[TestCase (true, "")]
-		[TestCase (true, "Contents/PlugIns/")]
-		[TestCase (true, "Watch/")]
-		public void CollectsPublicItems (bool customSettings, string parentContainer)
+		[TestCase (false, "", false)]
+		[TestCase (true, "", false)]
+		[TestCase (true, "Contents/PlugIns/", false)]
+		[TestCase (true, "Watch/", false)]
+		[TestCase (true, "Contents/PlugIns/", true)]
+		[TestCase (true, "Contents/Extensions/", true)]
+		public void CollectsPublicItems (bool customSettings, string parentContainer, bool realPlacement)
 		{
 			var directory = Cache.CreateTemporaryDirectory ();
 			var projectPath = Path.Combine (directory, "Test.proj");
@@ -472,18 +474,27 @@ namespace Xamarin.MacDev.Tasks {
 
 			var parentDirectory = Path.Combine (directory, "parent");
 			Directory.CreateDirectory (parentDirectory);
+			if (realPlacement) {
+				var contents = Path.Combine (directory, "App.app", "Contents");
+				Directory.CreateDirectory (contents);
+				File.WriteAllText (Path.Combine (contents, "Info.plist"), $"<plist version=\"1.0\"><dict><key>{(parentContainer == "Contents/Extensions/" ? "EXAppExtensionAttributes" : "NSExtension")}</key><dict/></dict></plist>");
+			}
 			var parentProjectPath = Path.Combine (parentDirectory, "Parent.proj");
 			new XDocument (new XElement ("Project",
 				new XElement ("PropertyGroup",
 					new XElement ("_TaskAssemblyName", typeof (ComputeCodesignItems).Assembly.Location),
 					new XElement ("_PlatformName", "macOS"),
+					new XElement ("_ComputedTargetFrameworkMoniker", TargetFramework.GetTargetFramework (ApplePlatform.MacOSX).ToString ()),
+					new XElement ("IsMacEnabled", "true"),
+					new XElement ("_AppBundlePath", Path.Combine (parentDirectory, "Main.app")),
+					new XElement ("DeviceSpecificIntermediateOutputPath", Path.Combine (parentDirectory, "obj") + "/"),
 					new XElement ("_AppBundleName", "Main"),
 					new XElement ("AppBundleExtension", ".app"),
 					new XElement ("DeviceSpecificOutputPath", parentDirectory + "/")),
 				new XElement ("ItemGroup",
 					new XElement (parentContainer == "Watch/" ? "_ResolvedWatchAppReferences" : "_ResolvedAppExtensionReferences", new XAttribute ("Include", Path.Combine (directory, "App.app")))),
 				new XElement ("Import", new XAttribute ("Project", Path.Combine (Configuration.RootPath, "msbuild/Xamarin.Shared/Xamarin.Shared.targets"))),
-				new XElement ("Target", new XAttribute ("Name", "_PlaceAppExtensions"))
+				new XElement ("Target", new XAttribute ("Name", realPlacement ? "_ResolveAppExtensionReferences" : "_PlaceAppExtensions"))
 			)).Save (parentProjectPath);
 			var parentProject = new ProjectInstance (parentProjectPath, null, null, collection);
 			Assert.That (parentProject.Build ("_StoreCodesigningData", new ILogger [] { Engine.Logger }), Is.True, "Collect nested signing requests");

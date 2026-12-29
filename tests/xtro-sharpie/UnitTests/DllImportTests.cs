@@ -81,9 +81,9 @@ public class DllImportTests {
 				CXTranslationUnit_Flags.CXTranslationUnit_None, out var handle);
 			Assert.That (result, Is.EqualTo (CXErrorCode.CXError_Success), "Parsing synthetic header");
 			using var unit = TranslationUnit.GetOrCreate (handle);
+			Assert.That (unit, Is.Not.Null, "Translation unit");
 			Assert.That (unit.Handle.NumDiagnostics, Is.Zero, "Synthetic header diagnostics");
 			check.Visit (unit.TranslationUnitDecl);
-			check.EndVisit ();
 			return Log.On (Library).Distinct ().ToArray ();
 		} finally {
 			Log.On (Library).Clear ();

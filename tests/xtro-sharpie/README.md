@@ -112,6 +112,13 @@ Those should be _good enough_ to be execute on the bots on each build. They must
 
 E.g. rules might be too noisy and require refinement, either in code or in external files. Until they have zero defect they must be commented;
 
+### P/Invoke signatures
+
+For imports matched to a declaration, xtro checks the return type and the count
+and types of fixed parameters. It compares known scalar types by ABI class
+and width on arm64, not by name or signedness. It does not check struct layouts,
+pointee or callback signatures, marshalling it cannot infer, or variadic arguments.
+
 ### Callback nullability
 
 `NullabilityCheck` compares block parameters and return values with the managed

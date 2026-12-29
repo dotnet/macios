@@ -21,7 +21,7 @@ namespace IntentsUI {
 	[NoMac]
 	[Native]
 	public enum INUIHostedViewContext : ulong {
-		/// <summary>The system displays the view alongside a Siri result snippet.</summary>
+		/// <summary>The system displays the view in Siri's result snippet.</summary>
 		SiriSnippet,
 		/// <summary>The system displays the view in a place card in Maps.</summary>
 		MapsCard,

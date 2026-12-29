@@ -53,7 +53,7 @@ stages:
   - template: sign-artifacts/jobs/v4.yml@yaml-templates
     parameters:
       timeoutInMinutes: 120
-      # The shared signing template publishes directly and has no redaction hook.
+      # Replace the shared template's upload with a gated upload after signing.
       uploadBinlogs: false
       uploadPrefix: ${{ parameters.uploadPrefix }}
       enabledCredScan: false
@@ -68,12 +68,27 @@ stages:
           isPR: ${{ parameters.isPR }}
           repositoryAlias: ${{ parameters.repositoryAlias }}
           commit: ${{ parameters.commit }}
-      - template: ../common/publish-pipeline-artifact.yml
+      - template: tools/devops/automation/templates/common/publish-pipeline-artifact.yml@${{ parameters.repositoryAlias }}
         parameters:
           use1ES: true
           displayName: Publish binlog redaction script for MSI conversion
           path: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/redact-binlogs.ps1
           artifact: '${{ parameters.uploadPrefix }}msi-binlog-redaction-script'
+          continueOnError: true
+      postSignSteps:
+      - template: tools/devops/automation/templates/common/redact-binlogs.yml@${{ parameters.repositoryAlias }}
+        parameters:
+          path: $(Build.ArtifactStagingDirectory)/signing-binlogs
+          condition: always()
+          secrets:
+            BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)
+      - template: tools/devops/automation/templates/common/publish-pipeline-artifact.yml@${{ parameters.repositoryAlias }}
+        parameters:
+          use1ES: true
+          displayName: 'Publish Artifact: Signing binlogs'
+          path: $(Build.ArtifactStagingDirectory)/signing-binlogs
+          artifact: '${{ parameters.uploadPrefix }}signing-binlogs-$(System.JobDisplayName)-$(System.StageAttempt)-$(System.JobAttempt)'
+          condition: and(always(), eq(variables['redactBinlogs.ready'], 'true'))
           continueOnError: true
 
   # Check - "xamarin-macios (Prepare Release Convert NuGet to MSI)"
@@ -109,7 +124,7 @@ stages:
           artifactName: '${{ parameters.uploadPrefix }}msi-binlog-redaction-script'
           targetPath: $(Agent.TempDirectory)/msi-binlog-redaction-$(System.JobAttempt)
 
-      - template: ../common/redact-binlogs.yml
+      - template: tools/devops/automation/templates/common/redact-binlogs.yml@${{ parameters.repositoryAlias }}
         parameters:
           path: $(Build.StagingDirectory)/bin/binlogs
           scriptPath: $(Agent.TempDirectory)/msi-binlog-redaction-$(System.JobAttempt)/redact-binlogs.ps1

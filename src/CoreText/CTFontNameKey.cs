@@ -32,44 +32,43 @@
 namespace CoreText {
 
 	// Utility enum for constant strings in ObjC
-	/// <summary>An enumeration whose values specify constants providing access to names associated with a <see cref="CoreText.CTFont" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies which name or descriptive string to read with <see cref="CTFont.GetName(CTFontNameKey)" />.</summary>
 	public enum CTFontNameKey {
-		/// <summary>To be added.</summary>
+		/// <summary>The copyright notice.</summary>
 		Copyright,
-		/// <summary>To be added.</summary>
+		/// <summary>The font family name.</summary>
 		Family,
-		/// <summary>To be added.</summary>
+		/// <summary>The subfamily name, such as Bold or Italic.</summary>
 		SubFamily,
-		/// <summary>To be added.</summary>
+		/// <summary>The font's style name.</summary>
 		Style,
-		/// <summary>To be added.</summary>
+		/// <summary>The font's unique-name string. Different fonts may share this name.</summary>
 		Unique,
-		/// <summary>To be added.</summary>
+		/// <summary>The full font name, including style where applicable.</summary>
 		Full,
-		/// <summary>To be added.</summary>
+		/// <summary>The font's version string.</summary>
 		Version,
-		/// <summary>To be added.</summary>
+		/// <summary>The PostScript name.</summary>
 		PostScript,
-		/// <summary>To be added.</summary>
+		/// <summary>The trademark notice.</summary>
 		Trademark,
-		/// <summary>To be added.</summary>
+		/// <summary>The manufacturer's name.</summary>
 		Manufacturer,
-		/// <summary>To be added.</summary>
+		/// <summary>The type designer's name.</summary>
 		Designer,
-		/// <summary>To be added.</summary>
+		/// <summary>The font's descriptive text.</summary>
 		Description,
-		/// <summary>To be added.</summary>
+		/// <summary>The font vendor's website URL.</summary>
 		VendorUrl,
-		/// <summary>To be added.</summary>
+		/// <summary>The type designer's website URL.</summary>
 		DesignerUrl,
-		/// <summary>To be added.</summary>
+		/// <summary>The license description.</summary>
 		License,
-		/// <summary>To be added.</summary>
+		/// <summary>The URL with licensing information.</summary>
 		LicenseUrl,
-		/// <summary>To be added.</summary>
+		/// <summary>Sample text supplied by the font to demonstrate its appearance.</summary>
 		SampleText,
-		/// <summary>To be added.</summary>
+		/// <summary>The PostScript name for a CID-keyed font.</summary>
 		PostscriptCid,
 	}
 

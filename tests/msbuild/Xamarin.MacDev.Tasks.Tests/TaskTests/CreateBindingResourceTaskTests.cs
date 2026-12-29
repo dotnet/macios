@@ -92,6 +92,25 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void NonexistentNativeReference ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var missing = Path.Combine (tmpdir, "Inexistent.framework");
+			var nativeReference = new TaskItem (missing);
+			nativeReference.SetMetadata ("Kind", "Framework");
+			var task = CreateTask<CreateBindingResourcePackage> ();
+			task.Compress = "false";
+			task.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
+			task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+			task.NativeReferences = new ITaskItem [] { nativeReference };
+
+			ExecuteTask (task, expectedErrorCount: 1);
+
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Is.EqualTo ($"The NativeReference item '{missing}' does not exist."), "Error message");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Code, Is.EqualTo ("MT0190"), "Error code");
+		}
+
+		[Test]
 		[TestCase (true)]
 		[TestCase (false)]
 		public void Auto (bool symlinks)

@@ -195,7 +195,7 @@ namespace NewsstandKit {
 	public enum NKIssueContentStatus : long {
 		/// <summary>The issue has no downloaded content.</summary>
 		None = 0,
-		/// <summary>The issue's content is being downloaded.</summary>
+		/// <summary>The issue has one or more outstanding asset downloads.</summary>
 		Downloading = 1,
 		/// <summary>The issue's content is available.</summary>
 		Available = 2,

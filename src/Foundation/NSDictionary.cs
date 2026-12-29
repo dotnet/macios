@@ -87,6 +87,38 @@ namespace Foundation {
 		{
 		}
 
+		/// <summary>Returns the specified dictionary as an <see cref="NSDictionary{TKey,TValue}" />, copying its entries if needed.</summary>
+		/// <typeparam name="TKey">The type of keys in the dictionary.</typeparam>
+		/// <typeparam name="TValue">The type of values in the dictionary.</typeparam>
+		/// <param name="source">The dictionary to convert.</param>
+		/// <returns><paramref name="source" /> if it is already an <see cref="NSDictionary{TKey,TValue}" />; otherwise, a new immutable dictionary containing the same entries.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="source" /> is <see langword="null" />.</exception>
+		/// <remarks>
+		///   <para>If a new dictionary is created, it is a shallow copy. Later changes to the source dictionary's entries are not included, but keys and values are not deep-copied.</para>
+		///   <para>This method does not check that keys and values have types <typeparamref name="TKey" /> and <typeparamref name="TValue" />. Reading a key or value with an incompatible managed type can throw an <see cref="InvalidCastException" />.</para>
+		/// </remarks>
+		public static NSDictionary<TKey, TValue> Create<TKey, TValue> (NSDictionary source)
+			where TKey : class, INativeObject
+			where TValue : class, INativeObject
+		{
+			ArgumentNullException.ThrowIfNull (source);
+
+			if (source is NSDictionary<TKey, TValue> typedDictionary)
+				return typedDictionary;
+
+			if (source.Count == 0) {
+				using var empty = CoreFoundation.CFDictionary.FromObjectsAndKeys ([], []);
+				return new NSDictionary<TKey, TValue> (empty.Handle);
+			}
+
+			using var pool = new NSAutoreleasePool ();
+			var keys = source._AllKeys ();
+			var values = source._ObjectsForKeys (keys, NSNull.NullHandle);
+			var result = new NSDictionary<TKey, TValue> (_FromObjectsAndKeysInternal (values, keys));
+			GC.KeepAlive (source);
+			return result;
+		}
+
 		internal static NSArray PickEven (NSObject? f, NSObject? [] args)
 		{
 			int al = args.Length;

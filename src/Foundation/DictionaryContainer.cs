@@ -457,24 +457,11 @@ namespace Foundation {
 			var existing = Runtime.TryGetNSObject (handle);
 			if (existing is null)
 				return Runtime.GetINativeObject<NSDictionary<TKey, TValue>> (handle, false);
-			if (existing is NSDictionary<TKey, TValue> typedDictionary)
-				return typedDictionary;
-
 			var dictionary = GetNSDictionary (key);
 			if (dictionary is null)
 				return null;
 
-			if (dictionary.Count == 0) {
-				using var empty = CFDictionary.FromObjectsAndKeys ([], []);
-				return Runtime.GetNSObject<NSDictionary<TKey, TValue>> (empty.Handle);
-			}
-
-			using var pool = new NSAutoreleasePool ();
-			var keys = dictionary._AllKeys ();
-			var values = dictionary._ObjectsForKeys (keys, NSNull.NullHandle);
-			var result = Runtime.GetNSObject<NSDictionary<TKey, TValue>> (NSDictionary._FromObjectsAndKeysInternal (values, keys));
-			GC.KeepAlive (dictionary);
-			return result;
+			return NSDictionary.Create<TKey, TValue> (dictionary);
 		}
 
 		/// <summary>Returns an <see cref="NSData" /> with the contents of a value type of type <typeparamref name="T" /> associated with <paramref name="key" />.</summary>

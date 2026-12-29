@@ -7,6 +7,60 @@ namespace MonoTouchFixtures.Foundation {
 	[Preserve (AllMembers = true)]
 	public class NSDictionaryTest {
 
+		[Test]
+		public void Create_Null ()
+		{
+			Assert.Throws<ArgumentNullException> (() => NSDictionary.Create<NSString, NSNumber> (null));
+		}
+
+		[Test]
+		public void Create_Typed ()
+		{
+			using var key = new NSString ("key");
+			using var value = new NSNumber (42);
+			using var source = new NSDictionary<NSString, NSNumber> (key, value);
+			Assert.That (NSDictionary.Create<NSString, NSNumber> (source), Is.SameAs (source), "Existing wrapper");
+		}
+
+		[TestCase (NSJsonReadingOptions.MutableContainers)]
+		[TestCase ((NSJsonReadingOptions) 0)]
+		public void Create_Copy (NSJsonReadingOptions options)
+		{
+			using var json = NSData.FromString ("{\"first\":{\"number\":42},\"second\":{\"number\":84}}");
+			using var source = (NSDictionary) NSJsonSerialization.Deserialize (json, options, out var error);
+			using (error)
+				Assert.That (error, Is.Null, "JSON error");
+
+			using var result = NSDictionary.Create<NSString, NSDictionary<NSString, NSNumber>> (source);
+			Assert.That (result.Handle, Is.Not.EqualTo (source.Handle), "Distinct native dictionary");
+			Assert.That (Runtime.TryGetNSObject (source.Handle), Is.SameAs (source), "Source wrapper");
+			if (source is NSMutableDictionary mutable)
+				mutable.Clear ();
+
+			using var firstKey = new NSString ("first");
+			using var secondKey = new NSString ("second");
+			using var numberKey = new NSString ("number");
+			Assert.That (result.Count, Is.EqualTo ((nuint) 2), "Snapshot count");
+			using var first = result [firstKey];
+			using var second = result [secondKey];
+			Assert.That (first [numberKey].Int32Value, Is.EqualTo (42), "First value");
+			Assert.That (second [numberKey].Int32Value, Is.EqualTo (84), "Second value");
+		}
+
+		[Test]
+		public void Create_EmptyPreservesWrapper ()
+		{
+			NSObject [] entries = [];
+			using var cached = NSDictionary.FromObjectsAndKeys (entries, entries);
+			using var source = new NSMutableDictionary ();
+
+			using var result = NSDictionary.Create<NSString, NSNumber> (source);
+			Assert.That (result.Count, Is.EqualTo ((nuint) 0), "Count");
+			Assert.That (result.Handle, Is.Not.EqualTo (cached.Handle), "Distinct native dictionary");
+			Assert.That (Runtime.TryGetNSObject (cached.Handle), Is.SameAs (cached), "Preserved cached wrapper");
+			Assert.That (Runtime.TryGetNSObject (source.Handle), Is.SameAs (source), "Preserved source wrapper");
+		}
+
 		//
 		// Tests for the new NSDictionary from parameters constructors
 		//

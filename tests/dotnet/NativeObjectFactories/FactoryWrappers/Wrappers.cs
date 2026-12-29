@@ -28,7 +28,7 @@ namespace FactoryWrappers {
 			=> new ClosedSelfWrapper<int> (handle, owns, 1);
 	}
 
-	public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new () {
+	public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new() {
 		public NativeHandle Handle { get; private set; }
 		public bool Owns { get; private set; }
 		static T ICreatableNativeObject<T>.Create (NativeHandle handle, bool owns)

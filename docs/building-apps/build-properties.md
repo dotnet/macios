@@ -1990,7 +1990,7 @@ See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more 
 > [!NOTE]
 > In .NET 11 and earlier, don't set `PublishTrimmed` to `true` either, because
 > [a known issue](https://github.com/dotnet/runtime/issues/108269) may cause
-> confusing problems. The build reports an error if you do in .NET 11.
+> confusing problems. In .NET 11, the build reports an error if you do.
 
 The `TrimMode` property is equivalent to the existing
 [MtouchLink](#mtouchlink) (for iOS, tvOS and Mac Catalyst) and

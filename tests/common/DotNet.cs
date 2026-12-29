@@ -482,13 +482,11 @@ namespace Xamarin.Tests {
 		}
 
 #if !MSBUILD_TASKS
-		public static Dictionary<string, string> GetProperties (string projectPath, string [] names, Dictionary<string, string>? properties = null)
+		internal static Dictionary<string, string> GetProperties (string projectPath, string [] names, Dictionary<string, string>? properties = null)
 		{
-			if (names.Length == 0)
-				throw new ArgumentException ("Specify at least one property name.", nameof (names));
 			// MSBuild returns plain text when querying one property.
-			if (names.Length == 1)
-				return new () { [names [0]] = GetProperty (projectPath, names [0], properties) };
+			if (names.Length < 2)
+				throw new ArgumentException ("Specify at least two property names.", nameof (names));
 
 			using var result = JsonDocument.Parse (Get (projectPath, string.Join (',', names), "Property", properties: properties));
 			return result.RootElement.GetProperty ("Properties").EnumerateObject ().ToDictionary (

@@ -20,12 +20,16 @@ using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
 namespace Xharness {
 	sealed class SimulatorServiceRecovery (IMlaunchProcessManager processManager, ILogs logs, ILog log, string udid, bool inCI) {
 		const string ServiceLabel = "com.apple.CoreSimulator.CoreSimulatorService";
+		internal const string HostGpuHangMessage = "Simulators can't be used: CoreSimulator is stuck in the GPU driver on this machine. See https://github.com/dotnet/macios/issues/27952.";
+		static readonly string? hostGpuHangMarker = Environment.GetEnvironmentVariable ("XHARNESS_HOST_GPU_HANG_MARKER");
 		static readonly TimeSpan queryTimeout = TimeSpan.FromSeconds (15);
 		static readonly TimeSpan diagnosticTime = TimeSpan.FromMinutes (1);
 		// The GPU driver hang affects the whole machine, so remember it for the rest of this process.
 		static int hostGpuHung;
 
 		public static bool IsHostGpuHung => Volatile.Read (ref hostGpuHung) != 0;
+
+		internal static bool HasHostGpuHangMarker () => File.Exists (hostGpuHangMarker);
 
 		static readonly SemaphoreSlim verboseLoggingSetup = new (1);
 		static readonly HashSet<string> verboseLoggingEnabled = new (StringComparer.OrdinalIgnoreCase);
@@ -298,8 +302,21 @@ namespace Xharness {
 			await ProcessDiagnostics.SampleAsync (processManager, log, pid, path);
 			if (!IsHostGpuHung && IsHostGpuHang (path) && Interlocked.Exchange (ref hostGpuHung, 1) == 0) {
 				log.WriteLine ($"{command} is stuck in the GPU driver (see {path}). Restarting CoreSimulatorService doesn't help, so the remaining simulator tasks in this run will fail immediately. See https://github.com/dotnet/macios/issues/27952.");
-				if (inCI)
+				if (inCI) {
+					WriteHostGpuHangMarker ();
 					await CaptureSpindumpAsync ();
+				}
+			}
+		}
+
+		void WriteHostGpuHangMarker ()
+		{
+			if (string.IsNullOrEmpty (hostGpuHangMarker))
+				return;
+			try {
+				File.WriteAllText (hostGpuHangMarker, "");
+			} catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) {
+				log.WriteLine ($"Could not write the GPU hang marker at {hostGpuHangMarker}: {ex.Message}");
 			}
 		}
 
@@ -368,7 +385,7 @@ namespace Xharness {
 				throw new HostGpuHangException ();
 		}
 
-		sealed class HostGpuHangException () : Exception ("Simulators can't be used: CoreSimulator is stuck in the GPU driver on this machine. See https://github.com/dotnet/macios/issues/27952.") {
+		sealed class HostGpuHangException () : Exception (HostGpuHangMessage) {
 		}
 	}
 }

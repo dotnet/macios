@@ -107,6 +107,12 @@ steps:
     set -x
     set -e
 
+    if [[ -f "$XHARNESS_HOST_GPU_HANG_MARKER" ]]; then
+      set +x
+      echo "##vso[task.logissue type=error]Skipping simulator tests: CoreSimulator is stuck in the GPU driver on this agent. See https://github.com/dotnet/macios/issues/27952."
+      exit 1
+    fi
+
     # uri used to create the vsdrops index using full uri
     export VSDROPS_URI="$VSDROPSPREFIX/$BUILD_BUILDNUMBER/$BUILD_BUILDID/$PARAMETERS_TESTPREFIX-$SYSTEM_JOBATTEMPT;/tests/"
 
@@ -120,6 +126,7 @@ steps:
     echo "##vso[task.setvariable variable=TESTS_JOBSTATUS;isOutput=true]Succeeded"
     set -x
   env:
+    XHARNESS_HOST_GPU_HANG_MARKER: "$(Agent.TempDirectory)/xharness-gpu-hang-$(System.JobId)-$(System.JobAttempt)"
     TEST_PREFIX: ${{ upper(parameters.testPrefix) }}
     TESTS_EXTRA_ARGUMENTS: ${{ parameters.testsLabels }}
     USE_TCP_TUNNEL: 'true'

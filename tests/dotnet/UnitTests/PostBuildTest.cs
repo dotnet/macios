@@ -1312,6 +1312,10 @@ namespace Xamarin.Tests {
 				var xcframework = Path.Combine (fixtureDir, "XTest.xcframework");
 				AssertExecute ("ditto", Path.Combine (libraries, "XTest.xcframework"), xcframework);
 				MarkVendorSymbols (xcframework);
+				if (runtimeIdentifiers.Contains (';')) {
+					AssertExecute ("ditto", "-c", "-k", "--keepParent", xcframework, xcframework + ".zip");
+					xcframework += ".zip";
+				}
 				properties ["TestXCFrameworkPath"] = xcframework;
 			}
 

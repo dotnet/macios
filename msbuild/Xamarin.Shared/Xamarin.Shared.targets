@@ -3314,6 +3314,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<Kind>Framework</Kind>
 				<!-- Store where this item came from -->
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
+				<FrameworkSourcePath Condition="'%(_FilteredFrameworkToPublish.FrameworkSourcePath)' == ''">%(Identity)</FrameworkSourcePath>
 				<!-- If the item in question came with a .dSYM directory, this would be the path to it: -->
 				<dSYMSourcePath>$([System.IO.Path]::GetDirectoryName('%(Identity)')).dSYM</dSYMSourcePath>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
@@ -3368,7 +3369,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_PostProcessingItem Include="@(_UniqueMultiRidFrameworkPostProcessingItem)" />
 			<!-- A dSYM from one source cannot stand in for all slices of a merged framework. -->
 			<_MultiRidFrameworkWithDifferentSources Include="@(_MultiRidFrameworkPostProcessingItem)" />
-			<_MultiRidFrameworkWithDifferentSources Remove="@(_UniqueMultiRidFrameworkPostProcessingItem)" MatchOnMetadata="Identity;ItemSourcePath" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidFrameworkWithDifferentSources Remove="@(_UniqueMultiRidFrameworkPostProcessingItem)" MatchOnMetadata="Identity;FrameworkSourcePath" MatchOnMetadataOptions="PathLike" />
 		</ItemGroup>
 
 		<ItemGroup>
@@ -3554,6 +3555,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_AdjacentDSymCandidate>
 				<DSymSourceDir Condition="'%(_AdjacentDSymCandidate.DSymSourceDir)' == ''">.</DSymSourceDir>
 			</_AdjacentDSymCandidate>
+			<_XCFrameworkDSymCandidate Remove="@(_MultiRidFrameworkWithDifferentSources)" MatchOnMetadata="Identity" MatchOnMetadataOptions="PathLike" />
+			<_AdjacentDSymCandidate Remove="@(_MultiRidFrameworkWithDifferentSources)" MatchOnMetadata="Identity" MatchOnMetadataOptions="PathLike" />
 		</ItemGroup>
 
 		<!-- Find which dSYMs actually exist using a task instead of the MSBuild Exists() function.
@@ -3589,7 +3592,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_XCFrameworkDSymToCopy Remove="@(_MultiRidFrameworkWithDifferentSources)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_XCFrameworkDSymToCopy)" MatchOnMetadata="dSYMSourcePath" MatchOnMetadataOptions="PathLike" />
+			<_MixedSourceFrameworkWithoutDSym Include="@(_MultiRidFrameworkWithDifferentSources)" />
+			<_MixedSourceFrameworkWithoutDSym Remove="@(_GenerateDSymItems)" MatchOnMetadata="Identity" MatchOnMetadataOptions="PathLike" />
 		</ItemGroup>
+
+		<!-- Don't archive a previously copied dSYM when we can't generate its replacement. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_PostProcess)' == 'true' And @(_MixedSourceFrameworkWithoutDSym->Count()) &gt; 0"
+			Directories="@(_MixedSourceFrameworkWithoutDSym->'$(_OutputDsymLocation)%(DSymName)'->Distinct())"
+		/>
 
 		<GetFileSystemEntries
 			SessionId="$(BuildSessionId)"

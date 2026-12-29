@@ -985,6 +985,7 @@ namespace Metal {
 		StorageModeShared = MTLStorageMode.Shared << 4,
 		/// <summary>Uses managed storage, which requires explicit synchronization of CPU and GPU changes.</summary>
 		[Mac (10, 11), MacCatalyst (13, 0), NoiOS, NoTV]
+		[Deprecated (PlatformName.MacCatalyst, 27, 0, message: "Managed storage has no effect on Apple Silicon, use Shared storage instead")]
 		StorageModeManaged = MTLStorageMode.Managed << 4,
 		/// <summary>Stores the resource where only the GPU can access it.</summary>
 		StorageModePrivate = MTLStorageMode.Private << 4,
@@ -1539,6 +1540,7 @@ namespace Metal {
 		Shared = 0,
 		/// <summary>Requires explicit synchronization between the CPU and GPU versions of the resource.</summary>
 		[Mac (10, 11), MacCatalyst (13, 0), NoiOS, NoTV]
+		[Deprecated (PlatformName.MacCatalyst, 27, 0, message: "Managed storage has no effect on Apple Silicon, use Shared storage instead")]
 		Managed = 1,
 		/// <summary>Indicates that only the GPU can access the location of the resource.</summary>
 		Private = 2,

@@ -946,6 +946,40 @@ Describe "TestResults tests" {
         }
     }
 
+    Context "test artifact commit association" {
+        It "selects the summary commit for <Scenario>" -ForEach @(
+            @{ Scenario = "different checkout SHAs"; WindowsSha = "a" * 40; WindowsAttempt = "1" }
+            @{ Scenario = "a missing checkout SHA"; WindowsSha = ""; WindowsAttempt = "1" }
+            @{ Scenario = "an unattempted job with a different SHA"; WindowsSha = "a" * 40; UseCecilSha = $true }
+            @{ Scenario = "an unattempted job with no SHA"; WindowsSha = ""; UseCecilSha = $true }
+            @{ Scenario = "no attempted jobs"; WindowsSha = "a" * 40; NoCecilAttempt = $true }
+        ) {
+            $cecilSha = "cd6f17c5cb9b0fabbe0e2af9fc17d57e8aab3c1a"
+            $dependencies = $stageDependenciesWithWindowsResults | ConvertFrom-Json -AsHashtable
+            $windows = $dependencies.windows_integration.tests.outputs
+            if ($WindowsSha) {
+                $windows["fix_commit.GIT_HASH"] = $WindowsSha
+            } else {
+                $windows.Remove("fix_commit.GIT_HASH")
+            }
+            if (-not $WindowsAttempt) {
+                $windows.Remove("PowerShell6.TESTS_ATTEMPT")
+            }
+            if ($NoCecilAttempt) {
+                $dependencies.simulator_tests.tests.outputs.Remove("cecil.PowerShell15.TESTS_ATTEMPT")
+            }
+            $results = New-ParallelTestsResults -Path $TestDrive -StageDependencies ($dependencies | ConvertTo-Json -Depth 20) -Context "context" -VSDropsIndex "vsdropsIndex"
+
+            ($results.Results | Where-Object Title -eq "cecil").CommitOid | Should -Be $cecilSha
+            ($results.Results | Where-Object Title -eq "windows").CommitOid | Should -Be $WindowsSha
+            if ($UseCecilSha) {
+                $results.GetTestCommitOid() | Should -Be $cecilSha
+            } else {
+                $results.GetTestCommitOid() | Should -BeNullOrEmpty
+            }
+        }
+    }
+
     Context "new test summmary results" {
         It "computes the right summary with windows tests" {
             $VerbosePreference = "Continue"
@@ -961,12 +995,6 @@ Describe "TestResults tests" {
 
             $parallelResults.IsSuccess() | Should -Be $true
             $parallelResults.GetTestCommitOid() | Should -Be "cd6f17c5cb9b0fabbe0e2af9fc17d57e8aab3c1a"
-
-            $windowsResult = $parallelResults.Results | Where-Object { $_.Title -eq "windows" }
-            $windowsResult.CommitOid = "a" * 40
-            $parallelResults.GetTestCommitOid() | Should -BeNullOrEmpty
-            $windowsResult.CommitOid = ""
-            $parallelResults.GetTestCommitOid() | Should -BeNullOrEmpty
 
             $sb = [System.Text.StringBuilder]::new()
             $parallelResults.WriteComment($sb)

@@ -102,7 +102,7 @@ steps:
             Write-Warning "Skipping the test summary artifact: test jobs did not report a single checkout commit."
           }
 
-          foreach ($testResult in $parallelResults.Results) {
+          foreach ($testResult in $parallelResults.GetFailingTests()) {
             if ($testResult.Attempt -lt 1) {
               continue
             }

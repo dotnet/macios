@@ -19,6 +19,10 @@ using WebPreferences = Foundation.NSObject;
 #if !MONOMAC
 using NSColor = UIKit.UIColor;
 using NSFont = UIKit.UIFont;
+using NSControlSize = System.Int32;
+using NSFontRenderingMode = System.UInt64;
+using NSGraphicsContext = Foundation.NSObject;
+using XFontDescriptor = UIKit.UIFontDescriptor;
 #endif
 
 // dummy types to simplify build
@@ -44,9 +48,13 @@ using UICollectionLayoutListConfiguration = System.Object;
 using UIContentInsetsReference = System.Object;
 using UIEdgeInsets = System.Object;
 using UITraitCollection = System.Object;
+using UIFontWeight = System.Int32;
+using UIFontWidth = System.Int32;
+using UIFontTextStyle = System.Int32;
 #endif // !MONOMAC
 
 #if MONOMAC
+using XFontDescriptor = AppKit.NSFontDescriptor;
 using BezierPath = AppKit.NSBezierPath;
 using Image = AppKit.NSImage;
 using TextAlignment = AppKit.NSTextAlignment;
@@ -127,6 +135,1312 @@ namespace AppKit {
 namespace UIKit {
 #endif
 
+	[BaseType (typeof (NSObject))]
+	[ThreadSafe]
+	[DisableDefaultCtor]
+#if __MACOS__
+	[NoMacCatalyst]
+	interface NSFont : NSCopying, NSSecureCoding {
+#else
+	interface UIFont : NSCopying, NSSecureCoding {
+#endif
+		/// <summary>Creates a system font of the specified size.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <returns>A new managed font wrapper.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[Static]
+		[Export ("systemFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateSystemFont (nfloat size);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a system font. Use <see cref="CreateSystemFont(nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Wrap ("CreateSystemFont (fontSize)")]
+		NSFont SystemFontOfSize (nfloat fontSize);
+#else
+		[Wrap ("CreateSystemFont (size)")]
+		NSFont SystemFontOfSize (nfloat size);
+#endif
+#endif
+
+		/// <summary>Creates the default system font in the specified size and weight.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <returns>A new managed font wrapper.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[MacCatalyst (13, 1)]
+		[Static]
+		[Export ("systemFontOfSize:weight:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateSystemFont (nfloat size, nfloat weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a weighted system font. Use <see cref="CreateSystemFont(nfloat, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Wrap ("CreateSystemFont (fontSize, weight)")]
+		NSFont SystemFontOfSize (nfloat fontSize, nfloat weight);
+#else
+		[Wrap ("CreateSystemFont (size, weight)")]
+		NSFont SystemFontOfSize (nfloat size, nfloat weight);
+#endif
+#endif
+
+		/// <summary>Creates a system font with the specified size and weight.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac]
+		[Static]
+		[Wrap ("CreateSystemFont (size, weight.GetWeight ())")]
+		NSFont CreateSystemFont (nfloat size, UIFontWeight weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a weighted system font. Use <see cref="CreateSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateSystemFont (size, weight)")]
+		NSFont SystemFontOfSize (nfloat size, UIFontWeight weight);
+#endif
+
+		/// <summary>Creates the system monospaced font specialized for digits, in the specified size and weight.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <returns>A new managed font wrapper.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[MacCatalyst (13, 1)]
+		[Static]
+		[Export ("monospacedDigitSystemFontOfSize:weight:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateMonospacedDigitSystemFont (nfloat size, nfloat weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a monospaced digit font. Use <see cref="CreateMonospacedDigitSystemFont(nfloat, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Wrap ("CreateMonospacedDigitSystemFont (fontSize, weight)")]
+		NSFont MonospacedDigitSystemFontOfSize (nfloat fontSize, nfloat weight);
+#else
+		[Wrap ("CreateMonospacedDigitSystemFont (size, weight)")]
+		NSFont MonospacedDigitSystemFontOfSize (nfloat size, nfloat weight);
+#endif
+#endif
+
+		/// <summary>Creates a monospaced digit font with the specified size and weight.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac]
+		[Static]
+		[Wrap ("CreateMonospacedDigitSystemFont (size, weight.GetWeight ())")]
+		NSFont CreateMonospacedDigitSystemFont (nfloat size, UIFontWeight weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a monospaced digit font. Use <see cref="CreateMonospacedDigitSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMonospacedDigitSystemFont (fontSize, weight)")]
+		NSFont MonospacedDigitSystemFontOfSize (nfloat fontSize, UIFontWeight weight);
+#endif
+
+		/// <summary>Creates a bold system font of the specified size.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <returns>A new managed font wrapper.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[Static]
+		[Export ("boldSystemFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateBoldSystemFont (nfloat size);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a bold system font. Use <see cref="CreateBoldSystemFont(nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Wrap ("CreateBoldSystemFont (fontSize)")]
+		NSFont BoldSystemFontOfSize (nfloat fontSize);
+#else
+		[Wrap ("CreateBoldSystemFont (size)")]
+		NSFont BoldSystemFontOfSize (nfloat size);
+#endif
+#endif
+
+		/// <summary>Creates a font with the specified name and size.</summary>
+		/// <param name="name">The name of the font to create.</param>
+		/// <param name="size">The size of the font in points.</param>
+		/// <returns>A new <see cref="NSFont" /> with the specified name and size, or <see langword="null" /> if the font could not be found.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[Static]
+		[Export ("fontWithName:size:")]
+		[return: AlwaysReturnNewInstance, NullAllowed]
+		NSFont CreateFromName (string name, nfloat size);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a named font. Use <see cref="CreateFromName(string, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromName (name, size)")]
+		[return: NullAllowed]
+		NSFont FromName (string name, nfloat size);
+
+		/// <summary>Creates a named font. Use <see cref="CreateFromName(string, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromName (fontName ?? throw new ArgumentNullException (nameof (fontName)), fontSize)")]
+		[return: NullAllowed]
+		NSFont FromFontName (string fontName, nfloat fontSize);
+#endif
+
+		/// <summary>Gets the monospaced system font of the specified size and weight.</summary>
+		/// <param name="size">The size of the font in points.</param>
+		/// <param name="weight">The weight of the font.</param>
+		/// <returns>The monospaced system font.</returns>
+		[MacCatalyst (13, 1)]
+		[Static]
+		[Export ("monospacedSystemFontOfSize:weight:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateMonospacedSystemFont (nfloat size, nfloat weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a monospaced system font. Use <see cref="CreateMonospacedSystemFont(nfloat, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMonospacedSystemFont (size, weight)")]
+		NSFont GetMonospacedSystemFont (nfloat size, nfloat weight);
+
+		/// <summary>Creates a monospaced system font. Use <see cref="CreateMonospacedSystemFont(nfloat, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMonospacedSystemFont (fontSize, weight)")]
+		NSFont MonospacedSystemFont (nfloat fontSize, nfloat weight);
+#endif
+
+		/// <summary>Creates a monospaced system font with the specified size and weight.</summary>
+		/// <param name="size">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac]
+		[Static]
+		[Wrap ("CreateMonospacedSystemFont (size, weight.GetWeight ())")]
+		NSFont CreateMonospacedSystemFont (nfloat size, UIFontWeight weight);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a monospaced system font. Use <see cref="CreateMonospacedSystemFont(nfloat, UIFontWeight)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMonospacedSystemFont (size, weight)")]
+		NSFont GetMonospacedSystemFont (nfloat size, UIFontWeight weight);
+#endif
+
+		/// <summary>Creates a font with the same characteristics and a different size.</summary>
+		/// <param name="size">The new size in points.</param>
+		/// <returns>An independently disposable wrapper for the resized font.</returns>
+#if __MACOS__ && !XAMCORE_5_0
+		[Wrap ("GetFont (size)", IsVirtual = true)]
+#else
+		[Export ("fontWithSize:")]
+		[return: AlwaysReturnNewInstance]
+#endif
+		NSFont CreateWithSize (nfloat size);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
+		NSFont WithSize (nfloat size);
+
+		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Export ("fontWithSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont GetFont (nfloat fontSize);
+#else
+		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
+		NSFont GetFont (nfloat size);
+#endif
+#endif
+
+		/// <summary>Gets the font size in points.</summary>
+		[Export ("pointSize")]
+		nfloat PointSize { get; }
+
+		/// <summary>Gets the distance from the baseline to the highest ascender, in points.</summary>
+		[Export ("ascender")]
+		nfloat Ascender { get; }
+
+		/// <summary>Gets the distance from the baseline to the lowest descender, in points.</summary>
+		[Export ("descender")]
+		nfloat Descender { get; }
+
+		/// <summary>Gets the additional spacing between lines, in points.</summary>
+		[Export ("leading")]
+		nfloat Leading { get; }
+
+		/// <summary>Gets the height of capital letters, in points.</summary>
+		[Export ("capHeight")]
+		nfloat CapHeight { get; }
+
+		/// <summary>Gets the height of lowercase letters without ascenders, in points.</summary>
+		[Export ("xHeight")]
+		nfloat XHeight { get; }
+
+		/// <summary>Gets the descriptor containing the font's attributes.</summary>
+		[Export ("fontDescriptor")]
+		XFontDescriptor FontDescriptor { get; }
+
+		[Static, Export ("fontWithDescriptor:size:")]
+		[Internal]
+		[return: AlwaysReturnNewInstance]
+#if __MACOS__
+		[return: NullAllowed]
+#endif
+		NSFont _CreateFromDescriptor (XFontDescriptor descriptor, nfloat pointSize);
+
+		/// <summary>Creates a font matching a font descriptor.</summary>
+		/// <param name="descriptor">The descriptor to match.</param>
+		/// <param name="pointSize">The font size in points, or zero to use the descriptor's size.</param>
+		/// <returns>An independently disposable wrapper, or <see langword="null" /> on macOS if no matching font exists.</returns>
+		[Static]
+		[Wrap ("_CreateFromDescriptor (descriptor, pointSize)")]
+#if __MACOS__
+		[return: NullAllowed]
+#endif
+		NSFont CreateFromDescriptor (XFontDescriptor descriptor, nfloat pointSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a font from a descriptor. Use <see cref="CreateFromDescriptor(XFontDescriptor, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromDescriptor (descriptor, pointSize)")]
+		[return: NullAllowed]
+		NSFont FromDescriptor (XFontDescriptor descriptor, nfloat pointSize);
+
+		/// <summary>Creates a font from a descriptor. Use <see cref="CreateFromDescriptor(XFontDescriptor, nfloat)" /> instead.</summary>
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromDescriptor (fontDescriptor ?? throw new ArgumentNullException (nameof (fontDescriptor)), fontSize)")]
+		[return: NullAllowed]
+		NSFont FromDescription (XFontDescriptor fontDescriptor, nfloat fontSize);
+#endif
+
+		/// <summary>Creates a system font with the specified size, weight, and width.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <param name="weight">The native font weight.</param>
+		/// <param name="width">The native font width.</param>
+		/// <returns>A newly allocated managed wrapper for the system font.</returns>
+		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0), Mac (13, 0)]
+		[Static]
+		[Export ("systemFontOfSize:weight:width:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateSystemFont (nfloat fontSize, nfloat weight, nfloat width);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a system font with a weight and width. Use <see cref="CreateSystemFont(nfloat, nfloat, nfloat)" /> instead.</summary>
+		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0), Mac (13, 0)]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateSystemFont (fontSize, weight, width)")]
+		NSFont SystemFontOfSize (nfloat fontSize, nfloat weight, nfloat width);
+#endif
+
+		/// <summary>Creates a system font with the specified size, weight, and width.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <param name="weight">The font weight.</param>
+		/// <param name="width">The font width.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac, iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[Static]
+		[Wrap ("CreateSystemFont (fontSize, weight.GetWeight (), width.GetConstant () ?? throw new ArgumentException (width.ToString ()))")]
+		NSFont CreateSystemFont (nfloat fontSize, UIFontWeight weight, UIFontWidth width);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a system font with a weight and width. Use <see cref="CreateSystemFont(nfloat, UIFontWeight, UIFontWidth)" /> instead.</summary>
+		[NoMac, iOS (16, 0), TV (16, 0), MacCatalyst (16, 0)]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateSystemFont (fontSize, weight, width)")]
+		NSFont SystemFontOfSize (nfloat fontSize, UIFontWeight weight, UIFontWidth width);
+#endif
+
+		/// <summary>Gets the PostScript name of the font.</summary>
+#if !__MACOS__ && !XAMCORE_5_0
+		[Wrap ("Name")]
+#else
+		[Export ("fontName")]
+#endif
+		string FontName { get; }
+
+#if !XAMCORE_5_0
+		/// <summary>Gets the font name. Use <see cref="FontName" /> instead.</summary>
+		[EditorBrowsable (EditorBrowsableState.Never)]
+#if __MACOS__
+		[Wrap ("FontName")]
+#else
+		[Export ("fontName", ArgumentSemantic.Retain)]
+#endif
+		string Name { get; }
+#endif
+
+		/// <summary>Gets the font family name.</summary>
+#if __MACOS__
+		[NullAllowed]
+#endif
+		[Export ("familyName")]
+		string FamilyName { get; }
+
+		/// <summary>Gets the standard system font size, in points.</summary>
+		[NoTV]
+		[Static]
+		[Export ("systemFontSize")]
+		nfloat SystemFontSize { get; }
+
+		/// <summary>Gets the small system font size, in points.</summary>
+		[NoTV]
+		[Static]
+		[Export ("smallSystemFontSize")]
+		nfloat SmallSystemFontSize { get; }
+
+		/// <summary>Gets the standard label font size, in points.</summary>
+		[NoTV]
+		[Static]
+		[Export ("labelFontSize")]
+		nfloat LabelFontSize { get; }
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Internal]
+		[Export ("fontWithName:matrix:")]
+		[return: AlwaysReturnNewInstance, NullAllowed]
+		NSFont _CreateFromName (string name, IntPtr matrix);
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Export ("matrix")]
+		IntPtr _Matrix { get; }
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Field ("NSFontIdentityMatrix")]
+		IntPtr _IdentityMatrix { get; }
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a font from a Core Text font. Use <see cref="CreateFromCTFont(CoreText.CTFont)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromCTFont (font)")]
+		[return: NullAllowed]
+		NSFont FromCTFont ([NullAllowed] CTFont font);
+#endif
+
+		/// <summary>Creates a font matching a descriptor and an optional text transform.</summary>
+		/// <param name="fontDescriptor">The font descriptor to match.</param>
+		/// <param name="textTransform">The text transform, or <see langword="null" /> to use the descriptor's transform.</param>
+		/// <returns>A new font wrapper, or <see langword="null" /> if no matching font exists.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("fontWithDescriptor:textTransform:")]
+		[return: AlwaysReturnNewInstance, NullAllowed]
+		NSFont CreateFromDescriptor (XFontDescriptor fontDescriptor, [NullAllowed] NSAffineTransform textTransform);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a font from a descriptor and transform. Use <see cref="CreateFromDescriptor(XFontDescriptor, NSAffineTransform)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateFromDescriptor (fontDescriptor, textTransform)")]
+		[return: NullAllowed]
+		NSFont FromDescription (XFontDescriptor fontDescriptor, [NullAllowed] NSAffineTransform textTransform);
+#endif
+
+		/// <summary>Creates the user's preferred application font at the specified size.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper, or null if unavailable.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("userFontOfSize:")]
+		[return: AlwaysReturnNewInstance, NullAllowed]
+		NSFont CreateUserFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates the user's preferred font. Use <see cref="CreateUserFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateUserFont (fontSize)")]
+		[return: NullAllowed]
+		NSFont UserFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the user's preferred fixed-pitch font at the specified size.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper, or null if unavailable.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("userFixedPitchFontOfSize:")]
+		[return: AlwaysReturnNewInstance, NullAllowed]
+		NSFont CreateUserFixedPitchFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates the user's fixed-pitch font. Use <see cref="CreateUserFixedPitchFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateUserFixedPitchFont (fontSize)")]
+		[return: NullAllowed]
+		NSFont UserFixedPitchFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Sets the user's preferred application font.</summary>
+		/// <param name="aFont">The font to use, or null to restore the default font.</param>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("setUserFont:")]
+		void SetUserFont ([NullAllowed] NSFont aFont);
+
+		/// <summary>Sets the user's preferred fixed-pitch font.</summary>
+		/// <param name="aFont">The font to use, or null to restore the default font.</param>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("setUserFixedPitchFont:")]
+		void SetUserFixedPitchFont ([NullAllowed] NSFont aFont);
+
+		/// <summary>Creates the system label font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("labelFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateLabelFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a label font. Use <see cref="CreateLabelFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateLabelFont (fontSize)")]
+		NSFont LabelFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system title-bar font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("titleBarFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateTitleBarFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a title-bar font. Use <see cref="CreateTitleBarFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateTitleBarFont (fontSize)")]
+		NSFont TitleBarFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system menu font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("menuFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateMenuFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a menu font. Use <see cref="CreateMenuFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMenuFont (fontSize)")]
+		NSFont MenuFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system menu-bar font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("menuBarFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateMenuBarFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a menu-bar font. Use <see cref="CreateMenuBarFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMenuBarFont (fontSize)")]
+		NSFont MenuBarFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system message font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("messageFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateMessageFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a message font. Use <see cref="CreateMessageFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateMessageFont (fontSize)")]
+		NSFont MessageFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system palette font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("paletteFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreatePaletteFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a palette font. Use <see cref="CreatePaletteFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePaletteFont (fontSize)")]
+		NSFont PaletteFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system tooltip font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("toolTipsFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateToolTipsFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a tooltip font. Use <see cref="CreateToolTipsFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateToolTipsFont (fontSize)")]
+		NSFont ToolTipsFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Creates the system control-content font.</summary>
+		/// <param name="fontSize">The font size in points.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("controlContentFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateControlContentFont (nfloat fontSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a control-content font. Use <see cref="CreateControlContentFont(nfloat)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateControlContentFont (fontSize)")]
+		NSFont ControlContentFontOfSize (nfloat fontSize);
+#endif
+
+		/// <summary>Gets the system font size for the specified control size.</summary>
+		/// <param name="controlSize">The control size.</param>
+		/// <returns>The font size in points.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("systemFontSizeForControlSize:")]
+		nfloat GetSystemFontSize (NSControlSize controlSize);
+
+#if !XAMCORE_5_0
+		/// <summary>Gets a control's font size. Use <see cref="GetSystemFontSize(NSControlSize)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("GetSystemFontSize (controlSize)")]
+		nfloat SystemFontSizeForControlSize (NSControlSize controlSize);
+#endif
+
+		/// <summary>Gets the localized display name, or null if unavailable.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[NullAllowed]
+		[Export ("displayName")]
+		string DisplayName { get; }
+
+		/// <summary>Gets the affine transform applied to the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("textTransform")]
+		NSAffineTransform TextTransform { get; }
+
+		/// <summary>Gets the number of glyphs in the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("numberOfGlyphs")]
+		nint GlyphCount { get; }
+
+		/// <summary>Gets the string encoding that best matches the font's coverage.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("mostCompatibleStringEncoding")]
+		NSStringEncoding MostCompatibleStringEncoding { get; }
+
+		/// <summary>Gets the glyph identifier for a glyph name.</summary>
+		/// <param name="aName">The glyph name.</param>
+		/// <returns>The glyph identifier, or zero if the glyph does not exist.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
+		[Export ("glyphWithName:")]
+#else
+		[Wrap ("GlyphWithName (aName)", IsVirtual = true)]
+#endif
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		uint GetGlyphWithName (string aName); /* NSGlyph = unsigned int */
+
+#if !XAMCORE_5_0
+		/// <summary>Gets a glyph identifier. Use <see cref="GetGlyphWithName(string)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		[Export ("glyphWithName:")]
+		uint GlyphWithName (string aName);
+#endif
+
+		/// <summary>Gets the character set supported by the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("coveredCharacterSet")]
+		NSCharacterSet CoveredCharacterSet { get; }
+
+		/// <summary>Gets the bounding rectangle enclosing all glyphs in the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("boundingRectForFont")]
+		CGRect BoundingRectForFont { get; }
+
+		/// <summary>Gets the largest glyph advancement in the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("maximumAdvancement")]
+		CGSize MaximumAdvancement { get; }
+
+		/// <summary>Gets the position of the underline relative to the baseline, in points.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("underlinePosition")]
+		nfloat UnderlinePosition { get; }
+
+		/// <summary>Gets the thickness of the underline, in points.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("underlineThickness")]
+		nfloat UnderlineThickness { get; }
+
+		/// <summary>Gets the angle of the font's italic slant, in degrees.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("italicAngle")]
+		nfloat ItalicAngle { get; }
+
+		/// <summary>Gets whether the font uses the same advancement for every glyph.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("isFixedPitch")]
+		bool IsFixedPitch { get; }
+
+		/// <summary>Gets the bounding rectangle of a legacy glyph.</summary>
+		/// <param name="aGlyph">The legacy glyph identifier.</param>
+		/// <returns>The glyph's bounding rectangle.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
+		[Export ("boundingRectForGlyph:")]
+#else
+		[Wrap ("BoundingRectForGlyph (aGlyph)", IsVirtual = true)]
+#endif
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		CGRect GetBoundingRect (uint /* NSGlyph = unsigned int */ aGlyph);
+
+#if !XAMCORE_5_0
+		/// <summary>Gets a glyph's bounding rectangle. Use <see cref="GetBoundingRect(uint)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		[Export ("boundingRectForGlyph:")]
+		CGRect BoundingRectForGlyph (uint aGlyph);
+#endif
+
+		/// <summary>Gets the advancement of a legacy glyph.</summary>
+		/// <param name="aGlyph">The legacy glyph identifier.</param>
+		/// <returns>The glyph's advancement.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+#if XAMCORE_5_0
+		[Export ("advancementForGlyph:")]
+#else
+		[Wrap ("AdvancementForGlyph (aGlyph)", IsVirtual = true)]
+#endif
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		CGSize GetAdvancement (uint /* NSGlyph = unsigned int */ aGlyph);
+
+#if !XAMCORE_5_0
+		/// <summary>Gets a glyph's advancement. Use <see cref="GetAdvancement(uint)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
+		[Export ("advancementForGlyph:")]
+		CGSize AdvancementForGlyph (uint aGlyph);
+#endif
+
+		/// <summary>Sets this font in the current graphics context.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("set")]
+		void Set ();
+
+		/// <summary>Sets this font in the specified graphics context.</summary>
+		/// <param name="graphicsContext">The graphics context in which to set the font.</param>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("setInContext:")]
+		void SetInContext (NSGraphicsContext graphicsContext);
+
+		/// <summary>Gets an independently disposable wrapper for the printer font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("printerFont")]
+		[Deprecated (PlatformName.MacOSX, 10, 13)]
+		[AlwaysReturnNewInstance]
+		NSFont PrinterFont { get; }
+
+		/// <summary>Gets an independently disposable wrapper for the screen font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("screenFont")]
+		[Deprecated (PlatformName.MacOSX, 10, 13)]
+		[AlwaysReturnNewInstance]
+		NSFont ScreenFont { get; }
+
+		/// <summary>Creates a screen font using the specified rendering mode.</summary>
+		/// <param name="renderingMode">The rendering mode to use.</param>
+		/// <returns>A new managed font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("screenFontWithRenderingMode:")]
+		[Deprecated (PlatformName.MacOSX, 10, 13)]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateScreenFont (NSFontRenderingMode renderingMode);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a screen font. Use <see cref="CreateScreenFont(NSFontRenderingMode)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Deprecated (PlatformName.MacOSX, 10, 13)]
+		[Wrap ("CreateScreenFont (renderingMode)", IsVirtual = true)]
+		NSFont ScreenFontWithRenderingMode (NSFontRenderingMode renderingMode);
+#endif
+
+		/// <summary>Gets the rendering mode used by the font.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("renderingMode")]
+		[Deprecated (PlatformName.MacOSX, 10, 13)]
+		NSFontRenderingMode RenderingMode { get; }
+
+		/// <summary>Gets whether the font uses vertical glyph variants and metrics.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("isVertical")]
+		bool IsVertical { get; }
+
+		/// <summary>Creates a vertical version of this font.</summary>
+		/// <returns>A new managed font wrapper.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("verticalFont")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateVerticalFont ();
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a vertical font. Use <see cref="CreateVerticalFont" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateVerticalFont ()", IsVirtual = true)]
+		NSFont GetVerticalFont ();
+#endif
+
+		/// <summary>Gets the dictionary key for the font family.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFamilyAttribute")]
+		NSString FamilyAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the PostScript font name.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontNameAttribute")]
+		NSString NameAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the typeface name.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFaceAttribute")]
+		NSString FaceAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the font size in points.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontSizeAttribute")]
+		NSString SizeAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the localized font name.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVisibleNameAttribute")]
+		NSString VisibleNameAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the font transformation matrix.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontMatrixAttribute")]
+		NSString MatrixAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the variation-axis values.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAttribute")]
+		NSString VariationAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the supported character set.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontCharacterSetAttribute")]
+		NSString CharacterSetAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the fallback font descriptors.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontCascadeListAttribute")]
+		NSString CascadeListAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the font traits dictionary.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontTraitsAttribute")]
+		NSString TraitsAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the fixed glyph advancement.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFixedAdvanceAttribute")]
+		NSString FixedAdvanceAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the typographic feature settings.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFeatureSettingsAttribute")]
+		NSString FeatureSettingsAttribute { get; }
+
+		/// <summary>Gets the dictionary key for the symbolic font traits.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontSymbolicTrait")]
+		NSString SymbolicTrait { get; }
+
+		/// <summary>Gets the dictionary key for the font weight.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontWeightTrait")]
+		NSString WeightTrait { get; }
+
+		/// <summary>Gets the dictionary key for the relative font width.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontWidthTrait")]
+		NSString WidthTrait { get; }
+
+		/// <summary>Gets the dictionary key for the font slant.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontSlantTrait")]
+		NSString SlantTrait { get; }
+
+		/// <summary>Gets the dictionary key for the variation-axis identifier.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAxisIdentifierKey")]
+		NSString VariationAxisIdentifierKey { get; }
+
+		/// <summary>Gets the dictionary key for the minimum variation-axis value.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAxisMinimumValueKey")]
+		NSString VariationAxisMinimumValueKey { get; }
+
+		/// <summary>Gets the dictionary key for the maximum variation-axis value.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAxisMaximumValueKey")]
+		NSString VariationAxisMaximumValueKey { get; }
+
+		/// <summary>Gets the dictionary key for the default variation-axis value.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAxisDefaultValueKey")]
+		NSString VariationAxisDefaultValueKey { get; }
+
+		/// <summary>Gets the dictionary key for the localized variation-axis name.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontVariationAxisNameKey")]
+		NSString VariationAxisNameKey { get; }
+
+		/// <summary>Gets the dictionary key for the typographic feature type identifier.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFeatureTypeIdentifierKey")]
+		NSString FeatureTypeIdentifierKey { get; }
+
+		/// <summary>Gets the dictionary key for the typographic feature selector identifier.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Field ("NSFontFeatureSelectorIdentifierKey")]
+		NSString FeatureSelectorIdentifierKey { get; }
+
+		/// <summary>Gets the bounding rectangle of a Core Graphics glyph.</summary>
+		/// <param name="glyph">The glyph identifier.</param>
+		/// <returns>The glyph's bounding rectangle.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("boundingRectForCGGlyph:")]
+		CGRect GetBoundingRect (CGGlyph glyph);
+
+		/// <summary>Gets the advancement of a Core Graphics glyph.</summary>
+		/// <param name="glyph">The glyph identifier.</param>
+		/// <returns>The glyph's advancement.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Export ("advancementForCGGlyph:")]
+		CGSize GetAdvancement (CGGlyph glyph);
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Export ("getBoundingRects:forCGGlyphs:count:")]
+		void _GetBoundingRects (IntPtr bounds, IntPtr glyphs, nuint glyphCount);
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Export ("getAdvancements:forCGGlyphs:count:")]
+		void _GetAdvancements (IntPtr advancements, IntPtr glyphs, nuint glyphCount);
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Export ("getBoundingRects:forGlyphs:count:")]
+		void _GetBoundingRectsForGlyphs (IntPtr bounds, IntPtr glyphs, nuint glyphCount);
+
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
+		[Export ("getAdvancements:forGlyphs:count:")]
+		void _GetAdvancementsForGlyphs (IntPtr advancements, IntPtr glyphs, nuint glyphCount);
+
+		/// <summary>Writes the advancements of packed legacy glyphs to an unmanaged buffer.</summary>
+		/// <param name="advancements">A buffer large enough to hold one size for each packed glyph.</param>
+		/// <param name="packedGlyphs">A buffer of glyphs in the native short glyph-packing format.</param>
+		/// <param name="length">The size of the packed glyph buffer in bytes.</param>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use 'GetAdvancements' with Core Graphics glyphs instead.")]
+		[Export ("getAdvancements:forPackedGlyphs:length:")]
+		void GetAdvancementsForPackedGlyphs (IntPtr advancements, IntPtr packedGlyphs, nuint length);
+
+		/// <summary>Creates a font for the specified text style and options.</summary>
+		/// <param name="textStyle">The text style to use.</param>
+		/// <param name="options">The options used to select the font.</param>
+		/// <returns>A newly allocated managed wrapper for the preferred font.</returns>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[Export ("preferredFontForTextStyle:options:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreatePreferredFont (string textStyle, NSDictionary options);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(string, NSDictionary)" /> instead.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (textStyle, options)")]
+		NSFont GetPreferredFont (string textStyle, NSDictionary options);
+#endif
+
+		/// <summary>Gets the notification posted when the user changes the font antialiasing threshold.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Notification, Field ("NSAntialiasThresholdChangedNotification")]
+		NSString AntialiasThresholdChangedNotification { get; }
+
+		/// <summary>Gets the notification posted when fonts are activated or deactivated.</summary>
+		[NoiOS, NoTV, NoMacCatalyst]
+		[Notification, Field ("NSFontSetChangedNotification")]
+		NSString FontSetChangedNotification { get; }
+
+		/// <summary>Creates an italicized system font of the specified size.</summary>
+		/// <param name="size">The size of the font in points.</param>
+		/// <returns>A new italic system <see cref="UIFont" /> of the specified size.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[Export ("italicSystemFontOfSize:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreateItalicSystemFont (nfloat size);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates an italic system font. Use <see cref="CreateItalicSystemFont(nfloat)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreateItalicSystemFont (size)")]
+		NSFont ItalicSystemFontOfSize (nfloat size);
+#endif
+
+		/// <summary>Gets the standard button font size, in points.</summary>
+		[NoMac]
+		[NoTV]
+		[MacCatalyst (13, 1)]
+		[Static]
+		[Export ("buttonFontSize")]
+		nfloat ButtonFontSize { get; }
+
+#if !XAMCORE_5_0
+		/// <summary>Gets the lowercase x-height. Use <see cref="XHeight" /> instead.</summary>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Obsolete ("Use the 'XHeight' property instead.")]
+		[Wrap ("XHeight", IsVirtual = true)]
+		nfloat xHeight { get; }
+#endif
+
+		/// <summary>Gets the default line height, in points.</summary>
+		[NoMac]
+		[Export ("lineHeight")]
+		nfloat LineHeight { get; }
+
+		/// <summary>Gets the names of all available font families.</summary>
+		[NoMac]
+		[Static]
+		[Export ("familyNames")]
+		string [] FamilyNames { get; }
+
+		/// <summary>Gets the names of the fonts in a font family.</summary>
+		/// <param name="familyName">The font family name.</param>
+		/// <returns>The names of the fonts in the specified family.</returns>
+		[NoMac]
+		[Static]
+		[Export ("fontNamesForFamilyName:")]
+		string [] GetFontNames (string familyName);
+
+#if !XAMCORE_5_0
+		/// <summary>Gets a family's font names. Use <see cref="GetFontNames(string)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("GetFontNames (familyName)")]
+		string [] FontNamesForFamilyName (string familyName);
+#endif
+
+		/// <summary>Gets the preferred font for the specified text style.</summary>
+		/// <param name="uiFontTextStyle">Name of one of the built-in system text styles.</param>
+		/// <returns>The preferred <see cref="UIFont" /> for the specified text style.</returns>
+		/// <remarks>
+		///   <para>Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> to select a built-in system text style.</para>
+		///   <para>Using these methods to obtain an initial font during view initialization is not sufficient to implement dynamic type. After the application user has set the "Text Size Property" in Settings, the application will receive a notification via <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" />. It is the application developer's responsibility, at that point, to invalidate the layout in all view elements that should be resized. The simplest way to do that is to have a method that re-sets the font in all components that support Dynamic Type:</para>
+		///   <example>
+		///     <code lang="csharp lang-csharp"><![CDATA[
+		/// UIApplication.Notifications.ObserveContentSizeCategoryChanged((s,e) => {
+		/// 	SetDynamicTypeFonts();
+		/// });
+		///
+		/// //Call this when initializing, and also in response to ObserveContentSizeCategoryChanged notifications
+		/// private void SetDynamicTypeFonts()
+		/// {
+		/// 	headlineLabel.Font = UIFont.CreatePreferredFont(UIFontTextStyle.Headline);
+		/// 	bodyText.Font = UIFont.CreatePreferredFont(UIFontTextStyle.Body);
+		///   //...etc...
+		/// }
+		///     ]]></code>
+		///   </example>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static, Export ("preferredFontForTextStyle:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreatePreferredFont (NSString uiFontTextStyle);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(NSString)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle)")]
+		NSFont GetPreferredFontForTextStyle (NSString uiFontTextStyle);
+#endif
+
+		/// <summary>Creates the preferred font for a built-in text style.</summary>
+		/// <param name="uiFontTextStyle">The text style.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac]
+		[Static]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (uiFontTextStyle)))")]
+		NSFont CreatePreferredFont (UIFontTextStyle uiFontTextStyle);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle)")]
+		NSFont GetPreferredFontForTextStyle (UIFontTextStyle uiFontTextStyle);
+#endif
+
+		/// <summary>Gets the preferred font for the specified text style and trait collection.</summary>
+		/// <param name="uiFontTextStyle">The style for which to get the preferred font.</param>
+		/// <param name="traitCollection">The trait collection, or <see langword="null" /> to use the current traits.</param>
+		/// <returns>The preferred <see cref="UIFont" /> for the specified text style and trait collection.</returns>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[MacCatalyst (13, 1)]
+		[Static]
+		[Export ("preferredFontForTextStyle:compatibleWithTraitCollection:")]
+		[return: AlwaysReturnNewInstance]
+		NSFont CreatePreferredFont (NSString uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(NSString, UITraitCollection)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle, traitCollection)")]
+		NSFont GetPreferredFontForTextStyle (NSString uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
+#endif
+
+		/// <summary>Creates the preferred font for a built-in text style and trait collection.</summary>
+		/// <param name="uiFontTextStyle">The text style.</param>
+		/// <param name="traitCollection">The traits, or null to use the current traits.</param>
+		/// <returns>An independently disposable font wrapper.</returns>
+		[NoMac]
+		[Static]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle.GetConstant () ?? throw new ArgumentOutOfRangeException (nameof (uiFontTextStyle)), traitCollection)")]
+		NSFont CreatePreferredFont (UIFontTextStyle uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
+
+#if !XAMCORE_5_0
+		/// <summary>Creates a preferred font. Use <see cref="CreatePreferredFont(UIFontTextStyle, UITraitCollection)" /> instead.</summary>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (uiFontTextStyle, traitCollection)")]
+		NSFont GetPreferredFontForTextStyle (UIFontTextStyle uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
+
+		/// <summary>The preferred headline font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for headline text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Headline)")]
+		NSFont PreferredHeadline { get; }
+
+		/// <summary>The preferred body font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for body text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Body)")]
+		NSFont PreferredBody { get; }
+
+		/// <summary>The preferred subheadline font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for subheadline text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Subheadline)")]
+		NSFont PreferredSubheadline { get; }
+
+		/// <summary>The preferred footnote font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for footnote text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Footnote)")]
+		NSFont PreferredFootnote { get; }
+
+		/// <summary>The preferred primary caption font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for primary caption text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Caption1)")]
+		NSFont PreferredCaption1 { get; }
+
+		/// <summary>The preferred secondary caption font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for secondary caption text.</value>
+		/// <remarks>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Caption2)")]
+		NSFont PreferredCaption2 { get; }
+
+		/// <summary>The preferred primary title font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for primary title text.</value>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Title1)")]
+		NSFont PreferredTitle1 { get; }
+
+		/// <summary>The preferred secondary title font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for secondary title text.</value>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Title2)")]
+		NSFont PreferredTitle2 { get; }
+
+		/// <summary>The preferred tertiary title font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for tertiary title text.</value>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Title3)")]
+		NSFont PreferredTitle3 { get; }
+
+		/// <summary>The preferred callout font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
+		/// <value>The preferred font for callout text.</value>
+		/// <remarks>
+		///   <para tool="threads">This can be used from a background thread.</para>
+		/// </remarks>
+		[NoMac]
+		[Static]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Wrap ("CreatePreferredFont (UIFontTextStyle.Callout)")]
+		NSFont PreferredCallout { get; }
+#endif
+	}
+
 	/// <summary>A delegate used as the callback in <see cref="NSLayoutManager.EnumerateLineFragments(NSRange,NSTextLayoutEnumerateLineFragments)" />.</summary>
 	delegate void NSTextLayoutEnumerateLineFragments (CGRect rect, CGRect usedRectangle, NSTextContainer textContainer, NSRange glyphRange, out bool stop);
 	/// <summary>A delegate used as the callback in <see cref="NSLayoutManager.EnumerateEnclosingRects(NSRange,NSRange,NSTextContainer,NSTextLayoutEnumerateEnclosingRects)" />.</summary>
@@ -136,7 +1450,9 @@ namespace UIKit {
 	/// <summary>An enumeration whose values specify actions caused by control characters.</summary>
 	[Native]
 	[Flags]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSControlCharacterAction : long {
 		/// <summary>Glyphs with this action are filtered from the layout.</summary>
 		ZeroAdvancement = (1 << 0),
@@ -152,21 +1468,32 @@ namespace UIKit {
 		ContainerBreak = (1 << 5),
 	}
 
-	[MacCatalyst (13, 0)]
+	/// <summary>Enumerates the edges of a rectangle, using leading and trailing instead of left and right.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Flags]
 	[Native]
 	public enum NSDirectionalRectEdge : ulong {
+		/// <summary>No edge.</summary>
 		None = 0x0,
+		/// <summary>The top edge.</summary>
 		Top = 1uL << 0,
+		/// <summary>The leading edge (the left edge in a left-to-right layout, the right edge in a right-to-left layout).</summary>
 		Leading = 1uL << 1,
+		/// <summary>The bottom edge.</summary>
 		Bottom = 1uL << 2,
+		/// <summary>The trailing edge (the right edge in a left-to-right layout, the left edge in a right-to-left layout).</summary>
 		Trailing = 1uL << 3,
+		/// <summary>All four edges.</summary>
 		All = Top | Leading | Bottom | Trailing,
 	}
 
 	// NSInteger -> NSLayoutManager.h
 	/// <summary>An enumeration whose values specify characteristics of a glyph.</summary>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Native]
 	public enum NSGlyphProperty : long {
 		/// <summary>Null glyph; ignored for layout and display.</summary>
@@ -183,7 +1510,9 @@ namespace UIKit {
 	/// <summary>An enumeration of attributes for use with constraint-based layouts.</summary>
 	/// <remarks>Values used to specify particular constraint attributes in constraint-based layouts. These values are primarily used by methods in the <see cref="NSLayoutConstraint" /> class. </remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSLayoutAttribute : long {
 		/// <summary>Indicates no attribute.</summary>
 		NoAttribute = 0,
@@ -210,43 +1539,33 @@ namespace UIKit {
 		/// <summary>The line on which text without descenders sits.</summary>
 		Baseline,
 		/// <summary>The element's last baseline.</summary>
-		[MacCatalyst (13, 1)]
 		LastBaseline = Baseline,
 		/// <summary>The element's first baseline.</summary>
-		[MacCatalyst (13, 1)]
 		FirstBaseline,
 
 		/// <summary>The left margin of the element.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		LeftMargin,
 		/// <summary>The right margin of the element.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		RightMargin,
 		/// <summary>The top margin of the element.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		TopMargin,
 		/// <summary>The margin from the bottom of the element.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		BottomMargin,
 		/// <summary>The leading edge of the element's margin.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		LeadingMargin,
 		/// <summary>The trailing margin of the element.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		TrailingMargin,
 		/// <summary>The X-center of the region bounded by the element's margins.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		CenterXWithinMargins,
 		/// <summary>The Y-center of the region bounded by the element's margins.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		CenterYWithinMargins,
 	}
 
@@ -254,9 +1573,11 @@ namespace UIKit {
 	/// <include file="../docs/api/UIKit/NSLayoutFormatOptions.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSLayoutFormatOptions']/*" />
 	[Native]
 	[Flags]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSLayoutFormatOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are specified.</summary>
 		None = 0,
 
 		/// <summary>Aligns all elements using their <see cref="NSLayoutAttribute.Left" /> properties.</summary>
@@ -278,10 +1599,8 @@ namespace UIKit {
 		/// <summary>Aligns all elements using their <see cref="NSLayoutAttribute.Baseline" />s.</summary>
 		AlignAllBaseline = (1 << (int) NSLayoutAttribute.Baseline),
 		/// <summary>Align all elements by using their last baselines.</summary>
-		[MacCatalyst (13, 1)]
 		AlignAllLastBaseline = (1 << (int) NSLayoutAttribute.LastBaseline),
 		/// <summary>Align all elements by using their first baselines.</summary>
-		[MacCatalyst (13, 1)]
 		AlignAllFirstBaseline = (1 << (int) NSLayoutAttribute.FirstBaseline),
 
 		/// <summary>Mask that can be applied to return only the alignment portion of the format options.</summary>
@@ -298,15 +1617,12 @@ namespace UIKit {
 
 		/// <summary>Arrange objects edge to edge.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		SpacingEdgeToEdge = 0 << 19,
 		/// <summary>Arrange objects to that their baselines align.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		SpacingBaselineToBaseline = 1 << 19,
 		/// <summary>A mask that selects only spacing bits of the format options.</summary>
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		SpacingMask = 1 << 19,
 
 		/// <summary>Mask that can be applied to return only the directional component of the format options.</summary>
@@ -324,7 +1640,9 @@ namespace UIKit {
 	///   system of constraints, the constraint solver will throw an exception.
 	/// </remarks>
 	[Native]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSLayoutRelation : long {
 		/// <summary>A less-than-or-equal relationship.</summary>
 		LessThanOrEqual = -1,
@@ -334,48 +1652,74 @@ namespace UIKit {
 		GreaterThanOrEqual = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the strategies the system can use when it breaks text into lines.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Flags]
 	[Native]
 	public enum NSLineBreakStrategy : ulong {
-		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
+		/// <summary>No line break strategy is used.</summary>
+		[iOS (14, 0), TV (14, 0)]
 		None = 0x0,
+		/// <summary>Pushes out the last line of a paragraph by a word, to avoid leaving a single word alone on that line.</summary>
 		PushOut = 1uL << 0,
-		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
+		/// <summary>Breaks Korean text at word boundaries instead of at characters.</summary>
+		[iOS (14, 0), TV (14, 0)]
 		HangulWordPriority = 1uL << 1,
-		[iOS (14, 0), TV (14, 0), MacCatalyst (14, 0)]
+		/// <summary>Uses the standard line break strategy for the system.</summary>
+		[iOS (14, 0), TV (14, 0)]
 		Standard = 0xffff,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the ways a rectangle can be aligned relative to another rectangle.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Native]
 	public enum NSRectAlignment : long {
+		/// <summary>No alignment.</summary>
 		None = 0,
+		/// <summary>Aligned to the top.</summary>
 		Top,
+		/// <summary>Aligned to the top leading corner.</summary>
 		TopLeading,
+		/// <summary>Aligned to the leading edge.</summary>
 		Leading,
+		/// <summary>Aligned to the bottom leading corner.</summary>
 		BottomLeading,
+		/// <summary>Aligned to the bottom.</summary>
 		Bottom,
+		/// <summary>Aligned to the bottom trailing corner.</summary>
 		BottomTrailing,
+		/// <summary>Aligned to the trailing edge.</summary>
 		Trailing,
+		/// <summary>Aligned to the top trailing corner.</summary>
 		TopTrailing,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the ways text can be scaled.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Native]
 	public enum NSTextScalingType : long {
+		/// <summary>Standard text scaling.</summary>
 		Standard = 0,
+		/// <summary>Text scaling that matches the way text is scaled on iOS.</summary>
 		iOS,
 	}
 
 	// NSInteger -> NSLayoutManager.h
 	/// <summary>An enumeration whose values specify the direction in which text is laid out. Used with <see cref="NSTextContainer.LayoutOrientation" />.</summary>
 	[Native]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSTextLayoutOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are rendered horizontally, and each new line is placed below the previous one.</summary>
 		Horizontal,
-		/// <summary>Lines are rendered vertically, extending from right to left.</summary>
+		/// <summary>Lines are rendered vertically, and each new line is placed to the left of the previous one.</summary>
 		Vertical,
 	}
 
@@ -383,7 +1727,9 @@ namespace UIKit {
 	/// <summary>A flagging enumeration whose values are used by Text Kit to specify whether actions pertain to attributes, characters, or both.</summary>
 	[Native]
 	[Flags]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	public enum NSTextStorageEditActions : ulong {
 		/// <summary>Attributes were modified.</summary>
 		Attributes = 1,
@@ -392,7 +1738,9 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSLayoutManager.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSLayoutManager']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[DesignatedDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	partial interface NSLayoutManager : NSSecureCoding {
@@ -768,7 +2116,6 @@ namespace UIKit {
 		CGRect GetLineFragmentRect (nuint glyphIndex, out /* nullable NSRangePointer */ NSRange effectiveGlyphRange);
 
 		/* GetLineFragmentRect (NSUInteger, NSRangePointer, bool) */
-		[MacCatalyst (13, 1)]
 		[Protected]
 		[Export ("lineFragmentRectForGlyphAtIndex:effectiveRange:withoutAdditionalLayout:")]
 		CGRect GetLineFragmentRect (nuint glyphIndex, /* nullable NSRangePointer */ IntPtr effectiveGlyphRange, bool withoutAdditionalLayout);
@@ -778,7 +2125,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("GetLineFragmentRect (glyphIndex, IntPtr.Zero)")]
 		CGRect GetLineFragmentRect (nuint glyphIndex, bool withoutAdditionalLayout);
 
@@ -788,7 +2134,6 @@ namespace UIKit {
 		/// <summary>Gets the line fragment <see cref="CoreGraphics.CGRect" /> containing the glyph at <paramref name="glyphIndex" />, with the option of not triggering layout.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Sealed]
 		[Export ("lineFragmentRectForGlyphAtIndex:effectiveRange:withoutAdditionalLayout:")]
 		CGRect GetLineFragmentRect (nuint glyphIndex, out /* nullable NSRangePointer */ NSRange effectiveGlyphRange, bool withoutAdditionalLayout);
@@ -815,7 +2160,6 @@ namespace UIKit {
 		CGRect GetLineFragmentUsedRect (nuint glyphIndex, out /* nullable NSRangePointer */ NSRange effectiveGlyphRange);
 
 		/* GetLineFragmentUsedRect (NSUInteger, NSRangePointer, bool) */
-		[MacCatalyst (13, 1)]
 		[Protected]
 		[Export ("lineFragmentUsedRectForGlyphAtIndex:effectiveRange:withoutAdditionalLayout:")]
 		CGRect GetLineFragmentUsedRect (nuint glyphIndex, /* nullable NSRangePointer */ IntPtr effectiveGlyphRange, bool withoutAdditionalLayout);
@@ -825,7 +2169,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("GetLineFragmentUsedRect (glyphIndex, IntPtr.Zero)")]
 		CGRect GetLineFragmentUsedRect (nuint glyphIndex, bool withoutAdditionalLayout);
 
@@ -835,7 +2178,6 @@ namespace UIKit {
 		/// <summary>Gets the usage <see cref="CoreGraphics.CGRect" /> containing the glyph at <paramref name="glyphIndex" />, with the option of not triggering layout.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Sealed]
 		[Export ("lineFragmentUsedRectForGlyphAtIndex:effectiveRange:withoutAdditionalLayout:")]
 		CGRect GetLineFragmentUsedRect (nuint glyphIndex, out /* nullable NSRangePointer */ NSRange effectiveGlyphRange, bool withoutAdditionalLayout);
@@ -1393,7 +2735,6 @@ namespace UIKit {
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
 		[Protected] // Class can be subclassed, and most methods can be overridden.
-		[MacCatalyst (13, 1)]
 		[Export ("getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:")]
 		nuint GetGlyphs (NSRange glyphRange, IntPtr glyphBuffer, IntPtr properties, IntPtr characterIndexBuffer, IntPtr bidiLevelBuffer);
 
@@ -1401,7 +2742,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("propertyForGlyphAtIndex:")]
 		NSGlyphProperty GetProperty (nuint glyphIndex);
 
@@ -1410,7 +2750,6 @@ namespace UIKit {
 		/// <summary>Retrieves the glyph as <paramref name="glyphIndex" />, setting <paramref name="isValidIndex" /> to <see langword="true" /> if the index is valid.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("CGGlyphAtIndex:isValidIndex:")]
 		CGGlyph GetGlyph (nuint glyphIndex, out bool isValidIndex);
 
@@ -1420,7 +2759,6 @@ namespace UIKit {
 		/// <remarks>
 		///   <para>Calling this method generates all glyphs up to and including the glyph at <paramref name="glyphIndex" />.</para>
 		/// </remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("CGGlyphAtIndex:")]
 		CGGlyph GetGlyph (nuint glyphIndex);
 
@@ -1431,7 +2769,6 @@ namespace UIKit {
 		/// <param name="invalidatedCharacterRange">To be added.</param>
 		/// <summary>Notifies the <see cref="NSLayoutManager" /> of an edit action.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("processEditingForTextStorage:edited:range:changeInLength:invalidatedRange:")]
 		void ProcessEditing (NSTextStorage textStorage, NSTextStorageEditActions editMask, NSRange newCharacterRange, /* NSInteger */ nint delta, NSRange invalidatedCharacterRange);
 
@@ -1449,7 +2786,6 @@ namespace UIKit {
 		/// <param name="glyphRange">To be added.</param>
 		/// <summary>Specifies the initial glyphs and glyph properties for the specified character range.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("setGlyphs:properties:characterIndexes:font:forGlyphRange:")]
 		void SetGlyphs (IntPtr glyphs, IntPtr properties, IntPtr characterIndexes, NSFont font, NSRange glyphRange);
 
@@ -1457,7 +2793,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("truncatedGlyphRangeInLineFragmentForGlyphAtIndex:")]
 		NSRange GetTruncatedGlyphRangeInLineFragment (nuint glyphIndex);
 
@@ -1465,7 +2800,6 @@ namespace UIKit {
 		/// <param name="glyphRange">To be added.</param>
 		/// <param name="callback">To be added.</param>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("enumerateLineFragmentsForGlyphRange:usingBlock:")]
 		void EnumerateLineFragments (NSRange glyphRange, NSTextLayoutEnumerateLineFragments callback);
 
@@ -1475,7 +2809,6 @@ namespace UIKit {
 		/// <param name="textContainer">To be added.</param>
 		/// <param name="callback">To be added.</param>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("enumerateEnclosingRectsForGlyphRange:withinSelectedGlyphRange:inTextContainer:usingBlock:")]
 		void EnumerateEnclosingRects (NSRange glyphRange, NSRange selectedRange, NSTextContainer textContainer, NSTextLayoutEnumerateEnclosingRects callback);
 
@@ -1488,7 +2821,6 @@ namespace UIKit {
 		[Export ("showCGGlyphs:positions:count:font:matrix:attributes:inContext:")]
 		void ShowGlyphs (IntPtr glyphs, IntPtr positions, nuint glyphCount, NSFont font, CGAffineTransform textMatrix, NSDictionary attributes, CGContext graphicsContext);
 
-		[MacCatalyst (13, 1)]
 		[Protected] // Can be overridden
 		[Export ("showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:")]
 		void ShowGlyphs (IntPtr glyphs, IntPtr positions, nint glyphCount, NSFont font, CGAffineTransform textMatrix, NSDictionary attributes, CGContext graphicsContext);
@@ -1546,11 +2878,9 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("limitsLayoutForSuspiciousContents")]
 		bool LimitsLayoutForSuspiciousContents { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("usesDefaultHyphenation")]
 		bool UsesDefaultHyphenation { get; set; }
 	}
@@ -1587,7 +2917,9 @@ namespace UIKit {
 	[BaseType (typeof (NSObject))]
 	[Model]
 	[Protocol]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	interface NSLayoutManagerDelegate {
 		/// <param name="sender">To be added.</param>
 		///         <summary>Indicates that the NSLayoutManager has invalidated layout information (not glyph information).</summary>
@@ -1619,7 +2951,6 @@ namespace UIKit {
 		///         <summary>When overridden, allows the app developer to customize the initial glyph generation process.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:")]
 		nuint ShouldGenerateGlyphs (NSLayoutManager layoutManager, IntPtr glyphBuffer, IntPtr properties, IntPtr characterIndexes, NSFont font, NSRange glyphRange);
 
@@ -1629,7 +2960,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:lineSpacingAfterGlyphAtIndex:withProposedLineFragmentRect:")]
 		nfloat GetLineSpacingAfterGlyph (NSLayoutManager layoutManager, nuint glyphIndex, CGRect rect);
 
@@ -1639,7 +2969,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:paragraphSpacingBeforeGlyphAtIndex:withProposedLineFragmentRect:")]
 		nfloat GetParagraphSpacingBeforeGlyph (NSLayoutManager layoutManager, nuint glyphIndex, CGRect rect);
 
@@ -1649,7 +2978,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:paragraphSpacingAfterGlyphAtIndex:withProposedLineFragmentRect:")]
 		nfloat GetParagraphSpacingAfterGlyph (NSLayoutManager layoutManager, nuint glyphIndex, CGRect rect);
 
@@ -1659,7 +2987,6 @@ namespace UIKit {
 		/// <summary>The control character action for the control character at the specified index.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:shouldUseAction:forControlCharacterAtIndex:")]
 		NSControlCharacterAction ShouldUseAction (NSLayoutManager layoutManager, NSControlCharacterAction action, nuint characterIndex);
 
@@ -1668,7 +2995,6 @@ namespace UIKit {
 		/// <summary>Whether a line should have a soft line break. Called frequently.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:shouldBreakLineByWordBeforeCharacterAtIndex:")]
 		bool ShouldBreakLineByWordBeforeCharacter (NSLayoutManager layoutManager, nuint characterIndex);
 
@@ -1677,7 +3003,6 @@ namespace UIKit {
 		/// <summary>Whether a line should break with a hyphen at the specified point. Called frequently.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:shouldBreakLineByHyphenatingBeforeCharacterAtIndex:")]
 		bool ShouldBreakLineByHyphenatingBeforeCharacter (NSLayoutManager layoutManager, nuint characterIndex);
 
@@ -1690,7 +3015,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:boundingBoxForControlGlyphAtIndex:forTextContainer:proposedLineFragment:glyphPosition:characterIndex:")]
 		CGRect GetBoundingBox (NSLayoutManager layoutManager, nuint glyphIndex, NSTextContainer textContainer, CGRect proposedRect, CGPoint glyphPosition, nuint characterIndex);
 
@@ -1699,7 +3023,6 @@ namespace UIKit {
 		///         <param name="oldSize">To be added.</param>
 		///         <summary>The geometry of <paramref name="textContainer" /> changed from <paramref name="oldSize" />, and <paramref name="layoutManager" /> will invalidate the layout.</summary>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:textContainer:didChangeGeometryFromSize:")]
 		void DidChangeGeometry (NSLayoutManager layoutManager, NSTextContainer textContainer, CGSize oldSize);
 
@@ -1712,12 +3035,13 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:")]
 		bool ShouldSetLineFragmentRect (NSLayoutManager layoutManager, ref CGRect lineFragmentRect, ref CGRect lineFragmentUsedRect, ref nfloat baselineOffset, NSTextContainer textContainer, NSRange glyphRange);
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	interface NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> : NSCopying
 		where SectionIdentifierType : NSObject
@@ -1732,15 +3056,15 @@ namespace UIKit {
 		[Export ("sectionIdentifiers")]
 		SectionIdentifierType [] SectionIdentifiers { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("reloadedSectionIdentifiers")]
 		SectionIdentifierType [] ReloadedSectionIdentifiers { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("reloadedItemIdentifiers")]
 		ItemIdentifierType [] ReloadedItemIdentifiers { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("reconfiguredItemIdentifiers")]
 		ItemIdentifierType [] ReconfiguredItemIdentifiers { get; }
 
@@ -1790,7 +3114,7 @@ namespace UIKit {
 		[Export ("reloadItemsWithIdentifiers:")]
 		void ReloadItems (ItemIdentifierType [] identifiers);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("reconfigureItemsWithIdentifiers:")]
 		void ReconfigureItems (ItemIdentifierType [] identifiers);
 
@@ -1829,7 +3153,9 @@ namespace UIKit {
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Cocoa/Reference/ApplicationKit/Classes/NSParagraphStyle_Class/index.html">Apple documentation for <c>NSParagraphStyle</c></related>
 	[ThreadSafe]
 	[BaseType (typeof (NSObject))]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	interface NSParagraphStyle : NSSecureCoding, NSMutableCopying {
 		/// <summary>The distance, in points, between the bottom of one line fragment and the top of the next.</summary>
 		///         <value>To be added.</value>
@@ -1936,7 +3262,7 @@ namespace UIKit {
 		[Export ("hyphenationFactor")]
 		float HyphenationFactor { get; [NotImplemented] set; } // Returns a float, not nfloat.
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("usesDefaultHyphenation")]
 		bool UsesDefaultHyphenation { get; }
 
@@ -1980,15 +3306,12 @@ namespace UIKit {
 		[NullAllowed]
 		NSTextTab [] TabStops { get; [NotImplemented] set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("allowsDefaultTighteningForTruncation")]
 		bool AllowsDefaultTighteningForTruncation { get; [NotImplemented] set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("textBlocks")]
 		NSTextBlock [] TextBlocks { get; [NotImplemented] set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("textLists")]
 		NSTextList [] TextLists { get; [NotImplemented] set; }
 
@@ -2002,7 +3325,6 @@ namespace UIKit {
 		[Export ("headerLevel")]
 		nint HeaderLevel { get; [NotImplemented] set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("lineBreakStrategy")]
 		NSLineBreakStrategy LineBreakStrategy { get; [NotImplemented] set; }
 	}
@@ -2016,7 +3338,9 @@ namespace UIKit {
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Cocoa/Reference/ApplicationKit/Classes/NSMutableParagraphStyle_Class/index.html">Apple documentation for <c>NSMutableParagraphStyle</c></related>
 	[ThreadSafe]
 	[BaseType (typeof (NSParagraphStyle))]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	interface NSMutableParagraphStyle {
 		/// <summary>The distance, in points, between the bottom of one line fragment and the top of the next.</summary>
 		///         <value>To be added.</value>
@@ -2136,7 +3460,7 @@ namespace UIKit {
 		[Override]
 		float HyphenationFactor { get; set; } // Returns a float, not nfloat.
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("usesDefaultHyphenation")]
 		bool UsesDefaultHyphenation { get; set; }
 
@@ -2161,7 +3485,6 @@ namespace UIKit {
 		[NullAllowed]
 		NSTextTab [] TabStops { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Override]
 		[Export ("allowsDefaultTighteningForTruncation")]
 		bool AllowsDefaultTighteningForTruncation { get; set; }
@@ -2172,7 +3495,6 @@ namespace UIKit {
 		///   <para>(More documentation for this node is coming)</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("addTabStop:")]
 		void AddTabStop (NSTextTab textTab);
 
@@ -2182,7 +3504,6 @@ namespace UIKit {
 		///           <para>(More documentation for this node is coming)</para>
 		///           <para tool="threads">This can be used from a background thread.</para>
 		///         </remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("removeTabStop:")]
 		void RemoveTabStop (NSTextTab textTab);
 
@@ -2192,16 +3513,13 @@ namespace UIKit {
 		///           <para>(More documentation for this node is coming)</para>
 		///           <para tool="threads">This can be used from a background thread.</para>
 		///         </remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("setParagraphStyle:")]
 		void SetParagraphStyle (NSParagraphStyle paragraphStyle);
 
-		[MacCatalyst (13, 1)]
 		[Override]
 		[Export ("textBlocks")]
 		NSTextBlock [] TextBlocks { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Override]
 		[Export ("textLists")]
 		NSTextList [] TextLists { get; set; }
@@ -2218,16 +3536,19 @@ namespace UIKit {
 		[Override]
 		nint HeaderLevel { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Override]
 		[Export ("lineBreakStrategy", ArgumentSemantic.Assign)]
 		NSLineBreakStrategy LineBreakStrategy { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	delegate NSCollectionLayoutGroupCustomItem [] NSCollectionLayoutGroupCustomItemProvider (INSCollectionLayoutEnvironment layoutEnvironment);
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSCollectionLayoutItem))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutGroup : NSCopying {
@@ -2264,21 +3585,25 @@ namespace UIKit {
 		[Export ("visualDescription")]
 		string VisualDescription { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Static]
 		[Export ("horizontalGroupWithLayoutSize:repeatingSubitem:count:")]
 		NSCollectionLayoutGroup GetHorizontalGroup (NSCollectionLayoutSize layoutSize, NSCollectionLayoutItem repeatingSubitem, nint count);
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Static]
 		[Export ("verticalGroupWithLayoutSize:repeatingSubitem:count:")]
 		NSCollectionLayoutGroup GetVerticalGroup (NSCollectionLayoutSize layoutSize, NSCollectionLayoutItem repeatingSubitem, nint count);
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	delegate void NSCollectionLayoutSectionVisibleItemsInvalidationHandler (INSCollectionLayoutVisibleItem [] visibleItems, CGPoint contentOffset, INSCollectionLayoutEnvironment layoutEnvironment);
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutSection : NSCopying {
@@ -2294,7 +3619,6 @@ namespace UIKit {
 		nfloat InterGroupSpacing { get; set; }
 
 		[NoMac]
-		[MacCatalyst (14, 0)]
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("contentInsetsReference", ArgumentSemantic.Assign)]
 		UIContentInsetsReference ContentInsetsReference { get; set; }
@@ -2319,7 +3643,6 @@ namespace UIKit {
 
 		// NSCollectionLayoutSection (UICollectionLayoutListSection) category
 		[NoMac]
-		[MacCatalyst (14, 0)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Export ("sectionWithListConfiguration:layoutEnvironment:")]
@@ -2332,16 +3655,17 @@ namespace UIKit {
 		NSCollectionLayoutSection GetOrthogonalLayoutSectionForMediaItems ();
 
 		[TV (16, 0), iOS (16, 0), NoMac]
-		[MacCatalyst (16, 0)]
 		[Export ("supplementaryContentInsetsReference", ArgumentSemantic.Assign)]
 		UIContentInsetsReference SupplementaryContentInsetsReference { get; set; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0), NoMac]
+		[TV (17, 0), iOS (17, 0), NoMac]
 		[Export ("orthogonalScrollingProperties")]
 		UICollectionLayoutSectionOrthogonalScrollingProperties OrthogonalScrollingProperties { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutGroupCustomItem : NSCopying {
@@ -2362,7 +3686,9 @@ namespace UIKit {
 
 	interface INSCollectionLayoutContainer { }
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol]
 	interface NSCollectionLayoutContainer {
 		[Abstract]
@@ -2384,7 +3710,9 @@ namespace UIKit {
 
 	interface INSCollectionLayoutEnvironment { }
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol]
 	interface NSCollectionLayoutEnvironment {
 
@@ -2393,7 +3721,6 @@ namespace UIKit {
 		INSCollectionLayoutContainer Container { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("traitCollection")]
 		UITraitCollection TraitCollection { get; }
@@ -2401,7 +3728,9 @@ namespace UIKit {
 
 	interface INSCollectionLayoutVisibleItem { }
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol]
 	interface NSCollectionLayoutVisibleItem
 #if !MONOMAC
@@ -2441,7 +3770,6 @@ namespace UIKit {
 #pragma warning restore
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("transform3D", ArgumentSemantic.Assign)]
 		CATransform3D Transform3D { get; set; }
@@ -2470,7 +3798,9 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSLayoutAnchor`1.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSLayoutAnchor`1']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // Handle is nil
 	interface NSLayoutAnchor<AnchorType> : NSCopying, NSCoding {
@@ -2558,7 +3888,9 @@ namespace UIKit {
 
 	/// <summary>An <see cref="NSLayoutAnchor{AnchorType}" /> whose methods create horizontal <see cref="NSLayoutConstraint" /> objects.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/AppKit/Reference/NSLayoutXAxisAnchor/index.html">Apple documentation for <c>NSLayoutXAxisAnchor</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSLayoutAnchor<NSLayoutXAxisAnchor>))]
 	[DisableDefaultCtor] // Handle is nil
 	interface NSLayoutXAxisAnchor {
@@ -2566,7 +3898,6 @@ namespace UIKit {
 		///         <summary>Returns a layout dimension for the distance between the current anchor and <paramref name="otherAnchor" />.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("anchorWithOffsetToAnchor:")]
 		NSLayoutDimension CreateAnchorWithOffset (NSLayoutXAxisAnchor otherAnchor);
 
@@ -2575,7 +3906,6 @@ namespace UIKit {
 		/// <summary>Returns a constraint for the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintEqualToSystemSpacingAfterAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintEqualToSystemSpacingAfterAnchor (NSLayoutXAxisAnchor anchor, nfloat multiplier);
 
@@ -2584,7 +3914,6 @@ namespace UIKit {
 		/// <summary>Returns a constraint for at least the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintGreaterThanOrEqualToSystemSpacingAfterAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintGreaterThanOrEqualToSystemSpacingAfterAnchor (NSLayoutXAxisAnchor anchor, nfloat multiplier);
 
@@ -2593,14 +3922,15 @@ namespace UIKit {
 		/// <summary>Returns a constraint for at most the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintLessThanOrEqualToSystemSpacingAfterAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintLessThanOrEqualToSystemSpacingAfterAnchor (NSLayoutXAxisAnchor anchor, nfloat multiplier);
 	}
 
 	/// <summary>An <see cref="NSLayoutAnchor{AnchorType}" /> whose methods create vertical <see cref="NSLayoutConstraint" /> objects.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/AppKit/Reference/NSLayoutYAxisAnchor/index.html">Apple documentation for <c>NSLayoutYAxisAnchor</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSLayoutAnchor<NSLayoutYAxisAnchor>))]
 	[DisableDefaultCtor] // Handle is nil
 	interface NSLayoutYAxisAnchor {
@@ -2608,7 +3938,6 @@ namespace UIKit {
 		///         <summary>Returns a layout dimension for the distance between the current anchor and <paramref name="otherAnchor" />.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("anchorWithOffsetToAnchor:")]
 		NSLayoutDimension CreateAnchorWithOffset (NSLayoutYAxisAnchor otherAnchor);
 
@@ -2617,7 +3946,6 @@ namespace UIKit {
 		/// <summary>Returns a constraint for the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintEqualToSystemSpacingBelowAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintEqualToSystemSpacingBelowAnchor (NSLayoutYAxisAnchor anchor, nfloat multiplier);
 
@@ -2626,7 +3954,6 @@ namespace UIKit {
 		/// <summary>Returns a constraint for at least the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintGreaterThanOrEqualToSystemSpacingBelowAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintGreaterThanOrEqualToSystemSpacingBelowAnchor (NSLayoutYAxisAnchor anchor, nfloat multiplier);
 
@@ -2635,14 +3962,15 @@ namespace UIKit {
 		/// <summary>Returns a constraint for at most the distance from the current anchor to the specified <paramref name="anchor" />, scaled by the specified <paramref name="multiplier" /> over system spacing.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("constraintLessThanOrEqualToSystemSpacingBelowAnchor:multiplier:")]
 		NSLayoutConstraint ConstraintLessThanOrEqualToSystemSpacingBelowAnchor (NSLayoutYAxisAnchor anchor, nfloat multiplier);
 	}
 
 	/// <summary>An <see cref="NSLayoutAnchor{AnchorType}" /> whose methods create dimensional <see cref="NSLayoutConstraint" /> objects.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/AppKit/Reference/NSLayoutDimension_ClassReference/index.html">Apple documentation for <c>NSLayoutDimension</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSLayoutAnchor<NSLayoutDimension>))]
 	[DisableDefaultCtor] // Handle is nil
 	interface NSLayoutDimension {
@@ -2738,7 +4066,9 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSLayoutConstraint.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSLayoutConstraint']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	interface NSLayoutConstraint
 #if MONOMAC
@@ -2838,28 +4168,23 @@ namespace UIKit {
 		/// <summary>Controls whether the constraint is active.  Active constraints are used as part of the auto-layout process, those that are not are ignored.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("active")]
 		bool Active { [Bind ("isActive")] get; set; }
 
 		/// <include file="../docs/api/UIKit/NSLayoutConstraint.xml" path="/Documentation/Docs[@DocId='M:UIKit.NSLayoutConstraint.ActivateConstraints(UIKit.NSLayoutConstraint[])']/*" />
-		[MacCatalyst (13, 1)]
 		[Static, Export ("activateConstraints:")]
 		void ActivateConstraints (NSLayoutConstraint [] constraints);
 
 		/// <summary>Deactivates all of the constraints passed.</summary>
 		/// <param name="constraints">Constraints to deactivate.</param>
 		/// <remarks>This method has the same effect as setting the <see cref="NSLayoutConstraint.Active" /> property to <see langword="false" />.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static, Export ("deactivateConstraints:")]
 		void DeactivateConstraints (NSLayoutConstraint [] constraints);
 
-		[MacCatalyst (13, 1)]
 		[Export ("firstAnchor", ArgumentSemantic.Copy)]
 		[Internal]
 		IntPtr _FirstAnchor<AnchorType> ();
 
-		[MacCatalyst (13, 1)]
 		[Export ("secondAnchor", ArgumentSemantic.Copy)]
 		[Internal]
 		IntPtr _SecondAnchor<AnchorType> ();
@@ -2871,7 +4196,9 @@ namespace UIKit {
 	/// <summary>Defines the relationship between <see cref="NSTextAttachment" />s and a <see cref="NSLayoutManager" />.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/UIKit/Reference/NSTextAttachmentContainer_Protocol/index.html">Apple documentation for <c>NSTextAttachmentContainer</c></related>
 	[Introduced (PlatformName.iOS)]
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Model]
 	[Protocol]
 	[BaseType (typeof (NSObject))]
@@ -2882,7 +4209,6 @@ namespace UIKit {
 		/// <summary>Returns an image rendered in <paramref name="bounds" />.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("imageForBounds:textContainer:characterIndex:")]
 		[return: NullAllowed]
@@ -2895,7 +4221,6 @@ namespace UIKit {
 		/// <summary>Returns the bounds of the text attachment.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("attachmentBoundsForTextContainer:proposedLineFragment:glyphPosition:characterIndex:")]
 		CGRect GetAttachmentBounds ([NullAllowed] NSTextContainer textContainer, CGRect proposedLineFragment, CGPoint glyphPosition, nuint characterIndex);
@@ -2905,7 +4230,9 @@ namespace UIKit {
 	///     
 	///     
 	/// <related type="externalDocumentation" href="https://developer.apple.com/documentation/uikit/nstextattachment">Apple documentation for <c>NSTextAttachment</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	partial interface NSTextAttachment : NSTextAttachmentContainer, NSSecureCoding, NSTextAttachmentLayout
 #if !MONOMAC
@@ -2928,7 +4255,6 @@ namespace UIKit {
 		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
 		/// </param>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[DesignatedInitializer]
 		[Export ("initWithData:ofType:")]
 		[PostGet ("Contents")]
@@ -2940,22 +4266,18 @@ namespace UIKit {
 		///           <para tool="nullallowed">This value can be <see langword="null" />.</para>
 		///         </value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[NullAllowed]
 		[Export ("contents", ArgumentSemantic.Retain)]
 		NSData Contents { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed]
 		[Export ("fileType", ArgumentSemantic.Retain)]
 		string FileType { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed]
 		[Export ("image", ArgumentSemantic.Retain)]
 		Image Image { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("bounds")]
 		CGRect Bounds { get; set; }
 
@@ -2976,52 +4298,50 @@ namespace UIKit {
 		NSTextAttachmentCell AttachmentCell { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("textAttachmentWithImage:")]
 		NSTextAttachment Create (Image image);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("lineLayoutPadding")]
 		nfloat LineLayoutPadding { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("textAttachmentViewProviderClassForFileType:")]
 		[return: NullAllowed]
 		Class GetTextAttachmentViewProviderClass (string fileType);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("registerTextAttachmentViewProviderClass:forFileType:")]
 		void RegisterViewProviderClass (Class textAttachmentViewProviderClass, string fileType);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("allowsTextAttachmentView")]
 		bool AllowsTextAttachmentView { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("usesTextAttachmentView")]
 		bool UsesTextAttachmentView { get; }
 	}
 
 	[TV (15, 0), iOS (15, 0)]
-	[MacCatalyst (15, 0)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol]
 	interface NSTextAttachmentLayout {
 
-		[MacCatalyst (15, 0)]
 		[Abstract]
 		[Export ("imageForBounds:attributes:location:textContainer:")]
 		[return: NullAllowed]
 		Image GetImageForBounds (CGRect bounds, NSDictionary<NSString, NSObject> attributes, INSTextLocation location, [NullAllowed] NSTextContainer textContainer);
 
-		[MacCatalyst (15, 0)]
 		[Abstract]
 		[Export ("attachmentBoundsForAttributes:location:textContainer:proposedLineFragment:position:")]
 		CGRect GetAttachmentBounds (NSDictionary<NSString, NSObject> attributes, INSTextLocation location, [NullAllowed] NSTextContainer textContainer, CGRect proposedLineFragment, CGPoint position);
 
-		[MacCatalyst (15, 0)]
 		[Abstract]
 		[Export ("viewProviderForParentView:location:textContainer:")]
 		[return: NullAllowed]
@@ -3029,7 +4349,9 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSTextStorage.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSTextStorage']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSMutableAttributedString), Delegates = new string [] { "Delegate" }, Events = new Type [] { typeof (NSTextStorageDelegate) })]
 	partial interface NSTextStorage : NSSecureCoding {
 		[Export ("initWithString:")]
@@ -3132,7 +4454,7 @@ namespace UIKit {
 		[Internal]
 		NSString DidProcessEditingNotification { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed]
 		[Export ("textStorageObserver", ArgumentSemantic.Weak)]
 		INSTextStorageObserving TextStorageObserver { get; set; }
@@ -3142,7 +4464,9 @@ namespace UIKit {
 
 	/// <summary>A delegate object that provides events relating to processing editing for <see cref="NSTextStorage" />.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/documentation/uikit/nstextstoragedelegate">Apple documentation for <c>NSTextStorageDelegate</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Model]
 	[BaseType (typeof (NSObject))]
 	[Protocol]
@@ -3181,7 +4505,6 @@ namespace UIKit {
 		/// <param name="delta">To be added.</param>
 		/// <summary>Indicates that processing of the editing on the specified editedRange is about to start.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("textStorage:willProcessEditing:range:changeInLength:")]
 		[EventArgs ("NSTextStorage", XmlDocs = """
 			<summary>Event raised by the object.</summary>
@@ -3195,7 +4518,6 @@ namespace UIKit {
 		/// <param name="delta">To be added.</param>
 		/// <summary>Indicates that editing has completed for the specified editedRange.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("textStorage:didProcessEditing:range:changeInLength:")]
 		[EventArgs ("NSTextStorage", XmlDocs = """
 			<summary>Event raised by the object.</summary>
@@ -3204,7 +4526,9 @@ namespace UIKit {
 		void DidProcessEditing (NSTextStorage textStorage, NSTextStorageEditActions editedMask, NSRange editedRange, nint delta);
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutAnchor : NSCopying, INSCopying {
@@ -3233,7 +4557,9 @@ namespace UIKit {
 		bool IsFractionalOffset { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutDimension : NSCopying {
@@ -3268,18 +4594,20 @@ namespace UIKit {
 		[Export ("dimension")]
 		nfloat Dimension { get; }
 
-		[TV (17, 0), iOS (17, 0), NoMac, MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0), NoMac]
 		[Static]
 		[Export ("uniformAcrossSiblingsWithEstimate:")]
 		NSCollectionLayoutDimension CreateUniformAcrossSiblings (nfloat estimatedDimension);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0), NoMac]
+		[TV (17, 0), iOS (17, 0), NoMac]
 		[Export ("isUniformAcrossSiblings")]
 		bool IsUniformAcrossSiblings { get; }
 	}
 
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutSize : NSCopying {
@@ -3294,7 +4622,9 @@ namespace UIKit {
 		NSCollectionLayoutDimension HeightDimension { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutSpacing : NSCopying {
@@ -3316,7 +4646,9 @@ namespace UIKit {
 		bool IsFixedSpacing { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutEdgeSpacing : NSCopying {
@@ -3337,7 +4669,9 @@ namespace UIKit {
 		NSCollectionLayoutSpacing Bottom { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSCollectionLayoutItem))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutSupplementaryItem : NSCopying {
@@ -3362,7 +4696,9 @@ namespace UIKit {
 		NSCollectionLayoutAnchor ItemAnchor { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutItem : NSCopying {
@@ -3387,7 +4723,9 @@ namespace UIKit {
 		NSCollectionLayoutSupplementaryItem [] SupplementaryItems { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSCollectionLayoutSupplementaryItem))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutBoundarySupplementaryItem : NSCopying {
@@ -3412,7 +4750,9 @@ namespace UIKit {
 		CGPoint Offset { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSCollectionLayoutItem))]
 	[DisableDefaultCtor]
 	interface NSCollectionLayoutDecorationItem : NSCopying {
@@ -3428,7 +4768,9 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSDataAsset.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSDataAsset']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // - (instancetype)init NS_UNAVAILABLE;
 	interface NSDataAsset : NSCopying {
@@ -3474,7 +4816,9 @@ namespace UIKit {
 	///   <para>The <see cref="NSShadow" /> class encapsulates the visual attributes of a drop shadow.</para>
 	/// </remarks>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Cocoa/Reference/ApplicationKit/Classes/NSShadow_Class/index.html">Apple documentation for <c>NSShadow</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DesignatedDefaultCtor]
 	interface NSShadow : NSSecureCoding, NSCopying {
@@ -3504,7 +4848,9 @@ namespace UIKit {
 	/// <summary>Represents a tab location in Text Kit.</summary>
 	///     
 	/// <related type="externalDocumentation" href="https://developer.apple.com/documentation/uikit/nstexttab">Apple documentation for <c>NSTextTab</c></related>
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	interface NSTextTab : NSSecureCoding, NSCopying {
 		/// <param name="alignment">To be added.</param>
@@ -3548,7 +4894,6 @@ namespace UIKit {
 		///         <summary>The column terminators for the specified locale. Passing null returns the system locale.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("columnTerminatorsForLocale:")]
 		NSCharacterSet GetColumnTerminators ([NullAllowed] NSLocale locale);
@@ -3561,7 +4906,9 @@ namespace UIKit {
 		NSString ColumnTerminatorsAttributeName { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol]
 	// no [Model] since it's not exposed in any API
 	// only NSTextContainer conforms to it but it's only queried by iOS itself
@@ -3577,10 +4924,11 @@ namespace UIKit {
 	}
 
 	/// <include file="../docs/api/UIKit/NSTextContainer.xml" path="/Documentation/Docs[@DocId='T:UIKit.NSTextContainer']/*" />
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	partial interface NSTextContainer : NSTextLayoutOrientationProvider, NSSecureCoding {
-		[MacCatalyst (13, 1)]
 		[DesignatedInitializer]
 		[Export ("initWithSize:")]
 		NativeHandle Constructor (CGSize size);
@@ -3604,7 +4952,6 @@ namespace UIKit {
 		[Export ("layoutManager", ArgumentSemantic.Assign)]
 		NSLayoutManager LayoutManager { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("size")]
 		CGSize Size { get; set; }
 
@@ -3616,11 +4963,9 @@ namespace UIKit {
 		/// <remarks>
 		///   <para>Exclusion paths are defined in the <see cref="NSTextContainer" />'s coordinate system (see <see cref="View.ConvertRectFromView(CoreGraphics.CGRect,View)" />).</para>
 		/// </remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("exclusionPaths", ArgumentSemantic.Copy)]
 		BezierPath [] ExclusionPaths { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("lineBreakMode")]
 		LineBreakMode LineBreakMode { get; set; }
 
@@ -3633,7 +4978,6 @@ namespace UIKit {
 		/// <summary>The maximum number of lines that can be stored in the receiver.</summary>
 		///         <value>The default value of 0 indicates no limit.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("maximumNumberOfLines")]
 		nuint MaximumNumberOfLines { get; set; }
 
@@ -3644,7 +4988,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("lineFragmentRectForProposedRect:atIndex:writingDirection:remainingRect:")]
 		CGRect GetLineFragmentRect (CGRect proposedRect, nuint characterIndex, NSWritingDirection baseWritingDirection, out CGRect remainingRect);
 
@@ -3659,14 +5002,12 @@ namespace UIKit {
 		/// <summary>Replaces the current <see cref="NSLayoutManager" />.</summary>
 		/// <param name="newLayoutManager">The new <see cref="NSLayoutManager" />.</param>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("replaceLayoutManager:")]
 		void ReplaceLayoutManager (NSLayoutManager newLayoutManager);
 
 		/// <summary>Gets a Boolean value that tells whether the receiver's text container is a simply connected rectangular region that has the exact orientation of the text view.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("simpleRectangularTextContainer")]
 		bool IsSimpleRectangularTextContainer { [Bind ("isSimpleRectangularTextContainer")] get; }
 
@@ -3690,12 +5031,15 @@ namespace UIKit {
 		[Export ("containerSize")]
 		CGSize ContainerSize { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("textLayoutManager", ArgumentSemantic.Weak)]
 		NSTextLayoutManager TextLayoutManager { get; }
 	}
 
 	/// <summary>String drawing extension methods for <see cref="Foundation.NSString" />.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[ThreadSafe]
 	[Category, BaseType (typeof (NSString))]
 	interface NSExtendedStringDrawing {
@@ -3708,7 +5052,6 @@ namespace UIKit {
 		///         </param>
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("drawWithRect:options:attributes:context:")]
 		void WeakDrawString (CGRect rect, NSStringDrawingOptions options, [NullAllowed] NSDictionary attributes, [NullAllowed] NSStringDrawingContext context);
 
@@ -3718,7 +5061,6 @@ namespace UIKit {
 		/// <param name="context">To be added.</param>
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("WeakDrawString (This, rect, options, attributes.GetDictionary (), context)")]
 		void DrawString (CGRect rect, NSStringDrawingOptions options, StringAttributes attributes, [NullAllowed] NSStringDrawingContext context);
 
@@ -3732,7 +5074,6 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("boundingRectWithSize:options:attributes:context:")]
 		CGRect WeakGetBoundingRect (CGSize size, NSStringDrawingOptions options, [NullAllowed] NSDictionary attributes, [NullAllowed] NSStringDrawingContext context);
 
@@ -3743,12 +5084,15 @@ namespace UIKit {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Wrap ("WeakGetBoundingRect (This, size, options, attributes.GetDictionary (), context)")]
 		CGRect GetBoundingRect (CGSize size, NSStringDrawingOptions options, StringAttributes attributes, [NullAllowed] NSStringDrawingContext context);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTextLayoutManagerDelegate {
@@ -3772,46 +5116,87 @@ namespace UIKit {
 		NSTextAttachmentViewProvider GetCachedTextAttachmentViewProvider (NSTextLayoutManager textLayoutManager, NSTextAttachment attachment);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the types of text segments in a text layout manager.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextLayoutManagerSegmentType : long {
+		/// <summary>A standard text segment.</summary>
 		Standard = 0,
+		/// <summary>A segment used to draw a selection.</summary>
 		Selection = 1,
+		/// <summary>A segment used to draw a highlight.</summary>
 		Highlight = 2,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the options for enumerating the text segments of a text layout manager.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Flags]
 	[Native]
 	public enum NSTextLayoutManagerSegmentOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>The text range of each segment isn't required.</summary>
 		RangeNotRequired = (1uL << 0),
+		/// <summary>Excludes the segments of fragments in the middle of the range.</summary>
 		MiddleFragmentsExcluded = (1uL << 1),
+		/// <summary>Extends the first segment to the edge of its layout fragment.</summary>
 		HeadSegmentExtended = (1uL << 2),
+		/// <summary>Extends the last segment to the edge of its layout fragment.</summary>
 		TailSegmentExtended = (1uL << 3),
+		/// <summary>Uses upstream affinity when finding the segments.</summary>
 		UpstreamAffinity = (1uL << 4),
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the options for enumerating the layout fragments of a text layout manager.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Flags]
 	[Native]
 	public enum NSTextLayoutFragmentEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerates the layout fragments in reverse order.</summary>
 		Reverse = (1uL << 0),
+		/// <summary>Enumerates using estimated sizes for fragments that aren't laid out yet.</summary>
 		EstimatesSize = (1uL << 1),
+		/// <summary>Makes sure each fragment is laid out before it's returned.</summary>
 		EnsuresLayout = (1uL << 2),
+		/// <summary>Makes sure the extra line fragment at the end of the document is included.</summary>
 		EnsuresExtraLineFragment = (1uL << 3),
 	}
 
 	interface INSTextLayoutManagerDelegate { }
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	delegate bool NSTextLayoutManagerEnumerateRenderingAttributesDelegate (NSTextLayoutManager textLayoutManager, NSDictionary<NSString, NSObject> attributes, NSTextRange textRange);
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	delegate bool NSTextLayoutManagerEnumerateTextSegmentsDelegate ([NullAllowed] NSTextRange textSegmentRange, CGRect textSegmentFrame, nfloat baselinePosition, NSTextContainer textContainer);
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[DesignatedDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NSTextLayoutManager : NSSecureCoding, NSTextSelectionDataSource {
@@ -3915,15 +5300,26 @@ namespace UIKit {
 		bool ResolvesNaturalAlignmentWithBaseWritingDirection { get; set; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the options for enumerating the text elements of a text content manager.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Flags]
 	[Native]
 	public enum NSTextContentManagerEnumerationOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0x0,
+		/// <summary>Enumerates the text elements in reverse order.</summary>
 		Reverse = (1uL << 0),
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTextContentManagerDelegate {
@@ -3935,7 +5331,11 @@ namespace UIKit {
 		bool ShouldEnumerateTextElement (NSTextContentManager textContentManager, NSTextElement textElement, NSTextContentManagerEnumerationOptions options);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol]
 	interface NSTextElementProvider {
 		[Abstract]
@@ -3969,7 +5369,11 @@ namespace UIKit {
 
 	interface INSTextContentManagerDelegate { }
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextContentManager : NSTextElementProvider, NSSecureCoding {
@@ -4026,7 +5430,11 @@ namespace UIKit {
 
 	interface INSTextLocation { }
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol]
 	interface NSTextLocation {
 		[Abstract]
@@ -4042,7 +5450,11 @@ namespace UIKit {
 		nuint GetNativeHash ();
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	interface NSTextElement {
 		[Export ("initWithTextContentManager:")]
@@ -4055,20 +5467,24 @@ namespace UIKit {
 		[NullAllowed, Export ("elementRange", ArgumentSemantic.Strong)]
 		NSTextRange ElementRange { get; set; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("childElements", ArgumentSemantic.Copy)]
 		NSTextElement [] ChildElements { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[NullAllowed, Export ("parentElement", ArgumentSemantic.Weak)]
 		NSTextElement ParentElement { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("isRepresentedElement")]
 		bool IsRepresentedElement { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSTextElement))]
 	interface NSTextParagraph {
 		[Export ("initWithAttributedString:")]
@@ -4089,7 +5505,11 @@ namespace UIKit {
 		NSTextRange ParagraphSeparatorRange { get; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextLineFragment : NSSecureCoding {
@@ -4125,16 +5545,29 @@ namespace UIKit {
 		nfloat GetFractionOfDistanceThroughGlyph (CGPoint point);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the layout states of a text layout fragment.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextLayoutFragmentState : ulong {
+		/// <summary>The fragment has no layout information.</summary>
 		None = 0,
+		/// <summary>The usage bounds of the fragment are estimated.</summary>
 		EstimatedUsageBounds = 1,
+		/// <summary>The usage bounds of the fragment have been calculated.</summary>
 		CalculatedUsageBounds = 2,
+		/// <summary>The layout of the fragment is complete.</summary>
 		LayoutAvailable = 3,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextAttachmentViewProvider {
@@ -4164,7 +5597,11 @@ namespace UIKit {
 		CGRect GetAttachmentBounds (NSDictionary<NSString, NSObject> attributes, INSTextLocation location, [NullAllowed] NSTextContainer textContainer, CGRect proposedLineFragment, CGPoint position);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextLayoutFragment : NSSecureCoding, NSTextViewportRenderingSurfaceKey {
@@ -4220,18 +5657,22 @@ namespace UIKit {
 		[Export ("frameForTextAttachmentAtLocation:")]
 		CGRect GetFrameForTextAttachment (INSTextLocation location);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("textLineFragmentForVerticalOffset:requiresExactMatch:")]
 		[return: NullAllowed]
 		NSTextLineFragment GetTextLineFragment (nfloat verticalOffset, bool requiresExactMatch);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("textLineFragmentForTextLocation:isUpstreamAffinity:")]
 		[return: NullAllowed]
 		NSTextLineFragment GetTextLineFragment (INSTextLocation textLocation, bool isUpstreamAffinity);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextRange {
@@ -4273,14 +5714,22 @@ namespace UIKit {
 
 	interface INSTextViewportRenderingSurface { }
 
+#if MONOMAC
+	[TV (27, 0), iOS (27, 0), NoMacCatalyst, Mac (27, 0)]
+#else
 	[TV (27, 0), iOS (27, 0), MacCatalyst (27, 0), Mac (27, 0)]
+#endif
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface NSTextViewportRenderingSurface {
 	}
 
 	interface INSTextViewportRenderingSurfaceKey { }
 
+#if MONOMAC
+	[TV (18, 0), iOS (18, 0), NoMacCatalyst, Mac (15, 0)]
+#else
 	[TV (18, 0), iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
+#endif
 	[Protocol (BackwardsCompatibleCodeGeneration = false)]
 	interface NSTextViewportRenderingSurfaceKey {
 	}
@@ -4288,7 +5737,9 @@ namespace UIKit {
 	interface INSTextViewportLayoutControllerDelegate { }
 
 	[TV (15, 0), iOS (15, 0)]
-	[MacCatalyst (15, 0)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTextViewportLayoutControllerDelegate {
@@ -4319,7 +5770,11 @@ namespace UIKit {
 		void ReceivedSetNeedsLayout (NSTextViewportLayoutController textViewportLayoutController);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextViewportLayoutController {
@@ -4353,25 +5808,46 @@ namespace UIKit {
 		void AdjustViewport (nfloat verticalOffset);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the granularities of a text selection.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionGranularity : long {
+		/// <summary>Selects by character.</summary>
 		Character,
+		/// <summary>Selects by word.</summary>
 		Word,
+		/// <summary>Selects by paragraph.</summary>
 		Paragraph,
+		/// <summary>Selects by line.</summary>
 		Line,
+		/// <summary>Selects by sentence.</summary>
 		Sentence,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the affinities of a text selection at a line boundary.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionAffinity : long {
+		/// <summary>The selection is associated with the text before the boundary.</summary>
 		Upstream = 0,
+		/// <summary>The selection is associated with the text after the boundary.</summary>
 		Downstream = 1,
 	}
 
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextSelection : NSSecureCoding {
@@ -4413,30 +5889,60 @@ namespace UIKit {
 		NSTextSelection GetTextSelection (NSTextRange [] textRanges);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	delegate void NSTextSelectionDataSourceEnumerateSubstringsDelegate ([NullAllowed] NSString substring, NSTextRange substringRange, [NullAllowed] NSTextRange enclodingRange, out bool stop);
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	delegate void NSTextSelectionDataSourceEnumerateCaretOffsetsDelegate (nfloat caretOffset, INSTextLocation location, bool leadingEdge, out bool stop);
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	delegate void NSTextSelectionDataSourceEnumerateContainerBoundariesDelegate (INSTextLocation location, out bool stop);
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the layout orientations used when moving a text selection.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionNavigationLayoutOrientation : long {
+		/// <summary>The text is laid out horizontally.</summary>
 		Horizontal = 0,
+		/// <summary>The text is laid out vertically.</summary>
 		Vertical = 1,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the writing directions used when moving a text selection.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionNavigationWritingDirection : long {
+		/// <summary>The text is written from left to right.</summary>
 		LeftToRight = 0,
+		/// <summary>The text is written from right to left.</summary>
 		RightToLeft = 1,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTextSelectionDataSource {
@@ -4486,41 +5992,76 @@ namespace UIKit {
 		CGPoint ConvertInteractionPoint (CGPoint point, INSTextLocation containerLocation);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the directions in which a text selection can move.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionNavigationDirection : long {
+		/// <summary>Moves forward in the logical order of the text.</summary>
 		Forward,
+		/// <summary>Moves backward in the logical order of the text.</summary>
 		Backward,
+		/// <summary>Moves to the right.</summary>
 		Right,
+		/// <summary>Moves to the left.</summary>
 		Left,
+		/// <summary>Moves up.</summary>
 		Up,
+		/// <summary>Moves down.</summary>
 		Down,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the destinations that a text selection can move to.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Native]
 	public enum NSTextSelectionNavigationDestination : long {
+		/// <summary>Moves to the next character.</summary>
 		Character,
+		/// <summary>Moves to the next word.</summary>
 		Word,
+		/// <summary>Moves to the next line boundary, which is the start or end of the line depending on the direction.</summary>
 		Line,
+		/// <summary>Moves to the next sentence.</summary>
 		Sentence,
+		/// <summary>Moves to the next paragraph.</summary>
 		Paragraph,
+		/// <summary>Moves to the next text container.</summary>
 		Container,
+		/// <summary>Moves to the start or end of the document.</summary>
 		Document,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the modifiers that change how a text selection moves.</summary>
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Flags]
 	[Native]
 	public enum NSTextSelectionNavigationModifier : ulong {
+		/// <summary>Extends the selection instead of moving it.</summary>
 		Extend = (1uL << 0),
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions.</summary>
 		Visual = (1uL << 1),
+		/// <summary>Extends the selection inside the rectangular area defined by the anchor and dragged positions, and produces one selection per line.</summary>
 		Multiple = (1uL << 2),
 	}
 
 	interface INSTextSelectionDataSource { }
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSTextSelectionNavigation {
@@ -4566,7 +6107,11 @@ namespace UIKit {
 		NSTextRange [] GetDeletionRanges (NSTextSelection textSelection, NSTextSelectionNavigationDirection direction, NSTextSelectionNavigationDestination destination, bool allowsDecomposition);
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface NSTextContentStorageDelegate : NSTextContentManagerDelegate {
@@ -4579,7 +6124,11 @@ namespace UIKit {
 
 	interface INSTextStorageObserving { }
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[Protocol]
 	interface NSTextStorageObserving {
 		[Abstract]
@@ -4595,108 +6144,107 @@ namespace UIKit {
 		void PerformEditingTransaction (NSTextStorage textStorage, Action transaction);
 	}
 
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the marker formats of a text list.</summary>
+#if MONOMAC
+	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
+#else
+	[TV (16, 0), iOS (16, 0)]
+#endif
 	enum NSTextListMarkerFormats {
+		/// <summary>A custom marker format.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		CustomString = -1,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>An empty box marker.</summary>
 		[Field ("NSTextListMarkerBox")]
 		Box,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A check mark marker.</summary>
 		[Field ("NSTextListMarkerCheck")]
 		Check,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>An empty circle marker.</summary>
 		[Field ("NSTextListMarkerCircle")]
 		Circle,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A diamond marker.</summary>
 		[Field ("NSTextListMarkerDiamond")]
 		Diamond,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A filled circle marker.</summary>
 		[Field ("NSTextListMarkerDisc")]
 		Disc,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A hyphen marker.</summary>
 		[Field ("NSTextListMarkerHyphen")]
 		Hyphen,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>A filled square marker.</summary>
 		[Field ("NSTextListMarkerSquare")]
 		Square,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Lowercase hexadecimal numbers.</summary>
 		[Field ("NSTextListMarkerLowercaseHexadecimal")]
 		LowercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Uppercase hexadecimal numbers.</summary>
 		[Field ("NSTextListMarkerUppercaseHexadecimal")]
 		UppercaseHexadecimal,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Octal numbers.</summary>
 		[Field ("NSTextListMarkerOctal")]
 		Octal,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Lowercase letters.</summary>
 		[Field ("NSTextListMarkerLowercaseAlpha")]
 		LowercaseAlpha,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Uppercase letters.</summary>
 		[Field ("NSTextListMarkerUppercaseAlpha")]
 		UppercaseAlpha,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Lowercase Latin letters.</summary>
 		[Field ("NSTextListMarkerLowercaseLatin")]
 		LowercaseLatin,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Uppercase Latin letters.</summary>
 		[Field ("NSTextListMarkerUppercaseLatin")]
 		UppercaseLatin,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Lowercase Roman numerals.</summary>
 		[Field ("NSTextListMarkerLowercaseRoman")]
 		LowercaseRoman,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Uppercase Roman numerals.</summary>
 		[Field ("NSTextListMarkerUppercaseRoman")]
 		UppercaseRoman,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Decimal numbers.</summary>
 		[Field ("NSTextListMarkerDecimal")]
 		Decimal,
 	}
 
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates the options for a text list.</summary>
+#if MONOMAC
+	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
+#else
+	[TV (16, 0), iOS (16, 0)]
+#endif
 	[Flags]
 	[Native]
 	public enum NSTextListOptions : ulong {
+		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Prepends the marker of the enclosing list to the marker of a nested list.</summary>
 		PrependEnclosingMarker = 1,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if MONOMAC
+	[TV (15, 0), iOS (15, 0), NoMacCatalyst]
+#else
+	[TV (15, 0), iOS (15, 0)]
+#endif
 	[BaseType (typeof (NSTextContentManager))]
 	interface NSTextContentStorage : NSTextStorageObserving {
 		[Wrap ("WeakDelegate")]
@@ -4733,7 +6281,9 @@ namespace UIKit {
 		bool IncludesTextListMarkers { get; set; }
 	}
 
-	[MacCatalyst (13, 0)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSObject))]
 	interface NSTextList : NSCoding, NSCopying, NSSecureCoding {
 		[Export ("initWithMarkerFormat:options:")]
@@ -4760,7 +6310,7 @@ namespace UIKit {
 		[Export ("markerFormat")]
 		string CustomMarkerFormat { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("initWithMarkerFormat:options:startingItemNumber:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (string markerFormat, NSTextListOptions options, nint startingItemNumber);
@@ -4775,7 +6325,7 @@ namespace UIKit {
 		[Export ("startingItemNumber")]
 		nint StartingItemNumber { get; set; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("ordered")]
 		bool Ordered { [Bind ("isOrdered")] get; }
 
@@ -4785,7 +6335,9 @@ namespace UIKit {
 		bool IncludesTextListMarkers { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[DesignatedDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NSTextBlock : NSSecureCoding, NSCopying {
@@ -4874,7 +6426,9 @@ namespace UIKit {
 		NSColor BackgroundColor { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSTextBlock))]
 	[DisableDefaultCtor]
 	interface NSTextTableBlock {
@@ -4898,7 +6452,9 @@ namespace UIKit {
 		nint ColumnSpan { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[BaseType (typeof (NSTextBlock))]
 	interface NSTextTable {
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -4931,7 +6487,11 @@ namespace UIKit {
 		bool HidesEmptyCells { get; set; }
 	}
 
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+#if MONOMAC
+	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
+#else
+	[TV (16, 0), iOS (16, 0)]
+#endif
 	[BaseType (typeof (NSTextParagraph))]
 	interface NSTextListElement {
 		[Export ("initWithAttributedString:")]
@@ -4974,48 +6534,66 @@ namespace UIKit {
 		NSTextListElement ParentElement { get; }
 	}
 
+	/// <summary>Enumerates the document formats that can be used to read or write attributed strings.</summary>
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	enum NSAttributedStringDocumentType {
+		/// <summary>The document format is unknown.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = NSDocumentType.Unknown,
 
+		/// <summary>Plain text.</summary>
 		[Field ("NSPlainTextDocumentType")]
 		Plain = NSDocumentType.PlainText,
 
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		[Field ("NSRTFDTextDocumentType")]
 		Rtfd = NSDocumentType.RTFD,
 
+		/// <summary>Rich Text Format (RTF).</summary>
 		[Field ("NSRTFTextDocumentType")]
 		Rtf = NSDocumentType.RTF,
 
+		/// <summary>HTML.</summary>
 		[Field ("NSHTMLTextDocumentType")]
 		Html = NSDocumentType.HTML,
 
+		/// <summary>The legacy Mac SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSMacSimpleTextDocumentType")]
 		MacSimple = NSDocumentType.MacSimpleText,
 
+		/// <summary>The Microsoft Word 97-2004 (.doc) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSDocFormatTextDocumentType")]
 		DocFormat = NSDocumentType.DocFormat,
 
+		/// <summary>The Microsoft Word XML (WordML) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWordMLTextDocumentType")]
 		WordML = NSDocumentType.WordML,
 
+		/// <summary>The WebKit web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSWebArchiveTextDocumentType")]
 		WebArchive = NSDocumentType.WebArchive,
 
+		/// <summary>The Office Open XML (.docx) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOfficeOpenXMLTextDocumentType")]
 		OfficeOpenXml = NSDocumentType.OfficeOpenXml,
 
+		/// <summary>The OpenDocument text (.odt) format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Field ("NSOpenDocumentTextDocumentType")]
 		OpenDocument = NSDocumentType.OpenDocument,
 	}
 
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Static]
 	[Internal]
 	interface NSAttributedStringDocumentAttributeKey {
@@ -5091,7 +6669,6 @@ namespace UIKit {
 		[Field ("NSPaperSizeDocumentAttribute")]
 		NSString PaperSizeDocumentAttribute { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSPaperMarginDocumentAttribute")]
 		NSString PaperMarginDocumentAttribute { get; }
 
@@ -5148,22 +6725,22 @@ namespace UIKit {
 		NSString PrefixSpacesDocumentAttribute { get; }
 
 		[Field ("NSTextScalingDocumentAttribute")]
-		[MacCatalyst (13, 1)]
 		NSString TextScalingDocumentAttribute { get; }
 
 		[Field ("NSSourceTextScalingDocumentAttribute")]
-		[MacCatalyst (13, 1)]
 		NSString SourceTextScalingDocumentAttribute { get; }
 
 		[Field ("NSCocoaVersionDocumentAttribute")]
-		[MacCatalyst (13, 1)]
 		NSString CocoaVersionDocumentAttribute { get; }
 
 		[Field ("NSDefaultFontExcludedDocumentAttribute")]
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		NSString DefaultFontExcludedDocumentAttribute { get; }
 	}
 
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[StrongDictionary (nameof (NSAttributedStringDocumentReadingOptionKey), Suffix = "DocumentOption")]
 	interface NSAttributedStringDocumentReadingOptions {
 #if XAMCORE_5_0
@@ -5204,18 +6781,18 @@ namespace UIKit {
 		bool TextKit1ListMarkerFormat { get; set; }
 	}
 
+#if MONOMAC
+	[NoMacCatalyst]
+#endif
 	[Static]
 	[Internal]
 	interface NSAttributedStringDocumentReadingOptionKey {
-		[MacCatalyst (13, 1)]
 		[Field ("NSDocumentTypeDocumentOption")]
 		NSString DocumentTypeDocumentOption { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSDefaultAttributesDocumentOption")]
 		NSString DefaultAttributesDocumentOption { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSCharacterEncodingDocumentOption")]
 		NSString CharacterEncodingDocumentOption { get; }
 
@@ -5243,16 +6820,14 @@ namespace UIKit {
 		[Field ("NSTimeoutDocumentOption")]
 		NSString TimeoutDocumentOption { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSTargetTextScalingDocumentOption")]
 		NSString TargetTextScalingDocumentOption { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("NSSourceTextScalingDocumentOption")]
 		NSString SourceTextScalingDocumentOption { get; }
 
 		// comes from webkit
-		[MacCatalyst (13, 1), NoTV]
+		[NoTV]
 		[Field ("NSReadAccessURLDocumentOption", "WebKit")]
 		NSString ReadAccessUrlDocumentOption { get; }
 
@@ -5261,7 +6836,11 @@ namespace UIKit {
 		NSString TextKit1ListMarkerFormatDocumentOption { get; }
 	}
 
+#if MONOMAC
+	[TV (18, 0), Mac (15, 0), iOS (18, 0), NoMacCatalyst]
+#else
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NSAdaptiveImageGlyph : NSCopying, NSSecureCoding, CTAdaptiveImageProviding {
@@ -5283,32 +6862,54 @@ namespace UIKit {
 		UTType ContentType { get; }
 	}
 
+	/// <summary>Enumerates the styles that can be used to highlight text.</summary>
+#if MONOMAC
+	[TV (18, 0), Mac (15, 0), iOS (18, 0), NoMacCatalyst]
+#else
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
+#endif
 	enum NSTextHighlightStyle {
+		/// <summary>The default highlight style.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightStyleDefault")]
 		Default,
 	}
 
+	/// <summary>Enumerates the color schemes that can be used to highlight text.</summary>
+#if MONOMAC
+	[TV (18, 0), Mac (15, 0), iOS (18, 0), NoMacCatalyst]
+#else
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
+#endif
 	enum NSTextHighlightColorScheme {
+		/// <summary>The default highlight color scheme.</summary>
 		[DefaultEnumValue]
 		[Field ("NSTextHighlightColorSchemeDefault")]
 		Default,
+		/// <summary>A purple highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePurple")]
 		Purple,
+		/// <summary>A pink highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemePink")]
 		Pink,
+		/// <summary>An orange highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeOrange")]
 		Orange,
+		/// <summary>A mint highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeMint")]
 		Mint,
+		/// <summary>A blue highlight color scheme.</summary>
 		[Field ("NSTextHighlightColorSchemeBlue")]
 		Blue,
 
 	}
 
+	/// <summary>Enumerates the reasons the text changed while Writing Tools is active.</summary>
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextUpdateReason : long
@@ -5316,11 +6917,18 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextUpdateReason : long
 #endif
 	{
+		/// <summary>The user typed.</summary>
 		Typing,
+		/// <summary>The user performed an undo or redo.</summary>
 		UndoRedo,
 	}
 
+	/// <summary>Enumerates the states of a Writing Tools coordinator.</summary>
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorState : long
@@ -5328,13 +6936,22 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorState : long
 #endif
 	{
+		/// <summary>Writing Tools isn't active.</summary>
 		Inactive,
+		/// <summary>Writing Tools handles the interaction in the system UI, not in the text view.</summary>
 		Noninteractive,
+		/// <summary>The user is interacting with Writing Tools, and it's waiting for input.</summary>
 		InteractiveResting,
+		/// <summary>The user is interacting with Writing Tools, and it's streaming a result.</summary>
 		InteractiveStreaming,
 	}
 
+	/// <summary>Enumerates the reasons Writing Tools replaces text.</summary>
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextReplacementReason : long
@@ -5342,17 +6959,27 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextReplacementReason : long
 #endif
 	{
+		/// <summary>The replacement is animated.</summary>
 		Interactive,
+		/// <summary>The text is replaced without animating the change.</summary>
 		Noninteractive,
+		/// <summary>The user accepted a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Accepted = 2,
+		/// <summary>The user rejected a suggestion.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Rejected = 3,
+		/// <summary>The replacement is temporary.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		Temporary = 4,
 	}
 
+	/// <summary>Enumerates the scopes of the text that Writing Tools gets as context.</summary>
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorContextScope : long
@@ -5360,12 +6987,20 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorContextScope : long
 #endif
 	{
+		/// <summary>The text the user selected.</summary>
 		UserSelection,
+		/// <summary>The whole document.</summary>
 		FullDocument,
+		/// <summary>The visible area of the document.</summary>
 		VisibleArea,
 	}
 
+	/// <summary>Enumerates the animations Writing Tools applies to text.</summary>
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextAnimation : long
@@ -5373,18 +7008,29 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextAnimation : long
 #endif
 	{
+		/// <summary>Animates the text to show that a change is coming.</summary>
 		Anticipate,
+		/// <summary>Animates the removal of text.</summary>
 		Remove,
+		/// <summary>Animates the insertion of text.</summary>
 		Insert,
+		/// <summary>Animates the text to show that a change is coming, while Writing Tools is inactive.</summary>
 		[NoiOS, NoMacCatalyst]
 		AnticipateInactive = 8,
+		/// <summary>Animates the movement of the trailing text during a replacement animation.</summary>
 		[NoiOS, NoMacCatalyst]
 		Translate = 9,
+		/// <summary>Animates the text to indicate a grammar issue.</summary>
 		[MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
 		IndicateGrammar = 10,
 	}
 
+	/// <summary>Enumerates the decorations Writing Tools applies to text.</summary>
+#if MONOMAC
+	[TV (27, 0), NoMacCatalyst, iOS (27, 0), Mac (27, 0)]
+#else
 	[TV (27, 0), MacCatalyst (27, 0), iOS (27, 0), Mac (27, 0)]
+#endif
 	[Native]
 #if MONOMAC
 	public enum NSWritingToolsCoordinatorTextDecoration : long
@@ -5392,11 +7038,17 @@ namespace UIKit {
 	public enum UIWritingToolsCoordinatorTextDecoration : long
 #endif
 	{
+		/// <summary>No decoration.</summary>
 		None,
+		/// <summary>Underlines text with a grammar issue.</summary>
 		GrammarUnderline,
 	}
 
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[BaseType (typeof (NSObject))]
 #if MONOMAC
 	interface NSWritingToolsCoordinator
@@ -5502,7 +7154,11 @@ namespace UIKit {
 	delegate void UIWritingToolsCoordinatorDelegateRequestsDecorationContainerViewCallback (View view);
 #endif
 
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[Protocol (BackwardsCompatibleCodeGeneration = false), Model]
 	[BaseType (typeof (NSObject))]
 #if MONOMAC
@@ -5577,7 +7233,11 @@ namespace UIKit {
 		void WillChangeToState (XWritingToolsCoordinator writingToolsCoordinator, XWritingToolsCoordinatorState newState, Action completion);
 	}
 
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 #if MONOMAC
@@ -5599,7 +7259,11 @@ namespace UIKit {
 		Action CompletionHandler { get; set; }
 	}
 
+#if MONOMAC
+	[NoTV, NoMacCatalyst, iOS (18, 2), Mac (15, 2)]
+#else
 	[NoTV, MacCatalyst (18, 2), iOS (18, 2), Mac (15, 2)]
+#endif
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 #if MONOMAC

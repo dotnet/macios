@@ -25,6 +25,86 @@ namespace Xamarin.Tests {
 			Run (platform, runtimeIdentifiers, "Release", $"{platform}-NativeAOT", false, dict);
 		}
 
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void NativeAOT_DeadStripDylibs (ApplePlatform platform, string runtimeIdentifier)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			if (!Configuration.XcodeIsStable)
+				Assert.Ignore ("Using a beta version of Xcode, so disabling this test (the known failures change too often with beta SDKs).");
+
+			var projectPath = GetProjectPath ("SizeTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: "Release");
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true";
+			properties ["EnableCodeSigning"] = "false";
+			properties ["NoDSymUtil"] = "true";
+			properties ["TestDeadStripDylibs"] = "false";
+
+			Clean (projectPath);
+			DotNet.AssertBuild (projectPath, properties);
+			var dependencies = GetNativeDependencies (appPath);
+
+			// Use a clean build so the comparison does not depend on incremental native linking.
+			Clean (projectPath);
+			properties ["TestDeadStripDylibs"] = "true";
+			DotNet.AssertBuild (projectPath, properties);
+			var strippedDependencies = GetNativeDependencies (appPath);
+
+			// Compare install names only, so that architectures and paths inside the app bundle don't matter.
+			static IEnumerable<string> GetInstallNames (List<string> dependencies) => dependencies.Select (v => v.Substring (v.LastIndexOf (' ') + 1));
+			var removedDependencies = GetInstallNames (dependencies).Except (GetInstallNames (strippedDependencies)).Order (StringComparer.Ordinal).ToList ();
+			var knownRemovedDependencies = GetKnownDeadStrippedDependencies (platform);
+			Assert.Multiple (() => {
+				Assert.That (removedDependencies.Except (knownRemovedDependencies), Is.Empty, "-dead_strip_dylibs removed native dependencies that aren't in GetKnownDeadStrippedDependencies, which means SizeTestApp links with libraries it doesn't use.");
+				Assert.That (knownRemovedDependencies.Except (removedDependencies), Is.Empty, "These dependencies are no longer removed by -dead_strip_dylibs. Remove them from the known failures in GetKnownDeadStrippedDependencies.");
+			});
+		}
+
+		// Native dependencies that -dead_strip_dylibs currently removes from SizeTestApp, because nothing uses them.
+		static string [] GetKnownDeadStrippedDependencies (ApplePlatform platform)
+		{
+			var isDesktop = platform == ApplePlatform.MacCatalyst || platform == ApplePlatform.MacOSX;
+			string Framework (string name) => isDesktop ? $"/System/Library/Frameworks/{name}.framework/Versions/A/{name}" : $"/System/Library/Frameworks/{name}.framework/{name}";
+
+			var rv = new List<string> {
+				// ILCompiler (Microsoft.NETCore.Native.Unix.targets) adds these frameworks unconditionally.
+				Framework ("CryptoKit"),
+				Framework ("Network"),
+				// ILCompiler adds these libraries unconditionally on Apple platforms.
+				"/usr/lib/swift/libswiftCore.dylib",
+				"/usr/lib/swift/libswiftFoundation.dylib",
+			};
+			// ILCompiler adds Security on all platforms, but only macOS and Mac Catalyst use it.
+			if (!isDesktop)
+				rv.Add (Framework ("Security"));
+			// ILCompiler adds -lz when using the system zlib, which it does on all platforms except macOS.
+			if (platform != ApplePlatform.MacOSX)
+				rv.Add ("/usr/lib/libz.1.dylib");
+			// ILCompiler adds GSS on all platforms except tvOS.
+			if (platform != ApplePlatform.TVOS)
+				rv.Add (Framework ("GSS"));
+			switch (platform) {
+			case ApplePlatform.MacCatalyst:
+				// The static registrar registers AppKit.ActionDispatcher, which pulls in AppKit.
+				rv.Add ("/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit");
+				break;
+			case ApplePlatform.MacOSX:
+				// We link with clang++, which adds libc++.
+				rv.Add ("/usr/lib/libc++.1.dylib");
+				// Both ILCompiler and Xamarin.Shared.Sdk.targets add -licucore.
+				rv.Add ("/usr/lib/libicucore.A.dylib");
+				break;
+			}
+			rv.Sort (StringComparer.Ordinal);
+			return rv.ToArray ();
+		}
+
 		[TestCase ("iOS-NativeAOT-DllImportSearchPaths", "NATIVEAOT_DLLIMPORT_SEARCH_PATHS", false)]
 		[TestCase ("iOS-NativeAOT-ReferenceNativeSymbol", null, true)]
 		[TestCase ("iOS-NativeAOT-CategoryFramework", "NATIVEAOT_CATEGORY_FRAMEWORKS", false)]
@@ -48,28 +128,34 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", true)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
-		public void CoreCLR_Interpreter (ApplePlatform platform, string runtimeIdentifiers, bool isTrimmed)
+		public void CoreCLR_Interpreter (ApplePlatform platform, string runtimeIdentifiers, bool isTrimmedByDefault)
 		{
 			var dict = new Dictionary<string, string> () {
 				{ "UseMonoRuntime", "false" },
 				{ "PublishReadyToRun", "false" },
 				{ "NoDSymUtil", "false" }, // off by default for macOS, but we want to test it, so enable it
 			};
-			Run (platform, runtimeIdentifiers, "Release", $"{platform}-CoreCLR-Interpreter", isTrimmed, dict);
+			// We don't care about app size for untrimmed apps, so make sure we're always trimming.
+			if (!isTrimmedByDefault)
+				dict ["TrimMode"] = "partial";
+			Run (platform, runtimeIdentifiers, "Release", $"{platform}-CoreCLR-Interpreter", supportsAssemblyInspection: true, extraProperties: dict);
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", true)]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
 		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", false)]
-		public void CoreCLR_R2R (ApplePlatform platform, string runtimeIdentifiers, bool isTrimmed)
+		public void CoreCLR_R2R (ApplePlatform platform, string runtimeIdentifiers, bool isTrimmedByDefault)
 		{
 			var dict = new Dictionary<string, string> () {
 				{ "UseMonoRuntime", "false" },
 				{ "PublishReadyToRun", "true" },
 				{ "NoDSymUtil", "false" }, // off by default for macOS, but we want to test it, so enable it
 			};
-			Run (platform, runtimeIdentifiers, "Release", $"{platform}-CoreCLR-R2R", isTrimmed, dict);
+			// We don't care about app size for untrimmed apps, so make sure we're always trimming.
+			if (!isTrimmedByDefault)
+				dict ["TrimMode"] = "partial";
+			Run (platform, runtimeIdentifiers, "Release", $"{platform}-CoreCLR-R2R", supportsAssemblyInspection: true, extraProperties: dict);
 		}
 
 		// This test will build the SizeTestApp, and capture the resulting app size.
@@ -134,7 +220,7 @@ namespace Xamarin.Tests {
 			}
 		}
 
-		static void AssertNativeDependencies (string name, string appPath, bool update, string expectedDirectory)
+		static List<string> GetNativeDependencies (string appPath)
 		{
 			var dependencies = new List<string> ();
 			foreach (var file in Directory.EnumerateFiles (appPath, "*", SearchOption.AllDirectories)) {
@@ -149,7 +235,12 @@ namespace Xamarin.Tests {
 			}
 			dependencies.Sort (StringComparer.Ordinal);
 			Assert.That (dependencies, Is.Not.Empty, "No native library dependencies found in the app bundle.");
+			return dependencies;
+		}
 
+		static void AssertNativeDependencies (string name, string appPath, bool update, string expectedDirectory)
+		{
+			var dependencies = GetNativeDependencies (appPath);
 			var expectedFile = Path.Combine (expectedDirectory, $"{name}-native-dependencies.txt");
 			var expected = File.Exists (expectedFile) ? File.ReadAllLines (expectedFile) : [];
 			var report = string.Join ('\n', dependencies) + "\n";

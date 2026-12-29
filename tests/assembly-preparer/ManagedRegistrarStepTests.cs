@@ -11,6 +11,76 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class ManagedRegistrarStepTests : BaseClass {
+	[TestCase (RegistrarMode.TrimmableStatic, false, "link")]
+	[TestCase (RegistrarMode.TrimmableStatic, false, "copy")]
+	[TestCase (RegistrarMode.TrimmableStatic, true, "copy")]
+	public void ConstructorAllocation (RegistrarMode registrar, bool hotReloadCompatibleBuild, string trimMode)
+	{
+		var code = @"
+		using Foundation;
+
+		public class MyClass : NSObject {
+			[Export (""initWithValue:"")]
+			public MyClass (int value) { }
+
+			[Export (""initWithOtherValue:"")]
+			public MyClass (long value) { }
+
+			private MyClass (string unused) { }
+			public MyClass (double unused) { }
+		}
+		";
+		var tempDir = Xamarin.Cache.CreateTemporaryDirectory ();
+		var config = $@"
+		AssemblyName=Microsoft.macOS.dll
+		TypeMapAssemblyName=_TypeMap
+		TypeMapOutputDirectory={Path.Combine (tempDir, "typemaps")}
+		UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
+		";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, code, out _,
+			extraConfig: config, hotReloadCompatibleBuild: hotReloadCompatibleBuild, testAssemblyTrimMode: trimMode);
+		AssertPrepare (preparer);
+
+		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var type = assembly.MainModule.Types.Single (v => v.Name == "MyClass");
+		var allocationCtors = type.Methods.Where (v => v.IsConstructor && v.Parameters.Count == 2 &&
+			v.Parameters [1].ParameterType.FullName == "ObjCRuntime.IManagedRegistrar").ToArray ();
+		var constructors = preparer.Configuration.AssemblyTrampolineInfos [assembly]
+			.Where (v => v.Target.DeclaringType == type && v.Target.IsConstructor).ToArray ();
+		Assert.That (constructors, Has.Length.EqualTo (2), "Exported constructors");
+		Assert.That (allocationCtors, Has.Length.EqualTo (hotReloadCompatibleBuild ? 0 : 1), "Shared allocation constructor");
+
+		foreach (var info in constructors) {
+			var trampoline = info.Trampoline;
+			var calls = trampoline.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => (MethodReference) v.Operand).ToArray ();
+			Assert.That (calls.Select (v => v.FullName), Does.Contain (info.Target.FullName), "Direct constructor call");
+			Assert.That (trampoline.CustomAttributes.Where (v => v.AttributeType.Name == "DynamicDependencyAttribute"), Is.Empty, "No reflection preservation");
+			var allocations = trampoline.Body.Instructions.Where (v => v.OpCode == OpCodes.Newobj).Select (v => (MethodReference) v.Operand).ToArray ();
+			if (hotReloadCompatibleBuild) {
+				Assert.That (allocations, Is.Empty, "No allocation constructor in companion");
+				Assert.That (calls.Select (v => v.Name), Does.Contain ("GetOrCreateNSObjectForConstructor"), "Unmodified-assembly fallback");
+			} else {
+				Assert.That (allocations.Select (v => v.FullName), Is.EqualTo (allocationCtors.Select (v => v.FullName)), "newobj allocation");
+				Assert.That (calls.Select (v => v.Name), Does.Contain ("TryGetNSObjectForConstructor"), "Wrapper reuse");
+				Assert.That (calls.Select (v => v.Name), Does.Not.Contain ("GetOrCreateNSObjectForConstructor"), "No reflective allocation");
+				var allocation = trampoline.Body.Instructions.Single (v => v.OpCode == OpCodes.Newobj);
+				Assert.That (trampoline.Body.Instructions.Where (v => v.OpCode == OpCodes.Brtrue || v.OpCode == OpCodes.Brtrue_S).Select (v => v.Operand),
+					Does.Contain (allocation.Next), "Reuse bypasses allocation");
+			}
+		}
+
+		if (hotReloadCompatibleBuild) {
+			Assert.That (preparer.Configuration.ModifiedAssemblies, Does.Not.Contain (assembly), "Unmodified user assembly");
+			Assert.That (constructors.Select (v => v.Trampoline.Module.Assembly), Has.None.SameAs (assembly), "Companion trampolines");
+		} else {
+			var allocationCtor = allocationCtors.Single ();
+			Assert.That (allocationCtor.Parameters [0].ParameterType.FullName, Is.EqualTo ("System.IntPtr"), "Native handle");
+			Assert.That (allocationCtor.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name),
+				Is.EqualTo (new [] { "op_Implicit", "set_handle", "set_flags" }), "Only initialize native handle and flags");
+			Assert.That (allocationCtor.CustomAttributes, Is.Empty, "No allocator reflection dependencies");
+		}
+	}
+
 	[TestCase (false, false)]
 	[TestCase (true, false)]
 	[TestCase (false, true)]
@@ -33,7 +103,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.Static,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Static,
 			code, out _);
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
@@ -75,7 +145,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.Static,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Static,
 			code, out _);
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
@@ -121,7 +191,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => p.Registrar = RegistrarMode.Static,
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.Static,
 			code, out _);
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
@@ -175,7 +245,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacOSX, true, p => {
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => {
 			p.Registrar = RegistrarMode.Static;
 			p.Optimizations.StaticBlockToDelegateLookup = true;
 			p.Optimizations.OptimizeBlockLiteralSetupBlock = true;
@@ -242,7 +312,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.TrimmableStatic, code, out _, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic, code, out _, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
 		new ManagedRegistrarStep ().Process (context);
@@ -290,7 +360,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		string projectDir;
 		string userAssemblyPath;
 
-		using (var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.TrimmableStatic,
+		using (var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
 			Code (1), out var testInfo, extraConfig: config, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy")) {
 			infos = preparer.Assemblies.Select (v => new AssemblyPreparerInfo (v.InputPath, v.OutputPath, v.OriginalInputPath, v.IsTrimmable, v.TrimMode)).ToArray ();
 			projectDir = Path.GetFullPath (Path.Combine (preparer.IntermediateOutputPath, ".."));
@@ -360,7 +430,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.TrimmableStatic,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
 			code, out _, extraConfig: config, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
 		AssertPrepare (preparer);
 
@@ -415,7 +485,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.iOS, false, p => p.Registrar = RegistrarMode.TrimmableStatic,
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
 			code, out _, extraConfig: config, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
 		AssertPrepare (preparer);
 
@@ -448,7 +518,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		}
 		";
 
-		using var preparer = CreatePreparer (ApplePlatform.MacCatalyst, true, p => p.Registrar = RegistrarMode.TrimmableStatic, code, out _);
+		using var preparer = CreatePreparer (ApplePlatform.MacCatalyst, p => p.Registrar = RegistrarMode.TrimmableStatic, code, out _);
 		var context = preparer.Configuration.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
 		new ManagedRegistrarStep ().Process (context);
@@ -483,7 +553,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 	}
 
 	[TestCase (XamarinRuntime.CoreCLR, false)]
-	[TestCase (XamarinRuntime.MonoVM, true)]
+	[TestCase (XamarinRuntime.NativeAOT, true)]
 	public void UnmanagedCallersOnlyEntryPoint (XamarinRuntime runtime, bool expectedEntryPoint)
 	{
 		var code = @"
@@ -499,7 +569,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		";
 
 		// The runtime is configured independently of the reference assembly set used to compile the test code.
-		AssertPrepare (ApplePlatform.iOS, false, RegistrarMode.ManagedStatic, code, out var assemblyDefinition, extraConfig: $"XamarinRuntime={runtime}");
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.ManagedStatic, code, out var assemblyDefinition, extraConfig: $"XamarinRuntime={runtime}");
 
 		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
 		var callbackType = type.NestedTypes.Single (v => v.Name == "__Registrar_Callbacks__");

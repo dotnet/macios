@@ -159,15 +159,16 @@ namespace CoreWlan {
 		Unknown = long.MaxValue,
 	}
 
+	/// <summary>Enumerates the security types of a computer-to-computer (IBSS) network.</summary>
 	[NoMacCatalyst]
 	[Deprecated (PlatformName.MacOSX, 11, 0)]
 	[Native]
 	public enum CWIbssModeSecurity : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The network has no security.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The network uses 40-bit WEP security.</summary>
 		WEP40 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Apple's documentation describes this value as WPA Personal authentication, although the name suggests 104-bit WEP security.</summary>
 		WEP104 = 2,
 	}
 

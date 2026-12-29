@@ -8073,7 +8073,7 @@ namespace UIKit {
 		[Field ("UIFontTextStyleExtraLargeTitle")]
 		ExtraLargeTitle,
 
-		/// <summary>Indicates an alternate extra-large title.</summary>
+		/// <summary>Indicates an extra-extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle2")]
 		ExtraLargeTitle2,

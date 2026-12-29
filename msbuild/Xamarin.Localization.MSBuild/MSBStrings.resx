@@ -1683,11 +1683,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
     <data name="W7179" xml:space="preserve">
-        <value>Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
     <data name="E7180" xml:space="preserve">
         <value>The native reference '{0}' in the binding resource package '{1}' is invalid: the name must be a relative path without '..' segments.</value>
@@ -2016,6 +2016,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.
 CodesignKey and Team ID should not be translated.</comment>
+    </data>
+    <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
     </data>
     <data name="M7300" xml:space="preserve">
         <value>Removing the architecture(s) {1} from '{0}', keeping {2}.</value>

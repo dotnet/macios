@@ -83,7 +83,10 @@ DOTNET_TFM=${var#*=}
 for platform in $DOTNET_PLATFORMS; do
   version=$(sed -n "s|.*<Microsoft${platform}PackageVersion>\\(.*\\)</Microsoft${platform}PackageVersion>.*|\\1|p" "$DOTNET_DIR/library-packs/ApplePlatformPackageVersions.props")
   if test -n "$version"; then
+    # Don't trace the logging command, Azure DevOps would parse the trace too.
+    set +x
     echo "##vso[task.setvariable variable=$(echo "$platform" | tr '[:lower:]' '[:upper:]')_PLATFORM_PACKAGE_VERSION;]$version"
+    set -x
   fi
   for nupkg in "$DOTNET_NUPKG_DIR"/Microsoft."$platform".*."$DOTNET_TFM"_*.nupkg; do
     if ! test -f "$nupkg"; then

@@ -291,6 +291,11 @@ LEGACY_WORKLOADS = $(DOTNET_PLATFORMS_LOWERCASE) $(if $(filter ios tvos maccatal
 .PHONY: install-legacy-workloads
 install-legacy-workloads: $(DOTNET_DIR)/.stamp-macios-legacy-workloads
 $(DOTNET_DIR)/.stamp-macios-legacy-workloads: Makefile
+	@# Older builds replaced the SDK's bundled Apple manifests with symlinks to locally built ones.
+	$(Q) if test -n "$$(find $(DOTNET_DIR)/sdk-manifests -maxdepth 2 -type l -name 'microsoft.net.sdk.*')"; then \
+		echo "$(DOTNET_DIR) contains workload manifests from an older build. Delete $(DOTNET_DIR) and build again."; \
+		exit 1; \
+	fi
 	$(Q) $(DOTNET) workload install --skip-manifest-update --configfile $(TOP)/NuGet.config $(DOTNET_WORKLOAD_VERBOSITY) $(LEGACY_WORKLOADS)
 	$(Q) touch $@
 
@@ -303,7 +308,7 @@ $(DOTNET_DIR)/library-packs/ApplePlatformPackageVersions.props: $(PLATFORM_PACKA
 	$(Q) $(CP) $< $@
 
 ifneq ($(strip $(DOTNET_PLATFORMS)),)
-TARGETS += $(TEST_PACK_TARGETS) install-local-packages install-templates
+TARGETS += $(TEST_PACK_TARGETS) install-local-packages $(DOTNET_DIR)/.stamp-macios-templates
 endif
 
 # Helper targets for templates
@@ -315,13 +320,16 @@ endif
 #
 templates: $(TEMPLATE_PACKS)
 
-# We manually clean first, because the makefile dependencies aren't configured correctly for the templates (the templates contain file names with spaces, which is quite hard to get right in make without making the code unbeliavably complicated)
-.PHONY: install-templates
-install-templates: $(DOTNET_DIR)/.stamp-macios-templates
-
 $(DOTNET_DIR)/.stamp-macios-templates: $(TEMPLATE_PACKS)
 	$(Q) DOTNET_CLI_HOME="$(DOTNET_DIR)/cli-home" $(DOTNET) new install --force $(foreach package,$(TEMPLATE_PACKS),"$(abspath $(package))")
 	$(Q) touch $@
+
+# We manually clean first, because the makefile dependencies aren't configured correctly for the templates (the templates contain file names with spaces, which is quite hard to get right in make without making the code unbeliavably complicated)
+.PHONY: install-templates
+install-templates:
+	$(Q) $(MAKE) clean-templates
+	$(Q) $(MAKE) $(TEMPLATE_PACKS) -j4
+	$(Q) $(MAKE) $(DOTNET_DIR)/.stamp-macios-templates
 
 # We need to run the system dotnet, and we can't run it from inside this working copy, because we have a top-level
 # NuGet.config / global.json which will want to use the local dotnet. So run dotnet from the HOME directory instead.

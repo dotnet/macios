@@ -578,7 +578,6 @@ build-pipeline.yml (Entry Point - CI)
     │   └─► Stage: prepare_release (conditional)
     │       └─► templates/release/vs-insertion-prep.yml
     │           ├─► sign-artifacts/jobs/v4.yml@yaml-templates
-    │           ├─► nuget-msi-convert/job/v4.yml@yaml-templates
     │           └─► templates/common/publish-pipeline-artifact.yml
     │
     └─► eng/common/templates-official/job/onelocbuild.yml (main branch only)

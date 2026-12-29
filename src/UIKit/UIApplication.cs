@@ -63,8 +63,7 @@ namespace UIKit {
 			return rv;
 		}
 
-		// called from NSExtension.Initialize (so other, future stuff, can be added if needed)
-		// NOTE: must be called from the main thread, e.g. for extensions
+		// Called by the runtime on the main thread before apps and extensions start.
 		internal static void InitializeApplication ()
 		{
 			// The linker replaces the 'Runtime.CheckForIllegalCrossThreadCalls' getter with a constant value, so when the UI
@@ -73,7 +72,7 @@ namespace UIKit {
 			if (Runtime.CheckForIllegalCrossThreadCalls)
 				CheckForIllegalCrossThreadCalls = true;
 
-			if (Runtime.CheckForEventAndDelegateMismatches && !Runtime.Initialized)
+			if (Runtime.CheckForEventAndDelegateMismatches)
 				CheckForEventAndDelegateMismatches = true;
 
 			SynchronizationContext.SetSynchronizationContext (new UIKitSynchronizationContext ());
@@ -90,7 +89,6 @@ namespace UIKit {
 		{
 			using var p = new TransientCFString (principalClassName);
 			using var d = new TransientCFString (delegateClassName);
-			InitializeApplication ();
 #if XAMCORE_5_0
 			return UIApplicationMain (args?.Length ?? 0, args, p, d);
 #else
@@ -107,7 +105,6 @@ namespace UIKit {
 		{
 			using var p = new TransientCFString (principalClass is null ? null : new Class (principalClass).Name);
 			using var d = new TransientCFString (delegateClass is null ? null : new Class (delegateClass).Name);
-			InitializeApplication ();
 #if XAMCORE_5_0
 			return UIApplicationMain (args?.Length ?? 0, args, p, d);
 #else
@@ -124,7 +121,6 @@ namespace UIKit {
 		public static void Main (string []? args)
 #endif
 		{
-			InitializeApplication ();
 #if XAMCORE_5_0
 			return UIApplicationMain (args?.Length ?? 0, args, IntPtr.Zero, IntPtr.Zero);
 #else

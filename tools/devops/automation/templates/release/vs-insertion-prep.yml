@@ -299,7 +299,7 @@ stages:
       - template: ../common/redact-binlogs.yml
         parameters:
           path: $(Build.StagingDirectory)/maestro-binlogs
-          scriptPath: $(Build.SourcesDirectory)/tools/devops/automation/scripts/redact-binlogs.ps1
+          repositoryPath: $(Build.SourcesDirectory)
           condition: and(succeededOrFailed(), eq('${{ parameters.pushNugetsToMaestro }}', 'true'))
           secrets:
             BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)

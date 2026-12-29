@@ -2,9 +2,13 @@ parameters:
 - name: path
   type: string
 
+- name: repositoryPath
+  type: string
+  default: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
+
 - name: scriptPath
   type: string
-  default: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/redact-binlogs.ps1
+  default: ''
 
 - name: condition
   type: string
@@ -19,16 +23,22 @@ parameters:
   default: {}
 
 steps:
-- task: UseDotNet@2
-  displayName: Install .NET for binlog redaction
-  condition: ${{ parameters.condition }}
-  continueOnError: true
-  inputs:
-    version: 10.0.x
-
 - pwsh: |
     $ErrorActionPreference = 'Stop'
-    & $env:REDACT_SCRIPT -Path $env:BINLOG_PATH
+    $script = $env:REDACT_SCRIPT
+    if (!$script) {
+      $script = Join-Path $env:REDACT_REPOSITORY 'tools/devops/automation/scripts/redact-binlogs.ps1'
+    }
+
+    $dotnet = Join-Path $env:REDACT_REPOSITORY 'builds/downloads/dotnet/dotnet'
+    if ($IsWindows) {
+      $dotnet += '.exe'
+    }
+    if (!(Test-Path -LiteralPath $dotnet -PathType Leaf)) {
+      $dotnet = 'dotnet'
+    }
+
+    & $script -Path $env:BINLOG_PATH -DotnetPath $dotnet
     Write-Host '##vso[task.setvariable variable=ready;isOutput=true;isReadOnly=true]true'
   name: redactBinlogs
   displayName: Redact binlogs
@@ -36,6 +46,7 @@ steps:
   continueOnError: true
   env:
     REDACT_SCRIPT: ${{ parameters.scriptPath }}
+    REDACT_REPOSITORY: ${{ parameters.repositoryPath }}
     BINLOG_PATH: ${{ parameters.path }}
     ${{ if parameters.macBuild }}:
       BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)

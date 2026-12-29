@@ -471,6 +471,10 @@ they may appear in binlogs. If redaction fails, CI does not publish the affected
 logs. Test packages exclude binlogs, and the shared signing job does not upload
 its binlogs because it has no redaction hook.
 
+Redaction uses the .NET SDK already installed for the job. The Arcade wrapper
+in `eng/common` is not used here because it can report success when redaction
+fails.
+
 ### Test Artifacts
 
 | Artifact | Contents |

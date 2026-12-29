@@ -29,7 +29,7 @@ steps:
 - template: redact-binlogs.yml
   parameters:
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
-    scriptPath: ${{ parameters.repositoryPath }}/tools/devops/automation/scripts/redact-binlogs.ps1
+    repositoryPath: ${{ parameters.repositoryPath }}
     condition: always()
     macBuild: ${{ parameters.macBuild }}
 

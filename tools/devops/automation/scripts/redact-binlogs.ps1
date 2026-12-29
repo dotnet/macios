@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory)]
-    [string] $Path
+    [string] $Path,
+
+    [string] $DotnetPath = 'dotnet'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,11 +23,14 @@ $tokens = @(
         ForEach-Object { "-p:$_" }
 )
 
-# Use an isolated manifest and feed configuration, not the build's SDK or NuGet configuration.
+# Resolve the SDK outside the checkout's global.json and use an isolated feed configuration.
 $toolDirectory = Join-Path ([IO.Path]::GetTempPath()) "macios-binlog-redaction-$([Guid]::NewGuid())"
 New-Item -ItemType Directory -Path $toolDirectory | Out-Null
+$previousRollForwardToPrerelease = $env:DOTNET_ROLL_FORWARD_TO_PRERELEASE
 Push-Location -LiteralPath $toolDirectory
 try {
+    # The build SDK may only have a newer preview runtime, while binlogtool targets .NET 10.
+    $env:DOTNET_ROLL_FORWARD_TO_PRERELEASE = '1'
     Set-Content -LiteralPath NuGet.config -Value @'
 <configuration>
   <packageSources>
@@ -34,11 +39,11 @@ try {
   </packageSources>
 </configuration>
 '@
-    & dotnet new tool-manifest
+    & $DotnetPath new tool-manifest
     if ($LASTEXITCODE -ne 0) {
         throw "Could not create the binlogtool manifest (exit code $LASTEXITCODE)."
     }
-    & dotnet tool install binlogtool --local --version 1.0.34 --configfile NuGet.config
+    & $DotnetPath tool install binlogtool --local --version 1.0.34 --configfile NuGet.config --allow-roll-forward
     if ($LASTEXITCODE -ne 0) {
         throw "Could not install binlogtool (exit code $LASTEXITCODE)."
     }
@@ -49,13 +54,14 @@ try {
         }
 
         # Tool diagnostics can contain unredacted data.
-        & dotnet tool run binlogtool redact "--input:$($binlog.FullName)" --in-place @tokens *> $null
+        & $DotnetPath tool run binlogtool redact "--input:$($binlog.FullName)" --in-place @tokens *> $null
         if ($LASTEXITCODE -ne 0) {
             throw "Could not redact '$($binlog.FullName)' (exit code $LASTEXITCODE)."
         }
     }
     Write-Host "Redacted $($binlogs.Count) binlog(s)."
 } finally {
+    $env:DOTNET_ROLL_FORWARD_TO_PRERELEASE = $previousRollForwardToPrerelease
     Pop-Location
     Remove-Item -LiteralPath $toolDirectory -Recurse -Force
 }

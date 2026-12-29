@@ -20,12 +20,11 @@ namespace ModelIO {
 
 	partial class MDLMesh {
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies which Model I/O API <see cref="CreateBox(Vector3,Vector3i,MDLGeometryType,bool,IMDLMeshBufferAllocator,MDLMeshVectorType)" /> uses to create the box.</summary>
 		public enum MDLMeshVectorType {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses <c>newBoxWithDimensions:segments:geometryType:inwardNormals:allocator:</c>. The vector is the width, height, and depth of the box.</summary>
 			Dimensions,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses <c>initBoxWithExtent:segments:inwardNormals:geometryType:allocator:</c>. The vector is the size of the box in each dimension.</summary>
 			Extent,
 		}
 

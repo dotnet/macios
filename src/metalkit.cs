@@ -226,20 +226,22 @@ namespace MetalKit {
 
 	}
 
+	/// <summary>Specifies how the input image arranges the faces of a cube texture.</summary>
 	enum MTKTextureLoaderCubeLayout {
-		/// <summary>To be added.</summary>
+		/// <summary>Reads six square faces stacked in one image, in +X, -X, +Y, -Y, +Z, -Z order from top to bottom.</summary>
 		[Field ("MTKTextureLoaderCubeLayoutVertical")]
 		Vertical,
 	}
 
+	/// <summary>Controls whether the texture loader flips the source image vertically.</summary>
 	enum MTKTextureLoaderOrigin {
-		/// <summary>To be added.</summary>
+		/// <summary>Targets a top-left origin, flipping vertically if the source metadata specifies a bottom-left origin.</summary>
 		[Field ("MTKTextureLoaderOriginTopLeft")]
 		TopLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Targets a bottom-left origin, flipping vertically if the source metadata specifies a top-left origin.</summary>
 		[Field ("MTKTextureLoaderOriginBottomLeft")]
 		BottomLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>Always flips the texture vertically, regardless of the source origin.</summary>
 		[Field ("MTKTextureLoaderOriginFlippedVertically")]
 		FlippedVertically,
 	}

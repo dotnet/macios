@@ -1029,6 +1029,20 @@ If a project is an app extension.
 
 If a project is a binding project.
 
+## IsRemoteBuild
+
+Whether a library project built on Windows connects to the Mac.
+
+By default, library projects are built locally on Windows, and app projects
+connect to the Mac. Set this property to `true` to make a library project
+connect to the Mac anyway, for example to run custom targets on the Mac.
+
+This property may be removed in the future. If you need to set it, please
+[file an issue](https://github.com/dotnet/macios/issues/new/choose) and
+describe your use case.
+
+Only applicable to iOS projects (since only iOS projects can be built remotely from Windows).
+
 ## IsXPCService
 
 If a macOS extension is an xpc service.

@@ -18,9 +18,9 @@
 	</PropertyGroup>
 	
 	<Target Name="EvaluateRemoteBuild">
-		<PropertyGroup>
+		<PropertyGroup Condition="'$(_IsRemoteBuildSetByProject)' != 'true'">
 			<IsRemoteBuild>True</IsRemoteBuild>
-			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false'">False</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 

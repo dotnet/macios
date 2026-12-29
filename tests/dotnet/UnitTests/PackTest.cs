@@ -192,12 +192,12 @@ namespace Xamarin.Tests {
 		[TestCase (ApplePlatform.iOS, true, true)]
 		[TestCase (ApplePlatform.iOS, true, false)]
 		[TestCase (ApplePlatform.iOS, false, true)]
-		public void BindingXcFrameworksProjectOnRemoteWindowsAsRemoteBuild (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework)
+		public void BindingXcFrameworksProjectOnRemoteWindowsWithIsRemoteBuild (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework)
 		{
 			Configuration.IgnoreIfNotOnWindows ();
 			var properties = AddRemoteProperties ();
 			// This makes the library connect to the Mac, while the binding generator still runs locally.
-			properties ["BuildBindingProjectLocally"] = "false";
+			properties ["IsRemoteBuild"] = "true";
 			BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, properties);
 		}
 

@@ -115,8 +115,14 @@ namespace Darwin {
 		FS = -9,
 		/// <summary>Report an event explicitly triggered by the application.</summary>
 		User = -10,
+#if !XAMCORE_5_0
 		/// <summary>A legacy binding value for virtual memory events. Its numeric value does not match the current SDK's <c>EVFILT_VM</c> constant.</summary>
+		[Obsolete ("Use 'VirtualMemory' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		VM = -11,
+#endif
+		/// <summary>The virtual memory event filter (<c>EVFILT_VM</c>).</summary>
+		VirtualMemory = -12,
 	}
 
 	/// <summary>Filter-specific flags for kernel queue events. Some values have different meanings depending on the event filter.</summary>
@@ -176,8 +182,14 @@ namespace Darwin {
 		ProcSignal = 0x08000000,
 		/// <summary>Include the exit status when the caller is permitted to obtain it.</summary>
 		ProcExitStatus = 0x04000000,
+		/// <summary>Requests details about why a process exited (<c>NOTE_EXIT_DETAIL</c>).</summary>
+		ProcExitDetail = 0x02000000,
+#if !XAMCORE_5_0
 		/// <summary>A legacy resource-limit flag whose value now corresponds to <c>NOTE_EXIT_DETAIL</c>, which requests the reason a process exited.</summary>
-		ProcResourceEnd = 0x02000000,
+		[Obsolete ("Use 'ProcExitDetail' instead. This flag does not report resource limit events.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		ProcResourceEnd = ProcExitDetail,
+#endif
 
 		// iOS only
 		/// <summary>Legacy iOS notification that the monitored app became active.</summary>

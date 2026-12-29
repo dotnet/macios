@@ -356,22 +356,24 @@ namespace Xamarin.Tests {
 				}
 			}
 
-			properties ["EnablePackageSigning"] = "false";
-			File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (-1));
-			BuildAndAssertPackage (true, "Unsigned package after signing failure");
-			var failingPackager = Path.Combine (projectDirectory, "FailingProductBuild");
-			File.WriteAllText (failingPackager, "#!/bin/sh\nfor destination do :; done\nprintf 'Failed package' > \"$destination\"\nexit 1\n");
-			File.SetUnixFileMode (failingPackager, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-			properties ["ProductBuildPath"] = failingPackager;
-			for (var attempt = 0; attempt < 2; attempt++) {
-				var result = DotNet.AssertBuildFailure (projectPath, properties, target: "_CreateInstaller");
-				Assert.That (BinLog.ReadBuildEvents (result.BinLogPath).OfType<Microsoft.Build.Framework.TaskStartedEventArgs> ().Any (v => v.TaskName == "CreateInstallerPackage"), Is.True, "Retry failed packaging");
-				Assert.That (File.ReadAllText (packagePath), Is.EqualTo ("Failed package"), "Failed packager wrote output");
-				File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (1));
+			if (!OperatingSystem.IsWindows ()) {
+				properties ["EnablePackageSigning"] = "false";
+				File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (-1));
+				BuildAndAssertPackage (true, "Unsigned package after signing failure");
+				var failingPackager = Path.Combine (projectDirectory, "FailingProductBuild");
+				File.WriteAllText (failingPackager, "#!/bin/sh\nfor destination do :; done\nprintf 'Failed package' > \"$destination\"\nexit 1\n");
+				File.SetUnixFileMode (failingPackager, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+				properties ["ProductBuildPath"] = failingPackager;
+				for (var attempt = 0; attempt < 2; attempt++) {
+					var result = DotNet.AssertBuildFailure (projectPath, properties, target: "_CreateInstaller");
+					Assert.That (BinLog.ReadBuildEvents (result.BinLogPath).OfType<Microsoft.Build.Framework.TaskStartedEventArgs> ().Any (v => v.TaskName == "CreateInstallerPackage"), Is.True, "Retry failed packaging");
+					Assert.That (File.ReadAllText (packagePath), Is.EqualTo ("Failed package"), "Failed packager wrote output");
+					File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (1));
+				}
+				properties.Remove ("ProductBuildPath");
+				BuildAndAssertPackage (true, "Successful retry after failed packaging");
+				BuildAndAssertPackage (false, "Unchanged successful package after retry");
 			}
-			properties.Remove ("ProductBuildPath");
-			BuildAndAssertPackage (true, "Successful retry after failed packaging");
-			BuildAndAssertPackage (false, "Unchanged successful package after retry");
 		}
 
 		[Test]

@@ -938,7 +938,7 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					}
 
 					// Only generated [Field] getters are rewritten, other callers may use Dlfcn.CacheStruct in any way they want.
-					if (!IsFieldPropertyGetter (method)) {
+					if (!IsFieldPropertyGetter (method, symbolName)) {
 						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
 						continue;
 					}
@@ -946,6 +946,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					// The generated code for CacheStruct has the same IL sequence as for CachePointer.
 					if (!IsGeneratedCacheMethod (method, symbolName))
 						continue;
+
+					// The generated code stores the cache in a private static array in the same type. Don't remove the use of any other storage, someone else might use it.
+					if (!IsPrivateCacheArray (method)) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
 
 					//
 					// we're going to replace the entire method body (including the caching) with:
@@ -1139,15 +1145,27 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		method.DebugInformation.Scope = null;
 	}
 
-	static bool IsFieldPropertyGetter (MethodDefinition method)
+	static bool IsFieldPropertyGetter (MethodDefinition method, string symbolName)
 	{
 		if (!method.IsGetter || !method.DeclaringType.HasProperties)
 			return false;
 		foreach (var property in method.DeclaringType.Properties) {
 			if (property.GetMethod == method)
-				return property.CustomAttributes.Any (v => v.AttributeType.Name == "FieldAttribute");
+				return property.CustomAttributes.Any (v => v.AttributeType.Is ("Foundation", "FieldAttribute") && v.ConstructorArguments.Count > 0 && v.ConstructorArguments [0].Value is string fieldSymbol && fieldSymbol == symbolName);
 		}
 		return false;
+	}
+
+	// Checks that the first instruction loads a private static IntPtr[] field declared in the method's own type.
+	static bool IsPrivateCacheArray (MethodDefinition method)
+	{
+		var instr = method.Body.Instructions.First (v => v.OpCode != OpCodes.Nop);
+		if (instr.OpCode != OpCodes.Ldsfld || instr.Operand is not FieldReference fr)
+			return false;
+		var field = fr.Resolve ();
+		if (field is null || field.DeclaringType != method.DeclaringType || !field.IsStatic || !field.IsPrivate)
+			return false;
+		return field.FieldType is ArrayType at && at.Rank == 1 && at.ElementType.Is ("System", "IntPtr");
 	}
 
 	static string FormatMethod (MethodReference method)

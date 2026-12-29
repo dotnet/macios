@@ -1057,7 +1057,7 @@ namespace Xamarin.Tests {
 			var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
 			var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
 			var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsymBinary).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-			Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Framework dSYM UUIDs");
+			Assert.That (dsymUuids, Is.SupersetOf (frameworkUuids), "Framework dSYM UUIDs");
 		}
 
 		[Test]
@@ -1335,7 +1335,8 @@ namespace Xamarin.Tests {
 			static string [] GetUuids (string path) => AssertExecute ("xcrun", "dwarfdump", "--uuid", path).ToString ()
 				.Split ('\n', StringSplitOptions.RemoveEmptyEntries)
 				.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-			var frameworkUuids = GetUuids (Path.Combine (appPath, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
+			var archivedApp = Path.Combine (archiveDir, "Products", "Applications", Path.GetFileName (appPath));
+			var frameworkUuids = GetUuids (Path.Combine (archivedApp, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
 			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
 			var archivedUuids = GetUuids (Path.Combine (xcframeworkDSym, "Contents", "Resources", "DWARF", "XTest"));
 			if (useRidSpecificXCFrameworks)

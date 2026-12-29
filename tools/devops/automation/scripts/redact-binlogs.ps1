@@ -48,16 +48,19 @@ try {
         throw "Could not install binlogtool (exit code $LASTEXITCODE)."
     }
 
-    foreach ($binlog in $binlogs) {
-        if ($binlog.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-            throw 'Cannot redact a linked binlog.'
-        }
+    if ($binlogs | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) {
+        throw 'Cannot redact a linked binlog.'
+    }
 
-        # Tool diagnostics can contain unredacted data.
-        & $DotnetPath tool run binlogtool redact "--input:$($binlog.FullName)" --in-place @tokens *> $null
-        if ($LASTEXITCODE -ne 0) {
-            throw "Could not redact '$($binlog.FullName)' (exit code $LASTEXITCODE)."
-        }
+    # Pass the secrets in a response file (one argument per line) to keep them off the command line,
+    # and redact all binlogs in a single run.
+    $responseFile = Join-Path $toolDirectory 'redact.rsp'
+    Set-Content -LiteralPath $responseFile -Value (@('--in-place') + @($binlogs | ForEach-Object { "--input:$($_.FullName)" }) + $tokens)
+
+    # Tool diagnostics can contain unredacted data.
+    & $DotnetPath tool run binlogtool redact "@$responseFile" *> $null
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not redact the binlogs (exit code $LASTEXITCODE)."
     }
     Write-Host "Redacted $($binlogs.Count) binlog(s)."
 } finally {

@@ -109,7 +109,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 
 		new ManagedRegistrarStep ().Process (context);
 
-		var companion = config.RegistrarCompanionAssemblies [assembly];
+		var companion = RegistrarCompanionAssembly.GetOrCreate (config, assembly);
 		var factory = assembly.MainModule.Types.Single (v => v.Name == "FactoryBase").Methods.Single (v => v.Overrides.Count > 0);
 		Assert.That (config.AssemblyTrampolineInfos [assembly].Select (v => v.Target.Name), Does.Contain ("Accept"), "Exported conversion generated");
 		Assert.That (companion.AccessesAssemblies, Does.Contain (wrapperAssembly), "Relocated trampoline can access the requested wrapper");

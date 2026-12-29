@@ -52,11 +52,7 @@ namespace Xamarin.Tests {
 			var rv = DotNet.AssertBuild (project_path, properties);
 
 			// Verify that the trimmer didn't run: when there's nothing for the trimmer to do, the
-			// 'ILLink' target isn't executed. We check the executed targets instead of the
-			// 'PublishTrimmed' property value, because 'PublishTrimmed' is computed inside a target,
-			// and target-assigned property values are only logged in the binlog when property tracking
-			// is enabled (the 'MsBuildLogPropertyTracking' environment variable), which isn't the case
-			// on CI.
+			// 'ILLink' target isn't executed.
 			var targets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetNotExecuted (targets, "ILLink", "The trimmer should not have executed.");
 		}

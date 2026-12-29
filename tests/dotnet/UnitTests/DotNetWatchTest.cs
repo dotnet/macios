@@ -49,6 +49,26 @@ namespace Xamarin.Tests {
 			DotNetWatchImpl (platform, enableSandbox: false, usePhysicalDevice: true, connectionMode: "wifi");
 		}
 
+		[Test]
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.MacOSX)]
+		public void TrimmingNotSupported (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var projectPath = GetProjectPath ("HotReloadTestApp", platform: platform);
+			Clean (projectPath);
+			var linkModeName = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
+			var properties = GetDefaultProperties (GetDefaultRuntimeIdentifier (platform));
+			properties [linkModeName] = "SdkOnly";
+			properties ["_IsHotReloadLaunch"] = "true";
+
+			// 'dotnet watch' launches the app without running the Build target, so don't run it here either.
+			var rv = DotNet.AssertBuildFailure (projectPath, properties, target: "_ValidateHotReloadConfiguration");
+			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
+			AssertErrorMessages (errors, $"Can't use Hot Reload or 'dotnet watch' if any assemblies are trimmed. Set '{linkModeName}=None' in the project file to disable trimming.");
+		}
+
 		void DotNetWatchImpl (ApplePlatform platform, bool enableSandbox, bool usePhysicalDevice, string connectionMode = "usb")
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);

@@ -85,7 +85,7 @@ namespace ARKit {
 		WorldTrackingFailed = 200,
 		/// <summary>Geotracking isn't available at the device's current location.</summary>
 		GeoTrackingNotAvailableAtLocation = 201,
-		/// <summary>Geotracking failed at runtime.</summary>
+		/// <summary>Geotracking failed at runtime, because the localization imagery didn't match the images captured by the device's camera.</summary>
 		GeoTrackingFailed = 202,
 		/// <summary>A reference image is invalid.</summary>
 		InvalidReferenceImage = 300,

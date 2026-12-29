@@ -33,7 +33,7 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			if (ArgumentList is not null && !string.IsNullOrEmpty (Arguments)) {
-				Log.LogError (MSBStrings.RunProcessConflictingArguments);
+				Log.LogError (7301, null, MSBStrings.E7301); // RunProcess accepts either Arguments or ArgumentList, but not both.
 				return false;
 			}
 			using var process = new Process ();
@@ -85,15 +85,15 @@ namespace Xamarin.MacDev.Tasks {
 				cancellation.Token.ThrowIfCancellationRequested ();
 				ExitCode = process.ExitCode;
 				if (ExitCode != 0)
-					Log.LogError (MSBStrings.E0117, Executable, ExitCode);
+					Log.LogError (117, null, MSBStrings.E0117, Executable, ExitCode); // {0} exited with code {1}
 			} catch (OperationCanceledException) {
 				if (readingOutput) {
 					process.CancelOutputRead ();
 					process.CancelErrorRead ();
 				}
-				Log.LogError (MSBStrings.RunProcessCancelled, Executable);
+				Log.LogError (7302, null, MSBStrings.E7302, Executable); // Running '{0}' was cancelled.
 			} catch (Exception ex) when (ex is Win32Exception || ex is InvalidOperationException || ex is IOException) {
-				Log.LogError (MSBStrings.RunProcessFailed, Executable, ex.Message);
+				Log.LogError (7303, null, MSBStrings.E7303, Executable, ex.Message); // Could not run '{0}': {1}
 			} finally {
 				lock (processLock)
 					runningProcess = null;
@@ -107,14 +107,16 @@ namespace Xamarin.MacDev.Tasks {
 				cancellation.Cancel ();
 				try {
 					if (runningProcess is not null && !runningProcess.HasExited) {
+#pragma warning disable MSBuildTask0001 // Only terminate the child process started by this task, never the MSBuild host.
 #if NET
 						runningProcess.Kill (entireProcessTree: true);
 #else
 						runningProcess.Kill ();
 #endif
+#pragma warning restore MSBuildTask0001
 					}
 				} catch (Exception ex) when (ex is Win32Exception || ex is InvalidOperationException) {
-					Log.LogError (MSBStrings.RunProcessCancelFailed, Executable, ex.Message);
+					Log.LogError (7304, null, MSBStrings.E7304, Executable, ex.Message); // Could not cancel '{0}': {1}
 				}
 			}
 		}

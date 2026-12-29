@@ -13,38 +13,51 @@ using NSImage = Foundation.NSObject;
 
 namespace QuickLookThumbnailing {
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the errors that can occur when generating thumbnails.</summary>
 	[Native]
 	[ErrorDomain ("QLThumbnailErrorDomain")]
 	enum QLThumbnailError : long {
+		/// <summary>The thumbnail could not be generated.</summary>
 		GenerationFailed,
+		/// <summary>The thumbnail could not be saved to the requested URL.</summary>
 		SavingToUrlFailed,
+		/// <summary>No cached thumbnail is available.</summary>
 		NoCachedThumbnail,
+		/// <summary>No thumbnail is available in the cloud.</summary>
 		NoCloudThumbnail,
+		/// <summary>The thumbnail request is invalid.</summary>
 		RequestInvalid,
+		/// <summary>The thumbnail request was cancelled.</summary>
 		RequestCancelled,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the kinds of thumbnail representation that a request can ask for.</summary>
 	[Flags]
 	[Native]
 	enum QLThumbnailGenerationRequestRepresentationTypes : ulong {
+		/// <summary>No representation is requested.</summary>
 		None = 0,
+		/// <summary>Request an icon that represents the file type. Its size may not match the requested size.</summary>
 		Icon = 1,
+		/// <summary>Request a thumbnail that may come from a cache or from a quick, low quality generation. Its size may not match the requested size.</summary>
 		LowQualityThumbnail = 1 << 1,
+		/// <summary>Request a thumbnail that satisfies the parameters of the request.</summary>
 		Thumbnail = 1 << 2,
+		/// <summary>Request all representation types.</summary>
 		All = UInt64.MaxValue,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the kinds of thumbnail representation.</summary>
 	[Native]
 	public enum QLThumbnailRepresentationType : long {
+		/// <summary>An icon for the file type, provided by the system. It may not satisfy the parameters of the request.</summary>
 		Icon = 0,
+		/// <summary>A thumbnail from a cache or from a low quality generation. It may not satisfy the parameters of the request.</summary>
 		LowQualityThumbnail = 1,
+		/// <summary>The final thumbnail, which satisfies the parameters of the request.</summary>
 		Thumbnail = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface QLThumbnailGenerator {
@@ -77,7 +90,6 @@ namespace QuickLookThumbnailing {
 		void SaveBestRepresentationAsContent (QLThumbnailGenerationRequest request, NSUrl fileUrl, string contentType, Action<NSError> completionHandler);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface QLThumbnailGenerationRequest : NSCopying, NSSecureCoding {
@@ -101,12 +113,10 @@ namespace QuickLookThumbnailing {
 		QLThumbnailGenerationRequestRepresentationTypes RepresentationTypes { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[NullAllowed, Export ("contentType", ArgumentSemantic.Copy)]
 		UTType ContentType { get; set; }
 	}
 
-	[MacCatalyst (13, 0)]
 	[BaseType (typeof (NSObject))]
 	interface QLThumbnailRepresentation {
 
@@ -117,7 +127,6 @@ namespace QuickLookThumbnailing {
 		CGImage CGImage { get; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("UIImage", ArgumentSemantic.Strong)]
 		UIImage UIImage { get; }
 
@@ -126,14 +135,13 @@ namespace QuickLookThumbnailing {
 		[Export ("NSImage", ArgumentSemantic.Strong)]
 		NSImage NSImage { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("contentRect")]
 		CGRect ContentRect { get; }
 	}
 }
 
 namespace QuickLookThumbnailing {
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface QLThumbnailProvider {
 		[Export ("provideThumbnailForFileRequest:completionHandler:")]
@@ -141,12 +149,11 @@ namespace QuickLookThumbnailing {
 	}
 
 	[ThreadSafe] // Members get called inside 'QLThumbnailProvider.ProvideThumbnail' which runs on a background thread.
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface QLThumbnailReply {
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("extensionBadge")]
 		string ExtensionBadge { get; set; }
 
@@ -164,7 +171,6 @@ namespace QuickLookThumbnailing {
 	}
 
 	[ThreadSafe]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface QLFileThumbnailRequest {
 		[Export ("maximumSize")]

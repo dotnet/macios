@@ -54,6 +54,7 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task, expectedErrorCount: 1);
 
 			Assert.That (task.ExitCode, Is.EqualTo (42), "process exit code");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT0117"), "diagnostic code");
 		}
 
 		[Test]
@@ -67,6 +68,7 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (task, expectedErrorCount: 1);
 
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain ("either Arguments or ArgumentList"), "argument validation");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7301"), "diagnostic code");
 		}
 
 		[Test]
@@ -79,6 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (execution.Wait (TimeSpan.FromSeconds (10)), Is.True, "bounded cancellation");
 			Assert.That (execution.Result, Is.False, "cancelled task");
 			Assert.That (Engine.Logger.ErrorEvents.Single ().Message, Does.Contain ("was cancelled"), "cancellation error");
+			Assert.That (Engine.Logger.ErrorEvents.Single ().Code, Is.EqualTo ("MT7302"), "diagnostic code");
 		}
 
 		[TestCase (false)]

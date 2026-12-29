@@ -13,10 +13,12 @@ using System.Collections.Generic;
 using System.Collections;
 
 namespace Foundation {
-#if false // https://github.com/dotnet/macios/issues/15577
+	/// <summary>Compares two objects when calculating an ordered collection difference.</summary>
+	/// <typeparam name="TValue">The type of objects to compare.</typeparam>
+	/// <param name="first">The first object to compare.</param>
+	/// <param name="second">The second object to compare.</param>
+	/// <returns><see langword="true" /> if the objects are equivalent; otherwise, <see langword="false" />.</returns>
 	public delegate bool NSOrderedCollectionDifferenceEquivalenceTest<TValue> (TValue? first, TValue? second);
-	internal delegate bool NSOrderedCollectionDifferenceEquivalenceTestProxy (IntPtr blockLiteral, /* NSObject */ IntPtr first, /* NSObject */ IntPtr second);
-#endif
 	/// <typeparam name="TKey">To be added.</typeparam>
 	///     <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
@@ -125,47 +127,50 @@ namespace Foundation {
 			return base.ToArray<TKey> ();
 		}
 
-#if false // https://github.com/dotnet/macios/issues/15577
-
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
-		public NSOrderedCollectionDifference<TKey>? GetDifference (TKey[] other, NSOrderedCollectionDifferenceCalculationOptions options)
-			=> Runtime.GetNSObject <NSOrderedCollectionDifference<TKey>> (_GetDifference (NSArray.FromNSObjects (other), options));
-
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
-		public NSOrderedCollectionDifference<TKey>? GetDifference (TKey[] other)
-			=> Runtime.GetNSObject <NSOrderedCollectionDifference<TKey>> (_GetDifference (NSArray.FromNSObjects (other)));
-
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
-		public TKey[]? GetArrayByApplyingDifference (NSOrderedCollectionDifference difference)
-			=> NSArray.ArrayFromHandle<TKey> (_GetArrayByApplyingDifference (difference));
-		static readonly NSOrderedCollectionDifferenceEquivalenceTestProxy static_DiffEqualityGeneric = DiffEqualityHandlerGeneric;
-
-		[MonoPInvokeCallback (typeof (NSOrderedCollectionDifferenceEquivalenceTestProxy))]
-		static bool DiffEqualityHandlerGeneric (IntPtr block, IntPtr first, IntPtr second)
+		/// <summary>Calculates the changes needed to transform another array into this array.</summary>
+		/// <param name="other">The original array.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="other" /> is <see langword="null" />.</exception>
+		public NSOrderedCollectionDifference<TKey>? GetDifference (TKey [] other, NSOrderedCollectionDifferenceCalculationOptions options)
 		{
-			var callback = BlockLiteral.GetTarget<NSOrderedCollectionDifferenceEquivalenceTest<TKey>> (block);
-			if (callback is not null) {
-				var nsFirst = Runtime.GetINativeObject<TKey> (first, false);
-				var nsSecond = Runtime.GetINativeObject<TKey> (second, false);
-				return callback (nsFirst, nsSecond);
-			}
-			return false;
+			ArgumentNullException.ThrowIfNull (other);
+			using var array = NSArray.FromNSObjects (other);
+			return Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifference (array, options));
 		}
 
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
-		public NSOrderedCollectionDifference<TKey>? GetDifferenceFromArray (NSArray<TKey> other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest<TKey> equivalenceTest) 
+		/// <summary>Calculates the changes needed to transform another array into this array.</summary>
+		/// <param name="other">The original array.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="other" /> is <see langword="null" />.</exception>
+		public NSOrderedCollectionDifference<TKey>? GetDifference (TKey [] other)
+		{
+			ArgumentNullException.ThrowIfNull (other);
+			using var array = NSArray.FromNSObjects (other);
+			return Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifference (array));
+		}
+
+		/// <summary>Creates an array by applying the specified changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <returns>The resulting array, or <see langword="null" /> if the changes cannot be applied.</returns>
+		public new TKey? []? GetArrayByApplyingDifference (NSOrderedCollectionDifference difference)
+			=> NSArray.ArrayFromHandle<TKey> (_GetArrayByApplyingDifference (difference));
+
+		/// <summary>Calculates the changes from another array to this array using a custom comparison.</summary>
+		/// <param name="other">The original array.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <param name="equivalenceTest">Determines whether two objects are equivalent.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="equivalenceTest" /> is <see langword="null" />.</exception>
+		public NSOrderedCollectionDifference<TKey>? GetDifferenceFromArray (NSArray<TKey> other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest<TKey> equivalenceTest)
 		{
 			if (equivalenceTest is null)
 				throw new ArgumentNullException (nameof (equivalenceTest));
 
-			var block = new BlockLiteral ();
-			block.SetupBlock (static_DiffEqualityGeneric, equivalenceTest);
-			try {
-				return Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifferenceFromArray (other, options, ref block));
-			} finally {
-				block.CleanupBlock ();
+			unsafe {
+				using var block = NSOrderedCollectionDifference.CreateEquivalenceTestBlock ((first, second) => equivalenceTest (NSOrderedCollectionChange<TKey>.GetObject (first), NSOrderedCollectionChange<TKey>.GetObject (second)));
+				return Runtime.GetNSObject<NSOrderedCollectionDifference<TKey>> (_GetDifferenceFromArray (other, options, &block));
 			}
 		}
-#endif
 	}
 }

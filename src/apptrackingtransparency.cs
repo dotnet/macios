@@ -9,7 +9,6 @@ namespace AppTrackingTransparency {
 
 	/// <summary>Enumerates the user's tracking authorization status for the app.</summary>
 	[iOS (14, 0), TV (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[Native]
 	public enum ATTrackingManagerAuthorizationStatus : ulong {
 		/// <summary>The user hasn't made a tracking authorization decision. This is the case before the app asks, and also when the user selects the additional-information button in the expanded-consent prompt.</summary>
@@ -23,7 +22,6 @@ namespace AppTrackingTransparency {
 	}
 
 	[iOS (14, 0), TV (14, 0)]
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ATTrackingManager {

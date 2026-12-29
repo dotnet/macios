@@ -461,7 +461,7 @@ class GitHubComments {
         $commentToHide = $this.GetCommentIdentifier($commentId)
 
         foreach ($c in $prComments) {
-          if ($c.Author -eq "vs-mobiletools-engineering-service2") {
+          if ($c.Author -in @("vs-mobiletools-engineering-service2", "MauiBot")) {
             if ($c.Body.Contains($CommentToHide)) {
               $botComments.Add($c)
             }

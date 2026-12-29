@@ -16,6 +16,8 @@ using Xamarin.Messaging.Build.Client;
 using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
+	// Chooses each app extension's destination from its manifest and determines whether it needs copying.
+	// For remote builds, the copy checks run on the Mac, where the source bundles and outputs reside.
 	public class ResolveAppExtensionReferences : XamarinTask, ITaskCallback {
 		[Required]
 		public string AppBundlePath { get; set; } = "";
@@ -56,14 +58,14 @@ namespace Xamarin.MacDev.Tasks {
 					try {
 						plist = PDictionary.OpenFile (manifestPath);
 					} catch (Exception ex) {
-						Log.LogError (10, manifestPath, MSBStrings.E0010, manifestPath, ex.Message);
+						Log.LogError (10, manifestPath, MSBStrings.E0010, manifestPath, ex.Message); // Error loading '{0}': {1}
 						continue;
 					}
 
 					var legacy = plist.Get<PDictionary> ("NSExtension");
 					var extensionKit = plist.Get<PDictionary> ("EXAppExtensionAttributes");
 					if ((legacy is null) == (extensionKit is null)) {
-						Log.LogError (7236, manifestPath, MSBStrings.E7236, manifestPath);
+						Log.LogError (7236, manifestPath, MSBStrings.E7236, manifestPath); // The app extension manifest '{0}' must contain exactly one of the NSExtension and EXAppExtensionAttributes dictionaries.
 						continue;
 					}
 

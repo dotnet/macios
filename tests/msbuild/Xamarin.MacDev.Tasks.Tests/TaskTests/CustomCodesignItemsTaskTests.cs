@@ -105,6 +105,33 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void HardenedRuntimeCustomDependency (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
+			[Values (2u, 6u, 8u)] uint fileType,
+			[Values] bool disableLibraryValidation)
+		{
+			var task = CreateComputeTask (CustomItem ("Contents/Helpers/plugin.so"));
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			var path = WriteMachO (task.AppBundleDir, "Contents/Helpers/plugin.so", fileType);
+			var bundle = new TaskItem ("App.app");
+			bundle.SetMetadata ("CodesignSigningKey", "-");
+			bundle.SetMetadata ("CodesignUseHardenedRuntime", "true");
+			var entitlementsPath = Path.Combine (task.AppBundleDir, "Entitlements.plist");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (disableLibraryValidation) },
+			}.Save (entitlementsPath);
+			bundle.SetMetadata ("CodesignEntitlements", entitlementsPath);
+			task.CodesignBundle = new [] { bundle };
+			// Skipping re-signing a dependency does not remove it from the bundle.
+			task.SkipCodesignItems = new [] { new TaskItem (path) };
+
+			var expectError = fileType != 2 && !disableLibraryValidation;
+			ExecuteTask (task, expectError ? 1 : 0);
+			if (expectError)
+				Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (path), "Custom dependency diagnostic");
+		}
+
+		[Test]
 		public void DiscoversFromBundleRoot ()
 		{
 			var task = CreateComputeTask (CustomItem (".", "**/*"));

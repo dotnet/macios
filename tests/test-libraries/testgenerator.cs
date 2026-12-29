@@ -544,7 +544,6 @@ namespace Bindings.Test {
 			w.AppendLine ();
 			w.AppendLine ($"\t\t[Export (\"get{v.Managed}NumberNonNullable\")]");
 			w.AppendLine ($"\t\t[return: BindAs (typeof ({v.Managed}))]");
-			w.AppendLine ($"\t\t[return: NullAllowed] // This should be the default");
 			w.AppendLine ($"\t\tNSNumber Get{v.Managed}NumberNonNullable ();");
 
 			w.AppendLine ();
@@ -661,7 +660,6 @@ namespace Bindings.Test {
 			w.AppendLine ();
 			w.AppendLine ($"\t\t[Export (\"get{v.Managed}ValueNonNullable\")]");
 			w.AppendLine ($"\t\t[return: BindAs (typeof ({v.Managed}))]");
-			w.AppendLine ($"\t\t[return: NullAllowed] // This should be the default");
 			w.AppendLine ($"\t\tNSValue Get{v.Managed}ValueNonNullable ();");
 
 			w.AppendLine ();

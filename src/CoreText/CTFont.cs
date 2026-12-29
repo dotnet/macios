@@ -41,247 +41,243 @@ using CGGlyph = System.UInt16;
 namespace CoreText {
 
 	/// <summary>Options used when creating new instances of the <see cref="CoreText.CTFont" /> class.</summary>
-	///     <remarks>
-	///     </remarks>
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
 	public enum CTFontOptions : ulong {
-		/// <summary>Use default options.</summary>
+		/// <summary>Use the default options.</summary>
 		Default = 0,
-		/// <summary>Prevents font activation.</summary>
+		/// <summary>Prevent automatic font activation. This option is only available on macOS.</summary>
 		PreventAutoActivation = 1 << 0,
+		/// <summary>Prevent automatic font download.</summary>
 		[SupportedOSPlatform ("tvos16.0")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios16.0")]
 		[SupportedOSPlatform ("maccatalyst")]
 		PreventAutoDownload = 1 << 1,
-		/// <summary>Give preferences to Apple/System fonts.</summary>
+		/// <summary>Prefer Apple system fonts when matching fonts.</summary>
 		PreferSystemFont = 1 << 2,
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
-	/// <summary>An enumeration whose values specify the intended use of a font. Used with <see cref="CTFont.CTFont(CTFontUIFontType, nfloat, System.String)" /></summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>An enumeration whose values specify the intended use of a font. Used with <see cref="CTFont.CTFont(CTFontUIFontType, nfloat, System.String)" />.</summary>
 	public enum CTFontUIFontType : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No user interface font type.</summary>
 		None = unchecked((uint) (-1)),
-		/// <summary>To be added.</summary>
+		/// <summary>The default font for user documents.</summary>
 		User = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The default fixed-pitch font for user documents.</summary>
 		UserFixedPitch = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The system font.</summary>
 		System = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The emphasized (bold) system font.</summary>
 		EmphasizedSystem = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The small system font.</summary>
 		SmallSystem = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The small emphasized (bold) system font.</summary>
 		SmallEmphasizedSystem = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The mini system font.</summary>
 		MiniSystem = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The mini emphasized (bold) system font.</summary>
 		MiniEmphasizedSystem = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for views, such as lists and tables.</summary>
 		Views = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The default font for applications.</summary>
 		Application = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for labels.</summary>
 		Label = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu titles.</summary>
 		MenuTitle = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu items.</summary>
 		MenuItem = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu item marks, such as check marks.</summary>
 		MenuItemMark = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for menu item command key equivalents.</summary>
 		MenuItemCmdKey = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for window titles.</summary>
 		WindowTitle = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for push buttons.</summary>
 		PushButton = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for utility window titles.</summary>
 		UtilityWindowTitle = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for alert headers.</summary>
 		AlertHeader = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for system details.</summary>
 		SystemDetail = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>The emphasized (bold) font for system details.</summary>
 		EmphasizedSystemDetail = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for toolbars.</summary>
 		Toolbar = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for small toolbars.</summary>
 		SmallToolbar = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for messages.</summary>
 		Message = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for palettes.</summary>
 		Palette = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for tooltips.</summary>
 		ToolTip = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>The font for the content of controls.</summary>
 		ControlContent = 26,
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
 	/// <summary>An enumeration whose values represent tags for accessing font-table data.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum CTFontTable : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The baseline data table (<c>BASE</c>).</summary>
 		BaselineBASE = 0x42415345,  // 'BASE'
-		/// <summary>To be added.</summary>
+		/// <summary>The color bitmap data table (<c>CBDT</c>).</summary>
 		ColorBitmapData = 0x43424454,  // 'CBDT'
-		/// <summary>To be added.</summary>
+		/// <summary>The color bitmap location data table (<c>CBLC</c>).</summary>
 		ColorBitmapLocationData = 0x43424c43,  // 'CBLC'
-		/// <summary>To be added.</summary>
+		/// <summary>The Compact Font Format 1.0 table (<c>CFF </c>).</summary>
 		PostscriptFontProgram = 0x43464620,  // 'CFF '
-		/// <summary>To be added.</summary>
+		/// <summary>The Compact Font Format 2.0 table (<c>CFF2</c>).</summary>
 		CompactFontFormat2 = 0x43464632,  // 'CFF2'
-		/// <summary>To be added.</summary>
+		/// <summary>The color table (<c>COLR</c>).</summary>
 		ColorTable = 0x434f4c52,  // 'COLR'
-		/// <summary>To be added.</summary>
+		/// <summary>The color palette table (<c>CPAL</c>).</summary>
 		ColorPaletteTable = 0x4350414c,  // 'CPAL'
-		/// <summary>To be added.</summary>
+		/// <summary>The digital signature table (<c>DSIG</c>).</summary>
 		DigitalSignature = 0x44534947,  // 'DSIG'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap data table (<c>EBDT</c>).</summary>
 		EmbeddedBitmap = 0x45424454,  // 'EBDT'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap location data table (<c>EBLC</c>).</summary>
 		EmbeddedBitmapLocation = 0x45424c43,  // 'EBLC'
-		/// <summary>To be added.</summary>
+		/// <summary>The embedded bitmap scaling data table (<c>EBSC</c>).</summary>
 		EmbeddedBitmapScaling = 0x45425343,  // 'EBSC'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph definition data table (<c>GDEF</c>).</summary>
 		GlyphDefinition = 0x47444546,  // 'GDEF'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph positioning data table (<c>GPOS</c>).</summary>
 		GlyphPositioning = 0x47504f53,  // 'GPOS'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph substitution data table (<c>GSUB</c>).</summary>
 		GlyphSubstitution = 0x47535542,  // 'GSUB'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal metrics variations table (<c>HVAR</c>).</summary>
 		HorizontalMetricsVariations = 0x48564152,  // 'HVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The justification data table (<c>JSTF</c>).</summary>
 		JustificationJSTF = 0x4a535446,  // 'JSTF'
-		/// <summary>To be added.</summary>
+		/// <summary>The linear threshold data table (<c>LTSH</c>).</summary>
 		LinearThreshold = 0x4c545348,  // 'LTSH'
-		/// <summary>To be added.</summary>
+		/// <summary>The math layout data table (<c>MATH</c>).</summary>
 		MathLayoutData = 0x4d415448,  // 'MATH'
-		/// <summary>To be added.</summary>
+		/// <summary>The merge table (<c>MERG</c>).</summary>
 		Merge = 0x4d455247,  // 'MERG'
-		/// <summary>To be added.</summary>
+		/// <summary>The metrics variations table (<c>MVAR</c>).</summary>
 		MetricsVariations = 0x4d564152,  // 'MVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The OS/2 and Windows-specific metrics table (<c>OS/2</c>).</summary>
 		WindowsSpecificMetrics = 0x4f532f32,  // 'OS2 '
-		/// <summary>To be added.</summary>
+		/// <summary>The PCL 5 data table (<c>PCLT</c>).</summary>
 		Pcl5Data = 0x50434c54,  // 'PCLT'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical device metrics table (<c>VDMX</c>).</summary>
 		VerticalDeviceMetrics = 0x56444d58,  // 'VDMX'
-		/// <summary>To be added.</summary>
+		/// <summary>The style attributes table (<c>STAT</c>).</summary>
 		StyleAttributes = 0x53544154,  // 'STAT'
-		/// <summary>To be added.</summary>
+		/// <summary>The Scalable Vector Graphics table (<c>SVG </c>).</summary>
 		ScalableVectorGraphics = 0x53564720,  // 'SVG '
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical origin table (<c>VORG</c>).</summary>
 		VerticalOrigin = 0x564f5247,  // 'VORG'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical metrics variations table (<c>VVAR</c>).</summary>
 		VerticalMetricsVariations = 0x56564152,  // 'VVAR'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph reference table (<c>Zapf</c>).</summary>
 		GlyphReference = 0x5a617066,  // 'Zapf'
-		/// <summary>To be added.</summary>
+		/// <summary>The accent attachment table (<c>acnt</c>).</summary>
 		AccentAttachment = 0x61636e74,  // 'Acnt'
-		/// <summary>To be added.</summary>
+		/// <summary>The anchor points table (<c>ankr</c>).</summary>
 		AnchorPoints = 0x616e6b72,  // 'ankr'
-		/// <summary>To be added.</summary>
+		/// <summary>The axis variations table (<c>avar</c>).</summary>
 		AxisVariation = 0x61766172,  // 'Avar'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap data table (<c>bdat</c>).</summary>
 		BitmapData = 0x62646174,  // 'Bdat'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap font header table (<c>bhed</c>).</summary>
 		BitmapFontHeader = 0x62686564,  // 'Bhed'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap location table (<c>bloc</c>).</summary>
 		BitmapLocation = 0x626c6f63,  // 'Bloc'
-		/// <summary>To be added.</summary>
+		/// <summary>The baseline table (<c>bsln</c>).</summary>
 		BaselineBsln = 0x62736c6e,  // 'Bsln'
-		/// <summary>To be added.</summary>
+		/// <summary>The character to glyph mapping table (<c>cmap</c>).</summary>
 		CharacterToGlyphMapping = 0x636d6170,  // 'Cmap'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table variations table (<c>cvar</c>).</summary>
 		ControlValueTableVariation = 0x63766172,  // 'Cvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table (<c>cvt </c>).</summary>
 		ControlValueTable = 0x63767420,  // 'Cvt '
-		/// <summary>To be added.</summary>
+		/// <summary>The font descriptor table (<c>fdsc</c>).</summary>
 		FontDescriptor = 0x66647363,  // 'Fdsc'
-		/// <summary>To be added.</summary>
+		/// <summary>The layout feature table (<c>feat</c>).</summary>
 		LayoutFeature = 0x66656174,  // 'Feat'
-		/// <summary>To be added.</summary>
+		/// <summary>The font metrics table (<c>fmtx</c>).</summary>
 		FontMetrics = 0x666d7478,  // 'Fmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The <c>FOND</c> and <c>NFNT</c> data table (<c>fond</c>).</summary>
 		FondAndNfntData = 0x666f6e64,  // 'fond'
-		/// <summary>To be added.</summary>
+		/// <summary>The font program table (<c>fpgm</c>).</summary>
 		FontProgram = 0x6670676d,  // 'Fpgm'
-		/// <summary>To be added.</summary>
+		/// <summary>The font variations table (<c>fvar</c>).</summary>
 		FontVariation = 0x66766172,  // 'Fvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The grid-fitting and scan-conversion table (<c>gasp</c>).</summary>
 		GridFitting = 0x67617370,  // 'Gasp'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph data table (<c>glyf</c>).</summary>
 		GlyphData = 0x676c7966,  // 'Glyf'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph variations table (<c>gvar</c>).</summary>
 		GlyphVariation = 0x67766172,  // 'Gvar'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal device metrics table (<c>hdmx</c>).</summary>
 		HorizontalDeviceMetrics = 0x68646d78,  // 'Hdmx'
-		/// <summary>To be added.</summary>
+		/// <summary>The font header table (<c>head</c>).</summary>
 		FontHeader = 0x68656164,  // 'Head'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal header table (<c>hhea</c>).</summary>
 		HorizontalHeader = 0x68686561,  // 'Hhea'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal metrics table (<c>hmtx</c>).</summary>
 		HorizontalMetrics = 0x686d7478,  // 'Hmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The horizontal style table (<c>hsty</c>).</summary>
 		HorizontalStyle = 0x68737479,  // 'Hsty'
-		/// <summary>To be added.</summary>
+		/// <summary>The justification table (<c>just</c>).</summary>
 		JustificationJust = 0x6a757374,  // 'Just'
-		/// <summary>To be added.</summary>
+		/// <summary>The kerning table (<c>kern</c>).</summary>
 		Kerning = 0x6b65726e,  // 'Kern'
-		/// <summary>To be added.</summary>
+		/// <summary>The extended kerning table (<c>kerx</c>).</summary>
 		ExtendedKerning = 0x6b657278,  // 'Kerx'
-		/// <summary>To be added.</summary>
+		/// <summary>The ligature caret table (<c>lcar</c>).</summary>
 		LigatureCaret = 0x6c636172,  // 'Lcar'
-		/// <summary>To be added.</summary>
+		/// <summary>The index to location table (<c>loca</c>).</summary>
 		IndexToLocation = 0x6c6f6361,  // 'Loca'
-		/// <summary>To be added.</summary>
+		/// <summary>The language tags table (<c>ltag</c>).</summary>
 		LanguageTags = 0x6c746167,  // 'ltag'
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum profile table (<c>maxp</c>).</summary>
 		MaximumProfile = 0x6d617870,  // 'Maxp'
-		/// <summary>To be added.</summary>
+		/// <summary>The metadata table (<c>meta</c>).</summary>
 		Metadata = 0x6d657461,  // 'meta'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph metamorphosis table (<c>mort</c>).</summary>
 		Morph = 0x6d6f7274,  // 'Mort'
-		/// <summary>To be added.</summary>
+		/// <summary>The extended glyph metamorphosis table (<c>morx</c>).</summary>
 		ExtendedMorph = 0x6d6f7278,  // 'Morx'
-		/// <summary>To be added.</summary>
+		/// <summary>The naming table (<c>name</c>).</summary>
 		Name = 0x6e616d65,  // 'Name'
-		/// <summary>To be added.</summary>
+		/// <summary>The optical bounds table (<c>opbd</c>).</summary>
 		OpticalBounds = 0x6f706264,  // 'Opbd'
-		/// <summary>To be added.</summary>
+		/// <summary>The PostScript information table (<c>post</c>).</summary>
 		PostScriptInformation = 0x706f7374,  // 'Post'
-		/// <summary>To be added.</summary>
+		/// <summary>The control value table program (<c>prep</c>).</summary>
 		ControlValueTableProgram = 0x70726570,  // 'Prep'
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph properties table (<c>prop</c>).</summary>
 		Properties = 0x70726f70,  // 'Prop'
-		/// <summary>To be added.</summary>
+		/// <summary>The bitmap data table (<c>sbit</c>).</summary>
 		SBitmapData = 0x73626974,  // 'sbit'
-		/// <summary>To be added.</summary>
+		/// <summary>The standard bitmap graphics table (<c>sbix</c>).</summary>
 		SExtendedBitmapData = 0x73626978,  // 'sbix'
-		/// <summary>To be added.</summary>
+		/// <summary>The tracking table (<c>trak</c>).</summary>
 		Tracking = 0x7472616b,  // 'Trak'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical header table (<c>vhea</c>).</summary>
 		VerticalHeader = 0x76686561,  // 'Vhea'
-		/// <summary>To be added.</summary>
+		/// <summary>The vertical metrics table (<c>vmtx</c>).</summary>
 		VerticalMetrics = 0x766d7478,  // 'Vmtx'
-		/// <summary>To be added.</summary>
+		/// <summary>The cross-reference table (<c>xref</c>).</summary>
 		CrossReference = 0x78726566,  // 'xref'
 	}
 
 	/// <summary>An enumeration whose values can be used as flags for options relating to font tables.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFont.h
 	public enum CTFontTableOptions : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No options.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Exclude synthetic font table data. This option is no longer supported.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("maccatalyst")]
@@ -294,17 +290,16 @@ namespace CoreText {
 
 	// anonymous and typeless native enum - /System/Library/Frameworks/CoreText.framework/Headers/SFNTLayoutTypes.h
 	/// <summary>An enumeration whose values specify various types of font features.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTFontFeatures.FeatureGroup" />
-	///     <altmember cref="CoreText.CTFontFeatureSettings.FeatureGroup" />
+	/// <seealso cref="CoreText.CTFontFeatures.FeatureGroup" />
+	/// <seealso cref="CoreText.CTFontFeatureSettings.FeatureGroup" />
 	public enum FontFeatureGroup {
-		/// <summary>To be added.</summary>
+		/// <summary>Turns all typographic features on or off.</summary>
 		AllTypographicFeatures = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Ligature features, which combine multiple characters into a single glyph.</summary>
 		Ligatures = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Cursive connection features, which control how glyphs connect in cursive scripts.</summary>
 		CursiveConnection = 2,
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>Letter case features. Use <see cref="LowerCase" /> or <see cref="UpperCase" /> instead.</summary>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
@@ -314,73 +309,73 @@ namespace CoreText {
 		[ObsoletedOSPlatform ("tvos")]
 		[ObsoletedOSPlatform ("maccatalyst")]
 		LetterCase = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertical substitution features, which substitute glyphs for vertical text.</summary>
 		VerticalSubstitution = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Linguistic rearrangement features, which reorder glyphs for scripts that require it.</summary>
 		LinguisticRearrangement = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>Number spacing features, such as monospaced or proportional numbers.</summary>
 		NumberSpacing = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Smart swash features, which substitute decorative swash glyphs in certain positions.</summary>
 		SmartSwash = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Diacritics features, which control how diacritical marks are displayed.</summary>
 		Diacritics = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>Vertical position features, such as superscripts and subscripts.</summary>
 		VerticalPosition = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Fraction features, which control how fractions are formed.</summary>
 		Fractions = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>Overlapping characters features, which prevent glyphs from overlapping.</summary>
 		OverlappingCharacters = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Typographic extras features, such as smart quotes and dashes.</summary>
 		TypographicExtras = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>Mathematical extras features, such as mathematical symbols and Greek letters.</summary>
 		MathematicalExtras = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>Ornament set features, which select sets of decorative glyphs.</summary>
 		OrnamentSets = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Character alternatives features, which select alternative glyphs for characters.</summary>
 		CharacterAlternatives = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>Design complexity features, which select glyphs with a different level of design complexity.</summary>
 		DesignComplexity = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>Style option features, such as display, engraved or titling styles.</summary>
 		StyleOptions = 19,
-		/// <summary>To be added.</summary>
+		/// <summary>Character shape features, such as traditional or simplified forms for Chinese characters.</summary>
 		CharacterShape = 20,
-		/// <summary>To be added.</summary>
+		/// <summary>Number case features, such as old-style or lining numbers.</summary>
 		NumberCase = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>Text spacing features, such as proportional, monospaced, half-width or third-width text.</summary>
 		TextSpacing = 22,
-		/// <summary>To be added.</summary>
+		/// <summary>Transliteration features, which convert glyphs between writing systems, such as from hiragana to katakana.</summary>
 		Transliteration = 23,
-		/// <summary>To be added.</summary>
+		/// <summary>Annotation features, such as circled or boxed glyphs.</summary>
 		Annotation = 24,
-		/// <summary>To be added.</summary>
+		/// <summary>Kana spacing features, which control the width of kana glyphs.</summary>
 		KanaSpacing = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Ideographic spacing features, which control the width of ideographic glyphs.</summary>
 		IdeographicSpacing = 26,
-		/// <summary>To be added.</summary>
+		/// <summary>Unicode decomposition features, which control how decomposed Unicode characters are displayed.</summary>
 		UnicodeDecomposition = 27,
-		/// <summary>To be added.</summary>
+		/// <summary>Ruby kana features, which select glyphs designed for ruby annotations.</summary>
 		RubyKana = 28,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK symbol alternatives features, which select alternative glyphs for CJK symbols.</summary>
 		CJKSymbolAlternatives = 29,
-		/// <summary>To be added.</summary>
+		/// <summary>Ideographic alternatives features, which select alternative glyphs for ideographs.</summary>
 		IdeographicAlternatives = 30,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK vertical Roman placement features, which control how Roman glyphs are placed in vertical CJK text.</summary>
 		CJKVerticalRomanPlacement = 31,
-		/// <summary>To be added.</summary>
+		/// <summary>Italic CJK Roman features, which select italic glyphs for Roman text in CJK fonts.</summary>
 		ItalicCJKRoman = 32,
-		/// <summary>To be added.</summary>
+		/// <summary>Case-sensitive layout features, which adjust glyphs and spacing for uppercase text.</summary>
 		CaseSensitiveLayout = 33,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternate kana features, which select alternative glyphs for kana.</summary>
 		AlternateKana = 34,
-		/// <summary>To be added.</summary>
+		/// <summary>Stylistic alternatives features, which select stylistic sets of alternative glyphs.</summary>
 		StylisticAlternatives = 35,
-		/// <summary>To be added.</summary>
+		/// <summary>Contextual alternates features, which select alternative glyphs based on the surrounding characters.</summary>
 		ContextualAlternates = 36,
-		/// <summary>To be added.</summary>
+		/// <summary>Lowercase features, such as small capitals for lowercase letters.</summary>
 		LowerCase = 37,
-		/// <summary>To be added.</summary>
+		/// <summary>Uppercase features, such as small capitals for uppercase letters.</summary>
 		UpperCase = 38,
-		/// <summary>To be added.</summary>
+		/// <summary>CJK Roman spacing features, which control the width of Roman glyphs in CJK fonts.</summary>
 		CJKRomanSpacing = 103,
 	}
 
@@ -647,12 +642,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAllTypographicFeatures : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values can be used as arguments for <see cref="CoreText.CTFontDescriptor.WithFeature(CoreText.CTFontFeatureVerticalSubstitutionConnection.Selector)" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls whether the font's other typographic feature settings take effect.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Allows the font's other typographic feature settings to take effect.</summary>
 			AllTypeFeaturesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Suppresses the font's other typographic features regardless of their settings.</summary>
 			AllTypeFeaturesOff = 1,
 		}
 
@@ -681,52 +675,51 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLigatures : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLigatures.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls which kinds of ligature glyphs the font can substitute for character sequences.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures required by the script.</summary>
 			RequiredLigaturesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures required by the script.</summary>
 			RequiredLigaturesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures normally used in the script, such as the fi ligature in Latin text.</summary>
 			CommonLigaturesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures normally used in the script, such as the fi ligature in Latin text.</summary>
 			CommonLigaturesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables discretionary ligatures for less common letter combinations.</summary>
 			RareLigaturesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables discretionary ligatures for less common letter combinations.</summary>
 			RareLigaturesOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of logo glyphs for character sequences.</summary>
 			LogosOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of logo glyphs for character sequences.</summary>
 			LogosOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of picture glyphs for words or syllables.</summary>
 			RebusPicturesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of picture glyphs for words or syllables.</summary>
 			RebusPicturesOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures for diphthongs, such as the joined forms of A and E.</summary>
 			DiphthongLigaturesOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures for diphthongs, such as the joined forms of A and E.</summary>
 			DiphthongLigaturesOff = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures that arrange their components in a square the size of a single character.</summary>
 			SquaredLigaturesOn = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures that arrange their components in a square the size of a single character.</summary>
 			SquaredLigaturesOff = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables abbreviated forms of squared ligatures.</summary>
 			AbbrevSquaredLigaturesOn = 14,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables abbreviated forms of squared ligatures.</summary>
 			AbbrevSquaredLigaturesOff = 15,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of graphic symbols, such as emoji, for character sequences.</summary>
 			SymbolLigaturesOn = 16,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of graphic symbols, such as emoji, for character sequences.</summary>
 			SymbolLigaturesOff = 17,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures that depend on the surrounding text.</summary>
 			ContextualLigaturesOn = 18,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures that depend on the surrounding text.</summary>
 			ContextualLigaturesOff = 19,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables ligatures used in historical typography.</summary>
 			HistoricalLigaturesOn = 20,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ligatures used in historical typography.</summary>
 			HistoricalLigaturesOff = 21,
 		}
 
@@ -759,20 +752,19 @@ namespace CoreText {
 	[ObsoletedOSPlatform ("tvos")]
 	[ObsoletedOSPlatform ("maccatalyst")]
 	public class CTFontFeatureLetterCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLetterCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects letter-case glyphs without changing the underlying text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Keeps each letter in its original case.</summary>
 			UpperAndLowerCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays letters as capitals regardless of their original case.</summary>
 			AllCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays letters in lowercase regardless of their original case.</summary>
 			AllLowerCase = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters as small capitals.</summary>
 			SmallCaps = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the first letter of each word as a capital and the rest in lowercase.</summary>
 			InitialCaps = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the first letter of each word as a capital and the rest as small capitals.</summary>
 			InitialCapsAndSmallCaps = 5,
 		}
 
@@ -801,14 +793,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCursiveConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCursiveConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how neighboring letters join in cursive scripts.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs that do not join their neighbors.</summary>
 			Unconnected = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses predesigned joining forms without choosing them based on neighboring letters.</summary>
 			PartiallyConnected = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Chooses joining forms based on the surrounding letters.</summary>
 			Cursive = 2,
 		}
 
@@ -837,12 +828,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureVerticalSubstitutionConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureVerticalSubstitutionConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph substitutions for vertically laid out text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of glyph forms designed for vertical text.</summary>
 			SubstituteVerticalFormsOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of glyph forms designed for vertical text.</summary>
 			SubstituteVerticalFormsOff = 1,
 		}
 
@@ -871,12 +861,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLinguisticRearrangementConnection : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLinguisticRearrangementConnection.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph reordering required by a script, independently of bidirectional text ordering.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables script-specific glyph reordering, such as repositioning vowel signs in South Asian scripts.</summary>
 			LinguisticRearrangementOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables script-specific glyph reordering, such as repositioning vowel signs in South Asian scripts.</summary>
 			LinguisticRearrangementOff = 1,
 		}
 
@@ -905,16 +894,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureNumberSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureNumberSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how much horizontal space digit glyphs occupy.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Gives each digit the same width so columns of numbers can line up.</summary>
 			MonospacedNumbers = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Lets digit widths vary with their glyph shapes.</summary>
 			ProportionalNumbers = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses narrow digit forms designed for third-width spacing.</summary>
 			ThirdWidthNumbers = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses narrow digit forms designed for quarter-width spacing.</summary>
 			QuarterWidthNumbers = 3,
 		}
 
@@ -943,28 +931,27 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureSmartSwash : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureSmartSwash.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls decorative glyph variants based on their position in a word or line.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the start of words.</summary>
 			WordInitialSwashesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the start of words.</summary>
 			WordInitialSwashesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the end of words.</summary>
 			WordFinalSwashesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the end of words.</summary>
 			WordFinalSwashesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests decorative forms at the start of lines. Core Text does not support this selector.</summary>
 			LineInitialSwashesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests that decorative forms at the start of lines be disabled. Core Text does not support this selector.</summary>
 			LineInitialSwashesOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests decorative forms at the end of lines. Core Text does not support this selector.</summary>
 			LineFinalSwashesOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests that decorative forms at the end of lines be disabled. Core Text does not support this selector.</summary>
 			LineFinalSwashesOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative forms at the start or in the middle of words.</summary>
 			NonFinalSwashesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative forms at the start or in the middle of words.</summary>
 			NonFinalSwashesOff = 9,
 		}
 
@@ -993,14 +980,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureDiacritics : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureDiacritics.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects how diacritic marks are displayed relative to their base glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays diacritics in their usual positions on the base glyphs.</summary>
 			ShowDiacritics = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Omits diacritics from the display without changing the text.</summary>
 			HideDiacritics = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays diacritics inline as separate glyphs instead of attaching them to their bases.</summary>
 			DecomposeDiacritics = 2,
 		}
 
@@ -1029,18 +1015,17 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureVerticalPosition : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureVerticalPosition.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects normal, raised, or lowered glyph forms relative to the baseline.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the normal glyph forms without vertical displacement.</summary>
 			NormalPosition = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's raised glyph forms where available.</summary>
 			Superiors = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's lowered glyph forms where available.</summary>
 			Inferiors = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses raised glyph forms for letters in ordinal expressions where appropriate.</summary>
 			Ordinals = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses lowered glyph forms designed for technical notation, such as subscripts in chemical formulas.</summary>
 			ScientificInferiors = 4,
 		}
 
@@ -1069,14 +1054,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureFractions : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureFractions.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects whether and how the font displays fraction glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Leaves fraction sequences as ordinary text.</summary>
 			NoFractions = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses built-in fraction glyphs with the numerator above the denominator.</summary>
 			VerticalFractions = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Builds diagonal fractions from raised and lowered glyphs or dedicated numerator and denominator forms.</summary>
 			DiagonalFractions = 2,
 		}
 
@@ -1105,12 +1089,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureOverlappingCharacters : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureOverlappingCharacters.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls whether the font prevents neighboring glyphs from overlapping.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's overlap prevention.</summary>
 			PreventOverlapOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's overlap prevention.</summary>
 			PreventOverlapOff = 1,
 		}
 
@@ -1139,32 +1122,31 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTypographicExtras : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTypographicExtras.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls optional glyph substitutions for punctuation and digits.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays two adjacent hyphens as an em dash.</summary>
 			HyphensToEmDashOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an em dash for two adjacent hyphens.</summary>
 			HyphensToEmDashOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays a hyphen between digits or between spaces as an en dash.</summary>
 			HyphenToEnDashOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the contextual substitution of an en dash for a hyphen.</summary>
 			HyphenToEnDashOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Requests the unslashed zero glyph when the font provides one.</summary>
 			SlashedZeroOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Stops requesting an unslashed zero, allowing the font to use its default zero glyph.</summary>
 			SlashedZeroOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays adjacent question and exclamation marks as a single interrobang glyph.</summary>
 			FormInterrobangOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an interrobang for adjacent question and exclamation marks.</summary>
 			FormInterrobangOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays straight quotation marks as opening or closing curly quotes according to context.</summary>
 			SmartQuotesOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the contextual substitution of curly quotes for straight quotes.</summary>
 			SmartQuotesOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays three consecutive periods as a single ellipsis glyph.</summary>
 			PeriodsToEllipsisOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the substitution of an ellipsis for three consecutive periods.</summary>
 			PeriodsToEllipsisOff = 11,
 		}
 
@@ -1193,32 +1175,31 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureMathematicalExtras : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureMathematicalExtras.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls optional glyph substitutions for mathematical notation.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a minus sign for a hyphen between digits or between spaces.</summary>
 			HyphenToMinusOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a minus sign for a hyphen between digits or between spaces.</summary>
 			HyphenToMinusOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a multiplication sign for an asterisk surrounded by spaces.</summary>
 			AsteriskToMultiplyOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a multiplication sign for an asterisk surrounded by spaces.</summary>
 			AsteriskToMultiplyOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of a division sign for a slash surrounded by spaces.</summary>
 			SlashToDivideOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of a division sign for a slash surrounded by spaces.</summary>
 			SlashToDivideOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables substitution of single inequality glyphs for less-than or greater-than signs followed by an equals sign.</summary>
 			InequalityLigaturesOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables substitution of single inequality glyphs for less-than or greater-than signs followed by an equals sign.</summary>
 			InequalityLigaturesOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables use of raised digits immediately after a caret.</summary>
 			ExponentsOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables use of raised digits immediately after a caret.</summary>
 			ExponentsOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables Greek glyph forms designed for mathematical rather than ordinary Greek text.</summary>
 			MathematicalGreekOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables Greek glyph forms designed for mathematical rather than ordinary Greek text.</summary>
 			MathematicalGreekOff = 11,
 		}
 
@@ -1247,22 +1228,21 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureOrnamentSets : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureOrnamentSets.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects a category of decorative or specialized glyphs from the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Leaves ornament sets unselected.</summary>
 			NoOrnaments = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects miscellaneous decorative symbols such as arrows, stars, or pointing hands.</summary>
 			Dingbats = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects a related set of nonalphabetic symbols, such as those used for music or maps.</summary>
 			PiCharacters = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects floral or leaf-shaped ornaments.</summary>
 			Fleurons = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects glyphs designed to repeat or interlock as borders.</summary>
 			DecorativeBorders = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects internationally recognized icons.</summary>
 			InternationalSymbols = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Selects specialized glyphs for mathematical or logical notation.</summary>
 			MathSymbols = 6,
 		}
 
@@ -1291,10 +1271,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCharacterAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCharacterAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Identifies the standard setting for a feature whose other glyph alternatives are font-specific.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyph mapping instead of a font-specific character alternate.</summary>
 			NoAlternates = 0,
 		}
 
@@ -1323,18 +1302,17 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureDesignComplexity : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureDesignComplexity.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects one of the font's levels of glyph design complexity.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyph designs.</summary>
 			DesignLevel1 = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 2.</summary>
 			DesignLevel2 = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 3.</summary>
 			DesignLevel3 = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 4.</summary>
 			DesignLevel4 = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the glyph designs that the font assigns to complexity level 5.</summary>
 			DesignLevel5 = 4,
 		}
 
@@ -1363,20 +1341,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureStyleOptions : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureStyleOptions.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects specialty text or capital-letter designs supplied by the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the ordinary glyph designs without a specialty style.</summary>
 			NoStyleOptions = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs designed for large display sizes.</summary>
 			DisplayText = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with contrasting strokes that resemble engraving.</summary>
 			EngravedText = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses capitals with decoration in the space around the letterform.</summary>
 			IlluminatedCaps = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses alternate capitals designed for titles.</summary>
 			TitlingCaps = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses taller forms for capitals that have them.</summary>
 			TallCaps = 5,
 		}
 
@@ -1405,38 +1382,37 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCharacterShape : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCharacterShape.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate ideograph shapes for regional or historical conventions.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses traditional forms for ideographs with variants.</summary>
 			TraditionalCharacters = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses simplified forms for ideographs with variants.</summary>
 			SimplifiedCharacters = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS C 6226-1978.</summary>
 			JIS1978Characters = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0208-1983.</summary>
 			JIS1983Characters = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0208-1990.</summary>
 			JIS1990Characters = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 1 of traditional ideograph forms.</summary>
 			TraditionalAltOne = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 2 of traditional ideograph forms.</summary>
 			TraditionalAltTwo = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 3 of traditional ideograph forms.</summary>
 			TraditionalAltThree = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 4 of traditional ideograph forms.</summary>
 			TraditionalAltFour = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set 5 of traditional ideograph forms.</summary>
 			TraditionalAltFive = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses expert ideograph forms, such as those in the Fujitsu FMR character set.</summary>
 			ExpertCharacters = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Japanese glyph shapes from JIS X 0213:2004.</summary>
 			JIS2004Characters = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the JIS X 0212-1990 glyph shapes where they differ from the encoded forms.</summary>
 			HojoCharacters = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyph shapes specified by Japan's National Language Council in 2000.</summary>
 			NLCCharacters = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses traditional glyph forms intended for personal names.</summary>
 			TraditionalNamesCharacters = 14,
 		}
 
@@ -1465,12 +1441,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureNumberCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureNumberCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects old-style or lining forms for digits.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses old-style digits, some of which extend below the baseline.</summary>
 			LowerCaseNumbers = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses lining digits, which do not extend below the baseline.</summary>
 			UpperCaseNumbers = 1,
 		}
 
@@ -1499,22 +1474,21 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTextSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTextSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects proportional or fixed-width forms for text glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with widths that vary by character.</summary>
 			ProportionalText = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with a uniform advance width.</summary>
 			MonospacedText = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's half-width forms.</summary>
 			HalfWidthText = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's third-width forms.</summary>
 			ThirdWidthText = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's quarter-width forms.</summary>
 			QuarterWidthText = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set of proportional forms.</summary>
 			AltProportionalText = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate set of half-width forms.</summary>
 			AltHalfWidthText = 6,
 		}
 
@@ -1543,28 +1517,27 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureTransliteration : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureTransliteration.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects a different script or reading for display without changing the underlying text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Displays glyphs in the original script.</summary>
 			NoTransliteration = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hanja using their Hangul readings.</summary>
 			HanjaToHangul = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hiragana using corresponding Katakana forms.</summary>
 			HiraganaToKatakana = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Katakana using corresponding Hiragana forms.</summary>
 			KatakanaToHiragana = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays Hiragana or Katakana using Roman letters.</summary>
 			KanaToRomanization = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays romanized Japanese using Hiragana forms.</summary>
 			RomanizationToHiragana = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays romanized Japanese using Katakana forms.</summary>
 			RomanizationToKatakana = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the second Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltOne = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the third Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltTwo = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays the fourth Hangul reading of Hanja with multiple readings.</summary>
 			HanjaToHangulAltThree = 9,
 		}
 
@@ -1593,30 +1566,29 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAnnotation : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureAnnotation.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects enclosed, numbered, or other annotated glyph forms supplied by the font.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs without annotation.</summary>
 			NoAnnotation = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a rectangular box.</summary>
 			BoxAnnotation = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a box with rounded corners.</summary>
 			RoundedBoxAnnotation = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a circle.</summary>
 			CircleAnnotation = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses circled glyphs with the foreground and background reversed.</summary>
 			InvertedCircleAnnotation = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in parentheses.</summary>
 			ParenthesisAnnotation = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs with a trailing period.</summary>
 			PeriodAnnotation = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman numeral forms.</summary>
 			RomanNumeralAnnotation = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses glyphs enclosed in a diamond.</summary>
 			DiamondAnnotation = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses boxed glyphs with the foreground and background reversed.</summary>
 			InvertedBoxAnnotation = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses rounded-box glyphs with the foreground and background reversed.</summary>
 			InvertedRoundedBoxAnnotation = 10,
 		}
 
@@ -1645,12 +1617,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureKanaSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects full-width or proportional forms for Japanese kana.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms that occupy a full ideographic character cell.</summary>
 			FullWidthKana = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms whose advance widths vary by glyph.</summary>
 			ProportionalKana = 1,
 		}
 
@@ -1679,14 +1650,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureIdeographicSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureIdeographicSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the advance widths of ideographic glyphs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ideograph forms that occupy a full character cell.</summary>
 			FullWidthIdeographs = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ideograph forms whose advance widths vary by glyph.</summary>
 			ProportionalIdeographs = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses forms that occupy half of an ideographic character cell.</summary>
 			HalfWidthIdeographs = 2,
 		}
 
@@ -1715,20 +1685,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureUnicodeDecomposition : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureUnicodeDecomposition.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls composition and legacy transcoding when choosing glyphs for Unicode text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables display of canonically decomposed sequences as composed glyphs.</summary>
 			CanonicalCompositionOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables display of canonically decomposed sequences as composed glyphs.</summary>
 			CanonicalCompositionOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables display of sequences from compatibility decomposition as composed glyphs.</summary>
 			CompatibilityCompositionOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables display of sequences from compatibility decomposition as composed glyphs.</summary>
 			CompatibilityCompositionOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables use of private-use controls for round-tripping legacy Macintosh text encodings.</summary>
 			TranscodingCompositionOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables use of private-use controls for round-tripping legacy Macintosh text encodings.</summary>
 			TranscodingCompositionOff = 5,
 		}
 
@@ -1757,10 +1726,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureRubyKana : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureRubyKana.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls use of kana glyphs designed for small pronunciation annotations (ruby text).</summary>
 		public enum Selector {
-			/// <summary>Developers should not use this deprecated field. </summary>
+			/// <summary>Uses ordinary kana forms rather than ruby forms (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1768,7 +1736,7 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			NoRubyKana = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses kana forms designed for ruby text (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1776,9 +1744,9 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			RubyKana = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables kana glyph forms designed for ruby text.</summary>
 			RubyKanaOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables ruby glyph forms for kana.</summary>
 			RubyKanaOff = 3,
 		}
 
@@ -1807,20 +1775,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKSymbolAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKSymbolAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate glyph sets for Chinese, Japanese, and Korean symbols.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyphs for CJK symbols.</summary>
 			NoCJKSymbolAlternatives = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 1 for CJK symbols.</summary>
 			CJKSymbolAltOne = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 2 for CJK symbols.</summary>
 			CJKSymbolAltTwo = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 3 for CJK symbols.</summary>
 			CJKSymbolAltThree = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 4 for CJK symbols.</summary>
 			CJKSymbolAltFour = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 5 for CJK symbols.</summary>
 			CJKSymbolAltFive = 5,
 		}
 
@@ -1849,20 +1816,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureIdeographicAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureIdeographicAlternatives.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects alternate glyph sets for ideographs.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the standard glyphs for ideographs.</summary>
 			NoIdeographicAlternatives = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 1 for ideographs.</summary>
 			IdeographicAltOne = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 2 for ideographs.</summary>
 			IdeographicAltTwo = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 3 for ideographs.</summary>
 			IdeographicAltThree = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 4 for ideographs.</summary>
 			IdeographicAltFour = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's alternate glyph set 5 for ideographs.</summary>
 			IdeographicAltFive = 5,
 		}
 
@@ -1891,12 +1857,11 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKVerticalRomanPlacement : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKVerticalRomanPlacement.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the alignment of Roman glyphs in a vertical CJK run.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Aligns the vertical centers of Roman glyphs with the centers of ideographs.</summary>
 			CJKVerticalRomanCentered = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Places Roman glyphs on the standard Roman baseline.</summary>
 			CJKVerticalRomanHBaseline = 1,
 		}
 
@@ -1925,10 +1890,9 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureItalicCJKRoman : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureItalicCJKRoman.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls use of italic Roman glyphs in CJK text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses nonitalic Roman glyphs (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1936,7 +1900,7 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			NoCJKItalicRoman = 0,
-			/// <summary>Developers should not use this deprecated field. </summary>
+			/// <summary>Uses italic Roman glyphs where available (legacy selector).</summary>
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("macos")]
 			[UnsupportedOSPlatform ("tvos")]
@@ -1944,9 +1908,9 @@ namespace CoreText {
 			[ObsoletedOSPlatform ("macos10.8")]
 			[ObsoletedOSPlatform ("ios5.1")]
 			CJKItalicRoman = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables italic forms for Roman glyphs in CJK text.</summary>
 			CJKItalicRomanOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables italic forms for Roman glyphs in CJK text.</summary>
 			CJKItalicRomanOff = 3,
 		}
 
@@ -1975,16 +1939,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCaseSensitiveLayout : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls glyph forms and spacing designed for use with capital letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate glyph forms positioned to match capital letters, such as raised punctuation.</summary>
 			CaseSensitiveLayoutOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate glyph forms positioned to match capital letters, such as raised punctuation.</summary>
 			CaseSensitiveLayoutOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate spacing designed for capital-letter text.</summary>
 			CaseSensitiveSpacingOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate spacing designed for capital-letter text.</summary>
 			CaseSensitiveSpacingOff = 3,
 		}
 
@@ -2013,16 +1976,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureAlternateKana : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureAlternateKana.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls alternate kana glyphs separately for horizontal and vertical layout.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate Hiragana and Katakana glyphs in horizontal text.</summary>
 			AlternateHorizKanaOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate Hiragana and Katakana glyphs in horizontal text.</summary>
 			AlternateHorizKanaOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate Hiragana and Katakana glyphs in vertical text.</summary>
 			AlternateVertKanaOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate Hiragana and Katakana glyphs in vertical text.</summary>
 			AlternateVertKanaOff = 3,
 		}
 
@@ -2051,90 +2013,89 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureStylisticAlternatives : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCaseSensitiveLayout.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls numbered, font-specific sets of stylistic glyph alternatives.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's standard glyph mapping rather than a stylistic set.</summary>
 			NoStylisticAlternates = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 1.</summary>
 			StylisticAltOneOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 1.</summary>
 			StylisticAltOneOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 2.</summary>
 			StylisticAltTwoOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 2.</summary>
 			StylisticAltTwoOff = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 3.</summary>
 			StylisticAltThreeOn = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 3.</summary>
 			StylisticAltThreeOff = 7,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 4.</summary>
 			StylisticAltFourOn = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 4.</summary>
 			StylisticAltFourOff = 9,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 5.</summary>
 			StylisticAltFiveOn = 10,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 5.</summary>
 			StylisticAltFiveOff = 11,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 6.</summary>
 			StylisticAltSixOn = 12,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 6.</summary>
 			StylisticAltSixOff = 13,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 7.</summary>
 			StylisticAltSevenOn = 14,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 7.</summary>
 			StylisticAltSevenOff = 15,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 8.</summary>
 			StylisticAltEightOn = 16,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 8.</summary>
 			StylisticAltEightOff = 17,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 9.</summary>
 			StylisticAltNineOn = 18,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 9.</summary>
 			StylisticAltNineOff = 19,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 10.</summary>
 			StylisticAltTenOn = 20,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 10.</summary>
 			StylisticAltTenOff = 21,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 11.</summary>
 			StylisticAltElevenOn = 22,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 11.</summary>
 			StylisticAltElevenOff = 23,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 12.</summary>
 			StylisticAltTwelveOn = 24,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 12.</summary>
 			StylisticAltTwelveOff = 25,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 13.</summary>
 			StylisticAltThirteenOn = 26,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 13.</summary>
 			StylisticAltThirteenOff = 27,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 14.</summary>
 			StylisticAltFourteenOn = 28,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 14.</summary>
 			StylisticAltFourteenOff = 29,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 15.</summary>
 			StylisticAltFifteenOn = 30,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 15.</summary>
 			StylisticAltFifteenOff = 31,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 16.</summary>
 			StylisticAltSixteenOn = 32,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 16.</summary>
 			StylisticAltSixteenOff = 33,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 17.</summary>
 			StylisticAltSeventeenOn = 34,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 17.</summary>
 			StylisticAltSeventeenOff = 35,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 18.</summary>
 			StylisticAltEighteenOn = 36,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 18.</summary>
 			StylisticAltEighteenOff = 37,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 19.</summary>
 			StylisticAltNineteenOn = 38,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 19.</summary>
 			StylisticAltNineteenOff = 39,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables the font's stylistic alternate set 20.</summary>
 			StylisticAltTwentyOn = 40,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables the font's stylistic alternate set 20.</summary>
 			StylisticAltTwentyOff = 41,
 		}
 
@@ -2163,20 +2124,19 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureContextualAlternates : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureContextualAlternates.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Controls alternate glyphs and decorative swashes selected according to surrounding text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Enables context-dependent substitution of alternate glyphs.</summary>
 			ContextualAlternatesOn = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables context-dependent substitution of alternate glyphs.</summary>
 			ContextualAlternatesOff = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables decorative swash variants chosen based on surrounding text.</summary>
 			SwashAlternatesOn = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables decorative swash variants chosen based on surrounding text.</summary>
 			SwashAlternatesOff = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Enables alternate glyphs and swashes that the font chooses based on surrounding text.</summary>
 			ContextualSwashAlternatesOn = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Disables alternate glyphs and swashes that the font chooses based on surrounding text.</summary>
 			ContextualSwashAlternatesOff = 5,
 		}
 
@@ -2205,14 +2165,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureLowerCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureLowerCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the glyph style used to display lowercase letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ordinary lowercase glyphs.</summary>
 			DefaultLowerCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters using the font's small capitals.</summary>
 			LowerCaseSmallCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays lowercase letters using petite capitals, which are smaller than small capitals.</summary>
 			LowerCasePetiteCaps = 2,
 		}
 
@@ -2241,14 +2200,13 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureUpperCase : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureUpperCase.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the glyph style used to display uppercase letters.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses ordinary uppercase glyphs.</summary>
 			DefaultUpperCase = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays uppercase letters using the font's small capitals.</summary>
 			UpperCaseSmallCaps = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Displays uppercase letters using petite capitals, which are smaller than small capitals.</summary>
 			UpperCasePetiteCaps = 2,
 		}
 
@@ -2277,16 +2235,15 @@ namespace CoreText {
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	public class CTFontFeatureCJKRomanSpacing : CTFontFeatureSelectors {
-		/// <summary>An enumeration whose values are returned by <see cref="CoreText.CTFontFeatureCJKRomanSpacing.Feature" />.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Selects the advance width of Roman glyphs in CJK text.</summary>
 		public enum Selector {
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms that occupy half of an ideographic character cell.</summary>
 			HalfWidthCJKRoman = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms whose advance widths vary by glyph.</summary>
 			ProportionalCJKRoman = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses the font's default Roman forms without requesting a particular width.</summary>
 			DefaultCJKRoman = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Uses Roman forms that occupy a full ideographic character cell.</summary>
 			FullWidthCJKRoman = 3,
 		}
 

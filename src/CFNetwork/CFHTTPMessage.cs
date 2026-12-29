@@ -287,12 +287,18 @@ namespace CFNetwork {
 		// convenience enum on top of kCFHTTPAuthenticationScheme* fields
 		/// <summary>An enumeration whose values specify HTTP authentication schemes.</summary>
 		public enum AuthenticationScheme {
+			/// <summary>Use the strongest scheme supported by the server.</summary>
 			Default,
+			/// <summary>The HTTP Basic authentication scheme.</summary>
 			Basic,
+			/// <summary>The HTTP Negotiate authentication scheme.</summary>
 			Negotiate,
+			/// <summary>The HTTP NTLM authentication scheme.</summary>
 			NTLM,
+			/// <summary>The HTTP Digest Access authentication scheme.</summary>
 			Digest,
 #if !XAMCORE_5_0
+			/// <summary>The OAuth 1.0 authentication scheme. This scheme is no longer available.</summary>
 			[SupportedOSPlatform ("macos")]
 			[SupportedOSPlatform ("ios")]
 			[SupportedOSPlatform ("tvos")]

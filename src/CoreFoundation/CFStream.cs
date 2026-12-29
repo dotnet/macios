@@ -164,24 +164,23 @@ namespace CoreFoundation {
 
 	// CFIndex
 	/// <summary>An enumeration whose values specify valid statuses for a <see cref="CoreFoundation.CFStream" />.</summary>
-	///     <remarks>To be added.</remarks>
 	[Native] // System/Library/Frameworks/CoreFoundation.framework/Headers/CFStream.h
 	public enum CFStreamStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The stream hasn't been opened yet.</summary>
 		NotOpen = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream is being opened.</summary>
 		Opening,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream is open.</summary>
 		Open,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream is being read from.</summary>
 		Reading,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream is being written to.</summary>
 		Writing,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream has reached its end; there's no more data to read, or no more room to write.</summary>
 		AtEnd,
-		/// <summary>To be added.</summary>
+		/// <summary>The stream is closed.</summary>
 		Closed,
-		/// <summary>To be added.</summary>
+		/// <summary>An error occurred on the stream.</summary>
 		Error,
 	}
 

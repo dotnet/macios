@@ -25,7 +25,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		readonly string [] archive_args = new string [] {
 			"BUILD_LIBRARY_FOR_DISTRIBUTION=YES", "ENABLE_BITCODE=NO", "OBJC_CFLAGS=\"-fno-objc-msgsend-selector-stubs -ObjC\"",
-			"OTHER_LDFLAGS=\"-ObjC\"", "OTHER_SWIFT_FLAGS=\"-no-verify-emitted-module-interface\"",
+			"OTHER_LDFLAGS=-Xlinker -ObjC", "OTHER_SWIFT_FLAGS=\"-no-verify-emitted-module-interface\"",
 			"SKIP_INSTALL=NO", "SWIFT_INSTALL_OBJC_HEADER=YES",
 		};
 
@@ -78,7 +78,7 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			if (!Directory.Exists (ProjectPath)) {
-				Log.LogError (MSBStrings.XcodeBuild_InvalidItem, ProjectPath);
+				Log.LogError (7254, null, MSBStrings.E7254, ProjectPath); // The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.
 				return false;
 			}
 

@@ -172,6 +172,7 @@ namespace Cecil.Tests {
 
 			// Dictionary of (FullName of Member) -> (Dictionary of (Actual Platform) -> Platform Claim Info)
 			var harvestedInfo = new Dictionary<string, Dictionary<string, PlatformClaimInfo>> ();
+			var actualMembers = new HashSet<(string Member, string Platform)> ();
 
 			// Load each platform assembly
 			foreach (var info in Helper.NetPlatformAssemblyDefinitions) {
@@ -183,19 +184,12 @@ namespace Cecil.Tests {
 					if (!type.IsPubliclyVisible ())
 						continue;
 
-					switch (type.Namespace) {
-					case "AppKit":
-					case "UIKit":
-						// The availability attributes between AppKit and UIKit are quite inconsistent:
-						// https://github.com/dotnet/macios/issues/17292
-						// So let's just skip these two namespaces for now.
-						continue;
-					}
 					foreach (var member in GetAllTypeMembers (type)) {
+						string key = GetMemberLookupKey (member);
+						actualMembers.Add ((key, currentPlatform));
 						var mentionedPlatforms = GetAvailabilityAttributes (member).ToList ();
 						if (mentionedPlatforms.Any ()) {
 							var claimedPlatforms = GetSupportedAvailabilityAttributes (member).ToList ();
-							string key = GetMemberLookupKey (member);
 							if (!harvestedInfo.ContainsKey (key)) {
 								harvestedInfo [key] = new Dictionary<string, PlatformClaimInfo> ();
 							}
@@ -227,7 +221,7 @@ namespace Cecil.Tests {
 				// Since we know each platform claims are now equal, just use the first one
 				var claimedPlatforms = info.First ().Value.ClaimedPlatforms;
 				foreach (var platform in claimedPlatforms) {
-					if (!info.ContainsKey (platform)) {
+					if (!actualMembers.Contains ((member, platform))) {
 						var detailedPlatformBreakdown = string.Join ("\n\t", info.Select (x => ($"Assembly {x.Key} => Declares ({string.Join (" ", x.Value)})")));
 						var errorMessage = $"{member} was not found on {platform} despite being declared supported there:\n\t{detailedPlatformBreakdown}";
 						if (failures.TryGetValue (member, out var existingFailure)) {
@@ -245,50 +239,8 @@ namespace Cecil.Tests {
 		static HashSet<string> IgnoreElementsThatDoNotExistInThatAssembly {
 			get {
 				return new HashSet<string> {
-					// This is from the NSItemProviderWriting protocol: NSUserActivity does not implement NSItemProviderWriting on tvOS and macOS.
-					"Foundation.NSUserActivity.GetItemProviderVisibilityForTypeIdentifier (System.String)",
-					"Foundation.NSUserActivity.LoadData (System.String, System.Action`2<Foundation.NSData, Foundation.NSError>)",
-					"Foundation.NSUserActivity.LoadDataAsync (System.String)",
-					"Foundation.NSUserActivity.LoadDataAsync (System.String, Foundation.NSProgress&)",
-					"Foundation.NSUserActivity.WritableTypeIdentifiers",
-					"Foundation.NSUserActivity.WritableTypeIdentifiersForItemProvider",
-					"Foundation.NSUserActivity.get_WritableTypeIdentifiers ()",
-					"Foundation.NSUserActivity.get_WritableTypeIdentifiersForItemProvider ()",
-
-					// This is from the NSItemProviderReading protocol: NSUserActivity does not implement NSItemProviderReading on tvOS and macOS.
-					"Foundation.NSUserActivity.GetObject (Foundation.NSData, System.String, Foundation.NSError&)",
-					"Foundation.NSUserActivity.ReadableTypeIdentifiers",
-					"Foundation.NSUserActivity.get_ReadableTypeIdentifiers ()",
-
-					// This is from the NSItemProviderWriting protocol: MKMapItem does not implement NSItemProviderWriting on tvOS and macOS.
-					"MapKit.MKMapItem.GetItemProviderVisibilityForTypeIdentifier (System.String)",
-					"MapKit.MKMapItem.LoadData (System.String, System.Action`2<Foundation.NSData, Foundation.NSError>)",
-					"MapKit.MKMapItem.LoadDataAsync (System.String)",
-					"MapKit.MKMapItem.LoadDataAsync (System.String, Foundation.NSProgress&)",
-					"MapKit.MKMapItem.WritableTypeIdentifiers",
-					"MapKit.MKMapItem.WritableTypeIdentifiersForItemProvider",
-					"MapKit.MKMapItem.get_WritableTypeIdentifiers ()",
-					"MapKit.MKMapItem.get_WritableTypeIdentifiersForItemProvider ()",
-
-					// This is from the NSItemProviderReading protocol: MKMapItem does not implement NSItemProviderReading on tvOS and macOS.
-					"MapKit.MKMapItem.GetObject (Foundation.NSData, System.String, Foundation.NSError&)",
-					"MapKit.MKMapItem.ReadableTypeIdentifiers",
-					"MapKit.MKMapItem.get_ReadableTypeIdentifiers ()",
-
-					// This is from the NSItemProviderReading protocol: PHLivePhoto does not implement NSItemProviderReading on tvOS and macOS.
-					"Photos.PHLivePhoto.GetObject (Foundation.NSData, System.String, Foundation.NSError&)",
-					"Photos.PHLivePhoto.ReadableTypeIdentifiers",
-					"Photos.PHLivePhoto.get_ReadableTypeIdentifiers ()",
-
-
-					// This is from the NSSecureCoding protocol: SKView only implements NSSecureCoding on macOS.
-					"SpriteKit.SKView.EncodeTo (Foundation.NSCoder)",
-
 					// These methods have different optional/required semantics between platforms.
 					"PassKit.PKPaymentAuthorizationControllerDelegate_Extensions.GetPresentationWindow (PassKit.IPKPaymentAuthorizationControllerDelegate, PassKit.PKPaymentAuthorizationController)",
-
-					// HKSeriesBuilder doesn't implement the ISNCopying protocol on all platforms (and shouldn't on any according to the headers, so removed for XAMCORE_5_0).
-					"HealthKit.HKSeriesBuilder.EncodeTo (Foundation.NSCoder)",
 
 					// The signature is slightly different between platforms for this member, this is expected
 					"SceneKit.SCNRenderer.FromContext (OpenGLES.EAGLContext, Foundation.NSDictionary)",
@@ -297,26 +249,9 @@ namespace Cecil.Tests {
 					// For historical reasons, MPMediaItem and MPMediaEntity are wildly different between platforms (https://github.com/dotnet/macios/issues/17291).
 					"MediaPlayer.MPMediaEntity",
 					"MediaPlayer.MPMediaEntity.EncodeTo (Foundation.NSCoder)",
-					"MediaPlayer.MPMediaEntity.get_PropertyPersistentID ()",
-					"MediaPlayer.MPMediaEntity.GetObject (Foundation.NSObject)",
-					"MediaPlayer.MPMediaEntity.PropertyPersistentID",
-					"MediaPlayer.MPMediaItem.get_PropertyPersistentID ()",
-					"MediaPlayer.MPMediaItem.GetObject (Foundation.NSObject)",
-					"MediaPlayer.MPMediaItem.PropertyPersistentID",
 
 					// The generator only creates NIErrorCodeExtensions where NIErrorDomain is available.
 					"NearbyInteraction.NIErrorCodeExtensions",
-
-					// Despite what headers say, NSAttributedString only implements NSItemProviderReading and NSItemProviderWriting on iOS (headers say tvOS as well).
-					// Ref: https://github.com/dotnet/macios/pull/17306
-					"Foundation.NSAttributedString.GetItemProviderVisibilityForTypeIdentifier (System.String)",
-					"Foundation.NSAttributedString.GetObject (Foundation.NSData, System.String, Foundation.NSError&)",
-					"Foundation.NSAttributedString.LoadData (System.String, System.Action`2<Foundation.NSData, Foundation.NSError>)",
-					"Foundation.NSAttributedString.LoadDataAsync (System.String)",
-					"Foundation.NSAttributedString.LoadDataAsync (System.String, Foundation.NSProgress&)",
-					"Foundation.NSAttributedString.ReadableTypeIdentifiers",
-					"Foundation.NSAttributedString.WritableTypeIdentifiers",
-					"Foundation.NSAttributedString.WritableTypeIdentifiersForItemProvider",
 
 					// Same method, but different arguments due to platform differences. We should treat this as the same method, so ignore this failure.
 					"StoreKit.AppStore.RequestReview (XKit.XWindowScene)", // iOS, MacCatalyst
@@ -376,9 +311,15 @@ namespace Cecil.Tests {
 		static string GetMemberLookupKey (IMemberDefinition member)
 		{
 			var key = GetMemberLookupKeyInternal (member);
+			var declaringType = member as TypeDefinition ?? member.DeclaringType;
+			while (declaringType.DeclaringType is not null)
+				declaringType = declaringType.DeclaringType;
+			var ns = declaringType.Namespace;
+			if (ns == "AppKit" || ns == "UIKit")
+				return key;
 
-			// The availability attributes between AppKit and UIKit are quite inconsistent:
-			// https://github.com/dotnet/macios/issues/17292
+			// Other frameworks can expose the same API with AppKit types on macOS and UIKit types elsewhere.
+			// Normalize those AppKit and UIKit type names so the API can be compared across platforms.
 			key = key
 				.Replace ("AppKit.NS", "XKit.X")
 				.Replace ("UIKit.NS", "XKit.X")
@@ -389,6 +330,41 @@ namespace Cecil.Tests {
 				.Replace ("UIKit", "XKit");
 
 			return key;
+		}
+
+		[Test]
+		public void AvailabilityLookupKeys ()
+		{
+			using var module = ModuleDefinition.CreateModule ("AvailabilityLookupKeys", ModuleKind.Dll);
+			var appKitType = new TypeDefinition ("AppKit", "NSView", TypeAttributes.Public, module.TypeSystem.Object);
+			var uiKitType = new TypeDefinition ("UIKit", "UIView", TypeAttributes.Public, module.TypeSystem.Object);
+			module.Types.Add (appKitType);
+			module.Types.Add (uiKitType);
+			Assert.That (GetMemberLookupKey (appKitType), Is.Not.EqualTo (GetMemberLookupKey (uiKitType)), "Distinct namespaces");
+
+			var appKitNestedType = new TypeDefinition ("", "Token", TypeAttributes.NestedPublic, module.TypeSystem.Object);
+			var uiKitNestedType = new TypeDefinition ("", "Token", TypeAttributes.NestedPublic, module.TypeSystem.Object);
+			appKitType.NestedTypes.Add (appKitNestedType);
+			uiKitType.NestedTypes.Add (uiKitNestedType);
+			Assert.That (GetMemberLookupKey (appKitNestedType), Is.Not.EqualTo (GetMemberLookupKey (uiKitNestedType)), "Distinct nested types");
+
+			var appKitNestedMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			var uiKitNestedMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			appKitNestedType.Methods.Add (appKitNestedMethod);
+			uiKitNestedType.Methods.Add (uiKitNestedMethod);
+			Assert.That (GetMemberLookupKey (appKitNestedMethod), Is.Not.EqualTo (GetMemberLookupKey (uiKitNestedMethod)), "Distinct nested members");
+
+			var method = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			var genericMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			genericMethod.GenericParameters.Add (new GenericParameter ("T", genericMethod));
+			var twoParameterMethod = new MethodDefinition ("Method", MethodAttributes.Public, module.TypeSystem.Void);
+			twoParameterMethod.GenericParameters.Add (new GenericParameter ("T1", twoParameterMethod));
+			twoParameterMethod.GenericParameters.Add (new GenericParameter ("T2", twoParameterMethod));
+			uiKitType.Methods.Add (method);
+			uiKitType.Methods.Add (genericMethod);
+			uiKitType.Methods.Add (twoParameterMethod);
+			Assert.That (new [] { GetMemberLookupKey (method), GetMemberLookupKey (genericMethod), GetMemberLookupKey (twoParameterMethod) },
+				Is.Unique, "Generic arity without generic parameters in the signature");
 		}
 
 		public static string GetMemberLookupKeyInternal (IMemberDefinition member)
@@ -406,7 +382,7 @@ namespace Cecil.Tests {
 				sb.Append (GetMemberLookupKeyInternal (md.DeclaringType));
 				sb.Append ('.');
 				sb.Append (md.Name);
-				if (md.ContainsGenericParameter) {
+				if (md.HasGenericParameters) {
 					sb.Append ('`');
 					sb.Append (md.GenericParameters.Count.ToString ());
 				}

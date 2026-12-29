@@ -2116,6 +2116,7 @@ _SizeTestApp.TypeMap.dll:System.Runtime.CompilerServices.IgnoresAccessChecksToAt
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.throw_ns_exception(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ThrowNSException(System.IntPtr)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ThrowPendingException()
+.xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.ThrowPendingExceptionSlow(System.Exception)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.try_get_or_construct_nsobject(System.IntPtr, System.IntPtr*)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.TryGetIsUserType(System.IntPtr, out System.Boolean&, out System.String&)
 .xamarin/osx-arm64/Microsoft.macOS.dll:ObjCRuntime.Runtime.TryGetNSObject(System.IntPtr, System.Boolean)

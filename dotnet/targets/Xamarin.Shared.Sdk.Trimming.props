@@ -147,10 +147,10 @@
 		<_DataSetXmlSerializationSupport Condition="'$(_DataSetXmlSerializationSupport)' == '' And '$(PublishAot)' != 'true'">true</_DataSetXmlSerializationSupport>
 		<_DefaultValueAttributeSupport Condition="'$(_DefaultValueAttributeSupport)' == '' And '$(PublishAot)' != 'true'">true</_DefaultValueAttributeSupport>
 
-		<!-- StartupHookSupport is used for Hot Reload, so we enable it unless the Optimize flag is set. -->
+		<!-- StartupHookSupport is used for Hot Reload, so we enable it unless the Optimize flag is set, or we're compiling with NativeAOT (which doesn't support Hot Reload). -->
 		<!-- When we set StartupHookSupport=true ourselves, suppress the resulting trimmer warning (but not if the developer set it). -->
-		<_SuppressStartupHookSupportTrimWarning Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true'">true</_SuppressStartupHookSupportTrimWarning>
-		<StartupHookSupport Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true'">true</StartupHookSupport>
+		<_SuppressStartupHookSupportTrimWarning Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true' And '$(_UseNativeAot)' != 'true'">true</_SuppressStartupHookSupportTrimWarning>
+		<StartupHookSupport Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true' And '$(_UseNativeAot)' != 'true'">true</StartupHookSupport>
 		<StartupHookSupport Condition="'$(StartupHookSupport)' == ''">false</StartupHookSupport>
 	</PropertyGroup>
 </Project>

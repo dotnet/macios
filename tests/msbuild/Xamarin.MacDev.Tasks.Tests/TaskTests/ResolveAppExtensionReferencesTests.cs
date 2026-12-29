@@ -138,7 +138,14 @@ namespace Xamarin.MacDev.Tasks {
 				  <Target Name="_DetectSigningIdentity" />
 				  <Target Name="_GenerateBundleName" />
 				  <Target Name="Restore" />
-				  <Target Name="_PostProcessAppBundle" />
+				  <Target Name="_PostProcessAppBundle" DependsOnTargets="_NativeStripFiles" />
+				  <Target Name="_PreparePostProcessing">
+				    <ItemGroup Condition="'$(_PostProcess)' == 'true'">
+				      <_NativeStripItems Include="Container.app/Contents/Extensions/Modern.appex/Contents/MacOS/strip-me" Condition="Exists('$(_AppContainerDir)Container.app/Contents/Extensions/Modern.appex/Contents/MacOS/strip-me')">
+				        <StripStampFile>$(DeviceSpecificIntermediateOutputPath)strip/Container.app/Contents/Extensions/Modern.appex/Contents/MacOS/strip-me</StripStampFile>
+				      </_NativeStripItems>
+				    </ItemGroup>
+				  </Target>
 				  <Target Name="_RunRidSpecificBuild">
 				    <ItemGroup>
 				      <_AssemblyPublishDirectories Include="$(MergeInput)" />
@@ -182,6 +189,8 @@ namespace Xamarin.MacDev.Tasks {
 				{ "AppBundleDir", app },
 				{ "StripFrameworkHeaders", "true" },
 				{ "_SdkDevPath", Configuration.XcodeLocation },
+				{ "_AppContainerDir", directory + Path.DirectorySeparatorChar },
+				{ "StripPath", Path.Combine (Configuration.XcodeLocation, "Toolchains", "XcodeDefault.xctoolchain", "usr", "bin", "strip") },
 				{ "_AppExtensionRoot", Path.Combine (app, contents) + Path.DirectorySeparatorChar },
 				{ "_AppCodeSignatureRelativePath", string.IsNullOrEmpty (contents) ? "" : contents + Path.DirectorySeparatorChar },
 				{ "DeviceSpecificIntermediateOutputPath", Path.Combine (directory, "obj") + Path.DirectorySeparatorChar },
@@ -199,6 +208,7 @@ namespace Xamarin.MacDev.Tasks {
 							["DeviceSpecificIntermediateOutputPath"] = Path.Combine (directory, "obj", architecture) + Path.DirectorySeparatorChar,
 						};
 						innerProperties.Remove ("MergeInput");
+						innerProperties.Remove ("_PostProcess");
 						DotNet.AssertBuild (project, innerProperties, target: "Check");
 						foreach (var executable in Directory.GetFiles (innerApp, "*", SearchOption.AllDirectories).Where (v => Path.GetFileName (Path.GetDirectoryName (v)) == "MacOS")) {
 							if (MachO.Read (executable).Count () > 1)
@@ -336,9 +346,25 @@ namespace Xamarin.MacDev.Tasks {
 			}
 			if (platform == ApplePlatform.MacOSX) {
 				Directory.Delete (Path.Combine (modern.ItemSpec, contents, "Frameworks"), true);
-				if (merged)
+				var copiedStripExecutable = Path.Combine (modernCopy, contents, "MacOS", "strip-me");
+				void AssertStripped ()
+				{
+					Assert.That (ExecutionHelper.Execute ("/usr/bin/nm", new [] { copiedStripExecutable }, out var symbols), Is.EqualTo (0), symbols.ToString ());
+					Assert.That (symbols.ToString (), Does.Not.Contain ("extension_strip_regression_probe"), "Restored executable is stripped");
+				}
+				if (merged) {
 					File.Copy ("/usr/bin/true", sourceLibrary);
+					var cSource = Path.Combine (directory, "strip-me.c");
+					File.WriteAllText (cSource, "int extension_strip_regression_probe (void) { return 0; }\nint main (void) { return extension_strip_regression_probe (); }\n");
+					var sourceExecutable = Path.Combine (modern.ItemSpec, contents, "MacOS", "strip-me");
+					Assert.That (ExecutionHelper.Execute ("/usr/bin/xcrun", new [] { "clang", "-g", "-O0", "-arch", "arm64", cSource, "-o", sourceExecutable }, out var output), Is.EqualTo (0), output.ToString ());
+					Assert.That (ExecutionHelper.Execute ("/usr/bin/nm", new [] { sourceExecutable }, out var symbols), Is.EqualTo (0), symbols.ToString ());
+					Assert.That (symbols.ToString (), Does.Contain ("extension_strip_regression_probe"), "Source executable has symbols");
+					properties ["_PostProcess"] = "true";
+				}
 				Build ();
+				if (merged)
+					AssertStripped ();
 				CreateExecutable (app, "Container", "APPL");
 				Sign ();
 				var signedTime = File.GetLastWriteTimeUtc (signingStamp);
@@ -350,11 +376,16 @@ namespace Xamarin.MacDev.Tasks {
 					Directory.CreateDirectory (Path.GetDirectoryName (appOnlyInput) ?? "");
 					File.WriteAllText (appOnlyInput, "changed");
 					Build ();
+					AssertStripped ();
 					Sign ();
 					Assert.That (File.GetLastWriteTimeUtc (libraryStamp), Is.GreaterThan (librarySignedTime), "Restored identical dylib is signed again");
 					librarySignedTime = File.GetLastWriteTimeUtc (libraryStamp);
+					var stripStamp = Path.Combine (directory, "obj", "strip", "Container.app", contents, "Extensions", "Modern.appex", "Contents", "MacOS", "strip-me");
+					Assert.That (stripStamp, Does.Exist, "Executable strip stamp");
+					var strippedTime = File.GetLastWriteTimeUtc (stripStamp);
 					Build ();
 					Assert.That (File.GetLastWriteTimeUtc (libraryStamp), Is.EqualTo (librarySignedTime), "No-op build keeps per-item signing stamp");
+					Assert.That (File.GetLastWriteTimeUtc (stripStamp), Is.EqualTo (strippedTime), "No-op build keeps strip stamp");
 				}
 			}
 			properties ["RemoveLegacy"] = "true";

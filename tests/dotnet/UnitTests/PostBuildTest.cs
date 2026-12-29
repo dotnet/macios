@@ -1262,11 +1262,12 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
-		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", false)]
-		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", true)]
-		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers, bool useRidSpecificXCFrameworks)
+		[TestCase (ApplePlatform.iOS, "ios-arm64", false, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", false, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", true, false)]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64;osx-arm64", true, true)]
+		public void XCFrameworkDSymsCopiedToArchive (ApplePlatform platform, string runtimeIdentifiers, bool useRidSpecificXCFrameworks, bool noDSymUtil)
 		{
 			// https://github.com/dotnet/macios/issues/23076
 			var project = "NativeXCFrameworkReferencesApp";
@@ -1324,7 +1325,26 @@ namespace Xamarin.Tests {
 				properties ["TestXCFrameworkPath"] = xcframework;
 			}
 
+			var outputDSym = Path.GetFullPath (Path.Combine (appPath, "..", "XTest.framework.dSYM"));
+			if (noDSymUtil) {
+				properties ["NoDSymUtil"] = "true";
+				Directory.CreateDirectory (outputDSym);
+				File.WriteAllText (Path.Combine (outputDSym, marker), "stale vendor symbols");
+			}
+
 			DotNet.AssertBuild (project_path, properties);
+
+			static string [] GetUuids (string path) => AssertExecute ("xcrun", "dwarfdump", "--uuid", path).ToString ()
+				.Split ('\n', StringSplitOptions.RemoveEmptyEntries)
+				.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+			var archivedApp = Path.Combine (archiveDir, "Products", "Applications", Path.GetFileName (appPath));
+			var frameworkUuids = GetUuids (Path.Combine (archivedApp, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
+			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
+			if (noDSymUtil) {
+				Assert.That (outputDSym, Does.Not.Exist, "The app output should not contain a stale or thin framework dSYM");
+				Assert.That (xcframeworkDSym, Does.Not.Exist, "The archive should not contain a stale or thin framework dSYM");
+				return;
+			}
 
 			if (useRidSpecificXCFrameworks) {
 				Assert.That (archivedMarker, Does.Not.Exist, "A single slice's dSYM should not be copied or kept");
@@ -1333,12 +1353,6 @@ namespace Xamarin.Tests {
 				Assert.That (File.ReadAllText (archivedMarker), Is.EqualTo ("vendor symbols"), "Shipped dSYM marker");
 			}
 
-			static string [] GetUuids (string path) => AssertExecute ("xcrun", "dwarfdump", "--uuid", path).ToString ()
-				.Split ('\n', StringSplitOptions.RemoveEmptyEntries)
-				.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-			var archivedApp = Path.Combine (archiveDir, "Products", "Applications", Path.GetFileName (appPath));
-			var frameworkUuids = GetUuids (Path.Combine (archivedApp, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
-			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
 			var archivedUuids = GetUuids (Path.Combine (xcframeworkDSym, "Contents", "Resources", "DWARF", "XTest"));
 			if (useRidSpecificXCFrameworks)
 				Assert.That (archivedUuids, Is.EquivalentTo (frameworkUuids), "Generated dSYM UUIDs");

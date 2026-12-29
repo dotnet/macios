@@ -1206,7 +1206,7 @@
 		<!-- We specifically do *not* use the publishing logic in .NET to (ResolvedFileToPublish) copy whole directories to the app bundle, because symlinks aren't handled correctly.
 			 In particular, MSBuild can't handle symlinks to directories: https://github.com/dotnet/msbuild/issues/6821.
 			 So we have a custom item group (_DirectoriesToPublish), which we copy ourselves.
-			 We also thin binaries as we copy them, since ditto can silently leave extra slices in universal binaries (FB26010812).
+			 We also thin binaries as we copy them, since ditto can silently leave extra slices in universal binaries (https://github.com/dotnet/macios/issues/27860, FB26010812).
 		-->
 		<Ditto
 			SessionId="$(BuildSessionId)"

@@ -90,6 +90,7 @@ public sealed class MachOFuzzer : IFuzzer {
 		} catch (ProductException) {
 		} catch (ArgumentException) {
 		} catch (EndOfStreamException) {
+		} catch (InvalidDataException) {
 		} catch (FormatException) {
 		} catch (OverflowException) {
 		}

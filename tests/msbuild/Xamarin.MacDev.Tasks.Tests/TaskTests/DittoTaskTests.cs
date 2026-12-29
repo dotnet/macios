@@ -49,12 +49,13 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			return string.Join (", ", MachO.Read (path).Select (v => v.Architecture).OrderBy (v => v).Select (v => v.ToString ()));
 		}
 
-		void Copy (string source, string destination, string architectures)
+		void Copy (string source, string destination, string architectures, bool touchDestinationFiles = false)
 		{
 			var task = CreateTask<Ditto> ();
 			task.Source = new TaskItem (source);
 			task.Destination = new TaskItem (destination);
 			task.TargetArchitectures = architectures;
+			task.TouchDestinationFiles = touchDestinationFiles;
 			task.DittoPath = Path.Combine (source, "should-not-run");
 			ExecuteTask (task);
 		}
@@ -137,6 +138,24 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (new DirectoryInfo (Path.Combine (destination, "Contents")).LinkTarget, Is.Null, "Destination child");
 			Assert.That (GetArchitectures (Path.Combine (destination, "Contents", "MacOS", "Plugin")), Is.EqualTo ("ARM64"), "Thinned");
 			Assert.That (File.ReadAllText (externalFile), Is.EqualTo ("external"), "External file");
+		}
+
+		[Test]
+		public void TouchesSymlinks ()
+		{
+			// Post-processing targets use the framework's top-level symlink as an input, so it must look new after a copy.
+			var temporary = Cache.CreateTemporaryDirectory ();
+			var framework = Path.Combine (temporary, "Versioned.framework");
+			Directory.CreateDirectory (framework);
+			File.WriteAllText (Path.Combine (framework, "Binary"), "binary");
+			var link = Path.Combine (framework, "Versioned");
+			File.CreateSymbolicLink (link, "Binary");
+			var old = new DateTime (2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+			File.SetLastWriteTimeUtc (link, old);
+
+			var destination = Path.Combine (temporary, "Copy.framework");
+			Copy (framework, destination, "ARM64", touchDestinationFiles: true);
+			Assert.That (File.GetLastWriteTimeUtc (Path.Combine (destination, "Versioned")), Is.GreaterThan (old));
 		}
 
 		[Test]

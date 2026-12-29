@@ -141,6 +141,9 @@ namespace Xamarin.MacDev.Tasks {
 			return !Log.HasLoggedErrors;
 		}
 
+		// The file or directory being copied, so that errors point to it.
+		string? currentEntry;
+
 		bool CopyWithThinning (string source, string destination, string architectures)
 		{
 			var copiedFiles = CreateOutputFiles ? new List<ITaskItem> () : null;
@@ -156,7 +159,7 @@ namespace Xamarin.MacDev.Tasks {
 				Log.LogError (7119, null, MSBStrings.E7119); // Task execution was cancelled.
 				return false;
 			} catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or OverflowException) {
-				Log.LogError (7266, source, MSBStrings.E7266, ex.Message); // Could not copy files: {0}
+				Log.LogError (7266, currentEntry ?? source, MSBStrings.E7266, ex.Message); // Could not copy files: {0}
 				return false;
 			} finally {
 				cancellationTokenSource = null;
@@ -166,6 +169,7 @@ namespace Xamarin.MacDev.Tasks {
 		void CopyEntry (string source, string destination, Abi target, List<ITaskItem>? copiedFiles, CancellationToken cancellationToken)
 		{
 			cancellationToken.ThrowIfCancellationRequested ();
+			currentEntry = source;
 			var attributes = File.GetAttributes (source);
 			var isSymlink = (attributes & FileAttributes.ReparsePoint) != 0;
 			if (!isSymlink && (attributes & FileAttributes.Directory) != 0) {
@@ -176,24 +180,27 @@ namespace Xamarin.MacDev.Tasks {
 				Directory.CreateDirectory (destination);
 				foreach (var entry in Directory.EnumerateFileSystemEntries (source))
 					CopyEntry (entry, Path.Combine (destination, Path.GetFileName (entry)), target, copiedFiles, cancellationToken);
+				currentEntry = source;
 				FileCopier.CopyFile (source, destination, metadataOnly: true);
 				return;
 			}
 
-			Directory.CreateDirectory (Path.GetDirectoryName (destination)!);
+			var directory = Path.GetDirectoryName (destination) ?? "";
+			Directory.CreateDirectory (directory);
 			if (Directory.Exists (destination) && !PathUtils.IsSymlink (destination))
 				File.Delete (destination); // Report the collision instead of copying into this directory.
 
-			if (isSymlink || !CopyThinnedFile (source, destination, target, cancellationToken))
+			if (isSymlink || !CopyThinnedFile (source, destination, directory, target, cancellationToken))
 				FileCopier.CopyFile (source, destination);
-			if (TouchDestinationFiles && !isSymlink)
+			// This sets the timestamp of the symlink itself, which is what MSBuild compares when the symlink is an input.
+			if (TouchDestinationFiles)
 				File.SetLastWriteTimeUtc (destination, DateTime.UtcNow);
 			copiedFiles?.Add (new TaskItem (destination));
 		}
 
-		bool CopyThinnedFile (string source, string destination, Abi target, CancellationToken cancellationToken)
+		bool CopyThinnedFile (string source, string destination, string directory, Abi target, CancellationToken cancellationToken)
 		{
-			var temporary = Path.Combine (Path.GetDirectoryName (destination)!, $".{Guid.NewGuid ():N}.tmp");
+			var temporary = Path.Combine (directory, $".{Guid.NewGuid ():N}.tmp");
 			try {
 				if (!MachO.TryCopyArchitectures (source, temporary, target, cancellationToken, out var removed, out var kept))
 					return false;

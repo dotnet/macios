@@ -1564,6 +1564,8 @@ namespace Xamarin.Linker {
 						}
 						if (sourceFactory is null || sourceFactory.DeclaringType == type.Resolve ())
 							EnsureVisible (method, constructionMethod);
+						else
+							EnsureVisible (method, type.Resolve ());
 						var targetType = method.Module.ImportReference (type);
 						var handleVariable = il.Body.AddVariable (abr.System_IntPtr);
 						var objectVariable = il.Body.AddVariable (targetType);

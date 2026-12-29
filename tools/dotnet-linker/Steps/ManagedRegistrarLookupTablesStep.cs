@@ -419,6 +419,8 @@ namespace Xamarin.Linker {
 					if (!ManagedRegistrarStep.IsOpenType (type)) {
 						if (factoryRef is null || factoryRef.DeclaringType.Resolve () == type)
 							EnsureVisible (createInstanceMethod, target);
+						else
+							EnsureVisible (createInstanceMethod, type);
 
 						il.Emit (OpCodes.Ldarga_S, typeHandleParameter);
 						il.Emit (OpCodes.Ldtoken, type);

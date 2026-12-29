@@ -92,8 +92,13 @@ public class ManagedRegistrarStepTests : BaseClass {
 				public void Accept (Wrapper value) { }
 			}
 			""";
+		var tempDir = Xamarin.Cache.CreateTemporaryDirectory ();
+		var extraConfig = $"""
+			TypeMapOutputDirectory={Path.Combine (tempDir, "typemaps")}
+			UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
+			""";
 		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
-			code, out _, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
+			code, out _, extraConfig: extraConfig, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
 		var config = preparer.Configuration;
 		var context = config.DerivedLinkContext;
 		new LoadAssembliesStep ().Process (context);
@@ -109,6 +114,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 
 		new ManagedRegistrarStep ().Process (context);
 
+		Assert.That (config.Exceptions, Is.Empty, "Preparation errors");
 		var companion = RegistrarCompanionAssembly.GetOrCreate (config, assembly);
 		var factory = assembly.MainModule.Types.Single (v => v.Name == "FactoryBase").Methods.Single (v => v.Overrides.Count > 0);
 		Assert.That (config.AssemblyTrampolineInfos [assembly].Select (v => v.Target.Name), Does.Contain ("Accept"), "Exported conversion generated");

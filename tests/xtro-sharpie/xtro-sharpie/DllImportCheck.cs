@@ -42,11 +42,11 @@ namespace Extrospection {
 
 		public override void VisitFunctionDecl (FunctionDecl decl)
 		{
+			CheckSignatures (decl);
+
 			// skip macros : we generally implement them but their name is lost (so no matching is possible)
 			if (!decl.IsExternC)
 				return;
-
-			CheckSignatures (decl);
 
 			var name = decl.Name;
 			// do not consider _* or __* as public API that should be bound
@@ -76,6 +76,10 @@ namespace Extrospection {
 		{
 			void CheckImports (string entryPoint)
 			{
+				// The Objective-C runtime dispatches these calls according to the selector's signature.
+				if (entryPoint.StartsWith ("objc_msgSend", StringComparison.Ordinal))
+					return;
+
 				if (dllimports.TryGetValue (entryPoint, out var methods)) {
 					foreach (var method in methods)
 						CheckSignature (decl, entryPoint, method);
@@ -83,7 +87,7 @@ namespace Extrospection {
 			}
 
 			// Check imports from system headers too, without changing the existing presence diagnostics.
-			if (!decl.IsAvailable ())
+			if (!decl.IsExternC || !decl.IsAvailable ())
 				return;
 
 			CheckImports (decl.Name);

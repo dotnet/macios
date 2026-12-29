@@ -114,10 +114,12 @@ E.g. rules might be too noisy and require refinement, either in code or in exter
 
 ### P/Invoke signatures
 
-For imports matched to a declaration, xtro checks the return type and the count
-and types of fixed parameters. It compares known scalar types by ABI class
-and width on arm64, not by name or signedness. It does not check struct layouts,
-pointee or callback signatures, marshalling it cannot infer, or variadic arguments.
+When xtro finds a C declaration for a P/Invoke, it checks the return type and
+the number and types of fixed parameters. For known scalar types, it compares
+arm64 ABI class and width, not signedness. It skips Objective-C message
+dispatch, which uses the selector's signature rather than the header
+prototype. It does not validate struct layouts, pointee or callback types,
+marshalling it cannot infer, or variadic arguments.
 
 ### Callback nullability
 

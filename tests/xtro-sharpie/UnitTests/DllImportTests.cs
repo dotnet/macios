@@ -23,10 +23,12 @@ public class DllImportTests {
 		AddImport (check, module, "Correct", "native", types.Void, types.IntPtr, types.UInt32, types.Single);
 		AddImport (check, module, "Mismatch", "native", types.IntPtr, types.IntPtr, types.Int64, types.Int32);
 		AddImport (check, module, "TooFew", "native", types.Void, types.IntPtr, types.UInt32);
+		AddImport (check, module, "Send", "objc_msgSend", types.Int32, types.IntPtr, types.IntPtr);
 
 		var messages = Check (check, """
 			typedef const void *handle_t;
 			void native(handle_t handle, unsigned int count, float value);
+			id objc_msgSend(id self, SEL op, ...);
 			""");
 		Assert.That (messages, Is.EquivalentTo (new [] {
 			"!wrong-pinvoke-signature! native (System.IntPtr DllImportTests.Imports::Mismatch(System.IntPtr,System.Int64,System.Int32)): return type: native void, managed System.IntPtr",

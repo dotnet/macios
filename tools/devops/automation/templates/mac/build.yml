@@ -124,6 +124,7 @@ steps:
     fi
   displayName: 'Provision 7z'
   timeoutInMinutes: 30
+  retryCountOnTaskFailure: ${{ parameters.retryCount }}
   env:
     REPOSITORY_PATH: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
 

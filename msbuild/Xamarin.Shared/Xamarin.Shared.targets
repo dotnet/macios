@@ -376,11 +376,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
-		<ConvertToAbsolutePath Paths="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
-			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileList" />
-		</ConvertToAbsolutePath>
 		<ItemGroup>
-			<_AppleFileWritesToClean Remove="@(_AppleFileList)" />
+			<_AppleFileList Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
+			<_AppleFileWritesToClean Remove="@(_AppleFileList->'%(FullPath)')" />
 		</ItemGroup>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />

@@ -3,4 +3,9 @@
     <TargetFramework>TFM</TargetFramework>
     <RootNamespace Condition="'$(name)' != '$(name{-VALUE-FORMS-}safe_namespace)'">tvOSLib1</RootNamespace>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-tvos") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.tvOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

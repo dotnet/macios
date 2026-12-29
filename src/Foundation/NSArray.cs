@@ -33,9 +33,11 @@ using CoreFoundation;
 
 namespace Foundation {
 
-#if false // https://github.com/dotnet/macios/issues/15577
-	public delegate bool NSOrderedCollectionDifferenceEquivalenceTest (NSObject first, NSObject second);
-#endif
+	/// <summary>Compares two objects when calculating an ordered collection difference.</summary>
+	/// <param name="first">The first object to compare.</param>
+	/// <param name="second">The second object to compare.</param>
+	/// <returns><see langword="true" /> if the objects are equivalent; otherwise, <see langword="false" />.</returns>
+	public delegate bool NSOrderedCollectionDifferenceEquivalenceTest (NSObject? first, NSObject? second);
 
 	public partial class NSArray : IEnumerable<NSObject> {
 		/// <summary>Creates an NSArray from a C# array of NSObjects.</summary>
@@ -1057,36 +1059,27 @@ namespace Foundation {
 			return new NSFastEnumerator<NSObject> (this);
 		}
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Creates an array by applying the specified changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <returns>The resulting array, or <see langword="null" /> if the changes cannot be applied.</returns>
+		public NSObject? []? GetArrayByApplyingDifference (NSOrderedCollectionDifference difference)
+			=> NSArray.ArrayFromHandle<NSObject> (_GetArrayByApplyingDifference (difference));
 
-		static readonly NSOrderedCollectionDifferenceEquivalenceTestProxy static_DiffEquality = DiffEqualityHandler;
-
-		[MonoPInvokeCallback (typeof (NSOrderedCollectionDifferenceEquivalenceTestProxy))]
-		static bool DiffEqualityHandler (IntPtr block, IntPtr first, IntPtr second)
-		{
-			var callback = BlockLiteral.GetTarget<NSOrderedCollectionDifferenceEquivalenceTest> (block);
-			if (callback is not null) {
-				var nsFirst = Runtime.GetNSObject<NSObject> (first, false);
-				var nsSecond = Runtime.GetNSObject<NSObject> (second, false);
-				return callback (nsFirst, nsSecond);
-			}
-			return false;
-		}
-
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
-		public NSOrderedCollectionDifference GetDifferenceFromArray (NSArray other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest equivalenceTest) 
+		/// <summary>Calculates the changes from another array to this array using a custom comparison.</summary>
+		/// <param name="other">The original array.</param>
+		/// <param name="options">Options that control the calculation.</param>
+		/// <param name="equivalenceTest">Determines whether two objects are equivalent.</param>
+		/// <returns>The changes from <paramref name="other" /> to this array.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="equivalenceTest" /> is <see langword="null" />.</exception>
+		public NSOrderedCollectionDifference? GetDifferenceFromArray (NSArray other, NSOrderedCollectionDifferenceCalculationOptions options, NSOrderedCollectionDifferenceEquivalenceTest equivalenceTest)
 		{
 			if (equivalenceTest is null)
 				throw new ArgumentNullException (nameof (equivalenceTest));
 
-			var block = new BlockLiteral ();
-			block.SetupBlock (static_DiffEquality, equivalenceTest);
-			try {
-				return Runtime.GetNSObject<NSOrderedCollectionDifference> (_GetDifferenceFromArray (other, options, ref block));
-			} finally {
-				block.CleanupBlock ();
+			unsafe {
+				using var block = NSOrderedCollectionDifference.CreateEquivalenceTestBlock ((first, second) => equivalenceTest (Runtime.GetNSObject (first), Runtime.GetNSObject (second)));
+				return Runtime.GetNSObject<NSOrderedCollectionDifference> (_GetDifferenceFromArray (other, options, &block));
 			}
 		}
-#endif
 	}
 }

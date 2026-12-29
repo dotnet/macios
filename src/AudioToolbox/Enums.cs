@@ -3,7 +3,6 @@
 
 namespace AudioToolbox {
 	/// <summary>Identifies music device audio unit selectors.</summary>
-	[MacCatalyst (13, 1)]
 	public enum MusicDeviceSelector : uint {
 		/// <summary>The start of the selector range reserved for music devices.</summary>
 		Range = 0x0100,
@@ -24,7 +23,6 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Enumerates the flags of an audio setting.</summary>
-	[MacCatalyst (13, 1)]
 	[Flags]
 	public enum AudioSettingsFlags : uint {
 		/// <summary>The parameter is meant for expert users.</summary>
@@ -40,7 +38,6 @@ namespace AudioToolbox {
 	/// <summary>Enumerates the output types of a spatial mixer audio unit.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerOutputType : uint {
 		/// <summary>Render for headphones.</summary>
 		Headphones = 1,
@@ -53,7 +50,6 @@ namespace AudioToolbox {
 	/// <summary>Enumerates how a point source is rendered when it's inside the listener's head.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerPointSourceInHeadMode : uint {
 		/// <summary>The source is rendered as a single mono signal.</summary>
 		Mono = 0,
@@ -64,7 +60,6 @@ namespace AudioToolbox {
 	/// <summary>Enumerates how a spatial mixer audio unit renders an audio source.</summary>
 	[TV (14, 0)]
 	[iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	public enum AUSpatialMixerSourceMode : uint {
 		/// <summary>Spatialize the source if it's mono, otherwise leave it as is.</summary>
 		SpatializeIfMono = 0,
@@ -79,7 +74,6 @@ namespace AudioToolbox {
 	/// <summary>Enumerates whether a spatial mixer audio unit uses a personalized head-related transfer function (HRTF).</summary>
 	[TV (16, 0)]
 	[iOS (16, 0)]
-	[MacCatalyst (16, 0)]
 	public enum AUSpatialMixerPersonalizedHrtfMode : uint {
 		/// <summary>Don't use a personalized HRTF.</summary>
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0)]
@@ -93,7 +87,7 @@ namespace AudioToolbox {
 	}
 
 	/// <summary>Enumerates how much other audio is reduced while a voice processing audio unit is active.</summary>
-	[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+	[iOS (17, 0), TV (17, 0)]
 	public enum AUVoiceIOOtherAudioDuckingLevel : uint {
 		/// <summary>Use the system's default ducking level.</summary>
 		Default = 0,

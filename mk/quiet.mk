@@ -47,6 +47,8 @@ Q_1 = $(if $(V),,@echo "$(1) $(@F)";)
 Q_2 = $(if $(V),,@echo "$(1) $(2) $(@F)";)
 
 ifeq ($(V),)
+export DOTNET_NOLOGO=1
+DOTNET_BUILD_VERBOSITY=--nologo -noconsolelogger -tl:off
 ifeq ($(BUILD_REVISION)$(JENKINS_HOME),)
 # non-verbose local build
 XBUILD_VERBOSITY=/nologo /verbosity:quiet
@@ -54,7 +56,6 @@ XBUILD_VERBOSITY_QUIET=/nologo /verbosity:quiet
 MMP_VERBOSITY=-q
 MTOUCH_VERBOSITY=-q
 DOTNET_PACK_VERBOSITY=--verbosity:quiet --nologo
-DOTNET_BUILD_VERBOSITY=--verbosity quiet --nologo -consoleLoggerParameters:NoSummary
 DOTNET_WORKLOAD_VERBOSITY=--verbosity quiet
 NUGET_VERBOSITY=-verbosity quiet
 INSTALLER_VERBOSITY=
@@ -66,7 +67,6 @@ XBUILD_VERBOSITY_QUIET=/nologo /verbosity:quiet
 MMP_VERBOSITY=-vvvv
 MTOUCH_VERBOSITY=-vvvv
 DOTNET_PACK_VERBOSITY=
-DOTNET_BUILD_VERBOSITY=
 DOTNET_WORKLOAD_VERBOSITY=--verbosity diagnostic
 NUGET_VERBOSITY=
 INSTALLER_VERBOSITY=

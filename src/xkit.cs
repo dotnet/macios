@@ -139,6 +139,7 @@ namespace UIKit {
 	[ThreadSafe]
 	[DisableDefaultCtor]
 #if __MACOS__
+	[NoMacCatalyst]
 	interface NSFont : NSCopying, NSSecureCoding {
 #else
 	interface UIFont : NSCopying, NSSecureCoding {

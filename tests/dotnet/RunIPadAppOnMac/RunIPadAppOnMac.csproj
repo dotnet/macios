@@ -12,6 +12,8 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<RuntimeEnvironmentVariable Include="IPAD_TEST_VARIABLE" Value="value with spaces" />
+		<RuntimeEnvironmentVariable Include="IPAD_INLINE_VARIABLE=inline=value with spaces" />
+		<RuntimeEnvironmentVariable Include="IPAD_EMPTY_VARIABLE" Value="" />
 		<RuntimeEnvironmentVariable Include="IPAD_SPECIAL_VARIABLE" Value="literal %24HOME %24(echo expanded) `echo expanded` &quot;quotes&quot; 'apostrophes' \backslash%3Bsecond" />
 	</ItemGroup>
 	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

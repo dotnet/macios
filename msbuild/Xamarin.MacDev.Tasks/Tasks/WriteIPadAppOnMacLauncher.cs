@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.IO;
+using System.Linq;
 using System.Text;
 
 using Microsoft.Build.Framework;
@@ -16,6 +17,8 @@ namespace Xamarin.MacDev.Tasks {
 		[Required]
 		public ITaskItem [] Arguments { get; set; } = [];
 
+		public ITaskItem [] EnvironmentVariables { get; set; } = [];
+
 		public string StandardOutputPath { get; set; } = "";
 		public string StandardErrorPath { get; set; } = "";
 
@@ -28,6 +31,12 @@ namespace Xamarin.MacDev.Tasks {
 			var script = new StringBuilder ("for arg do\nshift\nset -- \"$@\" --app-arg \"$arg\"\ndone\nexec /usr/bin/open");
 			foreach (var argument in Arguments) {
 				AppendArgument (script, argument.GetMetadata ("Argument"));
+			}
+			foreach (var variable in EnvironmentVariables) {
+				var assignment = variable.ItemSpec;
+				if (variable.MetadataNames.Cast<string> ().Contains ("Value"))
+					assignment += "=" + variable.GetMetadata ("Value");
+				AppendArgument (script, "--env=" + assignment);
 			}
 			AppendStream (script, "--stdout", string.IsNullOrEmpty (StandardOutputPath) ? GetMlaunchArguments.GetTerminalName (1) : StandardOutputPath);
 			AppendStream (script, "--stderr", string.IsNullOrEmpty (StandardErrorPath) ? GetMlaunchArguments.GetTerminalName (2) : StandardErrorPath);

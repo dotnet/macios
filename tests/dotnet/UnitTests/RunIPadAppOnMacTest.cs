@@ -102,6 +102,12 @@ public class RunIPadAppOnMacTest {
 		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "argument with spaces", "$literal;argument"], null, Console.Out, workingDirectory: directory).Result;
 		Assert.That (result.ExitCode, Is.EqualTo (0), "generated script");
 		var argumentsPassed = result.Output.StandardOutput.Split ('\n');
+		Assert.That (argumentsPassed.Where (v => v.StartsWith ("--env=")), Is.EquivalentTo (new [] {
+			"--env=IPAD_TEST_VARIABLE=value with spaces",
+			"--env=IPAD_INLINE_VARIABLE=inline=value with spaces",
+			"--env=IPAD_EMPTY_VARIABLE=",
+			$"--env=IPAD_SPECIAL_VARIABLE={specialEnvironmentValue}",
+		}), "runtime environment assignments");
 		Assert.That (argumentsPassed, Does.Contain (Path.Combine (directory, standardOutputFileName)), "shell metacharacters in stream paths");
 		Assert.That (argumentsPassed, Does.Contain ($"--env=IPAD_SPECIAL_VARIABLE={specialEnvironmentValue}"), "shell metacharacters must be preserved literally");
 		var appArguments = argumentsPassed.SkipWhile (v => v != "--args").Skip (1).SkipLast (1).ToArray ();

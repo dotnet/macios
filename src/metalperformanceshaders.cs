@@ -2895,6 +2895,7 @@ namespace MetalPerformanceShaders {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
+		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultAllocator")]
 		IMPSImageAllocator DefaultAllocator { get; }
@@ -3073,14 +3074,6 @@ namespace MetalPerformanceShaders {
 	[BaseType (typeof (MPSImage))]
 	[DisableDefaultCtor]
 	interface MPSTemporaryImage {
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Static]
-		[New]
-		[Export ("defaultAllocator")]
-		IMPSImageAllocator DefaultAllocator { get; }
 
 		/// <param name="parent">To be added.</param>
 		/// <param name="sliceRange">To be added.</param>
@@ -11185,6 +11178,7 @@ namespace MetalPerformanceShaders {
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface MPSNDArray {
+		[PropagateToSubclasses]
 		[Static]
 		[Export ("defaultAllocator")]
 		IMPSNDArrayAllocator DefaultAllocator { get; }
@@ -11277,10 +11271,6 @@ namespace MetalPerformanceShaders {
 	[DisableDefaultCtor]
 	[BaseType (typeof (MPSNDArray))]
 	interface MPSTemporaryNDArray {
-		[Static]
-		[Export ("defaultAllocator")]
-		IMPSNDArrayAllocator DefaultAllocator { get; }
-
 		[Static]
 		[Export ("temporaryNDArrayWithCommandBuffer:descriptor:")]
 		MPSTemporaryNDArray Create (IMTLCommandBuffer commandBuffer, MPSNDArrayDescriptor descriptor);

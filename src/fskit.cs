@@ -1721,6 +1721,7 @@ namespace FSKit {
 	[Mac (27, 0)]
 	[BaseType (typeof (NSObject))]
 	interface FSVolumeHandlerResult {
+		[PropagateToSubclasses]
 		[Static]
 		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
 		FSItemGetAttributesRequest RequestedAttributes { get; }
@@ -1733,11 +1734,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSActivateResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithRootItem:")]
 		NativeHandle Constructor (FSItem rootItem);
@@ -1750,11 +1746,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSLookupItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithFoundItem:itemName:itemAttributes:")]
 		NativeHandle Constructor (FSItem foundItem, FSFileName itemName, FSItemAttributes itemAttributes);
@@ -1767,11 +1758,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSCreateItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithNewItem:newItemName:newItemAttributes:directoryAttributes:freeSpace:")]
 		NativeHandle Constructor (FSItem newItem, FSFileName newItemName, FSItemAttributes newItemAttributes, FSItemAttributes directoryAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1784,11 +1770,6 @@ namespace FSKit {
 	[BaseType (typeof (FSCreateItemResult))]
 	[DisableDefaultCtor]
 	interface FSCreateSymlinkResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithNewItem:newItemName:newItemAttributes:directoryAttributes:freeSpace:")]
 		NativeHandle Constructor (FSItem newItem, FSFileName newItemName, FSItemAttributes newItemAttributes, FSItemAttributes directoryAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1801,11 +1782,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSCreateLinkResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithLinkName:linkAttributes:directoryAttributes:freeSpace:")]
 		NativeHandle Constructor (FSFileName linkName, FSItemAttributes linkAttributes, FSItemAttributes directoryAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1818,11 +1794,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSRenameItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithNewName:renamedItemAttributes:sourceDirectoryAttributes:destinationDirectoryAttributes:overItemAttributes:freeSpace:")]
 		NativeHandle Constructor (FSFileName newName, FSItemAttributes renamedItemAttributes, FSItemAttributes sourceDirectoryAttributes, FSItemAttributes destinationDirectoryAttributes, [NullAllowed] FSItemAttributes overItemAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1835,11 +1806,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSRemoveItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithItemAttributes:directoryAttributes:freeSpace:")]
 		NativeHandle Constructor (FSItemAttributes itemAttributes, FSItemAttributes directoryAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1852,11 +1818,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSGetAttributesResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithAttributes:")]
 		NativeHandle Constructor (FSItemAttributes attributes);
@@ -1869,11 +1830,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSSetAttributesResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithAttributes:freeSpace:")]
 		NativeHandle Constructor (FSItemAttributes attributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -1886,11 +1842,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSEnumerateDirectoryResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithVerifier:")]
 		NativeHandle Constructor (FSDirectoryVerifier currentVerifier);
@@ -1903,11 +1854,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSReadSymlinkResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithContents:symlinkAttributes:")]
 		NativeHandle Constructor (FSFileName contents, FSItemAttributes attributes);
@@ -1920,11 +1866,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSGetXattrResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithXattrValue:")]
 		NativeHandle Constructor (NSData value);
@@ -1937,11 +1878,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSSetXattrResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithFreeSpace:")]
 		NativeHandle Constructor ([NullAllowed] FSFreeSpace freeSpace);
@@ -1954,11 +1890,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSListXattrsResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithXattrNames:")]
 		NativeHandle Constructor (FSFileName [] xattrNames);
@@ -1971,11 +1902,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSReadFileResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithBytesRead:itemAttributes:")]
 		NativeHandle Constructor (nuint bytesRead, FSItemAttributes attributes);
@@ -1988,11 +1914,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSWriteFileResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithBytesWritten:itemAttributes:freeSpace:")]
 		NativeHandle Constructor (nuint bytesWritten, FSItemAttributes attributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -2005,11 +1926,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSCheckAccessResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithAccessAllowed:")]
 		NativeHandle Constructor (bool accessAllowed);
@@ -2022,11 +1938,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSVolumeRenameResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithNewName:")]
 		NativeHandle Constructor (FSFileName newName);
@@ -2039,11 +1950,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSPreallocateResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithBytesAllocated:itemAttributes:freeSpace:")]
 		NativeHandle Constructor (nuint bytesAllocated, FSItemAttributes attributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -2056,11 +1962,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSDeactivateItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithFreeSpace:")]
 		NativeHandle Constructor ([NullAllowed] FSFreeSpace freeSpace);
@@ -2073,11 +1974,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSSeekRegionResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithReturnedOffset:")]
 		NativeHandle Constructor (long returnedOffset);
@@ -2090,11 +1986,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSBlockmapResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithFreeSpace:")]
 		NativeHandle Constructor ([NullAllowed] FSFreeSpace freeSpace);
@@ -2107,11 +1998,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult), Name = "FSCompleteIOResult")]
 	[DisableDefaultCtor]
 	interface FSCompleteIoResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithAttributes:")]
 		NativeHandle Constructor (FSItemAttributes attributes);
@@ -2124,11 +2010,6 @@ namespace FSKit {
 	[BaseType (typeof (FSCreateItemResult), Name = "FSCreateFileKOIOResult")]
 	[DisableDefaultCtor]
 	interface FSCreateFileKoioResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithNewItem:newItemName:newItemAttributes:directoryAttributes:freeSpace:")]
 		NativeHandle Constructor (FSItem newItem, FSFileName newItemName, FSItemAttributes newItemAttributes, FSItemAttributes directoryAttributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -2141,11 +2022,6 @@ namespace FSKit {
 	[BaseType (typeof (FSLookupItemResult), Name = "FSLookupItemKOIOResult")]
 	[DisableDefaultCtor]
 	interface FSLookupItemKoioResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithFoundItem:itemName:itemAttributes:")]
 		NativeHandle Constructor (FSItem foundItem, FSFileName itemName, FSItemAttributes itemAttributes);
@@ -2158,11 +2034,6 @@ namespace FSKit {
 	[BaseType (typeof (FSPreallocateResult), Name = "FSPreallocateKOIOResult")]
 	[DisableDefaultCtor]
 	interface FSPreallocateKoioResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithBytesAllocated:itemAttributes:freeSpace:")]
 		NativeHandle Constructor (nuint bytesAllocated, FSItemAttributes attributes, [NullAllowed] FSFreeSpace freeSpace);
@@ -2175,11 +2046,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSOpenItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithGrantedCoherency:")]
 		NativeHandle Constructor (FSKernelCacheCoherencyType grantedCoherency);
@@ -2192,11 +2058,6 @@ namespace FSKit {
 	[BaseType (typeof (FSVolumeHandlerResult))]
 	[DisableDefaultCtor]
 	interface FSUpgradeItemResult {
-		[New]
-		[Static]
-		[Export ("requestedAttributes", ArgumentSemantic.Strong)]
-		FSItemGetAttributesRequest RequestedAttributes { get; }
-
 		[DesignatedInitializer]
 		[Export ("initWithGrantedCoherency:")]
 		NativeHandle Constructor (FSKernelCacheCoherencyType grantedCoherency);

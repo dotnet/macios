@@ -287,10 +287,12 @@ $(foreach platform,$(DOTNET_PLATFORMS),$(foreach rid,$(DOTNET_$(platform)_RUNTIM
 
 # The bundled Apple manifests don't pull in the versioned .NET 11 Mono packs.
 LEGACY_WORKLOADS = $(DOTNET_PLATFORMS_LOWERCASE) $(if $(filter ios tvos maccatalyst,$(DOTNET_PLATFORMS_LOWERCASE)),mobile-librarybuilder-net11)
+# Include the workload list in the stamp name, so that enabling another platform installs its workload.
+LEGACY_WORKLOADS_STAMP = $(DOTNET_DIR)/.stamp-macios-legacy-workloads-$(subst $() ,-,$(strip $(LEGACY_WORKLOADS)))
 
 .PHONY: install-legacy-workloads
-install-legacy-workloads: $(DOTNET_DIR)/.stamp-macios-legacy-workloads
-$(DOTNET_DIR)/.stamp-macios-legacy-workloads: Makefile
+install-legacy-workloads: $(LEGACY_WORKLOADS_STAMP)
+$(LEGACY_WORKLOADS_STAMP): Makefile
 	@# Older builds replaced the SDK's bundled Apple manifests with symlinks to locally built ones.
 	$(Q) if test -n "$$(find $(DOTNET_DIR)/sdk-manifests -maxdepth 2 -type l -name 'microsoft.net.sdk.*')"; then \
 		echo "$(DOTNET_DIR) contains workload manifests from an older build. Delete $(DOTNET_DIR) and build again."; \

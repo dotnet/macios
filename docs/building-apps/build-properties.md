@@ -1982,15 +1982,16 @@ The valid options are:
 See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more information about the `TrimMode` property.
 
 > [!NOTE]
-> Don't set
+> Setting
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false`; the build reports an error if you do. To disable trimming,
-> set `TrimMode=copy` instead.
+> to `false` also disables trimming, just like `TrimMode=copy`. This isn't
+> supported when using NativeAOT, which always trims the app.
 
 > [!NOTE]
-> In .NET 11 and earlier, don't set `PublishTrimmed` to `true` either, because
-> [a known issue](https://github.com/dotnet/runtime/issues/108269) may cause
-> confusing problems. In .NET 11, the build reports an error if you do.
+> In .NET 11 and earlier, don't set `PublishTrimmed` at all. Setting it to
+> `false` isn't supported (use `TrimMode=copy` instead), and setting it to `true`
+> may cause confusing problems because of
+> [a known issue](https://github.com/dotnet/runtime/issues/108269).
 
 The `TrimMode` property is equivalent to the existing
 [MtouchLink](#mtouchlink) (for iOS, tvOS and Mac Catalyst) and

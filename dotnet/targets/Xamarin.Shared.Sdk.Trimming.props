@@ -77,9 +77,6 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true'">
-		<!-- Setting PublishTrimmed=false isn't supported, so show an error if that's the case. -->
-		<_PublishTrimmedError Condition="'$(_PublishTrimmedError)' == '' And '$(PublishTrimmed)' != '' And '$(PublishTrimmed)' != 'true'">true</_PublishTrimmedError>
-
 		<!-- If we're not trimming anything (the link mode is 'None'), there's nothing for the trimmer to do, so don't run it (unless PublishAot=true, which requires PublishTrimmed=true). -->
 		<PublishTrimmed Condition="'$(PublishTrimmed)' == '' And '$(PublishAot)' != 'true' And '$(_LinkMode)' == 'None' And '$(TrimMode)' == 'copy'">false</PublishTrimmed>
 		<PublishTrimmed Condition="'$(PublishTrimmed)' == ''">true</PublishTrimmed>

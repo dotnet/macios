@@ -160,7 +160,6 @@
 		<!-- single-rid build -->
 		<BuildDependsOn Condition="'$(RuntimeIdentifiers)' == '' And '$(_IsMultiRidBuild)' != 'true'">
 			_WarnRuntimeIdentifiersClash;
-			_ValidatePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
 			_BuildXcodeProjects;
@@ -178,7 +177,6 @@
 		<!-- inner build for multi-rid build -->
 		<BuildDependsOn Condition="'$(_IsMultiRidBuild)' == 'true'">
 			_ErrorRuntimeIdentifiersClash;
-			_ValidatePublishTrimmed;
 			BuildOnlySettings;
 			MaciOSPrepareForBuild;
 			_BuildXcodeProjects;
@@ -267,10 +265,6 @@
 	</Target>
 
 	<Target Name="_CreateAssetPackManifestMobile" Condition="'$(_PlatformName)' != 'macOS'" DependsOnTargets="_CreateAssetPackManifest;_EmbedOnDemandResources" />
-
-	<Target Name="_ValidatePublishTrimmed" Condition="'$(_PublishTrimmedError)' == 'true'">
-		<Error Text="$(_PlatformName) projects do not support setting 'PublishTrimmed' to '$(PublishTrimmed)'. Set '$(_LinkModeProperty)=None' instead to disable trimming for all assemblies." />
-	</Target>
 
 	<Target Name="_WarnRuntimeIdentifiersClash" Condition="'$(_RuntimeIdentifiersClashMessage)' != ''">
 		<Warning Text="$(_RuntimeIdentifiersClashMessage)" />
@@ -655,6 +649,7 @@
 			Condition="'$(_UseNativeAot)' == 'true' And '$(Registrar)' != '' And '$(Registrar)' != 'managed-static' And '$(Registrar)' != 'trimmable-static'"
 			/>
 
+		<Error Text="'PublishTrimmed' can't be set to 'false' when using NativeAOT, because NativeAOT always trims the app." Condition="'$(_UseNativeAot)' == 'true' And '$(PublishTrimmed)' == 'false'" />
 		<Warning Text="All assemblies must be processed by the linker when using NativeAOT. Please don't set neither the '$(_LinkModeProperty)' nor the 'TrimMode' property, so that the build can default to linking all assemblies." Condition="'$(_UseNativeAot)' == 'true' And '$(_LinkMode)' != 'Full'" />
 		<Error Text="The 'TrimExportAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimExportAttributes)' != '' And '$(TrimExportAttributes)' != 'true' And '$(TrimExportAttributes)' != 'false'" />
 		<Error Text="The 'TrimRegisterAttributes' property must be either 'true', 'false', or unset." Condition="'$(TrimRegisterAttributes)' != '' And '$(TrimRegisterAttributes)' != 'true' And '$(TrimRegisterAttributes)' != 'false'" />

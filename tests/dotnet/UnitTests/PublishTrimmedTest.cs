@@ -6,26 +6,43 @@ namespace Xamarin.Tests {
 	public class PublishTrimmedTest : TestBaseClass {
 		[Test]
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
-		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
 		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-x64")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
-		public void PublishTrimmedFalseNotSupported (ApplePlatform platform, string runtimeIdentifiers)
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void PublishTrimmedFalse (ApplePlatform platform, string runtimeIdentifiers)
 		{
-			var project = "MySimpleApp";
+			// Release builds are trimmed by default, so check that PublishTrimmed=false turns that off, and that the app still works.
+			var configuration = "Release";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var project_path = GetProjectPath (project, platform: platform);
+			var project_path = GetProjectPath ("MySimpleApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			properties ["PublishTrimmed"] = "false";
+
+			var rv = DotNet.AssertBuild (project_path, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "ILLink", "The trimmer should not have executed.");
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, GetNativeExecutable (platform, appPath));
+		}
+
+		[Test]
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		public void PublishTrimmedFalseNotSupportedWithNativeAot (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath ("MySimpleApp", platform: platform);
+			Clean (project_path);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["PublishAot"] = "true";
+			properties ["_IsPublishing"] = "true"; // quack like "dotnet publish"
 			properties ["PublishTrimmed"] = "false";
 
 			var rv = DotNet.AssertBuildFailure (project_path, properties);
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
-			var linkModeName = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
-			AssertErrorMessages (errors, $"{platform.AsString ()} projects do not support setting 'PublishTrimmed' to 'false'. Set '{linkModeName}=None' instead to disable trimming for all assemblies.");
+			AssertErrorMessages (errors, "'PublishTrimmed' can't be set to 'false' when using NativeAOT, because NativeAOT always trims the app.");
 		}
 
 		[Test]

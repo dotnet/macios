@@ -8,12 +8,11 @@
 using AppKit;
 
 namespace Foundation {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the kind of empty Apple event descriptor to create.</summary>
 	public enum NSAppleEventDescriptorType {
-		/// <summary>To be added.</summary>
+		/// <summary>An empty record descriptor.</summary>
 		Record,
-		/// <summary>To be added.</summary>
+		/// <summary>An empty list descriptor.</summary>
 		List,
 	}
 

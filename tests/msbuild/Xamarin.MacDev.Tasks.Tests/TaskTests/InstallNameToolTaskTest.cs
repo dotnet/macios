@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
@@ -6,6 +7,8 @@ using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
+
+using Xamarin.Utils;
 
 #nullable enable
 
@@ -80,7 +83,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task, 1);
 
-			Assert.That (Directory.EnumerateFiles (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file cleaned up");
+			Assert.That (Directory.EnumerateFileSystemEntries (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file cleaned up");
 			Assert.That (target, Does.Not.Exist, "target not created on failure");
 		}
 
@@ -217,7 +220,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (Engine.Logger.ErrorEvents [0].Message, Does.Contain (task.InstallNameToolPath), "error identifies the failing tool");
 			Assert.That (target, Does.Not.Exist, "target");
-			Assert.That (Directory.EnumerateFiles (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file");
+			Assert.That (Directory.EnumerateFileSystemEntries (Path.GetDirectoryName (target)!, "*.tmp"), Is.Empty, "temporary file");
 		}
 
 		[Test]
@@ -281,7 +284,47 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (lines.Count (line => line == "start"), Is.EqualTo (2), "no queued processes started");
 			Assert.That (lines.Count (line => line == "end"), Is.Zero, "active tools were killed");
 			Assert.That (Engine.Logger.ErrorEvents, Is.Empty, "cancellation does not log tool errors");
-			Assert.That (Directory.EnumerateFiles (root, "*.tmp", SearchOption.AllDirectories), Is.Empty, "temporary files cleaned up");
+			Assert.That (Directory.EnumerateFileSystemEntries (root, "*.tmp", SearchOption.AllDirectories), Is.Empty, "temporary files cleaned up");
+		}
+
+		[Test]
+		public void ReidentifyingLinkerSignedLibraryIsReproducible ()
+		{
+			if (!OperatingSystem.IsMacOS ()) {
+				Assert.Ignore ("This test requires clang and install_name_tool.");
+				return;
+			}
+
+			// ld ad-hoc signs ("linker-signed") arm64 libraries, and install_name_tool re-signs them.
+			// Reidentifying the same library twice must give the same bytes, or lipo refuses to merge
+			// the slices of a universal app (https://github.com/dotnet/macios/issues/27999).
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var code = Path.Combine (tmp, "foo.c");
+			File.WriteAllText (code, "int foo (void) { return 42; }\n");
+			var source = Path.Combine (tmp, "libsource.dylib");
+			var rv = Execution.RunAsync ("xcrun", new List<string> { "clang", "-arch", "arm64", "-dynamiclib", "-o", source, code }).Result;
+			Assert.That (rv.ExitCode, Is.EqualTo (0), "clang\n" + rv.Output.MergedOutput);
+
+			var outputs = new List<string> ();
+			foreach (var dir in new [] { "first", "second" }) {
+				var root = Path.Combine (tmp, dir);
+				var target = Path.Combine (root, "libfoo.dylib");
+				var item = new TaskItem (source);
+				item.SetMetadata ("ReidentifiedPath", target);
+				item.SetMetadata ("UpdatedId", "@rpath/libfoo.dylib");
+
+				var task = CreateTask<InstallNameTool> ();
+				task.IntermediateNativeLibraryDir = root;
+				task.DynamicLibrary = [item];
+				ExecuteTask (task);
+				Assert.That (Directory.EnumerateFileSystemEntries (root, "*.tmp"), Is.Empty, "temporary directory cleaned up");
+				outputs.Add (target);
+			}
+
+			Assert.That (File.ReadAllBytes (outputs [1]), Is.EqualTo (File.ReadAllBytes (outputs [0])), "identical output");
+			rv = Execution.RunAsync ("/usr/bin/codesign", ["-d", "-v", outputs [0]]).Result;
+			Assert.That (rv.ExitCode, Is.EqualTo (0), "codesign\n" + rv.Output.MergedOutput);
+			Assert.That (rv.Output.MergedOutput, Does.Contain ("Identifier=libfoo.dylib\n"), "output signature identifier");
 		}
 	}
 }

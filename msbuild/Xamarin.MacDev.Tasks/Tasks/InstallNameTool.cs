@@ -103,8 +103,13 @@ namespace Xamarin.MacDev.Tasks {
 
 		void Reidentify (string executable, string source, string target, List<string> arguments, string stampFile, string stampContents, CancellationToken cancellationToken)
 		{
-			var temporaryTarget = Path.Combine (Path.GetDirectoryName (target)!, Guid.NewGuid ().ToString ("N") + ".tmp");
-			Directory.CreateDirectory (Path.GetDirectoryName (temporaryTarget)!);
+			// install_name_tool re-signs linker-signed libraries, and the identifier of the new ad-hoc
+			// signature comes from the file name. So edit a copy that has the target's own name, in a
+			// unique temporary directory, to get the same output for the same input. Otherwise merging
+			// the slices of a universal app fails in lipo: https://github.com/dotnet/macios/issues/27999
+			var temporaryDirectory = Path.Combine (Path.GetDirectoryName (target)!, Guid.NewGuid ().ToString ("N") + ".tmp");
+			var temporaryTarget = Path.Combine (temporaryDirectory, Path.GetFileName (target));
+			Directory.CreateDirectory (temporaryDirectory);
 			try {
 				File.Copy (source, temporaryTarget);
 				if (cancellationToken.IsCancellationRequested)
@@ -130,8 +135,8 @@ namespace Xamarin.MacDev.Tasks {
 			} catch (AggregateException e) when (e.InnerException is OperationCanceledException && cancellationToken.IsCancellationRequested) {
 				// Cancellation is requested by MSBuild; don't report it as a tool failure.
 			} finally {
-				if (File.Exists (temporaryTarget))
-					File.Delete (temporaryTarget);
+				if (Directory.Exists (temporaryDirectory))
+					Directory.Delete (temporaryDirectory, true);
 			}
 		}
 

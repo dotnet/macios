@@ -64,14 +64,12 @@ xamarin_string_to_nsstring (MonoString *obj, bool retain)
 }
 
 MonoString *
-xamarin_nsstring_to_string (MonoDomain *domain, NSString *obj)
+xamarin_nsstring_to_string (NSString *obj)
 {
 	if (obj == NULL)
 		return NULL;
 
-	if (domain == NULL)
-		domain = mono_domain_get ();
-	return mono_string_new (domain, [obj UTF8String]);
+	return mono_string_new ([obj UTF8String]);
 }
 
 void
@@ -108,8 +106,6 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 	}
 
 	MONO_THREAD_ATTACH;
-
-	MonoDomain *domain = mono_domain_get ();
 
 	// pre-prolog
 	SList *dispose_list = NULL;
@@ -321,7 +317,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 									exception_gchandle = ex_handle;
 								goto exception_handling;
 							}
-							MonoReflectionMethod *rmethod = mono_method_get_object (domain, method, NULL);
+							MonoReflectionMethod *rmethod = mono_method_get_object (method, NULL);
 							bool is_parameter_out = xamarin_is_parameter_out (rmethod, (int) i, &exception_gchandle) != 0;
 							ADD_TO_MONOOBJECT_RELEASE_LIST (rmethod);
 							if (exception_gchandle != INVALID_GCHANDLE)
@@ -356,7 +352,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 								ADD_TO_MONOOBJECT_RELEASE_LIST (mobj);
 								LOGZ (" argument %i is a ref NSObject parameter: %p = %p\n", (int) i + 1, arg, arg_frame [ofs]);
 							} else if (xamarin_is_class_inativeobject (p_klass)) {
-								MonoReflectionType *reflectionp = mono_type_get_object (domain, p);
+								MonoReflectionType *reflectionp = mono_type_get_object (p);
 								ADD_TO_MONOOBJECT_RELEASE_LIST (reflectionp);
 								MonoObject *mobj = xamarin_get_inative_object_dynamic (*(NSObject **) arg, false, reflectionp, &exception_gchandle);
 								if (exception_gchandle != INVALID_GCHANDLE)
@@ -365,7 +361,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 								ADD_TO_MONOOBJECT_RELEASE_LIST (mobj);
 								LOGZ (" argument %i is a ref ptr/INativeObject %p: %p\n", (int) i + 1, arg, arg_frame [ofs]);
 							} else if (xamarin_is_class_string (p_klass)) {
-								MonoString *mstr = xamarin_nsstring_to_string (domain, *(NSString **) arg);
+								MonoString *mstr = xamarin_nsstring_to_string (*(NSString **) arg);
 								arg_frame [ofs] = mstr;
 								ADD_TO_MONOOBJECT_RELEASE_LIST (mstr);
 								LOGZ (" argument %i is a ref NSString %p: %p\n", (int) i + 1, arg, arg_frame [ofs]);
@@ -411,7 +407,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 									[id_arg autorelease];
 								}
 								MonoObject *obj;
-								MonoReflectionType *reflectionp = mono_type_get_object (domain, p);
+								MonoReflectionType *reflectionp = mono_type_get_object (p);
 								ADD_TO_MONOOBJECT_RELEASE_LIST (reflectionp);
 								obj = xamarin_get_inative_object_dynamic (id_arg, false, reflectionp, &exception_gchandle);
 								if (exception_gchandle != INVALID_GCHANDLE)
@@ -472,7 +468,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 						LOGZ (" argument %i is char*: NULL\n", (int) i + 1);
 						break;
 					} else {
-						MonoString *mstr = mono_string_new (domain, (const char *) arg);
+						MonoString *mstr = mono_string_new ((const char *) arg);
 						arg_ptrs [i + mofs] = (void *) mstr;
 						ADD_TO_MONOOBJECT_RELEASE_LIST (mstr);
 						LOGZ (" argument %i is char*: %p = %s\n", (int) i + 1, arg, (char *) arg);
@@ -499,7 +495,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 					} else {
 						if (xamarin_is_class_string (p_klass)) {
 							NSString *str = (NSString *) id_arg;
-							MonoString *mstr = xamarin_nsstring_to_string (domain, str);
+							MonoString *mstr = xamarin_nsstring_to_string (str);
 							arg_ptrs [i + mofs] = mstr;
 							ADD_TO_MONOOBJECT_RELEASE_LIST (mstr);
 							LOGZ (" argument %i is NSString: %p = %s\n", (int) i + 1, id_arg, [str UTF8String]);
@@ -527,7 +523,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 							ADD_TO_MONOOBJECT_RELEASE_LIST (obj);
 
 							if (created && obj) {
-								MonoReflectionMethod *rmethod = mono_method_get_object (domain, method, NULL);
+								MonoReflectionMethod *rmethod = mono_method_get_object (method, NULL);
 								bool is_transient = xamarin_is_parameter_transient (rmethod, (int32_t) i, &exception_gchandle) != 0;
 								ADD_TO_MONOOBJECT_RELEASE_LIST (rmethod);
 								if (exception_gchandle != INVALID_GCHANDLE)
@@ -546,7 +542,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 								[id_arg autorelease];
 							}
 							MonoObject *obj;
-							MonoReflectionType *reflectionp = mono_type_get_object (domain, p);
+							MonoReflectionType *reflectionp = mono_type_get_object (p);
 							ADD_TO_MONOOBJECT_RELEASE_LIST (reflectionp);
 							obj = xamarin_get_inative_object_dynamic (id_arg, false, reflectionp, &exception_gchandle);
 							if (exception_gchandle != INVALID_GCHANDLE)

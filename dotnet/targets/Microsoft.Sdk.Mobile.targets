@@ -211,10 +211,10 @@
 	</Target>
 
 	<Target Name="_ValidateRunIPadAppOnMac">
-		<MacDevMessage Condition="!$([MSBuild]::IsOSPlatform('OSX'))" Error="true" ResourceName="RunIPadAppOnMacRequiresMacOS" />
-		<MacDevMessage Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' != 'Arm64'" Error="true" ResourceName="RunIPadAppOnMacRequiresAppleSilicon" />
-		<MacDevMessage Condition="'$(_PlatformName)' != 'iOS' Or '$(RuntimeIdentifier)' != 'ios-arm64'" Error="true" ResourceName="RunIPadAppOnMacRequiresDeviceBuild" />
-		<MacDevMessage Condition="'$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true'" Error="true" ResourceName="RunIPadAppOnMacRequiresApplication" />
+		<MacDevMessage Condition="!$([MSBuild]::IsOSPlatform('OSX'))" Error="true" ResourceName="E7305" />
+		<MacDevMessage Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' != 'Arm64'" Error="true" ResourceName="E7306" />
+		<MacDevMessage Condition="'$(_PlatformName)' != 'iOS' Or '$(RuntimeIdentifier)' != 'ios-arm64'" Error="true" ResourceName="E7307" />
+		<MacDevMessage Condition="'$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true'" Error="true" ResourceName="E7308" />
 	</Target>
 
 	<Target Name="_PrepareIPadAppOnMac" DependsOnTargets="_ValidateRunIPadAppOnMac;Build;_ComputeIPadAppOnMacRunArguments" />
@@ -226,7 +226,7 @@
 			>
 			<Output TaskParameter="UIDeviceFamily" PropertyName="_IPadAppOnMacDeviceFamily" />
 		</ReadAppManifest>
-		<MacDevMessage Condition="'$(_IPadAppOnMacDeviceFamily)' != 'IPad' And '$(_IPadAppOnMacDeviceFamily)' != 'IPhoneAndIPad'" Error="true" ResourceName="RunIPadAppOnMacRequiresIPad" />
+		<MacDevMessage Condition="'$(_IPadAppOnMacDeviceFamily)' != 'IPad' And '$(_IPadAppOnMacDeviceFamily)' != 'IPhoneAndIPad'" Error="true" ResourceName="E7309" />
 
 		<PropertyGroup>
 			<!-- macOS protects launched iOS app bundles against in-place updates, so use a fresh wrapper for each launch. -->

@@ -3602,6 +3602,38 @@ and verify that the executable exists and can be run.
 `RunProcess` could not stop the executable. Check the error details and stop the
 app manually if it is still running.
 
+<a name="MT7305"></a>
+
+### MT7305: RunIPadAppOnMac requires macOS on an Apple silicon Mac.
+
+Run this target on an Apple silicon Mac, not on Windows or Linux.
+
+<a name="MT7306"></a>
+
+### MT7306: RunIPadAppOnMac requires an Apple silicon Mac.
+
+This target cannot run iOS apps on an Intel Mac.
+
+<a name="MT7307"></a>
+
+### MT7307: RunIPadAppOnMac requires an iOS device build. Set RuntimeIdentifier to ios-arm64.
+
+Select the iOS target framework and set `RuntimeIdentifier` to `ios-arm64`.
+Simulator builds and other Apple platforms are not supported by this target.
+
+<a name="MT7308"></a>
+
+### MT7308: RunIPadAppOnMac requires an iOS application project.
+
+Run this target on an iOS app project, not a library or app extension.
+
+<a name="MT7309"></a>
+
+### MT7309: RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist.
+
+Add iPad support to the app's `UIDeviceFamily` array before using this target.
+Both iPad-only and universal iPhone/iPad apps are supported.
+
 ## MT8xxx: Runtime error messages
 
 <!--

@@ -249,6 +249,14 @@ public class RunIPadAppOnMacTest {
 			_ => "RunIPadAppOnMac requires an iOS application project.",
 		};
 		Assert.That (result.StandardOutput + result.StandardError, Does.Contain (expectedError), "validation error");
+		var expectedCode = property switch {
+			"RuntimeIdentifier" => "MT7307",
+			"FailBuild" => "",
+			"" => "MT7309",
+			_ => "MT7308",
+		};
+		if (expectedCode.Length > 0)
+			Assert.That (BinLog.GetBuildLogErrors (result.BinLogPath).Select (v => v.Code), Does.Contain (expectedCode), "diagnostic code");
 		Assert.That (File.Exists (Path.Combine (directory, "build-ran.txt")), Is.EqualTo (iPhoneOnly), "only device family validation requires building");
 		Assert.That (File.Exists (Path.Combine (directory, "wrapper-path.txt")), Is.False, "must not prepare or launch a wrapper");
 	}

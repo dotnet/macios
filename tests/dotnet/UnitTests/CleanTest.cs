@@ -182,6 +182,7 @@ namespace Xamarin.Tests {
 			File.WriteAllText (Path.Combine (objDirectory, Path.GetFileName (projectPath) + ".FileListAbsolute.txt"), outputFile + "\n" + intermediateFile + "\n");
 
 			properties ["RuntimeIdentifier"] = GetDefaultRuntimeIdentifier (platform);
+			DotNet.AssertRestore (projectPath, GetDefaultProperties (runtimeIdentifier + ";" + GetDefaultRuntimeIdentifier (platform)));
 			DotNet.Execute ("clean", projectPath, properties);
 			Assert.That (outputFile, Does.Exist, "Explicit RID clean preserves other runtime outputs");
 			Assert.That (intermediateFile, Does.Exist, "Explicit RID clean preserves other runtime intermediates");
@@ -256,18 +257,22 @@ namespace Xamarin.Tests {
 				properties ["IsMacEnabled"] = "false";
 			try {
 				var result = ExecutionHelper.Execute ("/usr/bin/chflags", new [] { "uchg" }.Concat (lockedFiles).ToArray (), out var output);
-				Assert.That (result, Is.EqualTo (0), output);
+				Assert.That (result, Is.EqualTo (0), output.ToString ());
 				DotNet.Execute ("clean", projectPath, properties);
 				Assert.That (File.ReadAllLines (managedList), Does.Contain (managedFile), "Managed retry list");
 				Assert.That (File.ReadAllLines (appleList), Is.EquivalentTo (new [] { nativeFile, currentFile }), "Apple retry list");
 			} finally {
 				var result = ExecutionHelper.Execute ("/usr/bin/chflags", new [] { "nouchg" }.Concat (lockedFiles).ToArray (), out var output);
-				Assert.That (result, Is.EqualTo (0), output);
+				Assert.That (result, Is.EqualTo (0), output.ToString ());
 			}
 			DotNet.Execute ("clean", projectPath, properties);
-			AssertCleanDirectory (binDirectory);
-			AssertCleanDirectory (objDirectory);
+			foreach (var file in lockedFiles)
+				Assert.That (file, Does.Not.Exist, "Clean retries " + file);
+			Assert.That (managedList, Does.Not.Exist, "Empty managed retry list");
+			Assert.That (appleList, Does.Not.Exist, "Empty Apple retry list");
+			properties.Remove ("IsMacEnabled");
 			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
 		}
 

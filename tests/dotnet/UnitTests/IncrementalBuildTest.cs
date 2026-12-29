@@ -167,7 +167,9 @@ namespace Xamarin.Tests {
 				File.WriteAllText (Path.Combine (projectDirectory, "PackageDebug.txt"), "Debug");
 				File.WriteAllText (Path.Combine (projectDirectory, "PackageRelease.txt"), "Release");
 			}
-			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
+			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), platform == ApplePlatform.MacCatalyst ?
+				"class MainClass { static void Main () => UIKit.UIApplication.Init (); }" :
+				"class MainClass { static int Main () => 0; }");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["CreatePackage"] = "true";
 			// ReadyToRun refreshes the Mac Catalyst app bundle on incremental builds, which correctly requires repackaging.
@@ -195,6 +197,7 @@ namespace Xamarin.Tests {
 			{
 				var result = DotNet.AssertBuild (projectPath, properties, target: packageOnly ? "_CreateInstaller" : null);
 				var targets = BinLog.GetAllTargets (result.BinLogPath);
+				Assert.That (BinLog.ReadBuildEvents (result.BinLogPath).OfType<Microsoft.Build.Framework.TaskStartedEventArgs> ().Any (v => v.TaskName == "CreateInstallerPackage"), Is.EqualTo (expectedExecution), message);
 				if (expectedExecution)
 					AssertTargetExecuted (targets, "_CreateInstaller", message);
 				else

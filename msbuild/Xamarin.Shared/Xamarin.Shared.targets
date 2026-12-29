@@ -3809,8 +3809,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_InstallerPackageVersionSuffix Condition="'$(_InstallerPackageVersion)' != ''">-$(_InstallerPackageVersion)</_InstallerPackageVersionSuffix>
 			<PkgPackagePath Condition="'$(PkgPackagePath)' == ''">$([MSBuild]::EnsureTrailingSlash('$(PkgPackageDir)'))$(AssemblyName)$(_InstallerPackageVersionSuffix).pkg</PkgPackagePath>
 			<_InstallerInputsFile>$(PkgPackagePath).inputs</_InstallerInputsFile>
-			<_InstallerIncrementalOutputs />
-			<_InstallerIncrementalOutputs Condition="'$(EnablePackageSigning)' != 'true' And '$(PackagingExtraArgs)' == ''">$(PkgPackagePath)</_InstallerIncrementalOutputs>
+			<_InstallerInputsOnlyWhenDifferent>false</_InstallerInputsOnlyWhenDifferent>
+			<_InstallerInputsOnlyWhenDifferent Condition="'$(EnablePackageSigning)' != 'true' And '$(PackagingExtraArgs)' == ''">true</_InstallerInputsOnlyWhenDifferent>
 		</PropertyGroup>
 		<GetFileSystemEntries
 			SessionId="$(BuildSessionId)"
@@ -3830,7 +3830,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			File="$(_InstallerInputsFile)"
 			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)|%(LastWriteTimeUtc)')"
 			Overwrite="true"
-			WriteOnlyWhenDifferent="true"
+			WriteOnlyWhenDifferent="$(_InstallerInputsOnlyWhenDifferent)"
 		/>
 		<ItemGroup>
 			<FileWrites Include="$(_InstallerInputsFile);$(PkgPackagePath)" />
@@ -3841,7 +3841,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'"
 		DependsOnTargets="_PrepareInstaller"
 		Inputs="$(_CompiledProductDefinition);$(_InstallerInputsFile)"
-		Outputs="$(_InstallerIncrementalOutputs)"
+		Outputs="$(PkgPackagePath)"
 	>
 		<CreateInstallerPackage
 			SessionId="$(BuildSessionId)"

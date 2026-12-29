@@ -15,56 +15,56 @@ namespace ImageIO {
 	/// <summary>Enumeration of errors relating to metadata manipulation.</summary>
 	[ErrorDomain ("kCFErrorDomainCGImageMetadata")]
 	public enum CGImageMetadataErrors {
-		/// <summary>To be added.</summary>
+		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The metadata format isn't supported.</summary>
 		UnsupportedFormat = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An argument is invalid.</summary>
 		BadArgument = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The metadata values conflict with each other.</summary>
 		ConflictingArguments = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The namespace is already registered with a different prefix.</summary>
 		PrefixConflict = 4,
 	}
 
 	// untyped enum -> CGImageMetadata.h
 	/// <summary>Enumerates the type-forms of image metadata.</summary>
 	public enum CGImageMetadataType {
-		/// <summary>To be added.</summary>
+		/// <summary>The type is invalid.</summary>
 		Invalid = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The type is determined by the type of the tag's value: strings become <see cref="CGImageMetadataType.String" />, arrays become <see cref="CGImageMetadataType.ArrayOrdered" />, and dictionaries become <see cref="CGImageMetadataType.Structure" />. Only used when creating a tag.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A string value. Numbers and Boolean values are converted to strings.</summary>
 		String = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>An array where the order doesn't matter, serialized in XMP as <c>rdf:Bag</c>.</summary>
 		ArrayUnordered = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>An array where the order is preserved, serialized in XMP as <c>rdf:Seq</c>.</summary>
 		ArrayOrdered = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>An ordered array where all the elements are alternatives for the same value, serialized in XMP as <c>rdf:Alt</c>.</summary>
 		AlternateArray = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>An alternate array where all the elements are localized versions of the same string, distinguished by their <c>xml:lang</c> qualifiers.</summary>
 		AlternateText = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A collection of keys and values. Unlike array elements, the fields of a structure can belong to different namespaces.</summary>
 		Structure = 6,
 	}
 
 	/// <summary>Enumerates orientation values.</summary>
 	public enum CGImagePropertyOrientation {
-		/// <summary>To be added.</summary>
+		/// <summary>The default orientation: the first row is at the top and the first column is on the left.</summary>
 		Up = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Flipped horizontally: the first row is at the top and the first column is on the right.</summary>
 		UpMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 180 degrees: the first row is at the bottom and the first column is on the right.</summary>
 		Down,
-		/// <summary>To be added.</summary>
+		/// <summary>Flipped vertically: the first row is at the bottom and the first column is on the left.</summary>
 		DownMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>The first row is on the left and the first column is at the top.</summary>
 		LeftMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 90 degrees clockwise: the first row is on the right and the first column is at the top.</summary>
 		Right,
-		/// <summary>To be added.</summary>
+		/// <summary>The first row is on the right and the first column is at the bottom.</summary>
 		RightMirrored,
-		/// <summary>To be added.</summary>
+		/// <summary>Rotated by 90 degrees counterclockwise: the first row is on the left and the first column is at the bottom.</summary>
 		Left,
 	}
 
@@ -73,17 +73,17 @@ namespace ImageIO {
 	/// <summary>Enumerates the style of a PNG compression filter.</summary>
 	[Flags]
 	public enum CGImagePropertyPngFilters {
-		/// <summary>To be added.</summary>
+		/// <summary>No filters are selected.</summary>
 		No = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'None' filter: the bytes of each row are stored unchanged.</summary>
 		None = 0x08,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Sub' filter: each byte is stored as the difference from the byte to its left (one pixel back, or one byte back for images with less than one byte per pixel).</summary>
 		Sub = 0x10,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Up' filter: each byte is stored as the difference from the byte above it (at the same position in the previous row).</summary>
 		Up = 0x20,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Average' filter: each byte is stored as the difference from the average of the byte to its left (as for 'Sub') and the byte above it.</summary>
 		Average = 0x40,
-		/// <summary>To be added.</summary>
+		/// <summary>The 'Paeth' filter: each byte is stored as the difference from the byte to its left (as for 'Sub'), above it or to its upper left, whichever is closest to <c>left + above - upper left</c>.</summary>
 		Paeth = 0x80,
 	}
 

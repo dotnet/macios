@@ -11,6 +11,15 @@ namespace Xamarin.Tests {
 
 		readonly string XCodeTestProjectDir = Path.Combine (Configuration.SourceRoot, "tests", "common", "TestProjects", "Xcode");
 
+		const string SwiftApiDefinition = @"
+using Foundation;
+namespace XcProjBinding;
+[BaseType (typeof(NSObject))]
+interface SwiftBindTest {
+	[Static,Export (""getStringWithMyString:"")]
+	string GetString (string myString);
+}";
+
 		void AddXcodeProjectItem (string project, string path, Dictionary<string, string> metadata)
 		{
 			string xcProjItem = $@"
@@ -50,9 +59,11 @@ namespace Xamarin.Tests {
 
 
 		[Test]
-		[TestCase ("Debug", "iossimulator-arm64")]
-		[TestCase ("Release", "ios-arm64")]
-		public void BuildAppiOS (string projConfig, string rid)
+		[TestCase ("Debug", "iossimulator-arm64", false)]
+		[TestCase ("Release", "ios-arm64", false)]
+		[TestCase ("Debug", "iossimulator-arm64", true)]
+		[TestCase ("Release", "ios-arm64", true)]
+		public void BuildAppiOS (string projConfig, string rid, bool useBinding)
 		{
 			var platform = ApplePlatform.iOS;
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -60,12 +71,27 @@ namespace Xamarin.Tests {
 			var testDir = Cache.CreateTemporaryDirectory (TestName);
 			var proj = Path.Combine (testDir, $"{TestName}.csproj");
 			DotNet.AssertNew (testDir, "ios");
+			var xcodeConsumer = proj;
+			if (useBinding) {
+				var bindingDir = Path.Combine (testDir, "Binding");
+				DotNet.AssertNew (bindingDir, "iosbinding");
+				xcodeConsumer = Path.Combine (bindingDir, "Binding.csproj");
+				File.WriteAllText (Path.Combine (bindingDir, "ApiDefinition.cs"), SwiftApiDefinition);
+				var appDelegate = Path.Combine (testDir, "AppDelegate.cs");
+				File.WriteAllText (appDelegate, File.ReadAllText (appDelegate).Replace ("return true;", @"Console.WriteLine (XcProjBinding.SwiftBindTest.GetString (""test"")); return true;"));
+				var content = File.ReadAllText (proj).Replace ("</Project>", @"<ItemGroup>
+  <Compile Remove=""Binding/**/*.cs"" />
+  <ProjectReference Include=""Binding/Binding.csproj"" />
+</ItemGroup>
+</Project>");
+				File.WriteAllText (proj, content);
+			}
 
 			var xcodeProjName = "TemplateFx";
 			var xcodeProjDirSrc = Path.Combine (XCodeTestProjectDir, xcodeProjName);
 			var xcodeProjDirDest = Cache.CreateTemporaryDirectory ($"{TestName}XcProj");
 			FileHelpers.CopyDirectory (xcodeProjDirSrc, xcodeProjDirDest);
-			AddXcodeProjectItem (proj, Path.Combine (xcodeProjDirDest, $"{xcodeProjName}.xcodeproj"),
+			AddXcodeProjectItem (xcodeConsumer, Path.Combine (xcodeProjDirDest, $"{xcodeProjName}.xcodeproj"),
 				new Dictionary<string, string> {
 					{ "SchemeName", xcodeProjName },
 				});
@@ -76,14 +102,16 @@ namespace Xamarin.Tests {
 			var appDir = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), rid, $"{TestName}.app");
 			Assert.That (appDir, Does.Exist, $"Expected app dir '{appDir}' did not exist.");
 			var appContent = Directory.GetFiles (appDir, "*", SearchOption.AllDirectories);
-			var expectedAppOutput = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), rid, $"{TestName}.app", "Frameworks", $"{xcodeProjName}.framework", "Info.plist");
-			Assert.That (appContent, Does.Contain (expectedAppOutput), $"Expected framework output '{expectedAppOutput}' did not exist.");
+			foreach (var framework in new [] { xcodeProjName, "DynamicDependency" }) {
+				var expectedAppOutput = Path.Combine (appDir, "Frameworks", $"{framework}.framework", "Info.plist");
+				Assert.That (appContent, Does.Contain (expectedAppOutput), $"Expected framework output '{expectedAppOutput}' did not exist.");
+			}
 
 		}
 
 		[Test]
 		[TestCase ("Release", "Release", false)]
-		[TestCase ("Debug", "Relase", true)]
+		[TestCase ("Debug", "Release", true)]
 		[TestCase ("Release", "Debug", true)]
 		public void BuildBindingiOS (string projConfig, string fxConfig, bool createNativeReference)
 		{
@@ -115,6 +143,8 @@ namespace Xamarin.Tests {
 				expectedXcodeFxOutput = Path.Combine (testDir, "bin", projConfig, platform.ToFramework (), $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework" + (OperatingSystem.IsWindows () ? ".zip" : ""));
 			}
 			Assert.That (expectedXcodeFxOutput, createNativeReference ? Does.Exist : Does.Not.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' to exist when CreateNativeReference=true.");
+			if (createNativeReference)
+				AssertXcFrameworkOutput (platform, testDir, "DynamicDependency", projConfig);
 		}
 
 		[Test]
@@ -160,6 +190,7 @@ namespace Xamarin.Tests {
 			var rv = DotNet.AssertBuild (proj, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Initial Xcode build");
 			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, xcodeProjName, mode: "true");
+			AssertXcFrameworkOutput (ApplePlatform.iOS, testDir, "DynamicDependency", mode: "true");
 			var resourcePackage = Path.Combine (testDir, "bin", "Debug", ApplePlatform.iOS.ToFramework (), $"{TestName}.resources.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (resourcePackage)) {
 				var frameworkZip = archive.GetEntry ($"{xcodeProjName}{ApplePlatform.iOS.AsString ()}.xcframework.zip")
@@ -242,9 +273,11 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (appProject, appProperties);
 			var appBundle = Path.Combine (GetObjDir (appProject, ApplePlatform.iOS, "iossimulator-arm64"), "AppBundle.zip");
 			using (var archive = System.IO.Compression.ZipFile.OpenRead (appBundle)) {
-				var binary = archive.GetEntry ($"Frameworks/{xcodeProjName}.framework/{xcodeProjName}");
-				Assert.That (binary, Is.Not.Null, "Consumer app includes the framework from the nested binding resource ZIP");
-				Assert.That (binary?.Length, Is.GreaterThan (0), "Consumer framework binary is not an empty placeholder");
+				foreach (var frameworkName in new [] { xcodeProjName, "DynamicDependency" }) {
+					var binary = archive.GetEntry ($"Frameworks/{frameworkName}.framework/{frameworkName}");
+					Assert.That (binary, Is.Not.Null, $"Consumer app includes {frameworkName} from the nested binding resource ZIP");
+					Assert.That (binary?.Length, Is.GreaterThan (0), $"{frameworkName} binary is not an empty placeholder");
+				}
 			}
 
 			rv = DotNet.AssertBuild (proj, properties, target: "Clean");
@@ -297,9 +330,11 @@ namespace Xamarin.Tests {
 			void AssertAppContainsXcodeFramework (string context)
 			{
 				using var archive = System.IO.Compression.ZipFile.OpenRead (appBundle);
-				var binary = archive.GetEntry ($"Frameworks/{xcodeProjName}.framework/{xcodeProjName}");
-				Assert.That (binary, Is.Not.Null, $"{context}: app bundle contains the Xcode project framework");
-				Assert.That (binary?.Length, Is.GreaterThan (0), $"{context}: framework binary is not an empty placeholder");
+				foreach (var frameworkName in new [] { xcodeProjName, "DynamicDependency" }) {
+					var binary = archive.GetEntry ($"Frameworks/{frameworkName}.framework/{frameworkName}");
+					Assert.That (binary, Is.Not.Null, $"{context}: app bundle contains {frameworkName}");
+					Assert.That (binary?.Length, Is.GreaterThan (0), $"{context}: {frameworkName} binary is not an empty placeholder");
+				}
 			}
 			AssertAppContainsXcodeFramework ("Initial build");
 
@@ -330,7 +365,8 @@ namespace Xamarin.Tests {
 					{ "SchemeName", xcodeProjName },
 				});
 
-			var properties = GetDefaultProperties ();
+			var properties = GetDefaultProperties (includeRemoteProperties: false);
+			properties ["ServerAddress"] = "";
 			properties ["IsMacEnabled"] = "false";
 			var rv = DotNet.AssertBuildFailure (proj, properties, target: "_PrepareXcodeProjects");
 			var error = BinLog.GetBuildLogErrors (rv.BinLogPath).Single (v => v.Code == "MT7300");
@@ -360,15 +396,7 @@ namespace Xamarin.Tests {
 				});
 
 			// Add API definition to expose the API from the xcodeproj
-			var apiDefinition = @"
-using Foundation;
-namespace XcProjBinding;
-[BaseType (typeof(NSObject))]
-interface SwiftBindTest {
-	[Static,Export (""getStringWithMyString:"")]
-	string GetString (string myString);
-}";
-			File.WriteAllText (Path.Combine (testDir, "ApiDefinition.cs"), apiDefinition);
+			File.WriteAllText (Path.Combine (testDir, "ApiDefinition.cs"), SwiftApiDefinition);
 
 			// Add class file to ensure ensure the xcframework from our xcodeproj was built and bound
 			string classContent = @"
@@ -384,6 +412,7 @@ public class Binding
 			var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath).FilterWarnings (platform).Select (v => v.Message);
 			Assert.That (warnings, Is.Empty, $"Build warnings:\n\t{string.Join ("\n\t", warnings)}");
 			AssertXcFrameworkOutput (platform, testDir, xcodeProjName);
+			AssertXcFrameworkOutput (platform, testDir, "DynamicDependency");
 		}
 
 		[Test]
@@ -415,14 +444,16 @@ public class Binding
 
 			List<string> zipContent = ZipHelpers.List (expectedNupkgOutput);
 			var tfm = platform.ToFrameworkWithPlatformVersion (isExecutable: false);
-			var expectedFxPath = $"lib/{tfm}/{TestName}.resources/{xcodeProjName}{platform.AsString ()}.xcframework/Info.plist";
-			if (UsesCompressedXcodeBindingResourcePackage (platform)) {
+			if (UsesCompressedXcodeBindingResourcePackage (platform))
 				zipContent = ZipHelpers.ListInnerZip (expectedNupkgOutput, $"lib/{tfm}/{TestName}.resources.zip");
-				expectedFxPath = $"{xcodeProjName}{platform.AsString ()}.xcframework/Info.plist";
-			} else if (OperatingSystem.IsWindows ()) {
-				expectedFxPath = Path.Combine ("lib", tfm, $"{TestName}.resources", $"{xcodeProjName}{platform.AsString ()}.xcframework.zip");
+			foreach (var framework in new [] { xcodeProjName, "DynamicDependency" }) {
+				var expectedFxPath = $"{framework}{platform.AsString ()}.xcframework/Info.plist";
+				if (OperatingSystem.IsWindows ())
+					expectedFxPath = $"{framework}{platform.AsString ()}.xcframework.zip";
+				if (!UsesCompressedXcodeBindingResourcePackage (platform))
+					expectedFxPath = $"lib/{tfm}/{TestName}.resources/{expectedFxPath}";
+				Assert.That (zipContent, Does.Contain (expectedFxPath), $"Expected xcframework output was not found in '{expectedNupkgOutput}'.");
 			}
-			Assert.That (zipContent, Does.Contain (expectedFxPath), $"Expected xcframework output was not found in '{expectedNupkgOutput}'.");
 		}
 
 		[Test]
@@ -442,11 +473,24 @@ public class Binding
 			var xcodeProjDirSrc = Path.Combine (XCodeTestProjectDir, xcodeProjName);
 			var xcodeProjDirDest = Cache.CreateTemporaryDirectory ($"{TestName}XcProj");
 			var xcodeProjPath = Path.Combine (xcodeProjDirDest, $"{xcodeProjName}.xcodeproj");
+			var xcodeOutputPath = Path.Combine (testDir, "xcode-output") + Path.DirectorySeparatorChar;
 			FileHelpers.CopyDirectory (xcodeProjDirSrc, xcodeProjDirDest);
 			AddXcodeProjectItem (proj, xcodeProjPath,
 				new Dictionary<string, string> {
+					{ "ForceLoad", "true" },
+					{ "Frameworks", "Foundation" },
+					{ "OutputPath", xcodeOutputPath },
 					{ "SchemeName", xcodeProjName },
+					{ "SmartLink", "false" },
+					{ "Visible", "false" },
 				});
+			File.WriteAllText (proj, File.ReadAllText (proj).Replace ("</Project>", @"
+<Target Name=""LogXcodeProjectItems"" AfterTargets=""_AddXcodeProjectNativeReferences"">
+  <Message Text=""XcodeNativeReference: %(NativeReference.FullPath)|%(NativeReference.Kind)|%(NativeReference.ForceLoad)|%(NativeReference.Frameworks)|%(NativeReference.SmartLink)|%(NativeReference.Visible)"" />
+  <Message Text=""XcodeFileWrite: %(FileWrites.FullPath)"" />
+  <Message Text=""XcodeStamp: $(_BuildXcodeProjectsStamp)"" />
+</Target>
+</Project>"));
 
 			// Build the first time
 			var properties = GetDefaultProperties ();
@@ -463,9 +507,25 @@ public class Binding
 			rv = DotNet.AssertBuild (proj, properties);
 			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
 			AssertTargetNotExecuted (allTargets, "_BuildXcodeProjects", "Second _BuildXcodeProjects");
+			AssertTargetExecuted (allTargets, "_AddXcodeProjectNativeReferences", "Second _AddXcodeProjectNativeReferences");
+			var messages = BinLog.GetBuildMessages (rv.BinLogPath).Select (v => v.Message).OfType<string> ().ToArray ();
+			var nativeReferences = messages.Where (v => v.StartsWith ("XcodeNativeReference: ", StringComparison.Ordinal)).ToArray ();
+			var expectedNativeReferences = new [] { xcodeProjName, "DynamicDependency" }
+				.Select (v => $"XcodeNativeReference: {Path.Combine (xcodeOutputPath, "xcframeworks", $"{v}{platform.AsString ()}.xcframework")}|Framework|true|Foundation|false|false");
+			Assert.That (nativeReferences, Is.EquivalentTo (expectedNativeReferences), "Second-build native references and forwarded metadata");
+			foreach (var output in Directory.GetFiles (xcodeOutputPath, "*", SearchOption.AllDirectories))
+				Assert.That (messages, Does.Contain ($"XcodeFileWrite: {output}"), $"Second-build FileWrites: {output}");
+			var stamp = messages.Single (v => v.StartsWith ("XcodeStamp: ", StringComparison.Ordinal));
+			var stampPath = Path.GetFullPath (Path.Combine (testDir, stamp.Substring ("XcodeStamp: ".Length)));
+			Assert.That (messages, Does.Contain ($"XcodeFileWrite: {stampPath}"), "Second-build stamp in FileWrites");
+			Assert.That (messages, Does.Contain ($"XcodeFileWrite: {stampPath}.outputs"), "Second-build output list in FileWrites");
+			var expectedOutputs = new [] { xcodeProjName, "DynamicDependency" }
+				.Select (v => Path.Combine (xcodeOutputPath, "xcframeworks", $"{v}{platform.AsString ()}.xcframework"));
+			Assert.That (File.ReadAllLines ($"{stampPath}.outputs"), Is.EquivalentTo (expectedOutputs), "Persisted XCFramework outputs");
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxSecondWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);
 			Assert.That (outputFxFirstWriteTime, Is.EqualTo (outputFxSecondWriteTime), $"Expected '{expectedXcodeFxOutput}' write time to be '{outputFxFirstWriteTime}', but was '{outputFxSecondWriteTime}'");
+			AssertXcFrameworkOutput (platform, testDir, "DynamicDependency");
 
 			// Update xcode project, _BuildXcodeProjects should run and outputs should be updated
 			File.SetLastWriteTime (Path.Combine (xcodeProjPath, "project.pbxproj"), DateTime.Now);
@@ -475,6 +535,24 @@ public class Binding
 			Assert.That (expectedXcodeFxOutput, Does.Exist, $"Expected xcframework output '{expectedXcodeFxOutput}' did not exist.");
 			var outputFxThirdWriteTime = File.GetLastWriteTime (expectedXcodeFxOutput);
 			Assert.That (outputFxThirdWriteTime, Is.GreaterThan (outputFxFirstWriteTime), $"Expected '{expectedXcodeFxOutput}' third write time '{outputFxThirdWriteTime}' to be greater than first write '{outputFxFirstWriteTime}'");
+
+			Directory.Delete (Path.Combine (xcodeOutputPath, "xcframeworks"), true);
+			rv = DotNet.AssertBuild (proj, properties);
+			allTargets = BinLog.GetAllTargets (rv.BinLogPath);
+			AssertTargetExecuted (allTargets, "_BuildXcodeProjects", "Missing XCFrameworks _BuildXcodeProjects");
+			foreach (var framework in new [] { xcodeProjName, "DynamicDependency" })
+				Assert.That (Path.Combine (xcodeOutputPath, "xcframeworks", $"{framework}{platform.AsString ()}.xcframework", "Info.plist"), Does.Exist, $"Regenerated {framework}");
+
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "After regeneration _BuildXcodeProjects");
+
+			Directory.Delete (Path.Combine (xcodeOutputPath, "xcframeworks", $"DynamicDependency{platform.AsString ()}.xcframework"), true);
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "Missing dependency _BuildXcodeProjects");
+			Assert.That (Path.Combine (xcodeOutputPath, "xcframeworks", $"DynamicDependency{platform.AsString ()}.xcframework", "Info.plist"), Does.Exist, "Regenerated dependency");
+
+			rv = DotNet.AssertBuild (proj, properties);
+			AssertTargetNotExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_BuildXcodeProjects", "After dependency regeneration _BuildXcodeProjects");
 		}
 
 		[Test]

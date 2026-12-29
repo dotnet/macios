@@ -306,7 +306,15 @@ namespace Xamarin.Tests {
 			var outputDir = Path.Combine (Cache.CreateTemporaryDirectory (), info.Template);
 			DotNet.AssertNew (outputDir, info.Template, language: language.AsLanguageIdentifier (), extraArguments: option is null ? [] : [option, targetFramework]);
 			var projectPath = Path.Combine (outputDir, $"{info.Template}.{language.AsFileExtension ()}");
-			Assert.That (File.ReadAllText (projectPath), Does.Contain ($"<TargetFramework>{targetFramework}</TargetFramework>"), "The generated project must target the selected framework.");
+			var project = File.ReadAllText (projectPath);
+			Assert.That (project, Does.Contain ($"<TargetFramework>{targetFramework}</TargetFramework>"), "The generated project must target the selected framework.");
+			var packageReference = $"<PackageReference Include=\"Microsoft.{info.Platform.AsString ()}\"";
+			if (targetFramework.StartsWith ("net12.0-", StringComparison.Ordinal)) {
+				Assert.That (project, Does.Contain (packageReference), "PackageReference");
+				Assert.That (project, Does.Not.Contain ("MICROSOFT_APPLE_PACKAGE_VERSION"), "Package version must be replaced when packing templates.");
+			} else {
+				Assert.That (project, Does.Not.Contain (packageReference), "Earlier frameworks still use workloads.");
+			}
 		}
 
 		[TestCase ("ios", "F#", "fsproj")]

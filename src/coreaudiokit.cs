@@ -27,15 +27,17 @@ using NSViewController = Foundation.NSObject;
 #endif
 
 namespace CoreAudioKit {
+	/// <summary>Enumerates the parts of the user interface that an <see cref="CoreAudioKit.AUGenericView" /> displays.</summary>
+	/// <remarks>These flags can be combined.</remarks>
 	[NoiOS]
 	[NoMacCatalyst]
 	[Flags]
 	public enum AUGenericViewDisplayFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The view displays the title of the audio unit.</summary>
 		TitleDisplay = 1u << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The view displays the properties of the audio unit.</summary>
 		PropertiesDisplay = 1u << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The view displays the parameters of the audio unit.</summary>
 		ParametersDisplay = 1u << 2,
 	}
 

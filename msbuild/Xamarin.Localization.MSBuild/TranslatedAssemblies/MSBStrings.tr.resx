@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>Bağlama kaynak paketi '{0}' içindeki yerel başvuru '{1}' için '{2}' meta verisi yoksayıldı: bu meta veri derleme tarafından hesaplanır ve bir bağlama kaynak paketi bildiriminde ayarlanamaz.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>'{1}' bağlama kaynak paketindeki yerel başvuru '{0}' geçersiz: Ad, '..' segmentleri olmayan göreli bir yol olmalıdır.</value>
@@ -1656,5 +1656,17 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     </data>
   <data name="E7294" xml:space="preserve">
         <value>'MtouchHttpClientHandler' için geçersiz değer ('{0}', 'NSUrlSessionHandler' veya 'CFNetworkHandler' olmalıdır ya da hiç ayarlanmamış olmalıdır).</value>
+    </data>
+  <data name="E7295" xml:space="preserve">
+        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
+{0} - The app or extension bundle.
+{1} - A bundled native library or framework.
+CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
     </data>
 </root>

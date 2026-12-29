@@ -581,7 +581,7 @@ namespace Intents {
 	[NoTV]
 	[Native]
 	public enum INPersonSuggestionType : long {
-		/// <summary>The person is not marked as a suggestion.</summary>
+		/// <summary>No contact information is selected for donation.</summary>
 		None = 0,
 		/// <summary>Indicates the person's social media information, not their actual name, should be used.</summary>
 		SocialProfile = 1,
@@ -774,7 +774,7 @@ namespace Intents {
 		FailureRequiringAppLaunchServiceTemporarilyUnavailable,
 		/// <summary>Developers should use this code to indicate a failure because the previous ride has not been completed.</summary>
 		FailureRequiringAppLaunchPreviousRideNeedsCompletion,
-		/// <summary>The ride is scheduled too far in advance for the intent handler; the user must open the app to continue.</summary>
+		/// <summary>The scheduled ride is outside the service area, and the user must open the app to resolve it.</summary>
 		FailureRequiringAppLaunchRideScheduledTooFar,
 	}
 

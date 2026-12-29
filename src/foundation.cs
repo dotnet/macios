@@ -1799,46 +1799,57 @@ namespace Foundation {
 		[Field ("NSCalendarIdentifierIslamicUmmAlQura")]
 		IslamicUmmAlQura = 15,
 
+		/// <summary>Bangla (Bengali) calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierBangla")]
 		Bangla,
 
+		/// <summary>Gujarati calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierGujarati")]
 		Gujarati,
 
+		/// <summary>Kannada calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierKannada")]
 		Kannada,
 
+		/// <summary>Malayalam calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierMalayalam")]
 		Malayalam,
 
+		/// <summary>Marathi calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierMarathi")]
 		Marathi,
 
+		/// <summary>Odia calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierOdia")]
 		Odia,
 
+		/// <summary>Tamil calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierTamil")]
 		Tamil,
 
+		/// <summary>Telugu calendar, a regional Indian calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierTelugu")]
 		Telugu,
 
+		/// <summary>Vikram Samvat calendar, used in India and Nepal.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierVikram")]
 		Vikram,
 
+		/// <summary>Dangi calendar, the traditional Korean calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierDangi")]
 		Dangi,
 
+		/// <summary>Vietnamese lunar calendar.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("NSCalendarIdentifierVietnamese")]
 		Vietnamese,
@@ -13820,6 +13831,12 @@ namespace Foundation {
 		[NullAllowed]
 		string ExecutablePath { get; }
 
+		/// <summary>Gets the processor architectures supported by the bundle's executable, or <see langword="null" /> if the bundle has no Mach-O executable.</summary>
+		[Export ("executableArchitectures", ArgumentSemantic.Copy)]
+		[NullAllowed]
+		[BindAs (typeof (NSBundleExecutableArchitecture []))]
+		NSNumber [] ExecutableArchitectures { get; }
+
 		[Export ("pathForAuxiliaryExecutable:")]
 		[return: NullAllowed]
 		string PathForAuxiliaryExecutable (string s);
@@ -22312,40 +22329,43 @@ namespace Foundation {
 		AttemptedAndAccepted = 2,
 	}
 
+	/// <summary>Enumerates how an <see cref="Foundation.NSDistributedNotificationCenter" /> handles notifications for an observer while the notification center is suspended.</summary>
 	[NoiOS]
 	[NoTV]
 	[Native]
 	public enum NSNotificationSuspensionBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Matching notifications aren't queued while the notification center is suspended, so they're lost.</summary>
 		Drop = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the last notification for each name and object is queued while the notification center is suspended. Earlier notifications are dropped. This is the default.</summary>
 		Coalesce = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Matching notifications are held while the notification center is suspended, until the queue is full, at which point queued notifications may be delivered.</summary>
 		Hold = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Matching notifications are delivered immediately, even if the notification center is suspended. Any queued notifications are delivered first.</summary>
 		DeliverImmediately = 4,
 	}
 
+	/// <summary>Enumerates the options for posting a notification to an <see cref="Foundation.NSDistributedNotificationCenter" />.</summary>
 	[NoiOS]
 	[NoTV]
 	[Flags]
 	[Native]
 	public enum NSNotificationFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The notification is delivered immediately, even to observers in a notification center that is suspended, as if they had registered with <see cref="Foundation.NSNotificationSuspensionBehavior.DeliverImmediately" />.</summary>
 		DeliverImmediately = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The notification is posted to all user sessions, not only the current one.</summary>
 		PostToAllSessions = (1 << 1),
 	}
 
+	/// <summary>Enumerates the options for unmounting a volume with <see cref="Foundation.NSFileManager.UnmountVolume(Foundation.NSUrl,Foundation.NSFileManagerUnmountOptions,System.Action{Foundation.NSError})" />.</summary>
 	[NoTV]
 	[NoiOS]
 	[NoMacCatalyst]
 	[Native]
 	[Flags]
 	public enum NSFileManagerUnmountOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>If the volume is on a partitioned disk, all the volumes on that disk are unmounted, and then the disk is ejected (if it can be ejected).</summary>
 		AllPartitionsAndEjectDisk = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>No user interface is shown during the unmount operation.</summary>
 		WithoutUI = 1 << 1,
 	}
 

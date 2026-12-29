@@ -44,9 +44,9 @@ namespace NetworkExtension {
 	enum NEFilterAction : long {
 		/// <summary>Indicates an invalid filter action.</summary>
 		Invalid = 0,
-		/// <summary>Lets the flow continue without consulting the filter data provider.</summary>
+		/// <summary>Allows the flow to continue.</summary>
 		Allow = 1,
-		/// <summary>Drops the flow without consulting the filter data provider.</summary>
+		/// <summary>Drops the flow.</summary>
 		Drop = 2,
 		/// <summary>Blocks the traffic and displays a blocked-content page to the user.</summary>
 		Remediate = 3,

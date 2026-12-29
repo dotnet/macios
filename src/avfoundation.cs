@@ -2239,20 +2239,20 @@ namespace AVFoundation {
 		[Export ("pan")]
 		float Pan { get; set; } // defined as 'float'
 
-		/// <summary>Begins playback at a certain delay, relative to the current playback time.</summary>
-		/// <param name="time">The time, in seconds.</param>
+		/// <summary>Schedules playback at the specified device time.</summary>
+		/// <param name="time">The playback start time, in seconds, on the clock used by <see cref="DeviceCurrentTime" />. Must be greater than <see cref="DeviceCurrentTime" />.</param>
+		/// <returns><see langword="true" /> if playback starts successfully; otherwise, <see langword="false" />.</returns>
 		/// <remarks>
-		///           <para>The value of <paramref name="time" /> must be greater than or equal to the <see cref="AVFoundation.AVAudioPlayer.DeviceCurrentTime" /> property (use <see cref="AVFoundation.AVAudioPlayer.CurrentTime" /> to move the playhead back in time, if necessary). </para>
-		///           <para>Multiple <see cref="AVFoundation.AVAudioPlayer" />s can be synchronized using this method:</para>
-		///           <example>
-		///             <code lang="csharp lang-csharp"><![CDATA[
+		///   <para>Use a future device time to synchronize multiple players. To change the playback position, set <see cref="CurrentTime" /> instead.</para>
+		///   <example>
+		///     <code lang="csharp"><![CDATA[
 		/// var shortStartDelay = 0.01;
 		/// var now = player.DeviceCurrentTime;
 		/// player.PlayAtTime(now + shortStartDelay);
 		/// player2.PlayAtTime(now + shortStartDelay);
-		///           ]]></code>
-		///           </example>
-		///         </remarks>
+		///     ]]></code>
+		///   </example>
+		/// </remarks>
 		[Export ("playAtTime:")]
 		bool PlayAtTime (double time);
 
@@ -3010,8 +3010,7 @@ namespace AVFoundation {
 		/// <summary>Sets the preferred duration, in seconds, of the IO buffer.</summary>
 		/// <param name="duration">The duration, in seconds.</param>
 		/// <param name="outError">On failure, this contains the error details.</param>
-		/// <returns>
-		///   <see langword="true" /> if the request was successful, otherwise the outError parameter contains an instance of NSError describing the problem.</returns>
+		/// <returns><see langword="true" /> if the request succeeded; otherwise, <see langword="false" />, with details in <paramref name="outError" />.</returns>
 		[NoMac]
 		[Export ("setPreferredIOBufferDuration:error:")]
 		bool SetPreferredIOBufferDuration (double duration, out NSError outError);

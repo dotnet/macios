@@ -186,9 +186,7 @@ namespace CoreNFC {
 		/// <summary>Creates a new <see cref="NFCIso15693CustomCommandConfiguration" /> instance.</summary>
 		/// <param name="manufacturerCode">The manufacturer code.</param>
 		/// <param name="customCommandCode">The custom command code.</param>
-		/// <param name="requestParameters">
-		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		/// </param>
+		/// <param name="requestParameters">The custom command's request data, or <see langword="null" /> if there is none.</param>
 		/// <param name="maximumRetries">The maximum number of retries.</param>
 		/// <param name="retryInterval">The retry interval, in seconds.</param>
 		[Export ("initWithManufacturerCode:customCommandCode:requestParameters:maximumRetries:retryInterval:")]

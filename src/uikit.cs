@@ -2698,12 +2698,10 @@ namespace UIKit {
 		[Export ("initWithDuration:controlPoint1:controlPoint2:animations:")]
 		NativeHandle Constructor (double duration, CGPoint point1, CGPoint point2, [NullAllowed] Action animations);
 
-		/// <summary>Constructs a new <see cref="UIKit.UIViewPropertyAnimator" /> with spring-based timing based on the <paramref name="ratio" />.</summary>
+		/// <summary>Creates a new <see cref="UIViewPropertyAnimator" /> with spring timing and the specified damping ratio.</summary>
 		/// <param name="duration">The duration, in seconds.</param>
-		/// <param name="ratio">Values must be in the range [0,1]. Values closer to 0 have less damping.</param>
-		/// <param name="animations">
-		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		/// </param>
+		/// <param name="ratio">The damping ratio, from 0 through 1. Lower values produce more bouncing; 1 produces no bouncing.</param>
+		/// <param name="animations">The changes to animate, or <see langword="null" /> to add animations later.</param>
 		[Export ("initWithDuration:dampingRatio:animations:")]
 		NativeHandle Constructor (double duration, nfloat ratio, [NullAllowed] Action animations);
 
@@ -21497,37 +21495,30 @@ namespace UIKit {
 		[Export ("drawViewHierarchyInRect:afterScreenUpdates:")]
 		bool DrawViewHierarchy (CGRect rect, bool afterScreenUpdates);
 
-		/// <summary>Executes a view animation that uses a timing curve that corresponds to the activity of a physical spring.</summary>
-		/// <param name="duration">Duration in seconds for the animation.</param>
-		/// <param name="delay">Delay before the animation begins. This value is expressed in seconds.</param>
-		/// <param name="springWithDampingRatio">Damping ratio set for spring animation when it is approaching its quiescent state. Value between 0 and 1 representing the amount of damping to apply to the spring effect.</param>
-		/// <param name="initialSpringVelocity">Initial spring velocity prior to attachment. The initial velocity of the spring, in points per second.</param>
-		/// <param name="options">Animation options.</param>
-		/// <param name="animations">Code containing the changes that you will apply to your view.</param>
-		/// <param name="completion">
-		///   <para>The method to invoke when the animation has completed.</para>
-		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		/// </param>
+		/// <summary>Animates view changes using spring timing.</summary>
+		/// <param name="duration">The animation duration, in seconds.</param>
+		/// <param name="delay">The delay, in seconds, before the animation begins.</param>
+		/// <param name="springWithDampingRatio">The damping ratio, from 0 through 1. Lower values produce more bouncing; 1 produces no bouncing.</param>
+		/// <param name="initialSpringVelocity">The initial velocity, measured in multiples of the total animation distance per second.</param>
+		/// <param name="options">The animation options.</param>
+		/// <param name="animations">The changes to animate.</param>
+		/// <param name="completion">The callback invoked when the animation completes, or <see langword="null" /> if none is needed. Its argument indicates whether the animation finished.</param>
 		/// <remarks>
-		///   <para>The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
+		///   <para>Prefer <see cref="UIViewPropertyAnimator" /> for view animations.</para>
 		/// </remarks>
 		[Static]
 		[Export ("animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:")]
 		[Async (XmlDocs = """
-			<summary>Executes a view animation that uses a timing curve that corresponds to the activity of a physical spring.</summary>
-			<param name="duration">Duration in seconds for the animation.</param>
-			<param name="delay">Delay before the animation begins. This value is expressed in seconds.</param>
-			<param name="springWithDampingRatio">Damping ratio set for spring animation when it is approaching its quiescent state. Value between 0 and 1 representing the amount of damping to apply to the spring effect.</param>
-			<param name="initialSpringVelocity">Initial spring velocity prior to attachment. The initial velocity of the spring, in points per second.</param>
-			<param name="options">Animation options.</param>
-			<param name="animations">Code containing the changes that you will apply to your view.</param>
-			<returns>
-			  <para>A task that represents the asynchronous AnimateNotify operation.   The value of the TResult parameter is a <see cref="UIKit.UICompletionHandler" />.</para>
-			</returns>
+			<summary>Asynchronously animates view changes using spring timing.</summary>
+			<param name="duration">The animation duration, in seconds.</param>
+			<param name="delay">The delay, in seconds, before the animation begins.</param>
+			<param name="springWithDampingRatio">The damping ratio, from 0 through 1. Lower values produce more bouncing; 1 produces no bouncing.</param>
+			<param name="initialSpringVelocity">The initial velocity, measured in multiples of the total animation distance per second.</param>
+			<param name="options">The animation options.</param>
+			<param name="animations">The changes to animate.</param>
+			<returns>A task whose result indicates whether the animation finished.</returns>
 			<remarks>
-			  <para>The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
-			  <para copied="true">The AnimateNotifyAsync method is suitable to be used with C# async by returning control to the caller with a Task representing the operation.</para>
-			  <para copied="true">The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
+			  <para>Prefer <see cref="UIViewPropertyAnimator" /> for view animations.</para>
 			</remarks>
 			""")]
 		void AnimateNotify (double duration, double delay, nfloat springWithDampingRatio, nfloat initialSpringVelocity, UIViewAnimationOptions options, Action animations, [NullAllowed] UICompletionHandler completion);

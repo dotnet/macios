@@ -285,7 +285,7 @@ namespace CoreAnimation {
 		/// <summary>Timestamp for the last frame displayed.</summary>
 		/// <value>The timestamp, in seconds.</value>
 		/// <remarks>
-		///   <para>Developers can this value to compute which date should be displayed next.</para>
+		///   <para>Use this value to compute the content to display in the next frame.</para>
 		/// </remarks>
 		[Export ("timestamp")]
 		double Timestamp { get; }
@@ -610,21 +610,15 @@ namespace CoreAnimation {
 		CGRect ConvertRectToLayer (CGRect rect, [NullAllowed] CALayer layer);
 
 		/// <summary>Converts a time from the specified layer's time space to this layer's time space.</summary>
-		/// <param name="timeInterval">The time interval, in seconds.</param>
-		/// <param name="layer">
-		///   <para>They layer that will be used to convert the time from.</para>
-		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		/// </param>
+		/// <param name="timeInterval">The time to convert, in seconds, in the specified layer's time space.</param>
+		/// <param name="layer">The layer whose time space contains <paramref name="timeInterval" />. Can be <see langword="null" />.</param>
 		/// <returns>The converted time, in seconds.</returns>
 		[Export ("convertTime:fromLayer:")]
 		double ConvertTimeFromLayer (double timeInterval, [NullAllowed] CALayer layer);
 
 		/// <summary>Converts a time from this layer's time space to the specified layer's time space.</summary>
-		/// <param name="timeInterval">The time interval, in seconds.</param>
-		/// <param name="layer">
-		///   <para>The layer that will be used to convert the time to.</para>
-		///   <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		/// </param>
+		/// <param name="timeInterval">The time to convert, in seconds, in this layer's time space.</param>
+		/// <param name="layer">The layer whose time space receives the converted time. Can be <see langword="null" />.</param>
 		/// <returns>The converted time, in seconds.</returns>
 		[Export ("convertTime:toLayer:")]
 		double ConvertTimeToLayer (double timeInterval, [NullAllowed] CALayer layer);

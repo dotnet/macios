@@ -175,16 +175,15 @@ namespace UIKit {
 			});
 		}
 
-		/// <param name="duration">Duration in seconds for the animation.</param>
-		///         <param name="delay">Delay, in seconds, before the animation begins.</param>
-		///         <param name="options">Animation options</param>
-		///         <param name="animation">Code containing the changes that you will apply to your view.</param>
-		///         <param name="completion">Code that is invoked when the animation completes.</param>
-		///         <summary>Invokes animation changes to one or more views by specifying duration, delay, options, and a completion handler.</summary>
-		///         <remarks>
-		///           <para>The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
-		///           <para>This method initiates a set of animations that areto be performed on this view. The action indicated in the animations parameter contains the code for the animation of the properties of one or more views.</para>
-		///         </remarks>
+		/// <summary>Animates changes to one or more views and invokes a callback when the animation completes.</summary>
+		/// <param name="duration">The animation duration, in seconds.</param>
+		/// <param name="delay">The delay, in seconds, before the animation begins.</param>
+		/// <param name="options">The animation options.</param>
+		/// <param name="animation">The changes to animate.</param>
+		/// <param name="completion">The callback invoked when the animation completes.</param>
+		/// <remarks>
+		///   <para>Prefer <see cref="UIViewPropertyAnimator" /> for view animations.</para>
+		/// </remarks>
 		[Advice ("Use the *Notify method that has 'UICompletionHandler completion' parameter, the 'bool' will tell you if the operation finished.")]
 		public static void Animate (double duration, double delay, UIViewAnimationOptions options, Action animation, Action completion)
 		{
@@ -195,15 +194,15 @@ namespace UIKit {
 			});
 		}
 
-		/// <param name="fromView">The initial view.</param>
-		///         <param name="toView">The final view.</param>
-		///         <param name="duration">The duration, in seconds, of the animation.</param>
-		///         <param name="options">A mask of options to be used with the animation.</param>
-		///         <param name="completion">An action to be executed at the end of the animation.</param>
-		///         <summary>Specifies a transition animation on the specified collection view.</summary>
-		///         <remarks>
-		///           <para>The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
-		///         </remarks>
+		/// <summary>Animates a transition from one view to another and invokes a callback when it completes.</summary>
+		/// <param name="fromView">The view displayed before the transition.</param>
+		/// <param name="toView">The view to display after the transition.</param>
+		/// <param name="duration">The transition duration, in seconds.</param>
+		/// <param name="options">The transition options.</param>
+		/// <param name="completion">The callback invoked when the transition completes.</param>
+		/// <remarks>
+		///   <para>Prefer <see cref="UIViewPropertyAnimator" /> for view animations.</para>
+		/// </remarks>
 		[Advice ("Use the *Notify method that has 'UICompletionHandler completion' parameter, the 'bool' will tell you if the operation finished.")]
 		public static void Transition (UIView fromView, UIView toView, double duration, UIViewAnimationOptions options, Action completion)
 		{
@@ -213,15 +212,15 @@ namespace UIKit {
 			});
 		}
 
-		/// <param name="withView">The view that performs the transition.</param>
-		///         <param name="duration">Duration, in seconds, of the transition animation.</param>
-		///         <param name="options">A mask of options defining animations performance.</param>
-		///         <param name="animation">Action object containing  changes to make to the specified view.</param>
-		///         <param name="completion">Action object for execution when the animation sequence completes.</param>
-		///         <summary>Specifies a transition animation on the specified collection view.</summary>
-		///         <remarks>
-		///           <para>The use of this method is discouraged. Application developers should prefer to use the <see cref="UIKit.UIViewPropertyAnimator" /> class to animate UIViews.</para>
-		///         </remarks>
+		/// <summary>Animates a transition in the specified view and invokes a callback when it completes.</summary>
+		/// <param name="withView">The container view for the transition.</param>
+		/// <param name="duration">The transition duration, in seconds.</param>
+		/// <param name="options">The transition options.</param>
+		/// <param name="animation">The changes to animate within the container view.</param>
+		/// <param name="completion">The callback invoked when the transition completes.</param>
+		/// <remarks>
+		///   <para>Prefer <see cref="UIViewPropertyAnimator" /> for view animations.</para>
+		/// </remarks>
 		[Advice ("Use the *Notify method that has 'UICompletionHandler completion' parameter, the 'bool' will tell you if the operation finished.")]
 		public static void Transition (UIView withView, double duration, UIViewAnimationOptions options, Action animation, Action completion)
 		{

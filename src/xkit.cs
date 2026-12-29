@@ -1577,7 +1577,7 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSLayoutFormatOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are specified.</summary>
 		None = 0,
 
 		/// <summary>Aligns all elements using their <see cref="NSLayoutAttribute.Left" /> properties.</summary>
@@ -1717,9 +1717,9 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSTextLayoutOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are rendered horizontally, and each new line is placed below the previous one.</summary>
 		Horizontal,
-		/// <summary>Lines are rendered vertically, extending from right to left.</summary>
+		/// <summary>Lines are rendered vertically, and each new line is placed to the left of the previous one.</summary>
 		Vertical,
 	}
 

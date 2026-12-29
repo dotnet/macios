@@ -178,7 +178,9 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.IsNullOrEmpty (customHome))
 					env ["HOME"] = customHome;
 
-				args.Insert (0, Path.Combine (BGenToolPath, BGenToolExe));
+				var bgenPath = PathUtils.ConvertToMacPath (BGenToolPath);
+				var bgenExe = PathUtils.ConvertToMacPath (BGenToolExe);
+				args.Insert (0, Path.Combine (bgenPath, bgenExe));
 				var executable = this.GetDotNetPath ();
 
 				cancellationTokenSource = new CancellationTokenSource ();

@@ -3387,8 +3387,6 @@ System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.Nullab
 System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeAsyncMethodGenerationAttribute::<runtimeAsync>P
 System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::<WrapNonExceptionThrows>k__BackingField
 System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::WrapNonExceptionThrows()
-System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::<IsDynamicCodeSupported>k__BackingField
-System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::IsDynamicCodeSupported()
 System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.TypeHandle::IsTypeDesc()
 System.Private.CoreLib.dll:System.Boolean System.Runtime.DependentHandle::IsAllocated()
 System.Private.CoreLib.dll:System.Boolean System.Runtime.EH/RhEHClause::_isSameTry
@@ -12723,7 +12721,6 @@ System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.get_IsDynamic(
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.get_Location()
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttribute(System.Reflection.Emit.CustomAttributeBuilder)
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttributeCore(System.Reflection.ConstructorInfo, System.ReadOnlySpan`1<System.Byte>)
-System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.ThrowDynamicCodeNotSupported()
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope..ctor()
 System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope.Dispose()
@@ -16190,9 +16187,6 @@ System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeAsyncTaskConti
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute..ctor()
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute.set_WrapNonExceptionThrows(System.Boolean)
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature..cctor()
-System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature.get_IsDynamicCodeSupported()
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateTypeAssociatedMemory>g____PInvoke|40_0(System.Runtime.CompilerServices.QCallTypeHandle, System.UInt32, System.IntPtr*)
 System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateUninitializedClone>g____PInvoke|23_0(System.Runtime.CompilerServices.ObjectHandleOnStack, System.IntPtr*)

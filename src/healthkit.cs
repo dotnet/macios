@@ -3073,7 +3073,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierNumberOfAlcoholicBeverages")]
 		NumberOfAlcoholicBeverages,
 
-		/// <summary>Decrease in heart rate during the first minute after exercise, measured in beats per minute.</summary>
+		/// <summary>The drop, in beats per minute, from the peak heart rate during exercise to the heart rate one minute after exercise ends.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierHeartRateRecoveryOneMinute")]
 		HeartRateRecoveryOneMinute,
@@ -3203,7 +3203,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierRowingSpeed")]
 		RowingSpeed,
 
-		/// <summary>A count of observed breathing disturbances during sleep.</summary>
+		/// <summary>A nightly estimate of breathing disturbances during sleep.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances")]
 		AppleSleepingBreathingDisturbances,

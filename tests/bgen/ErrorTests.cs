@@ -195,6 +195,31 @@ namespace GeneratorTests {
 		}
 
 		[Test]
+		public void ExpandingGenericBlockRecursion ()
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+			};
+			bgen.CreateTemporaryBinding ("""
+				using Foundation;
+				using ObjCRuntime;
+
+				namespace NS {
+					delegate void Recursive<T> ([BlockCallback] Recursive<NSArray<T>> next) where T : NSObject;
+
+					[BaseType (typeof (NSObject))]
+					interface GenericBlocks<T> where T : NSObject {
+						[Export ("callback", ArgumentSemantic.Copy)]
+						Recursive<T> Callback { get; set; }
+					}
+				}
+				""");
+			bgen.AssertExecuteError ("expanding generic block recursion");
+			bgen.AssertErrorPattern (1001, "Do not know how to make a trampoline for NS.Recursive.*");
+		}
+
+		[Test]
 		[TestCase ("""[Export ("consume:")] void Consume (ReadOnlySpan<char> value);""", "Consume")]
 		[TestCase ("""[Export ("value")] ReadOnlySpan<char> Value { set; }""", "set_Value")]
 		public void ExportedReadOnlySpanParameter (string member, string memberName)

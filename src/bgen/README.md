@@ -6,6 +6,11 @@ parameters. The generator preserves the type parameters and constraints in
 managed invokers, but keeps native delegate types and `UnmanagedCallersOnly`
 entry points non-generic.
 
+Recursive nested blocks must reuse the same delegate specialization. A recursive
+chain that changes its generic arguments is unsupported and reports BI1001.
+Bridge constraints omit interfaces that depend on type parameters absent from
+the delegate signature; the binding's public constraints are unchanged.
+
 Generic callbacks use the existing `Tuple<Delegate, Delegate>` block context:
 the first delegate performs the typed conversion, and the second is the original
 callback. Keeping the original callback lets block getters return the same

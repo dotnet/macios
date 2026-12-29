@@ -86,6 +86,7 @@ public partial class Generator : IMemberGatherer {
 	Dictionary<string, string> send_methods = new Dictionary<string, string> ();
 	readonly MarshalTypeList marshalTypes = new ();
 	Dictionary<Type, TrampolineInfo> trampolines = new Dictionary<Type, TrampolineInfo> ();
+	HashSet<Type> activeTrampolineDefinitions = new HashSet<Type> ();
 	Dictionary<Type, Type> notification_event_arg_types = new Dictionary<Type, Type> ();
 	Dictionary<string, string?> libraries = new (); // <LibraryName, libraryPath>
 
@@ -598,6 +599,18 @@ public partial class Generator : IMemberGatherer {
 			return trampolines [t];
 		}
 
+		var definition = t.IsGenericType ? t.GetGenericTypeDefinition () : t;
+		if (!activeTrampolineDefinitions.Add (definition))
+			throw ErrorHelper.CreateError (1001, t.ToString ());
+		try {
+			return MakeTrampolineCore (t);
+		} finally {
+			activeTrampolineDefinitions.Remove (definition);
+		}
+	}
+
+	TrampolineInfo MakeTrampolineCore (Type t)
+	{
 		var mi = t.GetMethod ("Invoke")!;
 		var pars = new List<TrampolineParameterInfo> ();
 		var convert = new StringBuilder ();
@@ -640,7 +653,7 @@ public partial class Generator : IMemberGatherer {
 		if (genericParameters.Length > 0) {
 			ti.GenericArguments = "<" + string.Join (", ", genericParameters.Select (v => v.Name)) + ">";
 			ti.OpenGenericArguments = "<" + new string (',', genericParameters.Length - 1) + ">";
-			ti.GenericConstraints = GetGenericConstraints (genericParameters);
+			ti.GenericConstraints = GetGenericConstraints (genericParameters, trampoline: true);
 		}
 		ti.UserDelegateTypeAttribute = genericParameters.Length > 0 ? "U" + ti.DelegateName : TypeManager.FormatType (null, t);
 		// Nested block parameters can refer back to this delegate.
@@ -845,10 +858,10 @@ public partial class Generator : IMemberGatherer {
 	{
 		if (type.IsGenericParameter)
 			return GetTrampolineSignatureType (type.GetGenericParameterConstraints ().FirstOrDefault (v => !v.IsInterface) ?? TypeCache.NSObject);
+		if (type.IsByRef)
+			return GetTrampolineSignatureType (type.GetElementType ()!);
 		if (!type.ContainsGenericParameters)
 			return TypeManager.FormatType (null, type);
-		if (type.IsByRef)
-			return "ref " + GetTrampolineSignatureType (type.GetElementType ()!);
 		if (type.IsArray)
 			return GetTrampolineSignatureType (type.GetElementType ()!) + "[" + new string (',', type.GetArrayRank () - 1) + "]";
 		if (type.IsSubclassOf (TypeCache.System_Delegate))
@@ -858,11 +871,14 @@ public partial class Generator : IMemberGatherer {
 		return TypeManager.FormatType (null, type);
 	}
 
-	string GetGenericConstraints (Type [] parameters)
+	string GetGenericConstraints (Type [] parameters, bool trampoline = false)
 	{
 		var result = new StringBuilder ();
 		foreach (var parameter in parameters) {
-			var constraints = parameter.GetGenericParameterConstraints ().Select (v => TypeManager.FormatType (null, v)).ToList ();
+			var constraintTypes = parameter.GetGenericParameterConstraints ().AsEnumerable ();
+			if (trampoline)
+				constraintTypes = constraintTypes.Where (v => !v.IsInterface || GetTrampolineGenericParameters (v).All (parameters.Contains));
+			var constraints = constraintTypes.Select (v => TypeManager.FormatType (null, v)).ToList ();
 			if ((parameter.GenericParameterAttributes & GenericParameterAttributes.ReferenceTypeConstraint) != 0)
 				constraints.Insert (0, "class");
 			if ((parameter.GenericParameterAttributes & GenericParameterAttributes.NotNullableValueTypeConstraint) != 0) {
@@ -1712,7 +1728,8 @@ public partial class Generator : IMemberGatherer {
 				// Signature metadata needs the native shape, not an instantiation of the constrained user delegate.
 				PrintExperimentalAttribute (ti.Type);
 				print ("unsafe internal delegate {0} {1} ({2});", GetTrampolineSignatureType (mi.ReturnType), ti.UserDelegateTypeAttribute,
-					string.Join (", ", parameters.Select ((v, i) => GetTrampolineSignatureType (v.ParameterType) + " arg" + i)));
+					string.Join (", ", parameters.Select ((v, i) =>
+						(v.ParameterType.IsByRef ? v.IsOut ? "out " : v.IsIn ? "in " : "ref " : "") + GetTrampolineSignatureType (v.ParameterType) + " arg" + i)));
 			}
 			PrintExperimentalAttribute (ti.Type);
 			print ("[UnmanagedFunctionPointerAttribute (CallingConvention.Cdecl)]");
@@ -3057,7 +3074,7 @@ public partial class Generator : IMemberGatherer {
 		if (!type.IsSubclassOf (TypeCache.System_Delegate))
 			return;
 
-		if (type.Namespace == "System" && type.Name.StartsWith ("Action", StringComparison.Ordinal))
+		if (type.Assembly == TypeCache.System_Delegate.Assembly)
 			return;
 
 		if (type.IsGenericType)

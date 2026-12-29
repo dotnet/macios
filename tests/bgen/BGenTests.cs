@@ -769,6 +769,8 @@ namespace Test {
 		public void GenericBlocks (Profile profile)
 		{
 			var bgen = BuildFile (profile, "generic-blocks.cs");
+			Assert.That (bgen.ApiAssembly.MainModule.Types.Any (v => v.Namespace == "System" && v.Name.StartsWith ("Func`", StringComparison.Ordinal)),
+				Is.False, "Framework delegates must not be redefined");
 			var trampolines = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines");
 			var genericBridges = trampolines.NestedTypes.Where (v => v.HasGenericParameters && v.Name.StartsWith ("SD", StringComparison.Ordinal)).ToArray ();
 			Assert.That (genericBridges, Is.Not.Empty, "Generic managed bridges");

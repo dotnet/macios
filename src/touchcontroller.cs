@@ -14,70 +14,105 @@ using UIKit;
 
 namespace TouchController {
 
+	/// <summary>Enumerates the orientations of a throttle control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCThrottleOrientation : long {
+		/// <summary>The throttle moves vertically.</summary>
 		Vertical,
+		/// <summary>The throttle moves horizontally.</summary>
 		Horizontal,
 	}
 
+	/// <summary>Enumerates the shapes of the collider of a touch control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCColliderShape : long {
+		/// <summary>A circle.</summary>
 		Circle,
+		/// <summary>A rectangle.</summary>
 		Rect,
+		/// <summary>The left side of the screen.</summary>
 		LeftSide,
+		/// <summary>The right side of the screen.</summary>
 		RightSide,
 	}
 
+	/// <summary>Enumerates the shapes of a button.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsButtonShape : long {
+		/// <summary>A circle.</summary>
 		Circle,
+		/// <summary>A rectangle.</summary>
 		Rect,
 	}
 
+	/// <summary>Enumerates the directions of a directional pad.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsDpadDirection : long {
+		/// <summary>Up.</summary>
 		Up,
+		/// <summary>Down.</summary>
 		Down,
+		/// <summary>Left.</summary>
 		Left,
+		/// <summary>Right.</summary>
 		Right,
 	}
 
+	/// <summary>Enumerates the styles of the elements of a directional pad.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlContentsDpadElementStyle : long {
+		/// <summary>Circular elements.</summary>
 		Circle,
+		/// <summary>Pentagon-shaped elements.</summary>
 		Pentagon,
 	}
 
+	/// <summary>Enumerates the roles of the label of a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLabelRole : long {
+		/// <summary>The label is for a button.</summary>
 		Button,
+		/// <summary>The label is for a directional pad.</summary>
 		DirectionPad,
 	}
 
+	/// <summary>Enumerates the anchor points used to lay out a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLayoutAnchor : long {
+		/// <summary>The top left corner.</summary>
 		TopLeft,
+		/// <summary>The center of the top edge.</summary>
 		TopCenter,
+		/// <summary>The top right corner.</summary>
 		TopRight,
+		/// <summary>The center of the left edge.</summary>
 		CenterLeft,
+		/// <summary>The center.</summary>
 		Center,
+		/// <summary>The center of the right edge.</summary>
 		CenterRight,
+		/// <summary>The bottom left corner.</summary>
 		BottomLeft,
+		/// <summary>The center of the bottom edge.</summary>
 		BottomCenter,
+		/// <summary>The bottom right corner.</summary>
 		BottomRight,
 	}
 
+	/// <summary>Enumerates the coordinate systems of the anchor of a control.</summary>
 	[NoMacCatalyst, iOS (26, 0)]
 	[Native]
 	public enum TCControlLayoutAnchorCoordinateSystem : long {
+		/// <summary>The anchor is positioned relative to the size of the device's screen. On larger devices this coordinate system is reduced, so controls are easier to reach.</summary>
 		Relative,
+		/// <summary>The anchor is positioned using the edges of the screen.</summary>
 		Absolute,
 	}
 

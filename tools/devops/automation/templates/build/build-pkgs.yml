@@ -38,6 +38,10 @@ parameters:
   - name: use1ES
     type: boolean
 
+  - name: useACES
+    type: boolean
+    default: false
+
   - name: XcodeChannel
     type: string
 
@@ -52,6 +56,7 @@ steps:
       gitHubToken: ${{ parameters.gitHubToken }}
       xqaCertPass: ${{ parameters.xqaCertPass }}
       use1ES: ${{ parameters.use1ES }}
+      useACES: ${{ parameters.useACES }}
       xcodeChannel: ${{ parameters.xcodeChannel }}
       buildSteps:
         # build nugets

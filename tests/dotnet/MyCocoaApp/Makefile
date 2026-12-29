@@ -3,7 +3,7 @@ TOP=../../..
 include $(TOP)/Make.config
 
 build:
-	$(DOTNET) build /bl *.csproj $(MSBUILD_VERBOSITY)
+	$(Q_BUILD) $(DOTNET) build /bl:$@.binlog *.csproj $(DOTNET_BUILD_VERBOSITY)
 
 run:
-	$(DOTNET) build /bl *.csproj $(MSBUILD_VERBOSITY) -t:Run
+	$(Q_BUILD) $(DOTNET) build /bl:$@.binlog *.csproj $(MSBUILD_VERBOSITY) -t:Run

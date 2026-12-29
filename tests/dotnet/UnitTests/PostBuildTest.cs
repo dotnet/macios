@@ -1295,9 +1295,13 @@ namespace Xamarin.Tests {
 
 			if (useRidSpecificXCFrameworks) {
 				properties ["TestRidSpecificXCFrameworkRoot"] = fixtureDir;
+				var universalFramework = Path.Combine (libraries, "macos", "XTest.framework");
 				foreach (var rid in runtimeIdentifiers.Split (';')) {
 					var sliceDir = Directory.CreateDirectory (Path.Combine (fixtureDir, rid)).FullName;
-					var framework = Path.Combine (libraries, rid, "XTest.framework");
+					var framework = Path.Combine (sliceDir, "XTest.framework");
+					AssertExecute ("ditto", universalFramework, framework);
+					var architecture = rid == "osx-x64" ? "x86_64" : "arm64";
+					AssertExecute ("xcrun", "lipo", Path.Combine (universalFramework, "XTest"), "-thin", architecture, "-output", Path.Combine (framework, "Versions", "A", "XTest"));
 					var dsym = Path.Combine (sliceDir, "XTest.framework.dSYM");
 					AssertExecute ("xcrun", "dsymutil", Path.Combine (framework, "XTest"), "-o", dsym);
 					var xcframework = Path.Combine (sliceDir, "XTest.xcframework");
@@ -1327,8 +1331,11 @@ namespace Xamarin.Tests {
 				.Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
 			var frameworkUuids = GetUuids (Path.Combine (appPath, GetFrameworksRelativePath (platform), "XTest.framework", "XTest"));
 			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
-			Assert.That (GetUuids (Path.Combine (xcframeworkDSym, "Contents", "Resources", "DWARF", "XTest")),
-				Is.EquivalentTo (frameworkUuids), "Archived dSYM UUIDs");
+			var archivedUuids = GetUuids (Path.Combine (xcframeworkDSym, "Contents", "Resources", "DWARF", "XTest"));
+			if (useRidSpecificXCFrameworks)
+				Assert.That (archivedUuids, Is.EquivalentTo (frameworkUuids), "Generated dSYM UUIDs");
+			else
+				Assert.That (archivedUuids, Is.SupersetOf (frameworkUuids), "Shipped dSYM UUIDs");
 		}
 
 		static List<ITaskItem> GetPostProcessingItems (string binLogPath)

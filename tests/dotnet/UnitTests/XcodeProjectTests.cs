@@ -451,7 +451,7 @@ public class Binding
 				if (OperatingSystem.IsWindows ())
 					expectedFxPath = $"{framework}{platform.AsString ()}.xcframework.zip";
 				if (!UsesCompressedXcodeBindingResourcePackage (platform))
-					expectedFxPath = $"lib/{tfm}/{TestName}.resources/{expectedFxPath}";
+					expectedFxPath = Path.Combine ("lib", tfm, $"{TestName}.resources", expectedFxPath);
 				Assert.That (zipContent, Does.Contain (expectedFxPath), $"Expected xcframework output was not found in '{expectedNupkgOutput}'.");
 			}
 		}

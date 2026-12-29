@@ -198,7 +198,7 @@ namespace Xamarin.Bundler {
 
 		public BuildTarget BuildTarget;
 
-		public XamarinRuntime XamarinRuntime;
+		public XamarinRuntime XamarinRuntime = XamarinRuntime.CoreCLR;
 		public string? RuntimeIdentifier; // Only used for build-time --run-registrar support
 
 		public bool SkipMarkingNSObjectsInUserAssemblies { get; set; }

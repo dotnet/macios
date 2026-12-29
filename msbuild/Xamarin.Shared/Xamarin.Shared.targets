@@ -3744,6 +3744,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			ArchiveDir="$(ArchiveDir)"
 			CustomBundleName="$(_CustomBundleName)"
 			DebugSymbols="@(_XCFrameworkDSymToCopy->'$(_OutputDsymLocation)%(DSymName)')"
+			FrameworkDSymsToReplace="@(_MultiRidFrameworkWithDifferentSources->'%(DSymName)'->Distinct())"
 			InsightsApiKey="$(XamarinInsightsApiKey)"
 			ITunesSourceFiles="@(_ITunesSourceFile)"
 			OutputPath="$(DeviceSpecificOutputPath)"

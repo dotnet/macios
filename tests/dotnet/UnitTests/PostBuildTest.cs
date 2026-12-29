@@ -1284,6 +1284,8 @@ namespace Xamarin.Tests {
 			const string marker = "vendor-symbols.txt";
 			var libraries = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs");
 			var fixtureDir = Cache.CreateTemporaryDirectory ();
+			var xcframeworkDSym = Path.Combine (archiveDir, "dSYMs", "XTest.framework.dSYM");
+			var archivedMarker = Path.Combine (xcframeworkDSym, marker);
 
 			static void MarkVendorSymbols (string xcframework)
 			{
@@ -1308,6 +1310,8 @@ namespace Xamarin.Tests {
 					AssertExecute ("xcrun", "xcodebuild", "-create-xcframework", "-framework", framework, "-debug-symbols", dsym, "-output", xcframework);
 					MarkVendorSymbols (xcframework);
 				}
+				Directory.CreateDirectory (xcframeworkDSym);
+				File.WriteAllText (archivedMarker, "stale vendor symbols");
 			} else {
 				var xcframework = Path.Combine (fixtureDir, "XTest.xcframework");
 				AssertExecute ("ditto", Path.Combine (libraries, "XTest.xcframework"), xcframework);
@@ -1321,10 +1325,8 @@ namespace Xamarin.Tests {
 
 			DotNet.AssertBuild (project_path, properties);
 
-			var xcframeworkDSym = Path.Combine (archiveDir, "dSYMs", "XTest.framework.dSYM");
-			var archivedMarker = Path.Combine (xcframeworkDSym, marker);
 			if (useRidSpecificXCFrameworks) {
-				Assert.That (archivedMarker, Does.Not.Exist, "A single slice's dSYM should not be copied");
+				Assert.That (archivedMarker, Does.Not.Exist, "A single slice's dSYM should not be copied or kept");
 			} else {
 				Assert.That (archivedMarker, Does.Exist, "The archive should contain the shipped dSYM");
 				Assert.That (File.ReadAllText (archivedMarker), Is.EqualTo ("vendor symbols"), "Shipped dSYM marker");

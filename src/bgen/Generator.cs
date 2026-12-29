@@ -3732,7 +3732,8 @@ public partial class Generator : IMemberGatherer {
 		// However we want them even if ImplementsAppearance is true (i.e. the original type needs them)
 		if (!is_appearance) {
 			postget = AttributeManager.GetCustomAttributes<PostGetAttribute> (mi);
-			if (postget.Length == 0 && propInfo is not null)
+			// Reading a property must not keep any values alive, so only apply [PostGet] on the property to the setter.
+			if (postget.Length == 0 && propInfo is not null && IsSetter (mi))
 				postget = AttributeManager.GetCustomAttributes<PostGetAttribute> (propInfo);
 
 			if (postget is not null && postget.Length == 0)
@@ -3839,8 +3840,8 @@ public partial class Generator : IMemberGatherer {
 			print (sw, disposes.ToString ());
 		if ((postget is not null) && (postget.Length > 0)) {
 			for (int i = 0; i < postget.Length; i++) {
-				var field = GetPostGetField (postget [i], type);
-				if (field is null)
+				var storeMethod = GetPostGetStoreMethod (postget [i], type);
+				if (storeMethod is null)
 					continue;
 
 				bool version_check = false;
@@ -3853,8 +3854,8 @@ public partial class Generator : IMemberGatherer {
 						var caller_avail = GetIntroduced (mi, propInfo!) ?? iOSIntroducedDefault;
 						if (caller_avail.Version < postget_avail.Version) {
 							version_check = true;
-							print ("{0} = {4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null;",
-								field,
+							print ("{0} ({4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null);",
+								storeMethod,
 								postget_avail.Version!.Major,
 								postget_avail.Version.Minor,
 								postget [i].MethodName,
@@ -3863,8 +3864,7 @@ public partial class Generator : IMemberGatherer {
 					}
 				}
 				if (!version_check)
-					print ("{0} = {1};", field, postget [i].MethodName);
-				print ("MarkDirty ();");
+					print ("{0} ({1});", storeMethod, postget [i].MethodName);
 			}
 		}
 
@@ -3933,22 +3933,19 @@ public partial class Generator : IMemberGatherer {
 		return GetProperty (@this, ReflectionExtensions.GetBaseType (type, this));
 	}
 
-	// Fields for [PostGet] properties declared in a base class, whose own backing fields are private.
-	readonly SortedSet<string> inherited_postget_fields = new (StringComparer.Ordinal);
+	static string GetStoreInBackingFieldMethod (PropertyInfo pi)
+	{
+		return $"Store{pi.Name}InBackingField";
+	}
 
-	// Returns the field that keeps the property's value alive, or null if the value doesn't need to be kept alive.
-	string? GetPostGetField (PostGetAttribute @this, Type type)
+	// Returns the method that keeps the property's value alive, or null if the value doesn't need to be kept alive.
+	string? GetPostGetStoreMethod (PostGetAttribute @this, Type type)
 	{
 		var p = GetProperty (@this, type) ?? throw new InvalidOperationException ($"Could not find the property '{@this.MethodName}' specified by [PostGet] in '{type.FullName}'.");
 		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p) [0];
 		if (!DoesPropertyNeedBackingField (p) || DoesPropertyNeedDirtyCheck (p, ea) || AttributeManager.HasAttribute<StaticAttribute> (p))
 			return null;
-		if (p.DeclaringType == type)
-			return $"__mt_{p.Name}_var";
-
-		var field = $"__mt_{p.Name}_postget_var";
-		inherited_postget_fields.Add (field);
-		return field;
+		return GetStoreInBackingFieldMethod (p);
 	}
 
 	public IEnumerable<MethodInfo> GetTypeContractMethods (Type source)
@@ -4280,6 +4277,16 @@ public partial class Generator : IMemberGatherer {
 			if (!minfo.is_static && !is_interface_impl) {
 				instance_fields_to_clear_on_dispose?.Add (var_name);
 			}
+
+			// This is internal so that [PostGet] in subclasses can call it. A subclass may redeclare the property, and thus hide this method.
+			print ("#pragma warning disable 108");
+			print_generated_code ();
+			print ("internal void {0} (object? value)", GetStoreInBackingFieldMethod (pi));
+			print ("{");
+			print ("\tMarkDirty ();");
+			print ("\t{0} = value;", var_name);
+			print ("}");
+			print ("#pragma warning restore 108");
 		}
 
 		if (!WriteDocumentation (pi) && is_appearance)
@@ -4439,8 +4446,7 @@ public partial class Generator : IMemberGatherer {
 					if (!minfo.is_static && !is_interface_impl && !minfo.is_protocol_member && DoesPropertyNeedBackingField (pi)) {
 						if (!DoesPropertyNeedDirtyCheck (pi, export)) {
 							// Keep the assigned value alive. The getter must not do this, because that can create a reference cycle.
-							print ("\tMarkDirty ();");
-							print ("\t{0} = value;", var_name);
+							print ("\t{0} (value);", GetStoreInBackingFieldMethod (pi));
 						}
 					}
 				}
@@ -6177,7 +6183,6 @@ public partial class Generator : IMemberGatherer {
 
 		string TypeName = Nomenclator.GetGeneratedTypeName (type);
 		indent = 0;
-		inherited_postget_fields.Clear ();
 		var instance_fields_to_clear_on_dispose = new List<string> ();
 		var gtype = GeneratedTypes.Lookup (type);
 		var appearance_selectors = gtype.ImplementsAppearance ? gtype.AppearanceSelectors : null;
@@ -7515,12 +7520,6 @@ public partial class Generator : IMemberGatherer {
 						}
 					}
 				}
-			}
-
-			foreach (var field in inherited_postget_fields) {
-				print_generated_code ();
-				print ("object? {0};", field);
-				instance_fields_to_clear_on_dispose.Add (field);
 			}
 
 			//

@@ -3,6 +3,8 @@
 #if !MONOMAC
 
 using System.Drawing;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using CoreGraphics;
 using UIKit;
 
@@ -19,6 +21,58 @@ namespace MonoTouchFixtures.UIKit {
 			using (UITableView tv = new UITableView (frame)) {
 				Assert.That (tv.Frame, Is.EqualTo (frame), "Frame");
 			}
+		}
+
+		// https://github.com/dotnet/macios/issues/28005
+		[Test]
+		public void WeakDataSourceRetention ()
+		{
+			const int count = 10;
+			var tableViews = new List<UITableView> ();
+			var nativelyAssigned = new List<WeakReference> ();
+			var managedAssigned = new List<WeakReference> ();
+
+			// Use a pool to make sure no source is kept alive by being autoreleased.
+			using (var pool = new NSAutoreleasePool ()) {
+				for (var i = 0; i < count; i++) {
+					nativelyAssigned.Add (AssignDataSource (tableViews, true));
+					managedAssigned.Add (AssignDataSource (tableViews, false));
+				}
+			}
+
+			for (var i = 0; i < 5; i++) {
+				GC.Collect ();
+				GC.WaitForPendingFinalizers ();
+				NSRunLoop.Main.RunUntil (NSDate.FromTimeIntervalSinceNow (0.05));
+			}
+
+			// Something on the stack might keep an object alive, so don't require every object to be collected.
+			Assert.That (nativelyAssigned.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must not keep the value alive");
+			Assert.That (managedAssigned.Count (v => v.IsAlive), Is.EqualTo (count), "Setting the property must keep the value alive");
+
+			foreach (var tableView in tableViews)
+				tableView.Dispose ();
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static WeakReference AssignDataSource (List<UITableView> tableViews, bool natively)
+		{
+			var tableView = new UITableView ();
+			var source = new DataSource ();
+			if (natively) {
+				using var key = new NSString ("dataSource");
+				tableView.SetValueForKey (source, key);
+			} else {
+				tableView.WeakDataSource = source;
+			}
+			Assert.That (tableView.WeakDataSource, Is.SameAs (source), "WeakDataSource");
+			tableViews.Add (tableView);
+			return new WeakReference (source);
+		}
+
+		class DataSource : UITableViewDataSource {
+			public override nint RowsInSection (UITableView tableView, nint section) => 0;
+			public override UITableViewCell GetCell (UITableView tableView, NSIndexPath indexPath) => new UITableViewCell ();
 		}
 	}
 }

@@ -44,7 +44,7 @@ namespace AssetsLibrary {
 		WriteIncompatibleDataError = -3303,
 		/// <summary>The write operation failed because the data has an invalid encoding.</summary>
 		WriteDataEncodingError = -3304,
-		/// <summary>The write operation failed because the device is out of disk space.</summary>
+		/// <summary>The write operation failed because there is not enough disk space to write the data.</summary>
 		WriteDiskSpaceError = -3305,
 		/// <summary>The data is currently unavailable.</summary>
 		DataUnavailableError = -3310,

@@ -105,8 +105,6 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 		}
 	}
 
-	MonoDomain *domain = mono_domain_get ();
-
 	// pre-prolog
 	SList *dispose_list = NULL;
 	SList *free_list = NULL;

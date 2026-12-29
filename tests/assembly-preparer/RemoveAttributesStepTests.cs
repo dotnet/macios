@@ -49,7 +49,7 @@ public class RemoveAttributesStepTests : BaseClass {
 	[TestCase (RegistrarMode.TrimmableStatic, "link", false, false, "+trim-register-attributes", XamarinRuntime.CoreCLR, false)]
 	[TestCase (RegistrarMode.TrimmableStatic, "link", false, true, "-trim-register-attributes", XamarinRuntime.CoreCLR, true)]
 	[TestCase (RegistrarMode.TrimmableStatic, "link", true, false, null, XamarinRuntime.CoreCLR, true)]
-	public void Preparation (RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.MonoVM, bool? trimRegisterAttributes = null)
+	public void Preparation (RegistrarMode registrar, string trimMode, bool dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, XamarinRuntime runtime = XamarinRuntime.CoreCLR, bool? trimRegisterAttributes = null)
 	{
 		var directory = Xamarin.Cache.CreateTemporaryDirectory ();
 		var config = $"""

@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.IO;
+using System.Linq;
 using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
@@ -64,6 +65,24 @@ namespace Xamarin.MacDev.Tasks {
 
 			var attributes = task.LinkWithAttributes ?? throw new AssertionException ("No generated attributes");
 			Assert.That (File.ReadAllText (attributes.ItemSpec), Does.Contain ($"LinkerFlags = \"-ObjC{escapedNewline}-lz\""), "Escaped linker flags");
+		}
+
+		[Test]
+		public void InvalidLinkTarget ()
+		{
+			var framework = new TaskItem ("/System/Library/Frameworks/ScriptingBridge.framework");
+			framework.SetMetadata ("Kind", "Framework");
+			framework.SetMetadata ("LinkTarget", "Invalid");
+			var task = CreateTask<PrepareSystemFrameworkReferences> ();
+			task.IntermediateOutputPath = Cache.CreateTemporaryDirectory ();
+			task.NativeReferences = [framework];
+
+			ExecuteTask (task, expectedErrorCount: 1);
+
+			var error = Engine.Logger.ErrorEvents.Single ();
+			Assert.That (error.Code, Is.EqualTo ("MT7101"), "Diagnostic code");
+			Assert.That (error.File, Is.EqualTo (framework.ItemSpec), "Diagnostic file");
+			Assert.That (error.Message, Is.EqualTo ("Unknown property 'LinkTarget' with value 'Invalid'."), "Diagnostic message");
 		}
 
 		[TestCase ("Custom.framework", "Framework")]

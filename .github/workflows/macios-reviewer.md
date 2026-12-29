@@ -92,7 +92,7 @@ A maintainer commented `/review` on this pull request. Perform a thorough code r
 
 ## Constraints
 
-- Only comment on added/modified lines visible in the diff.
+- Inline comments can go on any line of a changed file. Mention problems in unchanged files in the review summary.
 - One issue per inline comment.
 - If the same issue appears many times, flag it once listing all affected files.
 - Don't flag what CI catches (compiler errors, linter issues).

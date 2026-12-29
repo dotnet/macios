@@ -331,15 +331,37 @@ namespace Xamarin.MacDev.Tasks {
 		// out, reidentified or published (and could otherwise redirect output outside the intended output
 		// directory). Everything else - including binding-defined metadata such as 'NoDSymUtil' or
 		// 'NoSymbolStrip' - is legitimate native-reference content and is copied as-is.
-		static readonly HashSet<string> blockedManifestMetadata = new HashSet<string> (StringComparer.OrdinalIgnoreCase) {
-			"RelativePath",
-			"ReidentifiedPath",
-			"ComputedRelativePath",
-			"DynamicLibraryId",
-			"PublishFolderType",
-			"TargetDirectory",
-			"SourceDirectory",
-		};
+		internal static void ApplyManifestMetadata (TaskLoggingHelper log, ITaskItem item, XmlNode referenceNode, string manifest)
+		{
+			var blockedManifestMetadata = new HashSet<string> (StringComparer.OrdinalIgnoreCase) {
+				"RelativePath",
+				"ReidentifiedPath",
+				"ComputedRelativePath",
+				"DynamicLibraryId",
+				"PublishFolderType",
+				"TargetDirectory",
+				"SourceDirectory",
+				"StampFile",
+				"TargetPath",
+				"Link",
+				"DestinationSubDirectory",
+			};
+
+			foreach (XmlNode attribute in referenceNode.ChildNodes) {
+				if (attribute.NodeType != XmlNodeType.Element)
+					continue;
+				if (!blockedManifestMetadata.Contains (attribute.Name)) {
+					try {
+						item.SetMetadata (attribute.Name, attribute.InnerText);
+						continue;
+					} catch (ArgumentException) {
+						// Reserved MSBuild metadata names (e.g. 'FullPath') can't be set and shouldn't appear
+						// in a manifest; ignore (and warn about) them rather than failing the build.
+					}
+				}
+				log.LogWarning (7179, null, MSBStrings.W7179 /* Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest. */, attribute.Name, referenceNode.Attributes? ["Name"]?.Value, manifest);
+			}
+		}
 
 		// Returns true if 'path' is not a safe relative subpath: i.e. it's rooted/absolute, drive-qualified,
 		// or contains a '..' traversal segment. Used to validate untrusted path-shaped values that come
@@ -437,21 +459,7 @@ namespace Xamarin.MacDev.Tasks {
 				// Values from the manifest, overriding the defaults above if provided. Skip the
 				// build-controlled path/layout/identity metadata: the manifest is passive data and must not
 				// be able to inject metadata that could redirect output outside the intended directory.
-				foreach (XmlNode attribute in referenceNode.ChildNodes) {
-					if (attribute.NodeType != XmlNodeType.Element)
-						continue;
-					if (blockedManifestMetadata.Contains (attribute.Name)) {
-						Log.LogWarning (7179, null, MSBStrings.W7179 /* Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest. */, attribute.Name, name, r.ItemSpec);
-						continue;
-					}
-					try {
-						t.SetMetadata (attribute.Name, attribute.InnerText);
-					} catch (ArgumentException) {
-						// Reserved MSBuild metadata names (e.g. 'FullPath') can't be set and shouldn't appear
-						// in a manifest; ignore (and warn about) them rather than failing the build.
-						Log.LogWarning (7179, null, MSBStrings.W7179 /* Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest. */, attribute.Name, name, r.ItemSpec);
-					}
-				}
+				ApplyManifestMetadata (Log, t, referenceNode, r.ItemSpec);
 
 				native_frameworks.Add (t);
 			}
@@ -612,7 +620,8 @@ namespace Xamarin.MacDev.Tasks {
 							break;
 					}
 					if (!found) {
-						log.LogError (175, null, MSBStrings.E0175 /* No matching framework found inside '{0}'. SupportedPlatform: '{1}', SupportedPlatformVariant: '{2}', SupportedArchitectures: '{3}'. */, xcframeworkPath, platformName, variant, architectures);
+						var supportedArchitectures = string.Join (", ", supported_architectures.Cast<PString> ().Select (v => v.Value));
+						log.LogError (175, null, MSBStrings.E0175a /* The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures. */, xcframeworkPath, architectures, platformName, variant, supportedArchitectures);
 						return false;
 					}
 				}

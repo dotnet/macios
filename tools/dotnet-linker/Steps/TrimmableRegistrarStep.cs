@@ -25,7 +25,7 @@ namespace Xamarin.Linker {
 		List<(string Path, AssemblyDefinition Assembly, string? OriginatingAssembly)> addedAssemblies = new ();
 		List<Exception> exceptions = new List<Exception> ();
 
-		internal static List<AssemblyDefinition> GetAssembliesWithTypeMaps (IEnumerable<AssemblyDefinition> registeredAssemblies, IEnumerable<AssemblyDefinition> assemblies)
+		public static List<AssemblyDefinition> GetAssembliesWithTypeMaps (IEnumerable<AssemblyDefinition> registeredAssemblies, IEnumerable<AssemblyDefinition> assemblies)
 		{
 			var assembliesWithNativeObjects = assemblies.Where (assembly => StaticRegistrar.GetAllTypes (assembly)
 				.Any (type => !type.IsInterface && !type.IsAbstract && type.IsNativeObject ()

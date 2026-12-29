@@ -15,7 +15,7 @@ namespace Xamarin.Linker {
 	// Holds the state for a per-assembly companion TypeMap assembly (_<Asm>.TypeMap.dll)
 	// that's shared between ManagedRegistrarStep and TrimmableRegistrarStep when
 	// HotReloadCompatibleBuild is enabled.
-	internal sealed class RegistrarCompanionAssembly {
+	public sealed class RegistrarCompanionAssembly {
 		public static string GetName (AssemblyDefinition userAssembly)
 		{
 			var name = userAssembly.Name.Name;
@@ -49,7 +49,7 @@ namespace Xamarin.Linker {
 			IgnoresAccessChecksToCtor = ignoresAccessChecksToCtor;
 		}
 
-		internal void AddAccessCheckAttributes (AppBundleRewriter abr)
+		public void AddAccessCheckAttributes (AppBundleRewriter abr)
 		{
 			/*
 			 * [assembly: IgnoresAccessChecksTo ("...")] (the attribute type is created by RegistrarCompanionAssembly.GetOrCreate)

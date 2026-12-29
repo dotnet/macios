@@ -22,7 +22,7 @@ namespace Xamarin.Linker {
 	// It knows how to find types and methods in other assemblies, and will create a 
 	// (type/method) reference to them in the assembly currently being processed when
 	// these types/methods are fetched.
-	class AppBundleRewriter {
+	public class AppBundleRewriter {
 		LinkerConfiguration configuration;
 
 		AssemblyDefinition? current_assembly;
@@ -2133,7 +2133,7 @@ namespace Xamarin.Linker {
 			return rv;
 		}
 
-		internal static MethodDefinition? FindNSObjectConstructor (TypeDefinition type)
+		public static MethodDefinition? FindNSObjectConstructor (TypeDefinition type)
 		{
 			return FindConstructorWithOneParameter ("ObjCRuntime", "NativeHandle")
 				?? FindConstructorWithOneParameter ("System", "IntPtr");
@@ -2147,7 +2147,7 @@ namespace Xamarin.Linker {
 						&& method.Parameters [0].ParameterType.Is (ns, cls));
 		}
 
-		internal static MethodDefinition? FindINativeObjectConstructor (TypeDefinition type)
+		public static MethodDefinition? FindINativeObjectConstructor (TypeDefinition type)
 		{
 			return FindConstructorWithTwoParameters ("ObjCRuntime", "NativeHandle", "System", "Boolean")
 				?? FindConstructorWithTwoParameters ("System", "IntPtr", "System", "Boolean");
@@ -2162,7 +2162,7 @@ namespace Xamarin.Linker {
 						&& method.Parameters [1].ParameterType.Is (ns2, cls2));
 		}
 
-		internal static MethodDefinition? FindINativeObjectFactory (TypeReference type)
+		public static MethodDefinition? FindINativeObjectFactory (TypeReference type)
 		{
 			var requestedDefinition = type.Resolve ();
 			if (requestedDefinition.IsValueType)
@@ -2281,7 +2281,7 @@ namespace Xamarin.Linker {
 			il.Emit (OpCodes.Call, CurrentAssembly.MainModule.ImportReference (create));
 		}
 
-		internal void EmitINativeObjectProxyConstruction (ILProcessor il, TypeDefinition type)
+		public void EmitINativeObjectProxyConstruction (ILProcessor il, TypeDefinition type)
 		{
 			var sourceFactory = FindINativeObjectFactory (type);
 			var target = sourceFactory ?? FindINativeObjectConstructor (type);
@@ -2342,7 +2342,7 @@ namespace Xamarin.Linker {
 			return true;
 		}
 
-		internal bool ImplementConstructINativeObjectFactoryMethod (Tuner.DerivedLinkContext context, TypeDefinition type, MethodReference? ctor)
+		public bool ImplementConstructINativeObjectFactoryMethod (Tuner.DerivedLinkContext context, TypeDefinition type, MethodReference? ctor)
 		{
 			var abr = this;
 

@@ -3088,7 +3088,7 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierRunningStrideLength")]
 		RunningStrideLength,
 
-		/// <summary>Vertical movement of the torso during running, measured in centimeters.</summary>
+		/// <summary>How far the pelvis moves vertically during a single running stride, measured in centimeters.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningVerticalOscillation")]
 		RunningVerticalOscillation,

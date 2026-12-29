@@ -3,6 +3,9 @@
 using System.IO;
 using System.Linq;
 using System.Text;
+#if !MSBUILD_TASKS
+using System.Text.Json;
+#endif
 using System.Xml;
 
 using Xamarin.Utils;
@@ -477,6 +480,22 @@ namespace Xamarin.Tests {
 			ExecuteCommand (Executable, environment, args.ToArray ());
 			return File.ReadAllText (outputFile);
 		}
+
+#if !MSBUILD_TASKS
+		public static Dictionary<string, string> GetProperties (string projectPath, string [] names, Dictionary<string, string>? properties = null)
+		{
+			if (names.Length == 0)
+				throw new ArgumentException ("Specify at least one property name.", nameof (names));
+			// MSBuild returns plain text when querying one property.
+			if (names.Length == 1)
+				return new () { [names [0]] = GetProperty (projectPath, names [0], properties) };
+
+			using var result = JsonDocument.Parse (Get (projectPath, string.Join (',', names), "Property", properties: properties));
+			return result.RootElement.GetProperty ("Properties").EnumerateObject ().ToDictionary (
+				property => property.Name,
+				property => property.Value.GetString ()?.Trim () ?? throw new InvalidDataException ($"MSBuild returned null for property '{property.Name}' in '{projectPath}'."));
+		}
+#endif
 
 		public static void CompareApps (string old_app, string new_app)
 		{

@@ -19420,7 +19420,7 @@ namespace AVFoundation {
 		[Field ("AVCaptureSystemPressureLevelCritical")]
 		Critical,
 
-		/// <summary>System pressure is beyond critical, and capture must stop immediately.</summary>
+		/// <summary>System pressure is beyond critical. The system has already stopped capture and interrupted the capture session.</summary>
 		[Field ("AVCaptureSystemPressureLevelShutdown")]
 		Shutdown,
 	}

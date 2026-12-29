@@ -17,13 +17,13 @@ using UIKit;
 
 namespace IntentsUI {
 
-	/// <summary>Identifies where the system displays an intent extension's hosted view.</summary>
+	/// <summary>Identifies the context for an intent extension's hosted view.</summary>
 	[NoMac]
 	[Native]
 	public enum INUIHostedViewContext : ulong {
-		/// <summary>The system displays the view in Siri's result snippet.</summary>
+		/// <summary>A Siri result snippet.</summary>
 		SiriSnippet,
-		/// <summary>The system displays the view in a place card in Maps.</summary>
+		/// <summary>A place card in Maps.</summary>
 		MapsCard,
 	}
 

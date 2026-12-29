@@ -151,6 +151,46 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 	}
 
 	[Test]
+	public void HelperNamesDoNotCollide ()
+	{
+		// The value getter for 'Foo' and the address getter for 'Foo_IntPtr' must be different methods.
+		var code = @"
+		using System;
+		using Foundation;
+		using ObjCRuntime;
+
+		class MyClass : NSObject {
+			IntPtr GetValue () => Dlfcn.GetIntPtr (IntPtr.Zero, ""Foo"");
+			IntPtr GetAddress () => Dlfcn.dlsym (IntPtr.Zero, ""Foo_IntPtr"");
+		}";
+
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, code, out var assemblyDefinition, inlineDlfcnMethods: "strict");
+
+		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
+
+		static MethodDefinition GetCalledDlfcnMethod (MethodDefinition method)
+		{
+			var call = method.Body.Instructions.Single (v => v.OpCode == OpCodes.Call && v.Operand is MethodReference mr && mr.DeclaringType.Name == "Dlfcn");
+			return ((MethodReference) call.Operand).Resolve ();
+		}
+
+		static string GetPInvokeName (MethodDefinition method)
+		{
+			var pinvoke = GetCalledDlfcnMethod (method);
+			Assert.That (pinvoke.IsPInvokeImpl, Is.True, $"Expected {method} to call a P/Invoke, but it calls {pinvoke}");
+			return pinvoke.Name;
+		}
+
+		var valueHelper = GetCalledDlfcnMethod (type.Methods.Single (v => v.Name == "GetValue"));
+		var addressHelper = GetCalledDlfcnMethod (type.Methods.Single (v => v.Name == "GetAddress"));
+
+		Assert.Multiple (() => {
+			Assert.That (GetPInvokeName (GetCalledDlfcnMethod (valueHelper)), Is.EqualTo ("xamarin_Dlfcn_Foo_Native"), "Value helper");
+			Assert.That (GetPInvokeName (addressHelper), Is.EqualTo ("xamarin_Dlfcn_Foo_IntPtr_Native"), "Address helper");
+		});
+	}
+
+	[Test]
 	[TestCase (ApplePlatform.MacCatalyst)]
 	[TestCase (ApplePlatform.iOS)]
 	[TestCase (ApplePlatform.TVOS)]

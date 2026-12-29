@@ -273,12 +273,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateGetNativeFieldMethod (MethodDefinition callingMethod, TypeReference fieldType, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Get__{symbolName}_{fieldType.Name}";
+		var methodName = $"Get__{symbolName}<{fieldType.Name}>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static FieldType Get__{symbolName}_{fieldType} ()
+		// static FieldType Get__{symbolName}<{fieldType}> ()
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)
@@ -423,12 +423,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateSetNativeFieldMethod (MethodDefinition callingMethod, TypeReference fieldType, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Set__{symbolName}_{fieldType.Name}";
+		var methodName = $"Set__{symbolName}<{fieldType.Name}>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static void Set__{symbolName}_{fieldType} ({FieldType} value)
+		// static void Set__{symbolName}<{fieldType}> ({FieldType} value)
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)
@@ -527,12 +527,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateSetNativeStringMethod (MethodDefinition callingMethod, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Set__{symbolName}_String";
+		var methodName = $"Set__{symbolName}<String>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static FieldType Set__{symbolName}_String (string? value)
+		// static FieldType Set__{symbolName}<String> (string? value)
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)

@@ -162,6 +162,11 @@ namespace Xamarin.Tests {
 			ArgumentNullException.ThrowIfNull (appPath);
 			var appDirectory = Path.GetDirectoryName (appPath);
 			ArgumentNullException.ThrowIfNull (appDirectory);
+			if (customPackagePath) {
+				File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", "<ItemGroup><BundleResource Include=\"Package$(Configuration).txt\" LogicalName=\"BuildConfiguration.txt\" /></ItemGroup></Project>"));
+				File.WriteAllText (Path.Combine (projectDirectory, "PackageDebug.txt"), "Debug");
+				File.WriteAllText (Path.Combine (projectDirectory, "PackageRelease.txt"), "Release");
+			}
 			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["CreatePackage"] = "true";
@@ -175,6 +180,16 @@ namespace Xamarin.Tests {
 			if (customPackagePath)
 				properties ["PkgPackagePath"] = packagePath;
 			var packageOnly = false;
+
+			void AssertPackageFile (string name, string contents)
+			{
+				var expandedPackage = Path.Combine (Cache.CreateTemporaryDirectory (), "ExpandedPackage");
+				var exitCode = ExecutionHelper.Execute ("pkgutil", new [] { "--expand-full", packagePath, expandedPackage }, out var output, TimeSpan.FromMinutes (1));
+				Assert.That (exitCode, Is.EqualTo (0), output);
+				var files = Directory.GetFiles (expandedPackage, name, SearchOption.AllDirectories);
+				Assert.That (files, Has.Length.EqualTo (1), name);
+				Assert.That (File.ReadAllText (files [0]), Is.EqualTo (contents), name);
+			}
 
 			void BuildAndAssertPackage (bool expectedExecution, string message)
 			{
@@ -194,9 +209,22 @@ namespace Xamarin.Tests {
 			BuildAndAssertPackage (false, "Unchanged build");
 			Assert.That (File.GetLastWriteTimeUtc (packagePath), Is.EqualTo (packageTimestamp), "Unchanged package");
 
+			if (customPackagePath) {
+				AssertPackageFile ("BuildConfiguration.txt", "Debug");
+				properties ["Configuration"] = "Release";
+				BuildAndAssertPackage (true, "Release overwrites shared package");
+				AssertPackageFile ("BuildConfiguration.txt", "Release");
+				properties ["Configuration"] = "Debug";
+				BuildAndAssertPackage (true, "Debug replaces Release package");
+				AssertPackageFile ("BuildConfiguration.txt", "Debug");
+				BuildAndAssertPackage (false, "Unchanged Debug package");
+			}
+
 			properties ["PackagingExtraArgs"] = "--quiet";
 			BuildAndAssertPackage (true, "Changed packaging arguments");
-			BuildAndAssertPackage (false, "Unchanged packaging arguments");
+			BuildAndAssertPackage (true, "Untracked packaging arguments");
+			properties.Remove ("PackagingExtraArgs");
+			BuildAndAssertPackage (true, "Removed packaging arguments");
 
 			var product = new PDictionary {
 				{ "os", new PArray { new PString ("15.0") } },
@@ -297,6 +325,32 @@ namespace Xamarin.Tests {
 				BuildAndAssertPackage (true, "Directory symlink to external directory");
 				File.WriteAllText (externalResource, "Updated");
 				BuildAndAssertPackage (false, "Changed external symlink target contents");
+			}
+
+			var externalComponent = Path.Combine (projectDirectory, "Extra.app");
+			var copyExitCode = ExecutionHelper.Execute ("ditto", new [] { appPath, externalComponent }, out var copyOutput, TimeSpan.FromMinutes (1));
+			Assert.That (copyExitCode, Is.EqualTo (0), copyOutput);
+			var componentManifestPath = GetInfoPListPath (platform, externalComponent);
+			var componentManifest = PDictionary.FromFile (componentManifestPath);
+			componentManifest ["CFBundleIdentifier"] = new PString ("com.xamarin.extra");
+			componentManifest.Save (componentManifestPath);
+			var componentResource = Path.Combine (GetResourcesDirectory (platform, externalComponent), "ExternalComponent.txt");
+			File.WriteAllText (componentResource, "Initial");
+			properties ["PackagingExtraArgs"] = $"--component \"{externalComponent}\" /Applications";
+			BuildAndAssertPackage (true, "External component");
+			AssertPackageFile ("ExternalComponent.txt", "Initial");
+			File.WriteAllText (componentResource, "Updated");
+			BuildAndAssertPackage (true, "Changed external component");
+			AssertPackageFile ("ExternalComponent.txt", "Updated");
+
+			properties.Remove ("PackagingExtraArgs");
+			BuildAndAssertPackage (true, "Removed external component");
+			properties ["EnablePackageSigning"] = "true";
+			properties ["PackageSigningKey"] = "Unavailable installer identity for incremental packaging test";
+			for (var attempt = 0; attempt < 2; attempt++) {
+				var result = DotNet.AssertBuildFailure (projectPath, properties, target: "_CreateInstaller");
+				var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
+				Assert.That (errors.Select (v => v.Message), Has.Some.Contains (properties ["PackageSigningKey"]), "Missing installer identity");
 			}
 		}
 

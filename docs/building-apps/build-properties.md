@@ -469,7 +469,11 @@ Only applicable to macOS and Mac Catalyst projects.
 
 Package creation is incremental: an existing package is reused when the app
 bundle, product definition, and packaging settings are unchanged. Deleting the
-package causes it to be created again on the next build.
+package causes it to be created again on the next build. An `.inputs` file next
+to the package tracks which inputs produced it, including when several build
+configurations share a package path. Signed packages and packages with
+`PackagingExtraArgs` are always recreated because their dependencies are not
+fully tracked.
 
 See [BuildIpa](#buildipa) for iOS and tvOS projects.
 

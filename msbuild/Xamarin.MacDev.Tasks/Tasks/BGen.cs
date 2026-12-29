@@ -165,6 +165,9 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
+			AttributeAssembly = PathUtils.ConvertToMacPath (AttributeAssembly);
+			BaseLibDll = PathUtils.ConvertToMacPath (BaseLibDll);
+
 			var args = GenerateCommandLineArguments ();
 			if (Log.HasLoggedErrors)
 				return false;

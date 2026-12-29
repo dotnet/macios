@@ -267,6 +267,72 @@ public class NativeObjectFactoryTests : BaseGeneratorTestClass {
 	}
 
 	[Theory]
+	[InlineData (ReferenceKind.Ref, false)]
+	[InlineData (ReferenceKind.Ref, true)]
+	[InlineData (ReferenceKind.Out, false)]
+	[InlineData (ReferenceKind.Out, true)]
+	public void CompilesFactoryRefOutCallbackBridges (ReferenceKind referenceKind, bool nullable)
+	{
+		var (input, _) = base.CreateCompilation (ApplePlatform.MacOSX, sources: $$"""
+			#nullable enable
+			#pragma warning disable APL0003
+			using CoreGraphics;
+			using Foundation;
+			using ObjCBindings;
+			using ObjCRuntime;
+			namespace FactoryCallbacks;
+			public delegate void Callback ({{referenceKind.ToString ().ToLowerInvariant ()}} CGPath{{(nullable ? "?" : "")}} path);
+			[BindingType<Class>]
+			public partial class Consumer : NSObject {
+				[Export<Method> ("invoke:")]
+				public partial void Invoke (Callback callback);
+			}
+			""");
+		var driver = CSharpGeneratorDriver.Create (new BindingSourceGeneratorGenerator ());
+		driver.RunGeneratorsAndUpdateCompilation (input, out var output, out var diagnostics);
+		Assert.Empty (diagnostics);
+		var trampoline = output.SyntaxTrees.Single (v => v.FilePath.EndsWith ("Trampolines.g.cs", StringComparison.Ordinal));
+		var root = trampoline.GetRoot ();
+		// The existing native-bridge Create method returns the low-level delegate instead of the user delegate.
+		// Compile both emitted Invoke directions without that unrelated method.
+		var create = root.DescendantNodes ().OfType<ClassDeclarationSyntax> ()
+			.Single (v => v.Identifier.Text == "NIDCallback").Members.OfType<MethodDeclarationSyntax> ()
+			.Single (v => v.Identifier.Text == "Create");
+		var source = root.RemoveNode (create, SyntaxRemoveOptions.KeepNoTrivia)!.ToFullString ();
+		var generated = input.RemoveAllSyntaxTrees ().AddSyntaxTrees (
+			CSharpSyntaxTree.ParseText ($$"""
+				#nullable enable
+				global using System.Runtime.InteropServices;
+				namespace FactoryCallbacks {
+					public delegate void Callback ({{referenceKind.ToString ().ToLowerInvariant ()}} CoreGraphics.CGPath{{(nullable ? "?" : "")}} path);
+				}
+				namespace ObjCRuntime {
+					static class ErrorHelper {
+						public static System.Exception CreateError (int code, string message, params object[] arguments) => new System.Exception (message);
+					}
+					static class Errors {
+						public const string MX8059 = "Missing callback";
+					}
+					abstract class TrampolineBlockBase {
+						protected unsafe TrampolineBlockBase (BlockLiteral* block) { }
+						protected System.IntPtr BlockLiteral => default;
+					}
+				}
+				"""),
+			CSharpSyntaxTree.ParseText (source));
+		EmitReference (generated);
+		var parameter = new ArgumentInfo {
+			Name = "path",
+			Type = new TypeInfo (input.GetTypeByMetadataName ("CoreGraphics.CGPath")!).WithNullable (nullable),
+			IsByRef = true,
+			ReferenceKind = referenceKind,
+		};
+		Assert.StartsWith ("&", Text (GetNativeInvokeArgument (parameter)));
+		var initialization = Assert.Single (GetPreNativeInvokeArgumentConversions (parameter));
+		Assert.Contains (referenceKind == ReferenceKind.Out ? "default(" : nullable ? ".GetHandle" : ".GetNonNullHandle", Text (initialization));
+	}
+
+	[Theory]
 	[InlineData (false)]
 	[InlineData (true)]
 	public void ConvertsFactoryArraysWithNullAwareConverter (bool nullable)

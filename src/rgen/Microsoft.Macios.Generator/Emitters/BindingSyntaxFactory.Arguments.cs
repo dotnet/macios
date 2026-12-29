@@ -291,6 +291,16 @@ static partial class BindingSyntaxFactory {
 
 			// structs just need the pointer
 			{ IsByRef: true, Type.IsStruct: true} => [],
+
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true, ReferenceKind: ReferenceKind.Out }
+				=> [
+					VariableInitialization (
+						variableName: GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!,
+						value: DefaultExpression (NativeHandle))
+				],
+
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true }
+				=> [GetHandleAuxVariable (argumentInfo)!],
 			
 			{ IsByRef: true, Type.IsArray: false, Type.IsINativeObject: true, Type.IsNSObject: false }
 				=> [
@@ -489,7 +499,8 @@ static partial class BindingSyntaxFactory {
 				=> AsPointer (parameterType, [ArgumentForParameter (argumentInfo.Name, ReferenceKind.Ref)]),
 			
 			// ref parameters that are wrapped types, we need to use the native handle of the wrapped type
-			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsWrapped: true } 
+			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsWrapped: true } or
+			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true }
 				=> PrefixUnaryExpression (
 					SyntaxKind.AddressOfExpression, 
 					IdentifierName (GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!)), 

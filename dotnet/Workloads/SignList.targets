@@ -16,7 +16,11 @@
     </ItemGroup>
 
     <RemoveDir Directories="$(_NestedZipExtractionDir)" />
-    <Unzip SourceFiles="@(_NestedZip)" DestinationFolder="%(_NestedZip.ExtractionDir)" />
+    <Unzip
+        Condition="'@(_NestedZip->Count())' != '0'"
+        DestinationFolder="%(_NestedZip.ExtractionDir)"
+        SourceFiles="@(_NestedZip)"
+    />
     <Delete Files="@(_NestedZip)" />
   </Target>
 
@@ -121,7 +125,11 @@
   <Target Name="_ZipNestedZips"
       DependsOnTargets="_UnzipNestedZips;@(SignFilesAfterTargets);_FindMacBundles;_SignMacBundles"
       AfterTargets="SignFiles" >
-    <ZipDirectory SourceDirectory="%(_NestedZip.ExtractionDir)" DestinationFile="@(_NestedZip)" />
+    <ZipDirectory
+        Condition="'@(_NestedZip->Count())' != '0'"
+        DestinationFile="@(_NestedZip)"
+        SourceDirectory="%(_NestedZip.ExtractionDir)"
+    />
     <RemoveDir Directories="$(_NestedZipExtractionDir)" />
   </Target>
 

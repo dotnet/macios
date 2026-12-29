@@ -178,10 +178,33 @@ namespace Xamarin.Tests {
 			return ExecuteCommand (tool, env, args);
 		}
 
+		// Evaluating a project without running any targets doesn't restore it, and without a restore
+		// any build files from NuGet packages (such as the platform packages in .NET 12+) aren't imported.
+		static void RestoreForEvaluation (string projectPath, Dictionary<string, string>? properties, Dictionary<string, string?>? environment = null)
+		{
+			var args = new List<string> ();
+			args.Add ("restore");
+			args.Add (projectPath);
+			args.Add ("-nologo");
+			args.Add ("-verbosity:quiet");
+			if (properties is not null) {
+				foreach (var prop in properties) {
+					if (prop.Value.IndexOfAny (new char [] { ';' }) >= 0) {
+						args.Add ($"/p:{prop.Key}=\"{prop.Value}\"");
+					} else {
+						args.Add ($"/p:{prop.Key}={prop.Value}");
+					}
+				}
+			}
+			ExecuteCommand (Executable, environment, args.ToArray ());
+		}
+
 		public static string GetProperty (string projectPath, string propertyName, Dictionary<string, string>? properties = null)
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
+
+			RestoreForEvaluation (projectPath, properties);
 
 			var args = new List<string> ();
 			args.Add ("build");
@@ -422,6 +445,9 @@ namespace Xamarin.Tests {
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
+
+			if (string.IsNullOrEmpty (target))
+				RestoreForEvaluation (projectPath, properties, environment);
 
 			var outputFile = Path.Combine (Cache.CreateTemporaryDirectory (), "evaluateOutput.txt");
 

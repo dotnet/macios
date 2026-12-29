@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <UsingApplePackageSdk>true</UsingApplePackageSdk>
+    <AfterTargetFrameworkInferenceTargets>$(MSBuildThisFileDirectory)..\Sdk\Sdk.props;$(AfterTargetFrameworkInferenceTargets)</AfterTargetFrameworkInferenceTargets>
+    <_AppleMlaunchPackageVersion>@MLAUNCH_VERSION@</_AppleMlaunchPackageVersion>
+    <MlaunchPath Condition="'$(MlaunchPath)' == '' and '$(_MlaunchPath)' == '' and $([MSBuild]::IsOSPlatform('osx')) and ('@PLATFORM_LOWER@' == 'ios' or '@PLATFORM_LOWER@' == 'tvos')">$(NuGetPackageRoot)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersion)/mlaunch/bin/mlaunch</MlaunchPath>
+    <!-- Import AutoImport.props after the .NET SDK's default items (like workloads do), so that our default items can exclude them -->
+    <AfterMicrosoftNetSdkProps>$(AfterMicrosoftNetSdkProps);$(MSBuildThisFileDirectory)..\Sdk\AutoImport.props</AfterMicrosoftNetSdkProps>
+  </PropertyGroup>
+</Project>

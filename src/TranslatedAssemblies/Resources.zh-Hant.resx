@@ -513,4 +513,19 @@
   <data name="BI1129" xml:space="preserve">
 		<value>'{1}' 上的選取器 '{0}' 包含無效字元。</value>
 	</data>
+  <data name="BI1130" xml:space="preserve">
+		<value>'{0}' 上的 [NSFastEnumeration] 屬性指定了無效的元素類型 '{1}'。請使用原生物件類型、通訊協定類型或泛型類型參數的名稱。</value>
+	</data>
+  <data name="BI1131" xml:space="preserve">
+		<value>'{0}' 上的 [NSFastEnumeration] 屬性無法用於靜態繫結或類別。</value>
+	</data>
+  <data name="BI1133" xml:space="preserve">
+		<value>成員 '{0}.{1}' 具有 ReadOnlySpan&lt;char&gt; 參數，因此無法匯出至 Objective-C。對於僅受管理的範圍多載，請使用 [Bind]，而非 [Export]。</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>'{0}' 上的可用性屬性互相矛盾: 它在 '{1}' 上同時被引入且不可用。請移除其中一個衝突的屬性。</value>
+	</data>
+  <data name="BI1136" xml:space="preserve">
+		<value>可為 Null 的繫結 '{0}' 使用不可為 Null 的 [BindAs] 類型 '{1}'。請在 [BindAs] 中使用可為 Null 的類型，以保留 Null 值。</value>
+	</data>
 </root>

@@ -1,3 +1,5 @@
+using System.Xml;
+
 using Mono.Cecil;
 
 namespace Xamarin.Tests {
@@ -11,6 +13,93 @@ namespace Xamarin.Tests {
 		static readonly Dictionary<string, string?> EnablePropertyTracking = new Dictionary<string, string?> {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeOnlyConstructor (bool publishAot)
+		{
+			var platform = ApplePlatform.MacCatalyst;
+			var runtimeIdentifier = "maccatalyst-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["MtouchLink"] = "Full";
+			properties ["UseMonoRuntime"] = "false";
+			properties ["AdditionalDefineConstants"] = "NATIVE_ONLY_CONSTRUCTOR";
+			properties ["ExcludeNUnitLiteReference"] = "true";
+			properties ["ExcludeTouchUnitReference"] = "true";
+			properties ["HotReloadCompatibleBuild"] = "false";
+			properties ["AppBundleExtraOptions"] = "--skip-marking-nsobjects-in-user-assemblies";
+			properties ["Registrar"] = "trimmable-static";
+			if (publishAot) {
+				properties ["PublishAot"] = "true";
+				properties ["_IsPublishing"] = "true";
+				properties ["IlcGenerateDgmlFile"] = "true";
+			}
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (Configuration.IsBuildingRemotely)
+				return;
+
+			if (publishAot) {
+				var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifier),
+					"ApiTestApp.codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+				var nativeConstructors = new List<string> ();
+				var unusedDependencies = new List<string> ();
+				using var reader = XmlReader.Create (dependencyGraph);
+				while (reader.ReadToFollowing ("Node", "http://schemas.microsoft.com/vs/2009/dgml")) {
+					var label = reader.GetAttribute ("Label");
+					if (label is null)
+						continue;
+					if (label == "ApiTestApp_MySimpleApp_NativeOnly___ctor")
+						nativeConstructors.Add (label);
+					if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
+						unusedDependencies.Add (label);
+				}
+				Assert.That (nativeConstructors, Is.Not.Empty, "Native constructor in compiler dependency graph");
+				Assert.That (unusedDependencies, Is.Empty, "Unused constructor dependencies in compiler dependency graph");
+			} else {
+				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "ApiTestApp.dll");
+				using var module = ModuleDefinition.ReadModule (assemblyPath);
+				var type = module.GetType ("MySimpleApp.NativeOnly");
+				Assert.That (type.Methods.Where (v => v.IsConstructor && !v.IsStatic).Select (v => v.FullName),
+					Is.EquivalentTo (new [] {
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.Int32)",
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.IntPtr,ObjCRuntime.IManagedRegistrar)",
+					}), "Preserved constructors");
+				Assert.That (module.GetType ("MySimpleApp.UnusedConstructorDependency"), Is.Null, "Unused constructor dependencies");
+			}
+
+			if (CanExecute (platform, runtimeIdentifier))
+				ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+		}
+
+		// https://github.com/dotnet/macios/issues/8782
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void RuntimeErrorMessages (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GetProjectPath ("InvalidRegistrarApp", runtimeIdentifiers, platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (!CanExecute (platform, runtimeIdentifiers))
+				return;
+
+			var appExecutable = GetNativeExecutable (platform, appPath);
+			var result = Execute (appExecutable, out var output, out _);
+			Assert.That (result.TimedOut, Is.False, $"The app timed out:\n{output}");
+			Assert.That (result.ExitCode, Is.Not.EqualTo (0), $"Registration should have failed:\n{output}");
+			Assert.That (output, Does.Contain ("ObjCRuntime.RuntimeException"), "Exception type");
+			Assert.That (output, Does.Contain ("The registrar found an invalid type `System.DateTime` in signature for method `InvalidRegistrarApp.InvalidDateTimeClass.F`. Use `Foundation.NSDate` instead."), "Registrar diagnostic");
+			Assert.That (output, Does.Not.Contain ("MissingManifestResourceException"), "Error resource lookup");
+		}
 
 		[TestCase (ApplePlatform.MacOSX)]
 		[TestCase (ApplePlatform.MacCatalyst)]
@@ -169,6 +258,7 @@ namespace Xamarin.Tests {
 
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "None", null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", "SdkOnly", null, "trimmable-static")]
+		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "Debug", null, null, "partial-static")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", "Release", null, null, "trimmable-static")]
@@ -232,6 +322,57 @@ namespace Xamarin.Tests {
 			var registrarItemsPath = Path.Combine (objDir, "linker-items", "_RegistrarFile.items");
 			Assert.That (registrarItemsPath, Does.Exist, "_RegistrarFile.items");
 			Assert.That (File.ReadAllText (registrarItemsPath), Does.Not.Contain ("<_RegistrarFile Include="), "_RegistrarFile.items");
+		}
+
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "SdkOnly", "partial-static")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "Full", "partial-static")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "PARTIALSTATIC")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static=trace")]
+		[TestCase (ApplePlatform.iOS, "ios-arm64", "SdkOnly", "partial-static", "Release", "strict")]
+		public void PartialStaticWithTrimming (ApplePlatform platform, string runtimeIdentifier, string linkMode, string registrar, string configuration = "Debug", string? inlineDlfcnMethods = null)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath, configuration: configuration);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = configuration;
+			properties ["UseMonoRuntime"] = "false";
+			properties ["Registrar"] = registrar;
+			properties ["MtouchLink"] = linkMode;
+			if (inlineDlfcnMethods is not null) {
+				properties ["InlineDlfcnMethods"] = inlineDlfcnMethods;
+				// Inlining this setter in user code would modify the platform assembly.
+				properties ["AdditionalDefineConstants"] = "USE_DLFCN_SETOBJECT";
+			}
+			if (platform == ApplePlatform.iOS)
+				properties ["EnableCodeSigning"] = "false";
+			var result = DotNet.AssertBuild (projectPath, properties);
+
+			var platformAssemblyName = $"Microsoft.{platform.AsString ()}.dll";
+			var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).Where (v => v.Code == "MT7277").ToArray ();
+			Assert.That (warnings.Length, Is.EqualTo (1), "Trimming warning count");
+			Assert.That (warnings [0].Message, Is.EqualTo ($"Trimming the assembly '{platformAssemblyName}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly."), "Trimming warning");
+			var originalAssemblyPath = Path.Combine (GetBinDir (projectPath, platform, runtimeIdentifier, configuration), platformAssemblyName);
+			var linkedAssemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifier, configuration), "linked", platformAssemblyName);
+			using var originalAssembly = File.OpenRead (originalAssemblyPath);
+			using var linkedAssembly = File.OpenRead (linkedAssemblyPath);
+			Assert.That (System.Security.Cryptography.SHA256.HashData (linkedAssembly), Is.EqualTo (System.Security.Cryptography.SHA256.HashData (originalAssembly)), "Untrimmed platform assembly");
+
+			var nativeExecutable = GetNativeExecutable (platform, appPath);
+			var platformAssembly = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), platformAssemblyName);
+			using var module = ModuleDefinition.ReadModule (platformAssembly);
+			Assert.That (File.ReadAllBytes (nativeExecutable).AsSpan ().IndexOf (System.Text.Encoding.ASCII.GetBytes (module.Mvid.ToString ())), Is.GreaterThanOrEqualTo (0), "Platform registrar MVID");
+
+			var environment = new Dictionary<string, string?> {
+				{ "XAMARIN_VALIDATE_STATIC_REGISTRAR_CODE", "1" },
+			};
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, nativeExecutable, environment);
 		}
 
 		// This test does evil things that the AOT runtime complains about, so it only works when not running the AOT compiler (aka x64 when using Mono).

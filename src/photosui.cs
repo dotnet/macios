@@ -21,7 +21,6 @@ using Photos;
 
 namespace PhotosUI {
 	[NoTV]
-	[MacCatalyst (14, 0)]
 	[Protocol]
 	interface PHContentEditingController {
 
@@ -64,7 +63,6 @@ namespace PhotosUI {
 
 	/// <summary>An <see cref="XView" /> that displays a <see cref="PHLivePhoto" />.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/reference/PhotosUI/PHLivePhotoView">Apple documentation for <c>PHLivePhotoView</c></related>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (XView))]
 	interface PHLivePhotoView {
 
@@ -79,7 +77,6 @@ namespace PhotosUI {
 		NativeHandle Constructor (CGRect frame);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("livePhotoBadgeImageWithOptions:")]
 		UIImage GetLivePhotoBadgeImage (PHLivePhotoBadgeOptions badgeOptions);
@@ -102,7 +99,6 @@ namespace PhotosUI {
 		PHLivePhoto LivePhoto { get; set; }
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("playbackGestureRecognizer", ArgumentSemantic.Strong)]
 		UIGestureRecognizer PlaybackGestureRecognizer { get; }
 
@@ -142,7 +138,7 @@ namespace PhotosUI {
 		[NullAllowed, Export ("livePhotoBadgeView", ArgumentSemantic.Strong)]
 		NSView LivePhotoBadgeView { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("contentsRect", ArgumentSemantic.Assign)]
 		CGRect ContentsRect { get; set; }
 	}
@@ -152,11 +148,10 @@ namespace PhotosUI {
 	/// <summary>Delegate object for <see cref="PhotosUI.PHLivePhotoView" /> objects that adds methods for responding to playback beginning and ending.</summary>
 	///     
 	///     <related type="externalDocumentation" href="https://developer.apple.com/reference/PhotosUI/PHLivePhotoViewDelegate">Apple documentation for <c>PHLivePhotoViewDelegate</c></related>
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface PHLivePhotoViewDelegate {
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("livePhotoView:canBeginPlaybackWithStyle:")]
 		bool CanBeginPlayback (PHLivePhotoView livePhotoView, PHLivePhotoViewPlaybackStyle playbackStyle);
 
@@ -175,7 +170,6 @@ namespace PhotosUI {
 		void DidEndPlayback (PHLivePhotoView livePhotoView, PHLivePhotoViewPlaybackStyle playbackStyle);
 
 		[NoMac]
-		[MacCatalyst (13, 1)]
 		[Export ("livePhotoView:extraMinimumTouchDurationForTouch:withStyle:")]
 		double GetExtraMinimumTouchDuration (PHLivePhotoView livePhotoView, UITouch touch, PHLivePhotoViewPlaybackStyle playbackStyle);
 	}
@@ -586,17 +580,29 @@ namespace PhotosUI {
 	interface IPHPickerViewControllerDelegate { }
 
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface PHPickerViewControllerDelegate {
 		[Abstract]
 		[Export ("picker:didFinishPicking:")]
 		void DidFinishPicking (PHPickerViewController picker, PHPickerResult [] results);
+
+		/// <summary>Called when the user taps the primary button.</summary>
+		/// <param name="picker">The picker whose primary button was tapped.</param>
+		/// <remarks>The picker is not automatically dismissed.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("pickerDidPerformPrimaryAction:")]
+		void DidPerformPrimaryAction (PHPickerViewController picker);
+
+		/// <summary>Called when the user taps the secondary button.</summary>
+		/// <param name="picker">The picker whose secondary button was tapped.</param>
+		/// <remarks>The picker is not automatically dismissed.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("pickerDidPerformSecondaryAction:")]
+		void DidPerformSecondaryAction (PHPickerViewController picker);
 	}
 
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (UIViewController))]
 	[Advice ("This type should not be subclassed.")]
 	[DisableDefaultCtor]
@@ -615,46 +621,49 @@ namespace PhotosUI {
 		NativeHandle Constructor (PHPickerConfiguration configuration);
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("deselectAssetsWithIdentifiers:")]
 		void DeselectAssets (string [] identifiers);
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("moveAssetWithIdentifier:afterAssetWithIdentifier:")]
 		void MoveAsset (string identifier, [NullAllowed] string afterIdentifier);
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("updatePickerUsingConfiguration:")]
 		void UpdatePicker (PHPickerUpdateConfiguration configuration);
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("scrollToInitialPosition")]
 		void ScrollToInitialPosition ();
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("zoomIn")]
 		void ZoomIn ();
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("zoomOut")]
 		void ZoomOut ();
 	}
 
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[Advice ("This type should not be subclassed.")]
 	interface PHPickerConfiguration : NSCopying {
 		[Export ("preferredAssetRepresentationMode", ArgumentSemantic.Assign)]
 		PHPickerConfigurationAssetRepresentationMode PreferredAssetRepresentationMode { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("selection", ArgumentSemantic.Assign)]
 		PHPickerConfigurationSelection Selection { get; set; }
 
 		[Export ("selectionLimit")]
 		nint SelectionLimit { get; set; }
+
+		/// <summary>Gets or sets the minimum number of items that should be selected.</summary>
+		/// <remarks>The default, <see cref="NSRange.NotFound" />, means one item without preselection and zero with preselection.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("minimumSelectionLimit")]
+		nint MinimumSelectionLimit { get; set; }
 
 		[NullAllowed, Export ("filter", ArgumentSemantic.Copy)]
 		PHPickerFilter Filter { get; set; }
@@ -662,19 +671,19 @@ namespace PhotosUI {
 		[Export ("initWithPhotoLibrary:")]
 		NativeHandle Constructor (PHPhotoLibrary photoLibrary);
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("preselectedAssetIdentifiers", ArgumentSemantic.Copy)]
 		string [] PreselectedAssetIdentifiers { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("mode", ArgumentSemantic.Assign)]
 		PHPickerMode Mode { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("edgesWithoutContentMargins", ArgumentSemantic.Assign)]
 		NSDirectionalRectEdge EdgesWithoutContentMargins { get; set; }
 
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("disabledCapabilities", ArgumentSemantic.Assign)]
 		PHPickerCapabilities DisabledCapabilities { get; set; }
 
@@ -685,12 +694,48 @@ namespace PhotosUI {
 		[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		[NullAllowed, Export ("searchText", ArgumentSemantic.Copy)]
 		PHPickerSearchText SearchText { get; set; }
+
+		/// <summary>Gets or sets the primary button type. The default is <see cref="PHPickerPrimaryButtonType.Automatic" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("primaryButtonType", ArgumentSemantic.Assign)]
+		PHPickerPrimaryButtonType PrimaryButtonType { get; set; }
+
+		/// <summary>Gets or sets the secondary button type. The default is <see cref="PHPickerSecondaryButtonType.Automatic" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("secondaryButtonType", ArgumentSemantic.Assign)]
+		PHPickerSecondaryButtonType SecondaryButtonType { get; set; }
+
+		/// <summary>Gets or sets the aspect ratio of items in the picker, or <see langword="null" /> to use the default.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("aspectRatio", ArgumentSemantic.Copy)]
+		PHPickerAspectRatio AspectRatio { get; set; }
+
+		/// <summary>Gets or sets the identifier of the collection whose items can be shown.</summary>
+		/// <remarks>A <see langword="null" /> or unresolved identifier allows items from any collection.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("containerIdentifier", ArgumentSemantic.Copy)]
+		string ContainerIdentifier { get; set; }
+
+		/// <summary>Gets or sets the localized picker title, or <see langword="null" /> to use the default.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("title", ArgumentSemantic.Copy)]
+		string Title { get; set; }
+
+		/// <summary>Gets or sets the localized prompt shown when the picker is presented. The default is <see langword="null" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("prompt", ArgumentSemantic.Copy)]
+		string Prompt { get; set; }
 	}
 
 	[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface PHPickerSearchText : NSCopying {
+		/// <summary>Gets or sets whether to focus the search field when the picker opens or its search text is updated. The default is <see langword="false" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("prefersAutomaticFocus")]
+		bool PrefersAutomaticFocus { get; set; }
+
 		[Export ("initWithString:")]
 		NativeHandle Constructor (string text);
 
@@ -702,7 +747,6 @@ namespace PhotosUI {
 	}
 
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[Advice ("This type should not be subclassed.")]
 	[DisableDefaultCtor]
@@ -724,49 +768,41 @@ namespace PhotosUI {
 		PHPickerFilter GetAnyFilterMatchingSubfilters (PHPickerFilter [] subfilters);
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Static]
 		[Export ("depthEffectPhotosFilter")]
 		PHPickerFilter DepthEffectPhotosFilter { get; }
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Static]
 		[Export ("burstsFilter")]
 		PHPickerFilter BurstsFilter { get; }
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("panoramasFilter")]
 		PHPickerFilter PanoramasFilter { get; }
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("screenshotsFilter")]
 		PHPickerFilter ScreenshotsFilter { get; }
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("screenRecordingsFilter")]
 		PHPickerFilter ScreenRecordingsFilter { get; }
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Static]
 		[Export ("cinematicVideosFilter")]
 		PHPickerFilter CinematicVideosFilter { get; }
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("slomoVideosFilter")]
 		PHPickerFilter SlomoVideosFilter { get; }
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("timelapseVideosFilter")]
 		PHPickerFilter TimelapseVideosFilter { get; }
@@ -776,27 +812,41 @@ namespace PhotosUI {
 		[Export ("spatialMediaFilter")]
 		PHPickerFilter SpatialMediaFilter { get; }
 
+		/// <summary>Gets a filter for media with a landscape aspect ratio.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Static]
+		[Export ("landscapeAspectRatioFilter")]
+		PHPickerFilter LandscapeAspectRatioFilter { get; }
+
+		/// <summary>Gets a filter for media with a portrait aspect ratio.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Static]
+		[Export ("portraitAspectRatioFilter")]
+		PHPickerFilter PortraitAspectRatioFilter { get; }
+
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("playbackStyleFilter:")]
 		PHPickerFilter GetPlaybackStyleFilter (PHAssetPlaybackStyle playbackStyle);
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("allFilterMatchingSubfilters:")]
 		PHPickerFilter GetAllFilterMatchingSubfilters (PHPickerFilter [] subfilters);
 
 		[NoTV, iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Static]
 		[Export ("notFilterOfSubfilter:")]
 		PHPickerFilter GetNotFilterOfSubfilter (PHPickerFilter subfilter);
 	}
 
+	/// <summary>Handles the result of a picker thumbnail image URL request.</summary>
+	/// <param name="url">The temporary thumbnail file URL, or <see langword="null" /> if unavailable. Copy the file synchronously before this handler returns or awaits to keep it.</param>
+	/// <param name="error">An error describing a failed request, or <see langword="null" /> on success.</param>
+	[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+	delegate void PHPickerResultThumbnailImageUrlHandler ([NullAllowed] NSUrl url, [NullAllowed] NSError error);
+
 	[NoTV, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[Advice ("This type should not be subclassed.")]
 	[DisableDefaultCtor]
@@ -806,10 +856,17 @@ namespace PhotosUI {
 
 		[NullAllowed, Export ("assetIdentifier")]
 		string AssetIdentifier { get; }
+
+		/// <summary>Requests a thumbnail file URL using the preferred size.</summary>
+		/// <param name="preferredSize">The recommended minimum thumbnail dimension.</param>
+		/// <param name="resultHandler">Receives the temporary file URL and any error. Copy the file before the handler returns to keep it.</param>
+		/// <remarks>The thumbnail file is removed when the result handler returns. Copy the file synchronously before returning or awaiting an asynchronous operation.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("requestThumbnailImageURLForPreferredSize:resultHandler:")]
+		void RequestThumbnailImageUrl (PHPickerThumbnailSize preferredSize, PHPickerResultThumbnailImageUrlHandler resultHandler);
 	}
 
 	[NoTV, NoMac, iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Category]
 	[BaseType (typeof (PHPhotoLibrary))]
 	interface PHPhotoLibrary_PhotosUISupport {
@@ -817,13 +874,13 @@ namespace PhotosUI {
 		void PresentLimitedLibraryPicker (UIViewController controller);
 
 		[Async]
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("presentLimitedLibraryPickerFromViewController:completionHandler:")]
 		void PresentLimitedLibraryPicker (UIViewController controller, Action<string []> completionHandler);
 	}
 
 	/// <summary>Enumerates the selection behaviors of a photo picker.</summary>
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[Native]
 	public enum PHPickerConfigurationSelection : long {
 		/// <summary>The default selection behavior.</summary>
@@ -831,18 +888,24 @@ namespace PhotosUI {
 		/// <summary>Selected items are numbered in the order they were selected.</summary>
 		Ordered = 1,
 		/// <summary>Selections are delivered as the user makes them.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		Continuous = 2,
 		/// <summary>Selections are delivered as the user makes them, and selected items are numbered in order.</summary>
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		ContinuousAndOrdered = 3,
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	interface PHPickerUpdateConfiguration : NSCopying, NSSecureCoding {
 		[Export ("selectionLimit")]
 		nint SelectionLimit { get; set; }
+
+		/// <summary>Gets or sets the minimum number of items that should be selected.</summary>
+		/// <remarks>The default, <see cref="NSRange.NotFound" />, means one item without preselection and zero with preselection.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("minimumSelectionLimit")]
+		nint MinimumSelectionLimit { get; set; }
 
 		[Export ("edgesWithoutContentMargins", ArgumentSemantic.Assign)]
 		NSDirectionalRectEdge EdgesWithoutContentMargins { get; set; }
@@ -850,6 +913,49 @@ namespace PhotosUI {
 		[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		[NullAllowed, Export ("searchText", ArgumentSemantic.Copy)]
 		PHPickerSearchText SearchText { get; set; }
+
+		/// <summary>Gets or sets the localized picker title, or <see langword="null" /> to use the default.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("title", ArgumentSemantic.Copy)]
+		string Title { get; set; }
+
+		/// <summary>Gets or sets the localized prompt shown when the picker is presented. The default is <see langword="null" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("prompt", ArgumentSemantic.Copy)]
+		string Prompt { get; set; }
+
+		/// <summary>Gets or sets the primary button type. The default is <see cref="PHPickerPrimaryButtonType.Automatic" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("primaryButtonType", ArgumentSemantic.Assign)]
+		PHPickerPrimaryButtonType PrimaryButtonType { get; set; }
+
+		/// <summary>Gets or sets the secondary button type. The default is <see cref="PHPickerSecondaryButtonType.Automatic" />.</summary>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[Export ("secondaryButtonType", ArgumentSemantic.Assign)]
+		PHPickerSecondaryButtonType SecondaryButtonType { get; set; }
+
+		/// <summary>Gets or sets the identifier of the collection of items to show.</summary>
+		/// <remarks>The default is <see langword="null" />. An unresolved identifier is treated as <see langword="null" />.</remarks>
+		[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+		[NullAllowed, Export ("containerIdentifier", ArgumentSemantic.Copy)]
+		string ContainerIdentifier { get; set; }
+	}
+
+	/// <summary>Specifies the aspect ratio of items shown by a photo picker.</summary>
+	[NoTV, Mac (27, 3), iOS (27, 3), MacCatalyst (27, 3)]
+	[BaseType (typeof (NSObject))]
+	[DisableDefaultCtor]
+	interface PHPickerAspectRatio : NSCopying {
+		/// <summary>Gets an aspect ratio based on the device.</summary>
+		[Static]
+		[Export ("deviceAspectRatio")]
+		PHPickerAspectRatio DeviceAspectRatio { get; }
+
+		/// <summary>Creates a custom aspect ratio from an item's width divided by its height.</summary>
+		/// <param name="aspectRatio">The ratio of width to height, which must be greater than zero.</param>
+		[Export ("initWithAspectRatio:")]
+		[DesignatedInitializer]
+		NativeHandle Constructor (nfloat aspectRatio);
 	}
 
 	[NoTV, Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]

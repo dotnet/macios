@@ -59,168 +59,178 @@ namespace Darwin {
 		public IntPtr /* void */ UserData;
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Actions, delivery options, and status flags for kernel queue events.</summary>
 	[Flags]
 	public enum EventFlags : ushort {
-		/// <summary>To be added.</summary>
+		/// <summary>Register an event and enable it unless it is explicitly disabled.</summary>
 		Add = 0x0001,
-		/// <summary>To be added.</summary>
+		/// <summary>Remove the event registration from the queue.</summary>
 		Delete = 0x0002,
-		/// <summary>To be added.</summary>
+		/// <summary>Allow the queue to report the event.</summary>
 		Enable = 0x0004,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep the registration but stop reporting the event.</summary>
 		Disable = 0x0008,
-		/// <summary>To be added.</summary>
+		/// <summary>Report the event once, then remove its registration.</summary>
 		OneShot = 0x0010,
-		/// <summary>To be added.</summary>
+		/// <summary>Reset the event state after reporting it.</summary>
 		Clear = 0x0020,
-		/// <summary>To be added.</summary>
+		/// <summary>Return a receipt for the change without draining pending events. The receipt has <see cref="Error" /> set, with zero in its data field on success.</summary>
 		Receipt = 0x0040,
-		/// <summary>To be added.</summary>
+		/// <summary>Disable the event after reporting it, without removing the registration.</summary>
 		Dispatch = 0x0080,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The first filter-specific bit in the event flags, used for poll behavior by the read filter.</summary>
 		Flag0 = 0x1000,
-		/// <summary>To be added.</summary>
+		/// <summary>The second filter-specific bit in the event flags, used for out-of-band data by the read filter.</summary>
 		Flag1 = 0x2000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the event flag bits reserved by the system.</summary>
 		SystemFlags = unchecked(0xf000),
 
 		// Return values.
-		/// <summary>To be added.</summary>
+		/// <summary>The event source reported an end-of-file condition.</summary>
 		EOF = 0x8000,
-		/// <summary>To be added.</summary>
+		/// <summary>The event data field contains a native error code, or zero for a successful receipt.</summary>
 		Error = 0x4000,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Selects the condition that a kernel queue event monitors.</summary>
 	public enum EventFilter : short {
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a descriptor is ready for reading.</summary>
 		Read = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a descriptor is ready for writing.</summary>
 		Write = -2,
-		/// <summary>To be added.</summary>
+		/// <summary>Report completion of an asynchronous I/O request registered through the request itself.</summary>
 		Aio = -3,
-		/// <summary>To be added.</summary>
+		/// <summary>Report changes to the file or directory associated with a descriptor.</summary>
 		Vnode = -4,
-		/// <summary>To be added.</summary>
+		/// <summary>Report events for a process identified by its process ID.</summary>
 		Proc = -5,
-		/// <summary>To be added.</summary>
+		/// <summary>Report delivery of a specified signal to the calling process.</summary>
 		Signal = -6,
-		/// <summary>To be added.</summary>
+		/// <summary>Report expiration of a timer.</summary>
 		Timer = -7,
-		/// <summary>To be added.</summary>
+		/// <summary>Report when a Mach port or port set has a message waiting.</summary>
 		MachPort = -8,
-		/// <summary>To be added.</summary>
+		/// <summary>Report filesystem events, rather than changes to a particular file or directory.</summary>
 		FS = -9,
-		/// <summary>To be added.</summary>
+		/// <summary>Report an event explicitly triggered by the application.</summary>
 		User = -10,
-		/// <summary>To be added.</summary>
+#if !XAMCORE_5_0
+		/// <summary>A legacy binding value for virtual memory events. Its numeric value does not match the current SDK's <c>EVFILT_VM</c> constant.</summary>
+		[Obsolete ("Use 'VirtualMemory' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		VM = -11,
+#endif
+		/// <summary>The virtual memory event filter (<c>EVFILT_VM</c>).</summary>
+		VirtualMemory = -12,
 	}
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Filter-specific flags for kernel queue events. Some values have different meanings depending on the event filter.</summary>
 	[Flags]
 	public enum FilterFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Use <c>poll</c> readiness rules for the read filter. Set this in the event's general flags, not its filter flags.</summary>
 		ReadPoll = EventFlags.Flag0,
-		/// <summary>To be added.</summary>
+		/// <summary>Request read notifications for out-of-band data, or indicate that such data is present on return. This bit belongs in the event's general flags.</summary>
 		ReadOutOfBand = EventFlags.Flag1,
-		/// <summary>To be added.</summary>
+		/// <summary>Use the event data field to specify how many bytes must be available before the read filter reports readiness.</summary>
 		ReadLowWaterMark = 0x00000001,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use the event data field to specify the minimum available space for a write notification.</summary>
 		WriteLowWaterMark = ReadLowWaterMark,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Trigger the registered user event so that the queue reports it.</summary>
 		NoteTrigger = 0x01000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Leave the stored user-event flag bits unchanged.</summary>
 		NoteFFNop = 0x00000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Keep only the stored user-event flag bits that are also set in the supplied value.</summary>
 		NoteFFAnd = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Set the supplied user-event flag bits without clearing existing ones.</summary>
 		NoteFFOr = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Replace the stored user-event flag bits with the supplied bits.</summary>
 		NoteFFCopy = 0xc0000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the bits that select how to update the stored user-event flags.</summary>
 		NoteFFCtrlMask = 0xc0000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the user-event flag bits stored by the filter.</summary>
 		NoteFFlagsMask = 0x00ffffff,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory was removed.</summary>
 		VNodeDelete = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents of the file or directory changed.</summary>
 		VNodeWrite = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory increased in size.</summary>
 		VNodeExtend = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory attributes changed.</summary>
 		VNodeAttrib = 0x00000008,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory link count changed.</summary>
 		VNodeLink = 0x00000010,
-		/// <summary>To be added.</summary>
+		/// <summary>The file or directory was renamed.</summary>
 		VNodeRename = 0x00000020,
-		/// <summary>To be added.</summary>
+		/// <summary>Access through the file descriptor was revoked.</summary>
 		VNodeRevoke = 0x00000040,
-		/// <summary>To be added.</summary>
+		/// <summary>Request no specific vnode event when testing read-filter activation.</summary>
 		VNodeNone = 0x00000080,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process exited.</summary>
 		ProcExit = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process created a child process by forking.</summary>
 		ProcFork = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The monitored process replaced its program image with an <c>exec</c> call.</summary>
 		ProcExec = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy notification that the exited process was reaped.</summary>
 		ProcReap = 0x10000000,
-		/// <summary>To be added.</summary>
+		/// <summary>A signal was delivered to the monitored process.</summary>
 		ProcSignal = 0x08000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Include the exit status when the caller is permitted to obtain it.</summary>
 		ProcExitStatus = 0x04000000,
-		/// <summary>To be added.</summary>
-		ProcResourceEnd = 0x02000000,
+		/// <summary>Requests details about why a process exited (<c>NOTE_EXIT_DETAIL</c>).</summary>
+		ProcExitDetail = 0x02000000,
+#if !XAMCORE_5_0
+		/// <summary>A legacy resource-limit flag whose value now corresponds to <c>NOTE_EXIT_DETAIL</c>, which requests the reason a process exited.</summary>
+		[Obsolete ("Use 'ProcExitDetail' instead. This flag does not report resource limit events.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		ProcResourceEnd = ProcExitDetail,
+#endif
 
 		// iOS only
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became active.</summary>
 		ProcAppActive = 0x00800000,
 #if !XAMCORE_5_0
+		/// <summary>An alias for <see cref="ProcAppActive" />.</summary>
 		[Obsolete ("Use 'ProcAppActive' instead.")]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		ProcAppactive = ProcAppActive,
 #endif
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app entered the background.</summary>
 		ProcAppBackground = 0x00400000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became active without a user interface.</summary>
 		ProcAppNonUI = 0x00200000,
-		/// <summary>To be added.</summary>
+		/// <summary>Legacy iOS notification that the monitored app became inactive.</summary>
 		ProcAppInactive = 0x00100000,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for all legacy iOS app-state notifications.</summary>
 		ProcAppAllStates = 0x00f00000,
 
 		// Masks
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for signal or exit-status data in a process notification.</summary>
 		ProcPDataMask = 0x000fffff,
-		/// <summary>To be added.</summary>
+		/// <summary>A mask for the control bits in a process notification.</summary>
 		ProcControlMask = 0xfff00000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Ask the virtual memory filter for a notification when the system is under memory pressure.</summary>
 		VMPressure = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the process will exit under memory pressure, possibly after cleaning up.</summary>
 		VMPressureTerminate = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the process will exit immediately under memory pressure.</summary>
 		VMPressureSuddenTerminate = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The virtual memory filter reported an error.</summary>
 		VMError = 0x10000000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in seconds instead of milliseconds.</summary>
 		TimerSeconds = 0x00000001,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in microseconds instead of milliseconds.</summary>
 		TimerMicroSeconds = 0x00000002,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpret the timer's data value in nanoseconds instead of milliseconds.</summary>
 		TimerNanoSeconds = 0x00000004,
-		/// <summary>To be added.</summary>
+		/// <summary>Treat the timer's data value as an absolute deadline rather than an interval, and fire once.</summary>
 		TimerAbsolute = 0x00000008,
 	}
 
@@ -286,10 +296,10 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (eventList));
 
 			if (changeList.Length < 1)
-				throw new ArgumentOutOfRangeException ("eventList must contain at least one element", nameof (eventList));
+				throw new ArgumentOutOfRangeException (nameof (changeList), "changeList must contain at least one element");
 
 			if (eventList.Length < 1)
-				throw new ArgumentOutOfRangeException ("changeList must contain at least one element", nameof (changeList));
+				throw new ArgumentOutOfRangeException (nameof (eventList), "eventList must contain at least one element");
 
 			return KEvent (changeList, changeList.Length, eventList, eventList.Length, ToTimespec (timeout));
 		}
@@ -311,16 +321,16 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (eventList));
 
 			if (changeList.Length < 1)
-				throw new ArgumentOutOfRangeException ("eventList must contain at least one element", nameof (eventList));
+				throw new ArgumentOutOfRangeException (nameof (changeList), "changeList must contain at least one element");
 
 			if (eventList.Length < 1)
-				throw new ArgumentOutOfRangeException ("changeList must contain at least one element", nameof (changeList));
+				throw new ArgumentOutOfRangeException (nameof (eventList), "eventList must contain at least one element");
 
 			if (changeList.Length < nChanges)
-				throw new ArgumentOutOfRangeException ("nChanges is larger than the number of elements in changeList", nameof (nChanges));
+				throw new ArgumentOutOfRangeException (nameof (nChanges), "nChanges is larger than the number of elements in changeList");
 
 			if (eventList.Length < nEvents)
-				throw new ArgumentOutOfRangeException ("nEvents is larger than the number of elements in eventList", nameof (nEvents));
+				throw new ArgumentOutOfRangeException (nameof (nEvents), "nEvents is larger than the number of elements in eventList");
 
 			unsafe {
 				fixed (KernelEvent* cp = changeList)

@@ -862,6 +862,36 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void RuntimeIdentifiersOverridesRuntimeIdentifierInProjectFile (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
+			Clean (projectPath);
+			var rids = runtimeIdentifiers.Split (';');
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["file:RuntimeIdentifier"] = rids [0];
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The universal app must not end up in (and overwrite the app in) the output directory for the RuntimeIdentifier from the project file.
+			AssertArchitectures (appPath, rids);
+			foreach (var rid in rids)
+				AssertArchitectures (GetAppPath (projectPath, platform, rid), rid);
+
+			void AssertArchitectures (string path, params string [] expectedRuntimeIdentifiers)
+			{
+				var executable = GetNativeExecutable (platform, path);
+				Assert.That (executable, Does.Exist, "Executable");
+				var architectures = MachO.GetArchitectures (Xamarin.Bundler.ConsoleLog.Instance, executable).OrderBy (v => v);
+				var expectedArchitectures = expectedRuntimeIdentifiers.SelectMany (v => Configuration.GetArchitectures (v)).Select (v => Enum.Parse<Abi> (v, true)).OrderBy (v => v);
+				Assert.That (architectures, Is.EqualTo (expectedArchitectures), $"Architectures in {executable}");
+			}
+		}
+
+		[Test]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]
 		[TestCase ("NativeDynamicLibraryReferencesApp", ApplePlatform.MacOSX, "osx-x64")]
 		[TestCase ("NativeFileReferencesApp", ApplePlatform.iOS, "iossimulator-arm64")]
@@ -3159,6 +3189,7 @@ namespace Xamarin.Tests {
 		// Ported from the legacy mmp test suite.
 		[Test]
 		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
 		public void HardenedRuntimeCodesign (ApplePlatform platform)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -3178,6 +3209,16 @@ namespace Xamarin.Tests {
 			// Then build with the hardened runtime, and verify codesign is asked to use it.
 			Clean (project_path);
 			properties ["UseHardenedRuntime"] = "true";
+			result = DotNet.AssertBuildFailure (project_path, properties);
+			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
+			Assert.That (errors, Has.Length.EqualTo (1), "Hardened ad-hoc signing errors");
+			Assert.That (errors [0].Message, Does.Contain ("Set 'CodesignKey' to a valid Apple signing identity."), "Hardened ad-hoc signing diagnostic");
+
+			var entitlementsPath = Path.Combine (Cache.CreateTemporaryDirectory (), "Entitlements.plist");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (true) },
+			}.Save (entitlementsPath);
+			properties ["CodesignEntitlements"] = entitlementsPath;
 			result = DotNet.AssertBuild (project_path, properties);
 			var hardenedCodesign = GetLastCodesignInvocation (result.BinLogPath);
 			Assert.That (hardenedCodesign, Does.Contain (" -o runtime"), "Hardened codesign hardened runtime");
@@ -3393,6 +3434,8 @@ namespace Xamarin.Tests {
 
 			var project_path = Path.Combine (Configuration.SourceRoot, "tests", "monotouch-test", "dotnet", platform.AsString (), "monotouch-test.csproj");
 			Clean (project_path);
+			// Clean bindings-test too, otherwise bgen won't run (and we won't get its warnings) if bindings-test is up-to-date.
+			Clean (Path.Combine (Configuration.SourceRoot, "tests", "bindings-test", "dotnet", platform.AsString (), "bindings-test.csproj"));
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["PublishAot"] = "true";
 			properties ["_IsPublishing"] = "true";
@@ -3402,19 +3445,26 @@ namespace Xamarin.Tests {
 			var config = "Debug";
 			var runtimeIdentifierInfix = $"/{runtimeIdentifiers}/";
 			var warnings = BinLog.GetBuildLogWarnings (rv.BinLogPath)
-								.FilterWarnings (platform);
+								.FilterWarnings (platform)
+								.Select (warning => {
+									if (Path.GetFileName (warning.File) != "Xamarin.Shared.targets")
+										return warning;
+									var clone = warning.Clone ();
+									clone.File = "Xamarin.Shared.targets";
+									return clone;
+								});
 			var expectedWarnings = new ExpectedBuildMessage [] {
 				new ExpectedBuildMessage ($"ILC", $"MonoTouchFixtures.ObjCRuntime.ClassTest.GetHandle(): Using member 'System.Type.MakeArrayType()' which has 'RequiresDynamicCodeAttribute' can break functionality when AOT compiling. The code for an array of the specified type might not be available."),
-				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.Protocol.P2 has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
-				new ExpectedBuildMessage ($"MSBuild", $"The type Bindings.Test.ProtocolWithBlockProperties has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
-				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Element GetElement(Key)', but only on properties, parameters and return values."),
-				new ExpectedBuildMessage ($"MSBuild", $"[NullAllowed] should not be used on methods, like 'Foundation.NSEnumerator`1[Element] GetEnumerator()', but only on properties, parameters and return values."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, Foundation.ExportAttribute)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.RegisterAssembly (System.Reflection.Assembly)'."),
-				new ExpectedBuildMessage ($"MSBuild", $"Export attributes cannot be removed because the managed registrar must use Runtime.GetBlockWrapperCreator."),
-				new ExpectedBuildMessage ($"MSBuild", $"Export attributes cannot be removed because the managed registrar must use RegistrarHelper.GetBlockForDelegate."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"The type Bindings.Test.Protocol.P2 has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"The type Bindings.Test.ProtocolWithBlockProperties has a [Protocol] and a [BaseType] attribute, but no [Model] attribute. This is likely incorrect; either remove the [BaseType] attribute, or add a [Model] attribute."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"[NullAllowed] should not be used on methods, like 'Element GetElement(Key)', but only on properties, parameters and return values."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"[NullAllowed] should not be used on methods, like 'Foundation.NSEnumerator`1[Element] GetEnumerator()', but only on properties, parameters and return values."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, Foundation.ExportAttribute)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.ConnectMethod (System.Type, System.Reflection.MethodInfo, ObjCRuntime.Selector)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"It's not safe to remove the dynamic registrar, because monotouchtest references 'ObjCRuntime.Runtime.RegisterAssembly (System.Reflection.Assembly)'."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"Export attributes cannot be removed because the managed registrar must use Runtime.GetBlockWrapperCreator."),
+				new ExpectedBuildMessage ($"Xamarin.Shared.targets", $"Export attributes cannot be removed because the managed registrar must use RegistrarHelper.GetBlockForDelegate."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyOptionalProperty(Bindings.Test.SimpleCallback)'s parameter #1."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyOptionalStaticProperty(Bindings.Test.SimpleCallback)'s parameter #1."),
 				new ExpectedBuildMessage ($"tests/bindings-test/RegistrarBindingTest.cs", $"Unable to locate the block to delegate conversion method for the method System.Void Xamarin.BindingTests.RegistrarBindingTest/FakePropertyBlock::set_MyRequiredProperty(Bindings.Test.SimpleCallback)'s parameter #1."),
@@ -3947,7 +3997,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/GameSave.framework/GameSave",
 			"/System/Library/Frameworks/GameplayKit.framework/GameplayKit",
 			"/System/Library/Frameworks/GLKit.framework/GLKit",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/HealthKit",
 			"/System/Library/Frameworks/HealthKitUI.framework/HealthKitUI",
 			"/System/Library/Frameworks/HomeKit.framework/HomeKit",
@@ -4034,10 +4083,8 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
@@ -4064,16 +4111,12 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CFNetwork.framework/CFNetwork",
 			"/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
 			"/System/Library/Frameworks/Foundation.framework/Foundation",
-			"/System/Library/Frameworks/GSS.framework/GSS",
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_tvOS_None = [
@@ -4168,11 +4211,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
 			"/usr/lib/swift/libswiftCoreImage.dylib",
@@ -4198,12 +4239,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Security.framework/Security",
 			"/System/Library/Frameworks/UIKit.framework/UIKit",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_macOS_None = [
@@ -4318,6 +4356,7 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog",
 			"/System/Library/Frameworks/PassKit.framework/Versions/A/PassKit",
 			"/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+			"/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
 			"/System/Library/Frameworks/PHASE.framework/Versions/A/PHASE",
 			"/System/Library/Frameworks/Photos.framework/Versions/A/Photos",
 			"/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",
@@ -4360,11 +4399,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4404,12 +4441,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_MacCatalyst_None = [
@@ -4507,7 +4541,6 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/ExternalAccessory.framework/ExternalAccessory",
 			"/System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/HealthKit.framework/Versions/A/HealthKit",
 			"/System/Library/Frameworks/IdentityLookup.framework/Versions/A/IdentityLookup",
 			"/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
@@ -4554,11 +4587,9 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
 			"/usr/lib/libc++.1.dylib",
 			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 			"/usr/lib/swift/libswiftCore.dylib",
 			"/usr/lib/swift/libswiftCoreAudio.dylib",
 			"/usr/lib/swift/libswiftCoreFoundation.dylib",
@@ -4587,16 +4618,12 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
 			"/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
 			"/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
-			"/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
 			"/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
 			"/System/Library/Frameworks/Security.framework/Versions/A/Security",
 			"/usr/lib/libc++.1.dylib",
-			"/usr/lib/libcompression.dylib",
-			"/usr/lib/libiconv.2.dylib",
 			"/usr/lib/libicucore.A.dylib",
 			"/usr/lib/libobjc.A.dylib",
 			"/usr/lib/libSystem.B.dylib",
-			"/usr/lib/libz.1.dylib",
 		];
 
 		static string [] expectedFrameworks_iOS_None_CoreCLR = [
@@ -4710,17 +4737,20 @@ namespace Xamarin.Tests {
 		static IEnumerable<TestCaseData> GetSwiftBridgeTrimmingTestCases ()
 		{
 			foreach (var defines in new [] { "USE_SWIFT_REVIEW", "USE_SWIFT_WIDGETKIT", "USE_SWIFT_REVIEW;USE_SWIFT_WIDGETKIT" }) {
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full");
-				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.iOS, "iossimulator-arm64", defines, false, "", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, false, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", defines, true, "static", "Full", "");
+				yield return new TestCaseData (ApplePlatform.MacOSX, "osx-arm64", defines, false, "static", "Full", "");
 			}
-			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "USE_SWIFT_WIDGETKIT", false, "static", "None", "");
+			yield return new TestCaseData (ApplePlatform.iOS, "ios-arm64", "", true, "static", "Full", "");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "compatibility");
+			yield return new TestCaseData (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "", true, "static", "Full", "disabled");
 		}
 
 		[TestCaseSource (nameof (GetSwiftBridgeTrimmingTestCases))]
-		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode)
+		public void SwiftBridgeTrimming (ApplePlatform platform, string runtimeIdentifiers, string defines, bool publishAot, string libXamarinLinkMode, string linkMode, string inlineClassGetHandle)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
@@ -4736,6 +4766,8 @@ namespace Xamarin.Tests {
 			properties ["RequireLinkWithAttributeForObjectiveCClassSearch"] = "true";
 			properties ["NoSymbolStrip"] = "true";
 			properties ["AdditionalDefineConstants"] = defines;
+			if (inlineClassGetHandle.Length > 0)
+				properties ["InlineClassGetHandle"] = inlineClassGetHandle;
 			if (publishAot) {
 				properties ["PublishAot"] = "true";
 				properties ["_IsPublishing"] = "true";
@@ -4748,8 +4780,7 @@ namespace Xamarin.Tests {
 			var executable = GetNativeExecutable (platform, appPath);
 			var symbols = Configuration.GetNativeSymbols (executable);
 			var useWidgetKit = defines.Contains ("USE_SWIFT_WIDGETKIT");
-			// NativeAOT collects bridge roots before ILC trimming; see https://github.com/dotnet/macios/issues/26850.
-			var expectAllBridges = publishAot || linkMode == "None";
+			var expectAllBridges = linkMode == "None" || (publishAot && (inlineClassGetHandle == "compatibility" || inlineClassGetHandle == "disabled"));
 			var expectStoreKit = expectAllBridges || defines.Contains ("USE_SWIFT_REVIEW");
 			var expectWidgetKit = expectAllBridges || useWidgetKit;
 			if (libXamarinLinkMode.Length == 0) {
@@ -4764,7 +4795,10 @@ namespace Xamarin.Tests {
 				if (CanExecute (platform, runtimeIdentifiers))
 					ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifiers);
 			} else if (!expectWidgetKit) {
-				Assert.That (GetLinkedWithFrameworks (executable).Any (v => v.Contains ("/WidgetKit.framework/")), Is.False, "Unused WidgetKit must not add a native framework dependency.");
+				var dependencies = GetLinkedWithFrameworks (executable);
+				Assert.That (dependencies, Has.None.Contains ("/WidgetKit.framework/"), "Unused WidgetKit must not add a native framework dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftCoreAudio.dylib"), "Unused WidgetKit must not add a Swift CoreAudio dependency.");
+				Assert.That (dependencies, Has.None.EndsWith ("/libswiftIntents.dylib"), "Unused WidgetKit must not add a Swift Intents dependency.");
 			}
 		}
 
@@ -4990,6 +5024,7 @@ namespace Xamarin.Tests {
 				Assert.That (stderrContents, Does.Contain ("Found debug mode telegraph in environment variables"), "mode");
 				Assert.That (stderrContents, Does.Contain ("Found port 123 in environment variables"), "port");
 				Assert.That (stderrContents, Does.Contain ("Found host localhost in environment variables"), "host");
+				Assert.That (stderrContents, Does.Contain ("Found connection timeout 10 in environment variables"), "connection timeout");
 				Assert.That (stderrContents, Does.Contain ("IDE Port: 123 Transport: WiFi"), "summary");
 			});
 		}

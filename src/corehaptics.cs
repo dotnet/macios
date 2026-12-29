@@ -14,12 +14,10 @@ namespace CoreHaptics {
 
 	// we are not binding the API on Mac OS X yet due to an issue on Apples side: https://github.com/xamarin/maccore/issues/1951
 #if MONOMAC || TV
-	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1130", Justification = "Compilation placeholder for unavailable platform APIs.")]
 	interface AVAudioSession { }
 #endif
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEventParameter {
@@ -36,7 +34,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticDynamicParameter {
@@ -56,7 +53,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticParameterCurveControlPoint {
@@ -72,7 +68,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticParameterCurve {
@@ -92,7 +87,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEvent {
@@ -125,7 +119,6 @@ namespace CoreHaptics {
 	interface ICHHapticParameterAttributes { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticParameterAttributes {
 		[Abstract]
@@ -144,7 +137,6 @@ namespace CoreHaptics {
 	interface ICHHapticDeviceCapability { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticDeviceCapability {
 		[Abstract]
@@ -171,7 +163,6 @@ namespace CoreHaptics {
 	interface ICHHapticPatternPlayer { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticPatternPlayer {
 		[Abstract]
@@ -202,7 +193,6 @@ namespace CoreHaptics {
 	interface ICHHapticAdvancedPatternPlayer { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticAdvancedPatternPlayer : CHHapticPatternPlayer {
 		[Abstract]
@@ -239,7 +229,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEngine {
@@ -274,7 +263,6 @@ namespace CoreHaptics {
 		NativeHandle Constructor ([NullAllowed] out NSError error);
 
 		[NoMac] // AVAudioSession is not available on macOS.
-		[MacCatalyst (13, 1)]
 		[Export ("initWithAudioSession:error:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] AVAudioSession audioSession, [NullAllowed] out NSError error);
@@ -314,7 +302,7 @@ namespace CoreHaptics {
 		[Export ("playPatternFromData:error:")]
 		bool PlayPattern (NSData data, [NullAllowed] out NSError outError);
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("playsAudioOnly")]
 		bool PlaysAudioOnly { get; set; }
 	}
@@ -322,7 +310,6 @@ namespace CoreHaptics {
 	[Static]
 	[Internal]
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	partial interface CHHapticPatternDefinitionKeys {
 		[Field ("CHHapticPatternKeyVersion")]
 		NSString VersionKey { get; }
@@ -363,17 +350,16 @@ namespace CoreHaptics {
 		[Field ("CHHapticPatternKeyParameterCurveControlPoints")]
 		NSString ParameterCurveControlPointsKey { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("CHHapticPatternKeyEventWaveformUseVolumeEnvelope")]
 		NSString EventWaveformUseVolumeEnvelopeKey { get; }
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("CHHapticPatternKeyEventWaveformLoopEnabled")]
 		NSString EventWaveformLoopEnabledKey { get; }
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CHHapticPatternDefinitionKeys")]
 	partial interface CHHapticPatternDefinition {
 		double Version { get; set; }
@@ -396,12 +382,11 @@ namespace CoreHaptics {
 		[Export ("ParameterCurveControlPointsKey")]
 		NSObject WeakParameterCurveControlPoints { get; set; }
 		[Advice ("The default value is true.")]
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		bool EventWaveformUseVolumeEnvelope { get; set; }
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticPattern {
@@ -420,7 +405,7 @@ namespace CoreHaptics {
 		[Wrap ("this (patternDefinition.GetDictionary ()!, out outError)")]
 		NativeHandle Constructor (CHHapticPatternDefinition patternDefinition, [NullAllowed] out NSError outError);
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("initWithContentsOfURL:error:")]
 		NativeHandle Constructor (NSUrl url, [NullAllowed] out NSError error);
 
@@ -436,18 +421,18 @@ namespace CoreHaptics {
 
 	[Static]
 	[Internal]
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	partial interface CHHapticAudioResourceKeys {
 		[Field ("CHHapticAudioResourceKeyUseVolumeEnvelope")]
 		NSString UseVolumeEnvelopeKey { get; }
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("CHHapticAudioResourceKeyLoopEnabled")]
 		NSString LoopEnabledKey { get; }
 
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[StrongDictionary ("CHHapticAudioResourceKeys")]
 	partial interface CHHapticAudioResourceDefinition {
 		[Advice ("The default value is true.")]

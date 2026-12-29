@@ -147,6 +147,23 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.That (dc.Dictionary [key].Handle, Is.EqualTo (dictionary.Handle), "Original dictionary");
 		}
 
+		[Test]
+		public void GetGenericDictionary_EmptyPreservesWrapper ()
+		{
+			NSObject [] entries = [];
+			using var cached = NSDictionary.FromObjectsAndKeys (entries, entries);
+			using var dictionary = new NSMutableDictionary ();
+			using var container = new NSDictionary (key, dictionary);
+			var dc = new DictionaryContainerPoker (container);
+			Assert.That (Runtime.TryGetNSObject (cached.Handle), Is.SameAs (cached), "Initial cached wrapper");
+
+			using var result = dc.GetNSDictionary_<NSString, NSNumber> (key);
+			Assert.That (result.Count, Is.EqualTo ((nuint) 0), "Count");
+			Assert.That (result.Handle, Is.Not.EqualTo (cached.Handle), "Distinct native dictionary");
+			Assert.That (Runtime.TryGetNSObject (cached.Handle), Is.SameAs (cached), "Preserved cached wrapper");
+			Assert.That (Runtime.TryGetNSObject (dictionary.Handle), Is.SameAs (dictionary), "Preserved source wrapper");
+		}
+
 		[TestCase (false)]
 		[TestCase (true)]
 		public void GetGenericDictionary_Typed (bool mutable)

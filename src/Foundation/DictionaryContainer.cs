@@ -447,7 +447,7 @@ namespace Foundation {
 		/// <typeparam name="TValue">The type of values in the stored dictionary.</typeparam>
 		/// <param name="key">The identifier of the value to get.</param>
 		/// <returns>The stored <see cref="NSDictionary{TKey,TValue}" /> if present in the dictionary, <see langword="null" /> otherwise.</returns>
-		/// <remarks>If the stored dictionary has an incompatible managed wrapper type, its entries are copied into a new typed dictionary.</remarks>
+		/// <remarks>If the stored dictionary has an incompatible managed wrapper type, its entries are copied into a new immutable typed dictionary. This snapshot does not reflect later changes to the stored dictionary.</remarks>
 		protected NSDictionary<TKey, TValue>? GetNSDictionary<TKey, TValue> (NSString key)
 			where TKey : class, INativeObject
 			where TValue : class, INativeObject
@@ -463,6 +463,11 @@ namespace Foundation {
 			var dictionary = GetNSDictionary (key);
 			if (dictionary is null)
 				return null;
+
+			if (dictionary.Count == 0) {
+				using var empty = CFDictionary.FromObjectsAndKeys ([], []);
+				return Runtime.GetNSObject<NSDictionary<TKey, TValue>> (empty.Handle);
+			}
 
 			using var pool = new NSAutoreleasePool ();
 			var keys = dictionary._AllKeys ();

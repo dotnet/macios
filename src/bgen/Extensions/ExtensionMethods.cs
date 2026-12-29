@@ -152,6 +152,18 @@ public static class ReflectionExtensions {
 		return type.GetMethods (flags).Where (m => !m.IsUnavailable (generator));
 	}
 
+	// Keep original declarations so redeclarations don't hide propagation attributes.
+	static IEnumerable<Type> GetAvailableProtocolHierarchy (this Type type, Generator generator)
+	{
+		for (var current = type; current != generator.TypeCache.System_Object; current = GetBaseType (current, generator)) {
+			if (current.IsUnavailable (generator))
+				continue;
+			yield return current;
+			foreach (var protocol in current.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)))
+				yield return protocol;
+		}
+	}
+
 	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
 	{
 		var properties = new List<PropertyInfo> (type.GetAvailableProperties (flags, generator));
@@ -165,7 +177,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GatherProperties (flags, generator)).Where (p => !p.IsUnavailable (generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
+			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)).SelectMany (p => p.GetAvailableProperties (flags, generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);
@@ -196,7 +208,7 @@ public static class ReflectionExtensions {
 						}
 					}
 
-					if (toadd)
+					if (toadd && !(generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (pinfo) && properties.Any (p => p.Name == pinfo.Name)))
 						properties.Add (pinfo);
 				}
 			}
@@ -235,7 +247,7 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			declarations.AddRange (parent.GetAvailableMethods (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GatherMethods (flags, generator)).Where (m => !m.IsUnavailable (generator))).Where (m => !m.IsSpecialName));
+			declarations.AddRange (parent.GetAvailableMethods (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)).SelectMany (p => p.GetAvailableMethods (flags, generator))).Where (m => !m.IsSpecialName));
 		}
 		foreach (var method in declarations) {
 			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))
@@ -255,7 +267,8 @@ public static class ReflectionExtensions {
 		if (parentType != generator.TypeCache.NSObject) {
 			if (generator.AttributeManager.HasAttribute<ModelAttribute> (parentType))
 				foreach (MethodInfo minfo in parentType.GetMethods ())
-					if (generator.AttributeManager.HasAttribute<ExportAttribute> (minfo) && !methods.Contains (minfo))
+					if (generator.AttributeManager.HasAttribute<ExportAttribute> (minfo) && !methods.Contains (minfo) &&
+						!(generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (minfo) && methods.Any (m => m.Name == minfo.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (minfo.GetParameters ().Select (p => p.ParameterType)))))
 						methods.Add (minfo);
 		}
 

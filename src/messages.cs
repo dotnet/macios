@@ -21,7 +21,7 @@ namespace Messages {
 		Compact,
 		/// <summary>Displays the app in the larger view over the conversation.</summary>
 		Expanded,
-		/// <summary>Displays the app inline in a message bubble in the conversation transcript.</summary>
+		/// <summary>Displays the app inline for a live message in the conversation transcript or the message input field.</summary>
 		Transcript,
 	}
 

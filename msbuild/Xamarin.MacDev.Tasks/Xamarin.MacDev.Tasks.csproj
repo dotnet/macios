@@ -49,6 +49,7 @@
 
   <!-- bgen looks up these compatibility types by name; merge duplicate polyfills instead of renaming them. -->
   <ItemGroup>
+    <ILRepackAllowedDuplicateTypes Include="System.Diagnostics.CodeAnalysis.AllowNullAttribute" />
     <ILRepackAllowedDuplicateTypes Include="System.Diagnostics.CodeAnalysis.ExperimentalAttribute" />
     <ILRepackAllowedDuplicateTypes Include="System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute" />
     <ILRepackAllowedDuplicateTypes Include="System.Runtime.Versioning.OSPlatformAttribute" />

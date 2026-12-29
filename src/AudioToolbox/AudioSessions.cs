@@ -60,8 +60,7 @@ namespace AudioToolbox {
 		/// <summary>The audio session encountered an unspecified error.</summary>
 		UnspecifiedError = 0x77686174, // 'what'
 #else
-		/// <summary>The audio session encountered an unspecified error.</summary>
-		/// <remarks>Use <see cref="UnspecifiedError2" /> instead.</remarks>
+		/// <summary>Legacy value for an unspecified audio session error. Use <see cref="UnspecifiedError2" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Obsolete ("Use 'UnspecifiedError2' instead.")]
 		UnspecifiedError = 0x77686371, // Preserve the legacy value for compatibility.

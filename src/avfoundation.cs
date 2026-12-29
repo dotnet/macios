@@ -4236,7 +4236,6 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Enumerates microphone directivity values.</summary>
-	[NoMac]
 	[MacCatalyst (13, 1)]
 	enum AVAudioDataSourcePolarPattern {
 		/// <summary>The polar pattern is unavailable or unrecognized.</summary>
@@ -4257,7 +4256,7 @@ namespace AVFoundation {
 		Subcardioid = 3,
 
 		/// <summary>Captures stereo audio using the audio session's preferred input orientation.</summary>
-		[NoTV, iOS (14, 0), MacCatalyst (14, 0)]
+		[NoTV, NoMac, iOS (14, 0), MacCatalyst (14, 0)]
 		[Field ("AVAudioSessionPolarPatternStereo")]
 		Stereo = 4,
 	}

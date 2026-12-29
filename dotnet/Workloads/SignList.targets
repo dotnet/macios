@@ -11,7 +11,7 @@
       Windows SDK package and the Windows platform package), so extract each zip into its own directory.
     -->
     <ItemGroup>
-      <_NestedZip Include="$(_WorkingDir)**\Broker.zip;$(_WorkingDir)**\Build.zip;$(_WorkingDir)**\Xamarin.PreBuilt.iOS.app.zip" />
+      <_NestedZip Include="$(_WorkingDir)**\Broker.zip;$(_WorkingDir)**\Build.zip" />
       <_NestedZip ExtractionDir="$(_NestedZipExtractionDir)%(RecursiveDir)%(Filename)" />
     </ItemGroup>
 

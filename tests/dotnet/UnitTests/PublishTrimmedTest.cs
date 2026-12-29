@@ -5,18 +5,13 @@ namespace Xamarin.Tests {
 	[TestFixture]
 	public class PublishTrimmedTest : TestBaseClass {
 		[Test]
-		[TestCase (ApplePlatform.iOS, "ios-arm64", "false")]
-		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "false")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "false")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64", "false")]
-		[TestCase (ApplePlatform.MacOSX, "osx-x64", "false")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", "false")]
-
-		[TestCase (ApplePlatform.iOS, "ios-arm64", "true")]
-		[TestCase (ApplePlatform.TVOS, "tvos-arm64", "true")]
-		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", "true")]
-		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64", "true")]
-		public void PublishTrimmedNotSupported (ApplePlatform platform, string runtimeIdentifiers, string value)
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.TVOS, "tvos-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64")]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void PublishTrimmedFalseNotSupported (ApplePlatform platform, string runtimeIdentifiers)
 		{
 			var project = "MySimpleApp";
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -25,12 +20,33 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, platform: platform);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
-			properties ["PublishTrimmed"] = value;
+			properties ["PublishTrimmed"] = "false";
 
 			var rv = DotNet.AssertBuildFailure (project_path, properties);
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
 			var linkModeName = platform == ApplePlatform.MacOSX ? "LinkMode" : "MtouchLink";
-			AssertErrorMessages (errors, $"{platform.AsString ()} projects do not support setting 'PublishTrimmed' to any value (current value: {value}). Use the '{linkModeName}' property to configure trimming behavior instead.");
+			AssertErrorMessages (errors, $"{platform.AsString ()} projects do not support setting 'PublishTrimmed' to 'false'. Set '{linkModeName}=None' instead to disable trimming for all assemblies.");
+		}
+
+		[Test]
+		[TestCase (ApplePlatform.iOS, "ios-arm64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64")]
+		public void PublishTrimmedTrueDoesNotChangeFeatureSwitches (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			// Release builds are trimmed by default, so setting PublishTrimmed=true must not change anything.
+			// Ref: https://github.com/dotnet/runtime/issues/108269
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath ("MySimpleApp", platform: platform);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = "Release";
+			var defaultFeatureSwitches = DotNet.GetItems (project_path, "RuntimeHostConfigurationOption", properties: properties);
+			Assert.That (defaultFeatureSwitches, Does.Contain ("System.Resources.UseSystemResourceKeys"), "Default feature switches");
+
+			properties ["PublishTrimmed"] = "true";
+			var featureSwitches = DotNet.GetItems (project_path, "RuntimeHostConfigurationOption", properties: properties);
+			Assert.That (featureSwitches, Is.EqualTo (defaultFeatureSwitches), "Feature switches");
 		}
 
 		[Test]

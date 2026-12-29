@@ -76,6 +76,13 @@ stages:
           artifact: '${{ parameters.uploadPrefix }}msi-binlog-redaction-script'
           continueOnError: true
       postSignSteps:
+      # The signing template only installs .NET 8, but binlogtool needs .NET 10.
+      - task: UseDotNet@2
+        displayName: Install .NET for binlog redaction
+        condition: always()
+        continueOnError: true
+        inputs:
+          version: 10.0.x
       - template: tools/devops/automation/templates/common/redact-binlogs.yml@${{ parameters.repositoryAlias }}
         parameters:
           path: $(Build.ArtifactStagingDirectory)/signing-binlogs

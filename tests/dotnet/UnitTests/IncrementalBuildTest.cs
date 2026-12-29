@@ -168,7 +168,7 @@ namespace Xamarin.Tests {
 				File.WriteAllText (Path.Combine (projectDirectory, "PackageRelease.txt"), "Release");
 			}
 			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), platform == ApplePlatform.MacCatalyst ?
-				"class MainClass { static void Main () => UIKit.UIApplication.Init (); }" :
+				"class MainClass { static void Main () => UIKit.UIApplication.Main ([]); }" :
 				"class MainClass { static int Main () => 0; }");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["CreatePackage"] = "true";

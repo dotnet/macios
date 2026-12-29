@@ -1055,6 +1055,7 @@ namespace Xamarin.Tests {
 			var dsym = Path.Combine (appPath, "..", "XTest.framework.dSYM");
 			Assert.That (dsym, Does.Exist, "Framework dSYM");
 			var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
+			Assert.That (frameworkUuids, Has.Length.EqualTo (runtimeIdentifiers.Split (';').Length), "Framework architecture count");
 			var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
 			var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsymBinary).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
 			Assert.That (dsymUuids, Is.SupersetOf (frameworkUuids), "Framework dSYM UUIDs");

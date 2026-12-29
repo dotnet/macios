@@ -14793,6 +14793,7 @@ namespace Foundation {
 		NSString FinalizeArgumentKey { get; }
 	}
 
+	/// <summary>Type identifiers for dates, addresses, phone numbers, and transit information.</summary>
 	[Static]
 	interface NSTypeIdentifier {
 		[Field ("NSTypeIdentifierDateText")]

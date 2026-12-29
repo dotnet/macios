@@ -694,7 +694,9 @@ public class TypeManager {
 				AttributeManager.HasAttribute<PartialAttribute> (t)) {
 				// skip those types that are not available
 				types.Add (t);
-			} else if (t.IsInterface && !isStrongDictionary && t.GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly).Length > 0 && !IsProtocolInterface (t, true, out _)) {
+			} else if (t.IsInterface && !isStrongDictionary &&
+				t.GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly).Length > 0 &&
+				!IsProtocolInterface (t, true, out _)) {
 				ignoredInterfaces.Add (t);
 			}
 			if (isStrongDictionary)

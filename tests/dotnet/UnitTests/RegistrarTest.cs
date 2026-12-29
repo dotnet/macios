@@ -33,7 +33,7 @@ namespace Xamarin.Tests {
 </Project>");
 			var projectPath = Path.Combine (directory, "EntryPoints.csproj");
 			var targetsPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
-			var taskAssembly = Path.Combine (Configuration.EvaluateVariable ("DOTNET_DESTDIR"), Configuration.GetSdkNuGetName (ApplePlatform.iOS), "tools", "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			var taskAssembly = Path.Combine (Configuration.GetSdkRoot (ApplePlatform.iOS), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
 			File.WriteAllText (projectPath, $@"
 <Project>
 	<PropertyGroup>

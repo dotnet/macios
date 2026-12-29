@@ -12,6 +12,7 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	[MSBuildMultiThreadableTask]
 	public class CompileProductDefinition : XamarinTask {
 		#region Inputs
 
@@ -40,19 +41,16 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			PDictionary plist;
 
-			if (File.Exists (ProductDefinition)) {
-				try {
-					plist = PDictionary.OpenFile (ProductDefinition);
-				} catch (Exception ex) {
-					LogProductDefinitionError (MSBStrings.E0010, ProductDefinition, ex.Message);
+			if (File.Exists (GetFullPath (ProductDefinition))) {
+				if (!TryOpenPList (ProductDefinition, out var openedPlist))
 					return false;
-				}
+				plist = openedPlist;
 			} else {
 				plist = new PDictionary ();
 			}
 
 			if (!string.IsNullOrEmpty (TargetArchitectures) && !Enum.TryParse (TargetArchitectures, out architectures)) {
-				LogProductDefinitionError (MSBStrings.E0012, TargetArchitectures);
+				LogProductDefinitionError (12, MSBStrings.E0012, TargetArchitectures); // Could not parse TargetArchitectures '{0}'
 				return false;
 			}
 
@@ -62,7 +60,7 @@ namespace Xamarin.MacDev.Tasks {
 			if (plist.TryGetValue<PArray> (ProductDefinitionKeys.Architectures, out var archArray)) {
 				var existingArchs = archArray.ToStringArray ();
 				if (!archStrings.SetEquals (existingArchs)) {
-					LogProductDefinitionWarning (MSBStrings.E7072, string.Join (", ", existingArchs), string.Join (", ", archStrings));
+					LogProductDefinitionWarning (7072, MSBStrings.E7072, string.Join (", ", existingArchs), string.Join (", ", archStrings)); // Package product requirement file contains architectures ({0}) which mismatches with target architectures ({1})
 				}
 			}
 
@@ -85,35 +83,29 @@ namespace Xamarin.MacDev.Tasks {
 				plist [ProductDefinitionKeys.MinimumSystemVersion] = osVersionArray;
 
 			CompiledProductDefinition = new TaskItem (Path.Combine (OutputDirectory, "Product.plist"));
-			plist.Save (CompiledProductDefinition.ItemSpec, true, false);
+			plist.Save (GetFullPath (CompiledProductDefinition.ItemSpec), true, false);
 
 			return !Log.HasLoggedErrors;
 		}
 
 		private string? GetMinimumOSVersion ()
 		{
-			PDictionary plist;
-
-			try {
-				plist = PDictionary.OpenFile (AppManifest);
-			} catch (Exception ex) {
-				Log.LogError (null, null, null, AppManifest, 0, 0, 0, 0, MSBStrings.E0010, AppManifest, ex.Message);
+			if (!TryOpenPList (AppManifest, out var plist))
 				return null;
-			}
 
 			return plist.GetMinimumSystemVersion ();
 		}
 
-		protected void LogProductDefinitionError (string format, params object [] args)
+		protected void LogProductDefinitionError (int code, string format, params object [] args)
 		{
 			// Log an error linking to the Product.plist file
-			Log.LogError (null, null, null, ProductDefinition, 0, 0, 0, 0, format, args);
+			Log.LogError (code, ProductDefinition, format, args);
 		}
 
-		protected void LogProductDefinitionWarning (string format, params object [] args)
+		protected void LogProductDefinitionWarning (int code, string format, params object [] args)
 		{
 			// Log a warning linking to the Product.plist file
-			Log.LogWarning (null, null, null, ProductDefinition, 0, 0, 0, 0, format, args);
+			Log.LogWarning (code, ProductDefinition, format, args);
 		}
 	}
 

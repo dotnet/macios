@@ -387,7 +387,7 @@ namespace Xamarin.Linker {
 			body.FinalizeGeneratedBody ();
 		}
 
-		internal void GenerateConstructINativeObject (TypeDefinition registrarType)
+		public void GenerateConstructINativeObject (TypeDefinition registrarType)
 		{
 			var createInstanceMethod = registrarType.AddMethod ("ConstructINativeObject", MethodAttributes.Private | MethodAttributes.Final | MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig, abr.ObjCRuntime_INativeObject);
 			var typeHandleParameter = createInstanceMethod.AddParameter (abr.System_RuntimeTypeHandle); // typeHandle

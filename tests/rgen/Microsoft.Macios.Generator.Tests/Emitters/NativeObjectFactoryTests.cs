@@ -267,12 +267,13 @@ public class NativeObjectFactoryTests : BaseGeneratorTestClass {
 	}
 
 	[Theory]
-	[InlineData (ReferenceKind.Ref, false)]
-	[InlineData (ReferenceKind.Ref, true)]
-	[InlineData (ReferenceKind.Out, false)]
-	[InlineData (ReferenceKind.Out, true)]
-	public void CompilesFactoryRefOutCallbackBridges (ReferenceKind referenceKind, bool nullable)
+	[InlineData (false, false)]
+	[InlineData (false, true)]
+	[InlineData (true, false)]
+	[InlineData (true, true)]
+	public void CompilesFactoryRefOutCallbackBridges (bool isOut, bool nullable)
 	{
+		var referenceKind = isOut ? ReferenceKind.Out : ReferenceKind.Ref;
 		var (input, _) = base.CreateCompilation (ApplePlatform.MacOSX, sources: $$"""
 			#nullable enable
 			#pragma warning disable APL0003

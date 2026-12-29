@@ -55,17 +55,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0004-new-refcounting-logic-requires-sgen-to-be-enabled-too"></a>
 
-- [MT0004](https://learn.microsoft.com/dotnet/ios/messages/mt0004): New refcounting logic requires SGen to be enabled too.
+- [MT0004](https://learn.microsoft.com/dotnet/ios/messages/mt0004): Failed to codesign '{0}': {1}
 <a name="MT0005"></a>
 
 <a id="mt0005-the-output-directory--does-not-exist"></a>
 
-- [MT0005](https://learn.microsoft.com/dotnet/ios/messages/mt0005): The output directory * does not exist.
+- [MT0005](https://learn.microsoft.com/dotnet/ios/messages/mt0005): Failed to codesign '{0}'
 <a name="MT0006"></a>
 
 <a id="mt0006-there-is-no-devel-platform-at--use---platformplat-to-specify-the-sdk"></a>
 
-- [MT0006](https://learn.microsoft.com/dotnet/ios/messages/mt0006): There is no devel platform at *, use --platform=PLAT to specify the SDK.
+- [MT0006](https://learn.microsoft.com/dotnet/ios/messages/mt0006): '{0}' not found.
 <a name="MT0007"></a>
 
 <a id="mt0007-the-root-assembly--does-not-exist"></a>
@@ -75,7 +75,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0008-you-should-provide-one-root-assembly-only-found--assemblies"></a>
 
-- [MT0008](https://learn.microsoft.com/dotnet/ios/messages/mt0008): You should provide one root assembly only, found # assemblies: *.
+- [MT0008](https://learn.microsoft.com/dotnet/ios/messages/mt0008): Invalid iTunesArtwork dimensions ({0}x{1}) for '{2}'.
 <a name="MT0009"></a>
 
 <a id="mt0009-error-while-loading-assemblies"></a>
@@ -100,7 +100,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0013-profiling-support-requires-sgen-to-be-enabled-too"></a>
 
-- [MT0013](https://learn.microsoft.com/dotnet/ios/messages/mt0013): Profiling support requires sgen to be enabled too.
+- [MT0013](https://learn.microsoft.com/dotnet/ios/messages/mt0013): The {0} SDK for '{1}' is not installed.
 <a name="MT0014"></a>
 
 <a id="mt0014-the-ios--sdk-does-not-support-building-applications-targeting"></a>
@@ -110,7 +110,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0015-invalid-abi--supported-abis-are-i386-x86_64--armv7-armv7llvm-armv7llvmthumb2-armv7s-armv7sllvm-armv7sllvmthumb2-arm64-and-arm64llvm"></a>
 
-- [MT0015](https://learn.microsoft.com/dotnet/ios/messages/mt0015): Invalid ABI: *. Supported ABIs are: i386, x86_64,  armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, arm64 and arm64+llvm.
+- [MT0015](https://learn.microsoft.com/dotnet/ios/messages/mt0015): Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.
 <a name="MT0016"></a>
 
 <a id="mt0016-the-option--has-been-deprecated"></a>
@@ -150,7 +150,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0023-application-name-exe-conflicts-with-another-user-assembly"></a>
 
-- [MT0023](https://learn.microsoft.com/dotnet/ios/messages/mt0023): Application name '*.exe' conflicts with another user assembly.
+- [MT0023](https://learn.microsoft.com/dotnet/ios/messages/mt0023): Cannot have more than 1 iTunesMetadata.plist.
 <a name="MT0024"></a>
 
 <a id="mt0024-could-not-find-required-file"></a>
@@ -160,7 +160,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0025-no-sdk-version-was-provided-please-add---sdkxy-to-specify-which-ios-sdk-should-be-used-to-build-your-application"></a>
 
-- [MT0025](https://learn.microsoft.com/dotnet/ios/messages/mt0025): No SDK version was provided. Please add `--sdk=X.Y` to specify which iOS SDK should be used to build your application.
+- [MT0025](https://learn.microsoft.com/dotnet/ios/messages/mt0025): Could not parse the SDK version '{0}'
 <a name="MT0026"></a>
 
 <a id="mt0026-could-not-parse-the-command-line-argument"></a>
@@ -265,17 +265,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0049-framework-is-supported-only-if-deployment-target-is-80-or-later--features-might-not-work-correctly"></a>
 
-- [MT0049](https://learn.microsoft.com/dotnet/ios/messages/mt0049): \*.framework is supported only if deployment target is 8.0 or later. \* features might not work correctly.
+- [MT0049](https://learn.microsoft.com/dotnet/ios/messages/mt0049): Could not locate the provisioning profile with a Name or UUID of {0}.
 <a name="MT0051"></a>
 
 <a id="mt0051-xamarinios--requires-xcode-50-or-later-the-current-xcode-version-found-in--is"></a>
 
-- [MT0051](https://learn.microsoft.com/dotnet/ios/messages/mt0051): Xamarin.iOS \* requires Xcode 5.0 or later. The current Xcode version (found in \*) is \*.
+- [MT0051](https://learn.microsoft.com/dotnet/ios/messages/mt0051): Unknown native reference type for '{0}'.
 <a name="MT0052"></a>
 
 <a id="mt0052-no-command-specified"></a>
 
-- [MT0052](https://learn.microsoft.com/dotnet/ios/messages/mt0052): No command specified.
+- [MT0052](https://learn.microsoft.com/dotnet/ios/messages/mt0052): Dynamic native references are not supported: '{0}'
 <a name="MT0054"></a>
 
 <a id="mt0054-unable-to-canonicalize-the-path"></a>
@@ -325,17 +325,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0063-cannot-find-the-executable-in-the-extension--no-cfbundleexecutable-entry-in-its-infoplist"></a>
 
-- [MT0063](https://learn.microsoft.com/dotnet/ios/messages/mt0063): Cannot find the executable in the extension * (no CFBundleExecutable entry in its Info.plist)
+- [MT0063](https://learn.microsoft.com/dotnet/ios/messages/mt0063): No device model information found.
 <a name="MT0064"></a>
 
 <a id="mt0064-xamarinios-only-supports-embedded-frameworks-with-unified-projects"></a>
 
-- [MT0064](https://learn.microsoft.com/dotnet/ios/messages/mt0064): Xamarin.iOS only supports embedded frameworks with Unified projects.
+- [MT0064](https://learn.microsoft.com/dotnet/ios/messages/mt0064): No iOS version information found.
 <a name="MT0065"></a>
 
 <a id="mt0065-xamarinios-only-supports-embedded-frameworks-when-deployment-target-is-at-least-80-current-deployment-target--embedded-frameworks"></a>
 
-- [MT0065](https://learn.microsoft.com/dotnet/ios/messages/mt0065): Xamarin.iOS only supports embedded frameworks when deployment target is at least 8.0 (current deployment target: \* embedded frameworks: \*)
+- [MT0065](https://learn.microsoft.com/dotnet/ios/messages/mt0065): Resources rules file '{0}' not found.
 <a name="MT0066"></a>
 
 <a id="mt0066-invalid-build-registrar-assembly"></a>
@@ -365,7 +365,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0072-extensions-are-not-supported-for-the-platform"></a>
 
-- [MT0072](https://learn.microsoft.com/dotnet/ios/messages/mt0072): Extensions are not supported for the platform '*'.
+- [MT0072](https://learn.microsoft.com/dotnet/ios/messages/mt0072): The App Extension '{0}' does not specify a CFBundleVersion
 <a name="MT0073"></a>
 
 <a id="mt0073-xamarinios--does-not-support-a-deployment-target-of--the-minimum-is--please-select-a-newer-deployment-target-in-your-projects-infoplist"></a>
@@ -385,37 +385,37 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0076-no-architecture-specified-using-the---abi-argument-an-architecture-is-required-for--projects"></a>
 
-- [MT0076](https://learn.microsoft.com/dotnet/ios/messages/mt0076): No architecture specified (using the --abi argument). An architecture is required for * projects.
+- [MT0076](https://learn.microsoft.com/dotnet/ios/messages/mt0076): The Watch App '{0}' has a CFBundleShortVersionString ({1}) that does not match the main app bundle's CFBundleShortVersionString ({2})
 <a name="MT0077"></a>
 
 <a id="mt0077-watchos-projects-must-be-extensions"></a>
 
-- [MT0077](https://learn.microsoft.com/dotnet/ios/messages/mt0077): WatchOS projects must be extensions.
+- [MT0077](https://learn.microsoft.com/dotnet/ios/messages/mt0077): The Watch App '{0}' does not specify a CFBundleVersion
 <a name="MT0078"></a>
 
 <a id="mt0078-incremental-builds-are-enabled-with-a-deployment-target--80-currently--this-is-not-supported-the-resulting-application-will-not-launch-on-ios-9-so-the-deployment-target-will-be-set-to-80"></a>
 
-- [MT0078](https://learn.microsoft.com/dotnet/ios/messages/mt0078): Incremental builds are enabled with a deployment target < 8.0 (currently *). This is not supported (the resulting application will not launch on iOS 9), so the deployment target will be set to 8.0.
+- [MT0078](https://learn.microsoft.com/dotnet/ios/messages/mt0078): The Watch App '{0}' has a CFBundleVersion ({1}) that does not match the main app bundle's CFBundleVersion ({2})
 <a name="MT0079"></a>
 
 <a id="mt0079-the-recommended-xcode-version-for-xamarinios--is-xcode--or-later-the-current-xcode-version-found-in--is"></a>
 
-- [MT0079](https://learn.microsoft.com/dotnet/ios/messages/mt0079): The recommended Xcode version for Xamarin.iOS \* is Xcode \* or later. The current Xcode version (found in \*) is \*.
+- [MT0079](https://learn.microsoft.com/dotnet/ios/messages/mt0079): The Watch Extension '{0}' does not specify a CFBundleShortVersionString)
 <a name="MT0080"></a>
 
 <a id="mt0080-disabling-newrefcount---new-refcountfalse-is-deprecated"></a>
 
-- [MT0080](https://learn.microsoft.com/dotnet/ios/messages/mt0080): Disabling NewRefCount, --new-refcount:false, is deprecated.
+- [MT0080](https://learn.microsoft.com/dotnet/ios/messages/mt0080): The Watch Extension '{0}' has a CFBundleShortVersionString ({1}) that does not match the main app bundle's CFBundleShortVersionString ({2})
 <a name="MT0081"></a>
 
 <a id="mt0081-the-command-line-argument---download-crash-report-also-requires---download-crash-report-to"></a>
 
-- [MT0081](https://learn.microsoft.com/dotnet/ios/messages/mt0081): The command line argument --download-crash-report also requires --download-crash-report-to.
+- [MT0081](https://learn.microsoft.com/dotnet/ios/messages/mt0081): The Watch Extension '{0}' does not specify a CFBundleVersion
 <a name="MT0082"></a>
 
 <a id="mt0082-repl---enable-repl-is-only-supported-when-linking-is-not-used---nolink"></a>
 
-- [MT0082](https://learn.microsoft.com/dotnet/ios/messages/mt0082): REPL (--enable-repl) is only supported when linking is not used (--nolink).
+- [MT0082](https://learn.microsoft.com/dotnet/ios/messages/mt0082): The Watch Extension '{0}' has a CFBundleVersion ({1}) that does not match the main app bundle's CFBundleVersion ({2})
 <a name="MT0083"></a>
 
 <a id="mt0083-asm-only-bitcode-is-not-supported-on-watchos-use-either---bitcodemarker-or---bitcodefull"></a>
@@ -425,7 +425,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0084-bitcode-is-not-supported-in-the-simulator-do-not-pass---bitcode-when-building-for-the-simulator"></a>
 
-- [MT0084](https://learn.microsoft.com/dotnet/ios/messages/mt0084): Bitcode is not supported in the simulator. Do not pass --bitcode when building for the simulator.
+- [MT0084](https://learn.microsoft.com/dotnet/ios/messages/mt0084): Could not locate the {0} '{1}' SDK at path '{}'
 <a name="MT0085"></a>
 
 <a id="mt0085-no-reference-to--was-found-it-will-be-added-automatically"></a>
@@ -435,7 +435,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0086-a-target-framework---target-framework-must-be-specified-when-building-for-tvos-or-watchos"></a>
 
-- [MT0086](https://learn.microsoft.com/dotnet/ios/messages/mt0086): A target framework (--target-framework) must be specified when building for TVOS or WatchOS.
+- [MT0086](https://learn.microsoft.com/dotnet/ios/messages/mt0086): Could not find a valid Xcode developer path
 <a name="MT0087"></a>
 
 <a id="mt0087-incremental-builds---fastdev-is-not-supported-with-the-boehm-gc-incremental-builds-will-be-disabled"></a>
@@ -455,17 +455,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0091-this-version-of-xamarinios-requires-the--sdk-shipped-with-xcode--either-upgrade-xcode-to-get-the-required-header-files-or-set-the-managed-linker-behaviour-to-link-framework-sdks-only-to-try-to-avoid-the-new-apis"></a>
 
-- [MT0091](https://learn.microsoft.com/dotnet/ios/messages/mt0091): This version of Xamarin.iOS requires the \* SDK (shipped with Xcode \*). Either upgrade Xcode to get the required header files or set the managed linker behaviour to Link Framework SDKs Only (to try to avoid the new APIs).
+- [MT0091](https://learn.microsoft.com/dotnet/ios/messages/mt0091): File not found: {0}
 <a name="MT0093"></a>
 
 <a id="mt0093-could-not-find-mlaunch"></a>
 
-- [MT0093](https://learn.microsoft.com/dotnet/ios/messages/mt0093): Could not find 'mlaunch'.
+- [MT0093](https://learn.microsoft.com/dotnet/ios/messages/mt0093): Partial Info.plist file was not generated: {0}
 <a name="MT0095"></a>
 
 <a id="mt0095-aot-files-could-not-be-copied-to-the-destination-directory-dest-error"></a>
 
-- [MT0095](https://learn.microsoft.com/dotnet/ios/messages/mt0095): Aot files could not be copied to the destination directory {dest}: {error}
+- [MT0095](https://learn.microsoft.com/dotnet/ios/messages/mt0095): Failed to parse altool output: {0}.             Output: {1}
 <a name="MT0096"></a>
 
 <a id="mt0096-no-reference-to-xamariniosdll-was-found"></a>
@@ -480,17 +480,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0100-invalid-assembly-build-target"></a>
 
-- [MT0100](https://learn.microsoft.com/dotnet/ios/messages/mt0100): Invalid assembly build target: '*'.
+- [MT0100](https://learn.microsoft.com/dotnet/ios/messages/mt0100): The path '{0}' would result in a file outside of the app bundle and cannot be used.
 <a name="MT0101"></a>
 
 <a id="mt0101-the-assembly--is-specified-multiple-times-in---assembly-build-target-arguments"></a>
 
-- [MT0101](https://learn.microsoft.com/dotnet/ios/messages/mt0101): The assembly '*' is specified multiple times in --assembly-build-target arguments.
+- [MT0101](https://learn.microsoft.com/dotnet/ios/messages/mt0101): Info.plist files should have a Build Action of 'None'.
 <a name="MT0102"></a>
 
 <a id="mt0102-the-assemblies--and--have-the-same-target-name--but-different-targets--and"></a>
 
-- [MT0102](https://learn.microsoft.com/dotnet/ios/messages/mt0102): The assemblies '\*' and '\*' have the same target name ('\*'), but different targets ('\*' and '*').
+- [MT0102](https://learn.microsoft.com/dotnet/ios/messages/mt0102): The name '{0}' is reserved and cannot be used.
 <a name="MT0103"></a>
 
 <a id="mt0103-the-static-object--contains-more-than-one-assembly--but-each-static-object-must-correspond-with-exactly-one-assembly"></a>
@@ -515,12 +515,12 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0108-the-assembly-build-target--did-not-match-any-assemblies"></a>
 
-- [MT0108](https://learn.microsoft.com/dotnet/ios/messages/mt0108): The assembly build target '*' did not match any assemblies.
+- [MT0108](https://learn.microsoft.com/dotnet/ios/messages/mt0108): Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.
 <a name="MT0109"></a>
 
 <a id="mt0109-the-assembly-0-was-loaded-from-a-different-path-than-the-provided-path-provided-path-1-actual-path-2"></a>
 
-- [MT0109](https://learn.microsoft.com/dotnet/ios/messages/mt0109): The assembly '{0}' was loaded from a different path than the provided path (provided path: {1}, actual path: {2}).
+- [MT0109](https://learn.microsoft.com/dotnet/ios/messages/mt0109): Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.
 <a name="MT0110"></a>
 
 <a id="mt0110-incremental-builds-have-been-disabled-because-this-version-of-xamarinios-does-not-support-incremental-builds-in-projects-that-include-third-party-binding-libraries-and-that-compiles-to-bitcode"></a>
@@ -535,17 +535,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0112-native-code-sharing-has-been-disabled-because"></a>
 
-- [MT0112](https://learn.microsoft.com/dotnet/ios/messages/mt0112): Native code sharing has been disabled because *
+- [MT0112](https://learn.microsoft.com/dotnet/ios/messages/mt0112): Entitlements.plist template '{0}' not found.
 <a name="MT0113"></a>
 
 <a id="mt0113-native-code-sharing-has-been-disabled-for-the-extension--because"></a>
 
-- [MT0113](https://learn.microsoft.com/dotnet/ios/messages/mt0113): Native code sharing has been disabled for the extension '*' because *.
+- [MT0113](https://learn.microsoft.com/dotnet/ios/messages/mt0113): Error loading Entitlements.plist template '{0}': {1}
 <a name="MT0115"></a>
 
 <a id="mt0115-it-is-recommended-to-reference-dynamic-symbols-using-code---dynamic-symbol-modecode-when-bitcode-is-enabled"></a>
 
-- [MT0115](https://learn.microsoft.com/dotnet/ios/messages/mt0115): It is recommended to reference dynamic symbols using code (--dynamic-symbol-mode=code) when bitcode is enabled.
+- [MT0115](https://learn.microsoft.com/dotnet/ios/messages/mt0115): Error writing archived-expanded-entitlements.xcent file: {0}
 <a name="MT0116"></a>
 
 <a id="mt0116-invalid-architecture-arch-32-bit-architectures-are-not-supported-when-deployment-target-is-11-or-later-make-sure-the-project-does-not-build-for-a-32-bit-architecture"></a>
@@ -555,17 +555,17 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0117-cant-launch-a-32-bit-app-on-a-simulator-that-only-supports-64-bit"></a>
 
-- [MT0117](https://learn.microsoft.com/dotnet/ios/messages/mt0117): Can't launch a 32-bit app on a simulator that only supports 64-bit.
+- [MT0117](https://learn.microsoft.com/dotnet/ios/messages/mt0117): {0} exited with code {1}
 <a name="MT0118"></a>
 
 <a id="mt0118-aot-files-could-not-be-found-at-the-expected-directory-msymdir"></a>
 
-- [MT0118](https://learn.microsoft.com/dotnet/ios/messages/mt0118): Aot files could not be found at the expected directory '{msymdir}'.
+- [MT0118](https://learn.microsoft.com/dotnet/ios/messages/mt0118): {0} exited with code {1}: {2}
 <a name="MT0123"></a>
 
 <a id="mt0123-the-executable-assembly--does-not-reference"></a>
 
-- [MT0123](https://learn.microsoft.com/dotnet/ios/messages/mt0123): The executable assembly \* does not reference \*.
+- [MT0123](https://learn.microsoft.com/dotnet/ios/messages/mt0123): Package creation failed. Could not parse extra arguments.
 <a name="MT0124"></a>
 
 <a id="mt0124-could-not-set-the-current-language-to-lang-according-to-langlang-exception"></a>
@@ -630,7 +630,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0137-cannot-find-the-assembly-assembly-referenced-by-an-attribute-in-assembly"></a>
 
-- [MT0137](https://learn.microsoft.com/dotnet/ios/messages/mt0137): Cannot find the assembly {assembly}, referenced by an attribute in {assembly}.
+- [MT0137](https://learn.microsoft.com/dotnet/ios/messages/mt0137): No installed provisioning profiles match the bundle identifier.
 <a name="MT0140"></a>
 
 <a id="mt0140-file-framework_filename-is-not-a-valid-framework"></a>
@@ -640,7 +640,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0141-the-interpreter-is-not-supported-in-the-simulator-switching-to-repl-which-provide-the-same-extra-features-on-the-simulator"></a>
 
-- [MT0141](https://learn.microsoft.com/dotnet/ios/messages/mt0141): The interpreter is not supported in the simulator. Switching to REPL which provide the same extra features on the simulator.
+- [MT0141](https://learn.microsoft.com/dotnet/ios/messages/mt0141): Project bundle identifier '{0}' does not match specified provisioning profile '{1}'
 <a name="MT0142"></a>
 
 <a id="mt0142-cannot-find-the-assembly-assembly-passed-as-an-argument-to---interpreter"></a>
@@ -650,12 +650,12 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt0145-please-use-device-specific-builds-on-watchos-when-building-for-debug"></a>
 
-- [MT0145](https://learn.microsoft.com/dotnet/ios/messages/mt0145): Please use device specific builds on WatchOS when building for Debug.
+- [MT0145](https://learn.microsoft.com/dotnet/ios/messages/mt0145): No {0} signing identities match the specified provisioning profile '{1}'.
 <a name="MT0146"></a>
 
 <a id="mt0146-arm64_32-debug-mode-requires---interpreterall-forcing-it"></a>
 
-- [MT0146](https://learn.microsoft.com/dotnet/ios/messages/mt0146): ARM64_32 Debug mode requires --interpreter[=all], forcing it.
+- [MT0146](https://learn.microsoft.com/dotnet/ios/messages/mt0146): Bundle identifier '{0}' does not match any installed provisioning profile for selected signing identity '{0}'.
 <a name="MM0148"></a>
 
 <a id="mm0148-unable-to-parse-the-linker-flags-linker_flags-from-the-linkwith-attribute-for-the-library-library-in-assembly--exception"></a>
@@ -2533,6 +2533,11 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="mt7200-the-framework--has-an-incorrectly-capitalized-extension-rename-it-to-use-the-lowercase-framework-extension-to-ensure-it-is-linked-and-bundled-correctly"></a>
 
 - [MT7200](https://learn.microsoft.com/dotnet/ios/messages/mt7200): The framework '*' has an incorrectly capitalized extension. Rename it to use the lowercase '.framework' extension to ensure it is linked and bundled correctly.
+<a name="MT7207"></a>
+
+<a id="mt7207-creating-a-nuget-package-for-instance-with-dotnet-pack-is-not-supported-for-app-or-app-extension-projects"></a>
+
+- [MT7207](https://learn.microsoft.com/dotnet/ios/messages/mt7207): Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.
 <a name="MT7239"></a>
 
 <a id="mt7239-the--value--in-infoplist-refers-to-a-directory-that-does-not-exist"></a>

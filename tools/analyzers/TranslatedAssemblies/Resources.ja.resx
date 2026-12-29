@@ -13,12 +13,30 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="UIButtonConstructorTitle" xml:space="preserve">
-    <value>Do not use the factory-backed UIButton constructor when subclassing</value>
+    <value>サブクラス化する場合は、ファクトリでサポートされる UIButton コンストラクターを使用しないでください</value>
   </data>
   <data name="UIButtonConstructorMessage" xml:space="preserve">
-    <value>UIButton(UIButtonType) cannot initialize a UIButton subclass because it wraps an object returned by a native factory. Use a supported base constructor when subclassing.</value>
+    <value>UIButton(UIButtonType) は、ネイティブ ファクトリが返すオブジェクトをラップしているため、UIButton サブクラスを初期化できません。サブクラス化する場合は、サポートされている基底コンストラクターを使用してください。</value>
   </data>
   <data name="UIButtonConstructorDescription" xml:space="preserve">
-    <value>UIButton(UIButtonType) calls the native buttonWithType: factory on UIButton, rather than initializing a native instance of the managed subclass. Use the default constructor or another supported initializer when subclassing. Direct construction with new UIButton(type) is valid.</value>
+    <value>UIButton(UIButtonType) は、マネージド サブクラスのネイティブ インスタンスを初期化するのではなく、UIButton のネイティブな buttonWithType: ファクトリを呼び出します。サブクラス化する場合は、既定のコンストラクターまたはサポートされている別の初期化子を使用してください。new UIButton(type) による直接構築は有効です。</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>NSCell サブクラスで NativeHandle コンストラクターを宣言します</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>NSCell サブクラス '{0}' には、単一の ObjCRuntime.NativeHandle 引数を受け取るコンストラクターがありません。コピーされたネイティブ セルをマネージド インスタンスでラップできるように、このコンストラクターを追加します。</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>ネイティブ NSCell のコピーでは、マネージド コンストラクターを呼び出さずにインスタンスが作成されることがあります。具象マネージド サブクラスごとに、独自の NativeHandle コンストラクターが必要です。コンストラクターは継承されません。</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>NSCell サブクラスで管理コピーを実装する</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>NSCell サブクラス '{0}' には Copy (NSZone) の実装がありません。ネイティブ セルのコピー時にマネージド状態をコピーするには、このメソッドをオーバーライドします。</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>ネイティブ NSCell のコピーでは、マネージド フィールドはコピーされません。必要なマネージド状態をコピーする copyWithZone: を実装または継承します。</value>
   </data>
 </root>

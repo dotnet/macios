@@ -5,6 +5,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Xml;
 
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -97,7 +98,7 @@ namespace Xamarin.MacDev.Tasks {
 													// Compute the publish folder type if it's not specified
 				var publishFolderType = item.GetPublishFolderType ();
 				if (publishFolderType == PublishFolderType.Unset) {
-					publishFolderType = ComputePublishFolderType (list, item);
+					publishFolderType = ComputePublishFolderType (ResolvedFileToPublish, item);
 					item.SetMetadata ("PublishFolderType", publishFolderType.ToString ());
 				}
 
@@ -185,9 +186,52 @@ namespace Xamarin.MacDev.Tasks {
 				list.Add (item);
 			}
 
+			foreach (var item in list) {
+				switch (item.GetPublishFolderType ()) {
+				case PublishFolderType.StaticLibrary:
+				case PublishFolderType.DynamicLibrary:
+				case PublishFolderType.PluginLibrary:
+				case PublishFolderType.AppleFramework:
+				case PublishFolderType.CompressedAppleFramework:
+					ApplyNativeLibraryManifest (item);
+					break;
+				}
+			}
+
 			UpdatedResolvedFileToPublish = list.ToArray ();
 
 			return !Log.HasLoggedErrors;
+		}
+
+		static string GetNativeLibraryManifestPath (string path)
+		{
+			if (TryGetFrameworkDirectory (path, out var frameworkDirectory) && frameworkDirectory is not null)
+				path = frameworkDirectory;
+			if (path.EndsWith (".zip", StringComparison.OrdinalIgnoreCase))
+				path = Path.ChangeExtension (path, null);
+			return Path.ChangeExtension (path, ".manifest");
+		}
+
+		void ApplyNativeLibraryManifest (ITaskItem item)
+		{
+			var manifest = GetNativeLibraryManifestPath (item.ItemSpec);
+			if (!File.Exists (GetFullPath (manifest)))
+				return;
+
+			try {
+				var document = new XmlDocument ();
+				document.LoadXmlWithoutNetworkAccess (File.ReadAllText (GetFullPath (manifest)));
+				var name = Path.GetFileName (item.ItemSpec);
+				var references = document.DocumentElement?.SelectNodes ("NativeReference");
+				var matches = references?.Cast<XmlNode> ().Where (v => v.Attributes? ["Name"]?.Value == name).ToArray ();
+				if (document.DocumentElement?.Name != "BindingAssembly" || matches is null || matches.Length != 1) {
+					Log.LogError (7299, null, MSBStrings.E7299 /* The native library manifest '{0}' must contain a BindingAssembly element with a NativeReference named '{1}'. */, manifest, name);
+					return;
+				}
+				ResolveNativeReferences.ApplyManifestMetadata (Log, item, matches [0], manifest);
+			} catch (Exception e) when (e is XmlException || e is IOException || e is UnauthorizedAccessException) {
+				Log.LogErrorFromException (e, true, false, manifest);
+			}
 		}
 
 		static string RemoveExtension (string path, string extension)
@@ -276,23 +320,45 @@ namespace Xamarin.MacDev.Tasks {
 
 			var metadata = item.GetMetadata ("CopyToOutputDirectory");
 			if (!string.IsNullOrEmpty (metadata)) {
-				Log.LogWarning (MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToOutputDirectory");
+				Log.LogWarning (7090, null, MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToOutputDirectory");
 				return;
 			}
 
 			metadata = item.GetMetadata ("CopyToPublishDirectory");
 			if (!string.IsNullOrEmpty (metadata)) {
-				Log.LogWarning (MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToPublishDirectory");
+				Log.LogWarning (7090, null, MSBStrings.E7090 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item. */, publishFolderType, item.ItemSpec, "CopyToPublishDirectory");
 				return;
 			}
 
-			Log.LogWarning (MSBStrings.E7088 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. */, publishFolderType, item.ItemSpec);
+			Log.LogWarning (7088, null, MSBStrings.E7088 /* The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. */, publishFolderType, item.ItemSpec);
 		}
 
 		// 'item' is not supposed to have a PublishFolderType set
-		PublishFolderType ComputePublishFolderType (IList<ITaskItem> items, ITaskItem item)
+		PublishFolderType ComputePublishFolderType (IList<ITaskItem> items, ITaskItem item, bool checkNativeLibraryManifest = true)
 		{
 			var filename = item.ItemSpec;
+			if (checkNativeLibraryManifest && filename.EndsWith (".manifest", StringComparison.OrdinalIgnoreCase) && items.Any (v => {
+				var path = v.GetMetadata ("FullPath");
+				if (!(TryGetFrameworkDirectory (path, out _) ||
+					path.EndsWith (".a", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".so", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".framework.zip", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) ||
+					path == item.GetMetadata ("FullPath") ||
+					GetNativeLibraryManifestPath (path) != item.GetMetadata ("FullPath"))
+					return false;
+				var type = v.GetPublishFolderType ();
+				if (type == PublishFolderType.Unset)
+					type = ComputePublishFolderType (items, v, false);
+				return type == PublishFolderType.StaticLibrary ||
+					type == PublishFolderType.DynamicLibrary ||
+					type == PublishFolderType.PluginLibrary ||
+					type == PublishFolderType.AppleFramework ||
+					type == PublishFolderType.CompressedAppleFramework;
+			}))
+				return PublishFolderType.None;
+
 			var targetPath = item.GetMetadata ("TargetPath");
 			if (!string.IsNullOrEmpty (targetPath))
 				filename = Path.Combine (Path.GetDirectoryName (filename)!, Path.GetFileName (targetPath));
@@ -376,7 +442,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			// no other files are copied
 
-			Log.LogWarning (MSBStrings.E7089 /* The file '{0}' does not specify a 'PublishFolderType' metadata, and a default value could not be calculated. The file will not be copied to the app bundle. */, item.ItemSpec);
+			Log.LogWarning (7089, null, MSBStrings.E7089 /* The file '{0}' does not specify a 'PublishFolderType' metadata, and a default value could not be calculated. The file will not be copied to the app bundle. */, item.ItemSpec);
 
 			return PublishFolderType.None;
 		}

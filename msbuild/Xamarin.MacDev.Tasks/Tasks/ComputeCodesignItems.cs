@@ -66,7 +66,10 @@ namespace Xamarin.MacDev.Tasks {
 			// Make sure AppBundleDir has a trailing slash
 			var appBundlePath = PathUtils.EnsureTrailingSlash (Path.GetFullPath (AppBundleDir)!);
 			var appBundleStampPath = Path.Combine (CodesignStampPath, Path.GetFileName (appBundlePath.TrimEnd (Path.DirectorySeparatorChar)));
-			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath);
+			var bundlePaths = CodesignBundle
+				.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (Path.Combine (appBundlePath, "..", v.ItemSpec))))
+				.ToArray ();
+			var codesignItems = ExpandCodesignItems (appBundlePath, appBundleStampPath, out var customLibraries);
 			if (Log.HasLoggedErrors)
 				return false;
 			var explicitPaths = new HashSet<string> (codesignItems.Select (v => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (v.ItemSpec))), StringComparer.Ordinal);
@@ -118,8 +121,13 @@ namespace Xamarin.MacDev.Tasks {
 			//  - *.xpc directories
 			foreach (var bundle in CodesignBundle) {
 				var bundlePath = Path.Combine (Path.GetDirectoryName (Path.GetDirectoryName (appBundlePath)!)!, bundle.ItemSpec);
+				var canonicalBundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+				var nestedBundlePaths = bundlePaths.Where (v => v.StartsWith (PathUtils.EnsureTrailingSlash (canonicalBundlePath), StringComparison.OrdinalIgnoreCase)).ToArray ();
 				var filesToSign = FindFilesToSign (bundlePath);
 				foreach (var lib in filesToSign) {
+					// Explicit nested bundles provide their own signing metadata, including for their libraries.
+					if (nestedBundlePaths.Any (v => string.Equals (v, lib, StringComparison.OrdinalIgnoreCase) || lib.StartsWith (PathUtils.EnsureTrailingSlash (v), StringComparison.OrdinalIgnoreCase)))
+						continue;
 					if (explicitPaths.Contains (PathUtils.ResolveSymbolicLinks (Path.GetFullPath (lib))))
 						continue;
 					var pathInBundle = lib.Substring (appBundlePath.Length);
@@ -171,15 +179,15 @@ namespace Xamarin.MacDev.Tasks {
 				for (var i = 1; i < all.Length; i++) {
 					var nextMetadata = all [i].CloneCustomMetadataToDictionary ();
 					if (nextMetadata.Count != firstMetadata.Count) {
-						Log.LogWarning (MSBStrings.W7095, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata for one are: '{1}', while the metadata for the other are: '{2}' */ all [0].ItemSpec, string.Join (", ", firstMetadata.Keys.OrderBy (v => v)), string.Join (", ", nextMetadata.Keys.OrderBy (v => v)));
+						Log.LogWarning (7095, null, MSBStrings.W7095, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata for one are: '{1}', while the metadata for the other are: '{2}' */ all [0].ItemSpec, string.Join (", ", firstMetadata.Keys.OrderBy (v => v)), string.Join (", ", nextMetadata.Keys.OrderBy (v => v)));
 					} else {
 						foreach (var kvp in firstMetadata) {
 							if (!nextMetadata.TryGetValue (kvp.Key, out var nextValue)) {
-								Log.LogWarning (MSBStrings.W7096, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}={2}' has been set for one item, but not the other. */ all [0].ItemSpec, kvp.Key, kvp.Value);
+								Log.LogWarning (7096, null, MSBStrings.W7096, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}={2}' has been set for one item, but not the other. */ all [0].ItemSpec, kvp.Key, kvp.Value);
 								continue;
 							}
 							if (nextValue != kvp.Value) {
-								Log.LogWarning (MSBStrings.W7097, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}' has different values for each item (once it's '{2}', another time it's '{3}'). */ all [0].ItemSpec, kvp.Key, kvp.Value, nextValue);
+								Log.LogWarning (7097, null, MSBStrings.W7097, /* Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}' has different values for each item (once it's '{2}', another time it's '{3}'). */ all [0].ItemSpec, kvp.Key, kvp.Value, nextValue);
 								continue;
 							}
 						}
@@ -188,14 +196,66 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
+			foreach (var item in output) {
+				var path = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (item.ItemSpec));
+				if (bundlePaths.Contains (path, StringComparer.OrdinalIgnoreCase) || path.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					ValidateHardenedRuntime (item, path, customLibraries);
+			}
+
 			OutputCodesignItems = output.ToArray ();
 
 			return !Log.HasLoggedErrors;
 		}
 
-		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath)
+		void ValidateHardenedRuntime (ITaskItem bundle, string bundlePath, IEnumerable<string> customLibraries)
+		{
+			if (Platform != ApplePlatform.MacOSX && Platform != ApplePlatform.MacCatalyst)
+				return;
+			if (!string.Equals (bundle.GetMetadata ("CodesignUseHardenedRuntime"), "true", StringComparison.OrdinalIgnoreCase) || bundle.GetMetadata ("CodesignSigningKey") != "-")
+				return;
+
+			bundlePath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (bundlePath));
+			var library = FindFilesToSign (bundlePath)
+				.Where (v => v.EndsWith (".dylib", StringComparison.OrdinalIgnoreCase) || v.EndsWith (".framework", StringComparison.OrdinalIgnoreCase))
+				.Concat (customLibraries)
+				.FirstOrDefault (v => IsInBundle (v, bundlePath));
+			if (library is null)
+				return;
+
+			var entitlementsPath = ResolvePath (bundle, bundle.GetMetadata ("CodesignEntitlements"));
+			if (!string.IsNullOrEmpty (entitlementsPath)) {
+				PDictionary entitlements;
+				try {
+					entitlements = PDictionary.OpenFile (entitlementsPath);
+				} catch (Exception ex) {
+					Log.LogError (113, null, MSBStrings.E0113, entitlementsPath, ex.Message); // Error loading Entitlements.plist template '{0}': {1}
+					return;
+				}
+				if (entitlements.TryGetValue ("com.apple.security.cs.disable-library-validation", out PBoolean? disabled) && disabled.Value)
+					return;
+			}
+
+			Log.LogError (7295, null, MSBStrings.E7295, bundle.ItemSpec, library); // The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.
+		}
+
+		static bool IsInBundle (string path, string bundlePath)
+		{
+			for (var directory = Path.GetDirectoryName (path); directory is not null; directory = Path.GetDirectoryName (directory)) {
+				if (string.Equals (directory, bundlePath, StringComparison.OrdinalIgnoreCase))
+					return true;
+				// Nested executable bundles have their own library validation settings.
+				if (directory.EndsWith (".app", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".appex", StringComparison.OrdinalIgnoreCase) ||
+					directory.EndsWith (".xpc", StringComparison.OrdinalIgnoreCase))
+					return false;
+			}
+			return false;
+		}
+
+		List<ITaskItem> ExpandCodesignItems (string appBundlePath, string appBundleStampPath, out List<string> customLibraries)
 		{
 			var output = new List<ITaskItem> ();
+			customLibraries = new List<string> ();
 			var explicitPaths = new HashSet<string> (StringComparer.Ordinal);
 			foreach (var item in CodesignItems.OrderBy (v => string.IsNullOrEmpty (v.GetMetadata ("FilePattern")) ? 0 : 1)) {
 				var owner = item.GetMetadata ("CodesignItemAppBundle");
@@ -211,7 +271,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!string.Equals (canonicalOwner, PathUtils.EnsureTrailingSlash (PathUtils.ResolveSymbolicLinks (appBundlePath)), StringComparison.Ordinal) && !ValidateCodesignPath (appBundlePath, ownerPath))
 					continue;
 				if (!IsRelativeCodesignPath (path) || (!string.IsNullOrEmpty (pattern) && !IsRelativeCodesignPath (pattern))) {
-					Log.LogError (MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern")); // The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
+					Log.LogError (7229, null, MSBStrings.E7229, item.GetMetadata ("CodesignItemPath"), item.GetMetadata ("FilePattern")); // The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
 					continue;
 				}
 
@@ -223,18 +283,18 @@ namespace Xamarin.MacDev.Tasks {
 				IEnumerable<string> files;
 				if (string.IsNullOrEmpty (pattern)) {
 					if (!File.Exists (path)) {
-						Log.LogError (MSBStrings.E7230, path); // The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
+						Log.LogError (7230, null, MSBStrings.E7230, path); // The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
 						continue;
 					}
 					files = new [] { path };
 				} else {
 					if (!Directory.Exists (path)) {
-						Log.LogError (MSBStrings.E7231, path); // The CodesignItem search directory '{0}' does not exist.
+						Log.LogError (7231, null, MSBStrings.E7231, path); // The CodesignItem search directory '{0}' does not exist.
 						continue;
 					}
 					var glob = MSBuildGlob.Parse (Path.GetFullPath (path), pattern);
 					if (!glob.IsLegal) {
-						Log.LogError (MSBStrings.E7234, item.GetMetadata ("FilePattern")); // The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
+						Log.LogError (7234, null, MSBStrings.E7234, item.GetMetadata ("FilePattern")); // The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
 						continue;
 					}
 					var segments = pattern.Split ('/').Where (v => v.Length > 0 && v != ".").ToArray ();
@@ -246,12 +306,12 @@ namespace Xamarin.MacDev.Tasks {
 					try {
 						slices = MachO.IsMachOFile (file) ? MachO.Read (file).ToArray () : [];
 					} catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is Xamarin.Bundler.ProductException) {
-						Log.LogError (MSBStrings.E7235, file, ex.Message); // Could not read the CodesignItem file '{0}': {1}
+						Log.LogError (7235, null, MSBStrings.E7235, file, ex.Message); // Could not read the CodesignItem file '{0}': {1}
 						continue;
 					}
 					if (slices.Length == 0 || !slices.All (v => v.IsExecutable || v.IsDynamicLibrary || v.IsBundle)) {
 						if (string.IsNullOrEmpty (pattern))
-							Log.LogError (MSBStrings.E7232, file); // The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
+							Log.LogError (7232, null, MSBStrings.E7232, file); // The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
 						continue;
 					}
 
@@ -262,6 +322,8 @@ namespace Xamarin.MacDev.Tasks {
 						parent = Path.GetDirectoryName (versions) ?? "";
 					if (Path.GetExtension (parent) == ".framework" && Path.GetFileName (canonicalPath) == Path.GetFileNameWithoutExtension (parent))
 						canonicalPath = parent;
+					if (slices.Any (v => v.IsDynamicLibrary || v.IsBundle))
+						customLibraries.Add (canonicalPath);
 					// Explicit files take precedence over directory discovery, even through symlinks.
 					if (!string.IsNullOrEmpty (pattern) && explicitPaths.Contains (canonicalPath))
 						continue;
@@ -293,7 +355,7 @@ namespace Xamarin.MacDev.Tasks {
 		{
 			if (PathUtils.IsPathContained (ownerPath, path))
 				return true;
-			Log.LogError (MSBStrings.E7233, path, ownerPath); // The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
+			Log.LogError (7233, null, MSBStrings.E7233, path, ownerPath); // The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
 			return false;
 		}
 

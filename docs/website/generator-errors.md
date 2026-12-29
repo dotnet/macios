@@ -538,4 +538,19 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="bi1131-the-nsfastenumeration-attribute-on--cant-be-used-on-a-static-binding-or-a-category"></a>
 
 - [BI1131](https://learn.microsoft.com/dotnet/ios/messages/bi1131): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+<a name="BI1133"></a>
+
+<a id="bi1133-the-member--has-a-readonlyspanltchargt-parameter-and-cannot-be-exported-to-objective-c"></a>
+
+- [BI1133](https://learn.microsoft.com/dotnet/ios/messages/bi1133): The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.
+<a name="BI1135"></a>
+
+<a id="bi1135-the-availability-attributes-on--are-contradictory-it-is-both-introduced-and-unavailable-on--remove-one-of-the-conflicting-attributes"></a>
+
+- [BI1135](https://learn.microsoft.com/dotnet/ios/messages/bi1135): The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.
+<a name="BI1136"></a>
+
+<a id="bi1136-the-nullable-binding--uses-the-non-nullable-bindas-type--use-a-nullable-type-in-bindas-to-preserve-null-values"></a>
+
+- [BI1136](https://learn.microsoft.com/dotnet/ios/messages/bi1136): The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.
 

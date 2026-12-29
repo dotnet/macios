@@ -162,6 +162,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [BI1129](bi1129.md): The selector '\*' on '\*' contains invalid characters.
 - [BI1130](bi1130.md): The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
 - [BI1131](bi1131.md): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+- [BI1133](bi1133.md): The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.
+- [BI1135](bi1135.md): The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.
+- [BI1136](bi1136.md): The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.
 
 ## BI9xxx: internal binding-generator errors
 
@@ -238,18 +241,18 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0001](mt0001.md): '-devname' was provided without any device-specific action (historical)
 - [MT0002](mt0002.md): Could not parse the environment variable *. (historical)
 - [MT0003](mt0003.md): Application name '*.exe' conflicts with an SDK or product assembly (.dll) name. (historical)
-- [MT0004](mt0004.md): New refcounting logic requires SGen to be enabled too. (historical)
-- [MT0005](mt0005.md): The output directory * does not exist. (historical)
-- [MT0006](mt0006.md): There is no devel platform at *, use --platform=PLAT to specify the SDK. (historical)
+- [MT0004](mt0004.md): Failed to codesign '{0}': {1}
+- [MT0005](mt0005.md): Failed to codesign '{0}'
+- [MT0006](mt0006.md): '{0}' not found.
 - [MT0007](mt0007.md): The root assembly * does not exist.
-- [MT0008](mt0008.md): You should provide one root assembly only, found # assemblies: *. (historical)
+- [MT0008](mt0008.md): Invalid iTunesArtwork dimensions ({0}x{1}) for '{2}'.
 - [MT0009](mt0009.md): Error while loading assemblies: *.
 - [MT0010](mt0010.md): Could not parse the command line arguments: *.
 - [MT0011](mt0011.md): \* was built against a more recent runtime (\*) than MonoTouch supports. (historical)
 - [MT0012](mt0012.md): Could not parse TargetArchitectures '{0}'
-- [MT0013](mt0013.md): Profiling support requires sgen to be enabled too. (historical)
+- [MT0013](mt0013.md): The {0} SDK for '{1}' is not installed.
 - [MT0014](mt0014.md): The iOS \* SDK does not support building applications targeting \*. (historical)
-- [MT0015](mt0015.md): Invalid ABI: *. Supported ABIs are: i386, x86_64,  armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, arm64 and arm64+llvm.
+- [MT0015](mt0015.md): Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64.
 - [MT0016](mt0016.md): The option * has been deprecated. (historical)
 - [MT0017](mt0017.md): You should provide a root assembly. (historical)
 - [MT0018](mt0018.md): Unknown command line argument: *. (historical)
@@ -257,9 +260,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0020](mt0020.md): The valid options for '\*' are '\*'.
 - [MT0021](mt0021.md): Cannot compile using gcc/g++ (--use-gcc) when using the static registrar (this is the default when compiling for device). Either remove the --use-gcc flag or use the dynamic registrar (--registrar:dynamic). (historical)
 - [MT0022](mt0022.md): The options '--unsupported--enable-generics-in-registrar' and '--registrar' are not compatible. (historical)
-- [MT0023](mt0023.md): Application name '*.exe' conflicts with another user assembly. (historical)
+- [MT0023](mt0023.md): Cannot have more than 1 iTunesMetadata.plist.
 - [MT0024](mt0024.md): Could not find required file '*'.
-- [MT0025](mt0025.md): No SDK version was provided. Please add `--sdk=X.Y` to specify which iOS SDK should be used to build your application. (historical)
+- [MT0025](mt0025.md): Could not parse the SDK version '{0}'
 - [MT0026](mt0026.md): Could not parse the command line argument '\*': \*
 - [MT0027](mt0027.md): The options '\*' and '\*' are not compatible. (historical)
 - [MT0028](mt0028.md): Cannot enable PIE (-pie) when targeting iOS 4.1 or earlier. Please disable PIE (-pie:false) or set the deployment target to at least iOS 4.2 (historical)
@@ -280,9 +283,9 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0044](mt0044.md): --listsim is only supported with Xcode 6.0 or later. (historical)
 - [MT0045](mt0045.md): --extension is only supported when using the iOS 8.0 (or later) SDK. (historical)
 - [MT0047](mt0047.md): The minimum deployment target for Unified applications is 5.1.1, the current deployment target is '*'. Please select a newer deployment target in your project's iOS Application options. (historical)
-- [MT0049](mt0049.md): \*.framework is supported only if deployment target is 8.0 or later. \* features might not work correctly. (historical)
-- [MT0051](mt0051.md): Xamarin.iOS \* requires Xcode 5.0 or later. The current Xcode version (found in \*) is \*. (historical)
-- [MT0052](mt0052.md): No command specified. (historical)
+- [MT0049](mt0049.md): Could not locate the provisioning profile with a Name or UUID of {0}.
+- [MT0051](mt0051.md): Unknown native reference type for '{0}'.
+- [MT0052](mt0052.md): Dynamic native references are not supported: '{0}'
 - [MT0054](mt0054.md): Unable to canonicalize the path '\*': \*
 - [MT0055](mt0055.md): The Xcode path '*' does not exist.
 - [MT0056](mt0056.md): Cannot find Xcode in the default location (/Applications/Xcode.app). Please install Xcode, or pass a custom path using --sdkroot \<path>.
@@ -292,55 +295,55 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0060](mt0060.md): Could not find the currently selected Xcode on the system. 'xcode-select --print-path' returned '*', but that directory does not exist.
 - [MT0061](mt0061.md): No Xcode.app specified (using --sdkroot), using the system Xcode as reported by 'xcode-select --print-path': *
 - [MT0062](mt0062.md): No Xcode.app specified (using --sdkroot or 'xcode-select --print-path'), using the default Xcode instead: *
-- [MT0063](mt0063.md): Cannot find the executable in the extension * (no CFBundleExecutable entry in its Info.plist) (historical)
-- [MT0064](mt0064.md): Xamarin.iOS only supports embedded frameworks with Unified projects. (historical)
-- [MT0065](mt0065.md): Xamarin.iOS only supports embedded frameworks when deployment target is at least 8.0 (current deployment target: \* embedded frameworks: \*) (historical)
+- [MT0063](mt0063.md): No device model information found.
+- [MT0064](mt0064.md): No iOS version information found.
+- [MT0065](mt0065.md): Resources rules file '{0}' not found.
 - [MT0066](mt0066.md): Invalid build registrar assembly: * (historical)
 - [MT0067](mt0067.md): Invalid registrar: *
 - [MT0068](mt0068.md): Invalid value for target framework: *. (historical)
 - [MT0070](mt0070.md): Invalid target framework: *. Valid target frameworks are: *. (historical)
 - [MT0071](mt0071.md): Unknown platform: *. This usually indicates a bug in Xamarin.iOS.
-- [MT0072](mt0072.md): Extensions are not supported for the platform '*'. (historical)
+- [MT0072](mt0072.md): The App Extension '{0}' does not specify a CFBundleVersion
 - [MT0073](mt0073.md): Xamarin.iOS \* does not support a deployment target of \* (the minimum is \*). Please select a newer deployment target in your project's Info.plist.
 - [MT0074](mt0074.md): Xamarin.iOS \* does not support a minimum deployment target of \* (the maximum is \*). Please select an older deployment target in your project's Info.plist or upgrade to a newer version of Xamarin.iOS.
 - [MT0075](mt0075.md): Invalid architecture '\*' for \* projects. Valid architectures are: \*
-- [MT0076](mt0076.md): No architecture specified (using the --abi argument). An architecture is required for * projects. (historical)
-- [MT0077](mt0077.md): WatchOS projects must be extensions. (historical)
-- [MT0078](mt0078.md): Incremental builds are enabled with a deployment target < 8.0 (currently *). This is not supported (the resulting application will not launch on iOS 9), so the deployment target will be set to 8.0. (historical)
-- [MT0079](mt0079.md): The recommended Xcode version for Xamarin.iOS \* is Xcode \* or later. The current Xcode version (found in \*) is \*. (historical)
-- [MT0080](mt0080.md): Disabling NewRefCount, --new-refcount:false, is deprecated. (historical)
-- [MT0081](mt0081.md): The command line argument --download-crash-report also requires --download-crash-report-to. (historical)
-- [MT0082](mt0082.md): REPL (--enable-repl) is only supported when linking is not used (--nolink). (historical)
+- [MT0076](mt0076.md): The Watch App '{0}' has a CFBundleShortVersionString ({1}) that does not match the main app bundle's CFBundleShortVersionString ({2})
+- [MT0077](mt0077.md): The Watch App '{0}' does not specify a CFBundleVersion
+- [MT0078](mt0078.md): The Watch App '{0}' has a CFBundleVersion ({1}) that does not match the main app bundle's CFBundleVersion ({2})
+- [MT0079](mt0079.md): The Watch Extension '{0}' does not specify a CFBundleShortVersionString)
+- [MT0080](mt0080.md): The Watch Extension '{0}' has a CFBundleShortVersionString ({1}) that does not match the main app bundle's CFBundleShortVersionString ({2})
+- [MT0081](mt0081.md): The Watch Extension '{0}' does not specify a CFBundleVersion
+- [MT0082](mt0082.md): The Watch Extension '{0}' has a CFBundleVersion ({1}) that does not match the main app bundle's CFBundleVersion ({2})
 - [MT0083](mt0083.md): Asm-only bitcode is not supported on watchOS. Use either --bitcode:marker or --bitcode:full. (historical)
-- [MT0084](mt0084.md): Bitcode is not supported in the simulator. Do not pass --bitcode when building for the simulator. (historical)
+- [MT0084](mt0084.md): Could not locate the {0} '{1}' SDK at path '{}'
 - [MT0085](mt0085.md): No reference to '*' was found. It will be added automatically. (historical)
-- [MT0086](mt0086.md): A target framework (--target-framework) must be specified when building for TVOS or WatchOS. (historical)
+- [MT0086](mt0086.md): Could not find a valid Xcode developer path
 - [MT0087](mt0087.md): Incremental builds (--fastdev) is not supported with the Boehm GC. Incremental builds will be disabled. (historical)
 - [MT0088](mt0088.md): The GC must be in cooperative mode for watchOS apps. Please remove the --coop:false argument to mtouch. (historical)
 - [MT0089](mt0089.md): The option '\*' cannot take the value '\*' when cooperative mode is enabled for the GC. (historical)
-- [MT0091](mt0091.md): This version of Xamarin.iOS requires the \* SDK (shipped with Xcode \*). Either upgrade Xcode to get the required header files or set the managed linker behaviour to Link Framework SDKs Only (to try to avoid the new APIs). (historical)
-- [MT0093](mt0093.md): Could not find 'mlaunch'. (historical)
-- [MT0095](mt0095.md): Aot files could not be copied to the destination directory {dest}: {error} (historical)
+- [MT0091](mt0091.md): File not found: {0}
+- [MT0093](mt0093.md): Partial Info.plist file was not generated: {0}
+- [MT0095](mt0095.md): Failed to parse altool output: {0}.             Output: {1}
 - [MT0096](mt0096.md): No reference to Xamarin.iOS.dll was found. (historical)
 - [MT0099](mt0099.md): Internal error *.
-- [MT0100](mt0100.md): Invalid assembly build target: '*'. (historical)
-- [MT0101](mt0101.md): The assembly '*' is specified multiple times in --assembly-build-target arguments. (historical)
-- [MT0102](mt0102.md): The assemblies '\*' and '\*' have the same target name ('\*'), but different targets ('\*' and '*'). (historical)
+- [MT0100](mt0100.md): The path '{0}' would result in a file outside of the app bundle and cannot be used.
+- [MT0101](mt0101.md): Info.plist files should have a Build Action of 'None'.
+- [MT0102](mt0102.md): The name '{0}' is reserved and cannot be used.
 - [MT0103](mt0103.md): The static object '\*' contains more than one assembly ('\*'), but each static object must correspond with exactly one assembly. (historical)
 - [MT0105](mt0105.md): No assembly build target was specified for '*'. (historical)
 - [MT0106](mt0106.md): The assembly build target name '\*' is invalid: the character '\*' is not allowed. (historical)
 - [MT0107](mt0107.md): The assemblies '\*' have different custom LLVM optimizations (\*), which is not allowed when they are all compiled to a single binary. (historical)
-- [MT0108](mt0108.md): The assembly build target '*' did not match any assemblies. (historical)
-- [MT0109](mt0109.md): The assembly '{0}' was loaded from a different path than the provided path (provided path: {1}, actual path: {2}). (historical)
+- [MT0108](mt0108.md): Cannot expand $(TeamIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.
+- [MT0109](mt0109.md): Cannot expand $(AppIdentifierPrefix) in Entitlements.plist without a provisioning profile for key '{0}' with value '{1}'.
 - [MT0110](mt0110.md): Incremental builds have been disabled because this version of Xamarin.iOS does not support incremental builds in projects that include third-party binding libraries and that compiles to bitcode. (historical)
 - [MT0111](mt0111.md): Bitcode has been enabled because this version of Xamarin.iOS does not support building watchOS projects using LLVM without enabling bitcode. (historical)
-- [MT0112](mt0112.md): Native code sharing has been disabled because * (historical)
-- [MT0113](mt0113.md): Native code sharing has been disabled for the extension '*' because *. (historical)
-- [MT0115](mt0115.md): It is recommended to reference dynamic symbols using code (--dynamic-symbol-mode=code) when bitcode is enabled. (historical)
+- [MT0112](mt0112.md): Entitlements.plist template '{0}' not found.
+- [MT0113](mt0113.md): Error loading Entitlements.plist template '{0}': {1}
+- [MT0115](mt0115.md): Error writing archived-expanded-entitlements.xcent file: {0}
 - [MT0116](mt0116.md): Invalid architecture: {arch}. 32-bit architectures are not supported when deployment target is 11 or later. Make sure the project does not build for a 32-bit architecture. (historical)
-- [MT0117](mt0117.md): Can't launch a 32-bit app on a simulator that only supports 64-bit. (historical)
-- [MT0118](mt0118.md): Aot files could not be found at the expected directory '{msymdir}'. (historical)
-- [MT0123](mt0123.md): The executable assembly \* does not reference \*. (historical)
+- [MT0117](mt0117.md): {0} exited with code {1}
+- [MT0118](mt0118.md): {0} exited with code {1}: {2}
+- [MT0123](mt0123.md): Package creation failed. Could not parse extra arguments.
 - [MT0124](mt0124.md): Could not set the current language to '{lang}' (according to LANG={LANG}): {exception}
 - [MT0125](mt0125.md): The --assembly-build-target command-line argument is ignored in the simulator. (historical)
 - [MT0126](mt0126.md): Incremental builds have been disabled because incremental builds are not supported in the simulator. (historical)
@@ -353,12 +356,12 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT0133](mt0133.md): Found more than 1 assembly matching '{0}' choosing first: '{1}'
 - [MT0135](mt0135.md): Did not link system framework '{0}' (referenced by assembly '{1}') because it was introduced in {2} {3}, and we're using the {2} {4} SDK.
 - [MT0136](mt0136.md): Cannot find the assembly {assembly} referenced from {assembly}. (historical)
-- [MT0137](mt0137.md): Cannot find the assembly {assembly}, referenced by an attribute in {assembly}. (historical)
+- [MT0137](mt0137.md): No installed provisioning profiles match the bundle identifier.
 - [MT0140](mt0140.md): File '{framework_filename}' is not a valid framework.
-- [MT0141](mt0141.md): The interpreter is not supported in the simulator. Switching to REPL which provide the same extra features on the simulator. (historical)
+- [MT0141](mt0141.md): Project bundle identifier '{0}' does not match specified provisioning profile '{1}'
 - [MT0142](mt0142.md): Cannot find the assembly '{assembly}', passed as an argument to --interpreter. (historical)
-- [MT0145](mt0145.md): Please use device specific builds on WatchOS when building for Debug. (historical)
-- [MT0146](mt0146.md): ARM64_32 Debug mode requires --interpreter[=all], forcing it. (historical)
+- [MT0145](mt0145.md): No {0} signing identities match the specified provisioning profile '{1}'.
+- [MT0146](mt0146.md): Bundle identifier '{0}' does not match any installed provisioning profile for selected signing identity '{0}'.
 - [MT0187](mt0187.md): Invalid {0} value '{1}'.
 
 ## MM1xxx: project and file operations
@@ -623,34 +626,189 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MM8061](mm8061.md): Unable to find the managed function with id {0} ({1}, {2}). Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).
 - [MM8062](mm8062.md): Type '{0}' is expected to have a ProtocolProxyAttribute. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new).
 
+## MT7xxx: build
+
+- [MT0046](mt0046.md): Could not find '{0}'
+- [MT0048](mt0048.md): Unknown SDK platform: {0}
+- [MT0050](mt0050.md): Unknown search option: {0}
+- [MT0092](mt0092.md): Invalid json: {0}
+- [MT0094](mt0094.md): Failed to load {0} log file `{1}`: {2}
+- [MT0114](mt0114.md): Error writing xcent file '{0}': {1}
+- [MT0120](mt0120.md): Error saving `{0}': {1}
+- [MT0144](mt0144.md): The specified {0} provisioning profile '{1}' could not be found
+- [MT0152](mt0152.md): No property specified.
+- [MT0153](mt0153.md): The dictionary at '{0}' did not contain the key: {1}
+- [MT0154](mt0154.md): Could not parse array index: {0}
+- [MT0155](mt0155.md): Array index out of range for item '{0}'
+- [MT0166](mt0166.md): You must specify a DestinationFolder or the DestinationFiles, but not both.
+- [MT0167](mt0167.md): The number of DestinationFiles must match the number of SourceFiles.
+- [MT0170](mt0170.md): Could not find {0} in {1}.
+- [MT0171](mt0171.md): The {0} SDK is not installed.
+- [MT0172](mt0172.md): The {0} SDK version '{1}' is not installed, and no newer version was found.
+- [MT0173](mt0173.md): The {0} SDK version '{1}' is not installed. Using newer version '{2}' instead'.
+- [MT0174](mt0174.md): Failed to resolve the xcframework {0} in {1} due to an unexpected error: {2}
+- [MT0175](mt0175.md): The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.
+- [MT0188](mt0188.md): Could not map the Mac Catalyst version {0} to a corresponding macOS version. Valid Mac Catalyst versions are: {1}
+- [MT0189](mt0189.md): Could not parse the custom linker argument(s) '-{0}': {1}
+- [MT0190](mt0190.md): The NativeReference item '{0}' does not exist.
+- [MT0192](mt0192.md): The PrepareAssemblies task failed without reporting a specific error. Please rebuild with increased verbosity for more details.
+- [MT7073](mt7073.md): At least one app bundle must be specified.
+- [MT7074](mt7074.md): The app bundle {0} does not exist.
+- [MT7075](mt7075.md): No 'SpecificSubDirectory' metadata was provided for the app bundle {0}.
+- [MT7076](mt7076.md): Can't merge the symlink '{0}', it has different targets.
+- [MT7077](mt7077.md): Unable to merge the file '{0}', it's different between the input app bundles.
+- [MT7078](mt7078.md): Invalid app bundle: the Mach-O file {0} has dependent files.
+- [MT7079](mt7079.md): Invalid app bundle: the file {0} has different types between the input app bundles.
+- [MT7080](mt7080.md): App bundle file #{0}: {1}
+- [MT7083](mt7083.md): All font files must be located in the same directory in the app bundle. The following font files have different target directories in the app bundle:
+- [MT7084](mt7084.md): The target directory is {0}
+- [MT7085](mt7085.md): The "{0}" task was not given a value for the required parameter "{1}", nor was there a "{2}" metadata on the resource {3}.
+- [MT7086](mt7086.md): The value '{0}' is invalid for the Compress property. Valid values: 'true', 'false' or 'auto'.
+- [MT7088](mt7088.md): The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle.
+- [MT7089](mt7089.md): The file '{0}' does not specify a 'PublishFolderType' metadata, and a default value could not be calculated. The file will not be copied to the app bundle.
+- [MT7090](mt7090.md): The 'PublishFolderType' metadata value '{0}' on the item '{1}' is not recognized. The file will not be copied to the app bundle. If the file is not supposed to be copied to the app bundle, remove the '{2}' metadata on the item.
+- [MT7095](mt7095.md): Code signing has been requested multiple times for '{0}', with different metadata. The metadata for one are: '{1}', while the metadata for the other are: '{2}'
+- [MT7096](mt7096.md): Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}={2}' has been set for one item, but not the other.
+- [MT7097](mt7097.md): Code signing has been requested multiple times for '{0}', with different metadata. The metadata '{1}' has different values for each item (once it's '{2}', another time it's '{3}').
+- [MT7100](mt7100.md): Could not find the binding resource package: {0}
+- [MT7101](mt7101.md): Unknown property '{0}' with value '{1}'.
+- [MT7105](mt7105.md): Unexpected extension '{0}' for native reference '{1}' in binding resource package '{2}'.
+- [MT7106](mt7106.md): Expected a file named '{1}' in the zip file {0}.
+- [MT7107](mt7107.md): The zip file '{0}' does not exist.
+- [MT7108](mt7108.md): The file '{0}' does not exist.
+- [MT7109](mt7109.md): Unable to process the item '{0}' as a native reference: unknown type.
+- [MT7110](mt7110.md): Could not load Info.plist '{0}' from the xcframework '{1}'.
+- [MT7111](mt7111.md): The directory '{0}' does not exist.
+- [MT7112](mt7112.md): Could not find the file or directory '{0}' in the zip file '{1}'.
+- [MT7113](mt7113.md): Can't process the zip file '{0}' on this platform: the file '{1}' is a symlink.
+- [MT7114](mt7114.md): The "{0}" task was not given a value for the parameter "{1}", which is required when building on this platform.
+- [MT7119](mt7119.md): Task execution was cancelled.
+- [MT7120](mt7120.md): Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}
+- [MT7121](mt7121.md): Unable to parse the value '{0}' for the property '{1}'. Falling back to the default value (number of processors / 2).
+- [MT7122](mt7122.md): A path exceeding max path was detected. Enabling long paths in Windows may help. For more information see https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation.
+- [MT7123](mt7123.md): The app bundle '{0}' contains a subdirectory named 'Resources'. This is not allowed on this platform. Typically resource files should be in the root directory of the app bundle (or a custom subdirectory, but named anything other than 'Resources').
+- [MT7124](mt7124.md): Can't compute the architecture for the archive for the RuntimeIdentifier '{0}' (unknown value)
+- [MT7125](mt7125.md): Unable to parse the value '{0}' for the property '{1}.
+- [MT7126](mt7126.md): The SupportedOSPlatformVersion value '{0}' in the project file is lower than the minimum value '{1}'.
+- [MT7127](mt7127.md): Can't find the AlternateAppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.
+- [MT7128](mt7128.md): The image resource '{0}' is specified as both 'AppIcon' and 'AlternateAppIcon'.
+- [MT7129](mt7129.md): Can't specify both 'XSAppIconAssets' in the Info.plist and 'AppIcon' in the project file. Please select one or the other.
+- [MT7130](mt7130.md): Can't find the AppIcon '{0}' among the image resources. There are {1} app icons in the image resources: {2}.
+- [MT7131](mt7131.md): The source '{0}' does not exist.
+- [MT7132](mt7132.md): Unable to parse the 'AdditionalArguments' value: {0}
+- [MT7133](mt7133.md): The item '{0}' does not have a '{1}' value set.
+- [MT7134](mt7134.md): Failed to optimize the image {0}, pngcrush exited with code {1}.
+- [MT7135](mt7135.md): Unknown resource type: {1}.
+- [MT7136](mt7136.md): Unknown resource type: {1}.
+- [MT7145](mt7145.md): Can't process the native reference '{0}' on this platform because it is or contains a symlink.
+- [MT7146](mt7146.md): Unable to analyze file changes in '{0}'. Directory not found.
+- [MT7147](mt7147.md): Unable to analyze file changes in '{0}'. The report file '{1}' does not exist.
+- [MT7148](mt7148.md): Unable to analyze file changes in '{0}'. An unexpected error occurred.
+- [MT7149](mt7149.md): Unable to calculate the assemblies report from '{0}'. Directory not found.
+- [MT7150](mt7150.md): Unable to calculate assemblies report from '{0}'. An unexpected error occurred.
+- [MT7162](mt7162.md): Unable to execute this task remotely for unknown reasons. The build log may have more information.
+- [MT7163](mt7163.md): Unable to copy the inputs to this task to the remote build server for unknown reasons. The build log may have more information.
+- [MT7164](mt7164.md): The task '{0}' is trying to call an external process, but a path to Xcode has not been provided. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.
+- [MT7165](mt7165.md): Invalid DotNetRuntime value: '{0}'
+- [MT7166](mt7166.md): Unexpected RuntimeLibLinkMode value for 'NativeAOT': '{0}'
+- [MT7169](mt7169.md): The task '{0}' requires the property '{1}' to be set. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.
+- [MT7170](mt7170.md): Invalid RuntimeLibLinkMode value: '{0}'
+- [MT7171](mt7171.md): The environment variable '{0}' is deprecated, and will be ignored in .NET 11+. Use the 'DEVELOPER_DIR' environment variable or the 'XcodeLocation' MSBuild property to use an Xcode other than the system's current default Xcode.
+- [MT7172](mt7172.md): The environment variable '{0}' is deprecated, and will be ignored. Use the 'DEVELOPER_DIR' environment variable or the 'XcodeLocation' MSBuild property to use an Xcode other than the system's current default Xcode.
+- [MT7173](mt7173.md): The settings file '{0}' is deprecated, and will be ignored in .NET 11+. Use the 'DEVELOPER_DIR' environment variable or the 'XcodeLocation' MSBuild property to use an Xcode other than the system's current default Xcode.
+- [MT7174](mt7174.md): The settings file '{0}' is deprecated, and will be ignored. Use the 'DEVELOPER_DIR' environment variable or the 'XcodeLocation' MSBuild property to use an Xcode other than the system's current default Xcode.
+- [MT7175](mt7175.md): The {0} simulator runtime is not installed. This is required by Apple's development tools (even when building for physical devices). Install it by running 'xcodebuild -downloadPlatform {0}' from the command line, or from Xcode (Settings > Components).
+- [MT7176](mt7176.md): Unable to determine if the {0} simulator runtime is installed. If the build fails or hangs, install the {0} simulator runtime by running 'xcodebuild -downloadPlatform {0}' from the command line.
+- [MT7177](mt7177.md): The installed {0} simulator runtime is not compatible with the current Xcode version. Update the simulator runtime by running 'xcodebuild -downloadPlatform {0}' from the command line, or from Xcode (Settings > Components).
+- [MT7178](mt7178.md): Console.StandardOutput or Console.StandardError was accessed during a build task. This should not happen, use the MSBuild logging infrastructure instead. Stack trace: {0}
+- [MT7179](mt7179.md): Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.
+- [MT7180](mt7180.md): The native reference '{0}' in the binding resource package '{1}' is invalid: the name must be a relative path without '..' segments.
+- [MT7181](mt7181.md): The native library can't be reidentified to '{0}' because that path is outside the intended output directory '{1}'.
+- [MT7182](mt7182.md): Ignoring a native reference with no name in the binding resource package '{0}'.
+- [MT7183](mt7183.md): The resource '{0}' in assembly '{1}' would extract to '{2}' which is outside of the target directory '{3}'.
+- [MT7184](mt7184.md): Codesign failed with 'errSecInternalComponent'. This usually means the keychain is locked, which is common when building over SSH. Unlock the keychain first, for example by running 'security unlock-keychain ~/Library/Keychains/login.keychain-db'.
+- [MT7185](mt7185.md): Could not determine the on-device destination path after copying '{0}' to the device. The 'xcrun devicectl' JSON output was: {1}
+- [MT7186](mt7186.md): Could not read the runtime configuration file '{0}': {1}
+- [MT7187](mt7187.md): The value '{0}' for the property '{1}' is not a valid version number, because it contains whitespace.
+- [MT7188](mt7188.md): The runtime configuration file '{0}' is not a valid JSON object.
+- [MT7192](mt7192.md): Unable to parse the '{0}' value: {1}
+- [MT7194](mt7194.md): Ignoring invalid R2R input hash cache '{0}': {1}
+- [MT7195](mt7195.md): R2R input file '{0}' does not exist.
+- [MT7196](mt7196.md): Ignoring invalid R2R input hash for '{0}' in cache '{1}'.
+- [MT7198](mt7198.md): Codesign failed because '{0}' contains files with extended attributes such as 'com.apple.FinderInfo' or 'com.apple.ResourceFork' that are not allowed when signing. Run 'xattr -lr "{0}"' to locate the affected files. Remove the unwanted attributes from the original source files (for example, with 'xattr -cr "path/to/source/files"'), then clean and rebuild. See https://developer.apple.com/library/archive/qa/qa1940/_index.html for more information.
+- [MT7201](mt7201.md): The --aot option is not supported because Mono AOT compilation has been removed.
+- [MT7202](mt7202.md): The binding generator failed for unknown reasons. Please file an issue at https://github.com/dotnet/macios/issues/new/choose.
+- [MT7207](mt7207.md): Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.
+- [MT7229](mt7229.md): The CodesignItem path '{0}' and FilePattern '{1}' must be relative paths without '..' segments.
+- [MT7230](mt7230.md): The CodesignItem file '{0}' does not exist. To search a directory, specify FilePattern metadata.
+- [MT7231](mt7231.md): The CodesignItem search directory '{0}' does not exist.
+- [MT7232](mt7232.md): The CodesignItem file '{0}' is not a Mach-O executable, dynamic library, or loadable bundle.
+- [MT7233](mt7233.md): The CodesignItem path '{0}' is outside its app bundle '{1}' and cannot be signed.
+- [MT7234](mt7234.md): The CodesignItem FilePattern '{0}' is not a valid MSBuild wildcard pattern.
+- [MT7235](mt7235.md): Could not read the CodesignItem file '{0}': {1}
+- [MT7238](mt7238.md): Could not copy the file '{0}' to '{1}': {2}
+- [MT7240](mt7240.md): No entitlements set for {0}.
+- [MT7241](mt7241.md): Unable to sign '{0}': file or directory not found.
+- [MT7242](mt7242.md): StaticLibrary is required.
+- [MT7243](mt7243.md): Static library not found: {0}
+- [MT7244](mt7244.md): A compiled API definition assembly is required.
+- [MT7245](mt7245.md): A generated sources directory and file list are required.
+- [MT7246](mt7246.md): Could not parse the arguments '{0}': {1}
+- [MT7247](mt7247.md): Error computing instruction set: {0}
+- [MT7248](mt7248.md): Missing '{0}' metadata on item '{1}'.
+- [MT7249](mt7249.md): Unknown library extension '{0}' to link with for {1}.
+- [MT7250](mt7250.md): The type map file '{0}' does not exist. This file is generated by the linker's CoreTypeMapStep. Ensure that trimming ran successfully.
+- [MT7251](mt7251.md): Duplicate class '{0}' found in the type map file '{1}'.
+- [MT7253](mt7253.md): Could not parse the property list '{0}'.
+- [MT7254](mt7254.md): The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.
+- [MT7255](mt7255.md): Could not copy '{0}' to '{1}': {2}
+- [MT7256](mt7256.md): Discarded '{0}' because: {1}
+- [MT7257](mt7257.md): The 'Devices' item group does not contain any simulators.{0}
+- [MT7258](mt7258.md): No applicable and available devices found.{0}
+- [MT7259](mt7259.md): {0}
+- [MT7260](mt7260.md): Invalid platform: {0}
+- [MT7261](mt7261.md): The resource '{0}' is not a numbered SDK diagnostic.
+- [MT7262](mt7262.md): No output file to write to for item {0}
+- [MT7264](mt7264.md): Could not write debug configuration '{0}': {1}
+- [MT7265](mt7265.md): Could not retrieve signing certificates: {0}
+- [MT7266](mt7266.md): Could not copy files: {0}
+- [MT7277](mt7277.md): Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+- [MT7279](mt7279.md): The extracted file or directory '{0}' could not be found.
+- [MT7280](mt7280.md): Failed to create response file '{0}': {1}
+- [MT7281](mt7281.md): The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).
+- [MT7282](mt7282.md): Unable to retrieve information from '{0}'. The file may not be a valid PE file.
+- [MT7283](mt7283.md): Failed to list physical devices with devicectl: {0}
+- [MT7295](mt7295.md): The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.
+- [MT7299](mt7299.md): The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.
+
 ## MT0xxx: historical diagnostics
 
 - [MT0069](mt0069.md): Reserved historical diagnostic. (historical)
 
 ## MT0xxx: tool configuration
 
-- [MT0090](mt0090.md): The target framework '{0}' is deprecated. Use '{1}' instead. (historical)
+- [MT0090](mt0090.md): Asset not part of an asset catalog: {0}
 - [MT0134](mt0134.md): The optimization '{0}' is no longer supported.
 - [MT0148](mt0148.md): Unable to parse the linker flags '{0}' from the LinkWith attribute for the library '{1}' in {2} : {3}
-- [MT0150](mt0150.md): Internal error: The interpreter is currently only available for 64 bits. (historical)
-- [MT0156](mt0156.md): Internal error: byref array is neither string, NSObject or INativeObject. (historical)
-- [MT0157](mt0157.md): Internal error: can't convert from '{0}' to '{1}' in {2}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new). (historical)
+- [MT0150](mt0150.md): AssemblyPath cannot be null or empty
+- [MT0156](mt0156.md): {0} values do not support child properties.
+- [MT0157](mt0157.md): Getting {0} values is not supported.
 - [MT0158](mt0158.md): The file '{0}' does not exist.
-- [MT0159](mt0159.md): Internal error: unsupported tokentype ({0}) for {1}. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new). (historical)
+- [MT0159](mt0159.md): The file '{0}' conflicts with '{1}'.
 - [MT0160](mt0160.md): Internal error: the static registrar should not execute unless the linker also executed (or was disabled). A potential workaround is to pass '-f' as an additional {0} argument to force a full build. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new). (historical)
-- [MT0161](mt0161.md): Internal error: symbol without a name (type: {0}). Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new). (historical)
+- [MT0161](mt0161.md): Items must have logical names computed.
 - [MT0168](mt0168.md): Internal error: 'can't convert frameworks to frameworks: {0}'. Please file a bug report with a test case (https://github.com/dotnet/macios/issues/new). (historical)
-- [MT0176](mt0176.md): The assembly '{0}' was resolved from the system's GAC: {1}. This could potentially be a problem in the future; to avoid such problems, please make sure to not use assemblies only available in the system's GAC.          (historical)
+- [MT0176](mt0176.md): Conflicting '{0}' and '{1}' options. '{1}' will be ignored.
 - [MT0177](mt0177.md): Unknown platform: {0}. This usually indicates a bug; please file a bug report at https://github.com/dotnet/macios/issues/new with a test case.
 - [MT0178](mt0178.md): Debugging symbol file for '{0}' is not valid and was ignored.         
 - [MT0179](mt0179.md): This version of {0} requires the {1} {2} SDK (shipped with Xcode {3}). Either upgrade Xcode to get the required header files or use the dynamic registrar or set the managed linker behaviour to Link Platform or Link Framework SDKs Only in your project's Mac Build Options > Linker Behavior) (to try to avoid the new APIs).
 - [MT0180](mt0180.md): This version of {0} requires the {1} {2} SDK (shipped with Xcode {3}). Either upgrade Xcode to get the required header files or set the managed linker behaviour to Link Framework SDKs Only in your project's iOS Build Options > Linker Behavior (to try to avoid the new APIs).
-- [MT0181](mt0181.md): Not linking with the framework {0} (used by the type {1}) because it's not available on the current platform ({2}). (historical)
+- [MT0181](mt0181.md): The file {0} does not have ImageAsset as build action.
 - [MT0182](mt0182.md): Not linking with the framework {0} (referenced by a module reference in {1}) because it's not available on the current platform ({2}).
 - [MT0183](mt0183.md): Could not map the Mac Catalyst version {0} to a corresponding macOS version. Valid Mac Catalyst versions are: {1}
 - [MT0184](mt0184.md): Could not map the macOS version {0} to a corresponding Mac Catalyst version. Valid macOS versions are: {1}
 - [MT0185](mt0185.md): The option '{0}' cannot take the value '{1}' when using CoreCLR.
-- [MT0186](mt0186.md): Bitcode is enabled, but bitcode is not supported in Xcode 14+ and has been disabled. Please disable bitcode by removing the 'MtouchEnableBitcode' property from the project file. (historical)
+- [MT0186](mt0186.md): The provided Archive Path is not from a valid archive file (.xcarchive). Archive Path: '{0}'
 
 ## MT10xx: Installer / mtouch
 
@@ -1208,10 +1366,6 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7203](mt7203.md): The Objective-C class '{0}' could not be linked. A call to Class.GetHandle was replaced with a direct reference to this class because InlineClassGetHandle is enabled. If the class should be looked up at runtime instead, see https://learn.microsoft.com/dotnet/ios/building-apps/build-properties#inlineclassgethandle for configuration options.
 - [MT7204](mt7204.md): The native framework reference '{0}' must be a path to a .framework directory or its library. To link a system framework, use LinkerArgument items instead: '-framework' followed by the framework name.
 - [MT7239](mt7239.md): The '*' value '*' in Info.plist refers to a directory that does not exist.
-
-## MT7xxx: build
-
-- [MT7277](mt7277.md): Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
 
 ## MT8xxx: Runtime error messages
 

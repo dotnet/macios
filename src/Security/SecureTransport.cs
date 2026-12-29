@@ -4,42 +4,41 @@ namespace Security {
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
-	/// <summary>Enumerates SSL protocols.</summary>
+	/// <summary>Enumerates the SSL, TLS and DTLS protocol versions.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'TlsProtocolVersion' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TlsProtocolVersion' instead.")]
 	public enum SslProtocol {
-		/// <summary>To be added.</summary>
+		/// <summary>The protocol version is unknown or not set.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 3.0.</summary>
 		Ssl_3_0 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.0.</summary>
 		Tls_1_0 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.1.</summary>
 		Tls_1_1 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.2.</summary>
 		Tls_1_2 = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>DTLS version 1.0.</summary>
 		Dtls_1_0 = 9,
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>TLS version 1.3.</summary>
 		Tls_1_3 = 10,
+		/// <summary>DTLS version 1.2.</summary>
 		Dtls_1_2 = 11,
 
 		/* Obsolete on iOS */
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 2.0.</summary>
 		Ssl_2_0 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>SSL version 3.0 only.</summary>
 		Ssl_3_0_only = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>TLS version 1.0 only.</summary>
 		Tls_1_0_only = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>All supported protocol versions.</summary>
 		All = 6,
 	}
 
 	/// <summary>Enumerates the versions of the TLS and DTLS protocols.</summary>
-	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_protocol_version_t)
 	[NativeName ("tls_protocol_version_t")]
 	public enum TlsProtocolVersion : ushort {
@@ -58,7 +57,6 @@ namespace Security {
 	}
 
 	/// <summary>Enumerates the TLS cipher suites.</summary>
-	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_t)
 	[NativeName ("tls_ciphersuite_t")]
 	public enum TlsCipherSuite : ushort {
@@ -129,7 +127,6 @@ namespace Security {
 	}
 
 	/// <summary>Enumerates the predefined groups of TLS cipher suites.</summary>
-	[MacCatalyst (13, 1)]
 	// CF_ENUM(uint16_t, tls_ciphersuite_group_t)
 	[NativeName ("tls_ciphersuite_group_t")]
 	public enum TlsCipherSuiteGroup : ushort {
@@ -137,11 +134,11 @@ namespace Security {
 		Default,
 		/// <summary>A group of cipher suites that favors compatibility with more servers.</summary>
 		Compatibility,
-		/// <summary>A group that also includes older, weaker cipher suites.</summary>
+		/// <summary>The group of cipher suites that use Diffie-Hellman ephemeral (DHE) key exchange.</summary>
 		Legacy,
 		/// <summary>The group of cipher suites that App Transport Security allows.</summary>
 		Ats,
-		/// <summary>The group of cipher suites that App Transport Security allows, plus some that favor compatibility.</summary>
+		/// <summary>The group of cipher suites without perfect forward secrecy (PFS), for App Transport Security exceptions that don't require PFS.</summary>
 		AtsCompatibility,
 		/// <summary>The ciphersuite group that conforms to the App Transport Security Forward Compatibility Profile version 2.1.</summary>
 		[iOS (26, 5), TV (26, 5), Mac (26, 5), MacCatalyst (26, 5)]
@@ -155,7 +152,7 @@ namespace Security {
 		Success = 0,        // errSecSuccess in SecBase.h
 		/// <summary>A general SSL protocol error.</summary>
 		Protocol = -9800,
-		/// <summary>Cipher suite negotation failed.</summary>
+		/// <summary>Cipher suite negotiation failed.</summary>
 		Negotiation = -9801,
 		/// <summary>Fatal alert.</summary>
 		FatalAlert = -9802,
@@ -167,7 +164,7 @@ namespace Security {
 		ClosedGraceful = -9805,
 		/// <summary>The connection was closed due to an error.</summary>
 		ClosedAbort = -9806,
-		/// <summary>The verification of the common name field in the peer's certificate failed.</summary>
+		/// <summary>The peer's certificate chain is not valid.</summary>
 		XCertChainInvalid = -9807,
 		/// <summary>Bad certificate format.</summary>
 		BadCert = -9808,
@@ -231,7 +228,7 @@ namespace Security {
 		PeerInsufficientSecurity = -9837,
 		/// <summary>There was an internal error at the peer.</summary>
 		PeerInternalError = -9838,
-		/// <summary>The used cancelled the operation.</summary>
+		/// <summary>The user canceled the operation.</summary>
 		PeerUserCancelled = -9839,
 		/// <summary>Renegotiation is not allowed.</summary>
 		PeerNoRenegotiation = -9840,
@@ -243,9 +240,9 @@ namespace Security {
 		HostNameMismatch = -9843,
 		/// <summary>The peer dropped the connection prior to responding.</summary>
 		ConnectionRefused = -9844,
-		/// <summary>Decrytion failed.</summary>
+		/// <summary>Decryption failed.</summary>
 		DecryptionFail = -9845,
-		/// <summary>Bad Method Authentication Code.</summary>
+		/// <summary>Bad Message Authentication Code (MAC).</summary>
 		BadRecordMac = -9846,
 		/// <summary>A record overflow was encountered.</summary>
 		RecordOverflow = -9847,
@@ -287,14 +284,22 @@ namespace Security {
 		SSLUnrecognizedName = -9865,
 
 		// xcode 11
+		/// <summary>The connection violates App Transport Security (ATS) requirements.</summary>
 		SslAtsViolation = -9880,
+		/// <summary>The minimum protocol version doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsMinimumVersionViolation = -9881,
+		/// <summary>The selected cipher suite doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsCiphersuiteViolation = -9882,
+		/// <summary>The peer's key size doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsMinimumKeySizeViolation = -9883,
+		/// <summary>The hash algorithm of the peer's leaf certificate doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsLeafCertificateHashAlgorithmViolation = -9884,
+		/// <summary>The hash algorithm of a peer certificate doesn't comply with App Transport Security (ATS) requirements.</summary>
 		SslAtsCertificateHashAlgorithmViolation = -9885,
+		/// <summary>The peer's certificate isn't issued by a trusted certificate authority, as App Transport Security (ATS) requires.</summary>
 		SslAtsCertificateTrustViolation = -9886,
 		// xcode 12
+		/// <summary>The peer rejected the early application data.</summary>
 		SslEarlyDataRejected = -9890,
 	}
 
@@ -306,54 +311,48 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionOption {
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake returns <see cref="SslStatus.PeerAuthCompleted" /> when server authentication completes. This disables certificate verification, so the app can verify the server itself before continuing.</summary>
 		BreakOnServerAuth,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake returns <see cref="SslStatus.PeerClientCertRequested" /> when the server requests a client certificate.</summary>
 		BreakOnCertRequested,
-		/// <summary>To be added.</summary>
+		/// <summary>Like <see cref="BreakOnServerAuth" />, but for a server: the handshake returns when the client has presented its certificates, so the app can verify them.</summary>
 		BreakOnClientAuth,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Enables TLS False Start. False Start is only used if an adequate cipher suite is negotiated.</summary>
 		FalseStart,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Enables 1/n-1 record splitting to mitigate the BEAST attack. Splitting is only done for TLS 1.0 connections that use a block cipher.</summary>
 		SendOneByteRecord,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Allows the server identity to change on renegotiation. This is disallowed by default to prevent the Triple Handshake attack.</summary>
 		AllowServerIdentityChange = 5,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Enables fallback countermeasures. Use this option when retrying a connection with a lower protocol version after failing to connect.</summary>
 		Fallback = 6,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>The handshake returns when a client hello is received, so the app can check the Server Name Indication (SNI).</summary>
 		BreakOnClientHello = 7,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Allows renegotiation. This is disabled by default.</summary>
 		AllowRenegotiation = 8,
 
-		/// <summary>To be added.</summary>
-		[MacCatalyst (13, 1)]
+		/// <summary>Enables session tickets. This is disabled by default.</summary>
 		EnableSessionTickets = 9,
 	}
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
-	/// <summary>Enumerates values that control when to use SSL.</summary>
+	/// <summary>Enumerates values that control whether a server requests client authentication.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.iOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslAuthenticate {
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is skipped. This is the default.</summary>
 		Never,
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is required.</summary>
 		Always,
-		/// <summary>To be added.</summary>
+		/// <summary>Client authentication is attempted, but it's not an error if the client doesn't have a certificate.</summary>
 		Try,
 	}
 
@@ -365,9 +364,9 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslProtocolSide {
-		/// <summary>To be added.</summary>
+		/// <summary>The context is the server side of the connection.</summary>
 		Server,
-		/// <summary>To be added.</summary>
+		/// <summary>The context is the client side of the connection.</summary>
 		Client,
 	}
 
@@ -379,9 +378,9 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslConnectionType {
-		/// <summary>To be added.</summary>
+		/// <summary>A stream-based connection that uses TLS, such as over TCP.</summary>
 		Stream,
-		/// <summary>To be added.</summary>
+		/// <summary>A datagram-based connection that uses DTLS, such as over UDP.</summary>
 		Datagram,
 	}
 
@@ -393,32 +392,34 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionState {
-		/// <summary>To be added.</summary>
+		/// <summary>The session state could not be retrieved.</summary>
 		Invalid = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>No I/O has been performed yet.</summary>
 		Idle,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake is in progress.</summary>
 		Handshake,
-		/// <summary>To be added.</summary>
+		/// <summary>The handshake is complete, and the connection is ready for normal I/O.</summary>
 		Connected,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection was closed normally.</summary>
 		Closed,
-		/// <summary>To be added.</summary>
+		/// <summary>The connection was aborted.</summary>
 		Aborted,
 	}
 
 	// Security.framework/Headers/SecureTransport.h
 	// untyped enum
+	/// <summary>Enumerates the session strength policies for an <see cref="SslContext" />.</summary>
+	/// <remarks>Apple removed the native API that used these values, so they have no effect.</remarks>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.iOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslSessionStrengthPolicy {
-		/// <summary>To be added.</summary>
+		/// <summary>The default session strength policy.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy required by version 1 of App Transport Security (ATS).</summary>
 		ATSv1,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy required by version 1 of App Transport Security (ATS), without requiring perfect forward secrecy (PFS).</summary>
 		ATSv1NoPFS,
 	}
 
@@ -430,31 +431,32 @@ namespace Security {
 	[Deprecated (PlatformName.TvOS, 13, 0, message: Constants.UseNetworkInstead)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: Constants.UseNetworkInstead)]
 	public enum SslClientCertificateState {
-		/// <summary>To be added.</summary>
+		/// <summary>The server hasn't asked for a client certificate, and the client hasn't sent one.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The server asked for a client certificate, but the client didn't send one.</summary>
 		Requested,
-		/// <summary>To be added.</summary>
+		/// <summary>On the server, the client sent a certificate that was validated successfully. On the client, the server asked for a certificate and the client sent it.</summary>
 		Sent,
-		/// <summary>To be added.</summary>
+		/// <summary>The client sent a certificate, but it failed validation. This value is only used on the server.</summary>
 		Rejected,
 	}
 
+	/// <summary>Enumerates the predefined groups of SSL cipher suites.</summary>
 	[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.iOS, 13, 0, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.TvOS, 13, 0, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'TlsCipherSuiteGroup' instead.")]
 	// typedef CF_ENUM(int, SSLCiphersuiteGroup)
 	public enum SslCipherSuiteGroup {
-		/// <summary>To be added.</summary>
+		/// <summary>The default group of cipher suites.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>A group of cipher suites that favors compatibility with more servers.</summary>
 		Compatibility,
-		/// <summary>To be added.</summary>
+		/// <summary>The group of cipher suites that use Diffie-Hellman ephemeral (DHE) key exchange.</summary>
 		Legacy,
-		/// <summary>To be added.</summary>
+		/// <summary>The group of cipher suites that App Transport Security allows.</summary>
 		Ats,
-		/// <summary>To be added.</summary>
+		/// <summary>The group of cipher suites without perfect forward secrecy (PFS), for App Transport Security exceptions that don't require PFS.</summary>
 		AtsCompatibility,
 		/// <summary>The ciphersuite group that conforms to the App Transport Security Forward Compatibility Profile version 2.1.</summary>
 		[iOS (26, 5), TV (26, 5), Mac (26, 5), MacCatalyst (26, 5)]

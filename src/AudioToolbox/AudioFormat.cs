@@ -454,7 +454,15 @@ namespace AudioToolbox {
 		ChannelLayoutForTag = 0x636d706c,   // 'cmpl'
 		TagForChannelLayout = 0x636d7074,   // 'cmpt'
 		ChannelLayoutName = 0x6c6f6e6d, // 'lonm'
-		ChannelLayoutSimpleName = 0x6c6f6e6d,   // 'lsnm'
+#if XAMCORE_5_0
+		/// <summary>Gets the channel layout name without channel labels.</summary>
+		ChannelLayoutSimpleName = 0x6c736e6d, // 'lsnm'
+#else
+		/// <summary>Gets the full channel layout name to preserve the behavior of <see cref="AudioChannelLayout.SimpleName" />.</summary>
+		ChannelLayoutSimpleName = ChannelLayoutName,
+		/// <summary>Gets the channel layout name without channel labels.</summary>
+		ChannelLayoutSimpleName2 = 0x6c736e6d, // 'lsnm'
+#endif
 		ChannelLayoutForBitmap = 0x636d7062,    // 'cmpb'
 		ChannelName = 0x636e616d,   // 'cnam'
 		ChannelShortName = 0x63736e6d,  // 'csnm'

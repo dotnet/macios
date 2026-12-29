@@ -32239,10 +32239,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSectionSnapshot<ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial section snapshot to the final section snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 	}
 
 	[TV (14, 0), iOS (14, 0)]
@@ -32257,10 +32256,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial snapshot to the final snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 
 		[Export ("sectionTransactions")]
 		NSDiffableDataSourceSectionTransaction<SectionIdentifierType, ItemIdentifierType> [] SectionTransactions { get; }

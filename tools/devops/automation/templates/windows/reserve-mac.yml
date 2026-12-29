@@ -158,7 +158,9 @@ steps:
         ${{ parameters.uploadPrefix }}WorkloadRollback/**
       path: $(Build.SourcesDirectory)/artifacts
 
-- bash: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/install-workloads.sh
+- bash: |
+    export REMOTE_TEST_NUGET_PACKAGES="$HOME/remote_build_testing/nuget/packages"
+    "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/install-workloads.sh"
   workingDirectory: $(System.DefaultWorkingDirectory)
   displayName: 'Install .NET + workloads'
   timeoutInMinutes: 45

@@ -41,6 +41,7 @@
     <NativeReference Include="$(TestLibrariesDirectory)\.libs\$(NativeLibName)\XStaticArTest.framework">
       <Kind>Framework</Kind>
       <SmartLink>False</SmartLink>
+      <LinkerFlags>-lz</LinkerFlags>
       <Frameworks>CoreLocation ModelIO</Frameworks>
       <NoDSymUtil>true</NoDSymUtil>
       <NoSymbolStrip>true</NoSymbolStrip>
@@ -48,6 +49,7 @@
     <NativeReference Include="$(TestLibrariesDirectory)\.libs\$(NativeLibName)\XStaticObjectTest.framework\">
       <Kind>Framework</Kind>
       <SmartLink>False</SmartLink>
+      <LinkerFlags>-lz</LinkerFlags>
       <Frameworks>CoreLocation ModelIO</Frameworks>
       <NoDSymUtil>true</NoDSymUtil>
       <NoSymbolStrip>true</NoSymbolStrip>

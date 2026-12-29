@@ -977,6 +977,16 @@
 		</ItemGroup>
 	</Target>
 
+	<!--
+		We can't create an app bundle without a connection to a Mac, so there's nothing more to do once the assemblies have been trimmed.
+		Clear the list of files to publish, so that we don't run the ReadyToRun compiler, nor create an incomplete app bundle.
+	-->
+	<Target Name="_ClearFilesToPublishWithoutMac" Condition="'$(IsMacEnabled)' != 'true'" AfterTargets="ILLink">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" />
+		</ItemGroup>
+	</Target>
+
 	<PropertyGroup>
 		<_ComputeFrameworkFilesToPublishDependsOn>
 			$(_ComputeFrameworkFilesToPublishDependsOn);
@@ -2442,16 +2452,6 @@
 			<Output TaskParameter="NativeFrameworks" ItemName="_FrameworkNativeReference" />
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</ResolveNativeReferences>
-	</Target>
-
-	<!--
-		We can't create an app bundle without a connection to a Mac, so there's nothing more to do once the assemblies have been trimmed.
-		Clear the list of files to publish, so that we don't run the ReadyToRun compiler, nor create an incomplete app bundle.
-	-->
-	<Target Name="_ClearFilesToPublishWithoutMac" Condition="'$(IsMacEnabled)' != 'true'" AfterTargets="ILLink">
-		<ItemGroup>
-			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" />
-		</ItemGroup>
 	</Target>
 
 	<Target Name="_ComputeCodesignItems"

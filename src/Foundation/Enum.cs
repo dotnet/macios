@@ -112,12 +112,7 @@ namespace Foundation {
 		Synchronizable,
 	}
 
-#if MONOMAC
-
 	/// <summary>Specifies a processor architecture supported by a bundle's executable.</summary>
-	[NoiOS]
-	[NoTV]
-	[NoMacCatalyst]
 	public enum NSBundleExecutableArchitecture {
 		/// <summary>32-bit Intel (x86).</summary>
 		I386 = 0x00000007,
@@ -130,7 +125,6 @@ namespace Foundation {
 		/// <summary>64-bit ARM, as used by Apple silicon.</summary>
 		ARM64 = 0x0100000c,
 	}
-#endif
 
 	/// <summary>Comparison result in the Foundation Framework.</summary>
 	[Native]
@@ -369,6 +363,7 @@ namespace Foundation {
 		/// <summary>The nanosecond component of the time.</summary>
 		Nanosecond = (1 << 15),
 		/// <summary>The day number within the year, starting at 1.</summary>
+		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		DayOfYear = (1 << 16),
 
 		/// <summary>The calendar associated with the date components.</summary>
@@ -1518,6 +1513,10 @@ namespace Foundation {
 	[Native]
 	public enum NSUrlBookmarkCreationOptions : ulong {
 		/// <summary>This option is no longer supported and has no effect on bookmark resolution.</summary>
+		[Deprecated (PlatformName.MacOSX, 10, 9, message: "Not supported.")]
+		[Deprecated (PlatformName.iOS, 7, 0, message: "Not supported.")]
+		[Deprecated (PlatformName.TvOS, 9, 0, message: "Not supported.")]
+		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Not supported.")]
 		PreferFileIDResolution = 1 << 8,
 		/// <summary>Stores less information to produce a potentially smaller bookmark, at the cost of fewer ways to resolve it.</summary>
 		MinimalBookmark = 1 << 9,
@@ -1525,11 +1524,9 @@ namespace Foundation {
 		SuitableForBookmarkFile = 1 << 10,
 		/// <summary>Creates a security-scoped bookmark so the sandboxed app can later regain access to the resource.</summary>
 		[NoiOS, NoTV]
-		[NoMacCatalyst]
 		WithSecurityScope = 1 << 11,
 		/// <summary>Limits access through a security-scoped bookmark to reading the resource. Use with <see cref="WithSecurityScope" />.</summary>
 		[NoiOS, NoTV]
-		[NoMacCatalyst]
 		SecurityScopeAllowOnlyReadAccess = 1 << 12,
 		/// <summary>Omits the implicit security scope, so a process resolving the bookmark cannot gain security-scoped access through the returned URL. This option does not apply to explicitly security-scoped bookmarks.</summary>
 		[iOS (15, 0), TV (15, 0)]
@@ -1546,7 +1543,6 @@ namespace Foundation {
 		WithoutMounting = 1 << 9,
 		/// <summary>Uses the stored security scope to resolve the bookmark. The app still has to start accessing the resource before using it.</summary>
 		[NoiOS, NoTV]
-		[NoMacCatalyst]
 		WithSecurityScope = 1 << 10,
 		/// <summary>Does not automatically start access to a resource with an implicit security scope. Start access on the returned URL when needed. This option does not apply to explicitly security-scoped bookmarks.</summary>
 		[iOS (15, 0), TV (15, 0)]
@@ -1720,10 +1716,13 @@ namespace Foundation {
 		/// <summary>Prevents automatic termination of the app during the activity.</summary>
 		AutomaticTerminationDisabled = 1UL << 15,
 		/// <summary>Emits signposts at the beginning and end of the activity to track animation work.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		AnimationTrackingEnabled = 1uL << 45,
 		/// <summary>Emits signposts at the beginning and end of the activity to track general work.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		TrackingEnabled = 1uL << 46,
 		/// <summary>Combines <see cref="UserInitiated" /> and <see cref="LatencyCritical" /> for time-sensitive user-initiated work.</summary>
+		[TV (16, 0), Mac (13, 0), iOS (16, 0), MacCatalyst (16, 0)]
 		UserInteractive = (UserInitiated | LatencyCritical),
 		/// <summary>Indicates work that directly responds to a user request. Prevents idle system sleep, sudden termination, and automatic termination during the activity.</summary>
 		UserInitiated = 0x00FFFFFFUL | IdleSystemSleepDisabled,

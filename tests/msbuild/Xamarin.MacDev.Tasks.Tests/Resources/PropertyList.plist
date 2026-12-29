@@ -6,6 +6,8 @@
 	<integer>1013</integer>
 	<key>KeyNumberDouble</key>
 	<string>10.13</string>
+	<key>KeyNumberReal</key>
+	<real>10.13</real>
 	<key>KeyString</key>
 	<string>MarLoe</string>
 	<key>KeyBooleanTrue</key>

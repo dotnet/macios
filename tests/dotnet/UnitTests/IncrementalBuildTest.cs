@@ -196,12 +196,7 @@ namespace Xamarin.Tests {
 			void BuildAndAssertPackage (bool expectedExecution, string message)
 			{
 				var result = DotNet.AssertBuild (projectPath, properties, target: packageOnly ? "_CreateInstaller" : null);
-				var targets = BinLog.GetAllTargets (result.BinLogPath);
 				Assert.That (BinLog.ReadBuildEvents (result.BinLogPath).OfType<Microsoft.Build.Framework.TaskStartedEventArgs> ().Any (v => v.TaskName == "CreateInstallerPackage"), Is.EqualTo (expectedExecution), message);
-				if (expectedExecution)
-					AssertTargetExecuted (targets, "_CreateInstaller", message);
-				else
-					AssertTargetNotExecuted (targets, "_CreateInstaller", message);
 				Assert.That (packagePath, Does.Exist, message);
 				if (!expectedExecution && !packageOnly)
 					PostBuildTest.AssertApplicationArtifact (result.BinLogPath, packagePath, platform, "pkg", isDirectory: false);
@@ -225,6 +220,7 @@ namespace Xamarin.Tests {
 
 			properties ["PackagingExtraArgs"] = "--quiet";
 			BuildAndAssertPackage (true, "Changed packaging arguments");
+			File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (1));
 			BuildAndAssertPackage (true, "Untracked packaging arguments");
 			properties.Remove ("PackagingExtraArgs");
 			BuildAndAssertPackage (true, "Removed packaging arguments");
@@ -349,13 +345,33 @@ namespace Xamarin.Tests {
 
 			properties.Remove ("PackagingExtraArgs");
 			BuildAndAssertPackage (true, "Removed external component");
-			properties ["EnablePackageSigning"] = "true";
 			properties ["PackageSigningKey"] = "Unavailable installer identity for incremental packaging test";
+			foreach (var signing in new [] { "true", "on", "yes" }) {
+				properties ["EnablePackageSigning"] = signing;
+				for (var attempt = 0; attempt < 2; attempt++) {
+					File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (1));
+					var result = DotNet.AssertBuildFailure (projectPath, properties, target: "_CreateInstaller");
+					var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
+					Assert.That (errors.Select (v => v.Message), Has.Some.Contains (properties ["PackageSigningKey"]), $"Missing installer identity ({signing})");
+				}
+			}
+
+			properties ["EnablePackageSigning"] = "false";
+			File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (-1));
+			BuildAndAssertPackage (true, "Unsigned package after signing failure");
+			var failingPackager = Path.Combine (projectDirectory, "FailingProductBuild");
+			File.WriteAllText (failingPackager, "#!/bin/sh\nfor destination do :; done\nprintf 'Failed package' > \"$destination\"\nexit 1\n");
+			File.SetUnixFileMode (failingPackager, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			properties ["ProductBuildPath"] = failingPackager;
 			for (var attempt = 0; attempt < 2; attempt++) {
 				var result = DotNet.AssertBuildFailure (projectPath, properties, target: "_CreateInstaller");
-				var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
-				Assert.That (errors.Select (v => v.Message), Has.Some.Contains (properties ["PackageSigningKey"]), "Missing installer identity");
+				Assert.That (BinLog.ReadBuildEvents (result.BinLogPath).OfType<Microsoft.Build.Framework.TaskStartedEventArgs> ().Any (v => v.TaskName == "CreateInstallerPackage"), Is.True, "Retry failed packaging");
+				Assert.That (File.ReadAllText (packagePath), Is.EqualTo ("Failed package"), "Failed packager wrote output");
+				File.SetLastWriteTimeUtc (packagePath, DateTime.UtcNow.AddDays (1));
 			}
+			properties.Remove ("ProductBuildPath");
+			BuildAndAssertPackage (true, "Successful retry after failed packaging");
+			BuildAndAssertPackage (false, "Unchanged successful package after retry");
 		}
 
 		[Test]

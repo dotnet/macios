@@ -3809,8 +3809,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_InstallerPackageVersionSuffix Condition="'$(_InstallerPackageVersion)' != ''">-$(_InstallerPackageVersion)</_InstallerPackageVersionSuffix>
 			<PkgPackagePath Condition="'$(PkgPackagePath)' == ''">$([MSBuild]::EnsureTrailingSlash('$(PkgPackageDir)'))$(AssemblyName)$(_InstallerPackageVersionSuffix).pkg</PkgPackagePath>
 			<_InstallerInputsFile>$(PkgPackagePath).inputs</_InstallerInputsFile>
-			<_InstallerInputsOnlyWhenDifferent>false</_InstallerInputsOnlyWhenDifferent>
-			<_InstallerInputsOnlyWhenDifferent Condition="'$(EnablePackageSigning)' != 'true' And '$(PackagingExtraArgs)' == ''">true</_InstallerInputsOnlyWhenDifferent>
+			<_InstallerSuccessFile>$(PkgPackagePath).stamp</_InstallerSuccessFile>
+			<_InstallerIsIncremental>false</_InstallerIsIncremental>
+			<_InstallerIsIncremental Condition="'$(EnablePackageSigning)' == 'false' And '$(PackagingExtraArgs)' == ''">true</_InstallerIsIncremental>
 		</PropertyGroup>
 		<GetFileSystemEntries
 			SessionId="$(BuildSessionId)"
@@ -3830,19 +3831,32 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			File="$(_InstallerInputsFile)"
 			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)|%(LastWriteTimeUtc)')"
 			Overwrite="true"
-			WriteOnlyWhenDifferent="$(_InstallerInputsOnlyWhenDifferent)"
+			WriteOnlyWhenDifferent="true"
 		/>
 		<ItemGroup>
-			<FileWrites Include="$(_InstallerInputsFile);$(PkgPackagePath)" />
+			<FileWrites Include="$(_InstallerInputsFile);$(_InstallerSuccessFile);$(PkgPackagePath)" />
 		</ItemGroup>
 	</Target>
 
 	<Target Name="_CreateInstaller"
 		Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'"
-		DependsOnTargets="_PrepareInstaller"
+		DependsOnTargets="_PrepareInstaller;_CreateInstallerIncrementally;_CreateInstallerUnconditionally"
+	/>
+
+	<Target Name="_CreateInstallerIncrementally"
+		Condition="'$(_InstallerIsIncremental)' == 'true'"
 		Inputs="$(_CompiledProductDefinition);$(_InstallerInputsFile)"
-		Outputs="$(PkgPackagePath)"
+		Outputs="$(PkgPackagePath);$(_InstallerSuccessFile)"
 	>
+		<CallTarget Targets="_CreateInstallerCore" />
+	</Target>
+
+	<Target Name="_CreateInstallerUnconditionally" Condition="'$(_InstallerIsIncremental)' != 'true'">
+		<CallTarget Targets="_CreateInstallerCore" />
+	</Target>
+
+	<Target Name="_CreateInstallerCore">
+		<Delete SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Files="$(_InstallerSuccessFile)" />
 		<CreateInstallerPackage
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
@@ -3861,6 +3875,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 			<Output TaskParameter="PkgPackagePath" PropertyName="PkgPackagePath" />
 		</CreateInstallerPackage>
+		<Touch
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			AlwaysCreate="true"
+			Files="$(_InstallerSuccessFile)"
+		/>
 	</Target>
 
 	<Target Name="_CollectApplePkgOutput"

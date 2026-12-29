@@ -97,7 +97,6 @@ namespace Cecil.Tests {
 			"System.Boolean ObjCRuntime.NativeHandle.op_Inequality (ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle)",
 			"System.Boolean ObjCRuntime.NativeHandle.op_Inequality (System.IntPtr, ObjCRuntime.NativeHandle)",
 			"System.Boolean UIKit.UIAppearance.op_Equality (UIKit.UIAppearance, UIKit.UIAppearance)",
-			"System.Boolean UIKit.UIFont.op_Equality (UIKit.UIFont, UIKit.UIFont)",
 			"System.IntPtr ObjCRuntime.NativeHandle.op_Implicit (ObjCRuntime.NativeHandle)",
 			"UIKit.UIAlertView..ctor (System.String, System.String, UIKit.IUIAlertViewDelegate, System.String, System.String[])",
 			"UIKit.UIAppearance.Equals (System.Object)",

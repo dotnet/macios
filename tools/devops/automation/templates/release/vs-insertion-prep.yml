@@ -53,7 +53,8 @@ stages:
   - template: sign-artifacts/jobs/v4.yml@yaml-templates
     parameters:
       timeoutInMinutes: 120
-      uploadBinlogs: true
+      # The shared signing template publishes directly and has no redaction hook.
+      uploadBinlogs: false
       uploadPrefix: ${{ parameters.uploadPrefix }}
       enabledCredScan: false
       checkoutType: ${{ parameters.repositoryAlias }}
@@ -67,6 +68,13 @@ stages:
           isPR: ${{ parameters.isPR }}
           repositoryAlias: ${{ parameters.repositoryAlias }}
           commit: ${{ parameters.commit }}
+      - template: ../common/publish-pipeline-artifact.yml
+        parameters:
+          use1ES: true
+          displayName: Publish binlog redaction script for MSI conversion
+          path: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/redact-binlogs.ps1
+          artifact: '${{ parameters.uploadPrefix }}msi-binlog-redaction-script'
+          continueOnError: true
 
   # Check - "xamarin-macios (Prepare Release Convert NuGet to MSI)"
   - template: nuget-msi-convert/job/v5.yml@yaml-templates
@@ -80,12 +88,38 @@ stages:
       binlogsArtifactName: ${{ parameters.uploadPrefix }}nuget-msi-convert-binlogs
       signType: Real
       preConvertSteps:
+      # The shared template publishes even on failure. Keep the ignore file until redaction succeeds.
+      - pwsh: |
+          $directory = '$(Build.StagingDirectory)/bin/binlogs'
+          New-Item -ItemType Directory -Force -Path $directory | Out-Null
+          Set-Content -LiteralPath "$directory/.artifactignore" -Value '**/*'
+        displayName: Block publication of raw MSI binlogs
+
       - pwsh: |
           New-Item "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -ItemType Directory -ea 0
           New-Item -Path "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -Name "CredScanSuppressions.json" -Value '{"tool":"Crendential Scanner", "supressions":[]}'
         displayName: Create credscan dummy ignore file
 
       postConvertSteps:
+      - task: DownloadPipelineArtifact@2
+        displayName: Download binlog redaction script
+        condition: succeededOrFailed()
+        continueOnError: true
+        inputs:
+          artifactName: '${{ parameters.uploadPrefix }}msi-binlog-redaction-script'
+          targetPath: $(Agent.TempDirectory)/msi-binlog-redaction-$(System.JobAttempt)
+
+      - template: ../common/redact-binlogs.yml
+        parameters:
+          path: $(Build.StagingDirectory)/bin/binlogs
+          scriptPath: $(Agent.TempDirectory)/msi-binlog-redaction-$(System.JobAttempt)/redact-binlogs.ps1
+          secrets:
+            BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)
+
+      - pwsh: Remove-Item -LiteralPath '$(Build.StagingDirectory)/bin/binlogs/.artifactignore'
+        displayName: Allow publication of redacted MSI binlogs
+        condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
+
       - task: DownloadPipelineArtifact@2
         inputs:
           artifactName: '${{ parameters.uploadPrefix }}not-signed-package'
@@ -262,13 +296,21 @@ stages:
         displayName: Add builds to default darc channel
         condition: and(succeeded(), eq('${{ parameters.pushNugetsToMaestro }}', 'true'))
 
+      - template: ../common/redact-binlogs.yml
+        parameters:
+          path: $(Build.StagingDirectory)/maestro-binlogs
+          scriptPath: $(Build.SourcesDirectory)/tools/devops/automation/scripts/redact-binlogs.ps1
+          condition: and(succeededOrFailed(), eq('${{ parameters.pushNugetsToMaestro }}', 'true'))
+          secrets:
+            BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)
+
       - template: ../common/publish-pipeline-artifact.yml
         parameters:
           use1ES: true
           displayName: 'Publish Artifact: maestro-binlogs'
           path: $(Build.StagingDirectory)\maestro-binlogs
           artifact: ${{ parameters.uploadPrefix }}maestro-binlogs-$(System.JobAttempt)
-          condition: and(succeededOrFailed(), eq('${{ parameters.pushNugetsToMaestro }}', 'true'))
+          condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
           continueOnError: true
 
   - job: post_github_comment

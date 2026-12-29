@@ -79,4 +79,5 @@ $CP -cp ../scripts/run-packaged-macos-tests/*.mk "$DIR/scripts/run-packaged-maco
 mkdir -p "$DIR/tools/spawner"
 $CP -p ../tools/spawner/spawner "$DIR/tools/spawner/"
 
-cd mac-test-package && 7z a ../mac-test-package.7z ./*
+rm -f mac-test-package.7z
+cd mac-test-package && 7z a -ssc- ../mac-test-package.7z ./* '-xr!*.binlog'

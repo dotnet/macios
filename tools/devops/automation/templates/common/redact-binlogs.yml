@@ -1,0 +1,48 @@
+parameters:
+- name: path
+  type: string
+
+- name: scriptPath
+  type: string
+  default: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/redact-binlogs.ps1
+
+- name: condition
+  type: string
+  default: succeededOrFailed()
+
+- name: macBuild
+  type: boolean
+  default: false
+
+- name: secrets
+  type: object
+  default: {}
+
+steps:
+- task: UseDotNet@2
+  displayName: Install .NET for binlog redaction
+  condition: ${{ parameters.condition }}
+  continueOnError: true
+  inputs:
+    version: 10.0.x
+
+- pwsh: |
+    $ErrorActionPreference = 'Stop'
+    & $env:REDACT_SCRIPT -Path $env:BINLOG_PATH
+    Write-Host '##vso[task.setvariable variable=ready;isOutput=true;isReadOnly=true]true'
+  name: redactBinlogs
+  displayName: Redact binlogs
+  condition: ${{ parameters.condition }}
+  continueOnError: true
+  env:
+    REDACT_SCRIPT: ${{ parameters.scriptPath }}
+    BINLOG_PATH: ${{ parameters.path }}
+    ${{ if parameters.macBuild }}:
+      BINLOG_SECRET_SYSTEM_ACCESS_TOKEN: $(System.AccessToken)
+      BINLOG_SECRET_GITHUB_TOKEN: $(GitHub.Token)
+      BINLOG_SECRET_KEYCHAIN_PASSWORD: $(pass--lab--mac--builder--keychain)
+      BINLOG_SECRET_CERTIFICATE_PASSWORD: $(xqa--certificates--password)
+      ${{ if contains(variables['Build.DefinitionName'], 'private') }}:
+        BINLOG_SECRET_NUGET_TOKEN: $(dn-bot-dnceng-artifact-feeds-rw)
+        BINLOG_SECRET_SDK_FEED_TOKEN: $(dotnetclimsrc-read-sas-token)
+    ${{ insert }}: ${{ parameters.secrets }}

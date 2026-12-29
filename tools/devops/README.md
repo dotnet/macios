@@ -461,7 +461,15 @@ The 1ES pipeline template includes:
 | `build-configuration` | Build configuration JSON |
 | `package-test-libraries` | Pre-built test dependencies |
 | `Build.props` | Build properties file |
-| `all-binlogs` | MSBuild binary logs |
+| `all-binlogs` | Redacted MSBuild binary logs |
+
+CI redacts binlogs before publishing them, including those in HTML reports and
+the Windows job's paired-Mac log archive. The redactor detects common secret
+formats and replaces known CI secret values passed to it as `BINLOG_SECRET_*`
+environment variables. Add new build credentials to the redaction step when
+they may appear in binlogs. If redaction fails, CI does not publish the affected
+logs. Test packages exclude binlogs, and the shared signing job does not upload
+its binlogs because it has no redaction hook.
 
 ### Test Artifacts
 

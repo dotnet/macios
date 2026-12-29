@@ -185,7 +185,7 @@ ifndef ONLY_SHARPIE
 	$(Q) $(MAKE) all -C test-libraries/custom-type-assembly build-assembly
 endif
 	$(Q_GEN) rm -f "$@" "$@.tmp"
-	$(Q_GEN) cd $(TOP) && zip -9r --symlinks $(abspath $@).tmp ./tests/test-libraries
+	$(Q_GEN) cd $(TOP) && zip -9r --symlinks $(abspath $@).tmp ./tests/test-libraries -x '*.[bB][iI][nN][lL][oO][gG]'
 ifndef ONLY_SHARPIE
 	$(Q_GEN) cd $(TOP) && find tests -regex 'tests/test-libraries/custom-type-assembly/.libs/.*dll' -exec zip -9r --symlinks $(abspath $@).tmp {} +
 	$(Q_GEN) cd $(TOP) && git ls-files -o -- 'tests/bindings-test/*.generated.cs' | zip -9r --symlinks $(abspath $@).tmp -@

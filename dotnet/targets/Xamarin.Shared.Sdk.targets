@@ -676,9 +676,6 @@
 		<!-- Append the resolved value so that post-processing reads the preparation result from the same
 		     options file. LinkerConfiguration processes duplicate keys in order, so this value wins. -->
 		<WriteLinesToFile
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			CopyToWindows="true"
 			File="$(_CustomLinkerOptionsFile)"
 			Lines="TrimExportAttributes=$(_TrimExportAttributes)"
 			Overwrite="false" />
@@ -748,9 +745,8 @@
 			-->
 			<SuppressTrimAnalysisWarnings Condition="'$(PublishAot)' == 'true' And '$(_IsPublishing)' != 'true' And '$(TrimMode)' != 'full'">true</SuppressTrimAnalysisWarnings>
 
-			<!-- Pass the custom options to our custom steps -->
-			<_CustomLinkerOptionsFile>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)custom-linker-options.txt'))</_CustomLinkerOptionsFile>
-			<_CustomLinkerOptionsFile Condition="'$(BuildSessionId)' != ''">$(IntermediateOutputPath)custom-linker-options.txt</_CustomLinkerOptionsFile>
+			<!-- The file with the options for the assembly-preparer -->
+			<_CustomLinkerOptionsFile>$(IntermediateOutputPath)custom-linker-options.txt</_CustomLinkerOptionsFile>
 
 			<!-- The files the assembly-preparer writes its MSBuild output properties to (one per pass; read back in _SetDynamicRegistrationSupportedFeature and added to FileWrites). -->
 			<_AssemblyPreparerMSBuildOutputFile>$(DeviceSpecificIntermediateOutputPath)assembly-preparer-msbuild-output.txt</_AssemblyPreparerMSBuildOutputFile>
@@ -991,12 +987,12 @@
 
 		<!-- Create the file with our custom linker options -->
 		<WriteLinesToFile
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			CopyToWindows="true"
 			File="$(_CustomLinkerOptionsFile)"
 			Lines="$(_CustomLinkerOptions)"
 			Overwrite="true" />
+		<ItemGroup>
+			<FileWrites Include="$(_CustomLinkerOptionsFile)" />
+		</ItemGroup>
 	</Target>
 
 	<!--

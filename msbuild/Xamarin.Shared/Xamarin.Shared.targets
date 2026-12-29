@@ -3809,8 +3809,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_InstallerPackageVersionSuffix Condition="'$(_InstallerPackageVersion)' != ''">-$(_InstallerPackageVersion)</_InstallerPackageVersionSuffix>
 			<PkgPackagePath Condition="'$(PkgPackagePath)' == ''">$([MSBuild]::EnsureTrailingSlash('$(PkgPackageDir)'))$(AssemblyName)$(_InstallerPackageVersionSuffix).pkg</PkgPackagePath>
 			<_InstallerInputsFile>$(PkgPackagePath).inputs</_InstallerInputsFile>
-			<_InstallerIncrementalInputs />
-			<_InstallerIncrementalInputs Condition="'$(EnablePackageSigning)' != 'true' And '$(PackagingExtraArgs)' == ''">$(_CompiledProductDefinition);$(_InstallerInputsFile)</_InstallerIncrementalInputs>
+			<_InstallerIncrementalOutputs />
+			<_InstallerIncrementalOutputs Condition="'$(EnablePackageSigning)' != 'true' And '$(PackagingExtraArgs)' == ''">$(PkgPackagePath)</_InstallerIncrementalOutputs>
 		</PropertyGroup>
 		<GetFileSystemEntries
 			SessionId="$(BuildSessionId)"
@@ -3840,8 +3840,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_CreateInstaller"
 		Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'"
 		DependsOnTargets="_PrepareInstaller"
-		Inputs="$(_InstallerIncrementalInputs)"
-		Outputs="$(PkgPackagePath)"
+		Inputs="$(_CompiledProductDefinition);$(_InstallerInputsFile)"
+		Outputs="$(_InstallerIncrementalOutputs)"
 	>
 		<CreateInstallerPackage
 			SessionId="$(BuildSessionId)"

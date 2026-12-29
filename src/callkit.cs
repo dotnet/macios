@@ -31,8 +31,11 @@ namespace CallKit {
 	public enum CXErrorCode : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
+		/// <summary>An invalid argument was passed.</summary>
 		InvalidArgument = 2,
+		/// <summary>The app doesn't have the VoIP background mode enabled in its <c>Info.plist</c> file.</summary>
 		MissingVoIPBackgroundMode = 3,
 	}
 
@@ -43,7 +46,7 @@ namespace CallKit {
 	public enum CXErrorCodeIncomingCallError : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
 		/// <summary>The UUID for the call already exists.</summary>
 		CallUuidAlreadyExists = 2,
@@ -51,8 +54,11 @@ namespace CallKit {
 		FilteredByDoNotDisturb = 3,
 		/// <summary>The caller is blocked.</summary>
 		FilteredByBlockList = 4,
+		/// <summary>The call was filtered because the device is in restricted sharing mode.</summary>
 		FilteredDuringRestrictedSharingMode = 5,
+		/// <summary>The call is protected.</summary>
 		CallIsProtected = 6,
+		/// <summary>The call was filtered because it includes sensitive participants.</summary>
 		FilteredBySensitiveParticipants = 7,
 	}
 
@@ -63,7 +69,7 @@ namespace CallKit {
 	public enum CXErrorCodeRequestTransactionError : long {
 		/// <summary>An unknown error occurred.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The app doesn't have the required entitlement.</summary>
 		Unentitled = 1,
 		/// <summary>The call provider was unknown.</summary>
 		UnknownCallProvider = 2,
@@ -71,12 +77,13 @@ namespace CallKit {
 		EmptyTransaction = 3,
 		/// <summary>The call UUID was unknown.</summary>
 		UnknownCallUuid = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The UUID for the call already exists.</summary>
 		CallUuidAlreadyExists = 5,
 		/// <summary>The action was invalid.</summary>
 		InvalidAction = 6,
 		/// <summary>The maximum number of call groups was reached.</summary>
 		MaximumCallGroupsReached = 7,
+		/// <summary>The call is protected.</summary>
 		CallIsProtected = 8,
 	}
 
@@ -91,17 +98,17 @@ namespace CallKit {
 		NoExtensionFound = 1,
 		/// <summary>The loading of the directory extension was interrupted.</summary>
 		LoadingInterrupted = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory entries weren't added in ascending order of phone number.</summary>
 		EntriesOutOfOrder = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The same directory entry was added more than once.</summary>
 		DuplicateEntries = 4,
 		/// <summary>The maximum number of directory entries was exceeded.</summary>
 		MaximumEntriesExceeded = 5,
 		/// <summary>The directory extension was disabled.</summary>
 		ExtensionDisabled = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The directory extension is already loading.</summary>
 		CurrentlyLoading = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension tried to remove entries without first confirming that the load is incremental.</summary>
 		UnexpectedIncrementalRemoval = 8,
 	}
 
@@ -140,9 +147,9 @@ namespace CallKit {
 		RemoteEnded = 2,
 		/// <summary>The call went unanswered.</summary>
 		Unanswered = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The call was answered on another device.</summary>
 		AnsweredElsewhere = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The call was declined on another device.</summary>
 		DeclinedElsewhere = 5,
 	}
 

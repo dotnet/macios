@@ -75,6 +75,48 @@ public class ManagedRegistrarStepTests : BaseClass {
 			Is.All.EqualTo ("ClosedSelfWrapper`1<System.Int32>"), "Ref/out factory arguments stay closed");
 	}
 
+	[Test]
+	public void RelocatedInheritedFactoryAllowsWrapperAssemblyAccess ()
+	{
+		var code = """
+			using Foundation;
+			using ObjCRuntime;
+
+			class FactoryBase : INativeObject, ICreatableNativeObject<Wrapper> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static Wrapper ICreatableNativeObject<Wrapper>.Create (NativeHandle handle, bool owns) => new Wrapper ();
+			}
+			class Wrapper : FactoryBase { }
+			class Receiver : NSObject {
+				[Export ("accept:")]
+				public void Accept (Wrapper value) { }
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
+			code, out _, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
+		var config = preparer.Configuration;
+		var context = config.DerivedLinkContext;
+		new LoadAssembliesStep ().Process (context);
+		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var wrapper = assembly.MainModule.Types.Single (v => v.Name == "Wrapper");
+		using var wrapperAssembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("FactoryWrappers", new Version (1, 0)), "FactoryWrappers", ModuleKind.Dll);
+		// Put the requested wrapper in a different assembly from both the export and its inherited factory.
+		assembly.MainModule.Types.Remove (wrapper);
+		wrapperAssembly.MainModule.Types.Add (wrapper);
+		config.Assemblies.Add (wrapperAssembly);
+		config.AssemblyResolver.CacheAssembly (wrapperAssembly);
+		context.Annotations.SetAction (wrapperAssembly, Mono.Linker.AssemblyAction.Copy);
+
+		new ManagedRegistrarStep ().Process (context);
+
+		var companion = config.RegistrarCompanionAssemblies [assembly];
+		var factory = assembly.MainModule.Types.Single (v => v.Name == "FactoryBase").Methods.Single (v => v.Overrides.Count > 0);
+		Assert.That (config.AssemblyTrampolineInfos [assembly].Select (v => v.Target.Name), Does.Contain ("Accept"), "Exported conversion generated");
+		Assert.That (companion.AccessesAssemblies, Does.Contain (wrapperAssembly), "Relocated trampoline can access the requested wrapper");
+		Assert.That (wrapper.IsNotPublic, Is.True, "Wrapper visibility unchanged");
+		Assert.That (factory.IsPrivate, Is.True, "Inherited factory stays private");
+	}
+
 	[TestCase (RegistrarMode.TrimmableStatic, false, "link")]
 	[TestCase (RegistrarMode.TrimmableStatic, false, "copy")]
 	[TestCase (RegistrarMode.TrimmableStatic, true, "copy")]

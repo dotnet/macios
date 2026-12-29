@@ -182,8 +182,9 @@ public class NativeObjectFactoryTests {
 			.Select (v => (string) v.ConstructorArguments [0].Value), Does.Contain (module.Assembly.Name.Name), "Companion can access the private source method");
 	}
 
-	[Test]
-	public void LookupTableIncludesSourceFactoryWithoutConstructor ()
+	[TestCase (false)]
+	[TestCase (true)]
+	public void LookupTableIncludesSourceFactoryWithoutConstructor (bool inherited)
 	{
 		using var module = CreateModule ();
 		using var corlib = CreateCorlib (module.AssemblyResolver);
@@ -193,9 +194,21 @@ public class NativeObjectFactoryTests {
 		var registrarInterface = AddType (module, "ObjCRuntime", "IManagedRegistrar", TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract);
 		AddMethod (registrarInterface, "ConstructINativeObject", nativeObject, MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.Abstract,
 			corlib.Types.Single (v => v.Name == "RuntimeTypeHandle"), nativeHandle, module.TypeSystem.Boolean);
-		var type = AddType (module, "Test", "Wrapper");
-		var iface = AddInterface (type, type);
-		var factory = AddFactory (type, type, iface, true);
+		var container = AddType (module, "Test", "Container");
+		var type = new TypeDefinition ("", "Wrapper", TypeAttributes.NestedPrivate);
+		container.NestedTypes.Add (type);
+		var factoryType = type;
+		if (inherited) {
+			factoryType = AddType (module, "Test", "FactoryBase`1", TypeAttributes.Public | TypeAttributes.Abstract);
+			factoryType.GenericParameters.Add (new GenericParameter ("T", factoryType));
+			type.BaseType = factoryType.CreateGenericInstanceType (type);
+			var contract = module.Types.Single (v => v.Name == "ICreatableNativeObject`1");
+			AddMethod (contract, "Create", contract.GenericParameters [0], MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.Virtual | MethodAttributes.Abstract,
+				nativeHandle, module.TypeSystem.Boolean);
+		}
+		TypeReference self = inherited ? factoryType.GenericParameters [0] : type;
+		var iface = AddInterface (factoryType, self);
+		var factory = AddFactory (factoryType, self, iface, true);
 		var registrar = AddType (module, "ObjCRuntime", "__Registrar__");
 		var config = CreateConfiguration (module, corlib);
 		var step = new LookupTablesTestStep ();
@@ -206,8 +219,11 @@ public class NativeObjectFactoryTests {
 
 		Assert.That (AppBundleRewriter.FindINativeObjectConstructor (type), Is.Null, "Factory-only wrapper");
 		Assert.That (lookup.Body.Instructions.Where (v => v.OpCode == OpCodes.Ldtoken).Select (v => ((TypeReference) v.Operand).FullName), Does.Contain (type.FullName), "Wrapper registered in lookup");
-		Assert.That (lookup.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name), Does.Contain (factory.Name), "Lookup calls the source factory");
+		Assert.That (lookup.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name), Does.Contain (inherited ? "Create" : factory.Name), "Lookup calls the source factory");
 		Assert.That (lookup.Body.Instructions.Select (v => v.OpCode), Does.Not.Contain (OpCodes.Newobj), "No constructor reference");
+		Assert.That (type.IsNestedAssembly, Is.True, "Wrapper is visible to the registrar");
+		if (inherited)
+			Assert.That (factory.IsPrivate, Is.True, "Inherited factory stays private");
 	}
 
 	sealed class LookupTablesTestStep : ManagedRegistrarLookupTablesStep {

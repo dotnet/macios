@@ -13,6 +13,8 @@
 //		if an import doesn't match the native parameter count or a known ABI type
 //
 
+using System.Text.RegularExpressions;
+
 namespace Extrospection {
 
 	// track all [DllImport]
@@ -74,29 +76,25 @@ namespace Extrospection {
 
 		void CheckSignatures (FunctionDecl decl)
 		{
-			void CheckImports (string entryPoint)
-			{
-				// The Objective-C runtime dispatches these calls according to the selector's signature.
-				if (entryPoint.StartsWith ("objc_msgSend", StringComparison.Ordinal))
-					return;
-
-				if (dllimports.TryGetValue (entryPoint, out var methods)) {
-					foreach (var method in methods)
-						CheckSignature (decl, entryPoint, method);
-				}
-			}
-
 			// Check imports from system headers too, without changing the existing presence diagnostics.
 			if (!decl.IsExternC || !decl.IsAvailable ())
 				return;
 
-			CheckImports (decl.Name);
 			using var mangling = decl.Handle.Mangling;
 			var entryPoint = mangling.ToString ();
-			if (entryPoint.StartsWith ("_", StringComparison.Ordinal))
+			if (entryPoint.Length == 0)
+				entryPoint = decl.Name;
+			else if (entryPoint [0] == '_')
 				entryPoint = entryPoint.Substring (1);
-			if (entryPoint != decl.Name)
-				CheckImports (entryPoint);
+
+			// The Objective-C runtime dispatches these calls according to the selector's signature.
+			if (entryPoint.StartsWith ("objc_msgSend", StringComparison.Ordinal))
+				return;
+
+			if (dllimports.TryGetValue (entryPoint, out var methods)) {
+				foreach (var method in methods)
+					CheckSignature (decl, entryPoint, method);
+			}
 		}
 
 		static void CheckSignature (FunctionDecl decl, string entryPoint, MethodDefinition method)
@@ -111,8 +109,10 @@ namespace Extrospection {
 				var native = GetNativeAbiType (nativeType);
 				var managed = GetManagedAbiType (managedType, marshalInfo);
 				if (native != managed && (native == AbiType.Void || managed == AbiType.Void ||
-					(native != AbiType.Unknown && managed != AbiType.Unknown)))
-					Report ($"{position}: native {nativeType}, managed {managedType.FullName}");
+					(native != AbiType.Unknown && managed != AbiType.Unknown))) {
+					var nativeName = Regex.Replace (nativeType.ToString (), @"\s+_(?:Nonnull|Nullable(?:_result)?|Null_unspecified)\b", "");
+					Report ($"{position}: native {nativeName}, managed {managedType.FullName}");
+				}
 			}
 
 			CompareType ("return type", decl.ReturnType, method.ReturnType, method.MethodReturnType);

@@ -444,7 +444,7 @@ namespace Xamarin.Tests {
 			return Get (projectPath, name, "Item", target, properties, environment);
 		}
 
-		static string Get (string projectPath, string name, string what, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null)
+		static string Get (string projectPath, string name, string what, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null, bool logDiagnostics = true)
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
@@ -463,10 +463,12 @@ namespace Xamarin.Tests {
 			args.Add ("-nologo");
 			args.Add ("-verbosity:quiet");
 			args.Add ($"-getResultOutputFile:{outputFile}");
-			var binlogPath = Path.Combine (Path.GetDirectoryName (projectPath)!, $"log-get{what}-{DateTime.Now:yyyyMMdd_HHmmss}.binlog");
-			args.Add ($"-bl:{binlogPath}");
-			args.Add ($"-v:diag");
-			Console.WriteLine ($"Binlog: {binlogPath}");
+			if (logDiagnostics) {
+				var binlogPath = Path.Combine (Path.GetDirectoryName (projectPath)!, $"log-get{what}-{DateTime.Now:yyyyMMdd_HHmmss}.binlog");
+				args.Add ($"-bl:{binlogPath}");
+				args.Add ($"-v:diag");
+				Console.WriteLine ($"Binlog: {binlogPath}");
+			}
 
 			if (properties is not null) {
 				foreach (var prop in properties) {
@@ -488,7 +490,7 @@ namespace Xamarin.Tests {
 			if (names.Length < 2)
 				throw new ArgumentException ("Specify at least two property names.", nameof (names));
 
-			using var result = JsonDocument.Parse (Get (projectPath, string.Join (',', names), "Property", properties: properties));
+			using var result = JsonDocument.Parse (Get (projectPath, string.Join (',', names), "Property", properties: properties, logDiagnostics: false));
 			return result.RootElement.GetProperty ("Properties").EnumerateObject ().ToDictionary (
 				property => property.Name,
 				property => property.Value.GetString ()?.Trim () ?? throw new InvalidDataException ($"MSBuild returned null for property '{property.Name}' in '{projectPath}'."));

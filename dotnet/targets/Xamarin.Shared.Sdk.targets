@@ -1671,7 +1671,6 @@
 		</ItemGroup>
 
 		<ReadItemsFromFile
-			SessionId="$(BuildSessionId)"
 			File="$(_RegistrarUnmanagedEntryPointsAssemblyFile)">
 			<Output TaskParameter="Items" ItemName="_RegistrarUnmanagedEntryPointsAssembly" />
 		</ReadItemsFromFile>
@@ -1684,7 +1683,6 @@
 			<UnmanagedEntryPointsAssembly Include="@(_UnmanagedEntryPointsAssembliesToAdd->'%(Filename)')" Exclude="@(UnmanagedEntryPointsAssembly)" />
 			<!-- The platform assembly also has hand-written runtime entry points. -->
 			<UnmanagedEntryPointsAssembly Include="$(_PlatformAssemblyName)" Exclude="@(UnmanagedEntryPointsAssembly)" />
-			<FileWrites Include="$(_RegistrarUnmanagedEntryPointsAssemblyFile)" />
 
 			<!-- Link in the output from ILC -->
 			<_NativeExecutableObjectFiles Include="$(NativeObject)" />

@@ -5,11 +5,9 @@ using Mono.Cecil;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RegistrarTest : TestBaseClass {
-		[TestCase ("managed-static", false)]
-		[TestCase ("managed-static", true)]
-		[TestCase ("trimmable-static", false)]
-		[TestCase ("trimmable-static", true)]
-		public void NativeAotEntryPointAssemblies (string registrar, bool hasCallbacks)
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeAotEntryPointAssemblies (bool hasCallbacks)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
 			var directory = Cache.CreateTemporaryDirectory ();
@@ -42,7 +40,7 @@ namespace Xamarin.Tests {
 		<TargetFrameworkVersion>v{Configuration.DotNetTfm.Replace ("net", "")}</TargetFrameworkVersion>
 		<_PlatformName>iOS</_PlatformName>
 		<_TaskAssemblyName>{taskAssembly}</_TaskAssemblyName>
-		<Registrar>{registrar}</Registrar>
+		<Registrar>trimmable-static</Registrar>
 		<IntermediateLinkDir>{linkedDirectory}/</IntermediateLinkDir>
 		<_RegistrarUnmanagedEntryPointsAssemblyFile>{entryPointsFile}</_RegistrarUnmanagedEntryPointsAssemblyFile>
 	</PropertyGroup>

@@ -11,11 +11,10 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class ManagedRegistrarStepTests : BaseClass {
-	[TestCase (RegistrarMode.ManagedStatic, false, false)]
-	[TestCase (RegistrarMode.ManagedStatic, false, true)]
-	[TestCase (RegistrarMode.TrimmableStatic, false, true)]
-	[TestCase (RegistrarMode.TrimmableStatic, true, true)]
-	public void NativeAotEntryPointAssemblies (RegistrarMode registrar, bool relocate, bool hasCallbacks)
+	[TestCase (false, false)]
+	[TestCase (false, true)]
+	[TestCase (true, true)]
+	public void NativeAotEntryPointAssemblies (bool relocate, bool hasCallbacks)
 	{
 		var itemsDirectory = Xamarin.Cache.CreateTemporaryDirectory ();
 		var configurationPath = Path.Combine (itemsDirectory, "config.txt");
@@ -27,7 +26,7 @@ public class ManagedRegistrarStepTests : BaseClass {
 		UnmanagedCallersOnlyMapPath={Path.Combine (itemsDirectory, "uco.txt")}
 		");
 		var logger = new TestLogger { Platform = ApplePlatform.iOS };
-		using var preparer = new AssemblyPreparer (logger, [], configurationPath) { Registrar = registrar };
+		using var preparer = new AssemblyPreparer (logger, [], configurationPath) { Registrar = RegistrarMode.TrimmableStatic };
 		preparer.Configuration.Application.XamarinRuntime = XamarinRuntime.NativeAOT;
 
 		using var assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("Test", new Version (1, 0)), "Test.dll", ModuleKind.Dll);

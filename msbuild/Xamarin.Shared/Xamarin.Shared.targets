@@ -333,7 +333,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			CoreClean;
 			$(_ResetAppleBuildDependsOn);
 			_CleanXcodeProjects;
-			_CleanIntermediateDirectory;
+			_CleanBuildInputs;
 		</_CleanAppleBuildDependsOn>
 	</PropertyGroup>
 
@@ -365,27 +365,29 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ReadLinesFromFile File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt">
 			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
 		</ReadLinesFromFile>
-		<!-- A build that's killed before recording the list above might have recorded the managed build's list. Clean handles that list in CoreClean. -->
-		<ReadLinesFromFile Condition="'$(_ResettingBuild)' == 'true'" File="$(IntermediateOutputPath)$(CleanFile)">
-			<Output TaskParameter="Lines" ItemName="_AppleFileWritesToClean" />
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
+			<Output TaskParameter="Lines" ItemName="_AppleManagedFileWritesToClean" />
 		</ReadLinesFromFile>
+		<!-- A build that's killed before recording the list above might have recorded the managed build's list. Clean handles that list in CoreClean. -->
+		<ItemGroup Condition="'$(_ResettingBuild)' == 'true'">
+			<_AppleFileWritesToClean Include="@(_AppleManagedFileWritesToClean)" />
+		</ItemGroup>
 	</Target>
 
-	<!-- The list of recorded files lists itself, but only Clean deletes it (in _CleanIntermediateDirectory). -->
 	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
-		<ItemGroup>
-			<_AppleFileList Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" />
-			<_AppleFileWritesToClean Remove="@(_AppleFileList->'%(FullPath)')" />
-		</ItemGroup>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(OutDir)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInOutput" />
 		</FindUnderPath>
 		<FindUnderPath Files="@(_AppleFileWritesToClean)" Path="$(IntermediateOutputPath)">
 			<Output TaskParameter="InPath" ItemName="_AppleFileWritesInIntermediate" />
 		</FindUnderPath>
+		<ItemGroup>
+			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+			<_AppleFilesToClean Include="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
+		</ItemGroup>
 		<!-- Like CoreClean, Clean only warns when it can't delete a file. A reset fails instead, so that the next build starts over again. -->
 		<PropertyGroup>
 			<_TreatCleanErrorsAsWarnings>true</_TreatCleanErrorsAsWarnings>
@@ -393,20 +395,36 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</PropertyGroup>
 		<Delete
 			SessionId="$(BuildSessionId)"
-			Files="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)"
-			TreatErrorsAsWarnings="$(_TreatCleanErrorsAsWarnings)" />
+			Files="@(_AppleFilesToClean)"
+			TreatErrorsAsWarnings="$(_TreatCleanErrorsAsWarnings)">
+			<Output TaskParameter="DeletedFiles" ItemName="_AppleDeletedFileWrites" />
+		</Delete>
+		<!-- Retry failed local deletions, without tracking remote-only files across offline cleans.
+		     A reset keeps both lists as they are, so that a later reset still knows what to delete. -->
+		<ItemGroup Condition="'$(_ResettingBuild)' != 'true'">
+			<_AppleRemainingFileWrites Include="@(_AppleFilesToClean)" Exclude="@(_AppleDeletedFileWrites)" Condition="Exists('%(Identity)')" />
+			<_AppleRemainingManagedFileWrites Include="@(_AppleManagedFileWritesToClean)" Condition="Exists('%(Identity)')" />
+		</ItemGroup>
+		<MakeDir Condition="'@(_AppleRemainingFileWrites)' != '' Or '@(_AppleRemainingManagedFileWrites)' != ''" Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile
+			Condition="'@(_AppleRemainingFileWrites)' != ''"
+			File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt"
+			Lines="@(_AppleRemainingFileWrites -> Distinct())"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<WriteLinesToFile
+			Condition="'@(_AppleRemainingManagedFileWrites)' != ''"
+			File="$(IntermediateOutputPath)$(CleanFile)"
+			Lines="@(_AppleRemainingManagedFileWrites)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<Delete Condition="'$(_ResettingBuild)' != 'true' And '@(_AppleRemainingFileWrites)' == ''" Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt" TreatErrorsAsWarnings="true" />
+		<Delete Condition="'$(_ResettingBuild)' != 'true' And '@(_AppleRemainingManagedFileWrites)' == ''" Files="$(IntermediateOutputPath)$(CleanFile)" TreatErrorsAsWarnings="true" />
 	</Target>
 
-	<Target Name="_CleanIntermediateDirectory">
-		<Delete
-			SessionId="$(BuildSessionId)"
-			Files="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile);$(_BuildInputsFile)"
-			TreatErrorsAsWarnings="true" />
-		<!-- The outer universal build shares its intermediate directory with every RID. -->
-		<RemoveDir
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
-			Directories="$(DeviceSpecificIntermediateOutputPath)" />
+	<!-- Clean also deletes the saved build inputs in case no list recorded them and the intermediate directory is kept (for instance in the outer build of a universal app). -->
+	<Target Name="_CleanBuildInputs">
+		<Delete SessionId="$(BuildSessionId)" Files="$(_BuildInputsFile)" TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<Target Name="_CleanAppBundle" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
@@ -514,6 +532,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 					$(DeviceSpecificIntermediateOutputPath)scntool;
 					$(DeviceSpecificIntermediateOutputPath)TextureAtlas;
 					$(DeviceSpecificIntermediateOutputPath)mtouch-cache" />
+
+		<!-- The outer universal build shares its intermediate directory with every RID. A reset keeps it, with the list of recorded files. -->
+		<RemoveDir
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_ResettingBuild)' != 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')"
+			Directories="$(DeviceSpecificIntermediateOutputPath)" />
 
 		<ItemGroup>
 			<_IpaPackageFile Include="$(DeviceSpecificOutputPath)*.ipa" />

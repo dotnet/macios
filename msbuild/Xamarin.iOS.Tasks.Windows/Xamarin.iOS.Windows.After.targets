@@ -38,7 +38,7 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 	<!-- Run for each selected RID, including internal cleans that do not call AfterClean. -->
 	<Target Name="_CleanMacBuild"
 		Condition="'$(IsRemoteBuild)' == 'true'"
-		AfterTargets="_CleanAppleBuild">
+		BeforeTargets="_CleanAppleFileWrites">
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
 		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(DeviceSpecificOutputPath)AppBundle" ContinueOnError="true" />
 		<Delete SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Files="$(IntermediateOutputPath)$(LocalOutputReportFileName)" TreatErrorsAsWarnings="true" />

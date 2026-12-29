@@ -45,8 +45,10 @@ xharness collects crash reports, but these tools cannot inspect the app process.
 
 # Recovering from a simulator hang
 
-After enabling verbose logging, xharness waits for `simctl` to report the
-selected simulator as `Shutdown` before starting the test. If a setup
+Xharness enables verbose logging on the first run for each simulator and leaves
+it on for later runs. If simulator preparation erases the device, xharness enables
+logging again on the next run. When enabling verbose logging, xharness waits for
+`simctl` to report `Shutdown` so the next boot picks up the change. If a setup
 command times out or the simulator doesn't finish shutting down, xharness
 collects three-second `sample` call graphs in `simulator-stacks-*.txt`.
 These include CoreSimulatorService and any hung `simctl` or `mlaunch` process
@@ -58,6 +60,11 @@ the app started, xharness checks whether `simctl` responds. If that
 check times out, it collects the same diagnostics and, on CI, restarts the
 service and retries the launch once. This shares the retry limit with the
 SpringBoard recovery below. A timeout after the app starts isn't retried.
+
+If a sample shows that CoreSimulator is stuck in the GPU driver, xharness
+skips the restart and fails the remaining simulator tasks immediately. On CI
+it also attempts one system-wide `spindump` per xharness run, using
+passwordless `sudo`, to capture kernel stacks in `simulator-spindump-*.txt`.
 
 # Relaunching after a SpringBoard crash
 

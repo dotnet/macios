@@ -332,6 +332,7 @@ namespace Xamarin.Tests {
 			Assert.That (copyExitCode, Is.EqualTo (0), copyOutput);
 			var componentManifestPath = GetInfoPListPath (platform, externalComponent);
 			var componentManifest = PDictionary.FromFile (componentManifestPath);
+			ArgumentNullException.ThrowIfNull (componentManifest);
 			componentManifest ["CFBundleIdentifier"] = new PString ("com.xamarin.extra");
 			componentManifest.Save (componentManifestPath);
 			var componentResource = Path.Combine (GetResourcesDirectory (platform, externalComponent), "ExternalComponent.txt");

@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
 using System.IO;
 using System.Linq;
 
@@ -14,18 +15,19 @@ using Xamarin.Tests;
 namespace Xamarin.MacDev.Tasks.Tests {
 	[TestFixture]
 	public class ReadyToRunTests : TestBase {
-		[TestCase ("", "", true, 1)]
-		[TestCase ("false", "", true, 1)]
-		[TestCase ("true", "", true, 3)]
-		[TestCase ("true", "false", true, 0)]
-		[TestCase ("true", "", false, 0)]
-		public void AssemblySelection (string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, int expectedRootCount)
+		Project CreateProject (string tmp, string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, bool importCommonTargets = false)
 		{
-			var tmp = Cache.CreateTemporaryDirectory ();
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			// IncrementalClean needs a project file name (for its list of written files) and an output directory.
+			if (importCommonTargets)
+				root.FullPath = Path.Combine (tmp, "App.csproj");
 			var properties = root.AddPropertyGroup ();
 			properties.AddProperty ("_TaskAssemblyName", typeof (GetCachedFileHash).Assembly.Location);
 			properties.AddProperty ("IntermediateOutputPath", tmp + Path.DirectorySeparatorChar);
+			if (importCommonTargets) {
+				properties.AddProperty ("OutputPath", Path.Combine (tmp, "bin") + Path.DirectorySeparatorChar);
+				properties.AddProperty ("TargetFrameworkIdentifier", ".NETCoreApp");
+			}
 			properties.AddProperty ("PublishReadyToRun", "true");
 			properties.AddProperty ("PublishReadyToRunContainerFormat", "macho");
 			properties.AddProperty ("UseMonoRuntime", "false");
@@ -33,7 +35,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("MauiReadyToRunNonUserAssemblies", readyToRunNonUserAssemblies);
 			properties.AddProperty ("FilterReadyToRunAssemblies", filterAssemblies);
 			root.AddUsingTask ("Xamarin.MacDev.Tasks.GetCachedFileHash", typeof (GetCachedFileHash).Assembly.Location, "");
-			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch" })
+			foreach (var task in new [] { "Hash", "ReadLinesFromFile", "WriteLinesToFile", "Delete", "Touch", "Error", "ConvertToAbsolutePath", "FindUnderPath", "RemoveDuplicates" })
 				root.AddUsingTask (task, "", "Microsoft.Build.Tasks.Core");
 			foreach (var name in new [] { "System.Private.CoreLib", "System.Collections", "Package", "App" }) {
 				var path = Path.Combine (tmp, name + ".dll");
@@ -69,9 +71,28 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			compilePdb.SetParameter ("File", "%(_ReadyToRunCompileList.OutputPDBImage)");
 			compilePdb.SetParameter ("Lines", "compiled");
 			compilePdb.SetParameter ("Overwrite", "true");
+			var interrupt = compileTarget.AddTask ("Error");
+			interrupt.Condition = "'$(InterruptCompilation)' == 'true'";
+			interrupt.SetParameter ("Text", "Simulated interruption after writing compiler outputs.");
 			compileTarget.AddItemGroup ().AddItem ("_ReadyToRunCompilationFailures", "failed").Condition = "'$(FailCompilation)' == 'true'";
+			if (importCommonTargets) {
+				// The in-process MSBuild doesn't ship the common targets, so use the ones from the .NET SDK we build with.
+				var sdkDirectory = Directory.GetDirectories (Path.Combine (Configuration.DOTNET_DIR, "sdk")).Single ();
+				root.AddImport (Path.Combine (sdkDirectory, "Microsoft.Common.CurrentVersion.targets"));
+			}
 			root.AddImport (Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.R2R.targets"));
-			var project = new Project (root, null, null, Engine.ProjectCollection);
+			return new Project (root, null, null, Engine.ProjectCollection);
+		}
+
+		[TestCase ("", "", true, 1)]
+		[TestCase ("false", "", true, 1)]
+		[TestCase ("true", "", true, 3)]
+		[TestCase ("true", "false", true, 0)]
+		[TestCase ("true", "", false, 0)]
+		public void AssemblySelection (string readyToRunNonUserAssemblies, string filterAssemblies, bool debug, int expectedRootCount)
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var project = CreateProject (tmp, readyToRunNonUserAssemblies, filterAssemblies, debug);
 			var instance = project.CreateProjectInstance ();
 			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
 
@@ -143,10 +164,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("compiled"), message);
 			}
 
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
 			File.WriteAllText (pgoPath, "changed profile");
 			AssertCompiledAfterStaleOutput ("Changed PGO profile");
 
-			File.WriteAllText (runtimePackPgoPath, "changed runtime profile");
+			File.WriteAllText (Path.Combine (tmp, "runtime.mibc"), "changed runtime profile");
 			AssertCompiledAfterStaleOutput ("Changed runtime pack PGO profile");
 
 			project.SetProperty ("PublishReadyToRunUseRuntimePackOptimizationData", "false");
@@ -187,6 +209,48 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			instance = project.CreateProjectInstance ();
 			Assert.That (instance.Build (new [] { "_SelectR2RAssemblies", "_CreateR2RImages" }, new [] { logger }), Is.True, "Build without filtering");
 			Assert.That (hashPath, Does.Not.Exist, "A build without filtering deletes the saved hash");
+		}
+
+		[TestCase (true, false)]
+		[TestCase (false, false)]
+		[TestCase (true, true)]
+		[TestCase (false, true)]
+		public void RetryAfterInterruptedCompilation (bool filterAssemblies, bool incrementalClean)
+		{
+			var tmp = Cache.CreateTemporaryDirectory ();
+			var project = CreateProject (tmp, "true", filterAssemblies.ToString (), true, incrementalClean);
+			var logger = new Microsoft.Build.Logging.ConsoleLogger { Verbosity = LoggerVerbosity.Minimal };
+			// Like a real build, run IncrementalClean after compiling, so that it records the files each successful build writes.
+			var targets = incrementalClean
+				? new [] { "_SelectR2RAssemblies", "_CreateR2RImages", "IncrementalClean" }
+				: new [] { "_SelectR2RAssemblies", "_CreateR2RImages" };
+			var outputPath = Path.Combine (tmp, "compiled.r2r");
+			var pdbPath = Path.Combine (tmp, "compiled.pdb");
+			var pgoPath = Path.Combine (tmp, "profile.mibc");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "Initial compilation");
+
+			// A future timestamp forces compilation even when the profile contents are unchanged.
+			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (1));
+			project.SetProperty ("InterruptCompilation", "true");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.False, "Interrupted compilation");
+			if (incrementalClean) {
+				// IncrementalClean deletes files that earlier builds recorded in FileWrites, unless the current build records them too.
+				// A build without ReadyToRun records neither the marker nor the compiler outputs.
+				project.SetProperty ("PublishReadyToRun", "false");
+				Assert.That (project.CreateProjectInstance ().Build ("IncrementalClean", new [] { logger }), Is.True, "Build without ReadyToRun");
+				Assert.That (Path.Combine (tmp, "r2r-compilation-in-progress"), Does.Exist, "The build without ReadyToRun keeps the in-progress marker");
+				project.SetProperty ("PublishReadyToRun", "true");
+			}
+			File.WriteAllText (outputPath, "incomplete");
+			File.SetLastWriteTimeUtc (pgoPath, DateTime.UtcNow.AddMinutes (-1));
+			// Leave both outputs newer than every input, as they could be after an interruption.
+			File.SetLastWriteTimeUtc (outputPath, DateTime.UtcNow.AddMinutes (1));
+			File.SetLastWriteTimeUtc (pdbPath, DateTime.UtcNow.AddMinutes (1));
+			project.SetProperty ("InterruptCompilation", "false");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "Retried compilation");
+			Assert.That (File.ReadAllText (outputPath).Trim (), Is.EqualTo ("compiled"), "Retry replaces the incomplete output");
+			project.SetProperty ("InterruptCompilation", "true");
+			Assert.That (project.CreateProjectInstance ().Build (targets, new [] { logger }), Is.True, "An unchanged build skips compilation after a successful retry");
 		}
 	}
 }

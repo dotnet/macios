@@ -249,7 +249,6 @@ Microsoft.MacCatalyst.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCEx
 Microsoft.MacCatalyst.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
 Microsoft.MacCatalyst.dll:Foundation.NSException ObjCRuntime.ObjCException::native_exc
 Microsoft.MacCatalyst.dll:Foundation.NSException ObjCRuntime.ObjCException::NSException()
-Microsoft.MacCatalyst.dll:Foundation.NSException ObjCRuntime.UncaughtObjectiveCExceptionEventArgs::<Exception>k__BackingField
 Microsoft.MacCatalyst.dll:Foundation.NSException._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.MacCatalyst.dll:Foundation.NSException..cctor()
 Microsoft.MacCatalyst.dll:Foundation.NSException..ctor(ObjCRuntime.NativeHandle)
@@ -666,8 +665,8 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.LookupUnmanagedFunctionInT
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out ObjCRuntime.RegistrarHelper/MapInfo&)
 Microsoft.MacCatalyst.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|300_0`1(ObjCRuntime.NativeHandle)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|305_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.MacCatalyst.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1040,12 +1039,7 @@ Microsoft.MacCatalyst.dll:ObjCRuntime.UInt64EqualityComparer ObjCRuntime.Runtime
 Microsoft.MacCatalyst.dll:ObjCRuntime.UInt64EqualityComparer..ctor()
 Microsoft.MacCatalyst.dll:ObjCRuntime.UInt64EqualityComparer.Equals(System.UInt64, System.UInt64)
 Microsoft.MacCatalyst.dll:ObjCRuntime.UInt64EqualityComparer.GetHashCode(System.UInt64)
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs..ctor(Foundation.NSException)
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler ObjCRuntime.Runtime::UncaughtObjectiveCException
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler..ctor(System.Object, System.IntPtr)
-Microsoft.MacCatalyst.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler.Invoke(System.Object, ObjCRuntime.UncaughtObjectiveCExceptionEventArgs)
+Microsoft.MacCatalyst.dll:System.Action`1<System.IntPtr> ObjCRuntime.Runtime::uncaughtObjectiveCExceptionCallback
 Microsoft.MacCatalyst.dll:System.Boolean AppKit.ActionDispatcher::WorksWhenModal()
 Microsoft.MacCatalyst.dll:System.Boolean Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.IsReadOnly()
 Microsoft.MacCatalyst.dll:System.Boolean Foundation.NSObject::disposed()

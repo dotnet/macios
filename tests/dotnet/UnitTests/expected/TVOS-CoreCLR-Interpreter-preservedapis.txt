@@ -233,7 +233,6 @@ Microsoft.tvOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCException
 Microsoft.tvOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
 Microsoft.tvOS.dll:Foundation.NSException ObjCRuntime.ObjCException::native_exc
 Microsoft.tvOS.dll:Foundation.NSException ObjCRuntime.ObjCException::NSException()
-Microsoft.tvOS.dll:Foundation.NSException ObjCRuntime.UncaughtObjectiveCExceptionEventArgs::<Exception>k__BackingField
 Microsoft.tvOS.dll:Foundation.NSException._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.tvOS.dll:Foundation.NSException..cctor()
 Microsoft.tvOS.dll:Foundation.NSException..ctor(ObjCRuntime.NativeHandle)
@@ -654,8 +653,8 @@ Microsoft.tvOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out
 Microsoft.tvOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.tvOS.dll:ObjCRuntime.Runtime
 Microsoft.tvOS.dll:ObjCRuntime.Runtime..cctor()
-Microsoft.tvOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.tvOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|300_0`1(ObjCRuntime.NativeHandle)
+Microsoft.tvOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|305_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.tvOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1028,12 +1027,7 @@ Microsoft.tvOS.dll:ObjCRuntime.UInt64EqualityComparer ObjCRuntime.Runtime::UInt6
 Microsoft.tvOS.dll:ObjCRuntime.UInt64EqualityComparer..ctor()
 Microsoft.tvOS.dll:ObjCRuntime.UInt64EqualityComparer.Equals(System.UInt64, System.UInt64)
 Microsoft.tvOS.dll:ObjCRuntime.UInt64EqualityComparer.GetHashCode(System.UInt64)
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs..ctor(Foundation.NSException)
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler ObjCRuntime.Runtime::UncaughtObjectiveCException
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler..ctor(System.Object, System.IntPtr)
-Microsoft.tvOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler.Invoke(System.Object, ObjCRuntime.UncaughtObjectiveCExceptionEventArgs)
+Microsoft.tvOS.dll:System.Action`1<System.IntPtr> ObjCRuntime.Runtime::uncaughtObjectiveCExceptionCallback
 Microsoft.tvOS.dll:System.Boolean Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.IsReadOnly()
 Microsoft.tvOS.dll:System.Boolean Foundation.NSObject::disposed()
 Microsoft.tvOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()

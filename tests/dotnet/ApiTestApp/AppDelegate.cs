@@ -10,6 +10,12 @@ namespace MySimpleApp {
 		{
 			GC.KeepAlive (typeof (NSObject)); // prevent linking away the platform assembly
 
+#if USE_UNCAUGHT_OBJECTIVEC_EXCEPTION_EVENT
+			ObjCRuntime.UncaughtObjectiveCExceptionHandler handler = (sender, eventArgs) => GC.KeepAlive (eventArgs.Exception);
+			ObjCRuntime.Runtime.UncaughtObjectiveCException += handler;
+			ObjCRuntime.Runtime.UncaughtObjectiveCException -= handler;
+#endif
+
 #if NATIVE_ONLY_CONSTRUCTOR
 			NativeOnlyConstructor.Run ();
 #endif

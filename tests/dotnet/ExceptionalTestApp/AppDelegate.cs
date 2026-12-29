@@ -86,7 +86,10 @@ namespace MySimpleApp {
 						Console.WriteLine ("Null exception wrapper");
 					else
 						Console.WriteLine ("Unexpected exception wrapper");
-				} else if (!managedOrigin && !ReferenceEquals (args.Exception, exception)) {
+				} else if (managedOrigin) {
+					if (args.Exception?.Name != nameof (TestCaseException) || args.Exception?.Reason?.StartsWith (obj.Exception.Message, StringComparison.Ordinal) != true)
+						Console.WriteLine ("Unexpected managed exception");
+				} else if (!ReferenceEquals (args.Exception, exception)) {
 					Console.WriteLine ("Unexpected native exception");
 				}
 				Console.WriteLine ($"Uncaught event: {args.Exception?.Name}: {args.Exception?.Reason}");

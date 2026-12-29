@@ -233,7 +233,6 @@ Microsoft.iOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionE
 Microsoft.iOS.dll:Foundation.NSException ObjCRuntime.MarshalObjectiveCExceptionEventArgs::Exception()
 Microsoft.iOS.dll:Foundation.NSException ObjCRuntime.ObjCException::native_exc
 Microsoft.iOS.dll:Foundation.NSException ObjCRuntime.ObjCException::NSException()
-Microsoft.iOS.dll:Foundation.NSException ObjCRuntime.UncaughtObjectiveCExceptionEventArgs::<Exception>k__BackingField
 Microsoft.iOS.dll:Foundation.NSException._Xamarin_ConstructINativeObject(ObjCRuntime.NativeHandle, System.Boolean)
 Microsoft.iOS.dll:Foundation.NSException..cctor()
 Microsoft.iOS.dll:Foundation.NSException..ctor(ObjCRuntime.NativeHandle)
@@ -654,8 +653,8 @@ Microsoft.iOS.dll:ObjCRuntime.RegistrarHelper.TryGetMapEntry(System.String, out 
 Microsoft.iOS.dll:ObjCRuntime.RegistrarHelper/MapInfo
 Microsoft.iOS.dll:ObjCRuntime.Runtime
 Microsoft.iOS.dll:ObjCRuntime.Runtime..cctor()
-Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|301_0`1(ObjCRuntime.NativeHandle, System.Boolean)
-Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|300_0`1(ObjCRuntime.NativeHandle)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructINativeObject>g__ConstructINativeObjectViaFactoryMethod|305_0`1(ObjCRuntime.NativeHandle, System.Boolean)
+Microsoft.iOS.dll:ObjCRuntime.Runtime.<ConstructNSObject>g__ConstructNSObjectViaFactoryMethod|304_0`1(ObjCRuntime.NativeHandle)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object, System.Runtime.InteropServices.GCHandleType)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AllocGCHandle(System.Object)
 Microsoft.iOS.dll:ObjCRuntime.Runtime.AppendAdditionalInformation(System.Text.StringBuilder, System.IntPtr, System.RuntimeMethodHandle)
@@ -1028,12 +1027,7 @@ Microsoft.iOS.dll:ObjCRuntime.UInt64EqualityComparer ObjCRuntime.Runtime::UInt64
 Microsoft.iOS.dll:ObjCRuntime.UInt64EqualityComparer..ctor()
 Microsoft.iOS.dll:ObjCRuntime.UInt64EqualityComparer.Equals(System.UInt64, System.UInt64)
 Microsoft.iOS.dll:ObjCRuntime.UInt64EqualityComparer.GetHashCode(System.UInt64)
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionEventArgs..ctor(Foundation.NSException)
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler ObjCRuntime.Runtime::UncaughtObjectiveCException
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler..ctor(System.Object, System.IntPtr)
-Microsoft.iOS.dll:ObjCRuntime.UncaughtObjectiveCExceptionHandler.Invoke(System.Object, ObjCRuntime.UncaughtObjectiveCExceptionEventArgs)
+Microsoft.iOS.dll:System.Action`1<System.IntPtr> ObjCRuntime.Runtime::uncaughtObjectiveCExceptionCallback
 Microsoft.iOS.dll:System.Boolean Foundation.NSDictionary::System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Foundation.NSObject,Foundation.NSObject>>.IsReadOnly()
 Microsoft.iOS.dll:System.Boolean Foundation.NSObject::disposed()
 Microsoft.iOS.dll:System.Boolean Foundation.NSObject::HasManagedRef()

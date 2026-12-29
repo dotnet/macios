@@ -285,18 +285,16 @@ namespace Xharness {
 
 				MainLog.WriteLine ("*** Executing {0}/{1} in the simulator ***", AppInformation.AppName, runMode);
 
-				if (EnsureCleanSimulatorState) {
+				if (EnsureCleanSimulatorState && !SimulatorServiceRecovery.IsHostGpuHung) {
 					foreach (var sim in simulators) {
 						using var tcclog = Logs.Create ($"prepare-simulator-{Harness.Helpers.Timestamp}.log", "Simulator preparation");
-						var rv = await sim.PrepareSimulator (tcclog, AppInformation.BundleIdentifier);
+						var rv = await SimulatorServiceRecovery.PrepareSimulatorAsync (sim, tcclog, AppInformation.BundleIdentifier);
 						tcclog.Description += rv ? " ✅ " : " (failed) ⚠️";
 					}
 				}
 
 				try {
-					MainLog.WriteLine ("Enabling verbose logging");
 					await recovery.EnableVerboseLoggingAsync ();
-					MainLog.WriteLine ("Enabled verbose logging");
 					MainLog.WriteLine ("Starting test run");
 
 					var (finalAttempt, reason, attempts) = await SimulatorAttemptController.RunAsync (
@@ -310,14 +308,11 @@ namespace Xharness {
 					if (reason == SimulatorRetryReason.SpringBoardCrash)
 						springBoardFailure = $"SpringBoard crashed (wallpaper snapshot) in the simulator {simulator!.UDID} right after launching the test app on attempt {attempts}.";
 
-					if (EnsureCleanSimulatorState)
+					if (EnsureCleanSimulatorState && !SimulatorServiceRecovery.IsHostGpuHung)
 						await simulator!.KillEverything (MainLog);
 				} finally {
 					foreach (var log in systemLogs)
 						log.StopCapture ();
-
-					MainLog.WriteLine ("Disabling verbose logging");
-					await recovery.DisableVerboseLoggingAsync ();
 				}
 			} else {
 				attempt = CreateLaunchAttempt (args, 1, useXmlOutput, testReporterTimeout);

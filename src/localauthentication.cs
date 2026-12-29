@@ -18,6 +18,7 @@ namespace LocalAuthentication {
 		TouchId,
 		/// <summary>Indicates that Face ID is supported.</summary>
 		FaceId,
+		/// <summary>The device uses Optic ID to authenticate by recognizing the user's irises.</summary>
 		[iOS (17, 0)]
 		OpticId = 1L << 2,
 	}

@@ -56,11 +56,17 @@ namespace HealthKit {
 		AnotherWorkoutSessionStarted,
 		/// <summary>Indicates that the user exited the workout session.</summary>
 		UserExitedWorkoutSession,
+		/// <summary>The user has not granted access to one or more data types required by the operation.</summary>
 		RequiredAuthorizationDenied,
+		/// <summary>No data matches the requested query and predicate.</summary>
 		NoData,
+		/// <summary>The app cannot create a workout session for the requested activity type.</summary>
 		WorkoutActivityNotAllowed,
+		/// <summary>The data exceeds the permitted size for the operation.</summary>
 		DataSizeExceeded,
+		/// <summary>The app cannot start or prepare a workout session while in the background.</summary>
 		BackgroundWorkoutSessionNotAllowed,
+		/// <summary>Guest User mode does not allow changes to protected health data.</summary>
 		NotPermissibleForGuestUserMode,
 	}
 
@@ -99,11 +105,11 @@ namespace HealthKit {
 	/// <summary>Enumerates the possible activity-levels associated with a heart-rate sample.</summary>
 	[Native]
 	public enum HKHeartRateMotionContext : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No motion context was recorded for the heart rate sample.</summary>
 		NotSet = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The heart rate sample was recorded while the person was stationary.</summary>
 		Sedentary,
-		/// <summary>To be added.</summary>
+		/// <summary>The heart rate sample was recorded while the person was moving.</summary>
 		Active,
 	}
 
@@ -2951,223 +2957,263 @@ namespace HealthKit {
 		[Field ("HKQuantityTypeIdentifierDietaryCaffeine")]
 		DietaryCaffeine,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Body temperature at rest, measured in degrees Celsius.</summary>
 		[Field ("HKQuantityTypeIdentifierBasalBodyTemperature")]
 		BasalBodyTemperature,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Volume of water consumed, measured in milliliters.</summary>
 		[Field ("HKQuantityTypeIdentifierDietaryWater")]
 		DietaryWater,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Exposure to ultraviolet radiation, recorded as a UV index.</summary>
 		[Field ("HKQuantityTypeIdentifierUVExposure")]
 		UVExposure,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Electrical conductance of the skin, measured in siemens.</summary>
 		[Field ("HKQuantityTypeIdentifierElectrodermalActivity")]
 		ElectrodermalActivity,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Time counted toward the Exercise ring, measured in minutes.</summary>
 		[Field ("HKQuantityTypeIdentifierAppleExerciseTime")]
 		AppleExerciseTime,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled using a wheelchair, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceWheelchair")]
 		DistanceWheelchair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total number of wheelchair pushes.</summary>
 		[Field ("HKQuantityTypeIdentifierPushCount")]
 		PushCount,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled while swimming, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceSwimming")]
 		DistanceSwimming,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total number of strokes taken while swimming.</summary>
 		[Field ("HKQuantityTypeIdentifierSwimmingStrokeCount")]
 		SwimmingStrokeCount,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Distance around the waist, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierWaistCircumference")]
 		WaistCircumference,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Maximum oxygen consumption in milliliters per kilogram of body mass per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierVO2Max")]
 		VO2Max,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Total distance traveled during downhill snow sports, measured in meters.</summary>
 		[Field ("HKQuantityTypeIdentifierDistanceDownhillSnowSports")]
 		DistanceDownhillSnowSports,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Amount of insulin delivered, measured in international units.</summary>
 		[Field ("HKQuantityTypeIdentifierInsulinDelivery")]
 		InsulinDelivery,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Heart rate at rest, measured in beats per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierRestingHeartRate")]
 		RestingHeartRate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Average heart rate while walking, measured in beats per minute.</summary>
 		[Field ("HKQuantityTypeIdentifierWalkingHeartRateAverage")]
 		WalkingHeartRateAverage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Standard deviation of normal-to-normal heartbeat intervals, measured in milliseconds.</summary>
 		[Field ("HKQuantityTypeIdentifierHeartRateVariabilitySDNN")]
 		HeartRateVariabilitySdnn,
 
+		/// <summary>Total time spent standing, measured in minutes.</summary>
 		[Field ("HKQuantityTypeIdentifierAppleStandTime")]
 		AppleStandTime,
 
+		/// <summary>Equivalent continuous sound level of the surrounding environment, measured in A-weighted decibels.</summary>
 		[Field ("HKQuantityTypeIdentifierEnvironmentalAudioExposure")]
 		EnvironmentalAudioExposure,
 
+		/// <summary>Equivalent continuous sound level from headphone playback, measured in A-weighted decibels.</summary>
 		[Field ("HKQuantityTypeIdentifierHeadphoneAudioExposure")]
 		HeadphoneAudioExposure,
 
+		/// <summary>Distance covered in a six-minute walk test, measured in meters.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierSixMinuteWalkTestDistance")]
 		SixMinuteWalkTestDistance,
 
+		/// <summary>Speed while climbing stairs, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierStairAscentSpeed")]
 		StairAscentSpeed,
 
+		/// <summary>Speed while descending stairs, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierStairDescentSpeed")]
 		StairDescentSpeed,
 
+		/// <summary>Percentage of steps on flat ground in which one foot moves faster or slower than the other.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingAsymmetryPercentage")]
 		WalkingAsymmetryPercentage,
 
+		/// <summary>Percentage of the walking cycle during which both feet touch the ground.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingDoubleSupportPercentage")]
 		WalkingDoubleSupportPercentage,
 
+		/// <summary>Speed while walking, measured in meters per second.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingSpeed")]
 		WalkingSpeed,
 
+		/// <summary>Distance between foot placements during walking, measured in meters.</summary>
 		[iOS (14, 0)]
 		[Field ("HKQuantityTypeIdentifierWalkingStepLength")]
 		WalkingStepLength,
 
+		/// <summary>Time counted toward the Move ring when it tracks movement time, measured in minutes.</summary>
 		[iOS (14, 5)]
 		[Field ("HKQuantityTypeIdentifierAppleMoveTime")]
 		AppleMoveTime,
 
+		/// <summary>A percentage score describing how steady a person's gait is.</summary>
 		[iOS (15, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleWalkingSteadiness")]
 		AppleWalkingSteadiness,
 
+		/// <summary>Total number of standard alcoholic drinks consumed.</summary>
 		[iOS (15, 0)]
 		[Field ("HKQuantityTypeIdentifierNumberOfAlcoholicBeverages")]
 		NumberOfAlcoholicBeverages,
 
+		/// <summary>The drop, in beats per minute, from the peak heart rate during exercise to the heart rate one minute after exercise ends.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierHeartRateRecoveryOneMinute")]
 		HeartRateRecoveryOneMinute,
 
+		/// <summary>Time a foot spends on the ground during a running step, measured in milliseconds.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningGroundContactTime")]
 		RunningGroundContactTime,
 
+		/// <summary>Distance covered by a step while running, measured in meters.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningStrideLength")]
 		RunningStrideLength,
 
+		/// <summary>How far the pelvis moves vertically during a single running stride, measured in centimeters.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningVerticalOscillation")]
 		RunningVerticalOscillation,
 
+		/// <summary>Power output while running, measured in watts.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningPower")]
 		RunningPower,
 
+		/// <summary>Speed while running, measured in meters per second.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierRunningSpeed")]
 		RunningSpeed,
 
+		/// <summary>Estimated percentage of time the heart shows signs of atrial fibrillation.</summary>
 		[iOS (16, 0), NoTV]
 		[Field ("HKQuantityTypeIdentifierAtrialFibrillationBurden")]
 		AtrialFibrillationBurden,
 
+		/// <summary>Temperature at the wrist during sleep, measured in degrees Celsius.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleSleepingWristTemperature")]
 		AppleSleepingWristTemperature,
 
+		/// <summary>Distance below the water's surface, measured in meters.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierUnderwaterDepth")]
 		UnderwaterDepth,
 
+		/// <summary>Temperature of the surrounding water, measured in degrees Celsius.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierWaterTemperature")]
 		WaterTemperature,
 
+		/// <summary>Pedal revolutions per minute during cycling.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingCadence")]
 		CyclingCadence,
 
+		/// <summary>Estimated highest cycling power a person can sustain for about an hour, measured in watts.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingFunctionalThresholdPower")]
 		CyclingFunctionalThresholdPower,
 
+		/// <summary>Power output while cycling, measured in watts.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingPower")]
 		CyclingPower,
 
+		/// <summary>Speed while cycling, measured in meters per second.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierCyclingSpeed")]
 		CyclingSpeed,
 
+		/// <summary>Reduction in environmental sound level while wearing noise-reducing headphones, measured in A-weighted decibels.</summary>
 		[iOS (16, 0)]
 		[Field ("HKQuantityTypeIdentifierEnvironmentalSoundReduction")]
 		EnvironmentalSoundReduction,
 
+		/// <summary>Estimated physical effort during activity, measured in metabolic equivalents of task (METs).</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierPhysicalEffort")]
 		PhysicalEffort,
 
+		/// <summary>Total time spent in daylight, measured in minutes.</summary>
 		[iOS (17, 0)]
 		[Field ("HKQuantityTypeIdentifierTimeInDaylight")]
 		TimeInDaylight,
 
+		/// <summary>A reported effort rating for a workout, measured using the HealthKit effort score unit.</summary>
 		[Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HKQuantityTypeIdentifierWorkoutEffortScore")]
 		WorkoutEffortScore,
 
+		/// <summary>Speed during cross-country skiing, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierCrossCountrySkiingSpeed")]
 		CrossCountrySkiingSpeed,
 
+		/// <summary>Total distance traveled during cross-country skiing, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceCrossCountrySkiing")]
 		DistanceCrossCountrySkiing,
 
+		/// <summary>Total distance traveled during paddle sports, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistancePaddleSports")]
 		DistancePaddleSports,
 
+		/// <summary>Total distance traveled while rowing, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceRowing")]
 		DistanceRowing,
 
+		/// <summary>Total distance traveled during skating sports, measured in meters.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierDistanceSkatingSports")]
 		DistanceSkatingSports,
 
+		/// <summary>An estimated effort rating for a workout, measured using the HealthKit effort score unit.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierEstimatedWorkoutEffortScore")]
 		EstimatedWorkoutEffortScore,
 
+		/// <summary>Speed during paddle sports, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierPaddleSportsSpeed")]
 		PaddleSportsSpeed,
 
+		/// <summary>Speed while rowing, measured in meters per second.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierRowingSpeed")]
 		RowingSpeed,
 
+		/// <summary>A nightly estimate of breathing disturbances during sleep.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances")]
 		AppleSleepingBreathingDisturbances,
@@ -3248,248 +3294,307 @@ namespace HealthKit {
 		[Field ("HKCategoryTypeIdentifierMindfulSession")]
 		MindfulSession,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of an elevated heart rate.</summary>
 		[Field ("HKCategoryTypeIdentifierHighHeartRateEvent")]
 		HighHeartRateEvent,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of a low heart rate.</summary>
 		[Field ("HKCategoryTypeIdentifierLowHeartRateEvent")]
 		LowHeartRateEvent,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An event marking detection of an irregular heart rhythm.</summary>
 		[Field ("HKCategoryTypeIdentifierIrregularHeartRhythmEvent")]
 		IrregularHeartRhythmEvent,
 
+		/// <summary>An audio exposure event. HealthKit replaced this identifier with <see cref="EnvironmentalAudioExposureEvent" />.</summary>
 		[Field ("HKCategoryTypeIdentifierAudioExposureEvent")]
 		AudioExposureEvent,
 
+		/// <summary>A toothbrushing session, with sample dates recording its duration.</summary>
 		[Field ("HKCategoryTypeIdentifierToothbrushingEvent")]
 		ToothbrushingEvent,
 
+		/// <summary>A symptom sample recording the severity of abdominal cramps.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAbdominalCramps")]
 		AbdominalCramps,
 
+		/// <summary>A symptom sample recording the severity of acne.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAcne")]
 		Acne,
 
+		/// <summary>A symptom sample recording whether appetite increased, decreased, or did not change.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierAppetiteChanges")]
 		AppetiteChanges,
 
+		/// <summary>A symptom sample recording the severity of widespread body aches.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierGeneralizedBodyAche")]
 		GeneralizedBodyAche,
 
+		/// <summary>A symptom sample recording the severity of bloating.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierBloating")]
 		Bloating,
 
+		/// <summary>A symptom sample recording the severity of breast pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierBreastPain")]
 		BreastPain,
 
+		/// <summary>A symptom sample recording the severity of chest tightness or pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierChestTightnessOrPain")]
 		ChestTightnessOrPain,
 
+		/// <summary>A symptom sample recording the severity of chills.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierChills")]
 		Chills,
 
+		/// <summary>A symptom sample recording the severity of constipation.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierConstipation")]
 		Constipation,
 
+		/// <summary>A symptom sample recording the severity of coughing.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierCoughing")]
 		Coughing,
 
+		/// <summary>A symptom sample recording the severity of diarrhea.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierDiarrhea")]
 		Diarrhea,
 
+		/// <summary>A symptom sample recording the severity of dizziness.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierDizziness")]
 		Dizziness,
 
+		/// <summary>A symptom sample recording the severity of fainting.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFainting")]
 		Fainting,
 
+		/// <summary>A symptom sample recording the severity of fatigue.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFatigue")]
 		Fatigue,
 
+		/// <summary>A symptom sample recording the severity of fever rather than a temperature measurement.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierFever")]
 		Fever,
 
+		/// <summary>A symptom sample recording the severity of a headache.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHeadache")]
 		Headache,
 
+		/// <summary>A symptom sample recording the severity of heartburn.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHeartburn")]
 		Heartburn,
 
+		/// <summary>A symptom sample recording the severity of hot flashes.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierHotFlashes")]
 		HotFlashes,
 
+		/// <summary>A symptom sample recording the severity of lower back pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLowerBackPain")]
 		LowerBackPain,
 
+		/// <summary>A symptom sample recording the severity of a loss of smell.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLossOfSmell")]
 		LossOfSmell,
 
+		/// <summary>A symptom sample recording the severity of a loss of taste.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierLossOfTaste")]
 		LossOfTaste,
 
+		/// <summary>A symptom sample recording the presence or absence of changes in mood.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierMoodChanges")]
 		MoodChanges,
 
+		/// <summary>A symptom sample recording the severity of nausea.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierNausea")]
 		Nausea,
 
+		/// <summary>A symptom sample recording the severity of pelvic pain.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierPelvicPain")]
 		PelvicPain,
 
+		/// <summary>A symptom sample recording the severity of a rapid, pounding, or fluttering heartbeat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierRapidPoundingOrFlutteringHeartbeat")]
 		RapidPoundingOrFlutteringHeartbeat,
 
+		/// <summary>A symptom sample recording the severity of a runny nose.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierRunnyNose")]
 		RunnyNose,
 
+		/// <summary>A symptom sample recording the severity of shortness of breath.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierShortnessOfBreath")]
 		ShortnessOfBreath,
 
+		/// <summary>A symptom sample recording the severity of sinus congestion.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSinusCongestion")]
 		SinusCongestion,
 
+		/// <summary>A symptom sample recording the severity of the sensation of a skipped heartbeat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSkippedHeartbeat")]
 		SkippedHeartbeat,
 
+		/// <summary>A symptom sample recording the presence or absence of changes in sleep.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSleepChanges")]
 		SleepChanges,
 
+		/// <summary>A symptom sample recording the severity of a sore throat.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierSoreThroat")]
 		SoreThroat,
 
+		/// <summary>A symptom sample recording the severity of vomiting.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierVomiting")]
 		Vomiting,
 
+		/// <summary>A symptom sample recording the severity of wheezing.</summary>
 		[iOS (13, 6)]
 		[Field ("HKCategoryTypeIdentifierWheezing")]
 		Wheezing,
 
+		/// <summary>A symptom sample recording the severity of involuntary urine leakage.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierBladderIncontinence")]
 		BladderIncontinence,
 
+		/// <summary>A symptom sample recording the severity of dry skin.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierDrySkin")]
 		DrySkin,
 
+		/// <summary>A symptom sample recording the severity of hair loss.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierHairLoss")]
 		HairLoss,
 
+		/// <summary>A symptom sample recording the severity of vaginal dryness.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierVaginalDryness")]
 		VaginalDryness,
 
+		/// <summary>A symptom sample recording the severity of a memory lapse.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierMemoryLapse")]
 		MemoryLapse,
 
+		/// <summary>A symptom sample recording the severity of night sweats.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierNightSweats")]
 		NightSweats,
 
+		/// <summary>An event marking exposure to loud environmental sound above a threshold.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent")]
 		EnvironmentalAudioExposureEvent,
 
+		/// <summary>A handwashing session, with sample dates recording its duration.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCategoryTypeIdentifierHandwashingEvent")]
 		HandwashingEvent,
 
+		/// <summary>An event marking headphone audio exposure above a threshold.</summary>
 		[iOS (14, 2)]
 		[Field ("HKCategoryTypeIdentifierHeadphoneAudioExposureEvent")]
 		HeadphoneAudioExposureEvent,
 
+		/// <summary>A sample whose dates record a period of pregnancy.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierPregnancy")]
 		Pregnancy,
 
+		/// <summary>A sample whose dates record a period of lactation.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierLactation")]
 		Lactation,
 
+		/// <summary>A sample recording the type of contraception used.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierContraceptive")]
 		Contraceptive,
 
+		/// <summary>An event marking a low cardio fitness notification.</summary>
 		[iOS (14, 3)]
 		[Field ("HKCategoryTypeIdentifierLowCardioFitnessEvent")]
 		LowCardioFitnessEvent,
 
+		/// <summary>An event marking a notification about low or very low walking steadiness.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierAppleWalkingSteadinessEvent")]
 		AppleWalkingSteadinessEvent,
 
+		/// <summary>A sample recording the outcome of a pregnancy test.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierPregnancyTestResult")]
 		PregnancyTestResult,
 
+		/// <summary>A sample recording the outcome of a progesterone test.</summary>
 		[iOS (15, 0)]
 		[Field ("HKCategoryTypeIdentifierProgesteroneTestResult")]
 		ProgesteroneTestResult,
 
+		/// <summary>A cycle history event that flags infrequent menstrual cycles.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierInfrequentMenstrualCycles")]
 		InfrequentMenstrualCycles,
 
+		/// <summary>A cycle history event that flags irregular menstrual cycles.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierIrregularMenstrualCycles")]
 		IrregularMenstrualCycles,
 
+		/// <summary>A cycle history event that flags persistent bleeding between periods.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierPersistentIntermenstrualBleeding")]
 		PersistentIntermenstrualBleeding,
 
+		/// <summary>A cycle history event that flags periods that last longer than expected.</summary>
 		[iOS (16, 0)]
 		[Field ("HKCategoryTypeIdentifierProlongedMenstrualPeriods")]
 		ProlongedMenstrualPeriods,
 
+		/// <summary>A sample recording vaginal bleeding after pregnancy.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierBleedingAfterPregnancy")]
 		BleedingAfterPregnancy,
 
+		/// <summary>A sample recording vaginal bleeding during pregnancy.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierBleedingDuringPregnancy")]
 		BleedingDuringPregnancy,
 
+		/// <summary>An event marking a notification about signs of sleep apnea.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("HKCategoryTypeIdentifierSleepApneaEvent")]
 		SleepApneaEvent,
 
+		/// <summary>An event marking a notification about signs of hypertension.</summary>
 		[MacCatalyst (26, 2), Mac (26, 2), iOS (26, 2)]
 		[Field ("HKCategoryTypeIdentifierHypertensionEvent")]
 		HypertensionEvent,
@@ -3527,6 +3632,7 @@ namespace HealthKit {
 		[Field ("HKCharacteristicTypeIdentifierWheelchairUse")]
 		WheelchairUse,
 
+		/// <summary>The user's Move ring setting, which determines whether the ring tracks active energy or movement time.</summary>
 		[iOS (14, 0)]
 		[Field ("HKCharacteristicTypeIdentifierActivityMoveMode")]
 		ActivityMoveMode,

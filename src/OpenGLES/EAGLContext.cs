@@ -2,12 +2,11 @@ using System.Runtime.CompilerServices;
 
 namespace OpenGLES {
 	public partial class EAGLContext {
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies how <see cref="PresentRenderBuffer(nuint,double,PresentationMode)" /> interprets its presentation time.</summary>
 		public enum PresentationMode {
-			/// <summary>To be added.</summary>
+			/// <summary>The renderbuffer is presented at the specified time.</summary>
 			AtTime = 0,
-			/// <summary>To be added.</summary>
+			/// <summary>The renderbuffer is presented after the previous frame has been displayed for at least the specified duration.</summary>
 			AfterMinimumDuration = 1,
 		}
 

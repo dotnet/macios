@@ -29,23 +29,24 @@ namespace GameplayKit {
 	[Native]
 	[Flags]
 	public enum GKMeshGraphTriangulationMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle vertices.</summary>
 		Vertices = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle centers.</summary>
 		Centers = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at the midpoints of triangle edges.</summary>
 		EdgeMidpoints = 1 << 2,
 	}
 
+	/// <summary>Specifies how an R-tree partitions a node when it exceeds its maximum number of children.</summary>
 	[Native]
 	public enum GKRTreeSplitStrategy : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Divides the entries in half by insertion order.</summary>
 		Halve = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Splits the node using a line that puts half the entries on each side.</summary>
 		Linear = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses the split whose resulting groups occupy the least area.</summary>
 		Quadratic = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses the split with the least overlap between the resulting bounding rectangles.</summary>
 		ReduceOverlap = 3,
 	}
 

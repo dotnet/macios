@@ -42,37 +42,40 @@ using AUViewControllerBase = UIKit.UIViewController;
 
 namespace ModelIO {
 
+	/// <summary>Specifies how to compute an animated value between samples.</summary>
 	[Native]
 	enum MDLAnimatedValueInterpolation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Holds the preceding sample value until the next sample.</summary>
 		Constant,
-		/// <summary>To be added.</summary>
+		/// <summary>Interpolates linearly between adjacent samples.</summary>
 		Linear,
 	}
 
+	/// <summary>Specifies the order of the X, Y, and Z axes in a rotation transform operation.</summary>
 	[Native]
 	enum MDLTransformOpRotationOrder : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the X, Y, Z axis order.</summary>
 		Xyz = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the X, Z, Y axis order.</summary>
 		Xzy,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Y, X, Z axis order.</summary>
 		Yxz,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Y, Z, X axis order.</summary>
 		Yzx,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Z, X, Y axis order.</summary>
 		Zxy,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the Z, Y, X axis order.</summary>
 		Zyx,
 	}
 
+	/// <summary>Describes the floating-point precision of Model I/O data, such as animated values and matrix arrays.</summary>
 	[Native]
 	enum MDLDataPrecision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The data has no defined floating-point precision.</summary>
 		Undefined,
-		/// <summary>To be added.</summary>
+		/// <summary>The data uses single-precision floating-point values.</summary>
 		Float,
-		/// <summary>To be added.</summary>
+		/// <summary>The data uses double-precision floating-point values.</summary>
 		Double,
 	}
 

@@ -792,6 +792,12 @@ namespace Test {
 			var bgen = BuildFile (profile, "bindastests.cs");
 			bgen.AssertNoWarnings ();
 			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			foreach (var name in new [] { "GetScrollEnum", "set_ScrollFooEnum", "set_ScrollFooEnum2" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var calls = method.Body.Instructions.Select (v => v.Operand).OfType<MethodReference> ().ToArray ();
+				Assert.That (calls.Count (v => v.Name == "KeepAlive" && v.DeclaringType.FullName == "System.GC"), Is.EqualTo (method.Parameters.Count), name);
+				Assert.That (calls.Select (v => v.Name), Does.Not.Contain ("Dispose"), name + " must not dispose shared NSString constants");
+			}
 			var conversions = new Dictionary<string, string> {
 				{ "BoolMethod", "ToNullableBool" },
 				{ "IntMethod", "ToNullableInt32" },

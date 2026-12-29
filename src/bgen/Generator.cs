@@ -1763,7 +1763,7 @@ public partial class Generator : IMemberGatherer {
 				print ("internal readonly {0} Callback;", ti.UserDelegate);
 				print ("internal {0} ({1} callback) {{ Callback = callback; }}", nativeStaticName, ti.UserDelegate);
 				print ("internal static readonly Type TrampolineType = typeof ({0});", nativeStaticName);
-				print ("internal static Tuple<Delegate, Delegate> CreateContext ({0} callback)", ti.UserDelegate);
+				print ("internal static unsafe Tuple<Delegate, Delegate> CreateContext ({0} callback)", ti.UserDelegate);
 				print ("{"); indent++;
 				print ("return new Tuple<Delegate, Delegate> (new {0} (new {1} (callback).Invoke), callback);", ti.DelegateName, ti.StaticName);
 				indent--; print ("}");

@@ -197,7 +197,7 @@ namespace GeneratorTests {
 		[Test]
 		public void ExpandingGenericBlockRecursion ()
 		{
-			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
 			var bgen = new BGenTool {
 				Profile = Profile.iOS,
 			};

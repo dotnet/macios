@@ -11,7 +11,7 @@ if (!(Test-Path -LiteralPath $Path -PathType Container)) {
     return
 }
 
-$binlogs = @(Get-ChildItem -LiteralPath $Path -Recurse -Force -File -Filter '*.binlog')
+$binlogs = @(Get-ChildItem -LiteralPath $Path -Recurse -Force -File | Where-Object { $_.Extension -ieq '.binlog' })
 if (!$binlogs.Count) {
     return
 }

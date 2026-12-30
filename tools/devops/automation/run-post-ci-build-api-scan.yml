@@ -2,6 +2,15 @@
 trigger: none
 pr: none
 
+schedules:
+- cron: "0 6 * * *"
+  displayName: Check API baseline freshness
+  branches:
+    include:
+    - main
+    - release/11.0.1xx
+  always: true
+
 # we cannot use a template in a pipeline context
 resources:
   pipelines:

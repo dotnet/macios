@@ -10,7 +10,10 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 
-SERVICE_INDEX = "https://packagefeedproxy.microsoft.io/nuget/v3/index.json"
+SERVICE_INDEXES = (
+    "https://api.nuget.org/v3/index.json",
+    "https://packagefeedproxy.microsoft.io/nuget/v3/index.json",
+)
 MAKE_CONFIG = Path(__file__).resolve().parents[2] / "Make.config"
 PLATFORMS = ("iOS", "tvOS", "MacCatalyst", "macOS")
 PAGE_SIZE = 50
@@ -28,8 +31,8 @@ def read_json(url):
         raise ValueError(f"{url}: {error}") from None
 
 
-def search_endpoint():
-    index = read_json(SERVICE_INDEX)
+def search_endpoint(service_index):
+    index = read_json(service_index)
     resources = index.get("resources") if isinstance(index, dict) else None
     if isinstance(resources, list):
         for resource in resources:
@@ -107,13 +110,28 @@ def latest_pack(endpoint, platform, dotnet_line):
     raise ValueError(f"search for {prefix} did not finish within {MAX_PAGES} pages")
 
 
+def latest_packs(dotnet_line):
+    errors = []
+    for service_index in SERVICE_INDEXES:
+        try:
+            endpoint = search_endpoint(service_index)
+            packs = {platform: latest_pack(endpoint, platform, dotnet_line) for platform in PLATFORMS}
+        except ValueError as error:
+            errors.append(f"{service_index}: {error}")
+        else:
+            for error in errors:
+                print(f"Skipping NuGet feed: {error}", file=sys.stderr)
+            return packs
+    raise ValueError("; ".join(errors))
+
+
 def check(dotnet_line, config):
     try:
         baselines = read_baselines(config)
-        endpoint = search_endpoint()
+        published = latest_packs(dotnet_line)
         results = []
         for platform, (current_key, current) in baselines.items():
-            latest_key, latest = latest_pack(endpoint, platform, dotnet_line)
+            latest_key, latest = published[platform]
             if current_key > latest_key:
                 raise ValueError(f"{platform}: configured {current} is newer than the latest result {latest}")
             results.append((platform, current, latest, current_key < latest_key))

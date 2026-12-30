@@ -46,6 +46,7 @@ variables:
 stages:
   - stage: configure_build
     displayName: 'Configure'
+    condition: ne(variables['Build.CronSchedule.DisplayName'], 'Check API baseline freshness')
     jobs:
       - job: configure
         displayName: 'Configure build'
@@ -73,3 +74,51 @@ stages:
       commit: HEAD
       dependsOn: configure_build
       use1ES: false
+
+  - ${{ if not(parameters.isPR) }}:
+    - stage: api_baseline_freshness
+      displayName: Check API baseline freshness
+      dependsOn: []
+      condition: >-
+        and(
+          in(variables['Build.SourceBranch'], 'refs/heads/main', 'refs/heads/release/11.0.1xx'),
+          or(eq(variables['Build.CronSchedule.DisplayName'], 'Check API baseline freshness'),
+             eq(variables['Build.Reason'], 'Manual'))
+        )
+      jobs:
+      - job: check_api_baselines
+        pool:
+          vmImage: ubuntu-latest
+        timeoutInMinutes: 5
+        steps:
+        - checkout: self
+          submodules: false
+        - bash: |
+            set -o pipefail
+            python3 tools/apidiff/check_baseline_freshness.py net11.0 2>&1 | tee "$(Agent.TempDirectory)/api-baseline-freshness.log"
+          displayName: Compare API baselines with published stable reference packs
+
+        - pwsh: |
+            Import-Module ./tools/devops/automation/scripts/MaciosCI.psd1
+            $branch = $env:BUILD_SOURCEBRANCH -replace '^refs/heads/', ''
+            $title = "[CI] API baseline freshness check failed on $branch"
+            $buildUrl = "$env:SYSTEM_COLLECTIONURI$env:SYSTEM_TEAMPROJECT/_build/results?buildId=$env:BUILD_BUILDID"
+            $message = "The API baseline freshness check failed in <a href='$buildUrl'>build $env:BUILD_BUILDNUMBER</a>."
+            $log = "$(Agent.TempDirectory)/api-baseline-freshness.log"
+            if (Test-Path $log) {
+                $message += "<pre>$([System.Net.WebUtility]::HtmlEncode((Get-Content -Raw $log)))</pre>"
+            }
+            $workItemId = Find-AzureDevOpsWorkItemWithTitle -Title $title
+            if ($workItemId -gt 0) {
+                $url = New-AzureDevOpsWorkItemComment -WorkItemId $workItemId -Comment $message | Select-Object -Last 1
+            } else {
+                $url = New-AzureDevOpsWorkItem -Title $title -Message $message | Select-Object -Last 1
+            }
+            if (-not $url) {
+                throw "Failed to file a work item about the API baseline freshness check."
+            }
+            Write-Host "Reported the failure in $url"
+          displayName: Report the failure in an Azure DevOps work item
+          condition: or(failed(), and(canceled(), eq(variables['Build.Reason'], 'Schedule')))
+          env:
+            ACCESSTOKEN: $(AzDoBuildAccess.Token)

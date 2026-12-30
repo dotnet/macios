@@ -276,7 +276,7 @@ xamarin_get_nsobject_with_type_for_ptr_created (id self, bool owns, MonoType *ty
 		}
 	}
 
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	MonoObject *rv = xamarin_get_nsobject_with_type (self, rtype, created, exception_gchandle);
 	xamarin_mono_object_release (&rtype);
 	return rv;
@@ -325,7 +325,7 @@ MonoObject *
 xamarin_new_nsobject (id self, MonoClass *klass, GCHandle *exception_gchandle)
 {
 	MonoType *type = mono_class_get_type (klass);
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	xamarin_mono_object_release (&type);
 
 	GCHandle obj = xamarin_create_nsobject (rtype, self, NSObjectFlagsNativeRef, exception_gchandle);
@@ -643,7 +643,7 @@ xamarin_class_get_full_name (MonoClass *klass, GCHandle *exception_gchandle)
 char *
 xamarin_type_get_full_name (MonoType *type, GCHandle *exception_gchandle)
 {
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	char *rv = xamarin_reflection_type_get_full_name (rtype, exception_gchandle);
 	xamarin_mono_object_release (&rtype);
 	return rv;
@@ -765,7 +765,7 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 	if (!xamarin_supports_dynamic_registration) {
 #endif
 		if (xamarin_log_level > 0) {
-			MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
+			MonoReflectionAssembly *rassembly = mono_assembly_get_object (assembly);
 			GCHandle assembly_gchandle = xamarin_gchandle_new ((MonoObject *) rassembly, false);
 			xamarin_mono_object_release (&rassembly);
 
@@ -781,7 +781,7 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 #endif
 
 #if SUPPORTS_DYNAMIC_REGISTRATION
-	MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
+	MonoReflectionAssembly *rassembly = mono_assembly_get_object (assembly);
 	xamarin_register_assembly (rassembly, exception_gchandle);
 	xamarin_mono_object_release (&rassembly);
 	return *exception_gchandle == INVALID_GCHANDLE;
@@ -1752,7 +1752,7 @@ get_method_block_wrapper_creator (MonoMethod *method, int par, GCHandle *excepti
 		return rv;
 	}
 
-	MonoReflectionMethod *reflection_method = mono_method_get_object (mono_domain_get (), method, NULL);
+	MonoReflectionMethod *reflection_method = mono_method_get_object (method, NULL);
 	res = xamarin_get_block_wrapper_creator (reflection_method, (int) par, exception_gchandle);
 	xamarin_mono_object_release (&reflection_method);
 
@@ -1832,7 +1832,7 @@ cleanup:
 id
 xamarin_get_block_for_delegate (MonoMethod *method, MonoObject *delegate, const char *signature, guint32 token_ref, GCHandle *exception_gchandle)
 {
-	MonoReflectionMethod *reflection_method = mono_method_get_object (mono_domain_get (), method, NULL);
+	MonoReflectionMethod *reflection_method = mono_method_get_object (method, NULL);
 	id rv = xamarin_create_delegate_proxy (reflection_method, delegate, signature, token_ref, exception_gchandle);
 	xamarin_mono_object_release (&reflection_method);
 	return rv;

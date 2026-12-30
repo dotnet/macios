@@ -1475,6 +1475,8 @@ public partial class Generator : IMemberGatherer {
 						continue;
 					} else if (attr is FactoryMethodAttribute) {
 						continue;
+					} else if (attr is AlwaysReturnNewInstanceAttribute) {
+						continue;
 					} else if (attr is AbstractAttribute) {
 						if (mi.DeclaringType == t)
 							need_abstract [t] = true;
@@ -3042,6 +3044,18 @@ public partial class Generator : IMemberGatherer {
 		print (w, "");
 	}
 
+	bool AlwaysReturnsNewInstance (MethodInfo mi, MemberInformation? minfo)
+	{
+		var alwaysReturnNewInstance = AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (mi.ReturnParameter)
+			|| (mi.IsSpecialName && mi.Name.StartsWith ("get_", StringComparison.Ordinal)
+				&& AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (minfo?.Property ?? GetProperty (mi, getter: true, setter: false)));
+		if (alwaysReturnNewInstance && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
+			|| AttributeManager.HasAttribute<AbstractAttribute> (mi.ReturnType)
+			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true))
+			throw new BindingException (1132, true, mi.DeclaringType, mi.Name);
+		return alwaysReturnNewInstance;
+	}
+
 	//
 	// Given a method info that has a return value, produce the text necessary on
 	// both sides of a call to wrap the result into user-facing MonoTouch types.
@@ -3059,7 +3073,15 @@ public partial class Generator : IMemberGatherer {
 
 		var mai = new MarshalInfo (this, mi);
 		var owns = (minfo?.is_return_release == true) || (minfo?.is_forced_owns == true) ? "true" : "false";
-		if (GetNativeEnumToManagedExpression (mi.ReturnType, out cast_a, out cast_b, out var _, postproc)) {
+		if (AlwaysReturnsNewInstance (mi, minfo)) {
+			var returnType = TypeManager.FormatType (minfo?.type ?? declaringType, mi.ReturnType);
+			// Evaluate the native call once, and balance ownership after the handle constructor retains it.
+			cast_a = $"((Func<NativeHandle, {returnType}?>) (handle => {{ if (handle == NativeHandle.Zero) return null; var result = new {returnType} (handle);";
+			if (owns == "true" || AttributeManager.HasAttribute<ReleaseAttribute> (mi.ReturnParameter))
+				cast_a += " result.DangerousRelease ();";
+			cast_a += " return result; })) (";
+			cast_b = ")!";
+		} else if (GetNativeEnumToManagedExpression (mi.ReturnType, out cast_a, out cast_b, out var _, postproc)) {
 			// we're done here
 		} else if (mi.ReturnType.IsEnum) {
 			cast_a = "(" + TypeManager.FormatType (minfo?.type ?? mi.DeclaringType, mi.ReturnType) + ") ";
@@ -3672,6 +3694,8 @@ public partial class Generator : IMemberGatherer {
 	//
 	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, string? var_name, BodyOption body_options, PropertyInfo? propInfo = null)
 	{
+		if (mi.ReturnType == TypeCache.System_Void || mi.Name == "Constructor")
+			AlwaysReturnsNewInstance (mi, minfo);
 		var type = minfo.type;
 		var category_type = minfo.category_extension_type;
 		var is_appearance = minfo.is_appearance;
@@ -5536,6 +5560,10 @@ public partial class Generator : IMemberGatherer {
 				print ($"///   <para>The extension methods for <see cref=\"I{TypeName}\" /> interface allow developers to treat instances of the interface as having all the optional methods of the original {protocol_name} protocol. Since the interface only contains the required members, these extension methods allow developers to call the optional members of the protocol.</para>");
 				print ($"/// </remarks>");
 			}
+			// Extension methods without availability attributes of their own don't get the protocol's availability.
+			// So copy the protocol's availability to the class if the protocol is deprecated, or if any of its attributes has a version above the minimum OS version.
+			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind == AvailabilityKind.Deprecated || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
+				PrintPlatformAttributes (type);
 			PrintAttributes (type, preserve: true, advice: true);
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);
 			indent++;

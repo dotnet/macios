@@ -114,41 +114,46 @@ namespace CarPlay {
 		Dark = 1uL << 1,
 	}
 
+	/// <summary>Enumerates the layouts that CarPlay can use to display a maneuver.</summary>
 	[NoTV, NoMac]
 	[Flags]
 	[Native]
 	enum CPManeuverDisplayStyle : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The system chooses the layout.</summary>
 		Default,
-		/// <summary>To be added.</summary>
+		/// <summary>The maneuver symbol is displayed before the instructions.</summary>
 		LeadingSymbol,
-		/// <summary>To be added.</summary>
+		/// <summary>The maneuver symbol is displayed after the instructions.</summary>
 		TrailingSymbol,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the maneuver symbol is displayed.</summary>
 		SymbolOnly,
-		/// <summary>To be added.</summary>
+		/// <summary>Only the maneuver instructions are displayed.</summary>
 		InstructionOnly,
 	}
 
+	/// <summary>Enumerates the colors used to display the remaining time of a trip.</summary>
+	/// <remarks>Pass one of these values to <see cref="CarPlay.CPMapTemplate.UpdateTravelEstimates(CarPlay.CPTravelEstimates,CarPlay.CPTrip,CarPlay.CPTimeRemainingColor)" />.</remarks>
 	[NoTV, NoMac]
 	[Native]
 	enum CPTimeRemainingColor : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default color.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in green.</summary>
 		Green,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in orange.</summary>
 		Orange,
-		/// <summary>To be added.</summary>
+		/// <summary>The remaining time is displayed in red.</summary>
 		Red,
 	}
 
+	/// <summary>Enumerates the visual styles of the trip estimates panel in a map template.</summary>
+	/// <remarks>This is the type of the <see cref="CarPlay.CPMapTemplate.TripEstimateStyle" /> property.</remarks>
 	[NoTV, NoMac]
 	[Native]
 	enum CPTripEstimateStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The trip estimates use a light style.</summary>
 		Light = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The trip estimates use a dark style.</summary>
 		Dark,
 	}
 

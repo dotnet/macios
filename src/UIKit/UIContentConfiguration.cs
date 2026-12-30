@@ -1,0 +1,31 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT License.
+
+#nullable enable
+
+namespace UIKit {
+	/// <summary>Contains extension methods for creating views from content configurations.</summary>
+	public static partial class UIContentConfiguration_Extensions {
+		/// <summary>Creates a content view and exposes its underlying <see cref="UIView" />.</summary>
+		/// <param name="configuration">The configuration to create a content view from.</param>
+		/// <param name="view">The view to add to a view hierarchy.</param>
+		/// <returns>The content view's protocol interface, which can be used to update its configuration.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="configuration" /> is <see langword="null" />.</exception>
+		/// <remarks>
+		///   <para>The return value and <paramref name="view" /> refer to the same native object, but may be different managed wrappers.</para>
+		/// </remarks>
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[UnsupportedOSPlatform ("macos")]
+		public static IUIContentView MakeContentView (this IUIContentConfiguration configuration, out UIView view)
+		{
+			ArgumentNullException.ThrowIfNull (configuration);
+			var contentView = configuration.MakeContentView ();
+			view = Runtime.GetNSObject<UIView> (contentView.GetNonNullHandle (nameof (contentView)), false)
+				?? throw new InvalidOperationException ("The content configuration did not create a content view.");
+			GC.KeepAlive (contentView);
+			return contentView;
+		}
+	}
+}

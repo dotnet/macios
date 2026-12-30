@@ -102,6 +102,11 @@ public sealed class PointerAsArrayAttribute : Attribute {
 	internal bool HasLength { get; private set; }
 }
 
+// Bypass the managed object cache for independently disposable return values.
+[AttributeUsage (AttributeTargets.ReturnValue | AttributeTargets.Property)]
+public class AlwaysReturnNewInstanceAttribute : Attribute {
+}
+
 #if !XAMCORE_5_0
 // Used to flag a type as needing to be turned into a protocol on output for Unified
 // For example:

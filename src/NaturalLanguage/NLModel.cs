@@ -9,7 +9,7 @@ namespace NaturalLanguage {
 		/// <param name="string">The string for which to get predictions.</param>
 		/// <param name="maximumCount">The maximum number of labels to return.</param>
 		/// <returns>A dictionary of probabilities, keyed by label.</returns>
-		/// <remarks>Each label is converted to an <see cref="NLLanguage" /> value. Labels that aren't language identifiers all become <see cref="NLLanguage.Unevaluated" />, so only one of their probabilities is kept. Use <see cref="GetNativePredictedLabelHypotheses(System.String,System.UIntPtr)" /> for models whose labels aren't language identifiers.</remarks>
+		/// <remarks>Each label is converted to an <see cref="NLLanguage" /> value. Labels that aren't language identifiers all become <see cref="NLLanguage.Unevaluated" />, so only one of their probabilities is kept. Use <see cref="GetNativePredictedLabelHypotheses(System.String,System.UIntPtr)" /> to get the original labels.</remarks>
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]
@@ -24,7 +24,7 @@ namespace NaturalLanguage {
 		/// <param name="tokens">The tokens for which to get predictions.</param>
 		/// <param name="maximumCount">The maximum number of labels to return for each token.</param>
 		/// <returns>An array with one dictionary of probabilities, keyed by label, for each token in <paramref name="tokens" />.</returns>
-		/// <remarks>Each label is converted to an <see cref="NLLanguage" /> value. Labels that aren't language identifiers all become <see cref="NLLanguage.Unevaluated" />, so only one of their probabilities is kept. Use <see cref="GetNativePredictedLabelHypotheses(System.String[],System.UIntPtr)" /> for models whose labels aren't language identifiers.</remarks>
+		/// <remarks>Each label is converted to an <see cref="NLLanguage" /> value. Labels that aren't language identifiers all become <see cref="NLLanguage.Unevaluated" />, so only one of their probabilities is kept. Use <see cref="GetNativePredictedLabelHypotheses(System.String[],System.UIntPtr)" /> to get the original labels.</remarks>
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("ios")]

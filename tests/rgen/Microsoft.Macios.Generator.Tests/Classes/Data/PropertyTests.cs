@@ -103,6 +103,14 @@ public partial class PropertyTests {
 		StrongDelegateType = typeof (INSUserActivityDelegate))]
 	public virtual partial NSObject? WeakDelegate { get; set; }
 
+	// weak property
+	[SupportedOSPlatform ("ios")]
+	[SupportedOSPlatform ("tvos")]
+	[SupportedOSPlatform ("macos")]
+	[SupportedOSPlatform ("maccatalyst13.1")]
+	[Export<Property> ("weakDataSource", ArgumentSemantic.Weak)]
+	public virtual partial NSObject? WeakDataSource { get; set; }
+
 	// array nsobject
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("tvos")]

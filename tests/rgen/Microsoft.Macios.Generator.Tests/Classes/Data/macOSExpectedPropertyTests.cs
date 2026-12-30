@@ -97,6 +97,14 @@ public partial class PropertyTests
 	static readonly global::ObjCRuntime.NativeHandle selSetDelegate_XHandle = global::ObjCRuntime.Selector.GetHandle ("setDelegate:");
 
 	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
+	const string selWeakDataSourceX = "weakDataSource";
+	static readonly global::ObjCRuntime.NativeHandle selWeakDataSourceXHandle = global::ObjCRuntime.Selector.GetHandle ("weakDataSource");
+
+	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
+	const string selSetWeakDataSource_X = "setWeakDataSource:";
+	static readonly global::ObjCRuntime.NativeHandle selSetWeakDataSource_XHandle = global::ObjCRuntime.Selector.GetHandle ("setWeakDataSource:");
+
+	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
 	const string selResultsX = "results";
 	static readonly global::ObjCRuntime.NativeHandle selResultsXHandle = global::ObjCRuntime.Selector.GetHandle ("results");
 
@@ -1114,6 +1122,53 @@ public partial class PropertyTests
 	}
 
 	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
+	object? __mt_WeakDataSource_var = null;
+
+	[SupportedOSPlatform ("macos")]
+	[SupportedOSPlatform ("ios")]
+	[SupportedOSPlatform ("tvos")]
+	[SupportedOSPlatform ("maccatalyst13.1")]
+	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
+	public virtual partial global::Foundation.NSObject? WeakDataSource
+	{
+		[SupportedOSPlatform ("macos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("maccatalyst13.1")]
+		[Export ("weakDataSource")]
+		get
+		{
+			global::Foundation.NSObject? ret;
+			if (IsDirectBinding) {
+				ret = global::ObjCRuntime.Runtime.GetNSObject<global::Foundation.NSObject> (global::ObjCRuntime.Messaging.NativeHandle_objc_msgSend (this.Handle, global::ObjCRuntime.Selector.GetHandle ("weakDataSource")));
+			} else {
+				ret = global::ObjCRuntime.Runtime.GetNSObject<global::Foundation.NSObject> (global::ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper (this.SuperHandle, global::ObjCRuntime.Selector.GetHandle ("weakDataSource")));
+			}
+			global::System.GC.KeepAlive (this);
+			return ret;
+		}
+
+		[SupportedOSPlatform ("macos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("maccatalyst13.1")]
+		[Export ("setWeakDataSource:")]
+		set
+		{
+			var value__handle__ = value?.GetHandle ();
+			if (IsDirectBinding) {
+				global::ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle (this.Handle, global::ObjCRuntime.Selector.GetHandle ("setWeakDataSource:"), value__handle__);
+			} else {
+				global::ObjCRuntime.Messaging.void_objc_msgSendSuper_NativeHandle (this.SuperHandle, global::ObjCRuntime.Selector.GetHandle ("setWeakDataSource:"), value__handle__);
+			}
+			global::System.GC.KeepAlive (this);
+			global::System.GC.KeepAlive (value);
+			MarkDirty ();
+			__mt_WeakDataSource_var = value;
+		}
+	}
+
+	[BindingImpl (BindingImplOptions.GeneratedCode | BindingImplOptions.Optimizable)]
 	object? __mt_WeakDelegate_var = null;
 
 	[SupportedOSPlatform ("macos")]
@@ -1137,8 +1192,6 @@ public partial class PropertyTests
 				ret = global::ObjCRuntime.Runtime.GetNSObject<global::Foundation.NSObject> (global::ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper (this.SuperHandle, global::ObjCRuntime.Selector.GetHandle ("delegate")));
 			}
 			global::System.GC.KeepAlive (this);
-			MarkDirty ();
-			__mt_WeakDelegate_var = ret;
 			return ret;
 		}
 

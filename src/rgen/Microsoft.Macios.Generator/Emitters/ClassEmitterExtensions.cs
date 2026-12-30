@@ -425,12 +425,12 @@ if (IsDirectBinding) {{
 ");
 				}
 
-				if (property.RequiresDirtyCheck || property.IsWeakDelegate) {
+				// Only cache strong properties. Storing the value read from a weak or assign property
+				// keeps it alive and can create a reference cycle with the native object.
+				if (property.RequiresDirtyCheck) {
 					getterBlock.WriteLine ("MarkDirty ();");
-				}
-
-				if (property.NeedsBackingField) {
-					getterBlock.WriteLine ($"{property.BackingField} = {tempVar};");
+					if (property.NeedsBackingField)
+						getterBlock.WriteLine ($"{property.BackingField} = {tempVar};");
 				}
 
 				getterBlock.WriteLine ($"return {tempVar};");
@@ -484,8 +484,8 @@ $@"if (IsDirectBinding) {{
 				// perform the post delegate call conversion, this might include the GC.KeepAlive calls to keep
 				// the native object alive
 				setterBlock.Write (invocations.Setter.Value.Argument.PostCallConversion, verifyTrivia: false);
-				// mark property as dirty if needed
-				if (property.RequiresDirtyCheck || property.IsWeakDelegate) {
+				// keep the assigned value and the managed wrapper alive
+				if (property.RequiresDirtyCheck || property.IsWeakDelegate || property.NeedsBackingField) {
 					setterBlock.WriteLine ("MarkDirty ();");
 				}
 

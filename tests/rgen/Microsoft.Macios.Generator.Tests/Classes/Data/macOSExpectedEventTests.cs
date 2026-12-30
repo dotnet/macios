@@ -137,8 +137,6 @@ public partial class EventTests
 				ret = global::ObjCRuntime.Runtime.GetNSObject<global::Foundation.NSObject> (global::ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper (this.SuperHandle, global::ObjCRuntime.Selector.GetHandle ("delegate")));
 			}
 			global::System.GC.KeepAlive (this);
-			MarkDirty ();
-			__mt_WeakDelegate_var = ret;
 			return ret;
 		}
 

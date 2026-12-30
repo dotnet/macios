@@ -325,7 +325,7 @@ namespace NaturalLanguage {
 		NSString _DominantLanguage { get; }
 
 		/// <summary>Gets the dominant language for the tagged text.</summary>
-		///         <value>The dominant language for the tagged text, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
+		/// <value>The dominant language for the tagged text, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
@@ -334,7 +334,7 @@ namespace NaturalLanguage {
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
 		/// <param name="options">Options that control which tokens are tagged.</param>
-		/// <param name="handler">The callback to call for each token.</param>
+		/// <param name="handler">The callback to call for each token. The tag is <see langword="null" /> if the token has no tag in <paramref name="scheme" />.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("enumerateTagsInRange:unit:scheme:options:usingBlock:")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
@@ -344,7 +344,7 @@ namespace NaturalLanguage {
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
 		/// <param name="options">Options that control which tokens are tagged.</param>
-		/// <param name="handler">The callback to call for each token.</param>
+		/// <param name="handler">The callback to call for each token. The tag is <see langword="null" /> if the token has no tag in <paramref name="scheme" />.</param>
 		[Wrap ("EnumerateTags (range, unit, scheme.GetConstant ()!, options, handler)")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NLTagScheme scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
@@ -471,7 +471,7 @@ namespace NaturalLanguage {
 			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
 			<param name="language">The language whose assets to request.</param>
 			<param name="tagScheme">The tag scheme whose assets to request.</param>
-			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If an error occurs, the task fails with an <see cref="NSErrorException" />.</returns>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If the native callback reports an error, the task fails with an <see cref="NSErrorException" />.</returns>
 			""")]
 		[Export ("requestAssetsForLanguage:tagScheme:completionHandler:")]
 		void RequestAssets (NSString language, NSString tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
@@ -485,7 +485,7 @@ namespace NaturalLanguage {
 			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
 			<param name="language">The language whose assets to request.</param>
 			<param name="tagScheme">The tag scheme whose assets to request.</param>
-			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If an error occurs, the task fails with an <see cref="NSErrorException" />.</returns>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If the native callback reports an error, the task fails with an <see cref="NSErrorException" />.</returns>
 			""")]
 		[Wrap ("RequestAssets (language.GetConstant ()!, tagScheme.GetConstant ()!, completionHandler)")]
 		void RequestAssets (NLLanguage language, NLTagScheme tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);

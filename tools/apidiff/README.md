@@ -11,8 +11,10 @@ STABLE_NUGET_VERSION_iOS=net8.0_17.5/17.5.8030
 The `ApiBaselineFreshnessTest` in `tests/cecil-tests` compares the pins with the latest listed
 stable ref packs for the branch's `DOTNET_TFM`. It tries NuGet.org first and falls back to the
 Microsoft NuGet proxy. Stale pins fail the test only for stable release builds. On `main` and
-other branches, the findings are inconclusive. The test is skipped if any platform is disabled
-or neither feed can verify the pins.
+other branches, confirmed stale pins are reported as inconclusive. The test is skipped if any
+platform is disabled or the feeds cannot verify the pins. For example, a preview branch won't
+have stable packs for its `DOTNET_TFM` yet, and the proxy can find newer packs but can't confirm
+that there aren't any.
 
 # New Revisions
 

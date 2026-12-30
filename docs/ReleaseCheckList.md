@@ -64,7 +64,7 @@ This happens after the stable version of Xcode has been released and the `xcodeX
 * [ ] Write release notes.
 * [ ] Publish NuGets to nuget.org.
 * [ ] Publish release notes.
-* [ ] Update API diff (the `STABLE_NUGET_VERSION_*` variables in `Make.config`) for the `main` branch. Can only be done after the NuGets have been published to nuget.org.
+* [ ] After the NuGets are published to nuget.org, update the API diff baselines (`STABLE_NUGET_VERSION_*` in `Make.config`) on `main` and on the release branch before its next stable build.
   * [ ] Link to PR
 * [ ] Update docs by executing `docs/sync-mobile-docs.sh`. Beware if docs were modified in the [docs-mobile](https://github.com/dotnet/docs-mobile) repository by somebody else, any such changes will have to be copied back first.
   * [ ] Link to dotnet/docs-mobile PR

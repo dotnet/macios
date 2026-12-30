@@ -23,9 +23,10 @@ namespace Cecil.Tests {
 	public class ApiBaselineFreshnessTest {
 		const int PageSize = 50;
 		const int MaxPages = 20;
+		const string NuGetServiceIndex = "https://api.nuget.org/v3/index.json";
 
 		static readonly string [] ServiceIndexes = [
-			"https://api.nuget.org/v3/index.json",
+			NuGetServiceIndex,
 			"https://packagefeedproxy.microsoft.io/nuget/v3/index.json",
 		];
 
@@ -37,10 +38,9 @@ namespace Cecil.Tests {
 		[Test]
 		public async Task StableReferencePacksAreCurrent ()
 		{
-			Configuration.IgnoreIfAnyIgnoredPlatforms ();
-			var platforms = Configuration.GetVariableArray ("DOTNET_PLATFORMS").Where (platform => platform.Length > 0).ToArray ();
-			if (platforms.Length != Configuration.GetAllPlatforms ().Count ())
-				Assert.Ignore ("The test requires all platforms in DOTNET_PLATFORMS.");
+			var platforms = Configuration.GetVariableArray ("DOTNET_PLATFORMS");
+			if (platforms.Count != Configuration.GetAllPlatforms ().Count ())
+				Assert.Ignore ("The test requires all platforms to be enabled in DOTNET_PLATFORMS in tests/test.config.");
 			var dotnetTfm = Configuration.DotNetTfm;
 			var dotnetVersion = Configuration.DotNetVersion;
 			var config = File.ReadAllText (Path.Combine (Configuration.SourceRoot, "Make.config"));
@@ -64,23 +64,32 @@ namespace Cecil.Tests {
 					continue;
 				}
 
-				foreach (var error in errors)
-					TestContext.WriteLine ($"Skipping NuGet feed: {error}");
 				var failures = new List<string> ();
 				var unverified = new List<string> ();
-				for (var i = 0; i < platforms.Length; i++) {
+				for (var i = 0; i < platforms.Count; i++) {
 					var current = baselines [i];
 					var latest = published [i];
 					var comparison = current.Key.CompareTo (latest.Key);
 					if (comparison < 0)
 						failures.Add ($"{platforms [i]}: update {current.Text} to {latest.Text} in Make.config.");
 					else if (comparison > 0)
-						unverified.Add ($"{platforms [i]}: configured {current.Text} is newer than the latest result {latest.Text}.");
+						unverified.Add ($"{platforms [i]}: the feed returned {latest.Text}, which is older than the configured {current.Text}.");
 				}
-				if (failures.Count > 0)
+				if (failures.Count > 0) {
+					foreach (var error in errors)
+						TestContext.WriteLine ($"Could not verify with NuGet feed: {error}");
 					ReportFailure (string.Join (Environment.NewLine, failures));
-				if (unverified.Count > 0)
-					Assert.Ignore ($"API baseline verification unavailable:{Environment.NewLine}{string.Join (Environment.NewLine, unverified)}");
+				}
+				if (unverified.Count > 0) {
+					errors.Add ($"{index}:{Environment.NewLine}{string.Join (Environment.NewLine, unverified)}");
+					continue;
+				}
+				// The proxy search can omit published packs. A newer match proves staleness,
+				// but no newer match does not prove the pins are current.
+				if (index != NuGetServiceIndex) {
+					errors.Add ($"{index}: the proxy found no newer packs, but its search can omit published packs.");
+					continue;
+				}
 				return;
 			}
 
@@ -135,7 +144,7 @@ namespace Cecil.Tests {
 				using var response = await client.GetStreamAsync (query.Uri, cancellationToken);
 				using var json = await JsonDocument.ParseAsync (response, cancellationToken: cancellationToken);
 				var results = GetArray (json.RootElement, "data");
-				// The proxy may report zero hits even when another page is available.
+				// The proxy can report totalHits=0 with results, so stop at an empty page.
 				if (results.GetArrayLength () == 0)
 					return latest ?? throw new InvalidDataException ($"No stable reference pack found for {prefix}.");
 				foreach (var entry in results.EnumerateArray ()) {

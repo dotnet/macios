@@ -302,7 +302,8 @@ namespace Xamarin.MacDev.Tasks {
 			var code = Path.Combine (tmp, "foo.c");
 			File.WriteAllText (code, "int foo (void) { return 42; }\n");
 			var source = Path.Combine (tmp, "libsource.dylib");
-			var rv = Execution.RunAsync ("xcrun", new List<string> { "clang", "-arch", "arm64", "-dynamiclib", "-o", source, code }).Result;
+			var environment = new Dictionary<string, string?> { ["DEVELOPER_DIR"] = Configuration.XcodeLocation };
+			var rv = Execution.RunAsync ("xcrun", new List<string> { "clang", "-arch", "arm64", "-dynamiclib", "-o", source, code }, environment).Result;
 			Assert.That (rv.ExitCode, Is.EqualTo (0), "clang\n" + rv.Output.MergedOutput);
 
 			var outputs = new List<string> ();

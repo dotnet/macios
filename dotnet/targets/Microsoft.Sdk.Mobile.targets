@@ -196,10 +196,9 @@
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<RunProcess
+		<Exec
 			Condition="'$(Device)' != '$(_IPadAppOnMacDeviceName)'"
-			Arguments="$(RunArguments)"
-			Executable="$(RunCommand)"
+			Command="'$(RunCommand.Replace(`'`, `'&quot;'&quot;'`))' $(RunArguments)"
 			WorkingDirectory="$(RunWorkingDirectory)"
 		/>
 		<RunProcess

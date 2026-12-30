@@ -1984,8 +1984,8 @@ See [TrimMode](/dotnet/core/deploying/trimming/trimming-options) for a bit more 
 > [!NOTE]
 > Setting
 > [PublishTrimmed](/dotnet/core/deploying/trimming/trimming-options?#enable-trimming)
-> to `false` also disables trimming, just like `TrimMode=copy`. This isn't
-> supported when using NativeAOT, which always trims the app.
+> to `false` also disables trimming, with the same result as `TrimMode=copy`.
+> This isn't supported when using NativeAOT, which always trims the app.
 
 > [!NOTE]
 > In .NET 11 and earlier, don't set `PublishTrimmed` at all. Setting it to

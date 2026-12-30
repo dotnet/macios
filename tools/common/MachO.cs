@@ -1069,7 +1069,7 @@ namespace Xamarin {
 			if (IsBigEndian)
 				count = MachO.FromBigEndian (count);
 			if (count < 0 || count > (reader.BaseStream.Length - reader.BaseStream.Position) / EntrySize)
-				throw new InvalidDataException ();
+				throw new EndOfStreamException (); // Callers treat a truncated file as an IOException.
 
 			var headers = new List<FatEntry> ();
 			for (int i = 0; i < count; i++) {

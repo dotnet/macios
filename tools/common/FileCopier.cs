@@ -74,7 +74,7 @@ namespace Xamarin.Bundler {
 
 		public static void CopyFile (string source, string destination, bool metadataOnly = false)
 		{
-			var flags = CopyFileFlags.Nofollow | (metadataOnly ? CopyFileFlags.Metadata : CopyFileFlags.All | CopyFileFlags.Unlink);
+			var flags = CopyFileFlags.Nofollow | (metadataOnly ? CopyFileFlags.Metadata : CopyFileFlags.All | CopyFileFlags.Unlink | CopyFileFlags.Clone);
 			if (copyfile (source, destination, IntPtr.Zero, flags) != 0) {
 				var error = new Win32Exception (Marshal.GetLastWin32Error ());
 				throw new IOException ($"{source} -> {destination}: {error.Message}", error);

@@ -75,6 +75,8 @@ public sealed class MachOFuzzer : IFuzzer {
 		case 0xfeedfacf: // MH_MAGIC_64
 		case 0xcafebabe: // FAT_MAGIC
 		case 0xbebafeca: // FAT_CIGAM
+		case 0xcafebabf: // FAT_MAGIC_64
+		case 0xbfbafeca: // FAT_CIGAM_64
 			return true;
 		default:
 			return false;

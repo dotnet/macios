@@ -24,4 +24,75 @@
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:FSKit.IFSVolumeOperations.set_RequestedMountOptions(FSKit.FSMountOptions)</Target>
   </Suppression>
+  <!-- ObjCBindings was experimental API (APL0003) for the removed rgen generator.
+       Left and Right are intentionally omitted so they apply to both stable and PR-to-base comparisons.
+       Re-edit output from 'make regenerate-suppression-files' to preserve this before committing. -->
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.BindFromAttribute</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.BindingTypeAttribute`1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Category</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Class</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Constructor</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.CoreImageFilter</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.EnumValue</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.ExportAttribute`1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.FieldAttribute`1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.ForcedTypeAttribute</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Method</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Property</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.Protocol</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.SmartEnum</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.StrongDictionary</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.StrongDictionaryKeys</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:ObjCBindings.StrongDictionaryProperty</Target>
+  </Suppression>
 </Suppressions>

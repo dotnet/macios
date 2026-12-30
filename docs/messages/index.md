@@ -774,6 +774,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7265](mt7265.md): Could not retrieve signing certificates: {0}
 - [MT7266](mt7266.md): Could not copy files: {0}
 - [MT7277](mt7277.md): Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.
+- [MT7278](mt7278.md): The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.
 - [MT7279](mt7279.md): The extracted file or directory '{0}' could not be found.
 - [MT7280](mt7280.md): Failed to create response file '{0}': {1}
 - [MT7281](mt7281.md): The value '{0}' for the property '{1}' must be -1 or a positive integer. Falling back to the default value (number of processors / 2).
@@ -781,6 +782,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT7283](mt7283.md): Failed to list physical devices with devicectl: {0}
 - [MT7295](mt7295.md): The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.
 - [MT7299](mt7299.md): The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.
+- [MT7300](mt7300.md): Building XcodeProject items requires a connection to a Mac.
 
 ## MT0xxx: historical diagnostics
 
@@ -1105,7 +1107,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 ## MT3xxx: AOT error messages
 
 - [MT3001](mt3001.md): Could not AOT the assembly '*' (historical)
-- [MT3002](mt3002.md): AOT restriction: Method '*' must be static since it is decorated with [MonoPInvokeCallback]. See [developer.xamarin.com/guides/ios/advanced_topics/limitations/#Reverse_Callbacks](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/limitations.md#reverse-callbacks) (historical)
+- [MT3002](mt3002.md): AOT restriction: Method '*' must be static since it is decorated with [MonoPInvokeCallback]. See [developer.xamarin.com/guides/ios/advanced_topics/limitations/#Reverse_Callbacks](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/limitations#reverse-callbacks) (historical)
 - [MT3003](mt3003.md): Conflicting --debug and --llvm options. Soft-debugging is disabled. (historical)
 - [MT3004](mt3004.md): Could not AOT the assembly '*' because it doesn't exist. (historical)
 - [MT3005](mt3005.md): The dependency '\*' of the assembly '\*' was not found. Please review the project's references. (historical)
@@ -1131,7 +1133,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [MT4109](mt4109.md): Failed to compile the generated registrar code. (historical)
 - [MT4110](mt4110.md): The registrar cannot marshal the out parameter of type `*` in signature for method `*`.
 - [MT4111](mt4111.md): The registrar cannot build a signature for type `*` in method `*`.
-- [MT4112](mt4112.md): The registrar found an invalid type `*`. Registering generic types with Objective-C is not supported, and may lead to random behavior and/or crashes (for backwards compatibility with older versions of Xamarin.iOS it is possible to ignore this error by passing `--unsupported--enable-generics-in-registrar` as an additional mtouch argument in the project's iOS Build options page. See [developer.xamarin.com/guides/ios/advanced_topics/registrar](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/registrar.md) for more information). (historical)
+- [MT4112](mt4112.md): The registrar found an invalid type `*`. Registering generic types with Objective-C is not supported, and may lead to random behavior and/or crashes (for backwards compatibility with older versions of Xamarin.iOS it is possible to ignore this error by passing `--unsupported--enable-generics-in-registrar` as an additional mtouch argument in the project's iOS Build options page. See [developer.xamarin.com/guides/ios/advanced_topics/registrar](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/registrar) for more information). (historical)
 - [MT4113](mt4113.md): The registrar found a generic method: '\*.\*'. Exporting generic methods is not supported, and will lead to random behavior and/or crashes.
 - [MT4114](mt4114.md): Unexpected error in the registrar for the method '\*.\*' -
 - [MT4116](mt4116.md): Could not register the assembly '\*': \*

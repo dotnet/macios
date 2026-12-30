@@ -259,17 +259,20 @@ public class DocumentationTests {
 		Assert.That (legacy, Does.Contain ("id=\"mt0003-shared-message-1\""));
 	}
 
-	[Test]
-	public void HeadingFragmentsUseLinkLabels ()
+	[TestCase ("Please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case", "please-file-a-bug-report-with-a-test-case")]
+	[TestCase (@"Use --sdkroot=\<path>", "use---sdkrootpath")]
+	[TestCase ("ReadOnlySpan&lt;char&gt;", "readonlyspanchar")]
+	[TestCase ("<a name='MT0003'/>ReadOnlySpan&#60;char&#62;", "readonlyspanchar")]
+	public void HeadingFragmentsUseRenderedText (string heading, string fragment)
 	{
 		WriteJson ("legacy-indexes.json", new [] {
 			new LegacyIndex ("mtouch-errors.md", "---\ntitle: \"Legacy\"\n---", "# Legacy", [
-				new LegacyCategory ("## MT0xxx: tool errors", [new LegacyEntry ("MT0003", ["### MT0003: Please [file a bug report](https://github.com/dotnet/macios/issues/new) with a test case"])])
+				new LegacyCategory ("## MT0xxx: tool errors", [new LegacyEntry ("MT0003", ["### MT0003: " + heading])])
 			])
 		});
 		Validated ().Generate (true, false);
 		var legacy = File.ReadAllText (Path.Combine (docs, "website", "mtouch-errors.md"));
-		Assert.That (legacy, Does.Contain ("id=\"mt0003-please-file-a-bug-report-with-a-test-case\""));
+		Assert.That (legacy, Does.Contain ($"id=\"mt0003-{fragment}\""));
 	}
 
 	[TestCase ("diagnostic_status: \"current\"", "diagnostic_status: \"maybe\"")]

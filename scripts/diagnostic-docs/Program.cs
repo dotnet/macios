@@ -384,8 +384,9 @@ public sealed class Documentation {
 
 	static string Slug (string heading)
 	{
-		var title = Regex.Replace (heading, @"^#+\s*|<[^>]+>", "");
+		var title = Regex.Replace (heading, @"^#+\s*|(?<!\\)<[^>]+>", "");
 		title = Regex.Replace (title, @"\[([^\]\n]+)\]\([^)]+\)", "$1");
+		title = System.Net.WebUtility.HtmlDecode (title);
 		title = Regex.Replace (title.ToLowerInvariant (), @"[^\p{L}\p{N}\s_-]", "");
 		return Regex.Replace (title.Trim (), @"\s", "-");
 	}

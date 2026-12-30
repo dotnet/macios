@@ -118,7 +118,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [MM0053](https://learn.microsoft.com/dotnet/ios/messages/mm0053): Cannot disable new refcount with the Unified API.
 <a name="MM0056"></a>
 
-<a id="mm0056-cannot-find-xcode-in-any-of-our-default-locations-please-install-xcode-or-pass-a-custom-path-using---sdkroot"></a>
+<a id="mm0056-cannot-find-xcode-in-any-of-our-default-locations-please-install-xcode-or-pass-a-custom-path-using---sdkrootpath"></a>
 
 - [MM0056](https://learn.microsoft.com/dotnet/ios/messages/mm0056): Cannot find Xcode in any of our default locations. Please install Xcode, or pass a custom path using --sdkroot=\<path>
 <a name="MM0059"></a>

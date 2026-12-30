@@ -545,7 +545,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [BI1132](https://learn.microsoft.com/dotnet/ios/messages/bi1132): The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.
 <a name="BI1133"></a>
 
-<a id="bi1133-the-member--has-a-readonlyspanltchargt-parameter-and-cannot-be-exported-to-objective-c"></a>
+<a id="bi1133-the-member--has-a-readonlyspanchar-parameter-and-cannot-be-exported-to-objective-c"></a>
 
 - [BI1133](https://learn.microsoft.com/dotnet/ios/messages/bi1133): The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.
 <a name="BI1135"></a>

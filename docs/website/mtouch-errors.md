@@ -288,7 +288,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 - [MT0055](https://learn.microsoft.com/dotnet/ios/messages/mt0055): The Xcode path '*' does not exist.
 <a name="MT0056"></a>
 
-<a id="mt0056-cannot-find-xcode-in-the-default-location-applicationsxcodeapp-please-install-xcode-or-pass-a-custom-path-using---sdkroot"></a>
+<a id="mt0056-cannot-find-xcode-in-the-default-location-applicationsxcodeapp-please-install-xcode-or-pass-a-custom-path-using---sdkroot-path"></a>
 
 - [MT0056](https://learn.microsoft.com/dotnet/ios/messages/mt0056): Cannot find Xcode in the default location (/Applications/Xcode.app). Please install Xcode, or pass a custom path using --sdkroot \<path>.
 <a name="MT0057"></a>
@@ -1550,7 +1550,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt3002-aot-restriction-method--must-be-static-since-it-is-decorated-with-monopinvokecallback-see-developerxamarincomguidesiosadvanced_topicslimitationsreverse_callbacks"></a>
 
-- [MT3002](https://learn.microsoft.com/dotnet/ios/messages/mt3002): AOT restriction: Method '*' must be static since it is decorated with [MonoPInvokeCallback]. See [developer.xamarin.com/guides/ios/advanced_topics/limitations/#Reverse_Callbacks](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/limitations.md#reverse-callbacks)
+- [MT3002](https://learn.microsoft.com/dotnet/ios/messages/mt3002): AOT restriction: Method '*' must be static since it is decorated with [MonoPInvokeCallback]. See [developer.xamarin.com/guides/ios/advanced_topics/limitations/#Reverse_Callbacks](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/limitations#reverse-callbacks)
 <a name="MT3003"></a>
 
 <a id="mt3003-conflicting---debug-and---llvm-options-soft-debugging-is-disabled"></a>
@@ -1659,7 +1659,7 @@ Errors and warnings are now documented on individual pages. See the [complete di
 
 <a id="mt4112-the-registrar-found-an-invalid-type--registering-generic-types-with-objective-c-is-not-supported-and-may-lead-to-random-behavior-andor-crashes-for-backwards-compatibility-with-older-versions-of-xamarinios-it-is-possible-to-ignore-this-error-by-passing---unsupported--enable-generics-in-registrar-as-an-additional-mtouch-argument-in-the-projects-ios-build-options-page-see-developerxamarincomguidesiosadvanced_topicsregistrar-for-more-information"></a>
 
-- [MT4112](https://learn.microsoft.com/dotnet/ios/messages/mt4112): The registrar found an invalid type `*`. Registering generic types with Objective-C is not supported, and may lead to random behavior and/or crashes (for backwards compatibility with older versions of Xamarin.iOS it is possible to ignore this error by passing `--unsupported--enable-generics-in-registrar` as an additional mtouch argument in the project's iOS Build options page. See [developer.xamarin.com/guides/ios/advanced_topics/registrar](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/registrar.md) for more information).
+- [MT4112](https://learn.microsoft.com/dotnet/ios/messages/mt4112): The registrar found an invalid type `*`. Registering generic types with Objective-C is not supported, and may lead to random behavior and/or crashes (for backwards compatibility with older versions of Xamarin.iOS it is possible to ignore this error by passing `--unsupported--enable-generics-in-registrar` as an additional mtouch argument in the project's iOS Build options page. See [developer.xamarin.com/guides/ios/advanced_topics/registrar](https://learn.microsoft.com/previous-versions/xamarin/ios/internals/registrar) for more information).
 <a name="MT4113"></a>
 
 <a id="mt4113-the-registrar-found-a-generic-method--exporting-generic-methods-is-not-supported-and-will-lead-to-random-behavior-andor-crashes"></a>

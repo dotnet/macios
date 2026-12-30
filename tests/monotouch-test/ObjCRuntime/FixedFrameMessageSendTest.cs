@@ -110,6 +110,10 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[Test]
 		public unsafe void IndirectStructReturn ()
 		{
+			// x64 returns this struct with objc_msgSend_stret, and the optimization only applies to arm64.
+			if (!TestRuntime.IsARM64)
+				Assert.Ignore ("This test only runs on arm64.");
+
 			var selector = Selector.GetHandle ("largeReturn:a1:a2:a3:a4:a5:a6:a7:");
 			Run ((instance, super) => {
 				var direct = SendLarge (instance, selector, 1, 2, 3, 4, 5, 6, 7, 8);

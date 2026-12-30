@@ -2914,7 +2914,7 @@ global using nfloat = global::System.Runtime.InteropServices.NFloat%3B
 	-->
 	<Target Name="_ValidateHotReloadConfiguration" DependsOnTargets="SelectRegistrar">
 		<ItemGroup>
-			<_HotReloadVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(Identity)' == 'DOTNET_WATCH' And '%(Value)' == '1'" />
+			<_HotReloadVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(RuntimeEnvironmentVariable.Identity)' == 'DOTNET_WATCH' And '%(RuntimeEnvironmentVariable.Value)' == '1'" />
 		</ItemGroup>
 		<PropertyGroup Condition="@(_HotReloadVariable->Count()) &gt; 0">
 			<_IsHotReloadLaunch>true</_IsHotReloadLaunch>

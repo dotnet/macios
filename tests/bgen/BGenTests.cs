@@ -12,17 +12,13 @@ namespace GeneratorTests {
 	[TestFixture ()]
 	[Parallelizable (ParallelScope.All)]
 	public class BGenTests : BGenBase {
-		[TestCase (Profile.iOS, false)]
-		[TestCase (Profile.tvOS, false)]
-		[TestCase (Profile.macOSMobile, false)]
-		[TestCase (Profile.MacCatalyst, false)]
-		[TestCase (Profile.iOS, true)]
-		[TestCase (Profile.tvOS, true)]
-		[TestCase (Profile.macOSMobile, true)]
-		[TestCase (Profile.MacCatalyst, true)]
-		public void PropagateToSubclasses (Profile profile, bool privateMode)
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void PropagateToSubclasses (Profile profile)
 		{
-			var bgen = BuildFile (profile, tool => tool.PrivateMode = privateMode, "propagate-to-subclasses.cs");
+			var bgen = BuildFile (profile, "propagate-to-subclasses.cs");
 			foreach (var name in new [] { "Base", "Derived", "Grandchild", "Redeclared", "RedeclaredChild" }) {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
 				Assert.That (type.Properties.Count (p => p.Name == "IsSupported"), Is.EqualTo (1), $"{name}.IsSupported count");

@@ -20,7 +20,6 @@ namespace Xamarin.Tests {
 		public Profile Profile;
 		public bool InProcess = true; // if executed using an in-process bgen. Ignored if using the classic bgen (for XM/Classic), in which case we'll always use the out-of-process bgen.
 		public bool ProcessEnums;
-		public bool PrivateMode;
 		public bool Core;
 		public bool CompileGeneratedCode = true;
 
@@ -139,9 +138,6 @@ namespace Xamarin.Tests {
 				sb.Add ("--process-enums");
 			if (Core)
 				sb.Add ("--core");
-
-			if (PrivateMode)
-				sb.Add ("-p");
 
 			if (WarnAsError is not null) {
 				var arg = "--warnaserror";

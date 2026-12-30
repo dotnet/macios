@@ -7,7 +7,6 @@ using System.Linq;
 using System.Reflection;
 using System.Xml;
 
-using Foundation;
 using ObjCRuntime;
 
 #nullable enable
@@ -187,33 +186,6 @@ public static class ReflectionExtensions {
 			}
 		}
 
-		if (generator.IsPublicMode)
-			return properties;
-
-		Type parentType = GetBaseType (type, generator);
-		if (parentType != generator.TypeCache.NSObject) {
-			if (generator.AttributeManager.HasAttribute<ModelAttribute> (parentType)) {
-				foreach (PropertyInfo pinfo in parentType.GetProperties (flags)) {
-					bool toadd = true;
-					var modelea = generator.GetExportAttribute (pinfo, out _);
-
-					if (modelea is null)
-						continue;
-
-					foreach (PropertyInfo exists in properties) {
-						var origea = generator.GetExportAttribute (exists, out _);
-						if (origea is not null && origea.Selector == modelea.Selector) {
-							toadd = false;
-							break;
-						}
-					}
-
-					if (toadd && !(generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (pinfo) && properties.Any (p => p.Name == pinfo.Name)))
-						properties.Add (pinfo);
-				}
-			}
-		}
-
 		return properties;
 	}
 
@@ -257,19 +229,6 @@ public static class ReflectionExtensions {
 			var nearest = methods.Concat (declarations).First (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType)));
 			if (!methods.Contains (nearest))
 				methods.Add (nearest);
-		}
-
-		if (generator.IsPublicMode)
-			return methods;
-
-		Type parentType = GetBaseType (type, generator);
-
-		if (parentType != generator.TypeCache.NSObject) {
-			if (generator.AttributeManager.HasAttribute<ModelAttribute> (parentType))
-				foreach (MethodInfo minfo in parentType.GetMethods ())
-					if (generator.AttributeManager.HasAttribute<ExportAttribute> (minfo) && !methods.Contains (minfo) &&
-						!(generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (minfo) && methods.Any (m => m.Name == minfo.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (minfo.GetParameters ().Select (p => p.ParameterType)))))
-						methods.Add (minfo);
 		}
 
 		return methods;

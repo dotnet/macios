@@ -31,7 +31,6 @@ namespace NaturalLanguage {
 	interface NLLanguageRecognizer {
 
 		/// <summary>Creates a new <see cref="NaturalLanguage.NLLanguageRecognizer" /> with default values.</summary>
-		/// <remarks />
 		[DesignatedInitializer]
 		[Export ("init")]
 		NativeHandle Constructor ();
@@ -42,14 +41,13 @@ namespace NaturalLanguage {
 		[return: NullAllowed]
 		NSString _GetDominantLanguage (IntPtr @string);
 
+		/// <summary>Evaluates <paramref name="string" /> to determine the language it was most likely to have been written in.</summary>
 		/// <param name="string">The text to process.</param>
-		///         <summary>Evaluates <paramref name="string" /> to determine the language it was most likely to have been written in.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <remarks>Call this method once for each piece of text to analyze. Call <see cref="Reset" /> before analyzing unrelated text.</remarks>
 		[Export ("processString:")]
 		void Process (string @string);
 
 		/// <summary>Resets the recognizer, discarding recognition results and any text supplied to <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" />.</summary>
-		///         <remarks>To be added.</remarks>
 		[Export ("reset")]
 		void Reset ();
 
@@ -58,24 +56,21 @@ namespace NaturalLanguage {
 		NSString _DominantLanguage { get; }
 
 		/// <summary>Gets the language in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was most likely written.</summary>
-		///         <value>The the language in which the text was most likely written.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The language in which the text was most likely written, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
 		// left in case the user does not want to get a c# dict
-		/// <param name="maxHypotheses">The maximum number of hypotheses to return.</param>
 		/// <summary>Returns a dictionary of probabilities, keyed by language, that describes the most likely languages in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was written.</summary>
-		/// <returns>A dictionary of probabilities, keyed by language, that describes the most likely languages in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was written.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <param name="maxHypotheses">The maximum number of hypotheses to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by language identifier.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("languageHypothesesWithMaximum:")]
 		NSDictionary<NSString, NSNumber> GetNativeLanguageHypotheses (nuint maxHypotheses);
 
 		// left in case the user does not want to get a c# dict
-		/// <summary>Gets or sets a list of language hints that use native types.</summary>
-		///         <value>A list of language hints that use native types.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the prior probabilities of the languages, keyed by language identifier.</summary>
+		/// <value>A dictionary of prior probabilities, keyed by language identifier.</value>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("languageHints", ArgumentSemantic.Copy)]
 		NSDictionary<NSString, NSNumber> NativeLanguageHints { get; set; }
@@ -85,8 +80,7 @@ namespace NaturalLanguage {
 		NSString [] _LanguageConstraints { get; set; }
 
 		/// <summary>Gets or sets the array of languages from which the recognizer must choose.</summary>
-		///         <value>The array of languages from which the recognizer must choose..</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The array of languages from which the recognizer must choose.</value>
 		NLLanguage [] LanguageConstraints {
 			[Wrap ("Array.ConvertAll (_LanguageConstraints, e => NLLanguageExtensions.GetValue (e))")]
 			get;

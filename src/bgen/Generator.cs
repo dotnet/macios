@@ -58,7 +58,6 @@ using Xamarin.Utils;
 #nullable enable
 
 public partial class Generator : IMemberGatherer {
-	internal bool IsPublicMode;
 	internal const string NativeHandleType = "NativeHandle";
 	BindingTouch BindingTouch;
 	BGenFrameworks Frameworks { get { return BindingTouch.Frameworks!; } }
@@ -1343,10 +1342,9 @@ public partial class Generator : IMemberGatherer {
 		return rv;
 	}
 
-	public Generator (BindingTouch binding_touch, Api api, bool is_public_mode, bool external, bool debug)
+	public Generator (BindingTouch binding_touch, Api api, bool external, bool debug)
 	{
 		BindingTouch = binding_touch;
-		IsPublicMode = is_public_mode;
 		this.external = external;
 		this.debug = debug;
 		this.api = api;
@@ -1551,7 +1549,7 @@ public partial class Generator : IMemberGatherer {
 				DeclareInvoker (mi);
 			}
 
-			foreach (var pi in t.GatherProperties (BindingFlags.Instance | BindingFlags.Public, this)) {
+			foreach (var pi in t.GetProperties (BindingFlags.Instance | BindingFlags.Public)) {
 				if (pi.IsUnavailable (this))
 					continue;
 
@@ -1981,7 +1979,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				print ("public {0} (NSDictionary? dictionary) : base (dictionary) {{}}\n", typeName);
 
-				foreach (var pi in dictType.GatherProperties (this)) {
+				foreach (var pi in dictType.GetProperties ()) {
 					if (pi.IsUnavailable (this))
 						continue;
 
@@ -3984,7 +3982,7 @@ public partial class Generator : IMemberGatherer {
 	{
 		if (source.IsEnum)
 			yield break;
-		foreach (var method in source.GatherMethods (BindingFlags.Public | BindingFlags.Instance, this))
+		foreach (var method in source.GetMethods (BindingFlags.Public | BindingFlags.Instance))
 			yield return method;
 		foreach (var parent in source.GetInterfaces ()) {
 			// skip interfaces that aren't available on the current platform
@@ -3995,7 +3993,7 @@ public partial class Generator : IMemberGatherer {
 			if (parent.FullName != "System.IDisposable" &&
 				parent.FullName != "System.Collections.IEnumerable" &&
 				!(parent.IsGenericType && parent.GetGenericTypeDefinition ().FullName == "System.Collections.Generic.IEnumerable`1")) {
-				foreach (var method in parent.GatherMethods (BindingFlags.Public | BindingFlags.Instance, this)) {
+				foreach (var method in parent.GetMethods (BindingFlags.Public | BindingFlags.Instance)) {
 					// Skip methods the interface implements (with a default implementation) unless they have an Export attributes
 					if (!method.IsAbstract) {
 						var exportAttribute = GetExportAttribute (method);
@@ -4010,7 +4008,7 @@ public partial class Generator : IMemberGatherer {
 
 	public IEnumerable<PropertyInfo> GetTypeContractProperties (Type source)
 	{
-		foreach (var prop in source.GatherProperties (this))
+		foreach (var prop in source.GetProperties ())
 			yield return prop;
 		foreach (var parent in source.GetInterfaces ()) {
 			// skip interfaces that aren't available on the current platform
@@ -4019,7 +4017,7 @@ public partial class Generator : IMemberGatherer {
 			// skip case where the interface implemented comes from an already built assembly (e.g. monotouch.dll)
 			// e.g. the Handle property won't have an [Export] since it's present to satisfyINativeObject
 			if (parent.Name != "INativeObject") {
-				foreach (var prop in parent.GatherProperties (this))
+				foreach (var prop in parent.GetProperties ())
 					yield return prop;
 			}
 		}
@@ -7322,7 +7320,7 @@ public partial class Generator : IMemberGatherer {
 
 					string? previous_miname = null;
 					int miname_count = 0;
-					foreach (var mi in dtype.GatherMethods (this).OrderBy (m => m.Name, StringComparer.Ordinal)) {
+					foreach (var mi in dtype.GetMethods ().OrderBy (m => m.Name, StringComparer.Ordinal)) {
 						if (ShouldSkipEventGeneration (mi))
 							continue;
 
@@ -7508,7 +7506,7 @@ public partial class Generator : IMemberGatherer {
 				Nomenclator.ForgetDelegateApiNames ();
 				// Now add the instance vars and event handlers
 				foreach (var dtype in bta.Events.OrderBy (d => d.Name, StringComparer.Ordinal)) {
-					foreach (var mi in dtype.GatherMethods (this).OrderBy (m => m.Name, StringComparer.Ordinal)) {
+					foreach (var mi in dtype.GetMethods ().OrderBy (m => m.Name, StringComparer.Ordinal)) {
 						if (ShouldSkipEventGeneration (mi))
 							continue;
 

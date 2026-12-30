@@ -356,7 +356,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackObjectRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,

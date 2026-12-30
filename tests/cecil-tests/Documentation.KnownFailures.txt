@@ -38235,7 +38235,6 @@ P:PdfKit.PdfView.FindInteraction
 P:PdfKit.PdfView.FindInteractionEnabled
 P:PdfKit.PdfView.InMarkupMode
 P:PdfKit.PdfView.PageOverlayViewProvider
-P:PdfKit.PdfViewAnnotationHitEventArgs.AnnotationHit
 P:PdfKit.PdfViewDelegate.ParentViewController
 P:PencilKit.PKCanvasView.AllowsFingerDrawing
 P:PencilKit.PKCanvasView.Delegate

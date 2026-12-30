@@ -42,13 +42,13 @@ namespace CoreBluetooth {
 		string RestoreIdentifier { get; set; }
 	}
 
+	/// <summary>The base class for Core Bluetooth managers, such as <see cref="CBCentralManager" /> and <see cref="CBPeripheralManager" />.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/reference/CoreBluetooth/CBManager">Apple documentation for <c>CBManager</c></related>
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CBManager {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the current state of the manager.</summary>
+		/// <value>The current state of the manager, such as whether Bluetooth is powered on.</value>
 		[Export ("state", ArgumentSemantic.Assign)]
 		CBManagerState State { get; }
 
@@ -66,6 +66,8 @@ namespace CoreBluetooth {
 		[Export ("authorization", ArgumentSemantic.Assign)]
 		CBManagerAuthorization _SAuthorization { get; }
 
+		/// <summary>Gets the app's authorization to use Bluetooth.</summary>
+		/// <value>The app's authorization to use Bluetooth.</value>
 		[NoiOS]
 		[NoMacCatalyst]
 		[Static]

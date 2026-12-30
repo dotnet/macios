@@ -29441,7 +29441,6 @@ P:CoreBluetooth.CBConnectPeripheralOptions.NotifyOnConnection
 P:CoreBluetooth.CBConnectPeripheralOptions.NotifyOnDisconnection
 P:CoreBluetooth.CBConnectPeripheralOptions.NotifyOnNotification
 P:CoreBluetooth.CBConnectPeripheralOptions.RequiresAncs
-P:CoreBluetooth.CBManager.Authorization
 P:CoreBluetooth.CBPeripheral.AncsAuthorized
 P:CoreData.NSAttributeDescription.AllowsCloudEncryption
 P:CoreData.NSAttributeDescription.PreservesValueInHistoryOnDeletion

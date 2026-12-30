@@ -365,6 +365,9 @@ namespace UIKit {
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateWithSize (size)", IsVirtual = true)]
+#if !__MACOS__
+		[return: NullAllowed]
+#endif
 		NSFont WithSize (nfloat size);
 
 		/// <summary>Creates a resized font. Use <see cref="CreateWithSize(nfloat)" /> instead.</summary>
@@ -916,17 +919,21 @@ namespace UIKit {
 		void SetInContext (NSGraphicsContext graphicsContext);
 
 		/// <summary>Gets an independently disposable wrapper for the printer font.</summary>
+		/// <value>The printer font, or <see langword="null" /> if unavailable.</value>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Export ("printerFont")]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[AlwaysReturnNewInstance]
+		[NullAllowed]
 		NSFont PrinterFont { get; }
 
 		/// <summary>Gets an independently disposable wrapper for the screen font.</summary>
+		/// <value>The screen font, or <see langword="null" /> if unavailable.</value>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Export ("screenFont")]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[AlwaysReturnNewInstance]
+		[NullAllowed]
 		NSFont ScreenFont { get; }
 
 		/// <summary>Creates a screen font using the specified rendering mode.</summary>
@@ -940,10 +947,13 @@ namespace UIKit {
 
 #if !XAMCORE_5_0
 		/// <summary>Creates a screen font. Use <see cref="CreateScreenFont(NSFontRenderingMode)" /> instead.</summary>
+		/// <param name="renderingMode">The rendering mode to use.</param>
+		/// <returns>The screen font, or <see langword="null" /> if unavailable.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
 		[Wrap ("CreateScreenFont (renderingMode)", IsVirtual = true)]
+		[return: NullAllowed]
 		NSFont ScreenFontWithRenderingMode (NSFontRenderingMode renderingMode);
 #endif
 
@@ -967,9 +977,11 @@ namespace UIKit {
 
 #if !XAMCORE_5_0
 		/// <summary>Creates a vertical font. Use <see cref="CreateVerticalFont" /> instead.</summary>
+		/// <returns>The vertical font, or <see langword="null" /> if no font is returned.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateVerticalFont ()", IsVirtual = true)]
+		[return: NullAllowed]
 		NSFont GetVerticalFont ();
 #endif
 

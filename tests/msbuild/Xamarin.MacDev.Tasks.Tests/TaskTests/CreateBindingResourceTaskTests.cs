@@ -318,6 +318,8 @@ namespace Xamarin.MacDev.Tasks {
 		[TestCase (false, true, false, false)]
 		[TestCase (false, false, true, false)]
 		[TestCase (true, false, true, false)]
+		[TestCase (false, true, true, false)]
+		[TestCase (true, true, true, false)]
 		[TestCase (true, false, false, true)]
 		[TestCase (true, true, false, true)]
 		public void MultiRuntimeNativeSymbols (bool xcframework, bool missingSymbols, bool framework, bool extensionlessSymbols)
@@ -332,7 +334,7 @@ namespace Xamarin.MacDev.Tasks {
 			var appDylib = Path.Combine (app, binaryRelativePath);
 			Directory.CreateDirectory (Path.GetDirectoryName (appDylib)!);
 			var symbolName = framework ? "Vendor.framework.dSYM" : extensionlessSymbols ? "libVendor.dSYM" : "libVendor.dylib.dSYM";
-			var outputSymbolName = missingSymbols && extensionlessSymbols ? "libVendor.dylib.dSYM" : symbolName;
+			var outputSymbolName = missingSymbols && framework ? "Vendor.framework.vendor.dSYM" : missingSymbols && extensionlessSymbols ? "libVendor.dylib.dSYM" : symbolName;
 			var libraries = new List<string> ();
 			var uuids = new List<string> ();
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
@@ -412,11 +414,12 @@ namespace Xamarin.MacDev.Tasks {
 			var project = new Project (root);
 			var logger = new Microsoft.Build.Logging.ConsoleLogger (LoggerVerbosity.Minimal);
 			Assert.That (project.Build ("VerifySymbols", new [] { logger }), Is.True, "Copy multi-runtime symbols");
-			Assert.That (File.ReadAllLines (generatedPath), Is.EquivalentTo (missingSymbols ? new [] { "App.app/libVendor.dylib" } : []), "Generate only when vendor coverage is incomplete");
+			Assert.That (File.ReadAllLines (generatedPath), Is.EquivalentTo (missingSymbols ? new [] { "App.app/" + binaryRelativePath } : []), "Generate only when vendor coverage is incomplete");
 			var outputSymbols = Path.Combine (output, outputSymbolName);
 			Assert.That (Uuids (outputSymbols), Is.EquivalentTo (uuids), "Keep every supplied architecture");
 			var dwarf = Path.Combine (outputSymbols, "Contents", "Resources", "DWARF", framework ? "Vendor" : "libVendor.dylib");
-			var generatedSymbols = Path.Combine (output, "libVendor.dSYM");
+			var generatedSymbolName = framework ? "Vendor.framework.dSYM" : "libVendor.dSYM";
+			var generatedSymbols = Path.Combine (output, generatedSymbolName);
 			var mergedUuids = Uuids (appDylib);
 			if (missingSymbols)
 				Assert.That (Uuids (generatedSymbols), Is.EquivalentTo (mergedUuids), "Preserve generated symbols for uncovered architectures");
@@ -444,7 +447,7 @@ namespace Xamarin.MacDev.Tasks {
 			ExecuteTask (archive);
 			Assert.That (Uuids (Path.Combine (archive.ArchiveDir, "dSYMs", outputSymbolName)), Is.EquivalentTo (uuids), "Archive every supplied architecture");
 			if (missingSymbols)
-				Assert.That (Uuids (Path.Combine (archive.ArchiveDir, "dSYMs", "libVendor.dSYM")), Is.EquivalentTo (mergedUuids), "Archive generated symbols for uncovered architectures");
+				Assert.That (Uuids (Path.Combine (archive.ArchiveDir, "dSYMs", generatedSymbolName)), Is.EquivalentTo (mergedUuids), "Archive generated symbols for uncovered architectures");
 		}
 
 		[Test]

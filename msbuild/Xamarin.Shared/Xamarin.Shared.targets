@@ -3532,14 +3532,14 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<_DSymSourceItem Include="@(_PostProcessingItem)" />
-			<_DSymSourceItem Include="@(_MultiRidFrameworkPostProcessingItem)" />
 			<_DSymSourceItem Include="@(_FrameworksFromAppExtensions)">
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<dSYMSourcePath>$([System.IO.Path]::GetDirectoryName('%(Identity)')).dSYM</dSYMSourcePath>
 			</_DSymSourceItem>
-			<_MultiRidDylibDSymSource Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+			<_MultiRidNativeDSymSource Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
 				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Dynamic' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != ''" />
-			<_DSymSourceItem Include="@(_MultiRidDylibDSymSource)" />
+			<_MultiRidNativeDSymSource Include="@(_MultiRidFrameworkPostProcessingItem)" />
+			<_DSymSourceItem Include="@(_MultiRidNativeDSymSource)" />
 			<_DSymSourceItem>
 				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
 			</_DSymSourceItem>
@@ -3591,18 +3591,18 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<!-- Keep generation enabled if any contributing runtime lacks vendor symbols. -->
-			<_MultiRidDylibWithSymbols Include="@(_XCFrameworkDSymToCopy)" Condition="'$(RuntimeIdentifiers)' != '' And '%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' And ('%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))' Or '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '%(_XCFrameworkDSymToCopy.DSymName)')" />
-			<_MultiRidDylibWithoutSymbols Include="@(_MultiRidDylibDSymSource)" />
-			<_MultiRidDylibWithoutSymbols Remove="@(_MultiRidDylibWithSymbols)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" />
-			<_MultiRidDylibWithoutSymbols>
+			<_MultiRidNativeWithSymbols Include="@(_XCFrameworkDSymToCopy)" Condition="'$(RuntimeIdentifiers)' != '' And ('%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' Or '%(_XCFrameworkDSymToCopy.Kind)' == 'Framework') And ('%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))' Or '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '%(_XCFrameworkDSymToCopy.DSymName)')" />
+			<_MultiRidNativeWithoutSymbols Include="@(_MultiRidNativeDSymSource)" />
+			<_MultiRidNativeWithoutSymbols Remove="@(_MultiRidNativeWithSymbols)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidNativeWithoutSymbols>
 				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
-			</_MultiRidDylibWithoutSymbols>
+			</_MultiRidNativeWithoutSymbols>
 			<_DSymForGenerationSuppression Include="@(_XCFrameworkDSymToCopy)" />
-			<_DSymForGenerationSuppression Remove="@(_MultiRidDylibWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
-			<_IncompleteMultiRidDylibSymbols Include="@(_MultiRidDylibWithSymbols)" />
-			<_IncompleteMultiRidDylibSymbols Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
-			<_MultiRidDylibWithSymbols Remove="@(_MultiRidDylibWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
-			<_GenerateDSymItems Remove="@(_MultiRidDylibWithSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_DSymForGenerationSuppression Remove="@(_MultiRidNativeWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_IncompleteMultiRidNativeSymbols Include="@(_MultiRidNativeWithSymbols)" />
+			<_IncompleteMultiRidNativeSymbols Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidNativeWithSymbols Remove="@(_MultiRidNativeWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_GenerateDSymItems Remove="@(_MultiRidNativeWithSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
 			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" Condition="'%(_DSymForGenerationSuppression.Kind)' == 'Dynamic' And '%(_DSymForGenerationSuppression.Filename)%(_DSymForGenerationSuppression.Extension)' == '$([System.IO.Path]::GetFileName(`%(_DSymForGenerationSuppression.dSYMSourcePath)`))'" />
 			<_DSymForGenerationSuppression>
 				<DSymName>%(Filename)%(Extension)</DSymName>
@@ -3611,19 +3611,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="DSymName" />
 			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="dSYMSourcePath" MatchOnMetadataOptions="PathLike" />
 			<!-- Keep partial vendor symbols separate from the generated bundle for the merged binary. -->
-			<_XCFrameworkDSymToCopy Remove="@(_IncompleteMultiRidDylibSymbols)" />
-			<_IncompleteMultiRidDylibSymbols>
+			<_XCFrameworkDSymToCopy Remove="@(_IncompleteMultiRidNativeSymbols)" />
+			<_IncompleteMultiRidNativeSymbols>
 				<DSymName>$([System.IO.Path]::GetFileName('%(PostProcessingIdentity)')).dSYM</DSymName>
+				<DSymName Condition="'%(Kind)' == 'Framework'">%(Filename).vendor.dSYM</DSymName>
 				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
 				<SpecificSubdirectory>%(Filename)%(Extension)</SpecificSubdirectory>
-			</_IncompleteMultiRidDylibSymbols>
+			</_IncompleteMultiRidNativeSymbols>
 			<!-- The dSYM directory is named the same as the DSymName metadata used for the copy destination. -->
 			<_XCFrameworkDSymToCopy>
 				<DSymName>%(Filename)%(Extension)</DSymName>
 				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
 				<SpecificSubdirectory>%(Filename)%(Extension)</SpecificSubdirectory>
 			</_XCFrameworkDSymToCopy>
-			<_XCFrameworkDSymToCopy Include="@(_IncompleteMultiRidDylibSymbols)" />
+			<_XCFrameworkDSymToCopy Include="@(_IncompleteMultiRidNativeSymbols)" />
 		</ItemGroup>
 
 		<GetFileSystemEntries

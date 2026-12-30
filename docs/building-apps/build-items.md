@@ -444,6 +444,9 @@ Supplying symbols does not require running `dsymutil` on the native reference.
 If a dynamic library has vendor symbols for only some runtimes, the build also
 generates symbols for the merged library. The partial vendor symbols are kept in
 `libMyLibrary.dylib.dSYM`, separate from the generated `libMyLibrary.dSYM`.
+For frameworks with partial coverage, vendor symbols are kept in
+`MyLibrary.framework.vendor.dSYM`, separate from the generated
+`MyLibrary.framework.dSYM`.
 
 The following metadata can be set on `NativeReference` items:
 

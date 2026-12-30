@@ -177,8 +177,8 @@ namespace Xamarin.Utils {
 				p.StartInfo.Arguments = Arguments is not null ? StringUtils.FormatArguments (Arguments) : "";
 				p.StartInfo.UseShellExecute = false;
 #if NET11_0_OR_GREATER
-				// Only let the child process inherit its standard handles, so that other processes started at the same time
-				// don't inherit (and keep open) the pipes we use to read stdout/stderr.
+				// Only let the child process inherit its standard handles, so that it doesn't keep open any
+				// stdout/stderr pipes of other processes started at the same time.
 				p.StartInfo.InheritedHandles = [];
 #else
 				p.StartInfo.RedirectStandardInput = CloseStandardInput;
@@ -217,9 +217,10 @@ namespace Xamarin.Utils {
 
 						var stopwatch = Stopwatch.StartNew ();
 #if NET11_0_OR_GREATER
-						using var standardInput = CloseStandardInput ? File.OpenNullHandle () : null;
-						p.StartInfo.StandardInputHandle = standardInput;
-						p.Start ();
+						using (var standardInput = CloseStandardInput ? File.OpenNullHandle () : null) {
+							p.StartInfo.StandardInputHandle = standardInput;
+							p.Start ();
+						}
 #else
 						p.Start ();
 						if (CloseStandardInput)

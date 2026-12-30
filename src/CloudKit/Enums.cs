@@ -148,7 +148,7 @@ namespace CloudKit {
 		RecordZone = 2,
 		/// <summary>A notification was marked as having been read.</summary>
 		ReadNotification = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A <see cref="CloudKit.CKDatabaseSubscription" /> detected a change in a database.</summary>
 		Database = 4,
 	}
 
@@ -199,7 +199,7 @@ namespace CloudKit {
 		Query = 1,
 		/// <summary>The subscription tracks data lifecycle events for records in a particular record zone.</summary>
 		RecordZone = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A <see cref="CloudKit.CKDatabaseSubscription" /> that tracks record changes across a database, optionally limited to one record type.</summary>
 		Database = 3,
 	}
 
@@ -262,13 +262,13 @@ namespace CloudKit {
 	/// <summary>Enumerates the time or times when a <see cref="CloudKit.CKSubscription" /> fires a notification.</summary>
 	[Native]
 	public enum CKQuerySubscriptionOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is created.</summary>
 		RecordCreation = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is updated.</summary>
 		RecordUpdate = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires when a record that matches the query is deleted.</summary>
 		RecordDeletion = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscription fires only once, after which CloudKit deletes it. Must be combined with at least one of <see cref="RecordCreation" />, <see cref="RecordUpdate" />, or <see cref="RecordDeletion" />.</summary>
 		FiresOnce = 1 << 3,
 	}
 

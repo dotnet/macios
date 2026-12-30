@@ -176,7 +176,12 @@ public static class ReflectionExtensions {
 		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
 			if (parent.IsUnavailable (generator))
 				continue;
-			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)).SelectMany (p => p.GetAvailableProperties (flags, generator)).OrderByDescending (p => p.CanRead && p.CanWrite))) {
+			// Prefer writable peer protocols without moving ancestors ahead of nearer declarations.
+			var protocolProperties = parent.GetAvailableInterfaces (generator)
+				.SelectMany (p => p.GetAvailableProtocolHierarchy (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).GroupBy (p => p.Name))
+				.OrderByDescending (group => group.First ().CanRead && group.First ().CanWrite)
+				.SelectMany (group => group);
+			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (protocolProperties)) {
 				if (!declarations.TryGetValue (property.Name, out var nearest)) {
 					nearest = property;
 					declarations.Add (property.Name, property);

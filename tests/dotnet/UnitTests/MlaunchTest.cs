@@ -287,13 +287,15 @@ namespace Xamarin.Tests {
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
 			var expectedScriptContents = new StringBuilder ();
-			expectedScriptContents.Append ($"^'{Regex.Escape (mlaunchPath)}' ");
+			expectedScriptContents.Append ($"^{Regex.Escape (QuoteForShell (mlaunchPath))} ");
 			expectedScriptContents.Append (isSim ? "'--launchsim' " : "'--launchdev' ");
-			expectedScriptContents.Append ($"'{Regex.Escape (appPath + "/")}'");
+			expectedScriptContents.Append (Regex.Escape (QuoteForShell (appPath + "/")));
 			if (isSim)
 				expectedScriptContents.Append ($" '--device' '{device}'");
 			expectedScriptContents.Append (" '--wait-for-exit:true'$");
 			Assert.That (scriptContents, Does.Match (expectedScriptContents.ToString ()), "Script contents");
+
+			static string QuoteForShell (string value) => "'" + value.Replace ("'", "'\"'\"'") + "'";
 		}
 
 		[Test]

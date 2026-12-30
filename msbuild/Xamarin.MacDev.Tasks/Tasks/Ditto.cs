@@ -204,7 +204,7 @@ namespace Xamarin.MacDev.Tasks {
 				File.Delete (destination);
 				File.Move (temporary, destination);
 #endif
-				Log.LogMessage (MessageImportance.Normal, MSBStrings.M7300, destination, removed.AsArchString (), kept.AsArchString ());
+				Log.LogMessage (MessageImportance.Normal, MSBStrings.M7310, destination, removed.AsArchString (), kept.AsArchString ());
 				return true;
 			} finally {
 				File.Delete (temporary);

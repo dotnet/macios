@@ -201,7 +201,6 @@ public class RunIPadAppOnMacTest {
 		var project = CreateProject (out var directory);
 		var properties = new Dictionary<string, string> {
 			{ "MlaunchPath", "/must-not-launch-a-device" },
-			{ "UseTestDevices", "true" },
 		};
 		var result = DotNet.Execute ("build", project, properties, assert_success: false, target: "Build;ComputeAvailableDevices;KeepOnlyMacDestination;_ComputeMlaunchRunArguments");
 		Assert.That (File.ReadAllLines (Path.Combine (directory, "devices.txt")), Has.Length.EqualTo (1), "only the Mac destination remains");
@@ -229,35 +228,13 @@ public class RunIPadAppOnMacTest {
 	public void DiscoversMacDestination (string deviceFamilies, string runtimeIdentifier, bool expected)
 	{
 		var project = CreateProject (out var directory, deviceFamilies, runtimeIdentifier);
-		var properties = new Dictionary<string, string> ();
-		// The Mac isn't listed if this machine has exactly one connected device.
-		if (runtimeIdentifier == "ios-arm64")
-			properties ["UseTestDevices"] = "true";
-		DotNet.AssertBuild (project, properties, target: "ComputeAvailableDevices");
+		DotNet.AssertBuild (project, target: "ComputeAvailableDevices");
 		var devices = File.ReadAllLines (Path.Combine (directory, "devices.txt"));
 		const string mac = "My Mac (Designed for iPad)|My Mac (Designed for iPad)|Mac|My Mac (Designed for iPad)|ios-arm64";
 		Assert.That (devices.Contains (mac), Is.EqualTo (expected), "Mac destination");
 		if (expected)
 			Assert.That (devices [0], Is.EqualTo (mac), "Mac destination must come first");
 		Assert.That (File.Exists (Path.Combine (directory, "build-ran.txt")), Is.False, "discovery must not build the app");
-	}
-
-	[TestCase ("", true)]
-	[TestCase ("phone", false)]
-	[TestCase ("phone|tablet", true)]
-	public void MacDoesNotPreventAutomaticDeviceSelection (string testDevices, bool listsMac)
-	{
-		var project = CreateProject (out var directory);
-		var properties = new Dictionary<string, string> {
-			{ "UseTestDevices", "true" },
-			{ "TestDevices", testDevices },
-		};
-		DotNet.AssertBuild (project, properties, target: "ComputeAvailableDevices");
-		var devices = File.ReadAllLines (Path.Combine (directory, "devices.txt")).Select (v => v.Split ('|') [0]);
-		var expected = testDevices.Split ('|', StringSplitOptions.RemoveEmptyEntries).ToList ();
-		if (listsMac)
-			expected.Add ("My Mac (Designed for iPad)");
-		Assert.That (devices, Is.EquivalentTo (expected), "devices");
 	}
 
 	[TestCase ("RuntimeIdentifier", "iossimulator-arm64", false)]

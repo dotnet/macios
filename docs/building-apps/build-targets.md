@@ -116,10 +116,6 @@ shown by `dotnet run --list-devices`. Select it using `--device`:
 dotnet run --project project.csproj --device "My Mac (Designed for iPad)"
 ```
 
-If exactly one device or simulator is available, the Mac isn't listed, so that
-`dotnet run` still selects that device or simulator automatically. You can still
-select the Mac using `--device`.
-
 This builds the project for `ios-arm64` before launching it. Use `--no-build` to
 launch an existing device build without rebuilding. An explicitly selected
 simulator runtime identifier excludes the Mac destination.

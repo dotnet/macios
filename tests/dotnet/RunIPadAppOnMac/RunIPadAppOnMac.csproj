@@ -39,15 +39,6 @@
 		<WriteLinesToFile File="run-arguments.txt" Lines="$(RunArguments)" Overwrite="true" />
 		<WriteLinesToFile File="run-directory.txt" Lines="$(RunWorkingDirectory)" Overwrite="true" />
 	</Target>
-	<!-- Replace the devices connected to this machine with the ones in TestDevices. -->
-	<Target Name="UseTestDevices" BeforeTargets="ComputeAvailableDevices" Condition="'$(UseTestDevices)' == 'true'">
-		<PropertyGroup>
-			<IsMacEnabled>false</IsMacEnabled>
-		</PropertyGroup>
-		<ItemGroup>
-			<Devices Include="$(TestDevices.Split('|'))" Type="Device" RuntimeIdentifier="ios-arm64" />
-		</ItemGroup>
-	</Target>
 	<Target Name="KeepOnlyMacDestination">
 		<ItemGroup>
 			<Devices Remove="@(Devices)" Condition="'%(Identity)' != '$(_IPadAppOnMacDeviceName)'" />

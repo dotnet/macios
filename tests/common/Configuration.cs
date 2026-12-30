@@ -837,7 +837,11 @@ namespace Xamarin.Tests {
 
 		public static bool IsStableRelease {
 			get {
-				var prereleaseIdentifier = GetVariable ("NUGET_PRERELEASE_IDENTIFIER", null);
+				// An empty identifier is how the build marks a stable release.
+				const string variable = "NUGET_PRERELEASE_IDENTIFIER";
+				var prereleaseIdentifier = Environment.GetEnvironmentVariable (variable);
+				if (prereleaseIdentifier is null)
+					make_config.TryGetValue (variable, out prereleaseIdentifier);
 				if (prereleaseIdentifier is null)
 					throw new InvalidOperationException ($"The 'NUGET_PRERELEASE_IDENTIFIER' variable isn't set.");
 				return prereleaseIdentifier == string.Empty;

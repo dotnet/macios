@@ -64,6 +64,7 @@ test.config: Makefile $(TOP)/Make.config $(TOP)/mk/xamarin.mk $(TOP)/eng/Version
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),$(foreach rid,$(DOTNET_$(platform)_RUNTIME_IDENTIFIERS),DOTNET_$(rid)_ARCHITECTURES='$(DOTNET_$(rid)_ARCHITECTURES)'\\n))" | sed 's/^ //' >> $@
 	@echo "DOTNET_CSC_COMMAND='$(DOTNET_CSC)'" >> $@
 	@echo "DOTNET_TFM=$(DOTNET_TFM)" >> $@
+	@echo "DOTNET_PLATFORMS=$(strip $(DOTNET_PLATFORMS))" >> $@
 	@printf "$(foreach platform,$(DOTNET_PLATFORMS_UPPERCASE),$(platform)_NUGET_VERSION_NO_METADATA=$($(platform)_NUGET_VERSION_NO_METADATA)\\n)" | sed 's/^ //' >> $@
 	@echo "DOTNET_DIR=$(DOTNET_DIR)" >> $@
 	@echo "INCLUDE_IOS=$(INCLUDE_IOS)" >> $@

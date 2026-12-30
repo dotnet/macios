@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -22,12 +21,9 @@ namespace Cecil.Tests {
 	[TestFixture]
 	[Parallelizable]
 	public class ApiBaselineFreshnessTest {
-		// The stable comparison line can be older than the branch's build target.
-		const string StableDotNetLine = "net11.0";
 		const int PageSize = 50;
 		const int MaxPages = 20;
 
-		static readonly string [] Platforms = ["iOS", "tvOS", "MacCatalyst", "macOS"];
 		static readonly string [] ServiceIndexes = [
 			"https://api.nuget.org/v3/index.json",
 			"https://packagefeedproxy.microsoft.io/nuget/v3/index.json",
@@ -41,12 +37,18 @@ namespace Cecil.Tests {
 		[Test]
 		public async Task StableReferencePacksAreCurrent ()
 		{
+			Configuration.IgnoreIfAnyIgnoredPlatforms ();
+			var platforms = Configuration.GetVariableArray ("DOTNET_PLATFORMS").Where (platform => platform.Length > 0).ToArray ();
+			if (platforms.Length != Configuration.GetAllPlatforms ().Count ())
+				Assert.Ignore ("The test requires all platforms in DOTNET_PLATFORMS.");
+			var dotnetTfm = Configuration.DotNetTfm;
+			var dotnetVersion = Configuration.DotNetVersion;
 			var config = File.ReadAllText (Path.Combine (Configuration.SourceRoot, "Make.config"));
 			Baseline [] baselines;
 			try {
-				baselines = Platforms.Select (platform => ReadBaseline (config, platform)).ToArray ();
+				baselines = platforms.Select (platform => ReadBaseline (config, platform)).ToArray ();
 			} catch (InvalidDataException ex) {
-				ReportFailure (config, ex.Message);
+				ReportFailure (ex.Message);
 				return;
 			}
 			using var client = new HttpClient ();
@@ -56,7 +58,7 @@ namespace Cecil.Tests {
 				try {
 					using var timeout = new CancellationTokenSource (TimeSpan.FromSeconds (20));
 					var endpoint = await GetSearchEndpoint (client, index, timeout.Token);
-					published = await Task.WhenAll (Platforms.Select (platform => FindLatest (client, endpoint, platform, timeout.Token)));
+					published = await Task.WhenAll (platforms.Select (platform => FindLatest (client, endpoint, platform, dotnetTfm, dotnetVersion, timeout.Token)));
 				} catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or JsonException or OperationCanceledException) {
 					errors.Add ($"{index}: {ex.Message}");
 					continue;
@@ -66,17 +68,17 @@ namespace Cecil.Tests {
 					TestContext.WriteLine ($"Skipping NuGet feed: {error}");
 				var failures = new List<string> ();
 				var unverified = new List<string> ();
-				for (var i = 0; i < Platforms.Length; i++) {
+				for (var i = 0; i < platforms.Length; i++) {
 					var current = baselines [i];
 					var latest = published [i];
 					var comparison = current.Key.CompareTo (latest.Key);
 					if (comparison < 0)
-						failures.Add ($"{Platforms [i]}: update {current.Text} to {latest.Text} in Make.config.");
+						failures.Add ($"{platforms [i]}: update {current.Text} to {latest.Text} in Make.config.");
 					else if (comparison > 0)
-						unverified.Add ($"{Platforms [i]}: configured {current.Text} is newer than the latest result {latest.Text}.");
+						unverified.Add ($"{platforms [i]}: configured {current.Text} is newer than the latest result {latest.Text}.");
 				}
 				if (failures.Count > 0)
-					ReportFailure (config, string.Join (Environment.NewLine, failures));
+					ReportFailure (string.Join (Environment.NewLine, failures));
 				if (unverified.Count > 0)
 					Assert.Ignore ($"API baseline verification unavailable:{Environment.NewLine}{string.Join (Environment.NewLine, unverified)}");
 				return;
@@ -98,28 +100,11 @@ namespace Cecil.Tests {
 			throw new InvalidDataException ($"Expected one valid STABLE_NUGET_VERSION_{platform} in Make.config.");
 		}
 
-		static void ReportFailure (string config, string message)
+		static void ReportFailure (string message)
 		{
-			var releaseBranch = Regex.Match (config, @"^NUGET_RELEASE_BRANCH[ \t]*=[ \t]*(\S+)[ \t]*\r?$", RegexOptions.Multiline);
-			if (releaseBranch.Success && IsReleaseBranch (releaseBranch.Groups [1].Value))
+			if (Configuration.IsStableRelease)
 				Assert.Fail (message);
 			Assert.Inconclusive (message);
-		}
-
-		static bool IsReleaseBranch (string releaseBranch)
-		{
-			var branch = Environment.GetEnvironmentVariable ("BUILD_SOURCEBRANCH");
-			if (string.IsNullOrEmpty (branch))
-				branch = Environment.GetEnvironmentVariable ("BRANCH_NAME");
-			if (string.IsNullOrEmpty (branch)) {
-				var status = ExecutionHelper.Execute ("git", ["rev-parse", "--abbrev-ref", "HEAD"], out StringBuilder output, Configuration.SourceRoot, TimeSpan.FromSeconds (5));
-				if (status != 0) {
-					TestContext.WriteLine ($"Could not determine the current branch: {output}");
-					return false;
-				}
-				branch = output.ToString ().Trim ();
-			}
-			return branch == releaseBranch || branch == $"refs/heads/{releaseBranch}";
 		}
 
 		static async Task<Uri> GetSearchEndpoint (HttpClient client, string index, CancellationToken cancellationToken)
@@ -136,11 +121,10 @@ namespace Cecil.Tests {
 			throw new InvalidDataException ("The service index has no HTTPS SearchQueryService.");
 		}
 
-		static async Task<Baseline> FindLatest (HttpClient client, Uri endpoint, string platform, CancellationToken cancellationToken)
+		static async Task<Baseline> FindLatest (HttpClient client, Uri endpoint, string platform, string dotnetTfm, Version dotnetVersion, CancellationToken cancellationToken)
 		{
-			var prefix = $"Microsoft.{platform}.Ref.{StableDotNetLine}";
+			var prefix = $"Microsoft.{platform}.Ref.{dotnetTfm}";
 			var idPattern = new Regex ($@"^{Regex.Escape (prefix)}_([0-9]+\.[0-9]+)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-			var dotnet = Version.Parse (StableDotNetLine [3..]);
 			var query = new UriBuilder (endpoint);
 			var existingQuery = query.Query.TrimStart ('?');
 			if (existingQuery.Length > 0)
@@ -167,7 +151,7 @@ namespace Cecil.Tests {
 						continue;
 					if (!Version.TryParse (match.Groups [1].Value, out var sdk))
 						throw new InvalidDataException ($"Invalid SDK band in {id}.");
-					var candidate = new Baseline ($"{StableDotNetLine}_{sdk}/{value}", dotnet, sdk, Normalize (package));
+					var candidate = new Baseline ($"{dotnetTfm}_{sdk}/{value}", dotnetVersion, sdk, Normalize (package));
 					if (latest is null || candidate.Key.CompareTo (latest.Key) > 0)
 						latest = candidate;
 				}

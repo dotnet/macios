@@ -118,6 +118,9 @@ namespace Xamarin.Utils {
 			return string.Join (" ", QuoteForProcess (arguments)!);
 		}
 
+		// Formats ProcessStartInfo.Arguments when ArgumentList isn't available. This is not shell quoting.
+		// Unlike FormatArguments, it preserves empty arguments and leaves backslashes literal
+		// unless they precede a double quote.
 		public static string FormatDotNetProcessArguments (IEnumerable<string> arguments)
 		{
 			var builder = new StringBuilder ();

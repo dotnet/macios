@@ -11784,7 +11784,7 @@ namespace AppKit {
 		[Field ("NSImageNameShareTemplate")]
 		ShareTemplate,
 
-		/// <summary>A Touch Bar template image for a button that adds detail to an item.</summary>
+		/// <summary>A Touch Bar template image for a button that reveals more information about an item.</summary>
 		[Field ("NSImageNameTouchBarAddDetailTemplate")]
 		TouchBarAddDetailTemplate,
 
@@ -11916,7 +11916,7 @@ namespace AppKit {
 		[Field ("NSImageNameTouchBarListViewTemplate")]
 		TouchBarListViewTemplate,
 
-		/// <summary>A Touch Bar template image for a button that sends an email message.</summary>
+		/// <summary>A Touch Bar template image for a button that opens an email composer.</summary>
 		[Field ("NSImageNameTouchBarMailTemplate")]
 		TouchBarMailTemplate,
 

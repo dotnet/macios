@@ -132,7 +132,7 @@
 			Devices="@(Devices)"
 			DeviceName="$(Device)"
 			EnvironmentVariables="@(MlaunchEnvironmentVariables)"
-			LaunchApp="$(_AppBundlePath)"
+			LaunchApp="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_AppBundlePath)'))"
 			MlaunchPath="$(MlaunchPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkDevPath="$(_SdkDevPath)"

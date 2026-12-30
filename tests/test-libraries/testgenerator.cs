@@ -430,9 +430,40 @@ static class C {
 			"MidiTransform:MIDITransform",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst);
 		Add ("CoreMidi", [
+			"MidiEventPacket:MIDIEventPacket",
+			"MidiUniversalMessage:MIDIUniversalMessage",
+			"MidiUniversalMessageChannelVoice1:__typeof__(((MIDIUniversalMessage*)0)->channelVoice1)",
+			"MidiUniversalMessageChannelVoice1ControlChange:__typeof__(((MIDIUniversalMessage*)0)->channelVoice1.controlChange)",
+			"MidiUniversalMessageChannelVoice1Note:__typeof__(((MIDIUniversalMessage*)0)->channelVoice1.note)",
+			"MidiUniversalMessageChannelVoice1PolyPressure:__typeof__(((MIDIUniversalMessage*)0)->channelVoice1.polyPressure)",
+			"MidiUniversalMessageChannelVoice2:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2)",
+			"MidiUniversalMessageChannelVoice2ChannelPressure:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.channelPressure)",
+			"MidiUniversalMessageChannelVoice2ControlChange:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.controlChange)",
+			"MidiUniversalMessageChannelVoice2Controller:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.controller)",
+			"MidiUniversalMessageChannelVoice2Note:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.note)",
+			"MidiUniversalMessageChannelVoice2PerNoteController:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.perNoteController)",
+			"MidiUniversalMessageChannelVoice2PerNoteManagement:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.perNoteManagement)",
+			"MidiUniversalMessageChannelVoice2PerNotePitchBend:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.perNotePitchBend)",
+			"MidiUniversalMessageChannelVoice2PitchBend:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.pitchBend)",
+			"MidiUniversalMessageChannelVoice2PolyPressure:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.polyPressure)",
+			"MidiUniversalMessageChannelVoice2ProgramChange:__typeof__(((MIDIUniversalMessage*)0)->channelVoice2.programChange)",
+			"MidiUniversalMessageData128:__typeof__(((MIDIUniversalMessage*)0)->data128)",
+			"MidiUniversalMessageMixedDataSet:__typeof__(((MIDIUniversalMessage*)0)->data128.mixedDataSet)",
+			"MidiUniversalMessageSysEx:__typeof__(((MIDIUniversalMessage*)0)->sysEx)",
+			"MidiUniversalMessageSysEx8:__typeof__(((MIDIUniversalMessage*)0)->data128.sysex8)",
+			"MidiUniversalMessageSystem:__typeof__(((MIDIUniversalMessage*)0)->system)",
+			"MidiUniversalMessageUnknown:__typeof__(((MIDIUniversalMessage*)0)->unknown)",
+			"MidiUniversalMessageUtility:__typeof__(((MIDIUniversalMessage*)0)->utility)",
+		], StructPlatforms.All);
+		Add ("CoreMidi", [
+			"MidiEventList.MIDIEventList:MIDIEventList",
+		], StructPlatforms.All, isInternal: true);
+		Add ("CoreMidi", [
 			"MidiCIDeviceIdentification_Blittable:MIDICIDeviceIdentification",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true, managedCondition: "!XAMCORE_5_0");
 		Add ("CoreMidi", [
+			"MidiSysexSendRequest:MIDISysexSendRequest",
+			"MidiSysexSendRequestUmp:MIDISysexSendRequestUMP",
 			"MidiThruConnectionParamsStruct:MIDIThruConnectionParams",
 		], StructPlatforms.iOS | StructPlatforms.macOS | StructPlatforms.MacCatalyst, isInternal: true);
 		Add ("CoreMotion", [
@@ -609,6 +640,9 @@ static class C {
 			"AudioBufferList",
 			"AudioFileRegion",
 		], "Managed view of a variable-length native structure.");
+		Exclude ("AudioToolbox", [
+			"AudioFileRegion+Header",
+		], "Represents the fixed header without the variable-length native markers array.");
 		Exclude ("AudioToolbox", [
 			"ExtendedNoteOnEvent",
 		], "Represents the fixed header without the variable-length native controls array.");

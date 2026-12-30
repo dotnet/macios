@@ -12,11 +12,11 @@
 #import <CoreGraphics/CoreGraphics.h>
 #import <QuartzCore/QuartzCore.h>
 #import <CoreMedia/CoreMedia.h>
+#import <CoreMIDI/CoreMIDI.h>
 #import <CoreVideo/CoreVideo.h>
 #import <CoreLocation/CoreLocation.h>
 #if !TARGET_OS_TV
 #import <CoreMotion/CoreMotion.h>
-#import <CoreMIDI/CoreMIDI.h>
 #import <FileProvider/FileProvider.h>
 #endif
 #import <MapKit/MapKit.h>

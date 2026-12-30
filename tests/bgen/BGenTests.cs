@@ -94,6 +94,7 @@ namespace GeneratorTests {
 				var type = bgen.ApiAssembly.MainModule.GetType ("Propagation", name);
 				var specialized = name == "ProtocolRedeclared" || name == "ProtocolRedeclaredChild";
 				var property = type.Properties.Single (p => p.Name == "ProtocolValue");
+				Assert.That (property.SetMethod, Is.Null, $"{name}.ProtocolValue preserves the nearest read-only declaration");
 				Assert.That (property.PropertyType.MetadataType, Is.EqualTo (specialized ? MetadataType.Int64 : MetadataType.Int32), $"{name}.ProtocolValue type");
 				Assert.That ((string) property.GetMethod.CustomAttributes.Single (a => a.AttributeType.Name == "ExportAttribute").ConstructorArguments [0].Value,
 					Is.EqualTo (specialized ? "specializedProtocolValue" : "derivedProtocolValue"), $"{name}.ProtocolValue selector");

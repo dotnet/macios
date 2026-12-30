@@ -124,7 +124,7 @@ namespace Propagation {
 		[PropagateToSubclasses]
 		[Static]
 		[Export ("protocolValue")]
-		int ProtocolValue { get; }
+		int ProtocolValue { get; set; }
 
 		[PropagateToSubclasses]
 		[Static]

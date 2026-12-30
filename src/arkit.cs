@@ -73,29 +73,37 @@ namespace ARKit {
 		SensorFailed = 102,
 		/// <summary>Indicates that the user has not allowed access to the camera.</summary>
 		CameraUnauthorized = 103,
+		/// <summary>Indicates that the user has not allowed access to the microphone.</summary>
 		MicrophoneUnauthorized = 104,
+		/// <summary>Indicates that the user has not allowed access to the device's location.</summary>
 		LocationUnauthorized = 105,
+		/// <summary>A high-resolution frame was requested while another high-resolution frame was being captured.</summary>
 		HighResolutionFrameCaptureInProgress = 106,
+		/// <summary>The capture of a high-resolution frame failed.</summary>
 		HighResolutionFrameCaptureFailed = 107,
 		/// <summary>A failure relating to world tracking.</summary>
 		WorldTrackingFailed = 200,
+		/// <summary>Geotracking isn't available at the device's current location.</summary>
 		GeoTrackingNotAvailableAtLocation = 201,
+		/// <summary>Geotracking failed at runtime, because the localization imagery didn't match the images captured by the device's camera.</summary>
 		GeoTrackingFailed = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference image is invalid.</summary>
 		InvalidReferenceImage = 300,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference object is invalid.</summary>
 		InvalidReferenceObject = 301,
-		/// <summary>To be added.</summary>
+		/// <summary>A world map is invalid.</summary>
 		InvalidWorldMap = 302,
-		/// <summary>To be added.</summary>
+		/// <summary>The session's configuration is invalid.</summary>
 		InvalidConfiguration = 303,
+		/// <summary>The collaboration data is invalid.</summary>
 		InvalidCollaborationData = 304,
-		/// <summary>To be added.</summary>
+		/// <summary>There aren't enough features to complete the operation.</summary>
 		InsufficientFeatures = 400,
-		/// <summary>To be added.</summary>
+		/// <summary>Merging two reference objects failed.</summary>
 		ObjectMergeFailed = 401,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading from or writing to a file failed.</summary>
 		FileIOFailed = 500,
+		/// <summary>A request failed for an unspecified reason.</summary>
 		RequestFailed = 501,
 	}
 
@@ -133,13 +141,15 @@ namespace ARKit {
 	[Flags]
 	[Native]
 	public enum ARSessionRunOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are set. If the new configuration has the same type as the current one, tracking resumes from the last known position and existing anchors are kept. Otherwise tracking is reset and existing anchors are removed.</summary>
 		None = 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should reset its world-tracking.</summary>
 		ResetTracking = 1 << 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should remove any existing <see cref="ARKit.ARAnchor" /> objects.</summary>
 		RemoveExistingAnchors = 1 << 1,
+		/// <summary>The <see cref="ARKit.ARSession" /> should stop any active tracked raycasts.</summary>
 		StopTrackedRaycasts = 1 << 2,
+		/// <summary>The <see cref="ARKit.ARSession" /> should reset its scene reconstruction.</summary>
 		[iOS (13, 4)]
 		ResetSceneReconstruction = (1 << 3),
 	}
@@ -195,16 +205,17 @@ namespace ARKit {
 		Mapped,
 	}
 
+	/// <summary>Enumerates the states of plane classification for an <see cref="ARKit.ARPlaneAnchor" />.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum ARPlaneClassificationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Plane classification isn't currently available.</summary>
 		NotAvailable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit hasn't determined the plane's classification yet.</summary>
 		Undetermined,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit completed plane classification but couldn't determine the plane's classification with confidence. The plane might not belong to any of the supported classifications, or ARKit might not have recognized a supported one.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit has a classification for the plane that it is confident in.</summary>
 		Known,
 	}
 

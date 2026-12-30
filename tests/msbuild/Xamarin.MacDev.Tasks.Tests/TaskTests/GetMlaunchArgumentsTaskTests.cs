@@ -58,8 +58,10 @@ namespace Xamarin.MacDev.Tasks {
 		[Test]
 		public void RunTargetAndScriptPassLiteralBundlePath ()
 		{
-			if (!OperatingSystem.IsMacOS ())
+			if (!OperatingSystem.IsMacOS ()) {
 				Assert.Ignore ("The mobile Run target requires macOS.");
+				return;
+			}
 
 			var directory = Cache.CreateTemporaryDirectory ();
 			var projectDirectory = Path.Combine (directory, "Parent's $HOME [draft]; notes");
@@ -95,7 +97,7 @@ namespace Xamarin.MacDev.Tasks {
 				""");
 
 			var expectedArguments = new [] { "--launchdev", Path.Combine (projectDirectory, "App.app") + "/", "--devname", "explicit-device", "--wait-for-exit:true" };
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out var output, directory);
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
 			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
 			Assert.That (File.ReadAllLines (outputPath), Is.EqualTo (expectedArguments.Append ("--")), "Run arguments");
 

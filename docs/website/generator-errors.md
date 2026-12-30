@@ -538,6 +538,11 @@ Errors and warnings are now documented on individual pages. See the [complete di
 <a id="bi1131-the-nsfastenumeration-attribute-on--cant-be-used-on-a-static-binding-or-a-category"></a>
 
 - [BI1131](https://learn.microsoft.com/dotnet/ios/messages/bi1131): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+<a name="BI1132"></a>
+
+<a id="bi1132-the-return-value-of--uses-alwaysreturnnewinstance-but-is-not-a-concrete-nsobject-binding-type"></a>
+
+- [BI1132](https://learn.microsoft.com/dotnet/ios/messages/bi1132): The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.
 <a name="BI1133"></a>
 
 <a id="bi1133-the-member--has-a-readonlyspanltchargt-parameter-and-cannot-be-exported-to-objective-c"></a>

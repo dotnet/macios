@@ -4865,6 +4865,12 @@
             ]
           },
           {
+            "code": "BI1132",
+            "headings": [
+              "### <a name='BI1132'/>BI1132: The return value of '\\*.\\*' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type."
+            ]
+          },
+          {
             "code": "BI1133",
             "headings": [
               "### <a name='BI1133'/>BI1133: The member '\\*.\\*' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C."

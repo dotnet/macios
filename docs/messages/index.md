@@ -162,6 +162,7 @@ Each code links to its explanation and recovery guidance. Historical diagnostics
 - [BI1129](bi1129.md): The selector '\*' on '\*' contains invalid characters.
 - [BI1130](bi1130.md): The [NSFastEnumeration] attribute on '\*' specifies an invalid element type '\*'.
 - [BI1131](bi1131.md): The [NSFastEnumeration] attribute on '\*' can't be used on a static binding or a category.
+- [BI1132](bi1132.md): The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.
 - [BI1133](bi1133.md): The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.
 - [BI1135](bi1135.md): The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.
 - [BI1136](bi1136.md): The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.

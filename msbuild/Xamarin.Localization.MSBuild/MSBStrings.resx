@@ -2062,4 +2062,8 @@ CodesignKey and Team ID should not be translated.</comment>
     <data name="E7309" xml:space="preserve">
         <value>RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist.</value>
     </data>
+    <data name="E7311" xml:space="preserve">
+        <value>Running an iPad app on a Mac requires the 'open' command. Remove RunWithOpen=false.</value>
+        <comment>'open' is a macOS command and RunWithOpen is an MSBuild property. Neither should be translated.</comment>
+    </data>
 </root>

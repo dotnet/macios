@@ -214,6 +214,7 @@
 		<MacDevMessage Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' != 'Arm64'" Error="true" ResourceName="E7306" />
 		<MacDevMessage Condition="'$(_PlatformName)' != 'iOS' Or '$(RuntimeIdentifier)' != 'ios-arm64'" Error="true" ResourceName="E7307" />
 		<MacDevMessage Condition="'$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true'" Error="true" ResourceName="E7308" />
+		<MacDevMessage Condition="'$(RunWithOpen)' == 'false'" Error="true" ResourceName="E7311" />
 	</Target>
 
 	<Target Name="_PrepareIPadAppOnMac" DependsOnTargets="_ValidateRunIPadAppOnMac;Build;_ComputeIPadAppOnMacRunArguments" />

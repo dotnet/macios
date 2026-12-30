@@ -240,6 +240,7 @@ public class RunIPadAppOnMacTest {
 	[TestCase ("RuntimeIdentifier", "iossimulator-arm64", false)]
 	[TestCase ("OutputType", "Library", false)]
 	[TestCase ("IsAppExtension", "true", false)]
+	[TestCase ("RunWithOpen", "false", false)]
 	[TestCase ("FailBuild", "true", false)]
 	[TestCase ("", "", true)]
 	public void RejectsInvalidApp (string property, string value, bool iPhoneOnly)
@@ -252,6 +253,7 @@ public class RunIPadAppOnMacTest {
 		Assert.That (result.ExitCode, Is.Not.EqualTo (0), "invalid invocation must fail");
 		var expectedError = property switch {
 			"RuntimeIdentifier" => "RunIPadAppOnMac requires an iOS device build.",
+			"RunWithOpen" => "Running an iPad app on a Mac requires the 'open' command.",
 			"FailBuild" => "Intentional build failure.",
 			"" => "RunIPadAppOnMac requires an app that supports iPad.",
 			_ => "RunIPadAppOnMac requires an iOS application project.",
@@ -259,6 +261,7 @@ public class RunIPadAppOnMacTest {
 		Assert.That (result.StandardOutput + result.StandardError, Does.Contain (expectedError), "validation error");
 		var expectedCode = property switch {
 			"RuntimeIdentifier" => "MT7307",
+			"RunWithOpen" => "MT7311",
 			"FailBuild" => "",
 			"" => "MT7309",
 			_ => "MT7308",

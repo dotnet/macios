@@ -147,6 +147,9 @@ its input. Application arguments after `dotnet run --` and
 `RuntimeEnvironmentVariable` items are forwarded to the app.
 This target does not attach a managed debugger.
 
+The app is always launched using the macOS `open` command, so setting
+`RunWithOpen=false` is an error.
+
 This target does not add `dotnet test` integration for this destination.
 Launching a test app with `dotnet run` does not establish the `dotnet test`
 protocol. Also, macOS `open` does not propagate the app's exit code, so its success

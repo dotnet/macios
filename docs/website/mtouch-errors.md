@@ -3634,6 +3634,13 @@ Run this target on an iOS app project, not a library or app extension.
 Add iPad support to the app's `UIDeviceFamily` array before using this target.
 Both iPad-only and universal iPhone/iPad apps are supported.
 
+<a name="MT7311"></a>
+
+### MT7311: Running an iPad app on a Mac requires the 'open' command. Remove RunWithOpen=false.
+
+macOS doesn't allow running an iPad app's executable directly. Remove the
+`RunWithOpen` property, or set it to `true`.
+
 ## MT8xxx: Runtime error messages
 
 <!--

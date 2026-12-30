@@ -283,7 +283,6 @@ namespace AppKit {
 
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSRectEdge : ulong {
 		/// <summary>To be added.</summary>
@@ -2548,7 +2547,6 @@ namespace AppKit {
 		WritingPromised = 1 << 9,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarDisplayMode : ulong {
 		/// <summary>To be added.</summary>
@@ -2561,7 +2559,6 @@ namespace AppKit {
 		Label,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSToolbarSizeMode : ulong {
 		/// <summary>To be added.</summary>
@@ -2939,7 +2936,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -2956,7 +2952,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -2977,7 +2972,6 @@ namespace AppKit {
 #if XAMCORE_5_0
 	[NoMacCatalyst]
 #else
-	[MacCatalyst (13, 1)]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "This enum doesn't exist on this platform.")]
 #if __MACCATALYST__
 	[EditorBrowsable (EditorBrowsableState.Never)]
@@ -3010,7 +3004,6 @@ namespace AppKit {
 		NearestVerticalEdge = 1 << 8,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSCollectionElementCategory : long {
 		/// <summary>To be added.</summary>
@@ -3038,7 +3031,6 @@ namespace AppKit {
 		None,
 	}
 
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum NSCollectionViewScrollDirection : long {
 		/// <summary>To be added.</summary>
@@ -3358,7 +3350,6 @@ namespace AppKit {
 	}
 
 	// FileType 4cc values to use with NSFileTypeForHFSTypeCode.
-	[MacCatalyst (15, 0)]
 	public enum HfsTypeCode : uint {
 		/* Generic Finder icons */
 		ClipboardIcon = 0x434C4950,   //'CLIP'

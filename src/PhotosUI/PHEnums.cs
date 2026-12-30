@@ -2,7 +2,6 @@
 namespace PhotosUI {
 
 	/// <summary>Enumerates how live photo playback will occur in a <see cref="PhotosUI.PHLivePhotoView" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum PHLivePhotoViewPlaybackStyle : long {
 		/// <summary>This is an invalid value. Do not use.</summary>
@@ -27,7 +26,6 @@ namespace PhotosUI {
 #else
 	/// <summary>Flagging enumeration that controls appearance of the playback badge on <see cref="PhotosUI.PHLivePhotoView" /> objects.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	[Flags] // NS_OPTIONS
 	public enum PHLivePhotoBadgeOptions : ulong {
@@ -72,7 +70,6 @@ namespace PhotosUI {
 	[NoTV]
 	[iOS (14, 0)]
 	[Mac (13, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum PHPickerConfigurationAssetRepresentationMode : long {
 		Automatic = 0,

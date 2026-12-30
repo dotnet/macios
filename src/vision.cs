@@ -37,6 +37,7 @@ namespace Vision {
 	[ErrorDomain ("VNErrorDomain")]
 	[Native]
 	enum VNErrorCode : long {
+		/// <summary>Indicates that Create ML training failed because of an invalid transformation or image.</summary>
 		TuriCore = -1,
 		/// <summary>Indicates that no error occurred.</summary>
 		Ok = 0,
@@ -70,15 +71,23 @@ namespace Vision {
 		InvalidArgument,
 		/// <summary>Indicates that the underlying CoreML model is invalid or incompatible with the request.</summary>
 		InvalidModel,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the requested revision isn't supported.</summary>
 		UnsupportedRevision,
+		/// <summary>Indicates that the requested data isn't available.</summary>
 		DataUnavailable,
+		/// <summary>Indicates that a time stamp wasn't found.</summary>
 		TimeStampNotFound,
+		/// <summary>Indicates that the request isn't supported.</summary>
 		UnsupportedRequest,
+		/// <summary>Indicates that the request timed out.</summary>
 		Timeout,
+		/// <summary>Indicates that the requested compute stage isn't supported.</summary>
 		UnsupportedComputeStage,
+		/// <summary>Indicates that the requested compute device isn't supported.</summary>
 		UnsupportedComputeDevice,
+		/// <summary>Indicates that a resource required by the request isn't available.</summary>
 		ResourceUnavailable,
+		/// <summary>Indicates that a resource required by the request is corrupted.</summary>
 		ResourceCorrupted,
 	}
 
@@ -100,8 +109,10 @@ namespace Vision {
 		ScaleFit = 1,
 		/// <summary>If the image is not of the expected size, the image is scaled to fill both dimensions, changing the aspect ratio as necessary.</summary>
 		ScaleFill = 2,
+		/// <summary>Like <see cref="ScaleFit" />, but also rotates the image 90 degrees counterclockwise. Use this to fit portrait images into landscape buffers when the algorithm isn't affected by rotation.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		ScaleFitRotate90Ccw = 256 + ScaleFit,
+		/// <summary>Like <see cref="ScaleFill" />, but also rotates the image 90 degrees counterclockwise. Use this to fill landscape buffers with portrait images when the algorithm isn't affected by rotation.</summary>
 		[TV (16, 0), iOS (16, 0)]
 		ScaleFillRotate90Ccw = 256 + ScaleFill,
 	}
@@ -132,7 +143,7 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyCode93")]
 		Code93,
 
-		/// <summary>Indicates the Code 93 barcode format.</summary>
+		/// <summary>Indicates the Code 93i barcode format, an extension of Code 93.</summary>
 		[Field ("VNBarcodeSymbologyCode93i")]
 		Code93i,
 
@@ -176,30 +187,37 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyUPCE")]
 		Upce,
 
+		/// <summary>Indicates the Codabar barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyCodabar")]
 		Codabar,
 
+		/// <summary>Indicates the GS1 DataBar barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBar")]
 		GS1DataBar,
 
+		/// <summary>Indicates the GS1 DataBar Expanded barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarExpanded")]
 		GS1DataBarExpanded,
 
+		/// <summary>Indicates the GS1 DataBar Limited barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarLimited")]
 		GS1DataBarLimited,
 
+		/// <summary>Indicates the MicroPDF417 barcode format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroPDF417")]
 		MicroPdf417,
 
+		/// <summary>Indicates the Micro QR code format.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroQR")]
 		MicroQR,
 
+		/// <summary>Indicates the MSI Plessey barcode format.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("VNBarcodeSymbologyMSIPlessey")]
 		MsiPlessey,
@@ -217,28 +235,30 @@ namespace Vision {
 		Right = 1,
 	}
 
+	/// <summary>Enumerates request revisions, such as the revision of the request that produced an observation.</summary>
 	[Native]
 	enum VNRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNCoreMLRequest" />.</summary>
 	[Native]
 	enum VNCoreMLRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNCoreMLRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
 	/// <summary>Enumerates the revisions of the algorithm used to detect barcodes.</summary>
 	[Native]
 	enum VNDetectBarcodesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectBarcodesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'Three' instead.")]
@@ -264,7 +284,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect face landmarks.</summary>
 	[Native]
 	enum VNDetectFaceLandmarksRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceLandmarksRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -277,7 +297,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect face rectangles.</summary>
 	[Native]
 	enum VNDetectFaceRectanglesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -288,50 +308,55 @@ namespace Vision {
 		Three = 3,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectHorizonRequest" />.</summary>
 	[Native]
 	enum VNDetectHorizonRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHorizonRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectRectanglesRequest" />.</summary>
 	[Native]
 	enum VNDetectRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectTextRectanglesRequest" />.</summary>
 	[Native]
 	enum VNDetectTextRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectTextRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNTranslationalImageRegistrationRequest" />.</summary>
 	[Native]
 	enum VNTranslationalImageRegistrationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTranslationalImageRegistrationRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNHomographicImageRegistrationRequest" />.</summary>
 	[Native]
 	enum VNHomographicImageRegistrationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNHomographicImageRegistrationRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
 	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackObjectRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -339,78 +364,85 @@ namespace Vision {
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNTrackRectangleRequest" />.</summary>
 	[Native]
 	enum VNTrackRectangleRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackRectangleRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNDetectedObjectObservation" />.</summary>
 	[Native]
 	enum VNDetectedObjectObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNFaceObservation" />.</summary>
 	[Native]
 	enum VNFaceObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNRecognizedObjectObservation" />.</summary>
 	[Native]
 	enum VNRecognizedObjectObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNRectangleObservation" />.</summary>
 	[Native]
 	enum VNRectangleObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNTextObservation" />.</summary>
 	[Native]
 	enum VNTextObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNBarcodeObservation" />.</summary>
 	[Native]
 	enum VNBarcodeObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
 	/// <summary>Enumerates the revisions of the algorithm used to classify images.</summary>
 	[Native]
 	enum VNClassifyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNClassifyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -430,7 +462,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to estimate face capture quality.</summary>
 	[Native]
 	enum VNDetectFaceCaptureQualityRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceCaptureQualityRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -456,7 +488,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect human rectangles.</summary>
 	[Native]
 	enum VNDetectHumanRectanglesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -468,7 +500,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate attention-based saliency images.</summary>
 	[Native]
 	enum VNGenerateAttentionBasedSaliencyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateAttentionBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -488,7 +520,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[Native]
 	enum VNGenerateImageFeaturePrintRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateImageFeaturePrintRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -500,7 +532,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate objectness-based saliency images.</summary>
 	[Native]
 	enum VNGenerateObjectnessBasedSaliencyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateObjectnessBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -512,7 +544,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize animals.</summary>
 	[Native]
 	enum VNRecognizeAnimalsRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeAnimalsRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -533,7 +565,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeTextRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]
@@ -564,7 +596,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectContourRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectContoursRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -574,7 +606,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectHumanBodyPoseRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanBodyPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -584,7 +616,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectHumanHandPoseRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanHandPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -594,7 +626,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectTrajectoriesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectTrajectoriesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -618,7 +650,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNGenerateOpticalFlowRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateOpticalFlowRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -636,7 +668,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNStatefulRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNStatefulRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,

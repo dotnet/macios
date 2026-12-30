@@ -236,6 +236,24 @@ namespace Propagation {{
 		}
 
 		[Test]
+		[TestCase ("INVALID_RETURN_TYPE")]
+		[TestCase ("VOID_RETURN_TYPE")]
+		[TestCase ("ABSTRACT_RETURN_TYPE")]
+		[TestCase ("DICTIONARY_RETURN_TYPE")]
+		[TestCase ("BINDAS_RETURN_TYPE")]
+		public void AlwaysReturnNewInstanceInvalidReturn (string define)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+				Defines = new [] { define },
+			};
+			bgen.AddTestApiDefinition ("always-return-new-instance.cs");
+			bgen.AssertExecuteError ("invalid fresh-wrapper return type");
+			bgen.AssertError (1132, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
+		}
+
+		[Test]
 		[TestCase ("""[Export ("consume:")] void Consume (ReadOnlySpan<char> value);""", "Consume")]
 		[TestCase ("""[Export ("value")] ReadOnlySpan<char> Value { set; }""", "set_Value")]
 		public void ExportedReadOnlySpanParameter (string member, string memberName)

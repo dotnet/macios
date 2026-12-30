@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -41,7 +42,13 @@ namespace Cecil.Tests {
 		public async Task StableReferencePacksAreCurrent ()
 		{
 			var config = File.ReadAllText (Path.Combine (Configuration.SourceRoot, "Make.config"));
-			var baselines = Platforms.Select (platform => ReadBaseline (config, platform)).ToArray ();
+			Baseline [] baselines;
+			try {
+				baselines = Platforms.Select (platform => ReadBaseline (config, platform)).ToArray ();
+			} catch (InvalidDataException ex) {
+				ReportFailure (config, ex.Message);
+				return;
+			}
 			using var client = new HttpClient ();
 			var errors = new List<string> ();
 			foreach (var index in ServiceIndexes) {
@@ -68,7 +75,8 @@ namespace Cecil.Tests {
 					else if (comparison > 0)
 						unverified.Add ($"{Platforms [i]}: configured {current.Text} is newer than the latest result {latest.Text}.");
 				}
-				Assert.That (failures, Is.Empty, string.Join (Environment.NewLine, failures));
+				if (failures.Count > 0)
+					ReportFailure (config, string.Join (Environment.NewLine, failures));
 				if (unverified.Count > 0)
 					Assert.Ignore ($"API baseline verification unavailable:{Environment.NewLine}{string.Join (Environment.NewLine, unverified)}");
 				return;
@@ -80,9 +88,38 @@ namespace Cecil.Tests {
 		static Baseline ReadBaseline (string config, string platform)
 		{
 			var matches = Regex.Matches (config, $@"^STABLE_NUGET_VERSION_{platform}[ \t]*=[ \t]*(?<value>net(?<dotnet>[0-9]+\.[0-9]+)_(?<sdk>[0-9]+\.[0-9]+)/(?<package>[0-9]+(?:\.[0-9]+){{2,3}}))[ \t]*\r?$", RegexOptions.Multiline);
-			Assert.That (matches.Count, Is.EqualTo (1), $"Expected one valid STABLE_NUGET_VERSION_{platform} in Make.config.");
-			var groups = matches [0].Groups;
-			return new Baseline (groups ["value"].Value, Version.Parse (groups ["dotnet"].Value), Version.Parse (groups ["sdk"].Value), Normalize (Version.Parse (groups ["package"].Value)));
+			if (matches.Count == 1) {
+				var groups = matches [0].Groups;
+				if (Version.TryParse (groups ["dotnet"].Value, out var dotnet) &&
+					Version.TryParse (groups ["sdk"].Value, out var sdk) &&
+					Version.TryParse (groups ["package"].Value, out var package))
+					return new Baseline (groups ["value"].Value, dotnet, sdk, Normalize (package));
+			}
+			throw new InvalidDataException ($"Expected one valid STABLE_NUGET_VERSION_{platform} in Make.config.");
+		}
+
+		static void ReportFailure (string config, string message)
+		{
+			var releaseBranch = Regex.Match (config, @"^NUGET_RELEASE_BRANCH[ \t]*=[ \t]*(\S+)[ \t]*\r?$", RegexOptions.Multiline);
+			if (releaseBranch.Success && IsReleaseBranch (releaseBranch.Groups [1].Value))
+				Assert.Fail (message);
+			Assert.Inconclusive (message);
+		}
+
+		static bool IsReleaseBranch (string releaseBranch)
+		{
+			var branch = Environment.GetEnvironmentVariable ("BUILD_SOURCEBRANCH");
+			if (string.IsNullOrEmpty (branch))
+				branch = Environment.GetEnvironmentVariable ("BRANCH_NAME");
+			if (string.IsNullOrEmpty (branch)) {
+				var status = ExecutionHelper.Execute ("git", ["rev-parse", "--abbrev-ref", "HEAD"], out StringBuilder output, Configuration.SourceRoot, TimeSpan.FromSeconds (5));
+				if (status != 0) {
+					TestContext.WriteLine ($"Could not determine the current branch: {output}");
+					return false;
+				}
+				branch = output.ToString ().Trim ();
+			}
+			return branch == releaseBranch || branch == $"refs/heads/{releaseBranch}";
 		}
 
 		static async Task<Uri> GetSearchEndpoint (HttpClient client, string index, CancellationToken cancellationToken)

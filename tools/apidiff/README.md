@@ -10,7 +10,9 @@ STABLE_NUGET_VERSION_iOS=net8.0_17.5/17.5.8030
 
 The `ApiBaselineFreshnessTest` in `tests/cecil-tests` compares the four pins with the latest listed
 stable ref packs for the configured stable .NET line. It tries NuGet.org first and falls back to
-the Microsoft NuGet proxy. If neither feed can verify the pins, the test reports that it was skipped.
+the Microsoft NuGet proxy. Stale pins fail the test only on the release branch configured in
+`Make.config`. On `main` and other branches, the test reports the same findings as inconclusive.
+If neither feed can verify the pins, the test is skipped.
 
 # New Revisions
 

@@ -236,6 +236,25 @@ namespace Xamarin.Tests {
 			var scriptResult = Execution.RunAsync ("/bin/sh", [runScript], timeout: TimeSpan.FromSeconds (30)).Result;
 			Assert.That (scriptResult.ExitCode, Is.Zero, scriptResult.Output.MergedOutput);
 			Assert.That (File.ReadLines (mlaunchOutput).Last () + "[--]", Is.EqualTo (invocations [1]), "script invocation");
+
+			// Explicit overrides still run through the shell.
+			var overrideOutput = Path.Combine (temporaryDirectory, "override-output.txt");
+			var overrideTargets = Path.Combine (temporaryDirectory, "override.targets");
+			File.WriteAllText (overrideTargets, $$"""
+				<Project>
+					<Target Name="OverrideRunArguments" AfterTargets="ComputeMlaunchRunArguments">
+						<PropertyGroup>
+							<RunCommand>printf</RunCommand>
+							<RunArguments>override > '{{overrideOutput}}'</RunArguments>
+						</PropertyGroup>
+					</Target>
+				</Project>
+				""");
+			var overrideProperties = new Dictionary<string, string> (properties) {
+				["CustomAfterMicrosoftCommonTargets"] = overrideTargets,
+			};
+			DotNet.AssertBuild (project_path, overrideProperties, target: "Run");
+			Assert.That (File.ReadAllText (overrideOutput), Is.EqualTo ("override"), "override invocation");
 		}
 
 		public static object [] GetMlaunchRunArgumentsTestCases ()

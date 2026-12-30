@@ -37,6 +37,23 @@ namespace Xamarin.MacDev.Tasks {
 			Assert.That (Engine.Logger.MessageEvents.Select (message => message.Message), Is.EqualTo (values.Select (value => $"<{value}>")));
 		}
 
+		[Test]
+		public void SetsEnvironmentVariables ()
+		{
+			if (!OperatingSystem.IsMacOS ())
+				Assert.Ignore ("This test uses /bin/sh.");
+
+			var task = CreateTask<ExecuteProcess> ();
+			task.FileName = "/bin/sh";
+			task.Arguments = [new TaskItem ("-c"), new TaskItem ("printf '<%s><%s><%s>' \"$EXECUTE_PROCESS_A\" \"$EXECUTE_PROCESS_B\" \"${HOME-unset}\"")];
+			task.EnvironmentVariables = [new TaskItem ("EXECUTE_PROCESS_A=value"), new TaskItem ("EXECUTE_PROCESS_B=x=y"), new TaskItem ("HOME")];
+			task.ConsoleToMSBuild = true;
+
+			ExecuteTask (task);
+
+			Assert.That (task.ConsoleOutput.Select (item => item.ItemSpec), Is.EqualTo (new [] { "<value><x=y><unset>" }));
+		}
+
 		[TestCase (false)]
 		[TestCase (true)]
 		public void NonZeroExitCode (bool ignoreExitCode)

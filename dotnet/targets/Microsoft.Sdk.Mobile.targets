@@ -178,20 +178,30 @@
 			WaitForExit="$(_MlaunchWaitForExit)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
+			<Output TaskParameter="MlaunchArguments" PropertyName="_MlaunchGeneratedRunArguments" />
 			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
+
+		<PropertyGroup>
+			<!-- The shell-quoted command only matches the computed arguments, so don't use it if MlaunchRunArguments was overridden (for instance as a global property). -->
+			<_MlaunchRunShellCommand Condition="!$([System.String]::Equals('$(MlaunchRunArguments)', '$(_MlaunchGeneratedRunArguments)'))" />
+			<_MlaunchRunScriptCommand>'$(MlaunchPath)' $(MlaunchRunArguments)</_MlaunchRunScriptCommand>
+			<_MlaunchRunScriptCommand Condition="'$(_MlaunchRunShellCommand)' != ''">$(_MlaunchRunShellCommand)</_MlaunchRunScriptCommand>
+		</PropertyGroup>
 
 		<WriteLinesToFile
 			Condition="'$(MlaunchRunScript)' != ''"
 			File="$(MlaunchRunScript)"
-			Lines="$([MSBuild]::Escape($(_MlaunchRunShellCommand)))"
+			Lines="$([MSBuild]::Escape($(_MlaunchRunScriptCommand)))"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 			 />
 
 		<PropertyGroup>
-			<RunCommand>$(MlaunchPath)</RunCommand>
-			<RunArguments>$(MlaunchRunArguments) -- </RunArguments>
+			<_MlaunchRunCommand>$(MlaunchPath)</_MlaunchRunCommand>
+			<_MlaunchRunArguments>$(MlaunchRunArguments) -- </_MlaunchRunArguments>
+			<RunCommand>$(_MlaunchRunCommand)</RunCommand>
+			<RunArguments>$(_MlaunchRunArguments)</RunArguments>
 		</PropertyGroup>
 	</Target>
 
@@ -200,7 +210,7 @@
 		<PropertyGroup>
 			<!-- Keep explicit RunCommand or RunArguments overrides and the command set by ShowRunHelp. -->
 			<_RunShellCommand>$(RunCommand) $(RunArguments)</_RunShellCommand>
-			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And $([System.String]::Equals('$(RunCommand)', '$(MlaunchPath)')) And $([System.String]::Equals('$(RunArguments)', '$(MlaunchRunArguments) -- '))">$(_MlaunchRunShellCommand) --</_RunShellCommand>
+			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And $([System.String]::Equals('$(RunCommand)', '$(_MlaunchRunCommand)')) And $([System.String]::Equals('$(RunArguments)', '$(_MlaunchRunArguments)'))">$(_MlaunchRunShellCommand) --</_RunShellCommand>
 		</PropertyGroup>
 		<Exec Command="$(_RunShellCommand)" WorkingDirectory="$(RunWorkingDirectory)" />
 	</Target>

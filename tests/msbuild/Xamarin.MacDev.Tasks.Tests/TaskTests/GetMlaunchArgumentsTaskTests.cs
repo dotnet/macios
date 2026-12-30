@@ -58,20 +58,75 @@ namespace Xamarin.MacDev.Tasks {
 		[Test]
 		public void RunTargetAndScriptPassLiteralBundlePath ()
 		{
-			if (!OperatingSystem.IsMacOS ()) {
+			var projectDirectoryName = "Parent's $HOME [draft]; notes";
+			var directory = CreateRunProject (projectDirectoryName, out var project, out var script);
+
+			var expectedArguments = GetExpectedArguments (directory, projectDirectoryName);
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (expectedArguments.Append ("--")), "Run arguments");
+
+			File.Delete (Path.Combine (directory, "arguments.txt"));
+			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (expectedArguments), "Script arguments");
+		}
+
+		[Test]
+		public void RunTargetAndScriptHonorMlaunchRunArgumentsOverride ()
+		{
+			var directory = CreateRunProject ("Project", out var project, out var script);
+
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false", "-p:MlaunchRunArguments=--custom-argument"], out StringBuilder output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (new [] { "--custom-argument", "--" }), "Run arguments");
+
+			File.Delete (Path.Combine (directory, "arguments.txt"));
+			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (new [] { "--custom-argument" }), "Script arguments");
+		}
+
+		[Test]
+		public void RunTargetHonorsRunCommandOverride ()
+		{
+			var directory = CreateRunProject ("Project", out var project, out _);
+			var otherLauncher = CreateLauncher (directory, "other-launcher", "other-arguments.txt");
+
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false", $"-p:RunCommand={otherLauncher}"], out StringBuilder output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "other-arguments.txt")), Is.EqualTo (GetExpectedArguments (directory, "Project").Append ("--")), "Run arguments");
+			Assert.That (Path.Combine (directory, "arguments.txt"), Does.Not.Exist, "Default launcher");
+		}
+
+		static string [] GetExpectedArguments (string directory, string projectDirectoryName)
+		{
+			return ["--launchdev", Path.Combine (directory, projectDirectoryName, "App.app") + "/", "--devname", "explicit-device", "--wait-for-exit:true"];
+		}
+
+		static string CreateLauncher (string directory, string name, string outputFile)
+		{
+			if (!OperatingSystem.IsMacOS ())
+				throw new PlatformNotSupportedException ();
+
+			var launcher = Path.Combine (directory, name);
+			File.WriteAllText (launcher, $"#!/bin/sh\nprintf '%s\\n' \"$@\" > {outputFile}\n");
+			File.SetUnixFileMode (launcher, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			return launcher;
+		}
+
+		// Creates a project that runs the mobile Run target with a launcher that writes its arguments to 'arguments.txt'.
+		static string CreateRunProject (string projectDirectoryName, out string project, out string script)
+		{
+			if (!OperatingSystem.IsMacOS ())
 				Assert.Ignore ("The mobile Run target requires macOS.");
-				return;
-			}
 
 			var directory = Cache.CreateTemporaryDirectory ();
-			var projectDirectory = Path.Combine (directory, "Parent's $HOME [draft]; notes");
+			var projectDirectory = Path.Combine (directory, projectDirectoryName);
 			Directory.CreateDirectory (projectDirectory);
-			var project = Path.Combine (projectDirectory, "run.proj");
-			var launcher = Path.Combine (directory, "test-launcher");
-			var script = Path.Combine (directory, "launch.sh");
-			var outputPath = Path.Combine (directory, "arguments.txt");
-			File.WriteAllText (launcher, "#!/bin/sh\nprintf '%s\\n' \"$@\" > arguments.txt\n");
-			File.SetUnixFileMode (launcher, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			project = Path.Combine (projectDirectory, "run.proj");
+			script = Path.Combine (directory, "launch.sh");
+			var launcher = CreateLauncher (directory, "test-launcher", "arguments.txt");
 
 			var targets = Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.Mobile.targets");
 			File.WriteAllText (project, $$"""
@@ -95,16 +150,7 @@ namespace Xamarin.MacDev.Tasks {
 					<Target Name="ComputeRunArguments" DependsOnTargets="_ComputeMlaunchRunArguments" />
 				</Project>
 				""");
-
-			var expectedArguments = new [] { "--launchdev", Path.Combine (projectDirectory, "App.app") + "/", "--devname", "explicit-device", "--wait-for-exit:true" };
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
-			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
-			Assert.That (File.ReadAllLines (outputPath), Is.EqualTo (expectedArguments.Append ("--")), "Run arguments");
-
-			File.Delete (outputPath);
-			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
-			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
-			Assert.That (File.ReadAllLines (outputPath), Is.EqualTo (expectedArguments), "Script arguments");
+			return directory;
 		}
 
 		[Test]

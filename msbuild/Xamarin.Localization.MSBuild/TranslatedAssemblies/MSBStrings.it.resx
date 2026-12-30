@@ -414,7 +414,7 @@
         <value>Nessuna delle identità di firma di {0} corrisponde al profilo di provisioning specificato '{1}'.</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Sono stati trovati {0} profili di provisioning corrispondenti al nome '{1}'. Impostare la proprietà CodesignProvision sull'UUID del profilo desiderato: '{2}'.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>Il '{0}' xcframework non supporta le architetture richieste '{1}' per '{2}' piattaforma e variante piattaforma '{3}'. Architetture supportate: '{4}'. Contattare il fornitore di xcframework per ottenere una versione che supporti queste architetture.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Le opzioni "{0}" e "{1}" sono in conflitto. "{1}" verrà ignorato.</value>
@@ -573,7 +573,7 @@
         <value>Non è stato possibile analizzare gli argomenti del linker personalizzati '-{0}': {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>The NativeReference item '{0}' does not exist.</value>
+        <value>L'elemento NativeReference '{0}' non esiste.</value>
         <comment>
             NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>I metadati '{0}' per il riferimento nativo '{1}' nel pacchetto di risorse di binding '{2}' verranno ignorati: questi metadati vengono calcolati dalla compilazione e non possono essere impostati in un manifesto di pacchetto di risorse di binding.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>Il riferimento nativo '{0}' nel pacchetto delle risorse di binding '{1}' non è valido: il nome deve essere un percorso relativo senza segmenti '..'.</value>
@@ -1525,7 +1525,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {1} - The path to the missing directory.</comment>
     </data>
   <data name="W7240" xml:space="preserve">
-        <value>No entitlements set for {0}.</value>
+        <value>Nessun diritto impostato per {0}.</value>
         <comment>{0}: item being signed.</comment>
     </data>
   <data name="W7241" xml:space="preserve">
@@ -1533,29 +1533,29 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: item being signed.</comment>
     </data>
   <data name="E7242" xml:space="preserve">
-        <value>StaticLibrary is required.</value>
+        <value>StaticLibrary è obbligatorio.</value>
         <comment>StaticLibrary is an MSBuild task property name; do not translate it.</comment>
     </data>
   <data name="E7243" xml:space="preserve">
-        <value>Static library not found: {0}</value>
+        <value>Libreria statica non trovata: {0}</value>
         <comment>{0}: static library path.</comment>
     </data>
   <data name="E7244" xml:space="preserve">
-        <value>A compiled API definition assembly is required.</value>
+        <value>È necessario un assembly di definizione API compilato.</value>
     </data>
   <data name="E7245" xml:space="preserve">
         <value>Sono necessari una directory delle origini generate e un elenco di file.</value>
     </data>
   <data name="E7246" xml:space="preserve">
-        <value>Could not parse the arguments '{0}': {1}</value>
+        <value>Non è possibile analizzare gli argomenti '{0}': {1}</value>
         <comment>{0}: arguments; {1}: parsing error.</comment>
     </data>
   <data name="E7247" xml:space="preserve">
-        <value>Error computing instruction set: {0}</value>
+        <value>Errore durante il calcolo dell'insieme di istruzioni: {0}</value>
         <comment>{0}: exception message.</comment>
     </data>
   <data name="E7248" xml:space="preserve">
-        <value>Missing '{0}' metadata on item '{1}'.</value>
+        <value>Mancano i metadati '{0}' nell'elemento '{1}'.</value>
         <comment>{0}: metadata name; {1}: item path.</comment>
     </data>
   <data name="E7249" xml:space="preserve">
@@ -1563,7 +1563,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: file extension; {1}: library path.</comment>
     </data>
   <data name="E7250" xml:space="preserve">
-        <value>The type map file '{0}' does not exist. This file is generated by the linker's CoreTypeMapStep. Ensure that trimming ran successfully.</value>
+        <value>Il file di mapping dei tipi '{0}' non esiste. Il file viene generato da CoreTypeMapStep del linker. Verificare che la limitazione sia stata eseguita.</value>
         <comment>{0}: type map path. CoreTypeMapStep is a class name; do not translate it.</comment>
     </data>
   <data name="E7251" xml:space="preserve">
@@ -1571,7 +1571,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: class name; {1}: type map path.</comment>
     </data>
   <data name="E7253" xml:space="preserve">
-        <value>Could not parse the property list '{0}'.</value>
+        <value>Non è possibile analizzare l'elenco di proprietà '{0}'.</value>
         <comment>{0}: property list path.</comment>
     </data>
   <data name="E7254" xml:space="preserve">
@@ -1579,11 +1579,11 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: Xcode project path. Include is MSBuild metadata; do not translate it.</comment>
     </data>
   <data name="W7255" xml:space="preserve">
-        <value>Could not copy '{0}' to '{1}': {2}</value>
+        <value>Non è possibile copiare '{0}' in '{1}': {2}</value>
         <comment>{0}: source path; {1}: destination path; {2}: exception message.</comment>
     </data>
   <data name="W7256" xml:space="preserve">
-        <value>Discarded '{0}' because: {1}</value>
+        <value>'{0}' ignorato perché: {1}</value>
         <comment>{0}: device; {1}: reason it was discarded.</comment>
     </data>
   <data name="E7257" xml:space="preserve">
@@ -1591,7 +1591,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>{0}: optional newline followed by details about discarded simulators.</comment>
     </data>
   <data name="E7258" xml:space="preserve">
-        <value>No applicable and available devices found.{0}</value>
+        <value>Non sono stati trovati dispositivi applicabili e disponibili.{0}</value>
         <comment>{0}: optional newline followed by details about discarded devices.</comment>
     </data>
   <data name="W7259" xml:space="preserve">
@@ -1615,15 +1615,15 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Do not translate 'UseNativeHttpHandler', 'macOS', 'NSUrlSessionHandler' or 'HttpClient'.</comment>
     </data>
   <data name="E7264" xml:space="preserve">
-        <value>Could not write debug configuration '{0}': {1}</value>
+        <value>Non è possibile scrivere la configurazione di debug '{0}': {1}</value>
         <comment>{0}: debug configuration path; {1}: exception message.</comment>
     </data>
   <data name="E7265" xml:space="preserve">
-        <value>Could not retrieve signing certificates: {0}</value>
+        <value>Non è possibile recuperare i certificati di firma: {0}</value>
         <comment>{0}: exception message.</comment>
     </data>
   <data name="E7266" xml:space="preserve">
-        <value>Could not copy files: {0}</value>
+        <value>Non è possibile copiare i file: {0}</value>
         <comment>{0}: exception details, including the stack trace.</comment>
     </data>
   <data name="W7277" xml:space="preserve">
@@ -1632,7 +1632,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
   <data name="W7279" xml:space="preserve">
-        <value>The extracted file or directory '{0}' could not be found.</value>
+        <value>Il file o la directory '{0}' estratti non sono stati trovati.</value>
         <comment>{0}: extracted resource path.</comment>
     </data>
   <data name="W7280" xml:space="preserve">
@@ -1658,10 +1658,19 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Valore non valido per 'MtouchHttpClientHandler' ('{0}' deve essere 'NSUrlSessionHandler' o 'CFNetworkHandler' (o non deve essere impostato affatto).</value>
     </data>
   <data name="E7295" xml:space="preserve">
-        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <value>Il bundle '{0}' abilita il runtime con protezione avanzata con firma ad hoc e contiene codice nativo in bundle ('{1}'). La convalida della libreria di runtime con protezione avanzata richiede che l'app e il codice nativo in bundle abbiano lo stesso ID team derivato dal certificato, che le firme ad hoc non forniscono. Impostare 'CodesignKey' su un'identità di firma Apple valida.</value>
         <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.
 CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
+    </data>
+  <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

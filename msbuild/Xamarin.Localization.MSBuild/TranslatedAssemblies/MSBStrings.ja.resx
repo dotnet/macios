@@ -414,7 +414,7 @@
         <value>指定されたプロビジョニング プロファイル '{1}' と一致する {0} 署名 ID がありません。</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>名前 '{1}' と一致するプロビジョニング プロファイル {0} 見つかりました。代わりに、CodesignProvision プロパティを目的のプロファイルの UUID に設定してください: '{2}'。</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>xcframework '{0}' は、プラットフォーム '{2}' およびプラットフォーム・バリアント '{3}' に '{1}' 要求されたアーキテクチャーをサポートしていません。サポートされているアーキテクチャ: '{4}'。これらのアーキテクチャをサポートするバージョンを入手するには、xcframework のベンダーに問い合わせてください。</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>'{0}' と '{1}' のオプションが競合しています。'{1}' は無視されます。</value>
@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>バインド リソース パッケージ '{1}' のメタデータ '{0}' を無視しています '{2}': このメタデータはビルドによって計算されるため、バインド リソース パッケージ マニフェストで設定することはできません。</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>バインド リソース パッケージ '{1}' のネイティブ参照 '{0}' が無効です: 名前には '..' セグメントを含まない相対パスを指定する必要があります。</value>
@@ -1658,10 +1658,19 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>'MtouchHttpClientHandler' の値が無効です ('{0}'、'NSUrlSessionHandler' または 'CFNetworkHandler' のいずれかであるか、まったく設定されていない必要があります)。</value>
     </data>
   <data name="E7295" xml:space="preserve">
-        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <value>バンドル '{0}' はアドホック署名を使用して強化されたランタイムを有効にし、バンドルされたネイティブ コード ('{1}') を含んでいます。強化されたランタイムのライブラリ検証では、アプリとバンドルされたネイティブ コードに、証明書から派生した同じチーム ID が必要ですが、アドホック署名ではチーム ID が提供されません。'CodesignKey' を有効な Apple 署名 ID に設定してください。</value>
         <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.
 CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
+    </data>
+  <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

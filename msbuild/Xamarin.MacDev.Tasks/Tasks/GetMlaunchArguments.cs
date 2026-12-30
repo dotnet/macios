@@ -483,7 +483,8 @@ namespace Xamarin.MacDev.Tasks {
 
 		static string QuoteForShell (string argument)
 		{
-			return "'" + argument.Replace ("'", "'\\''") + "'";
+			// Avoid backslashes, because MSBuild may turn them into slashes when the command is written to a file.
+			return "'" + argument.Replace ("'", "'\"'\"'") + "'";
 		}
 
 		static string GetTerminalName (int fd)

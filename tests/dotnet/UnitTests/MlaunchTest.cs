@@ -246,6 +246,7 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
+			var outputPath = Path.Combine (Cache.CreateTemporaryDirectory (), "launch.sh");
 			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["EnableCodeSigning"] = "false"; // Skip code signing, since that would require making sure we have code signing configured on bots.
@@ -253,6 +254,7 @@ namespace Xamarin.Tests {
 			// Create the app manifest first, since it's required to compute the mlaunch run arguments
 			DotNet.Execute ("build", project_path, properties, target: "_DetectSdkLocations;_DetectAppManifest;_CompileAppManifest;_WriteAppManifest");
 
+			properties ["MlaunchRunScript"] = outputPath;
 			var rv = DotNet.Execute ("build", project_path, properties, assert_success: false, target: "ComputeMlaunchRunArguments");
 
 			if (rv.ExitCode != 0) {
@@ -282,6 +284,16 @@ namespace Xamarin.Tests {
 			}
 			expectedArguments.Append ($" --wait-for-exit:true");
 			Assert.That (mlaunchRunArguments, Does.Match (expectedArguments.ToString ()), "arguments");
+
+			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
+			var expectedScriptContents = new StringBuilder ();
+			expectedScriptContents.Append ($"^'{Regex.Escape (mlaunchPath)}' ");
+			expectedScriptContents.Append (isSim ? "'--launchsim' " : "'--launchdev' ");
+			expectedScriptContents.Append ($"'{Regex.Escape (appPath + "/")}'");
+			if (isSim)
+				expectedScriptContents.Append ($" '--device' '{device}'");
+			expectedScriptContents.Append (" '--wait-for-exit:true'$");
+			Assert.That (scriptContents, Does.Match (expectedScriptContents.ToString ()), "Script contents");
 		}
 
 		[Test]

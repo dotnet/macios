@@ -200,7 +200,7 @@
 		<PropertyGroup>
 			<!-- Keep explicit RunCommand or RunArguments overrides and the command set by ShowRunHelp. -->
 			<_RunShellCommand>$(RunCommand) $(RunArguments)</_RunShellCommand>
-			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And '$(RunCommand)' == '$(MlaunchPath)' And '$(RunArguments)' == '$(MlaunchRunArguments) -- '">$(_MlaunchRunShellCommand) --</_RunShellCommand>
+			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And $([System.String]::Equals('$(RunCommand)', '$(MlaunchPath)')) And $([System.String]::Equals('$(RunArguments)', '$(MlaunchRunArguments) -- '))">$(_MlaunchRunShellCommand) --</_RunShellCommand>
 		</PropertyGroup>
 		<Exec Command="$(_RunShellCommand)" WorkingDirectory="$(RunWorkingDirectory)" />
 	</Target>

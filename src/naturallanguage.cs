@@ -316,7 +316,7 @@ namespace NaturalLanguage {
 		/// <param name="unit">The unit, which covers the <paramref name="characterIndex" />, whose range to get.</param>
 		/// <summary>Returns the lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</summary>
 		/// <returns>The lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</returns>
-		/// <remarks>The <paramref name="unit" /> parameter has the wrong type, which means that this method doesn't work as expected.</remarks>
+		/// <remarks>This method doesn't work as expected, because the <paramref name="unit" /> parameter has the wrong type. Use <see cref="GetTokenRange(NSRange,NLTokenUnit)" /> with an empty range instead.</remarks>
 		[Export ("tokenRangeAtIndex:unit:")]
 		NSRange GetTokenRange (nuint characterIndex, NSString unit);
 
@@ -325,11 +325,11 @@ namespace NaturalLanguage {
 		NSString _DominantLanguage { get; }
 
 		/// <summary>Gets the dominant language for the tagged text.</summary>
-		///         <value>The dominant language for the tagged text.</value>
+		///         <value>The dominant language for the tagged text, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
-		/// <summary>Finds the tokens of the specified unit in a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <summary>Finds the tokens of the specified unit that intersect a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
 		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
@@ -339,7 +339,7 @@ namespace NaturalLanguage {
 		[Export ("enumerateTagsInRange:unit:scheme:options:usingBlock:")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
-		/// <summary>Finds the tokens of the specified unit in a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <summary>Finds the tokens of the specified unit that intersect a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
 		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
@@ -369,7 +369,7 @@ namespace NaturalLanguage {
 		[Wrap ("GetTag (characterIndex, unit, scheme.GetConstant ()!, out tokenRange)")]
 		NSString GetTag (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, out NSRange tokenRange);
 
-		/// <summary>Returns the tags for the tokens of the specified unit in a range of <see cref="String" />.</summary>
+		/// <summary>Returns the tags for the tokens of the specified unit that intersect a range of <see cref="String" />.</summary>
 		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
@@ -380,7 +380,7 @@ namespace NaturalLanguage {
 		[Export ("tagsInRange:unit:scheme:options:tokenRanges:")]
 		NSString [] GetTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, [NullAllowed] out NSValue [] tokenRanges);
 
-		/// <summary>Returns the tags for the tokens of the specified unit in a range of <see cref="String" />.</summary>
+		/// <summary>Returns the tags for the tokens of the specified unit that intersect a range of <see cref="String" />.</summary>
 		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
 		/// <param name="unit">The token unit.</param>
 		/// <param name="scheme">The tag scheme to use.</param>
@@ -467,7 +467,12 @@ namespace NaturalLanguage {
 		/// <param name="completionHandler">The callback to call, on an arbitrary thread, with the result of the request and any error that occurred.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
-		[Async]
+		[Async (XmlDocs = """
+			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+			<param name="language">The language whose assets to request.</param>
+			<param name="tagScheme">The tag scheme whose assets to request.</param>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If an error occurs, the task fails with an <see cref="NSErrorException" />.</returns>
+			""")]
 		[Export ("requestAssetsForLanguage:tagScheme:completionHandler:")]
 		void RequestAssets (NSString language, NSString tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
 
@@ -480,7 +485,7 @@ namespace NaturalLanguage {
 			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
 			<param name="language">The language whose assets to request.</param>
 			<param name="tagScheme">The tag scheme whose assets to request.</param>
-			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available.</returns>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If an error occurs, the task fails with an <see cref="NSErrorException" />.</returns>
 			""")]
 		[Wrap ("RequestAssets (language.GetConstant ()!, tagScheme.GetConstant ()!, completionHandler)")]
 		void RequestAssets (NLLanguage language, NLTagScheme tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);

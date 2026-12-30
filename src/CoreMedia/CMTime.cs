@@ -23,20 +23,19 @@ namespace CoreMedia {
 	public partial struct CMTime {
 		// CMTimeFlags -> uint32_t -> CMTime.h
 		/// <summary>An enumeration whose values are flags used by <see cref="CoreMedia.CMTime" />.</summary>
-		///     <remarks>To be added.</remarks>
 		[Flags]
 		public enum Flags : uint {
-			/// <summary>To be added.</summary>
+			/// <summary>The time is valid. This flag must be set, even if other flags are also set; otherwise the time is considered invalid.</summary>
 			Valid = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>The time has been rounded, or was derived from another rounded time.</summary>
 			HasBeenRounded = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>The time is positive infinity. The other fields of the time are ignored.</summary>
 			PositiveInfinity = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>The time is negative infinity. The other fields of the time are ignored.</summary>
 			NegativeInfinity = 8,
-			/// <summary>To be added.</summary>
+			/// <summary>The time is indefinite or unknown, such as the duration of a live broadcast. The other fields of the time are ignored.</summary>
 			Indefinite = 16,
-			/// <summary>To be added.</summary>
+			/// <summary>A mask of the flags that imply a value: <see cref="PositiveInfinity" />, <see cref="NegativeInfinity" />, and <see cref="Indefinite" />.</summary>
 			ImpliedValueFlagsMask = PositiveInfinity | NegativeInfinity | Indefinite,
 		}
 #if !COREBUILD

@@ -24,30 +24,29 @@ using System.Runtime.CompilerServices;
 using CoreFoundation;
 
 namespace SearchKit {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the type of a SearchKit index.</summary>
+	/// <remarks>Pass a value of this type to <see cref="SKIndex.CreateWithUrl" /> or <see cref="SKIndex.CreateWithMutableData" />.</remarks>
 	public enum SKIndexType {
-		/// <summary>To be added.</summary>
+		/// <summary>The index type is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>An inverted index, which maps terms to documents.</summary>
 		Inverted,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector index, which maps documents to terms.</summary>
 		Vector,
-		/// <summary>To be added.</summary>
+		/// <summary>An index with the capabilities of both an inverted index and a vector index.</summary>
 		InvertedVector,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies options for a search created with <see cref="SKIndex.Search" />.</summary>
 	[Flags]
 	public enum SKSearchOptions {
-		/// <summary>To be added.</summary>
+		/// <summary>The default search options.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Relevance scores are not computed, which makes the search faster.</summary>
 		NoRelevanceScores = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A space in the query means OR instead of AND.</summary>
 		SpaceMeansOr = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds documents similar to the query text.</summary>
 		FindSimilar = 1 << 2,
 	}
 

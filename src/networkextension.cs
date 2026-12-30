@@ -28,13 +28,13 @@ namespace NetworkExtension {
 	[ErrorDomain ("NEDNSProxyErrorDomain")]
 	[Native]
 	enum NEDnsProxyManagerError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration is invalid.</summary>
 		Invalid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration is not enabled.</summary>
 		Disabled = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration needs to be loaded from preferences.</summary>
 		Stale = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The DNS proxy configuration cannot be removed.</summary>
 		CannotBeRemoved = 4,
 	}
 
@@ -42,72 +42,76 @@ namespace NetworkExtension {
 	[NoTV]
 	[Native]
 	enum NEFilterAction : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an invalid filter action.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Allows the flow to continue.</summary>
 		Allow = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Drops the flow.</summary>
 		Drop = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Blocks the traffic and displays a blocked-content page to the user.</summary>
 		Remediate = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Passes the flow to the filter data provider for filtering.</summary>
 		FilterData = 4,
 	}
 
+	/// <summary>Specifies a TLS version for EAP-TLS authentication in an IKEv2 VPN.</summary>
 	[Native]
 	enum NEVpnIkev2TlsVersion : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the default TLS configuration.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.0.</summary>
 		Tls1_0 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.1.</summary>
 		Tls1_1 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.2.</summary>
 		Tls1_2 = 3,
 		/// <summary>Uses TLS 1.3.</summary>
 		[TV (27, 0), Mac (27, 0), iOS (27, 0), MacCatalyst (27, 0)]
 		Tls1_3 = 4,
 	}
 
+	/// <summary>Specifies the Extensible Authentication Protocol method for joining an enterprise Wi-Fi network.</summary>
 	[NoTV]
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationEapType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses EAP-TLS, which requires a client certificate by default.</summary>
 		Tls = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses EAP-TTLS, which protects an inner authentication method with a TLS tunnel.</summary>
 		Ttls = 21,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Protected EAP to carry an inner authentication method inside a TLS tunnel.</summary>
 		Peap = 25,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses EAP-FAST.</summary>
 		Fast = 43,
 	}
 
+	/// <summary>Specifies the authentication method used inside an EAP-TTLS tunnel.</summary>
 	[NoTV]
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationTtlsInnerAuthenticationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Password Authentication Protocol inside the tunnel.</summary>
 		Pap = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Challenge Handshake Authentication Protocol inside the tunnel.</summary>
 		Chap = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Microsoft CHAP inside the tunnel.</summary>
 		MSChap = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses Microsoft CHAP version 2 inside the tunnel.</summary>
 		MSChapv2 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses EAP inside the tunnel. This is the default.</summary>
 		Eap = 4,
 	}
 
+	/// <summary>Specifies a TLS version for the EAP handshake when joining a Wi-Fi network.</summary>
 	[NoTV]
 	[NoMac]
 	[Native]
 	enum NEHotspotConfigurationEapTlsVersion : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.0 for the EAP handshake.</summary>
 		Tls1_0 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.1 for the EAP handshake.</summary>
 		Tls1_1 = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses TLS 1.2 for the EAP handshake. This is the default.</summary>
 		Tls1_2 = 2,
 	}
 
@@ -117,38 +121,41 @@ namespace NetworkExtension {
 	[Native]
 	[ErrorDomain ("NEHotspotConfigurationErrorDomain")]
 	public enum NEHotspotConfigurationError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi configuration is invalid.</summary>
 		Invalid = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The network name (SSID) is invalid.</summary>
 		InvalidSsid = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi Protected Access passphrase is invalid.</summary>
 		InvalidWpaPassphrase = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wired Equivalent Privacy passphrase is invalid.</summary>
 		InvalidWepPassphrase = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The Extensible Authentication Protocol settings are invalid.</summary>
 		InvalidEapSettings = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The Hotspot 2.0 settings are invalid.</summary>
 		InvalidHS20Settings = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The Hotspot 2.0 domain name is invalid.</summary>
 		InvalidHS20DomainName = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied the request to apply the Wi-Fi configuration.</summary>
 		UserDenied = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>An internal error prevented the Wi-Fi operation from completing.</summary>
 		Internal = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>A Wi-Fi configuration request is already pending.</summary>
 		Pending = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The app cannot change a Wi-Fi configuration managed by a carrier or device management system.</summary>
 		SystemConfiguration = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The Wi-Fi operation failed for an unknown reason.</summary>
 		Unknown = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The <c>JoinOnce</c> option is not supported for EAP configurations.</summary>
 		JoinOnceNotSupported = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>The device is already associated with the network.</summary>
 		AlreadyAssociated = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The app must be in the foreground to apply the Wi-Fi configuration.</summary>
 		ApplicationIsNotInForeground = 14,
+		/// <summary>The network name prefix is invalid.</summary>
 		InvalidSsidPrefix = 15,
+		/// <summary>The user has not authorized the accessory.</summary>
 		UserUnauthorized = 16,
+		/// <summary>The system refused to configure the accessory network.</summary>
 		SystemDenied = 17,
 	}
 

@@ -235,6 +235,13 @@
 			<_IPadAppOnMacSymlinkSource>Wrapper/$(_AppBundleName).app</_IPadAppOnMacSymlinkSource>
 			<_IPadAppOnMacSymlinkDestination>$(_IPadAppOnMacBundle)/WrappedBundle</_IPadAppOnMacSymlinkDestination>
 		</PropertyGroup>
+		<!-- Delete older wrappers. macOS mounts the wrapper of a running app, so keep those that are mounted. -->
+		<Exec
+			Condition="Exists('$(IntermediateOutputPath)ipad-on-mac')"
+			Command="cd '$(IntermediateOutputPath.Replace(`'`, `'\''`))ipad-on-mac' &amp;&amp; for wrapper in *; do /sbin/mount | grep -qF &quot;/$wrapper/&quot; || rm -rf &quot;$wrapper&quot;; done"
+			IgnoreExitCode="true"
+			IgnoreStandardErrorWarningFormat="true"
+		/>
 		<MakeDir Directories="$(_IPadAppOnMacBundle)/Wrapper" />
 		<Ditto Source="$(_AppBundlePath)" Destination="$(_IPadAppOnMacBundle)/Wrapper/$(_AppBundleName).app">
 			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />

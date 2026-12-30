@@ -62,11 +62,11 @@ public class RunIPadAppOnMacTest {
 		DotNet.AssertBuild (project, target: "_PrepareIPadAppOnMac");
 		var secondWrapper = Path.Combine (directory, File.ReadAllText (Path.Combine (directory, "wrapper-path.txt")).Trim ());
 		Assert.That (secondWrapper, Is.Not.EqualTo (wrapper), "each invocation must create a fresh wrapper");
-		Assert.That (Directory.Exists (wrapper), Is.True, "previous wrapper must not be modified");
+		Assert.That (Directory.Exists (wrapper), Is.False, "older wrapper deleted");
+		Assert.That (Directory.Exists (secondWrapper), Is.True, "current wrapper kept");
 
 		DotNet.AssertBuild (project, target: "Clean");
-		Assert.That (Directory.Exists (wrapper), Is.False, "first wrapper cleaned");
-		Assert.That (Directory.Exists (secondWrapper), Is.False, "second wrapper cleaned");
+		Assert.That (Directory.Exists (secondWrapper), Is.False, "wrapper cleaned");
 	}
 
 	[TestCase ("ios-arm64")]

@@ -120,6 +120,11 @@ This builds the project for `ios-arm64` before launching it. Use `--no-build` to
 launch an existing device build without rebuilding. An explicitly selected
 simulator runtime identifier excludes the Mac destination.
 
+`dotnet run` selects a destination automatically only when a single one is
+listed. The Mac is always listed for eligible projects, so if you also have one
+device connected, `dotnet run` asks which one to use, or fails if it can't ask
+(in a script, for example). Use `--device` to avoid this.
+
 The equivalent build-first MSBuild target is:
 
 ```dotnetcli
@@ -137,7 +142,8 @@ The target creates a fresh wrapper around a copy of the signed app in the
 intermediate output directory, then launches the wrapper with macOS Launch
 Services. The original app bundle is not modified. A new wrapper is required
 for each invocation because macOS protects previously launched iOS app bundles
-against in-place updates. `Clean` removes these wrappers.
+against in-place updates. Each launch deletes older wrappers, except those whose
+app is still running. `Clean` removes all of them.
 
 By default, the target waits for the app to exit. Set `WaitForExit=false` to return
 after launching. Standard output and standard error are forwarded to the current
@@ -148,7 +154,8 @@ its input. Application arguments after `dotnet run --` and
 This target does not attach a managed debugger.
 
 The app is always launched using the macOS `open` command, so setting
-`RunWithOpen=false` is an error.
+`RunWithOpen=false` is an error. The [limitations of `open`](build-properties.md#runwithopen)
+also apply here.
 
 This target does not add `dotnet test` integration for this destination.
 Launching a test app with `dotnet run` does not establish the `dotnet test`

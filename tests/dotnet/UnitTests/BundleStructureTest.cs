@@ -642,9 +642,11 @@ namespace Xamarin.Tests {
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (ReadArchitectures (), Is.EquivalentTo (thinnedArchitectures), "Thinning enabled");
 
-			var timestamp = File.GetLastWriteTimeUtc (framework);
+			// The framework binary is a symlink into Versions/, so check the actual file.
+			var binary = File.ResolveLinkTarget (framework, returnFinalTarget: true)?.FullName ?? framework;
+			var timestamp = File.GetLastWriteTimeUtc (binary);
 			DotNet.AssertBuild (projectPath, properties);
-			Assert.That (File.GetLastWriteTimeUtc (framework), Is.EqualTo (timestamp), "Unchanged rebuild did not rewrite the framework");
+			Assert.That (File.GetLastWriteTimeUtc (binary), Is.EqualTo (timestamp), "Unchanged rebuild did not rewrite the framework");
 
 			properties ["SkipLibraryThinning"] = "true";
 			DotNet.AssertBuild (projectPath, properties);

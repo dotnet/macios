@@ -94,6 +94,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var plist = Path.Combine (frameworks, "Flat.framework", "Info.plist");
 			File.WriteAllText (plist, "<plist />");
 
+			// Too short to be a universal binary, despite the magic number.
+			var resource = Path.Combine (frameworks, "Flat.framework", "Resource.bin");
+			File.WriteAllBytes (resource, new byte [] { 0xCA, 0xFE, 0xBA, 0xBE });
+
 			Copy (frameworks, destination, "ARM64");
 
 			Assert.That (GetArchitectures (flat), Is.EqualTo ("ARM64, x86_64"), "Source is unchanged");
@@ -111,6 +115,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (File.GetLastWriteTimeUtc (copiedThin), Is.EqualTo (thinTimestamp), "Thin timestamp");
 			Assert.That (GetArchitectures (Path.Combine (destination, "Other.framework", "Other")), Is.EqualTo ("x86_64"), "Other");
 			Assert.That (File.ReadAllText (Path.Combine (destination, "Flat.framework", "Info.plist")), Is.EqualTo ("<plist />"), "Info.plist");
+			Assert.That (File.ReadAllBytes (Path.Combine (destination, "Flat.framework", "Resource.bin")), Is.EqualTo (File.ReadAllBytes (resource)), "Short resource");
 		}
 
 		[Test]

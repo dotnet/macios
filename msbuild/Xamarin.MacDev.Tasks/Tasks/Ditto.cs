@@ -152,6 +152,7 @@ namespace Xamarin.MacDev.Tasks {
 			try {
 				var target = (Abi) Enum.Parse (typeof (Abi), architectures.Replace (';', ','), ignoreCase: true) & Abi.ArchMask;
 				CopyEntry (source, destination, target, copiedFiles, cancellation.Token);
+				cancellation.Token.ThrowIfCancellationRequested ();
 				if (copiedFiles is not null)
 					CopiedFiles = copiedFiles.ToArray ();
 				return true;

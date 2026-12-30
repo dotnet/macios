@@ -314,7 +314,8 @@ namespace Xamarin {
 		{
 			removed = kept = Abi.None;
 			using var input = File.OpenRead (source);
-			if (input.Length < 4)
+			// A universal header is at least 8 bytes (magic and architecture count).
+			if (input.Length < 8)
 				return false;
 
 			using var reader = new BinaryReader (input);

@@ -2022,6 +2022,10 @@ CodesignKey and Team ID should not be translated.</comment>
         <comment>{0} - The path to the native library manifest.
 {1} - The filename of the native library.</comment>
     </data>
+    <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
+    </data>
     <data name="E7301" xml:space="preserve">
         <value>RunProcess accepts either Arguments or ArgumentList, but not both.</value>
     </data>

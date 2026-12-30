@@ -414,7 +414,7 @@
         <value>Zadanému zřizovacímu profilu {0} neodpovídají žádné podpisové identity {1}.</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Našly se {0} zřizovací profily odpovídající názvu '{1}'. Místo toho nastavte vlastnost CodesignProvision na UUID požadovaného profilu: '{2}'.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>'{0}' xcframework nepodporuje požadované architektury '{1}' pro '{2}' platformy a varianty platformy '{3}'. Podporované architektury: '{4}' Obraťte se na dodavatele xcframework a získejte verzi, která podporuje tyto architektury.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Konfliktní možnosti {0} a {1}. {1} se bude ignorovat.</value>
@@ -1658,7 +1658,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Neplatná hodnota pro MtouchHttpClientHandler ({0}), musí být buď NSUrlSessionHandler, nebo CFNetworkHandler (nebo vůbec nenastavená).</value>
     </data>
   <data name="E7295" xml:space="preserve">
-        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <value>Balíček „{0}“ povoluje zabezpečený modul runtime s ad hoc podepisováním a obsahuje nativní kód v balíčku („{1}“). Ověření knihoven v zabezpečeném modulu runtime vyžaduje, aby aplikace a nativní kód v balíčku měly stejné ID týmu odvozené z certifikátu, které ad hoc podpisy neposkytují. Nastavte „CodesignKey“ na platnou podpisovou identitu Apple.</value>
         <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.

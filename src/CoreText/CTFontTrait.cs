@@ -92,32 +92,31 @@ namespace CoreText {
 	}
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTFontTraits.h
-	/// <summary>An enumeration whose values specify the serif style of a <see cref="CoreText.CTFont" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Classifies a font by the visual style of its glyphs.</summary>
 	public enum CTFontStylisticClass : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>No class is specified. Equivalent to <see cref="Unknown" />.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The font's stylistic class is unknown or unclassified.</summary>
 		Unknown = ((uint) 0 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A serif design with low stroke contrast and typically diagonal stress.</summary>
 		OldStyleSerifs = ((uint) 1 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A serif design with more stroke contrast and more upright stress than an old-style design.</summary>
 		TransitionalSerifs = ((uint) 2 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A serif design with strong stroke contrast, vertical stress, and typically thin serifs.</summary>
 		ModernSerifs = ((uint) 3 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A design with heavy, bracketed serifs.</summary>
 		ClarendonSerifs = ((uint) 4 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A design with thick, blocklike serifs.</summary>
 		SlabSerifs = ((uint) 5 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A serif design with unconventional letter or serif shapes.</summary>
 		FreeformSerifs = ((uint) 7 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A design without serifs.</summary>
 		SansSerif = ((uint) 8 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A decorative design typically intended for display use.</summary>
 		Ornamentals = ((uint) 9 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A design that resembles handwriting or calligraphy.</summary>
 		Scripts = ((uint) 10 << CTFontTraits.ClassMaskShift),
-		/// <summary>To be added.</summary>
+		/// <summary>A design whose glyphs primarily represent symbols rather than ordinary letters.</summary>
 		Symbolic = ((uint) 12 << CTFontTraits.ClassMaskShift),
 	}
 

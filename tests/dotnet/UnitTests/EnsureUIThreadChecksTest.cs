@@ -47,6 +47,7 @@ namespace Xamarin.Tests {
 			Clean (projectPath);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["CheckForEventAndDelegateMismatches"] = "true";
+			properties ["CheckForIllegalCrossThreadCalls"] = "true";
 			properties ["TestEventDelegateOptOut"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 

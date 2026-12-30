@@ -6,6 +6,10 @@ namespace NaturalLanguage {
 
 	public partial class NLEmbedding {
 
+		/// <summary>Gets the vector for the specified string.</summary>
+		/// <param name="string">The string whose vector to get.</param>
+		/// <param name="vector">When this method returns, the vector for <paramref name="string" />, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</param>
+		/// <returns><see langword="true" /> if the vector was found; otherwise, <see langword="false" />.</returns>
 		unsafe public bool TryGetVector (string @string, out float []? vector)
 		{
 			var result = false;

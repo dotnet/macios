@@ -688,57 +688,109 @@ namespace NaturalLanguage {
 
 	delegate void NLEnumerateNeighborsHandler (string neighbor, /* NLDistance */ double distance, ref bool stop);
 
+	/// <summary>Maps strings to vectors, so that similar strings can be found by their distance from each other in the vector space.</summary>
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NLEmbedding {
 
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("wordEmbeddingForLanguage:")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language);
 
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[Static]
 		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NLLanguage language);
 
+		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("wordEmbeddingForLanguage:revision:")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language, nuint revision);
 
+		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[Static]
 		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NLLanguage language, nuint revision);
 
+		/// <summary>Loads a custom word embedding from the specified file.</summary>
+		/// <param name="url">The location of the compiled word embedding.</param>
+		/// <param name="error">If the embedding could not be loaded, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if the embedding could not be loaded.</returns>
 		[Static]
 		[Export ("embeddingWithContentsOfURL:error:")]
 		[return: NullAllowed]
 		NLEmbedding GetEmbedding (NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Checks whether the vocabulary of the embedding contains the specified string.</summary>
+		/// <param name="string">The string to look for.</param>
+		/// <returns><see langword="true" /> if the vocabulary contains <paramref name="string" />; otherwise, <see langword="false" />.</returns>
 		[Export ("containsString:")]
 		bool Contains (string @string);
 
+		/// <summary>Returns the distance between two strings in the vector space of the embedding.</summary>
+		/// <param name="firstString">The first string.</param>
+		/// <param name="secondString">The second string.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />.</returns>
 		[Export ("distanceBetweenString:andString:distanceType:")]
 		double GetDistance (string firstString, string secondString, NLDistanceType distanceType);
 
+		/// <summary>Finds the nearest neighbors of the specified string, and calls a handler for each of them.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Finds the nearest neighbors of the specified string within a maximum distance, and calls a handler for each of them.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Returns the nearest neighbors of the specified string.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
 		[Export ("neighborsForString:maximumCount:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, NLDistanceType distanceType);
 
+		/// <summary>Returns the nearest neighbors of the specified string within a maximum distance.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
 		[Export ("neighborsForString:maximumCount:maximumDistance:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 
+		/// <summary>Returns the vector for the specified string.</summary>
+		/// <param name="string">The string whose vector to get.</param>
+		/// <returns>The vector for <paramref name="string" />, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
 		[Export ("vectorForString:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (float []))]
@@ -749,69 +801,134 @@ namespace NaturalLanguage {
 		[Export ("getVector:forString:")]
 		bool GetVector (IntPtr /* float[] */ vector, string @string);
 
+		/// <summary>Finds the nearest neighbors of the specified vector, and calls a handler for each of them.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Finds the nearest neighbors of the specified vector within a maximum distance, and calls a handler for each of them.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Returns the nearest neighbors of the specified vector.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance.</returns>
 		[Export ("neighborsForVector:maximumCount:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType);
 
+		/// <summary>Returns the nearest neighbors of the specified vector within a maximum distance.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance.</returns>
 		[Export ("neighborsForVector:maximumCount:maximumDistance:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 
+		/// <summary>Gets the number of dimensions of the vectors in the embedding.</summary>
+		/// <value>The number of dimensions of the vectors in the embedding.</value>
 		[Export ("dimension")]
 		nuint Dimension { get; }
 
+		/// <summary>Gets the number of words in the vocabulary of the embedding.</summary>
+		/// <value>The number of words in the vocabulary of the embedding.</value>
 		[Export ("vocabularySize")]
 		nuint VocabularySize { get; }
 
+		/// <summary>Gets the language of the embedding.</summary>
+		/// <value>The language of the embedding, or <see langword="null" /> if the embedding doesn't have a language.</value>
 		[NullAllowed, Export ("language")]
 		[BindAs (typeof (NLLanguage?))]
 		NSString Language { get; }
 
+		/// <summary>Gets the revision of the embedding.</summary>
+		/// <value>The revision of the embedding.</value>
 		[Export ("revision")]
 		nuint Revision { get; }
 
+		/// <summary>Returns the revisions of the built-in word embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("supportedRevisionsForLanguage:")]
 		NSIndexSet GetSupportedRevisions (NSString language);
 
+		/// <summary>Returns the revisions of the built-in word embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[Static]
 		[Wrap ("GetSupportedRevisions (language.GetConstant ()!)")]
 		NSIndexSet GetSupportedRevisions (NLLanguage language);
 
+		/// <summary>Returns the current revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("currentRevisionForLanguage:")]
 		nuint GetCurrentRevision (NSString language);
 
+		/// <summary>Returns the current revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[Static]
 		[Wrap ("GetCurrentRevision (language.GetConstant ()!)")]
 		nuint GetCurrentRevision (NLLanguage language);
 
+		/// <summary>Creates a custom word embedding from the specified words and vectors, and writes it to a file.</summary>
+		/// <param name="dictionary">A dictionary that maps each word to its vector.</param>
+		/// <param name="language">The language of the embedding, or <see langword="null" /> if it doesn't have a language.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <param name="url">The location of the file to write.</param>
+		/// <param name="error">If the embedding could not be written, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns><see langword="true" /> if the embedding was written successfully; otherwise, <see langword="false" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("writeEmbeddingForDictionary:language:revision:toURL:error:")]
 		bool Write (NSDictionary dictionary, [NullAllowed] NSString language, nuint revision, NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Creates a custom word embedding from the specified words and vectors, and writes it to a file.</summary>
+		/// <param name="dictionary">A dictionary that maps each word to its vector.</param>
+		/// <param name="language">The language of the embedding, or <see langword="null" /> if it doesn't have a language.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <param name="url">The location of the file to write.</param>
+		/// <param name="error">If the embedding could not be written, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns><see langword="true" /> if the embedding was written successfully; otherwise, <see langword="false" />.</returns>
 		[Static]
 		[Wrap ("Write (dictionary.GetDictionary ()!, language.HasValue ? language.Value.GetConstant () : null, revision, url, out error)")]
 		bool Write (NLVectorDictionary dictionary, NLLanguage? language, nuint revision, NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Returns the current revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Export ("currentSentenceEmbeddingRevisionForLanguage:")]
 		nuint GetCurrentSentenceEmbeddingRevision (NSString language);
 
+		/// <summary>Returns the current revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Wrap ("GetCurrentSentenceEmbeddingRevision (language.GetConstant ()!)")]
 		nuint GetCurrentSentenceEmbeddingRevision (NLLanguage language);
 
+		/// <summary>Returns the built-in sentence embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
@@ -819,12 +936,19 @@ namespace NaturalLanguage {
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NSString language);
 
+		/// <summary>Returns the built-in sentence embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Wrap ("GetSentenceEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NLLanguage language);
 
+		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
@@ -832,18 +956,28 @@ namespace NaturalLanguage {
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NSString language, nuint revision);
 
+		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Wrap ("GetSentenceEmbedding (language.GetConstant ()!, revision)")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NLLanguage language, nuint revision);
 
+		/// <summary>Returns the revisions of the built-in sentence embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Export ("supportedSentenceEmbeddingRevisionsForLanguage:")]
 		NSIndexSet GetSupportedSentenceEmbeddingRevisions (NSString language);
 
+		/// <summary>Returns the revisions of the built-in sentence embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Wrap ("GetSupportedSentenceEmbeddingRevisions (language.GetConstant ()!)")]

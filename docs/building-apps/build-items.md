@@ -603,6 +603,13 @@ Applicable to all platforms.
 `<XcodeProject>` can be used to build and consume the outputs
 of Xcode framework projects created in Xcode or elsewehere.
 
+Building these items from Windows requires a connection to a Mac. For iOS binding
+projects built using Pair to Mac, the Xcode project sources are copied to the
+Mac and built there. The Mac zips the resulting XCFrameworks, and the
+`.xcframework.zip` files are copied back to Windows to create the binding
+resource packages. Apps use the XCFrameworks on the Mac directly, so nothing
+is zipped or copied back to Windows.
+
 The `Include` metadata should point to the path of the XCODEPROJ file to be built.
 
 ```xml

@@ -73,22 +73,10 @@ namespace Xamarin.Tests {
 			string Framework (string name) => isDesktop ? $"/System/Library/Frameworks/{name}.framework/Versions/A/{name}" : $"/System/Library/Frameworks/{name}.framework/{name}";
 
 			var rv = new List<string> {
-				// ILCompiler (Microsoft.NETCore.Native.Unix.targets) adds these frameworks unconditionally.
-				Framework ("CryptoKit"),
-				Framework ("Network"),
-				// ILCompiler adds these libraries unconditionally on Apple platforms.
-				"/usr/lib/swift/libswiftCore.dylib",
-				"/usr/lib/swift/libswiftFoundation.dylib",
 			};
 			// ILCompiler adds Security on all platforms, but only macOS and Mac Catalyst use it.
 			if (!isDesktop)
 				rv.Add (Framework ("Security"));
-			// ILCompiler adds -lz when using the system zlib, which it does on all platforms except macOS.
-			if (platform != ApplePlatform.MacOSX)
-				rv.Add ("/usr/lib/libz.1.dylib");
-			// ILCompiler adds GSS on all platforms except tvOS.
-			if (platform != ApplePlatform.TVOS)
-				rv.Add (Framework ("GSS"));
 			switch (platform) {
 			case ApplePlatform.MacCatalyst:
 				// The static registrar registers AppKit.ActionDispatcher, which pulls in AppKit.

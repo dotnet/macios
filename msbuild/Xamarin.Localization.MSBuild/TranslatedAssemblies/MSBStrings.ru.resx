@@ -414,7 +414,7 @@
         <value>Ни одно удостоверение подписывания {0} не соответствует указанному профилю обеспечения "{1}".</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Найдено {0} профилей подготовки, соответствующих имени '{1}'. Вместо этого задайте для свойства CodesignProvision идентификатор UUID нужного профиля: '{2}'.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>XCFRAMEWORK '{0}' не поддерживает запрошенные архитектуры '{1}' для '{2}' платформы и варианта платформы '{3}'. Поддерживаемые архитектуры: '{4}'. Обратитесь к поставщику xcframework, чтобы получить версию, поддерживающую эти архитектуры.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Конфликтующие параметры "{0}" и "{1}". "{1}" будет пропущен.</value>
@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>Пропуск '{0}' метаданных для '{1}' собственной ссылки в пакете ресурсов привязки '{2}': эти метаданные вычисляются сборкой и не могут быть установлены в манифесте пакета ресурсов привязки.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>Недопустимый '{0}' собственной ссылки в '{1}' пакета ресурсов привязки: имя должно быть относительным путем без сегментов "..".</value>
@@ -1658,10 +1658,15 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Недопустимое значение для "MtouchHttpClientHandler" ("{0}", должно быть "NSUrlSessionHandler" или "CFNetworkHandler" (или не задано).</value>
     </data>
   <data name="E7295" xml:space="preserve">
-        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <value>Пакет "{0}" включает защищенную среду выполнения с незапланированной подписью и содержит собственный код в пакете ("{1}"). Для проверки библиотек в защищенной среде выполнения требуется, чтобы приложение и собственный код в пакете использовали одинаковый идентификатор команды, выведенный из сертификата. Незапланированные подписи не предоставляют такой идентификатор. Настройте для CodesignKey допустимое удостоверение подписи Apple.</value>
         <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.
 CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
     </data>
 </root>

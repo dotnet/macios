@@ -14792,8 +14792,6 @@ M:NaturalLanguage.NLGazetteer.GetLabel(System.String)
 M:NaturalLanguage.NLGazetteer.Write(NaturalLanguage.NLStrongDictionary,System.Nullable{NaturalLanguage.NLLanguage},Foundation.NSUrl,Foundation.NSError@)
 M:NaturalLanguage.NLModel.GetPredictedLabelHypotheses(System.String,System.UIntPtr)
 M:NaturalLanguage.NLModel.GetPredictedLabelHypotheses(System.String[],System.UIntPtr)
-M:NaturalLanguage.NLStrongDictionary.#ctor
-M:NaturalLanguage.NLStrongDictionary.#ctor(Foundation.NSDictionary)
 M:NaturalLanguage.NLTagger.GetGazetteers(NaturalLanguage.NLTagScheme)
 M:NaturalLanguage.NLTagger.GetTagHypotheses(System.UIntPtr,NaturalLanguage.NLTokenUnit,NaturalLanguage.NLTagScheme,System.UIntPtr,Foundation.NSRange@)
 M:NaturalLanguage.NLTagger.GetTagHypotheses(System.UIntPtr,NaturalLanguage.NLTokenUnit,NaturalLanguage.NLTagScheme,System.UIntPtr)
@@ -37736,8 +37734,6 @@ P:NaturalLanguage.NLEmbedding.Revision
 P:NaturalLanguage.NLEmbedding.VocabularySize
 P:NaturalLanguage.NLGazetteer.Data
 P:NaturalLanguage.NLGazetteer.Language
-P:NaturalLanguage.NLStrongDictionary.Item(Foundation.NSString)
-P:NaturalLanguage.NLStrongDictionary.Item(System.String)
 P:NaturalLanguage.NLVectorDictionary.Item(Foundation.NSString)
 P:NaturalLanguage.NLVectorDictionary.Item(System.String)
 P:NearbyInteraction.INIDeviceCapability.SupportsBluetoothChannelSounding
@@ -49167,7 +49163,6 @@ T:NaturalLanguage.NLContextualEmbeddingResult
 T:NaturalLanguage.NLEmbedding
 T:NaturalLanguage.NLEnumerateNeighborsHandler
 T:NaturalLanguage.NLGazetteer
-T:NaturalLanguage.NLStrongDictionary
 T:NaturalLanguage.NLVectorDictionary
 T:NaturalLanguage.TokenVectorEnumeratorHandler
 T:NearbyInteraction.NIAlgorithmConvergence

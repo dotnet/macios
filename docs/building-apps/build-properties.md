@@ -1034,8 +1034,9 @@ If a project is a binding project.
 
 Whether a library project built on Windows connects to the Mac.
 
-By default, library projects are built locally on Windows, and app projects
-connect to the Mac. Set this property to `true` to make a library project
+By default, library projects are built locally on Windows (unless they have
+[XcodeProject](build-items.md#xcodeproject) items), and app projects connect to
+the Mac. Set this property to `true` to make a library project
 connect to the Mac anyway, for example to run custom targets on the Mac.
 
 This property may be removed in the future. If you need to set it, please

@@ -67,6 +67,30 @@ namespace Xamarin.Tests {
 		}
 
 		[Test]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", null)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", "true")]
+		public void BindInitOnlyProperty (ApplePlatform platform, string runtimeIdentifiers, string? publishTrimmed)
+		{
+			// If PublishTrimmed=true, .NET enables a source generator that ignores init-only properties when binding
+			// configuration to an existing object. Check that we don't.
+			var configuration = "Release";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var project_path = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: configuration);
+			Clean (project_path);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = configuration;
+			properties ["AdditionalDefineConstants"] = "BIND_INIT_ONLY_PROPERTY";
+			if (publishTrimmed is not null)
+				properties ["PublishTrimmed"] = publishTrimmed;
+
+			var rv = DotNet.AssertBuild (project_path, properties);
+			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_RunILLink", "The trimmer should have executed.");
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifiers, GetNativeExecutable (platform, appPath));
+		}
+
+		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]
 		public void SkipTrimmerWhenNotTrimming (ApplePlatform platform, string runtimeIdentifiers)
 		{

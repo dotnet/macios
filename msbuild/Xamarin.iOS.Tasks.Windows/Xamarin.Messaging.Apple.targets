@@ -22,7 +22,7 @@
 		<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And ('$(BundleOriginalResources)' != 'true' Or '$(_CanOutputAppBundle)' == 'true')">True</IsRemoteBuild>
 	</PropertyGroup>
 
-	<Target Name="EvaluateRemoteBuild">
+	<Target Name="EvaluateRemoteBuild" BeforeTargets="EnsureMacConnection">
 		<PropertyGroup>
 			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And '@(XcodeProject->Count())' != '0'">True</IsRemoteBuild>
 			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == ''">False</IsRemoteBuild>

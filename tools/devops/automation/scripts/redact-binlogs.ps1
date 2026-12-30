@@ -39,26 +39,31 @@ try {
   </packageSources>
 </configuration>
 '@
-    & $DotnetPath new tool-manifest
-    if ($LASTEXITCODE -ne 0) {
-        throw "Could not create the binlogtool manifest (exit code $LASTEXITCODE)."
-    }
-    & $DotnetPath tool install binlogtool --local --version 1.0.34 --configfile NuGet.config --allow-roll-forward
+    & $DotnetPath tool install binlogtool --tool-path tools --version 1.0.34 --configfile NuGet.config
     if ($LASTEXITCODE -ne 0) {
         throw "Could not install binlogtool (exit code $LASTEXITCODE)."
+    }
+    $binlogTool = @(Get-ChildItem -LiteralPath tools -Recurse -Force -File -Filter BinlogTool.dll)
+    if ($binlogTool.Count -ne 1) {
+        throw "Could not find BinlogTool.dll ($($binlogTool.Count) matches)."
     }
 
     if ($binlogs | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) {
         throw 'Cannot redact a linked binlog.'
     }
 
-    # Pass the secrets in a response file (one argument per line) to keep them off the command line,
-    # and redact all binlogs in a single run.
+    # Pass the secrets in a response file to keep them off the command line, and redact all binlogs in a
+    # single run. binlogtool splits the response file on whitespace, so quote every argument.
+    $arguments = @('--in-place') + @($binlogs | ForEach-Object { "--input:$($_.FullName)" }) + $tokens
+    if ($arguments | Where-Object { $_ -match '["\r\n]' }) {
+        throw 'Cannot redact a secret or path that contains a double quote or a line break.'
+    }
     $responseFile = Join-Path $toolDirectory 'redact.rsp'
-    Set-Content -LiteralPath $responseFile -Value (@('--in-place') + @($binlogs | ForEach-Object { "--input:$($_.FullName)" }) + $tokens)
+    Set-Content -LiteralPath $responseFile -Value ($arguments | ForEach-Object { "`"$_`"" })
 
-    # Tool diagnostics can contain unredacted data.
-    & $DotnetPath tool run binlogtool redact "@$responseFile" *> $null
+    # Run the tool directly: 'dotnet tool run' would expand the response file and pass the secrets
+    # on the tool's command line. Tool diagnostics can contain unredacted data.
+    & $DotnetPath exec --roll-forward Major $binlogTool[0].FullName redact "@$responseFile" *> $null
     if ($LASTEXITCODE -ne 0) {
         throw "Could not redact the binlogs (exit code $LASTEXITCODE)."
     }

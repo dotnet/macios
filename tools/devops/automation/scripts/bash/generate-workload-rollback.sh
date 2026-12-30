@@ -40,7 +40,7 @@ done
 # Only workloads that use mlaunch depend on the shared Apple tools manifest.
 var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=DOTNET_MOBILE_PLATFORMS)
 if test -n "${var#*=}"; then
-    var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" -f Makefile -f ../../mk/xamarin.mk print-variable VARIABLE=MLAUNCH_NUGET_VERSION)
+    var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=APPLE_MANIFEST_VERSION_NO_METADATA)
     echo "\"microsoft.net.sdk.apple\": \"${var#*=}/$MACIOS_MANIFEST_VERSION_BAND\"," >> "$WORKLOAD_DST"
 fi
 

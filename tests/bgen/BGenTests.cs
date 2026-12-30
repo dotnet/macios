@@ -605,7 +605,7 @@ namespace Test {
 			Assert.That (GetAttributes ("PlainProtocol_Extensions"), Is.Empty, "Plain");
 			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios15.0\")]"), "Deprecated at minimum");
 			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedAtMinimumProtocol")), "Deprecated at minimum: same as interface");
-			Assert.That (GetAttributes ("IObsoletedBeforeMinimumProtocol"), Does.Contain ("[UnsupportedOSPlatform(\"tvos15.0\")]"), "Obsoleted before minimum");
+			Assert.That (GetAttributes ("IObsoletedBeforeMinimumProtocol"), Does.Contain ("[UnsupportedOSPlatform(\"tvos14.0\")]"), "Obsoleted before minimum");
 			Assert.That (GetAttributes ("ObsoletedBeforeMinimumProtocol_Extensions"), Is.EqualTo (GetAttributes ("IObsoletedBeforeMinimumProtocol")), "Obsoleted before minimum: same as interface");
 			Assert.That (GetAttributes ("IntroducedAtMinimumProtocol_Extensions"), Is.Empty, "Introduced at minimum");
 			Assert.That (GetAttributes ("UnavailableProtocol_Extensions"), Is.Empty, "Unavailable");

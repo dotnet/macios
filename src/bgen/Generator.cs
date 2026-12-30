@@ -410,7 +410,7 @@ public partial class Generator : IMemberGatherer {
 		return type.Assembly.GetType (type.FullName + "Extensions") is not null;
 	}
 
-	string GetToBindAsWrapper (MethodInfo mi, MemberInformation? minfo = null, ParameterInfo? pi = null)
+	void AppendToBindAsConversion (MethodInfo mi, string? name, StringBuilder convs, StringBuilder disposes, MemberInformation? minfo = null, ParameterInfo? pi = null)
 	{
 		BindAsAttribute attrib;
 		Type originalType;
@@ -442,6 +442,7 @@ public partial class Generator : IMemberGatherer {
 		var parameterName = pi is not null ? pi.Name.GetSafeParamName () : "value";
 		var denullify = isNullable ? ".Value" : string.Empty;
 		var nullCheck = isNullable ? $"{parameterName} is null ? null : " : string.Empty;
+		var ownsWrapper = true;
 
 		if (isNullable || !isValueType)
 			temp = string.Format ("{0} is null ? null : ", parameterName);
@@ -457,6 +458,7 @@ public partial class Generator : IMemberGatherer {
 				throw GetBindAsException ("box", retType.Name, originalType.Name, "container", minfo?.mi, pi);
 			}
 		} else if (originalType == TypeCache.NSString && IsSmartEnum (retType)) {
+			ownsWrapper = false;
 			temp = isNullable ? $"{parameterName} is null ? null : " : string.Empty;
 			temp += $"{TypeManager.FormatType (retType.DeclaringType, retType)}Extensions.GetConstant ({parameterName}{denullify});";
 		} else if (originalType.IsArray && originalType.GetArrayRank () == 1) {
@@ -487,7 +489,10 @@ public partial class Generator : IMemberGatherer {
 		} else
 			throw new BindingException (1048, true, retType.Name);
 
-		return temp;
+		var wrapperName = $"nsb_{name}";
+		convs.AppendLine ($"{(ownsWrapper ? "using " : "")}var {wrapperName} = {temp}");
+		if (!ownsWrapper)
+			disposes.AppendLine ($"GC.KeepAlive ({wrapperName});");
 	}
 
 	string GetFromBindAsWrapper (MemberInformation minfo, out string suffix)
@@ -3490,7 +3495,7 @@ public partial class Generator : IMemberGatherer {
 				if (mai.IsPointerArray) {
 					// The array is pinned by MarshalParameter instead of converted to NSArray.
 				} else if (HasBindAsAttribute (pi)) {
-					convs.AppendFormat ("using var nsb_{0} = {1}\n", pi.Name, GetToBindAsWrapper (mi, null, pi));
+					AppendToBindAsConversion (mi, pi.Name, convs, disposes, pi: pi);
 				} else if (HasBindAsAttribute (propInfo)) {
 					disposes.AppendFormat ("\nnsb_{0}?.Dispose ();", propInfo.Name);
 				} else if (etype == TypeCache.System_String) {
@@ -3528,7 +3533,7 @@ public partial class Generator : IMemberGatherer {
 			} else if (pi.ParameterType.IsGenericParameter) {
 				//				convs.AppendFormat ("{0}.Handle", pi.Name.GetSafeParamName ());
 			} else if (HasBindAsAttribute (pi)) {
-				convs.AppendFormat ("using var nsb_{0} = {1}\n", pi.Name, GetToBindAsWrapper (mi, null, pi));
+				AppendToBindAsConversion (mi, pi.Name, convs, disposes, pi: pi);
 			} else if (mai.Type.TryIsPointer (out var pointerElementType) && pointerElementType.IsValueType) {
 				// nothing to do
 			} else {
@@ -3769,7 +3774,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		if (propInfo is not null && IsSetter (mi) && HasBindAsAttribute (propInfo)) {
-			convs.AppendFormat ("using var nsb_{0} = {1}\n", propInfo.Name, GetToBindAsWrapper (mi, minfo, null));
+			AppendToBindAsConversion (mi, propInfo.Name, convs, disposes, minfo);
 		}
 
 		if (convs.Length > 0)

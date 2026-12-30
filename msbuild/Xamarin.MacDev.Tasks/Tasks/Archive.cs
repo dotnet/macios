@@ -35,8 +35,6 @@ namespace Xamarin.MacDev.Tasks {
 
 		public ITaskItem [] DebugSymbols { get; set; } = [];
 
-		public ITaskItem [] FrameworkDSymsToReplace { get; set; } = [];
-
 		public string InsightsApiKey { get; set; } = "";
 
 		public ITaskItem [] ITunesSourceFiles { get; set; } = [];
@@ -149,15 +147,6 @@ namespace Xamarin.MacDev.Tasks {
 				// Archive the main dSYM...
 				var debugSymbols = DebugSymbols.Select (v => v.ItemSpec).ToList ();
 				debugSymbols.Add (DSYMDir);
-
-				if (userProvidedArchiveDir) {
-					foreach (var item in FrameworkDSymsToReplace) {
-						var name = Path.GetFileName (item.ItemSpec);
-						var archivedDSym = Path.Combine (archiveDir, "dSYMs", name);
-						if (name.EndsWith (".framework.dSYM", StringComparison.Ordinal) && Directory.Exists (archivedDSym))
-							Directory.Delete (archivedDSym, true);
-					}
-				}
 
 				// for each `.dylib` (file) inside `MonoBundle` there could be a corresponding `.dSYM` - e.g. when using an AOT mode
 				foreach (var dylib in Directory.GetFiles (UserDylibPath, "*", SearchOption.AllDirectories).Where (v => v.EndsWith (".dylib", StringComparison.Ordinal) || v.EndsWith (".so", StringComparison.Ordinal))) {

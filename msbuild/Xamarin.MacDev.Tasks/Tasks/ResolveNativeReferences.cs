@@ -223,10 +223,10 @@ namespace Xamarin.MacDev.Tasks {
 
 			// (compressed) xcframework
 			if (name.EndsWith (".xcframework", StringComparison.OrdinalIgnoreCase) || name.EndsWith (".xcframework.zip", StringComparison.OrdinalIgnoreCase)) {
-				if (!TryResolveXCFramework (this, TargetFrameworkMoniker, SdkIsSimulator, Architectures, name, GetIntermediateDecompressionDir (item), createdFiles, cancellationToken, out var nativeLibraryPath, out var nativeLibraryRelativePath))
+				if (!TryResolveXCFramework (this, TargetFrameworkMoniker, SdkIsSimulator, Architectures, name, GetIntermediateDecompressionDir (item), createdFiles, cancellationToken, out var nativeLibraryPath))
 					return;
 				var nr = new TaskItem (item);
-				SetMetadataNativeLibrary (nr, nativeLibraryPath, Path.Combine (name, nativeLibraryRelativePath));
+				SetMetadataNativeLibrary (nr, nativeLibraryPath);
 				native_frameworks.Add (nr);
 				return;
 			}
@@ -238,7 +238,6 @@ namespace Xamarin.MacDev.Tasks {
 				var nr = new TaskItem (item);
 				nr.ItemSpec = GetActualLibrary (frameworkPath);
 				nr.SetMetadata ("Kind", "Framework");
-				nr.SetMetadata ("FrameworkSourcePath", Path.GetFullPath (name));
 				nr.SetMetadata ("PublishFolderType", "AppleFramework");
 				nr.SetMetadata ("RelativePath", Path.Combine (FrameworksDirectory, Path.GetFileName (Path.GetDirectoryName (nr.ItemSpec)!)));
 				native_frameworks.Add (nr);
@@ -327,7 +326,7 @@ namespace Xamarin.MacDev.Tasks {
 			return true;
 		}
 
-		void SetMetadataNativeLibrary (ITaskItem item, string nativeLibraryPath, string originalNativeLibraryPath)
+		void SetMetadataNativeLibrary (ITaskItem item, string nativeLibraryPath)
 		{
 			item.ItemSpec = GetActualLibrary (nativeLibraryPath);
 			if (item.ItemSpec.EndsWith (".a", StringComparison.OrdinalIgnoreCase)) {
@@ -339,7 +338,6 @@ namespace Xamarin.MacDev.Tasks {
 			} else {
 				item.SetMetadata ("Kind", "Framework");
 				item.SetMetadata ("PublishFolderType", "AppleFramework");
-				item.SetMetadata ("FrameworkSourcePath", Path.GetFullPath (GetActualLibrary (originalNativeLibraryPath)));
 			}
 			item.SetMetadata ("RelativePath", Path.Combine (FrameworksDirectory, Path.GetFileName (Path.GetDirectoryName (item.ItemSpec)!)));
 		}
@@ -359,7 +357,6 @@ namespace Xamarin.MacDev.Tasks {
 				"ComputedRelativePath",
 				"DynamicLibraryId",
 				"dSYMSourcePath",
-				"FrameworkSourcePath",
 				"PublishFolderType",
 				"TargetDirectory",
 				"SourceDirectory",
@@ -430,9 +427,9 @@ namespace Xamarin.MacDev.Tasks {
 				}
 				WarnIfIncorrectFrameworkExtension (Log, Path.Combine (resources, name));
 				if (name.EndsWith (".xcframework", StringComparison.Ordinal) || name.EndsWith (".xcframework.zip", StringComparison.Ordinal)) {
-					if (!TryResolveXCFramework (this, TargetFrameworkMoniker, SdkIsSimulator, Architectures, resources, name, GetIntermediateDecompressionDir (resources), createdFiles, cancellationToken, out var nativeLibraryPath, out var nativeLibraryRelativePath))
+					if (!TryResolveXCFramework (this, TargetFrameworkMoniker, SdkIsSimulator, Architectures, resources, name, GetIntermediateDecompressionDir (resources), createdFiles, cancellationToken, out var nativeLibraryPath))
 						continue;
-					SetMetadataNativeLibrary (t, nativeLibraryPath, Path.Combine (resources, name, nativeLibraryRelativePath));
+					SetMetadataNativeLibrary (t, nativeLibraryPath);
 				} else if (name.EndsWith (".framework", StringComparison.Ordinal) || name.EndsWith (".framework.zip", StringComparison.Ordinal)) {
 					string? frameworkPath;
 					if (!isCompressed) {
@@ -444,8 +441,6 @@ namespace Xamarin.MacDev.Tasks {
 						continue;
 					t.ItemSpec = GetActualLibrary (frameworkPath);
 					t.SetMetadata ("Kind", "Framework");
-					if (isCompressed || name.EndsWith (".zip", StringComparison.Ordinal))
-						t.SetMetadata ("FrameworkSourcePath", Path.GetFullPath (Path.Combine (resources, name)));
 					t.SetMetadata ("PublishFolderType", "AppleFramework");
 					t.SetMetadata ("RelativePath", Path.Combine (FrameworksDirectory, Path.GetFileName (Path.GetDirectoryName (t.ItemSpec)!)));
 				} else if (name.EndsWith (".dylib", StringComparison.Ordinal)) {
@@ -505,10 +500,9 @@ namespace Xamarin.MacDev.Tasks {
 		/// <param name="architectures">The target architectures</param>
 		/// <param name="path">Either the path to a compressed xcframework (*.xcframework.zip), or an xcframework (*.xcframework).</param>
 		/// <param name="nativeLibraryPath">A full path to the resolved native library within the xcframework. If 'resourcePath' is compressed, this will point to where the native library is decompressed on disk.</param>
-		/// <param name="nativeLibraryRelativePath">The path to the selected library relative to the xcframework.</param>
 		/// <param name="intermediateDecompressionDir"></param>
 		/// <returns>True if a native library was successfully found. Otherwise false, and an error will have been printed to the log.</returns>
-		static bool TryResolveXCFramework (XamarinTask task, string targetFrameworkMoniker, bool isSimulator, string? architectures, string path, string intermediateDecompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? nativeLibraryPath, [NotNullWhen (true)] out string? nativeLibraryRelativePath)
+		public static bool TryResolveXCFramework (XamarinTask task, string targetFrameworkMoniker, bool isSimulator, string? architectures, string path, string intermediateDecompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? nativeLibraryPath)
 		{
 			string resourcePath;
 			string xcframework;
@@ -520,7 +514,7 @@ namespace Xamarin.MacDev.Tasks {
 				resourcePath = Path.GetDirectoryName (path)!;
 				xcframework = Path.GetFileName (path);
 			}
-			return TryResolveXCFramework (task, targetFrameworkMoniker, isSimulator, architectures, resourcePath, xcframework, intermediateDecompressionDir, createdFiles, cancellationToken, out nativeLibraryPath, out nativeLibraryRelativePath);
+			return TryResolveXCFramework (task, targetFrameworkMoniker, isSimulator, architectures, resourcePath, xcframework, intermediateDecompressionDir, createdFiles, cancellationToken, out nativeLibraryPath);
 		}
 
 		/// <summary>
@@ -533,14 +527,12 @@ namespace Xamarin.MacDev.Tasks {
 		/// <param name="resourcePath">Either the path to a compressed xcframework, or the containing directory of an xcframework.</param>
 		/// <param name="xcframework">The name of the xcframework.</param>
 		/// <param name="nativeLibraryPath">A full path to the resolved native library within the xcframework. If 'resourcePath' is compressed, this will point to where the native library is decompressed on disk.</param>
-		/// <param name="nativeLibraryRelativePath">The path to the selected library relative to the xcframework.</param>
 		/// <param name="intermediateDecompressionDir"></param>
 		/// <returns>True if a native library was successfully found. Otherwise false, and an error will have been printed to the log.</returns>
-		static bool TryResolveXCFramework (XamarinTask task, string targetFrameworkMoniker, bool isSimulator, string? architectures, string resourcePath, string xcframework, string intermediateDecompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? nativeLibraryPath, [NotNullWhen (true)] out string? nativeLibraryRelativePath)
+		public static bool TryResolveXCFramework (XamarinTask task, string targetFrameworkMoniker, bool isSimulator, string? architectures, string resourcePath, string xcframework, string intermediateDecompressionDir, List<string> createdFiles, CancellationToken? cancellationToken, [NotNullWhen (true)] out string? nativeLibraryPath)
 		{
 			var log = task.Log;
 			nativeLibraryPath = null;
-			nativeLibraryRelativePath = null;
 
 			try {
 				var isCompressed = CompressionHelper.IsCompressed (resourcePath);
@@ -548,14 +540,14 @@ namespace Xamarin.MacDev.Tasks {
 					var zipPath = Path.Combine (resourcePath, xcframework);
 					if (isCompressed && !CompressionHelper.TryDecompress (task, resourcePath, xcframework, intermediateDecompressionDir, createdFiles, cancellationToken, out zipPath))
 						return false;
-					return TryResolveXCFramework (task, targetFrameworkMoniker, isSimulator, architectures, zipPath, Path.GetFileNameWithoutExtension (xcframework), intermediateDecompressionDir, createdFiles, cancellationToken, out nativeLibraryPath, out nativeLibraryRelativePath);
+					return TryResolveXCFramework (task, targetFrameworkMoniker, isSimulator, architectures, zipPath, Path.GetFileNameWithoutExtension (xcframework), intermediateDecompressionDir, createdFiles, cancellationToken, out nativeLibraryPath);
 				}
 
 				if (!TryGetInfoPlist (log, resourcePath, xcframework, out var plist))
 					return false;
 
 				var xcframeworkPath = isCompressed ? resourcePath : Path.Combine (resourcePath, xcframework);
-				if (!TryResolveXCFramework (log, plist, xcframeworkPath, targetFrameworkMoniker, isSimulator, architectures!, cancellationToken, out nativeLibraryRelativePath))
+				if (!TryResolveXCFramework (log, plist, xcframeworkPath, targetFrameworkMoniker, isSimulator, architectures!, cancellationToken, out var nativeLibraryRelativePath))
 					return false;
 
 				if (!isCompressed) {

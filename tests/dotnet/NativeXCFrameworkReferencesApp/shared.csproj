@@ -13,8 +13,7 @@
 	<Import Project="../../common/shared-dotnet.csproj" />
 
 	<ItemGroup>
-		<NativeReference Include="$(TestXCFrameworkPath)" Kind="Framework" Condition="'$(TestRidSpecificXCFrameworkRoot)' == ''" />
-		<NativeReference Include="$(TestRidSpecificXCFrameworkRoot)/$(RuntimeIdentifier)/XTest.xcframework" Kind="Framework" Condition="'$(TestRidSpecificXCFrameworkRoot)' != '' And '$(RuntimeIdentifier)' != ''" />
+		<NativeReference Include="$(TestXCFrameworkPath)" Kind="Framework" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -2007,6 +2007,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when listing the physical devices with 'devicectl' fails, times out, or devicectl can't be run.
 {0} - The reason for the failure, as reported by devicectl or by the device discovery. Do not translate 'devicectl'.</comment>
     </data>
+    <data name="E7293" xml:space="preserve">
+        <value>Cannot extract '{0}' from '{1}' because it would write outside the extraction directory '{2}'.</value>
+        <comment>{0} - The resource name inside the archive.
+{1} - The archive path.
+{2} - The extraction directory.</comment>
+    </data>
     <data name="E7294" xml:space="preserve">
         <value>Invalid value for 'MtouchHttpClientHandler' ('{0}', must be either 'NSUrlSessionHandler' or 'CFNetworkHandler' (or not set at all).</value>
     </data>
@@ -2021,5 +2027,25 @@ CodesignKey and Team ID should not be translated.</comment>
         <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
         <comment>{0} - The path to the native library manifest.
 {1} - The filename of the native library.</comment>
+    </data>
+    <data name="ExtractionStampMissing" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: extraction stamp '{1}' is missing.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The extraction stamp path.</comment>
+    </data>
+    <data name="ExtractionStampMismatch" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: archive '{1}' does not match extraction stamp '{2}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.
+{2} - The extraction stamp path.</comment>
+    </data>
+    <data name="ExtractedResourceMissing" xml:space="preserve">
+        <value>Target '{0}' is not up-to-date: the extracted file or directory is missing.</value>
+        <comment>{0} - The extracted file or directory.</comment>
+    </data>
+    <data name="ExtractedResourceUpToDate" xml:space="preserve">
+        <value>Target '{0}' is up-to-date: it was extracted from the current archive '{1}'.</value>
+        <comment>{0} - The extracted file or directory.
+{1} - The archive path.</comment>
     </data>
 </root>

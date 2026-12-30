@@ -264,6 +264,10 @@ XamarinRuntime=NativeAOT
 			foreach (var type in new [] { "PartialAppManifest", "AtlasTexture", "ImageAsset", "InterfaceDefinition", "Collada", "CoreMLModel", "SceneKitAsset" })
 				properties.AddProperty ($"_Unpacked{type}Cache", Path.Combine (intermediate, type + ".items"));
 
+			var tasksAssembly = typeof (Microsoft.Build.Tasks.Hash).Assembly.Location;
+			root.AddUsingTask ("Hash", tasksAssembly, "");
+			root.AddUsingTask ("ReadLinesFromFile", tasksAssembly, "");
+
 			foreach (var name in new [] { "A", "B" }) {
 				var path = Path.Combine (tmpdir, name + ".dll");
 				using var assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition (name, new Version (1, 0)), name, ModuleKind.Dll);

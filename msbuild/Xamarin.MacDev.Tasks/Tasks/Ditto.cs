@@ -43,7 +43,7 @@ namespace Xamarin.MacDev.Tasks {
 		// If set, this file will be created if the source was successfully copied to the destination.
 		public ITaskItem? StampFile { get; set; }
 
-		// When set, copy and thin the files without invoking ditto.
+		// When set, copy and thin the files ourselves instead of running 'ditto --arch'. See CopyWithThinning.
 		public string? TargetArchitectures { get; set; }
 
 		public bool TouchDestinationFiles { get; set; }
@@ -144,6 +144,12 @@ namespace Xamarin.MacDev.Tasks {
 		// The file or directory being copied, so that errors point to it.
 		string? currentEntry;
 
+		// 'ditto --arch' is broken in macOS 27: it copies universal binaries with 64-bit fat headers
+		// without removing any architectures, and still reports success (FB26010812,
+		// https://github.com/dotnet/macios/issues/27860). So instead of running ditto, we do what
+		// 'ditto --arch' is supposed to do: copy the directory, keep only the requested architectures
+		// in Mach-O files, and preserve symlinks. Any difference from ditto's documented
+		// behavior is a bug. Once Apple fixes ditto, we can go back to calling it.
 		bool CopyWithThinning (string source, string destination, string architectures)
 		{
 			var copiedFiles = CreateOutputFiles ? new List<ITaskItem> () : null;

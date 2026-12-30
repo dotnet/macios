@@ -582,8 +582,10 @@ The full path to the `ditto` executable.
 
 The default behavior is to use `/usr/bin/ditto`.
 
-The SDK does not invoke `ditto` when it copies embedded frameworks, plugins,
-or XPC services that need architecture thinning.
+Note: when copying embedded frameworks, plugins, or XPC services that need
+architecture thinning, the SDK does the copy itself instead of running
+`ditto --arch`, because `ditto` can leave unwanted architectures in universal
+binaries. `DittoPath` has no effect on those copies.
 
 ## DynamicRegistrationSupported
 

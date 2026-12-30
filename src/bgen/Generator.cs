@@ -5379,8 +5379,8 @@ public partial class Generator : IMemberGatherer {
 				print ($"/// </remarks>");
 			}
 			// Extension methods without availability attributes of their own don't get the protocol's availability.
-			// So copy the protocol's availability to the class if the protocol is deprecated, or if any of its attributes has a version above the minimum OS version.
-			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind == AvailabilityKind.Deprecated || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
+			// Copy it if the protocol is deprecated or obsoleted, or any attribute has a version above the minimum OS version.
+			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind is AvailabilityKind.Deprecated or AvailabilityKind.Obsoleted || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
 				PrintPlatformAttributes (type);
 			PrintAttributes (type, preserve: true, advice: true);
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);

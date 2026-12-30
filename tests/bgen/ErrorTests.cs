@@ -104,6 +104,11 @@ namespace UnusedInterfaces {
 	}
 
 	[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage (""other-tool"", ""BI1140"")]
+	[System.Runtime.Versioning.SupportedOSPlatform (""windows"")]
+	[System.Runtime.Versioning.SupportedOSPlatform (""ios14.0"")]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""ios"")]
+	[System.Runtime.Versioning.SupportedOSPlatform (""macos12.0"")]
+	[System.Runtime.Versioning.UnsupportedOSPlatform (""macos"")]
 	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 	interface Standalone {
 		[Export (""value"")]
@@ -203,6 +208,7 @@ namespace RecognizedInterfaces {
 
 	[System.Runtime.Versioning.UnsupportedOSPlatform (""ios"")]
 	[System.Runtime.Versioning.UnsupportedOSPlatform (""macos"")]
+	[System.Runtime.Versioning.SupportedOSPlatform (""windows"")]
 	[System.Runtime.Versioning.UnsupportedOSPlatform (""windows"")]
 	interface UnavailableManagedInterface {
 		string Value { get; }
@@ -272,6 +278,9 @@ namespace CoreSourceInterfaces {{
 	}}
 
 	{suppression}
+	[SupportedOSPlatform (""windows"")]
+	[UnsupportedOSPlatform (""ios"")]
+	[UnsupportedOSPlatform (""macos"")]
 	[UnsupportedOSPlatform (""windows"")]
 	[UnsupportedOSPlatform (""watchos"")]
 	public interface IManaged {{

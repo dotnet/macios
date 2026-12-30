@@ -305,19 +305,19 @@ public class AttributeManager {
 
 	// The same attribute is converted once for every attribute type that's queried, so cache the result.
 	// This is safe because bgen never modifies the converted attributes.
-	readonly Dictionary<(CustomAttributeData, ICustomAttributeProvider?), System.Attribute []?> convertedAttributeCache = new ();
+	readonly Dictionary<(CustomAttributeData, IList<CustomAttributeData>), System.Attribute []?> convertedAttributeCache = new ();
 
-	System.Attribute []? GetConvertedOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
+	System.Attribute []? GetConvertedOldAttributes (CustomAttributeData attribute, IList<CustomAttributeData> attributes)
 	{
-		var key = (attribute, provider);
+		var key = (attribute, attributes);
 		if (!convertedAttributeCache.TryGetValue (key, out var rv)) {
-			rv = ConvertOldAttributes (attribute, provider)?.ToArray ();
+			rv = ConvertOldAttributes (attribute, attributes)?.ToArray ();
 			convertedAttributeCache [key] = rv;
 		}
 		return rv;
 	}
 
-	IEnumerable<System.Attribute>? ConvertOldAttributes (CustomAttributeData attribute, ICustomAttributeProvider? provider)
+	IEnumerable<System.Attribute>? ConvertOldAttributes (CustomAttributeData attribute, IList<CustomAttributeData> attributes)
 	{
 		switch (attribute.GetAttributeType ().Namespace) {
 		case null: // Root namespace such as PlatformAvailabilityShadow.cs
@@ -373,9 +373,9 @@ public class AttributeManager {
 			var uarg = attribute.ConstructorArguments [0].Value as string ?? "";
 			(var up, var uv) = ParseOSPlatformAttribute (uarg);
 			// A matching SupportedOSPlatform starts a support range, not a contradiction.
-			var hasSupportedPlatform = GetAttributes (provider)?.Any (candidate =>
+			var hasSupportedPlatform = attributes.Any (candidate =>
 				candidate.GetAttributeType ().FullName == "System.Runtime.Versioning.SupportedOSPlatformAttribute" &&
-				ParseOSPlatformAttribute (candidate.ConstructorArguments [0].Value as string).Item1 == up) == true;
+				ParseOSPlatformAttribute (candidate.ConstructorArguments [0].Value as string).Item1 == up);
 			// might have been available for a while...
 			if (uv is null && !hasSupportedPlatform)
 				return AttributeFactory.CreateNewAttribute<UnavailableAttribute> (this, up).Yield ();
@@ -435,9 +435,9 @@ public class AttributeManager {
 		return (name, version);
 	}
 
-	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider) where T : System.Attribute
+	IEnumerable<T> CreateAttributeInstance<T> (CustomAttributeData attribute, ICustomAttributeProvider? provider, IList<CustomAttributeData> attributes) where T : System.Attribute
 	{
-		var convertedAttributes = GetConvertedOldAttributes (attribute, provider);
+		var convertedAttributes = GetConvertedOldAttributes (attribute, attributes);
 		if (convertedAttributes is not null)
 			return convertedAttributes.OfType<T> ();
 
@@ -538,7 +538,7 @@ public class AttributeManager {
 			if (ignoredAttributes.Contains (attributes [i].GetAttributeType ().FullName))
 				continue;
 
-			foreach (var attrib in CreateAttributeInstance<T> (attributes [i], provider)) {
+			foreach (var attrib in CreateAttributeInstance<T> (attributes [i], provider, attributes)) {
 				if (list is null)
 					list = new List<T> ();
 				list.Add (attrib);

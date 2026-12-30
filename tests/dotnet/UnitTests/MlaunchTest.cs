@@ -52,7 +52,8 @@ namespace Xamarin.Tests {
 			Assert.That (mlaunchInstallArguments, Is.EqualTo (expectedArguments.ToString ()));
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
-			var expectedScriptContents = $"'{mlaunchPath}' " + expectedArguments.ToString ();
+			var relativeAppPath = appPath.Substring (Path.GetDirectoryName (project_path)!.Length + 1) + "/";
+			var expectedScriptContents = $"{QuoteForShell (mlaunchPath)} '--installdev' {QuoteForShell (relativeAppPath)} '--wait-for-exit:false'";
 			Assert.That (scriptContents, Is.EqualTo (expectedScriptContents), "Script contents");
 		}
 
@@ -147,7 +148,7 @@ namespace Xamarin.Tests {
 			Assert.That (executedTargets, Does.Not.Contain ("CoreCompile"), "CoreCompile target");
 
 			// The 'MlaunchInstallArguments' property is computed (and thus present in the binlog) as soon as a device/simulator
-			// was found, regardless of whether the actual install (done by mlaunch, executed via an <Exec/> task) succeeds - and
+			// was found, regardless of whether the actual install (done by mlaunch) succeeds - and
 			// bots may not have any devices/simulators available to actually install to, so only verify the computed arguments,
 			// not whether the whole build (which includes actually installing the app) succeeded.
 			if (BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchInstallArguments", out var mlaunchInstallArguments) && !string.IsNullOrEmpty (mlaunchInstallArguments)) {
@@ -206,14 +207,16 @@ namespace Xamarin.Tests {
 
 			var project_path = GetProjectPath ("MySimpleApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out _);
 			var temporaryDirectory = Cache.CreateTemporaryDirectory ();
-			var mlaunchPath = Path.Combine (temporaryDirectory, "mlaunch");
+			var mlaunchPath = Path.Combine (temporaryDirectory, "mlaunch ' $HOME");
 			var mlaunchOutput = Path.Combine (temporaryDirectory, "mlaunch-output.txt");
-			File.WriteAllText (mlaunchPath, $"#!/bin/sh\nprintf '%s\\n' \"$*\" >> '{mlaunchOutput}'\n");
+			File.WriteAllText (mlaunchPath, $"#!/bin/sh\n{{ printf '[%s]' \"$@\"; printf '\\n'; }} >> '{mlaunchOutput}'\n");
 			File.SetUnixFileMode (mlaunchPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
+			const string additionalArgument = "literal $HOME * ' argument";
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Device"] = "explicit-device";
 			properties ["EnableCodeSigning"] = "false";
+			properties ["MlaunchAdditionalArgumentsProperty"] = additionalArgument;
 			properties ["MlaunchPath"] = mlaunchPath;
 
 			var cleanProperties = new Dictionary<string, string> (properties) {
@@ -225,8 +228,8 @@ namespace Xamarin.Tests {
 
 			var invocations = File.ReadAllLines (mlaunchOutput);
 			Assert.That (invocations, Has.Length.EqualTo (2), "mlaunch invocation count");
-			Assert.That (invocations [0], Does.StartWith ("--installdev "), "install invocation");
-			Assert.That (invocations [1], Does.StartWith ("--launchdev "), "run invocation");
+			Assert.That (invocations [0], Does.StartWith ("[--installdev]["), "install invocation");
+			Assert.That (invocations [1], Does.StartWith ("[--launchdev][").And.EndWith ($"[{additionalArgument}][--]"), "run invocation");
 		}
 
 		public static object [] GetMlaunchRunArgumentsTestCases ()
@@ -286,9 +289,13 @@ namespace Xamarin.Tests {
 			Assert.That (mlaunchRunArguments, Does.Match (expectedArguments.ToString ()), "arguments");
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
-			var expectedScriptContents = $"'{mlaunchPath}' " + expectedArguments.ToString ();
-			Assert.That (scriptContents, Does.Match (expectedScriptContents), "Script contents");
+			var expectedScriptContents = Regex.Escape ($"{QuoteForShell (mlaunchPath)} '{(isSim ? "--launchsim" : "--launchdev")}' {QuoteForShell (appPath + "/")}");
+			if (isSim)
+				expectedScriptContents += $" '--device' '{device}'";
+			Assert.That (scriptContents, Does.Match ($"^{expectedScriptContents} '--wait-for-exit:true'$"), "Script contents");
 		}
+
+		static string QuoteForShell (string value) => "'" + value.Replace ("'", "'\"'\"'") + "'";
 
 		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

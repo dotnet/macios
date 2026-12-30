@@ -334,10 +334,15 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		</PropertyGroup>
 	</Target>
 
-	<!-- Override NET.Sdk Run target to run Exec remotely -->
+	<!-- Override NET.Sdk Run target to run the app remotely. -->
 	<!-- https://github.com/dotnet/sdk/blob/bc0563507d23a20e71087b03cfa50a5b42b03f06/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.targets#L869-L872 -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec SessionId="$(BuildSessionId)" Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)"/>
+		<ExecuteProcess
+			SessionId="$(BuildSessionId)"
+			CommandLineArguments="$(RunArguments)"
+			FileName="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
 	</Target>
 
 	<Target Name="_VerifyNoAbsoluteOutputPath" Condition="'$(AllowAbsoluteOutputPath)' != 'true'" AfterTargets="_SayHello">

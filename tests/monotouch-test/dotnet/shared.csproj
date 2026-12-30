@@ -246,27 +246,38 @@
     </PropertyGroup>
   </Target>
 
-  <Target Name="CustomMetalSmelting" Inputs="@(CustomMetalSmeltingInput)" Outputs="$(_AppBundlePath)\fragmentShader.metallib" Condition="'$(_SdkIsSimulator)' != 'true' Or '$(SdkIsDesktop)' == 'true'" DependsOnTargets="_GenerateBundleName;_DetectSdkLocations;ComputeMetalOutputPath" BeforeTargets="BeforeBuild">
+  <Target Name="CustomMetalSmelting" Inputs="@(CustomMetalSmeltingInput)" Outputs="$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air;$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" Condition="'$(_SdkIsSimulator)' != 'true' Or '$(SdkIsDesktop)' == 'true'" DependsOnTargets="_GenerateBundleName;_DetectSdkLocations;ComputeMetalOutputPath" BeforeTargets="BeforeBuild">
     <PropertyGroup>
       <_SmeltingSdk Condition="'$(_PlatformName)' == 'iOS'">iphoneos</_SmeltingSdk>
       <_SmeltingSdk Condition="'$(_PlatformName)' == 'tvOS'">appletvos</_SmeltingSdk>
       <_SmeltingSdk Condition="'$(_PlatformName)' == 'macOS'">macosx</_SmeltingSdk>
       <_SmeltingSdk Condition="'$(_PlatformName)' == 'MacCatalyst'">macosx</_SmeltingSdk> <!-- 'macosx' is not a typo here - that's the actual sdk used to build -->
-      <_SmeltingTarget Condition="'$(_PlatformName)' == 'MacCatalyst'">-target air64-apple-ios14.0-macabi</_SmeltingTarget>
+      <_SmeltingTarget Condition="'$(_PlatformName)' == 'MacCatalyst'">-target;air64-apple-ios14.0-macabi</_SmeltingTarget>
       <_SmeltingMinOS Condition="'$(_PlatformName)' == 'iOS'">-mios-version-min=11.0</_SmeltingMinOS>
       <_SmeltingMinOS Condition="'$(_PlatformName)' == 'tvOS'">-mtvos-version-min=11.0</_SmeltingMinOS>
       <_SmeltingMinOS Condition="'$(_PlatformName)' == 'macOS'">-mmacos-version-min=10.13</_SmeltingMinOS>
       <_SmeltingMinOS Condition="'$(_PlatformName)' == 'MacCatalyst'"></_SmeltingMinOS>
     </PropertyGroup>
     <MakeDir Directories="$(IntermediateOutputPath)/$(MetalBundleSubDirectory);$(AppBundleDir)/$(MetalBundleSubDirectory)" />
-    <Exec Command="xcrun -sdk $(_SmeltingSdk) metal $(_SmeltingTarget) -c @(CustomMetalSmeltingInput) -o $(IntermediateOutputPath)$(MetalBundleSubDirectory)\fragmentShader.air $(_SmeltingMinOS)" EnvironmentVariables="DEVELOPER_DIR=$(_SdkDevPath)" />
-    <Exec Command="xcrun -sdk $(_SmeltingSdk) metallib $(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air -o $(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" EnvironmentVariables="DEVELOPER_DIR=$(_SdkDevPath)" />
+    <ExecuteProcess
+      Arguments="-sdk;$(_SmeltingSdk);metal;$(_SmeltingTarget);-c;@(CustomMetalSmeltingInput);-o;$([MSBuild]::Escape('$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air'));$(_SmeltingMinOS)"
+      EnvironmentVariables="DEVELOPER_DIR=$([MSBuild]::Escape($(_SdkDevPath)))"
+      FileName="xcrun"
+    />
+    <ExecuteProcess
+      Arguments="-sdk;$(_SmeltingSdk);metallib;$([MSBuild]::Escape('$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air'));-o;$([MSBuild]::Escape('$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib'))"
+      EnvironmentVariables="DEVELOPER_DIR=$([MSBuild]::Escape($(_SdkDevPath)))"
+      FileName="xcrun"
+    />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air;$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" />
+    </ItemGroup>
   </Target>
 
   <Target Name="BuildTestLibraries" Inputs="@(GeneratedTestInput)" Outputs="@(GeneratedTestOutput)" BeforeTargets="BeforeBuild"
       Condition="!Exists('$(TestLibrariesDirectory)/.libs/dotnet/macos/custom-type-assembly.dll')" >
-    <Exec Command="make -j8 -C $(TestLibrariesDirectory) V=1 RUNTIMEIDENTIFIER= RUNTIMEIDENTIFIERS=" Condition="'$(BUILD_REVISION)' == ''" />
-    <Exec Command="make -j8 -C $(TestLibrariesDirectory)/custom-type-assembly build-assembly V=1 RUNTIMEIDENTIFIER= RUNTIMEIDENTIFIERS=" Condition="'$(BUILD_REVISION)' == ''" />
+    <ExecuteProcess Condition="'$(BUILD_REVISION)' == ''" Arguments="-j8;-C;$([MSBuild]::Escape($(TestLibrariesDirectory)));V=1;RUNTIMEIDENTIFIER=;RUNTIMEIDENTIFIERS=" FileName="make" />
+    <ExecuteProcess Condition="'$(BUILD_REVISION)' == ''" Arguments="-j8;-C;$([MSBuild]::Escape('$(TestLibrariesDirectory)/custom-type-assembly'));build-assembly;V=1;RUNTIMEIDENTIFIER=;RUNTIMEIDENTIFIERS=" FileName="make" />
   </Target>
 
   <Target Name="ComputeDefineConstants" BeforeTargets="BeforeBuild">

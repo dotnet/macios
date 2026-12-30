@@ -61,15 +61,14 @@
 				<Value>$(_StartupHooksContainerDir)$(_StartupHooksFilename)</Value>
 			</RuntimeEnvironmentVariable>
 		</ItemGroup>
-		<Exec
-			Command="tty"
+		<ExecuteProcess
 			Condition="'$(StandardOutputPath)' == '' Or '$(StandardErrorPath)' == ''"
 			ConsoleToMSBuild="true"
-			IgnoreStandardErrorWarningFormat="true"
+			FileName="tty"
 			IgnoreExitCode="true"
 			>
 			<Output TaskParameter="ConsoleOutput" ItemName="_TtyOutput" />
-		</Exec>
+		</ExecuteProcess>
 		<PropertyGroup Condition="'$(_IsDotNetWatch)' == 'true'">
 			<_TtyPath>@(_TtyOutput)</_TtyPath>
 			<StandardOutputPath Condition="'$(StandardOutputPath)' == '' And Exists('$(_TtyPath)')">$(_TtyPath)</StandardOutputPath>

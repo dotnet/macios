@@ -292,6 +292,9 @@
 				<InfoPlistPath>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.framework$(_R2RFrameworkResourcesInfix)/Info.plist</InfoPlistPath>
 				<DylibOutput>$(_R2RModuleIntermediateOutputPath)%(ShortName).r2r.dylib</DylibOutput>
 			</_R2RModule>
+			<_R2RModule Update="@(_R2RModule)" Condition="'$(_DesktopFramework)' == 'true'">
+				<FrameworkSymlinks>%(FrameworkPath)/Resources;%(FrameworkPath)/%(FrameworkName);%(FrameworkPath)/Versions/Current</FrameworkSymlinks>
+			</_R2RModule>
 		</ItemGroup>
 	</Target>
 
@@ -316,7 +319,7 @@
 	<Target Name="_CreateR2RModuleFrameworks"
 			Condition="'$(CreateR2RFramework)' == 'true'"
 			Inputs="%(_R2RModule.ObjectFile)"
-			Outputs="%(_R2RModule.FrameworkOutput)"
+			Outputs="%(_R2RModule.FrameworkOutput);%(_R2RModule.InfoPlistPath);%(_R2RModule.FrameworkSymlinks)"
 			>
 
 		<!-- Create framework directory structure -->
@@ -332,11 +335,24 @@
 			Directories="%(_R2RModule.FrameworkPath)/Versions/A/Resources"
 		/>
 
-		<Exec
+		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
-			Command="ln -fs &quot;Versions/A/Resources&quot; &quot;%(_R2RModule.FrameworkPath)/Resources&quot; &amp;&amp; ln -fs &quot;Versions/A/%(_R2RModule.FrameworkName)&quot; &quot;%(_R2RModule.FrameworkPath)/%(_R2RModule.FrameworkName)&quot; &amp;&amp; ln -fs &quot;A&quot; &quot;%(_R2RModule.FrameworkPath)/Versions/Current&quot;"
 			Condition="'$(_DesktopFramework)' == 'true'"
-			/>
+			Arguments="-fs;Versions/A/Resources;%(_R2RModule.FrameworkPath)/Resources"
+			FileName="ln"
+		/>
+		<ExecuteProcess
+			SessionId="$(BuildSessionId)"
+			Condition="'$(_DesktopFramework)' == 'true'"
+			Arguments="-fs;Versions/A/%(_R2RModule.FrameworkName);%(_R2RModule.FrameworkPath)/%(_R2RModule.FrameworkName)"
+			FileName="ln"
+		/>
+		<ExecuteProcess
+			SessionId="$(BuildSessionId)"
+			Condition="'$(_DesktopFramework)' == 'true'"
+			Arguments="-fs;A;%(_R2RModule.FrameworkPath)/Versions/Current"
+			FileName="ln"
+		/>
 
 		<!-- Generate Info.plist for this module's framework -->
 		<CompileAppManifest
@@ -390,6 +406,7 @@
 		<ItemGroup>
 			<FileWrites Include="%(_R2RModule.InfoPlistPath)" />
 			<FileWrites Include="%(_R2RModule.FrameworkOutput)" />
+			<FileWrites Include="%(_R2RModule.FrameworkSymlinks)" />
 		</ItemGroup>
 	</Target>
 

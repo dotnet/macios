@@ -118,6 +118,35 @@ namespace Xamarin.Utils {
 			return string.Join (" ", QuoteForProcess (arguments)!);
 		}
 
+		public static string FormatDotNetProcessArguments (IEnumerable<string> arguments)
+		{
+			var builder = new StringBuilder ();
+			foreach (var argument in arguments) {
+				if (builder.Length > 0)
+					builder.Append (' ');
+				if (argument.Length > 0 && !ContainsAny (argument, mustQuoteCharactersProcess + "\t\r\n")) {
+					builder.Append (argument);
+					continue;
+				}
+
+				// Backslashes only need escaping before a quote, including the closing quote.
+				builder.Append ('"');
+				var backslashes = 0;
+				foreach (var character in argument) {
+					if (character == '\\') {
+						backslashes++;
+						continue;
+					}
+					builder.Append ('\\', character == '"' ? backslashes * 2 + 1 : backslashes);
+					builder.Append (character);
+					backslashes = 0;
+				}
+				builder.Append ('\\', backslashes * 2);
+				builder.Append ('"');
+			}
+			return builder.ToString ();
+		}
+
 		public static string? Unquote (string input)
 		{
 			if (input is null || input.Length == 0 || input [0] != shellQuoteChar)

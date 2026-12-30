@@ -102,19 +102,36 @@
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchInstallArguments" />
+			<Output TaskParameter="MlaunchArguments" PropertyName="_GeneratedMlaunchInstallArguments" />
+			<Output TaskParameter="MlaunchArgumentItems" ItemName="_MlaunchInstallArgument" />
+			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchInstallShellCommand" />
 		</GetMlaunchArguments>
 
+		<PropertyGroup Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))">
+			<_MlaunchInstallShellCommand>'$(MlaunchPath)' $(MlaunchInstallArguments)</_MlaunchInstallShellCommand>
+		</PropertyGroup>
 		<WriteLinesToFile
+			Condition="'$(MlaunchInstallScript)' != ''"
 			File="$(MlaunchInstallScript)"
-			Lines="'$(MlaunchPath)' $(MlaunchInstallArguments)"
+			Lines="$([MSBuild]::Escape($(_MlaunchInstallShellCommand)))"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
-			Condition="'$(MlaunchInstallScript)' != ''"
 			 />
 	</Target>
 
 	<Target Name="_DeployToDevice" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true'">
-		<Exec SessionId="$(BuildSessionId)" Command="'$(MlaunchPath)' $(MlaunchInstallArguments)" />
+		<ExecuteProcess
+			SessionId="$(BuildSessionId)"
+			Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))"
+			CommandLineArguments="$(MlaunchInstallArguments)"
+			FileName="$(MlaunchPath)"
+		/>
+		<ExecuteProcess
+			SessionId="$(BuildSessionId)"
+			Condition="$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))"
+			Arguments="@(_MlaunchInstallArgument)"
+			FileName="$(MlaunchPath)"
+		/>
 	</Target>
 
 	<!--
@@ -178,14 +195,20 @@
 			WaitForExit="$(_MlaunchWaitForExit)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
+			<Output TaskParameter="MlaunchArguments" PropertyName="_GeneratedMlaunchRunArguments" />
+			<Output TaskParameter="MlaunchArgumentItems" ItemName="_MlaunchRunArgument" />
+			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
 
+		<PropertyGroup Condition="!$([System.String]::Equals('$(MlaunchRunArguments)', '$(_GeneratedMlaunchRunArguments)'))">
+			<_MlaunchRunShellCommand>'$(MlaunchPath)' $(MlaunchRunArguments)</_MlaunchRunShellCommand>
+		</PropertyGroup>
 		<WriteLinesToFile
+			Condition="'$(MlaunchRunScript)' != ''"
 			File="$(MlaunchRunScript)"
-			Lines="'$(MlaunchPath)' $(MlaunchRunArguments)"
+			Lines="$([MSBuild]::Escape($(_MlaunchRunShellCommand)))"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
-			Condition="'$(MlaunchRunScript)' != ''"
 			 />
 
 		<PropertyGroup>
@@ -196,7 +219,21 @@
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<PropertyGroup>
+			<_UseMlaunchRunItems Condition="'@(_MlaunchRunArgument)' != '' And $([System.String]::Equals('$(RunCommand)', '$(MlaunchPath)')) And $([System.String]::Equals('$(RunArguments)', '$(_GeneratedMlaunchRunArguments) -- '))">true</_UseMlaunchRunItems>
+		</PropertyGroup>
+		<ExecuteProcess
+			Condition="'$(_UseMlaunchRunItems)' == 'true'"
+			Arguments="@(_MlaunchRunArgument);--"
+			FileName="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
+		<ExecuteProcess
+			Condition="'$(_UseMlaunchRunItems)' != 'true'"
+			CommandLineArguments="$(RunArguments)"
+			FileName="$(RunCommand)"
+			WorkingDirectory="$(RunWorkingDirectory)"
+		/>
 	</Target>
 
 	<!-- This is only needed for mobile platforms, RunCommand and RunArguments are defined for macOS in Microsoft.macOS.Sdk.targets. -->

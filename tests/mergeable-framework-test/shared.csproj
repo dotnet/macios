@@ -26,6 +26,6 @@
   </ItemGroup>
 
   <Target Name="BeforeBuild" Inputs="$(TestLibrariesDirectory)/libframework.m" Outputs="$(TestLibrariesDirectory)/.libs/$(NativeLibName)/XMergeableTest.framework/XMergeableTest" BeforeTargets="BeforeBuild">
-    <Exec Command="make -j8 -C $(TestLibrariesDirectory)" Condition="'$(BUILD_REVISION)' == ''" />
+    <ExecuteProcess Condition="'$(BUILD_REVISION)' == ''" Arguments="-j8;-C;$([MSBuild]::Escape($(TestLibrariesDirectory)))" FileName="make" />
   </Target>
 </Project>

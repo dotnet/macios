@@ -565,7 +565,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeTextRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]

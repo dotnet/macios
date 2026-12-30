@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using NUnit.Framework;
 
 using Xamarin.Tests;
+using Xamarin.Utils;
 
 #nullable enable
 
@@ -38,9 +39,11 @@ namespace Cecil.Tests {
 		[Test]
 		public async Task StableReferencePacksAreCurrent ()
 		{
+			Configuration.IgnoreIfAnyIgnoredPlatforms ();
 			var platforms = Configuration.GetVariableArray ("DOTNET_PLATFORMS");
-			if (platforms.Count != Configuration.GetAllPlatforms ().Count ())
-				Assert.Ignore ("The test requires all platforms to be enabled in DOTNET_PLATFORMS in tests/test.config.");
+			var expectedPlatforms = Configuration.GetAllPlatforms ().Select (platform => platform.AsString ()).ToHashSet (StringComparer.Ordinal);
+			if (platforms.Count != expectedPlatforms.Count || !expectedPlatforms.SetEquals (platforms))
+				Assert.Ignore ("The test requires DOTNET_PLATFORMS to list each platform exactly once.");
 			var dotnetTfm = Configuration.DotNetTfm;
 			var dotnetVersion = Configuration.DotNetVersion;
 			var config = File.ReadAllText (Path.Combine (Configuration.SourceRoot, "Make.config"));
@@ -71,7 +74,7 @@ namespace Cecil.Tests {
 					var latest = published [i];
 					var comparison = current.Key.CompareTo (latest.Key);
 					if (comparison < 0)
-						failures.Add ($"{platforms [i]}: update {current.Text} to {latest.Text} in Make.config.");
+						failures.Add ($"{platforms [i]}: {current.Text} in Make.config is stale. {index} lists a newer version: {latest.Text}.");
 					else if (comparison > 0)
 						unverified.Add ($"{platforms [i]}: the feed returned {latest.Text}, which is older than the configured {current.Text}.");
 				}

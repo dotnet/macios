@@ -8,6 +8,7 @@ using Microsoft.Build.Utilities;
 
 using NUnit.Framework;
 
+using Xamarin.Tests;
 using Xamarin.Utils;
 
 #nullable enable

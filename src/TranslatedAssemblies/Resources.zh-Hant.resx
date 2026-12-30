@@ -519,6 +519,9 @@
   <data name="BI1131" xml:space="preserve">
 		<value>'{0}' 上的 [NSFastEnumeration] 屬性無法用於靜態繫結或類別。</value>
 	</data>
+  <data name="BI1132" xml:space="preserve">
+		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+	</data>
   <data name="BI1133" xml:space="preserve">
 		<value>成員 '{0}.{1}' 具有 ReadOnlySpan&lt;char&gt; 參數，因此無法匯出至 Objective-C。對於僅受管理的範圍多載，請使用 [Bind]，而非 [Export]。</value>
 	</data>

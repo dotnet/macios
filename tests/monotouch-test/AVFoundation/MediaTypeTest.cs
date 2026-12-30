@@ -62,5 +62,18 @@ namespace MonoTouchFixtures.AVFoundation {
 			using var output = new AVCaptureVideoDataOutput ();
 			Assert.That (output.ConnectionFromMediaType (AVMediaTypes.Video), Is.Null, "No connection before adding to a session");
 		}
+
+		[Test]
+		public void CaptureDiscoveryPreservesMediaTypeConstant ()
+		{
+			TestRuntime.AssertXcodeVersion (15, 0);
+
+			var constant = AVMediaTypes.Audio.GetConstant () ?? throw new AssertionException ("Could not get the audio media type constant.");
+			var handle = constant.Handle;
+
+			using var session = AVCaptureDeviceDiscoverySession.Create ([AVCaptureDeviceType.Microphone], AVMediaTypes.Audio, AVCaptureDevicePosition.Unspecified);
+
+			Assert.That (constant.Handle, Is.EqualTo (handle), "Shared audio media type constant handle");
+		}
 	}
 }

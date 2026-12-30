@@ -924,15 +924,16 @@ namespace CoreMotion {
 		void StopAbsoluteAltitudeUpdates ();
 	}
 
+	/// <summary>Enumerates the authorization states for accessing motion data.</summary>
 	[Native]
 	public enum CMAuthorizationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user hasn't been asked for authorization yet.</summary>
 		NotDetermined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Access is denied because of system-wide restrictions.</summary>
 		Restricted,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied access.</summary>
 		Denied,
-		/// <summary>To be added.</summary>
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 
@@ -1003,12 +1004,13 @@ namespace CoreMotion {
 		CMAuthorizationStatus AuthorizationStatus { get; }
 	}
 
+	/// <summary>Enumerates the transitions in the user's walking or running activity that a pedometer reports.</summary>
 	[NoTV]
 	[Native]
 	public enum CMPedometerEventType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user paused their activity.</summary>
 		Pause,
-		/// <summary>To be added.</summary>
+		/// <summary>The user resumed their activity.</summary>
 		Resume,
 	}
 
@@ -1185,7 +1187,9 @@ namespace CoreMotion {
 		NotEntitled,
 		/// <summary>The app is not currently authorized to access motion data.</summary>
 		NotAuthorized,
+		/// <summary>The data was <see langword="null" />.</summary>
 		NilData,
+		/// <summary>The size was invalid.</summary>
 		Size,
 	}
 

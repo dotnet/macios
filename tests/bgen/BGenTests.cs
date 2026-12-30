@@ -720,7 +720,17 @@ namespace Test {
 		[Test]
 		public void BindAsTests ()
 		{
-			BuildFile (Profile.iOS, "bindastests.cs");
+			var bgen = BuildFile (Profile.iOS, "bindastests.cs");
+			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			foreach (var name in new [] { "GetScrollEnum", "set_ScrollFooEnum", "set_ScrollFooEnum2" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var instructions = method.Body.Instructions;
+				var wrapperKeepAlives = instructions.Count (v => v.Previous?.OpCode != OpCodes.Ldarg_0 &&
+					v.Operand is MethodReference called && called.Name == "KeepAlive" && called.DeclaringType.FullName == "System.GC");
+				Assert.That (wrapperKeepAlives, Is.EqualTo (method.Parameters.Count), name + " must keep each shared NSString alive, not just the receiver");
+				Assert.That (instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name),
+					Does.Not.Contain ("Dispose"), name + " must not dispose shared NSString constants");
+			}
 		}
 
 		[Test]

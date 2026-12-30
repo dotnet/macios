@@ -485,7 +485,10 @@ namespace Test {
 			var preserves = allSupportedAttributes.Count ();
 			var renderedAttributes = "\t" + string.Join ("\n\t", renderedSupportedAttributes.OrderBy (v => v)) + "\n";
 			string expectedAttributes =
-@"	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
+@"	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""ios"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""maccatalyst15.3"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""macos12.2"")]
+	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""maccatalyst15.3"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""macos12.2"")]
 	UIKit.UIView Bug35176.BarObject::BarView(): [SupportedOSPlatform(""ios"")]
@@ -522,6 +525,24 @@ namespace Test {
 			}
 
 			Assert.That (renderedAttributes, Is.EqualTo (expectedAttributes), "Introduced attributes");
+		}
+
+		[Test]
+		public void ProtocolExtensionsAvailability ()
+		{
+			var bgen = BuildFile (Profile.iOS, "protocol-extensions-availability.cs");
+			var module = bgen.ApiAssembly.MainModule;
+			string GetAttributes (string type) => RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", type));
+
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios18.0\")]"), "Deprecated");
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedProtocol")), "Deprecated: same as interface");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Does.Contain ("[SupportedOSPlatform(\"tvos17.0\")]"), "Introduced");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IIntroducedProtocol")), "Introduced: same as interface");
+			Assert.That (GetAttributes ("PlainProtocol_Extensions"), Is.Empty, "Plain");
+			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios15.0\")]"), "Deprecated at minimum");
+			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedAtMinimumProtocol")), "Deprecated at minimum: same as interface");
+			Assert.That (GetAttributes ("IntroducedAtMinimumProtocol_Extensions"), Is.Empty, "Introduced at minimum");
+			Assert.That (GetAttributes ("UnavailableProtocol_Extensions"), Is.Empty, "Unavailable");
 		}
 
 		[Test]

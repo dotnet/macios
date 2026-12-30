@@ -9,8 +9,6 @@
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Messaging.SayGoodbye" AssemblyFile="$(_TaskAssemblyName)" />
 
 	<PropertyGroup>
-		<_IsRemoteBuildSetByProject Condition="'$(IsRemoteBuild)' != ''">true</_IsRemoteBuildSetByProject>
-		<IsRemoteBuild Condition="'$(IsRemoteBuild)' == ''">true</IsRemoteBuild>
 		<ShouldDisconnect Condition="'$(ShouldDisconnect)' == ''">true</ShouldDisconnect>
 		<IsRebuild>false</IsRebuild>
 	</PropertyGroup>

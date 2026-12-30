@@ -121,7 +121,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_DetectBuildType">
 		<PropertyGroup>
-			<IsRemoteBuild Condition="'$(_IsRemoteBuildSetByProject)' != 'true' And '$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And '$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 

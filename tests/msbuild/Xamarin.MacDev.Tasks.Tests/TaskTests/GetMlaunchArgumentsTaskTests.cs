@@ -73,27 +73,19 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
-		public void RunTargetAndScriptHonorMlaunchRunArgumentsOverride ()
-		{
-			var directory = CreateRunProject ("Project", out var project, out var script);
-
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false", "-p:MlaunchRunArguments=--custom-argument"], out StringBuilder output, directory);
-			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
-			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (new [] { "--custom-argument", "--" }), "Run arguments");
-
-			File.Delete (Path.Combine (directory, "arguments.txt"));
-			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
-			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
-			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (new [] { "--custom-argument" }), "Script arguments");
-		}
-
-		[Test]
 		public void RunTargetHonorsRunCommandOverride ()
 		{
-			var directory = CreateRunProject ("Project", out var project, out _);
-			var otherLauncher = CreateLauncher (directory, "other-launcher", "other-arguments.txt");
+			var overrideTarget = """
+				<Target Name="OverrideRunCommand" AfterTargets="ComputeRunArguments">
+					<PropertyGroup>
+						<RunCommand>$(RunWorkingDirectory)/other-launcher</RunCommand>
+					</PropertyGroup>
+				</Target>
+				""";
+			var directory = CreateRunProject ("Project", out var project, out _, overrideTarget);
+			CreateLauncher (directory, "other-launcher", "other-arguments.txt");
 
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false", $"-p:RunCommand={otherLauncher}"], out StringBuilder output, directory);
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
 			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
 			Assert.That (File.ReadAllLines (Path.Combine (directory, "other-arguments.txt")), Is.EqualTo (GetExpectedArguments (directory, "Project").Append ("--")), "Run arguments");
 			Assert.That (Path.Combine (directory, "arguments.txt"), Does.Not.Exist, "Default launcher");
@@ -116,7 +108,7 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		// Creates a project that runs the mobile Run target with a launcher that writes its arguments to 'arguments.txt'.
-		static string CreateRunProject (string projectDirectoryName, out string project, out string script)
+		static string CreateRunProject (string projectDirectoryName, out string project, out string script, string extraTargets = "")
 		{
 			if (!OperatingSystem.IsMacOS ())
 				Assert.Ignore ("The mobile Run target requires macOS.");
@@ -148,6 +140,7 @@ namespace Xamarin.MacDev.Tasks {
 					<Target Name="DeployToDevice" />
 					<Target Name="_PrepareRunMobile" />
 					<Target Name="ComputeRunArguments" DependsOnTargets="_ComputeMlaunchRunArguments" />
+					{{extraTargets}}
 				</Project>
 				""");
 			return directory;

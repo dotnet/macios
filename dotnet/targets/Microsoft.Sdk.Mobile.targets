@@ -178,21 +178,13 @@
 			WaitForExit="$(_MlaunchWaitForExit)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
-			<Output TaskParameter="MlaunchArguments" PropertyName="_MlaunchGeneratedRunArguments" />
 			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
-
-		<PropertyGroup>
-			<!-- The shell-quoted command only matches the computed arguments, so don't use it if MlaunchRunArguments was overridden (for instance as a global property). -->
-			<_MlaunchRunShellCommand Condition="!$([System.String]::Equals('$(MlaunchRunArguments)', '$(_MlaunchGeneratedRunArguments)'))" />
-			<_MlaunchRunScriptCommand>'$(MlaunchPath)' $(MlaunchRunArguments)</_MlaunchRunScriptCommand>
-			<_MlaunchRunScriptCommand Condition="'$(_MlaunchRunShellCommand)' != ''">$(_MlaunchRunShellCommand)</_MlaunchRunScriptCommand>
-		</PropertyGroup>
 
 		<WriteLinesToFile
 			Condition="'$(MlaunchRunScript)' != ''"
 			File="$(MlaunchRunScript)"
-			Lines="$([MSBuild]::Escape($(_MlaunchRunScriptCommand)))"
+			Lines="$([MSBuild]::Escape($(_MlaunchRunShellCommand)))"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 			 />

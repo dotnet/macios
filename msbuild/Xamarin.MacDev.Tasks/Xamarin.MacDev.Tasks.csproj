@@ -16,7 +16,6 @@
     <NoWarn>$(NoWarn);CS0618</NoWarn> <!-- AppleSdkSettings is [Obsolete] in favor of XcodeLocator; suppress until migration is complete -->
     <WarningsAsErrors>$(WarningsAsErrors);RS0030</WarningsAsErrors>
     <NoWarn>$(NoWarn);CS8600;CS8602;CS8604</NoWarn> <!-- bgen sources are also compiled with their standalone nullable context -->
-    <NoWarn>$(NoWarn);APL0003</NoWarn>
     <CopyLocalLockFileAssemblies Condition="'$(TargetFramework)' == 'net$(BundledNETCoreAppTargetFrameworkVersion)'">true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
@@ -75,8 +74,6 @@
 
   <ItemGroup>
     <Compile Include="..\..\src\bgen\**\*.cs" Exclude="..\..\src\bgen\bin\**\*.cs;..\..\src\bgen\obj\**\*.cs" />
-    <Compile Include="..\..\src\ObjCBindings\BindingTypeAttribute.cs" />
-    <Compile Include="..\..\src\ObjCBindings\BindingTypeTag.cs" />
     <Compile Include="..\..\src\ObjCRuntime\Stret.cs" />
     <Compile Include="..\..\src\build\dotnet\generator-frameworks.g.cs" />
     <Compile Include="..\..\src\Foundation\AdviceAttribute.cs" />

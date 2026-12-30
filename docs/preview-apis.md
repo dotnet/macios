@@ -106,10 +106,8 @@ It's no longer marked as experimental.
 
 ## Rgen (APL0003)
 
-Rgen is the new Roslyn codegenerator based binding tool. The tool is underdevelopment and its API is open to change until
-a stable release is announced.
-
-The diagnostic id for Rgen is APL0003.
+Rgen was an experimental Roslyn-based binding generator. Development is paused,
+and its experimental `ObjCBindings` APIs are no longer included.
 
 ---
 

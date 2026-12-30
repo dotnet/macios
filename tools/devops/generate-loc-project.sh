@@ -46,8 +46,6 @@ for source in \
 	msbuild/Xamarin.Localization.MSBuild/MSBStrings.resx \
 	tools/mtouch/Errors.resx \
 	src/Resources.resx \
-	src/rgen/Microsoft.Macios.Generator/Resources.resx \
-	src/rgen/Microsoft.Macios.Bindings.Analyzer/Resources.resx \
 	tools/analyzers/Resources.resx \
 	tools/sharpie/Sharpie.Bind/Resources.resx
 do

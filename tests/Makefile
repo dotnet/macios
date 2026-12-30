@@ -197,7 +197,6 @@ build-all:
 	$(MAKE) build -C bgen
 	$(MAKE) build -C cecil-tests
 	$(MAKE) build -C dotnet/UnitTests
-	$(MAKE) build -C rgen
 	$(MAKE) build -C xtro-sharpie
 	$(MAKE) build-all -C "linker/dont link/dotnet"
 	$(MAKE) build-all -C "linker/link all/dotnet"

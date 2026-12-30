@@ -58,7 +58,6 @@ using Xamarin.Utils;
 #nullable enable
 
 public partial class Generator : IMemberGatherer {
-	internal bool IsPublicMode;
 	internal const string NativeHandleType = "NativeHandle";
 	BindingTouch BindingTouch;
 	BGenFrameworks Frameworks { get { return BindingTouch.Frameworks!; } }
@@ -1343,10 +1342,9 @@ public partial class Generator : IMemberGatherer {
 		return rv;
 	}
 
-	public Generator (BindingTouch binding_touch, Api api, bool is_public_mode, bool external, bool debug)
+	public Generator (BindingTouch binding_touch, Api api, bool external, bool debug)
 	{
 		BindingTouch = binding_touch;
-		IsPublicMode = is_public_mode;
 		this.external = external;
 		this.debug = debug;
 		this.api = api;

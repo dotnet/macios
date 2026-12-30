@@ -90,6 +90,11 @@ Use these attributes to specify platform availability:
 
 ## Testing Strategy
 
+Do not add or request tests that check how a project under `tests/` works.
+This applies to both test projects and tools such as `tests/xharness`.
+For harness changes, running the relevant tests through xharness is enough.
+Continue adding or requesting tests under `tests/` for product code outside that directory.
+
 ### Test Types
 
 1. **Unit Tests**: NUnit-based regression tests for specific functionality
@@ -154,6 +159,10 @@ must come from an English `.resx` resource, such as
 `msbuild/Xamarin.Localization.MSBuild/MSBStrings.resx` or `tools/mtouch/Errors.resx`.
 This includes logged errors, warnings, informational messages, and exception messages
 shown to users. Do not hard-code these messages in C# or edit generated translations.
+
+When adding or modifying a `Log.LogError` call that uses a localized resource,
+append the resource's English error text as a `//` comment at the end of the call.
+Keep the comment in sync with the resource text, including its format placeholders.
 
 ### Diagnostic Codes in MSBuild Tasks
 

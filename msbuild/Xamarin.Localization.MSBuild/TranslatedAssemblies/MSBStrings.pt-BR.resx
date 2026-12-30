@@ -414,7 +414,7 @@
         <value>Nenhuma identidade de assinatura {0} corresponde ao perfil de provisionamento especificado '{1}'.</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Foram encontrados {0} perfis de provisionamento correspondentes ao nome '{1}'. Em vez disso, defina a propriedade CodesignProvision como o UUID do perfil pretendido: '{2}'.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>O '{0}' xcframework não dá suporte às arquiteturas solicitadas '{1}' para '{2}' de plataforma e variante de plataforma '{3}'. Arquiteturas com suporte: '{4}'. Entre em contato com o fornecedor do xcframework para obter uma versão que ofereça suporte a essas arquiteturas.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Opções conflitantes '{0}' e '{1}'. '{1}' será ignorado.</value>
@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>Ignorando o '{0}' de metadados para o '{1}' de referência nativo no pacote de recursos de associação '{2}': esses metadados são computados pelo build e não podem ser definidos em um manifesto do pacote de recursos de associação.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>A referência nativa ''{0}'' no pacote de recursos de associação ''{1}'' é inválida: o nome deve ser um caminho relativo sem segmentos ''..''.</value>
@@ -1656,5 +1656,21 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     </data>
   <data name="E7294" xml:space="preserve">
         <value>Valor inválido para 'MtouchHttpClientHandler' ('{0}'); deve ser 'NSUrlSessionHandler' ou 'CFNetworkHandler' (ou não definido).</value>
+    </data>
+  <data name="E7295" xml:space="preserve">
+        <value>O pacote '{0}' habilita o tempo de execução protegido com assinatura ad hoc e contém código nativo agrupado ('{1}'). A validação da biblioteca de tempo de execução protegida exige que o aplicativo e o código nativo agrupado tenham a mesma ID de equipe derivada do certificado, que as assinaturas ad hoc não fornecem. Defina 'CodesignKey' como uma identidade de assinatura da Apple válida.</value>
+        <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
+{0} - The app or extension bundle.
+{1} - A bundled native library or framework.
+CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
+    </data>
+  <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

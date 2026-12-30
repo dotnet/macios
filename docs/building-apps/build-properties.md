@@ -243,8 +243,9 @@ throws an exception. When set to `false`, the checks are disabled.
 
 This property is emitted as the `ObjCRuntime.Runtime.CheckForIllegalCrossThreadCalls`
 runtime feature switch, so it takes effect even when trimming is disabled: the
-`[NS|UI]Application.CheckForIllegalCrossThreadCalls` field reflects the property
-value at runtime, and the checks are enabled or disabled accordingly.
+runtime uses it to set the initial value of the
+`[NS|UI]Application.CheckForIllegalCrossThreadCalls` field before the app's
+entry point runs. The app can change the field after that.
 
 When trimming is enabled and the checks are disabled, ILLink additionally stubs
 the `[NS|UI]Application.EnsureUIThread` method body and trims away the
@@ -2069,6 +2070,12 @@ This property was introduced in .NET 10.
 
 A boolean property that specifies if a hardened runtime is enabled.
 
+When library validation is enabled and the app bundles native dynamic libraries
+or frameworks, set [`CodesignKey`](#codesignkey) to a valid Apple signing identity.
+The app and bundled native code must have the same certificate-derived Team ID.
+Ad-hoc signing (`CodesignKey=-`, also used when no signing identity is specified)
+does not provide a Team ID and causes the build to fail in this case.
+
 Applicable to macOS and Mac Catalyst projects.
 
 ## UseInterpreter
@@ -2158,6 +2165,16 @@ The default value is to validate; set to `false` to disable.
 
 > [!NOTE]
 > Using a different than the recommended version is likely to produce problems later on in the build process.
+
+## WarnOnExecutableProjectReferences
+
+By default, builds warn when a project references an executable project.
+Resources such as XIB files from executable projects are not included in the
+referencing app's bundle. Move shared code and resources to a class library
+instead. References to app extensions do not produce this warning.
+
+Set `WarnOnExecutableProjectReferences` to `false` to disable the warning.
+This does not change how resources are packaged.
 
 ## XamMacResourcePrefix
 

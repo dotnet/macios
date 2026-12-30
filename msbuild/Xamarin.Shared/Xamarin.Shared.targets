@@ -122,7 +122,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_DetectBuildType">
 		<PropertyGroup>
-			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false'">False</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 
@@ -187,7 +187,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_CreateBindingResourcePackage"
 		Condition="'$(_DisableBindingProjectBuild)' != 'true'"
 		DependsOnTargets="_ExpandNativeReferences"
-		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference)"
+		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference);@(_XcodeProjectBuildStamp)"
 		Outputs="$(BindingResourcePath).stamp">
 
 		<!-- CompressBindingResourcePackage specifies whether the package should be compressed (zipped) or not
@@ -388,6 +388,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_CleanBindingResourcePackage">
 		<RemoveDir Directories="$(BindingResourcePath);" />  
+		<Delete Files="$(BindingResourcePath).zip" />
 	</Target>
 
 	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
@@ -2143,10 +2144,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<MakeDir SessionId="$(BindingProjectBuildSessionId)" Directories="$(GeneratedSourcesDir)" />
 
 		<!-- Compute some variables on the mac: this task is only executed when building on Windows -->
+		<PropertyGroup>
+			<_RemoteGeneratorApplePackageVersion Condition="'$(UsingApplePackageSdk)' == 'true'">$(_ShortPackageVersion)</_RemoteGeneratorApplePackageVersion>
+		</PropertyGroup>
 		<ComputeRemoteGeneratorProperties
 			SessionId="$(BindingProjectBuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '$(BindingProjectBuildSessionId)' != ''"
+			ApplePackageVersion="$(_RemoteGeneratorApplePackageVersion)"
 			IntermediateOutputPath="$(IntermediateOutputPath)"
+			NuGetPackageRoot="$(_NuGetPackageRootRemoteDirectory)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			UseFloatingTargetPlatformVersion="$(UseFloatingTargetPlatformVersion)"
 		>

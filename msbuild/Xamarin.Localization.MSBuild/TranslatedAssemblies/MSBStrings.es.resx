@@ -1631,6 +1631,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
+  <data name="W7278" xml:space="preserve">
+        <value>The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.</value>
+        <comment>Shown when referencing an executable project instead of a class library.
+{0} - The path to the referenced project.
+WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
+    </data>
   <data name="W7279" xml:space="preserve">
         <value>No se encontró el archivo o directorio '{0}' extraído.</value>
         <comment>{0}: extracted resource path.</comment>

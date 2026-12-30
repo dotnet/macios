@@ -1287,8 +1287,11 @@ namespace Xamarin.Tests {
 			AssertExecute ("ditto", Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "XTest.xcframework"), xcframework);
 			var dsymDirs = Directory.GetDirectories (xcframework, "XTest.framework.dSYM", SearchOption.AllDirectories);
 			Assert.That (dsymDirs, Is.Not.Empty, "Shipped dSYMs");
-			foreach (var dsym in dsymDirs)
+			foreach (var dsym in dsymDirs) {
 				File.WriteAllText (Path.Combine (dsym, marker), "vendor symbols");
+				// macOS metadata files (AppleDouble) look like dSYMs by name, and must be ignored.
+				File.WriteAllText (Path.Combine (dsym, "..", "._XTest.framework.dSYM"), "");
+			}
 			if (runtimeIdentifiers.Contains (';')) {
 				AssertExecute ("ditto", "-c", "-k", "--keepParent", xcframework, xcframework + ".zip");
 				xcframework += ".zip";

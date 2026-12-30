@@ -111,7 +111,7 @@ class EnumEmitter : ICodeEmitter {
 			   classBlock.CreateBlock ($"public static {binding.Name} GetValue ({NativeHandle} handle)",
 				   true)) {
 			getValueFromHandle.WriteRaw (
-@"using var str = Runtime.GetNSObject<NSString> (handle)!;
+@"var str = Runtime.GetNSObject<NSString> (handle)!;
 return GetValue (str);
 ");
 		}
@@ -124,7 +124,7 @@ return GetValue (str);
 			   classBlock.CreateBlock ($"public static {binding.Name}? GetNullableValue ({NativeHandle} handle)",
 				   true)) {
 			getValueFromHandle.WriteRaw (
-@"using var str = Runtime.GetNSObject<NSString> (handle);
+@"var str = Runtime.GetNSObject<NSString> (handle);
 if (str is null)
 	return null;
 return GetValue (str);

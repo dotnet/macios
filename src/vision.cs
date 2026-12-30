@@ -544,7 +544,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize animals.</summary>
 	[Native]
 	enum VNRecognizeAnimalsRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeAnimalsRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,

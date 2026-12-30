@@ -118,6 +118,17 @@ namespace MonoTouchFixtures.Foundation {
 			Assert.Throws<ArgumentNullException> (() => dc.GetNSDictionary_<NSString, NSNumber> (null), "Null key");
 		}
 
+		[Test]
+		public void GetGenericDictionary_InvalidValue ()
+		{
+			using var value = new NSString ("not a dictionary");
+			var dc = new DictionaryContainerPoker ();
+			((NSMutableDictionary) dc.Dictionary) [key] = value;
+
+			Assert.Throws<InvalidCastException> (() => dc.GetNSDictionary_<NSString, NSNumber> (key), "Invalid value");
+			GC.KeepAlive (value);
+		}
+
 		[TestCase (false, false)]
 		[TestCase (false, true)]
 		[TestCase (true, false)]

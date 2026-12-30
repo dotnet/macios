@@ -454,12 +454,9 @@ namespace Foundation {
 		{
 			if (!TryGetNativeValue (key, out var handle))
 				return null;
-			var existing = Runtime.TryGetNSObject (handle);
-			if (existing is null)
-				return Runtime.GetINativeObject<NSDictionary<TKey, TValue>> (handle, false);
-			if (existing is NSDictionary dictionary)
+			if (Runtime.TryGetNSObject (handle) is NSDictionary dictionary)
 				return NSDictionary.Create<TKey, TValue> (dictionary);
-			return null;
+			return Runtime.GetINativeObject<NSDictionary<TKey, TValue>> (handle, false);
 		}
 
 		/// <summary>Returns an <see cref="NSData" /> with the contents of a value type of type <typeparamref name="T" /> associated with <paramref name="key" />.</summary>

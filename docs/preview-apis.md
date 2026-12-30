@@ -104,10 +104,11 @@ method is Swift API we've bound manually, and as such it was marked as experimen
 
 It's no longer marked as experimental.
 
-## Rgen (APL0003)
+## Rgen (removed)
 
-Rgen was an experimental Roslyn-based binding generator. Development is paused,
-and its experimental `ObjCBindings` APIs are no longer included.
+Rgen was an experimental Roslyn-based binding generator. Its `ObjCBindings`
+APIs are no longer included. See the [rgen RFC](https://github.com/dotnet/macios/issues/21308)
+for the status of the project.
 
 ---
 

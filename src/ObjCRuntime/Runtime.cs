@@ -507,9 +507,7 @@ namespace ObjCRuntime {
 			if (rv is null)
 				return IntPtr.Zero;
 			rv.DangerousRetain ().DangerousAutorelease ();
-#pragma warning disable RBI0014
 			return rv.Handle;
-#pragma warning restore RBI0014
 		}
 
 

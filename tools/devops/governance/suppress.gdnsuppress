@@ -140,15 +140,6 @@
       "justification": "PoliCheck 80103 false positive: 'A poof animation effect.' in src/AppKit/Enums.cs describes the NSAnimationEffect.EffectPoof visual animation, not a person. Preserve the API and its non-offensive description.",
       "createdDate": "2026-10-20 16:38:12Z"
     },
-    "f19edb2701c4507a74d5ecee79e60f7a352831163407c5c4ea627cf7ca8a35b9": {
-      "signature": "f19edb2701c4507a74d5ecee79e60f7a352831163407c5c4ea627cf7ca8a35b9",
-      "alternativeSignatures": [],
-      "memberOf": [
-        "default"
-      ],
-      "justification": "PoliCheck 80301 false positive: in the French RBI0014MessageFormat translation, 'plus tard dans la méthode' means 'later in the method'. This is valid French, not the English term; preserve the translation.",
-      "createdDate": "2026-10-20 16:38:12Z"
-    },
     "ff23c687dd2063cd2729be35b4e383711b3138037589ce7096ddfc70ff357eb9": {
       "signature": "ff23c687dd2063cd2729be35b4e383711b3138037589ce7096ddfc70ff357eb9",
       "alternativeSignatures": [],

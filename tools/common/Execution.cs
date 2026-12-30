@@ -133,18 +133,6 @@ namespace Xamarin.Utils {
 
 		public TimeSpan Duration { get; private set; }
 
-#if NET11_0_OR_GREATER
-		static async Task ReadOutputAsync (Process p, Action<string> stdout, Action<string> stderr, CancellationToken cancellationToken)
-		{
-			await foreach (var line in p.ReadAllLinesAsync (cancellationToken)) {
-				if (line.StandardError) {
-					stderr (line.Content);
-				} else {
-					stdout (line.Content);
-				}
-			}
-		}
-#else
 		static Thread StartOutputThread (TaskCompletionSource<Execution> tcs, object lockobj, StreamReader reader, Action<string> writer, string thread_name)
 		{
 			var thread = new Thread (() => {
@@ -168,7 +156,6 @@ namespace Xamarin.Utils {
 			thread.Start ();
 			return thread;
 		}
-#endif
 
 		static void KillProcess (Process p)
 		{
@@ -182,9 +169,7 @@ namespace Xamarin.Utils {
 		public Task<Execution> RunAsync ()
 		{
 			var tcs = new TaskCompletionSource<Execution> ();
-#if !NET11_0_OR_GREATER
 			var lockobj = new object ();
-#endif
 
 			try {
 				var p = new Process ();
@@ -192,8 +177,6 @@ namespace Xamarin.Utils {
 				p.StartInfo.Arguments = Arguments is not null ? StringUtils.FormatArguments (Arguments) : "";
 				p.StartInfo.UseShellExecute = false;
 #if NET11_0_OR_GREATER
-				if (CloseStandardInput)
-					p.StartInfo.StandardInputHandle = File.OpenNullHandle ();
 				// Only let the child process inherit its standard handles, so that other processes started at the same time
 				// don't inherit (and keep open) the pipes we use to read stdout/stderr.
 				p.StartInfo.InheritedHandles = [];
@@ -233,18 +216,19 @@ namespace Xamarin.Utils {
 						}
 
 						var stopwatch = Stopwatch.StartNew ();
-						p.Start ();
-						var pid = p.Id;
-
 #if NET11_0_OR_GREATER
-						using var readCancellation = new CancellationTokenSource ();
-						var readTask = ReadOutputAsync (p, StandardOutputLineCallback, StandardErrorLineCallback, readCancellation.Token);
+						using var standardInput = CloseStandardInput ? File.OpenNullHandle () : null;
+						p.StartInfo.StandardInputHandle = standardInput;
+						p.Start ();
 #else
+						p.Start ();
 						if (CloseStandardInput)
 							p.StandardInput.Close ();
+#endif
+						var pid = p.Id;
+
 						var stdoutThread = StartOutputThread (tcs, lockobj, p.StandardOutput, StandardOutputLineCallback, $"StandardOutput reader for {p.StartInfo.FileName} (PID: {pid})");
 						var stderrThread = StartOutputThread (tcs, lockobj, p.StandardError, StandardErrorLineCallback, $"StandardError reader for {p.StartInfo.FileName} (PID: {pid})");
-#endif
 
 						CancellationToken?.Register (() => {
 							// Don't call tcs.TrySetCanceled, that won't return an Execution result to the caller.
@@ -275,25 +259,13 @@ namespace Xamarin.Utils {
 						ExitCode = p.ExitCode;
 						Duration = stopwatch.Elapsed;
 
-#if NET11_0_OR_GREATER
-						// A grandchild process might keep stdout/stderr open after the process exited, so don't wait forever for the output.
-						readCancellation.CancelAfter (TimeSpan.FromSeconds (1));
-						try {
-							readTask.GetAwaiter ().GetResult ();
-						} catch (OperationCanceledException) {
-						}
-#else
 						stdoutThread.Join (TimeSpan.FromSeconds (1));
 						stderrThread.Join (TimeSpan.FromSeconds (1));
-#endif
 						Output.Complete = true;
 						tcs.TrySetResult (this);
 					} catch (Exception e) {
 						tcs.TrySetException (e);
 					} finally {
-#if NET11_0_OR_GREATER
-						p.StartInfo.StandardInputHandle?.Dispose ();
-#endif
 						p.Dispose ();
 					}
 				}) {

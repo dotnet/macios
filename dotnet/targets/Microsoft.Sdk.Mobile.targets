@@ -124,7 +124,7 @@
 		<Exec
 			SessionId="$(BuildSessionId)"
 			Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))"
-			Command="$(_MlaunchInstallShellCommand)"
+			Command="'$(MlaunchPath)' $(MlaunchInstallArguments)"
 		/>
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"

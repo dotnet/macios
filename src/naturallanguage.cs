@@ -767,8 +767,8 @@ namespace NaturalLanguage {
 		bool Contains (string @string);
 
 		/// <summary>Returns the distance between two strings in the vector space of the embedding.</summary>
-		/// <param name="firstString">The first string.</param>
-		/// <param name="secondString">The second string.</param>
+		/// <param name="firstString">The first string. It must be in the vocabulary of the embedding; use <see cref="Contains(System.String)" /> to check.</param>
+		/// <param name="secondString">The second string. It must be in the vocabulary of the embedding.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />. A cosine distance is in the range from 0 to 2.</returns>
 		[Export ("distanceBetweenString:andString:distanceType:")]

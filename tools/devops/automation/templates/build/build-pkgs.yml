@@ -64,19 +64,7 @@ steps:
           displayName: 'Build Nugets'
           timeoutInMinutes: 180
 
-        - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/generate-workload-rollback.sh
-          name: workload_file
-          displayName: 'Generate "WorkloadRollback.json"'
-
-        - template: ../common/publish-pipeline-artifact.yml
-          parameters:
-            use1ES: ${{ parameters.use1ES }}
-            displayName: 'Publish WorkloadRollback.json'
-            path: $(Build.SourcesDirectory)/WorkloadRollback.json
-            artifact: '${{ parameters.uploadPrefix }}WorkloadRollback'
-            continueOnError: true
-
-        # upload each of the pkgs into the pipeline artifacts
+        # Upload the NuGet packages.
         - template: ../common/publish-pipeline-artifact.yml
           parameters:
             use1ES: ${{ parameters.use1ES }}

@@ -119,7 +119,7 @@ Potential problems:
 * Anything else?
 
 We'll select what's loaded at build time by doing something like this in
-WorkloadManifest.targets:
+WorkloadManifest.targets (for .NET 11 and earlier; .NET 12 uses platform NuGet packages):
 
 ```xml
 <ImportGroup Condition=" '$(TargetPlatformIdentifier)' == 'iOS' ">

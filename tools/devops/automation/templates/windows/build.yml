@@ -60,10 +60,6 @@ steps:
     displayName: Download not-signed-package
     artifact: not-signed-package
 
-  - download: macios
-    displayName: Download WorkloadRollback.json
-    artifact: WorkloadRollback
-
   - pwsh: |
       Get-ChildItem -Path "$(Pipeline.Workspace)/macios" -Recurse -Force
     displayName: 'Display downloads'
@@ -87,7 +83,6 @@ steps:
         ${{ parameters.uploadPrefix }}package-test-libraries/**
         ${{ parameters.uploadPrefix }}build-configuration/**
         ${{ parameters.uploadPrefix }}not-signed-package/**
-        ${{ parameters.uploadPrefix }}WorkloadRollback/**
       path: $(Build.SourcesDirectory)/artifacts
 
 - pwsh: |
@@ -231,10 +226,10 @@ steps:
     Write-Host "BUILD    InstallDotNet.csproj (Install)"
     & dotnet build "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/InstallDotNet.csproj" `
       --nologo -noconsolelogger -tl:off `
-      "-bl:$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/install-workloads.binlog" `
+      "-bl:$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tests/dotnet/Windows/install-packages.binlog" `
       -p:DisableImplicitNuGetFallbackFolder=true `
       -t:Install
-  displayName: 'Install workloads'
+  displayName: 'Install Apple test packages'
 
 - pwsh: |
     $path = "$(Build.SourcesDirectory)/artifacts/${{ parameters.uploadPrefix }}Build.props/Build.props"

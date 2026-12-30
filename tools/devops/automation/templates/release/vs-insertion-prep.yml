@@ -68,63 +68,17 @@ stages:
           repositoryAlias: ${{ parameters.repositoryAlias }}
           commit: ${{ parameters.commit }}
 
-  # Check - "xamarin-macios (Prepare Release Convert NuGet to MSI)"
-  - template: nuget-msi-convert/job/v5.yml@yaml-templates
-    parameters:
-      use1ESTemplate: true
-      yamlResourceName: yaml-templates
-      dependsOn: signing
-      condition: ne(stageDependencies.configure_build.configure.outputs['configure_platforms.DOTNET_PLATFORMS'], '')
-      artifactName: '${{ parameters.uploadPrefix }}nuget-signed'
-      propsArtifactName: ${{ parameters.uploadPrefix }}not-signed-package
-      binlogsArtifactName: ${{ parameters.uploadPrefix }}nuget-msi-convert-binlogs
-      signType: Real
-      preConvertSteps:
-      - pwsh: |
-          New-Item "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -ItemType Directory -ea 0
-          New-Item -Path "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -Name "CredScanSuppressions.json" -Value '{"tool":"Crendential Scanner", "supressions":[]}'
-        displayName: Create credscan dummy ignore file
-
-      postConvertSteps:
-      - task: DownloadPipelineArtifact@2
-        inputs:
-          artifactName: '${{ parameters.uploadPrefix }}not-signed-package'
-          downloadPath: $(Build.StagingDirectory)\sign-verify
-          patterns: |
-            **/SignVerifyIgnore.txt
-
-      - task: MicroBuildCodesignVerify@3
-        displayName: verify signed msi content
-        inputs:
-          TargetFolders: |
-            $(Build.ArtifactStagingDirectory)\bin\manifests
-            $(Build.ArtifactStagingDirectory)\bin\manifests-packs
-            $(Build.ArtifactStagingDirectory)\bin\msi-nupkgs
-          ExcludeSNVerify: true
-          ApprovalListPathForCerts: $(Build.StagingDirectory)\sign-verify\SignVerifyIgnore.txt
-
   - ${{ if eq(parameters.pushNugets, true) }}:
     # Check - "xamarin-macios (Prepare Release Push NuGets)"
     - job: push_signed_nugets
       displayName: Push NuGets
       timeoutInMinutes: 120
-      dependsOn: [signing, nuget_convert]
-      condition: and(
-          or(
-            eq(dependencies.signing.result, 'Succeeded'), 
-            eq(dependencies.signing.result, 'SucceededWithIssues')
-          ),
-          or(
-            eq(dependencies.nuget_convert.result, 'Succeeded'), 
-            eq(dependencies.nuget_convert.result, 'SucceededWithIssues'),
-            eq(dependencies.nuget_convert.result, 'Skipped')
-          )
-        )
+      dependsOn: signing
       variables:
       - name: skipNugetSecurityAnalysis
         value: true
-      - name: DOTNET_PLATFORMS
-        value: $[ stageDependencies.configure_build.configure.outputs['configure_platforms.DOTNET_PLATFORMS'] ]
+      - name: ReleaseDropPrefix
+        value: $(Build.BuildNumber)
       - name: INCLUDE_DOTNET_IOS
         value: $[ stageDependencies.configure_build.configure.outputs['configure_platforms.INCLUDE_DOTNET_IOS'] ]
       - name: INCLUDE_DOTNET_MACCATALYST
@@ -141,6 +95,13 @@ stages:
         outputs:
         - output: artifactsDrop
           dropServiceURI: https://devdiv.artifacts.visualstudio.com/DefaultCollection
+          buildNumber: $(ReleaseDropPrefix)/nugets
+          dropMetadataContainerName: DropMetadata-shipping-nugets
+          sourcePath: $(Build.StagingDirectory)\nuget-signed
+          retentionDays: 120
+          toLowerCase: false
+        - output: artifactsDrop
+          dropServiceURI: https://devdiv.artifacts.visualstudio.com/DefaultCollection
           buildNumber: $(ReleaseDropPrefix)/symbols
           dropMetadataContainerName: DropMetadata-shipping-symbols
           sourcePath: $(Build.StagingDirectory)\symbols
@@ -150,7 +111,7 @@ stages:
       - pwsh: |
           New-Item "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -ItemType Directory -ea 0
           New-Item -Path "$(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/governance" -Name "CredScanSuppressions.json" -Value '{"tool":"Crendential Scanner", "supressions":[]}'
-        displayName: Create credscan dummy ignore file
+        displayName: Create credscan placeholder ignore file
 
       - bash: make -C builds download
         displayName: "Install local .NET"
@@ -160,42 +121,11 @@ stages:
           artifactName: not-signed-package-symbols
           downloadPath: $(Build.StagingDirectory)\symbols
 
-      - powershell: |
-          $buildNumber = "$(Build.BuildNumber)"
-          Write-Host "##vso[task.setvariable variable=ReleaseDropPrefix]$buildNumber"
-        displayName: Set fallback ReleaseDropPrefix
-        condition: and(succeeded(), eq(variables['DOTNET_PLATFORMS'], ''))
-
-      - task: DownloadPipelineArtifact@2
-        inputs:
-          artifactName: DropMetadata-shipping-nugets
-          downloadPath: $(Build.StagingDirectory)\metadata
-        displayName: Download nugets drop metadata
-        condition: and(succeeded(), ne(variables['DOTNET_PLATFORMS'], ''))
-
-      - powershell: |
-          $jsonContent = Get-Content -Path "$(Build.StagingDirectory)\metadata\VSTSDrop.json" -Raw | ConvertFrom-Json
-          $dropPrefix = $jsonContent.VstsDropBuildArtifact.VstsDropUrl -replace 'https://devdiv.artifacts.visualstudio.com/DefaultCollection/_apis/drop/drops/' -replace '/nugets'
-          Write-Host "##vso[task.setvariable variable=ReleaseDropPrefix]$dropPrefix"
-        displayName: Set variable ReleaseDropPrefix
-        condition: and(succeeded(), ne(variables['DOTNET_PLATFORMS'], ''))
-
-      # Download nugets drop created by nuget-msi-convert/job/v5.yml and publish to maestro
-      - task: ms-vscs-artifact.build-tasks.artifactDropDownloadTask-1.artifactDropDownloadTask@1
-        displayName: Download $(ReleaseDropPrefix)/nugets
-        inputs:
-          dropServiceURI: https://devdiv.artifacts.visualstudio.com/DefaultCollection
-          buildNumber: $(ReleaseDropPrefix)/nugets
-          destinationPath: $(Build.StagingDirectory)\nuget-signed
-        condition: and(succeeded(), ne(variables['DOTNET_PLATFORMS'], ''))
-
-      # Download signed nugets from pipeline artifact when nuget-msi-convert was skipped
       - task: DownloadPipelineArtifact@2
         inputs:
           artifactName: '${{ parameters.uploadPrefix }}nuget-signed'
           downloadPath: $(Build.StagingDirectory)\nuget-signed
         displayName: Download signed nugets from pipeline artifact
-        condition: and(succeeded(), eq(variables['DOTNET_PLATFORMS'], ''))
 
       - script: make -C $(Build.SourcesDirectory)/dotnet setup-publish-bar-manifest
         displayName: make setup-publish-bar-manifest
@@ -274,9 +204,9 @@ stages:
   - job: post_github_comment
     displayName: Post GitHub Comment
     ${{ if eq(parameters.pushNugets, true) }}:
-      dependsOn: [signing, nuget_convert, push_signed_nugets]
+      dependsOn: [signing, push_signed_nugets]
     ${{ else }}:
-      dependsOn: [signing, nuget_convert]
+      dependsOn: signing
     condition: succeededOrFailed()
     pool:
       name: AzurePipelines-EO
@@ -285,8 +215,6 @@ stages:
     variables:
     - name: SIGNING_RESULT
       value: $[ dependencies.signing.result ]
-    - name: NUGET_CONVERT_RESULT
-      value: $[ dependencies.nuget_convert.result ]
     - name: PUSH_NUGETS_RESULT
       ${{ if eq(parameters.pushNugets, true) }}:
         value: $[ dependencies.push_signed_nugets.result ]
@@ -311,7 +239,6 @@ stages:
         Import-Module $Env:SYSTEM_DEFAULTWORKINGDIRECTORY\$Env:BUILD_REPOSITORY_TITLE\tools\devops\automation\scripts\MaciosCI.psd1
 
         $signingResult = $Env:SIGNING_RESULT
-        $nugetConvertResult = $Env:NUGET_CONVERT_RESULT
         $pushNugetsResult = $Env:PUSH_NUGETS_RESULT
         $pushNugetsEnabled = '${{ parameters.pushNugets }}' -eq 'True'
         $pushToMaestroEnabled = '${{ parameters.pushNugetsToMaestro }}' -eq 'True'
@@ -320,12 +247,7 @@ stages:
             return ($result -eq 'Succeeded' -or $result -eq 'SucceededWithIssues')
         }
 
-        function Test-JobAcceptable([string] $result) {
-            return (Test-JobSucceeded $result) -or ($result -eq 'Skipped')
-        }
-
         $allSucceeded = (Test-JobSucceeded $signingResult) `
-                    -and (Test-JobAcceptable $nugetConvertResult) `
                     -and (-not $pushNugetsEnabled -or (Test-JobSucceeded $pushNugetsResult))
 
         $content = [System.Text.StringBuilder]::new()
@@ -350,7 +272,6 @@ stages:
             }
 
             $content.AppendLine("| Sign NuGets | $(Get-ResultText $signingResult) |")
-            $content.AppendLine("| Convert NuGet to MSI | $(Get-ResultText $nugetConvertResult) |")
             if ($pushNugetsEnabled) {
                 $content.AppendLine("| Push NuGets | $(Get-ResultText $pushNugetsResult) |")
             }

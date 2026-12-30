@@ -26,7 +26,6 @@ steps:
 
 - bash: |
     sudo rm -Rf $(Build.SourcesDirectory)/package
-    sudo rm -Rf $(Build.SourcesDirectory)/vsi-msi-nugets
   displayName: "Remove artifacts"
   condition: always()
 
@@ -48,20 +47,3 @@ steps:
     publishPackageMetadata: true # Optional
     publishFeedCredentials: variables['nuget-feed']
 
-- task: DownloadPipelineArtifact@2
-  inputs:
-    artifactName: '${{ parameters.uploadPrefix }}vs-msi-nugets'
-    downloadPath: $(Build.SourcesDirectory)/vs-msi-nugets
-    patterns: |
-      *.nupkg
-
-- task: 1ES.PublishNuget@1
-  displayName: Publish MSI Nugets package
-  inputs:
-    useDotNetTask: false 
-    packagesToPush: '$(Build.SourcesDirectory)/vs-msi-nugets/*.nupkg'
-    packageParentPath: '$(Build.SourcesDirectory)/vs-msi-nugets'
-    nuGetFeedType: external
-    allowPackageConflicts: true
-    publishPackageMetadata: true
-    publishFeedCredentials: variables['nuget-feed']

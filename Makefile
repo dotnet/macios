@@ -32,8 +32,7 @@ world: check-system
 	@$(MAKE) reset-versions
 	@$(MAKE) all -j8
 	@$(MAKE) install -j8
-	@echo "Build is done, the following workloads were built:"
-	@$(DOTNET) workload list
+	@echo "Build is done. NuGet packages are in $(DOTNET_NUPKG_DIR)."
 
 .PHONY: check-system
 check-system:
@@ -69,9 +68,6 @@ install-hook::
 		echo "Error: global.json has changed: please commit the changes."; \
 		exit 1; \
 	fi
-
-dotnet-install-system:
-	$(Q) $(MAKE) -C dotnet install-system
 
 fix-xcode-select:
 	sudo xcode-select -s $(XCODE_DEVELOPER_ROOT)

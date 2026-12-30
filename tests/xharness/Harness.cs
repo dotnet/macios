@@ -167,12 +167,10 @@ namespace Xharness {
 
 			var sdkPlatform = platform.AsString ().ToUpperInvariant ();
 			var sdkName = GetVariable ($"{sdkPlatform}_NUGET_SDK_NAME") ?? throw new Exception ($"Could not get the SDK name for {sdkPlatform} from the environment variable {sdkPlatform}_NUGET_SDK_NAME");
-			// there is a diff between getting the path for the current platform when running on CI or off CI. The config files in the CI do not 
-			// contain the correct workload version, the reason for this is that the workload is built in a different machine which means that
-			// the Make.config will use the wrong version. The CI set the version in the environment variable {platform}_WORKLOAD_VERSION via a script.
-			var workloadVersion = GetVariable ($"{sdkPlatform}_WORKLOAD_VERSION", "");
+			// CI uses packages from another build, so use the version from the downloaded artifacts.
+			var packageVersion = GetVariable ($"{sdkPlatform}_PLATFORM_PACKAGE_VERSION", "");
 			var sdkVersion = GetVariable ($"{sdkPlatform}_NUGET_VERSION_NO_METADATA") ?? throw new Exception ($"Could not get the SDK version for {sdkPlatform} from the environment variable {sdkPlatform}_NUGET_VERSION_NO_METADATA");
-			value = Path.Combine (DOTNET_DIR, "packs", sdkName, string.IsNullOrEmpty (workloadVersion) ? sdkVersion : workloadVersion, "tools", "bin", "mlaunch");
+			value = Path.Combine (DOTNET_DIR, "packs", sdkName, string.IsNullOrEmpty (packageVersion) ? sdkVersion : packageVersion, "tools", "bin", "mlaunch");
 			return true;
 		}
 

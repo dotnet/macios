@@ -5,8 +5,8 @@ IFS=$'\n\t '
 
 env | sort
 
-# This script can be executed locally by downloading the 'WorkloadRollback'
-# and 'not-signed-package' artifacts from an Azure DevOps build, and then
+# This script can be executed locally by downloading the 'not-signed-package'
+# artifact from an Azure DevOps build, and then
 # extracting the files into the <repo>/../artifacts directory.
 
 # If BUILD_SOURCESDIRECTORY is not set, it's likely we're executing locally.
@@ -37,15 +37,9 @@ ARTIFACTS_PATH=$BUILD_SOURCESDIRECTORY/artifacts
 if ! test -d "$ARTIFACTS_PATH"; then
   echo "The path to the artifects ($ARTIFACTS_PATH) does not exist!"
   exit 1
-elif [[ $(find "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package" -type f -name '*.nupkg' -or -name '*.pkg' -or -name '*.zip' | wc -l) -lt 1 ]]; then
+elif ! compgen -G "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package/*.nupkg" >/dev/null; then
   echo "No artifacts found in $ARTIFACTS_PATH/not-signed-package"
   echo "If you're running this locally, download the '${MACIOS_UPLOAD_PREFIX}not-signed-package' artifact and extract it into $ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package"
-  exit 1
-fi
-
-ROLLBACK_PATH="$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}WorkloadRollback/WorkloadRollback.json"
-if ! test -f "$ROLLBACK_PATH"; then
-  echo "The rollback file $ROLLBACK_PATH does not exist!"
   exit 1
 fi
 
@@ -66,64 +60,34 @@ var=$(make -C "${REPO_FOLDER}/tools/devops" print-abspath-variable VARIABLE=DOTN
 DOTNET_NUPKG_DIR=${var#*=}
 echo "Using nuget dir $DOTNET_NUPKG_DIR"
 
-echo "Rollback file contents:"
-cat "$ROLLBACK_PATH"
-
 mkdir -p "$DOTNET_NUPKG_DIR"
 ls -R "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package"
 cp "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package/"*.nupkg "$DOTNET_NUPKG_DIR"
-cp "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package/"*.pkg "$DOTNET_NUPKG_DIR" 2>/dev/null || true
-cp "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package/"*.zip "$DOTNET_NUPKG_DIR" 2>/dev/null || true
 ls -R "$DOTNET_NUPKG_DIR"
-
-NUGET_SOURCES=$(grep https://pkgs.dev.azure.com ./NuGet.config | sed -e 's/.*value="//'  -e 's/".*//')
-SOURCES=()
-for source in $NUGET_SOURCES; do
-  SOURCES+=(--source)
-  SOURCES+=("$source")
-done
-
-PLATFORMS=()
-for platform in $DOTNET_PLATFORMS; do
-  CURRENT=$(echo "$platform" | tr "[:upper:]" "[:lower:]")
-  PLATFORMS+=("$CURRENT")
-done
-
-for platform in $DOTNET_PLATFORMS; do
-  unzip -l "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip
-  # Each bundle contains the shared Microsoft.NET.Sdk.Apple manifest, so overwrite existing files instead of prompting.
-  unzip -o "$DOTNET_NUPKG_DIR"/Microsoft."$platform".Bundle.*.zip -d tmpdir
-  rsync -av tmpdir/dotnet/sdk-manifests/* "${REPO_FOLDER}"/builds/downloads/dotnet-*/sdk-manifests/
-done
-
-# The rollback file lists the shared Microsoft.NET.Sdk.Apple manifest, which only the iOS and tvOS bundles contain,
-# so install it even if neither iOS nor tvOS is enabled.
-if grep -q '"microsoft.net.sdk.apple"' "$ROLLBACK_PATH"; then
-  for bundle in "$DOTNET_NUPKG_DIR"/Microsoft.iOS.Bundle.*.zip "$DOTNET_NUPKG_DIR"/Microsoft.tvOS.Bundle.*.zip; do
-    if test -f "$bundle"; then
-      unzip -o "$bundle" 'dotnet/sdk-manifests/*/microsoft.net.sdk.apple/*' -d tmpdir-apple
-      rsync -av tmpdir-apple/dotnet/sdk-manifests/* "${REPO_FOLDER}"/builds/downloads/dotnet-*/sdk-manifests/
-      break
-    fi
-  done
-fi
-find "${REPO_FOLDER}"/builds/downloads/dotnet-*
-
-# PLATFORMS may be empty/no values
-set +u
-if [ ${#PLATFORMS[@]} -gt 0 ]; then
-  $DOTNET workload install --from-rollback-file "$ROLLBACK_PATH" --source "$DOTNET_NUPKG_DIR" "${SOURCES[@]}" --verbosity diag "${PLATFORMS[@]}"
-fi
-set -u
 
 var=$(make -C "${REPO_FOLDER}/tools/devops" print-variable VARIABLE=DOTNET_DIR)
 DOTNET_DIR=${var#*=}
 
-# The workloads don't install our sdk, ref and runtime packs (projects get them from NuGet),
-# but the tests still look for them in the packs directory, so extract them there.
+make -C dotnet install-legacy-workloads
+mkdir -p "$DOTNET_DIR/library-packs"
+cp "$ARTIFACTS_PATH/${MACIOS_UPLOAD_PREFIX}not-signed-package/ApplePlatformPackageVersions.props" "$DOTNET_DIR/library-packs/"
+cp "$DOTNET_NUPKG_DIR"/*.nupkg "$DOTNET_DIR/library-packs/"
+
+if compgen -G "$DOTNET_NUPKG_DIR/Microsoft.*.Templates.*.nupkg" >/dev/null; then
+  DOTNET_CLI_HOME="$DOTNET_DIR/cli-home" "$DOTNET" new install --force "$DOTNET_NUPKG_DIR"/Microsoft.*.Templates.*.nupkg
+fi
+
+# Tests inspect SDK, reference, and runtime packs in the SDK's packs directory.
 var=$(make -C "${REPO_FOLDER}/tools/devops" print-variable VARIABLE=DOTNET_TFM)
 DOTNET_TFM=${var#*=}
 for platform in $DOTNET_PLATFORMS; do
+  version=$(sed -n "s|.*<Microsoft${platform}PackageVersion>\\(.*\\)</Microsoft${platform}PackageVersion>.*|\\1|p" "$DOTNET_DIR/library-packs/ApplePlatformPackageVersions.props")
+  if test -n "$version"; then
+    # Don't trace the logging command, Azure DevOps would parse the trace too.
+    set +x
+    echo "##vso[task.setvariable variable=$(echo "$platform" | tr '[:lower:]' '[:upper:]')_PLATFORM_PACKAGE_VERSION;]$version"
+    set -x
+  fi
   for nupkg in "$DOTNET_NUPKG_DIR"/Microsoft."$platform".*."$DOTNET_TFM"_*.nupkg; do
     if ! test -f "$nupkg"; then
       continue
@@ -137,13 +101,17 @@ for platform in $DOTNET_PLATFORMS; do
   done
 done
 
-# Builds from Windows look for our packages in the Mac's NuGet cache, so install them there (using NuGet's layout).
-if test -n "${REMOTE_TEST_NUGET_PACKAGES:-}"; then
-  # The upstream mlaunch package isn't in the build output, so download it.
+# mlaunch is redistributed in the local feed, but is not published as a macios artifact.
+if [[ " $DOTNET_PLATFORMS " == *" iOS "* || " $DOTNET_PLATFORMS " == *" tvOS "* || -n "${REMOTE_TEST_NUGET_PACKAGES:-}" ]]; then
   make -C "${REPO_FOLDER}/tools/mlaunch" download
   var=$(make -C "${REPO_FOLDER}/tools/devops" -f Makefile -f ../../mk/xamarin.mk print-variable VARIABLE=MLAUNCH_NUGET_VERSION)
   MLAUNCH_NUGET_VERSION=${var#*=}
   MLAUNCH_NUPKG="${REPO_FOLDER}/packages/microsoft.tools.mlaunch/$MLAUNCH_NUGET_VERSION/microsoft.tools.mlaunch.$MLAUNCH_NUGET_VERSION.nupkg"
+  cp "$MLAUNCH_NUPKG" "$DOTNET_DIR/library-packs/"
+fi
+
+# Builds from Windows look for our packages in the Mac's NuGet cache.
+if test -n "${REMOTE_TEST_NUGET_PACKAGES:-}"; then
   for nupkg in "$DOTNET_NUPKG_DIR"/*.nupkg "$MLAUNCH_NUPKG"; do
     nuspec=$(unzip -p "$nupkg" '*.nuspec')
     id=$(echo "$nuspec" | sed -n 's|.*<id>\(.*\)</id>.*|\1|p')

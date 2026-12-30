@@ -16,7 +16,6 @@ tools/devops/
 ├── automation/
 │   ├── build-pipeline.yml          # Main CI build pipeline
 │   ├── build-pull-request.yml      # Main PR build pipeline
-│   ├── vs-insertion.yml            # Visual Studio insertion pipeline
 │   ├── run-*.yml                   # Post-build triggered pipelines
 │   ├── scripts/                    # PowerShell and Bash scripts
 │   │   ├── bash/                   # Shell scripts for build/test
@@ -86,21 +85,9 @@ These pipelines are triggered after the main build completes:
 | `run-pr-api-diff.yml` | PR configure stage | Generate API diff for PR |
 | `run-post-ci-build-api-scan.yml` | CI build on `main` | Run APIScan security checks |
 | `run-post-pr-build-api-scan.yml` | Disabled | PR APIScan pipeline |
-| `run-post-ci-build-vs-insertion.yml` | CI build | Sign and prepare for VS insertion |
+| `run-post-ci-build-vs-insertion.yml` | CI build | Sign and publish NuGet packages |
 
-### 4. VS Insertion Pipeline (`vs-insertion.yml`)
-
-Creates Visual Studio insertion drops and opens PRs.
-
-**Trigger:** Manual or triggered from release pipelines
-
-**Actions:**
-- Downloads signed NuGets
-- Creates VS Drop
-- Pushes to shipping feed
-- Opens VS insertion PR
-
-### 5. Nightly CodeQL (`run-nightly-codeql.yml`)
+### 4. Nightly CodeQL (`run-nightly-codeql.yml`)
 
 Scheduled security analysis pipeline.
 
@@ -307,13 +294,11 @@ Windows setup attempts to enable long paths. If the registry update fails with a
 
 | Template | Purpose |
 |----------|---------|
-| `vs-insertion-prep.yml` | Sign NuGets, convert to MSI, push to feeds |
+| `vs-insertion-prep.yml` | Sign and publish NuGet packages |
 
 **Signing Process:**
 1. Sign NuGets using `sign-artifacts/jobs/v4.yml@yaml-templates`
-2. Convert NuGets to MSI using `nuget-msi-convert/job/v4.yml@yaml-templates`
-3. Verify signatures with `MicroBuildCodesignVerify`
-4. Push to artifact drops and Maestro
+2. Publish signed NuGets to artifact drops and Maestro
 
 ### Governance Templates (`templates/governance/`)
 
@@ -373,7 +358,7 @@ Signing-related variable groups:
 | `configure-build.sh` | Configure build environment |
 | `configure-platforms.sh` | Detect enabled platforms |
 | `configure-decisions.sh` | Make test/build decisions |
-| `install-workloads.sh` | Install .NET workloads |
+| `install-platform-packages.sh` | Install Apple packages and legacy workloads for tests |
 | `collect-and-upload-crash-reports.sh` | Crash report collection |
 | `clean-bot.sh` | Agent cleanup |
 | `validate-xcode-channel.sh` | Validate Xcode version |
@@ -458,8 +443,6 @@ The 1ES pipeline template includes:
 | `not-signed-package` | Unsigned NuGet packages |
 | `not-signed-package-symbols` | Debug symbols |
 | `nuget-signed` | Signed NuGet packages |
-| `vs-msi-nugets` | MSI-wrapped NuGets for VS |
-| `WorkloadRollback` | Workload version manifest |
 | `build-configuration` | Build configuration JSON |
 | `package-test-libraries` | Pre-built test dependencies |
 | `Build.props` | Build properties file |
@@ -597,7 +580,6 @@ build-pipeline.yml (Entry Point - CI)
     │   └─► Stage: prepare_release (conditional)
     │       └─► templates/release/vs-insertion-prep.yml
     │           ├─► sign-artifacts/jobs/v4.yml@yaml-templates
-    │           ├─► nuget-msi-convert/job/v4.yml@yaml-templates
     │           └─► templates/common/publish-pipeline-artifact.yml
     │
     └─► eng/common/templates-official/job/onelocbuild.yml (main branch only)
@@ -670,7 +652,6 @@ run-post-ci-build-vs-insertion.yml ───────────────
     │                                                                        │
     └─► templates/release/vs-insertion-prep.yml                              │
         ├─► sign-artifacts/jobs/v4.yml@yaml-templates                        │
-        ├─► nuget-msi-convert/job/v4.yml@yaml-templates                      │
         └─► push to Maestro/feeds                                            │
                                                                              │
 run-nightly-codeql.yml ──────────────────────────────────────────────────────┘
@@ -746,9 +727,7 @@ build-pull-request.yml (Entry Point - PR)
                             │
                             ├─► [buildSteps from build-pkgs.yml]:
                             │   ├─► scripts/bash/build-nugets.sh
-                            │   ├─► scripts/bash/generate-workload-rollback.sh
-                            │   └─► templates/common/publish-pipeline-artifact.yml (×5)
-                            │       ├─► WorkloadRollback.json
+                            │   └─► templates/common/publish-pipeline-artifact.yml (×4)
                             │       ├─► not-signed-package
                             │       ├─► not-signed-package-symbols
                             │       ├─► package-test-libraries
@@ -786,11 +765,10 @@ run-post-pr-build-tests.yml ─────────────────�
         │               ├─► templates/common/setup.yml                       │
         │               ├─► templates/tests/download-artifacts.yml           │
         │               │   └─► Download: not-signed-package,                │
-        │               │       package-test-libraries, WorkloadRollback     │
+        │               │       package-test-libraries                       │
         │               └─► templates/tests/run-tests.yml                    │
         │                   ├─► scripts/initialize-test-output-variables.ps1 │
-        │                   ├─► scripts/set_xtro_workloads.ps1               │
-        │                   ├─► scripts/bash/install-workloads.sh            │
+        │                   ├─► scripts/bash/install-platform-packages.sh   │
         │                   ├─► make -C tests jenkins                        │
         │                   └─► Publish: HtmlReport, TestSummary, binlogs    │
         │                                                                    │

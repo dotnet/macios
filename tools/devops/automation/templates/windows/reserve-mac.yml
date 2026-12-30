@@ -131,10 +131,6 @@ steps:
     displayName: Download not-signed-package
     artifact: not-signed-package
 
-  - download: macios
-    displayName: Download WorkloadRollback.json
-    artifact: WorkloadRollback
-
   - pwsh: |
       Get-ChildItem -Path "$(Pipeline.Workspace)/macios" -Recurse -Force
     displayName: 'Display downloads'
@@ -155,14 +151,13 @@ steps:
       allowFailedBuilds: true
       patterns: |
         ${{ parameters.uploadPrefix }}not-signed-package/**
-        ${{ parameters.uploadPrefix }}WorkloadRollback/**
       path: $(Build.SourcesDirectory)/artifacts
 
 - bash: |
     export REMOTE_TEST_NUGET_PACKAGES="$HOME/remote_build_testing/nuget/packages"
-    "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/install-workloads.sh"
+    "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/install-platform-packages.sh"
   workingDirectory: $(System.DefaultWorkingDirectory)
-  displayName: 'Install .NET + workloads'
+  displayName: 'Install .NET and Apple test packages'
   timeoutInMinutes: 45
   env:
     MACIOS_UPLOAD_PREFIX: ${{ parameters.uploadPrefix }}

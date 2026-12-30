@@ -179,6 +179,12 @@ namespace Xamarin.Tests {
 			return result;
 		}
 
+		internal static bool TryGetVariable (string variable, [NotNullWhen (true)] out string? value)
+		{
+			value = Environment.GetEnvironmentVariable (variable);
+			return value is not null || make_config.TryGetValue (variable, out value);
+		}
+
 		public static IList<string> GetVariableArray (string variable, string @default = "")
 		{
 			// variables with more than one value are wrapped in ', get the var remove the '' and split
@@ -838,11 +844,7 @@ namespace Xamarin.Tests {
 		public static bool IsStableRelease {
 			get {
 				// An empty identifier is how the build marks a stable release.
-				const string variable = "NUGET_PRERELEASE_IDENTIFIER";
-				var prereleaseIdentifier = Environment.GetEnvironmentVariable (variable);
-				if (prereleaseIdentifier is null)
-					make_config.TryGetValue (variable, out prereleaseIdentifier);
-				if (prereleaseIdentifier is null)
+				if (!TryGetVariable ("NUGET_PRERELEASE_IDENTIFIER", out var prereleaseIdentifier))
 					throw new InvalidOperationException ($"The 'NUGET_PRERELEASE_IDENTIFIER' variable isn't set.");
 				return prereleaseIdentifier == string.Empty;
 			}

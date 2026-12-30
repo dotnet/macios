@@ -792,6 +792,15 @@ namespace Test {
 			var bgen = BuildFile (profile, "bindastests.cs");
 			bgen.AssertNoWarnings ();
 			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			foreach (var name in new [] { "GetScrollEnum", "set_ScrollFooEnum", "set_ScrollFooEnum2" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var instructions = method.Body.Instructions;
+				var wrapperKeepAlives = instructions.Count (v => v.Previous?.OpCode != OpCodes.Ldarg_0 &&
+					v.Operand is MethodReference called && called.Name == "KeepAlive" && called.DeclaringType.FullName == "System.GC");
+				Assert.That (wrapperKeepAlives, Is.EqualTo (method.Parameters.Count), name + " must keep each shared NSString alive, not just the receiver");
+				Assert.That (instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name),
+					Does.Not.Contain ("Dispose"), name + " must not dispose shared NSString constants");
+			}
 			var conversions = new Dictionary<string, string> {
 				{ "BoolMethod", "ToNullableBool" },
 				{ "IntMethod", "ToNullableInt32" },
@@ -1123,6 +1132,23 @@ namespace Test {
 			var customLibrary = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Libraries").NestedTypes.Single (v => v.Name == "libCustomdylib");
 			var initializer = customLibrary.Methods.Single (v => v.Name == ".cctor");
 			Assert.That (initializer.Body.Instructions.Where (v => v.OpCode == OpCodes.Ldstr).Select (v => v.Operand), Does.Contain ("/tmp/libCustom.dylib"), "Custom library load path");
+		}
+
+		[Test]
+		public void AlwaysReturnNewInstance ()
+		{
+			var bgen = BuildFile (Profile.iOS, false, "always-return-new-instance.cs");
+			var type = bgen.ApiAssembly.MainModule.GetType ("NewInstances.Font");
+			var instructions = bgen.ApiAssembly.MainModule.GetTypes ().Where (candidate => candidate == type || candidate.DeclaringType == type)
+				.SelectMany (candidate => candidate.Methods).Where (method => method.HasBody)
+				.SelectMany (method => method.Body.Instructions).ToArray ();
+			Assert.That (instructions.Count (instruction => instruction.OpCode.Code == Code.Newobj
+				&& instruction.Operand is MethodReference method && method.DeclaringType.FullName == type.FullName),
+				Is.EqualTo (9), "Static, direct, and super return paths construct fresh wrappers");
+			Assert.That (instructions.Any (instruction => instruction.Operand is MethodReference method
+				&& method.Name == "GetNSObject"), Is.False, "No managed object cache lookup");
+			Assert.That (instructions.Count (instruction => instruction.Operand is MethodReference method
+				&& method.Name == "DangerousRelease"), Is.EqualTo (4), "Owned methods and getters balance the constructor retain for direct and super returns");
 		}
 
 		[Test]
@@ -2089,11 +2115,13 @@ namespace Test {
 
 			const string nintName = "System.IntPtr";
 			const string nuintName = "System.UIntPtr";
+			const string nfloatName = "System.Runtime.InteropServices.NFloat";
 
 			var testCases = new [] {
 				new { BackingFieldType = "NSNumber", NullableType = "Foundation.NSNumber", RenderedBackingFieldType = "Foundation.NSNumber", SimplifiedNullableType = "Foundation.NSNumber" },
 				new { BackingFieldType = "NSInteger", NullableType = $"System.Nullable`1<{nintName}>", RenderedBackingFieldType = nintName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "NSUInteger", NullableType = $"System.Nullable`1<{nuintName}>", RenderedBackingFieldType = nuintName, SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "NFloat", NullableType = $"System.Nullable`1<{nfloatName}>", RenderedBackingFieldType = nfloatName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int32", NullableType = $"System.Nullable`1<System.Int32>", RenderedBackingFieldType = "System.Int32", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int64", NullableType = $"System.Nullable`1<System.Int64>", RenderedBackingFieldType = "System.Int64", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "UInt32", NullableType = $"System.Nullable`1<System.UInt32>", RenderedBackingFieldType = "System.UInt32", SimplifiedNullableType = "System.Nullable`1" },

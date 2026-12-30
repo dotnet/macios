@@ -123,7 +123,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_DetectBuildType">
 		<PropertyGroup>
-			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false'">False</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 
@@ -203,7 +203,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_CreateBindingResourcePackage"
 		Condition="'$(_DisableBindingProjectBuild)' != 'true'"
 		DependsOnTargets="_ComputeBindingResourcePackageInputs"
-		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);$(_BindingResourcePackageInputCache);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference)"
+		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);$(_BindingResourcePackageInputCache);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference);@(_XcodeProjectBuildStamp)"
 		Outputs="$(BindingResourcePath).stamp">
 
 		<!-- CompressBindingResourcePackage specifies whether the package should be compressed (zipped) or not
@@ -404,6 +404,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_CleanBindingResourcePackage">
 		<RemoveDir Directories="$(BindingResourcePath);" />  
+		<Delete Files="$(BindingResourcePath).zip" />
 	</Target>
 
 	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">

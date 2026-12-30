@@ -8,16 +8,9 @@ E.g. for the ref pack `Microsoft.iOS.Ref.net8.0_17.5` with the version `17.5.803
 STABLE_NUGET_VERSION_iOS=net8.0_17.5/17.5.8030
 ```
 
-Run `python3 tools/apidiff/check_baseline_freshness.py net11.0` from the repository root to compare
-the four pins with the latest listed stable ref packs for that .NET line. Pass the stable .NET line
-explicitly: it can differ from the branch's build target. The check tries NuGet.org first and falls
-back to the Microsoft NuGet proxy if it can't query the public feed. It does not download packages
-or build the repository. It exits with `0` if the pins are current, `1` if any are stale, or `2`
-if it cannot verify them.
-
-The existing Azure APIScan pipeline runs the check daily and on manual runs for `main` and
-`release/11.0.1xx` once those branches contain the change. It does not gate PRs. Failures are
-reported in an Azure DevOps work item for the affected branch.
+The `ApiBaselineFreshnessTest` in `tests/cecil-tests` compares the four pins with the latest listed
+stable ref packs for the configured stable .NET line. It tries NuGet.org first and falls back to
+the Microsoft NuGet proxy. If neither feed can verify the pins, the test reports that it was skipped.
 
 # New Revisions
 

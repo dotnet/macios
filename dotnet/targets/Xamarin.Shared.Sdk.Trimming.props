@@ -145,8 +145,8 @@
 	</PropertyGroup>
 
 	<!--
-		If PublishTrimmed=true, .NET's defaults for these break code that would otherwise work, so only use those defaults with NativeAOT:
-		* EnableConfigurationBindingGenerator: the generated code silently ignores init-only properties.
+		If PublishTrimmed=true, .NET's defaults for these break code that would otherwise work, so only use those defaults if PublishAot=true:
+		* EnableConfigurationBindingGenerator: the generated code ignores init-only properties when binding to an existing object.
 		* _DataSetXmlSerializationSupport: XmlSerializer can't serialize a DataSet.
 		* _DefaultValueAttributeSupport: reading the value of [DefaultValue (typeof (decimal), "1.5")] throws an exception.
 		* _DesignerHostSupport: creating the [ToolboxItem (true)] attribute throws an exception.

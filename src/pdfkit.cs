@@ -3617,7 +3617,7 @@ namespace PdfKit {
 		bool FindInteractionEnabled { [Bind ("isFindInteractionEnabled")] get; set; }
 	}
 
-	/// <summary>Provides data for the  event.</summary>
+	/// <summary>Provides data for the <see cref="PdfView.AnnotationHitNotification" /> notification.</summary>
 	[NoiOS]
 	[NoTV]
 	[NoMacCatalyst]

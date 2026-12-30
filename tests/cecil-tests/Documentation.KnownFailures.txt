@@ -14800,8 +14800,6 @@ M:NaturalLanguage.NLTagger.RequestAssets(NaturalLanguage.NLLanguage,NaturalLangu
 M:NaturalLanguage.NLTagger.RequestAssetsAsync(NaturalLanguage.NLLanguage,NaturalLanguage.NLTagScheme)
 M:NaturalLanguage.NLTagger.SetGazetteers(NaturalLanguage.NLGazetteer[],NaturalLanguage.NLTagScheme)
 M:NaturalLanguage.NLTokenizer.GetTokenRange(Foundation.NSRange)
-M:NaturalLanguage.NLVectorDictionary.#ctor
-M:NaturalLanguage.NLVectorDictionary.#ctor(Foundation.NSDictionary)
 M:NearbyInteraction.INISessionDelegate.DidGenerateShareableConfigurationData(NearbyInteraction.NISession,Foundation.NSData,NearbyInteraction.NINearbyObject)
 M:NearbyInteraction.INISessionDelegate.DidSessionInvalidate(NearbyInteraction.NISession,Foundation.NSError)
 M:NearbyInteraction.INISessionDelegate.DidSessionRemoveNearbyObjects(NearbyInteraction.NISession,NearbyInteraction.NINearbyObject[],NearbyInteraction.NINearbyObjectRemovalReason)
@@ -37734,8 +37732,6 @@ P:NaturalLanguage.NLEmbedding.Revision
 P:NaturalLanguage.NLEmbedding.VocabularySize
 P:NaturalLanguage.NLGazetteer.Data
 P:NaturalLanguage.NLGazetteer.Language
-P:NaturalLanguage.NLVectorDictionary.Item(Foundation.NSString)
-P:NaturalLanguage.NLVectorDictionary.Item(System.String)
 P:NearbyInteraction.INIDeviceCapability.SupportsBluetoothChannelSounding
 P:NearbyInteraction.INIDeviceCapability.SupportsCameraAssistance
 P:NearbyInteraction.INIDeviceCapability.SupportsDirectionMeasurement
@@ -49163,7 +49159,6 @@ T:NaturalLanguage.NLContextualEmbeddingResult
 T:NaturalLanguage.NLEmbedding
 T:NaturalLanguage.NLEnumerateNeighborsHandler
 T:NaturalLanguage.NLGazetteer
-T:NaturalLanguage.NLVectorDictionary
 T:NaturalLanguage.TokenVectorEnumeratorHandler
 T:NearbyInteraction.NIAlgorithmConvergence
 T:NearbyInteraction.NIAlgorithmConvergenceStatusReasonValues

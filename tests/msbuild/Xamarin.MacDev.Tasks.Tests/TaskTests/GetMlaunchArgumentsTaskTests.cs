@@ -62,12 +62,12 @@ namespace Xamarin.MacDev.Tasks {
 			var directory = CreateRunProject (projectDirectoryName, out var project, out var script);
 
 			var expectedArguments = GetExpectedArguments (directory, projectDirectoryName);
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory, TimeSpan.FromMinutes (5));
 			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
 			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (expectedArguments.Append ("--")), "Run arguments");
 
 			File.Delete (Path.Combine (directory, "arguments.txt"));
-			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
+			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory, TimeSpan.FromMinutes (1));
 			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
 			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Is.EqualTo (expectedArguments), "Script arguments");
 		}
@@ -85,7 +85,7 @@ namespace Xamarin.MacDev.Tasks {
 			var directory = CreateRunProject ("Project", out var project, out _, overrideTarget);
 			CreateLauncher (directory, "other-launcher", "other-arguments.txt");
 
-			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory);
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory, TimeSpan.FromMinutes (5));
 			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
 			Assert.That (File.ReadAllLines (Path.Combine (directory, "other-arguments.txt")), Is.EqualTo (GetExpectedArguments (directory, "Project").Append ("--")), "Run arguments");
 			Assert.That (Path.Combine (directory, "arguments.txt"), Does.Not.Exist, "Default launcher");

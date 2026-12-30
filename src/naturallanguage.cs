@@ -268,17 +268,15 @@ namespace NaturalLanguage {
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NLTagger {
-		/// <param name="tagSchemes">The taggging schemes that detail the classifications to return.</param>
-		/// <summary>Initializes a tagger that classifies tokens according the the identified tagging schemes.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a tagger that classifies tokens according to the specified tag schemes.</summary>
+		/// <param name="tagSchemes">The tag schemes that the tagger supports.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("initWithTagSchemes:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([Params] NSString [] tagSchemes);
 
-		/// <param name="tagSchemes">The taggging schemes that detail the classifications to return.</param>
-		/// <summary>Initializes a tagger that classifies tokens according the the provided tagging schemes.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a tagger that classifies tokens according to the specified tag schemes.</summary>
+		/// <param name="tagSchemes">The tag schemes that the tagger supports.</param>
 		[Wrap ("this (Array.ConvertAll (tagSchemes, e => e.GetConstant ()!))")]
 		NativeHandle Constructor ([Params] NLTagScheme [] tagSchemes);
 
@@ -288,13 +286,12 @@ namespace NaturalLanguage {
 
 		/// <summary>Gets the tagging schemes that are supported by this tagger.</summary>
 		///         <value>The tagging schemes that are supported by this tagger.</value>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("Array.ConvertAll (_TagSchemes, e => NLTagSchemeExtensions.GetValue (e))")]
 		NLTagScheme [] TagSchemes { get; }
 
 		/// <summary>Gets or sets the string to tag.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The string to tag, or <see langword="null" /> if no string has been set.</value>
+		/// <remarks>Setting a new string resets any language or orthography that was set with <see cref="SetLanguage(NLLanguage,NSRange)" /> or <see cref="SetOrthography(NSOrthography,NSRange)" />.</remarks>
 		[NullAllowed, Export ("string", ArgumentSemantic.Retain)]
 		string String { get; set; }
 
@@ -302,7 +299,6 @@ namespace NaturalLanguage {
 		///         <param name="language">The language that constrains the tags available for the <paramref name="unit" />.</param>
 		///         <summary>Returns the available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</summary>
 		///         <returns>The available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</returns>
-		///         <remarks>To be added.</remarks>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("availableTagSchemesForUnit:language:")]
@@ -312,7 +308,6 @@ namespace NaturalLanguage {
 		///         <param name="language">The language that constrains the tags available for the <paramref name="unit" />.</param>
 		///         <summary>Returns the available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</summary>
 		///         <returns>The available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</returns>
-		///         <remarks>To be added.</remarks>
 		[Static]
 		[Wrap ("Array.ConvertAll (GetAvailableTagSchemes (unit, language.GetConstant()!), e => NLTagSchemeExtensions.GetValue (e))")]
 		NLTagScheme [] GetAvailableTagSchemes (NLTokenUnit unit, NLLanguage language);
@@ -321,7 +316,7 @@ namespace NaturalLanguage {
 		/// <param name="unit">The unit, which covers the <paramref name="characterIndex" />, whose range to get.</param>
 		/// <summary>Returns the lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</summary>
 		/// <returns>The lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <remarks>The <paramref name="unit" /> parameter has the wrong type, which means that this method doesn't work as expected.</remarks>
 		[Export ("tokenRangeAtIndex:unit:")]
 		NSRange GetTokenRange (nuint characterIndex, NSString unit);
 
@@ -331,81 +326,73 @@ namespace NaturalLanguage {
 
 		/// <summary>Gets the dominant language for the tagged text.</summary>
 		///         <value>The dominant language for the tagged text.</value>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
-		/// <param name="range">The range of the tag.</param>
-		///         <param name="unit">The lexical unit of the tag.</param>
-		///         <param name="scheme">The schemes for which to enumerate the corresponding tags.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="handler">A handler to run on enumerated tags.</param>
-		///         <summary>Enumerates over a filtered list of tags and applies a handler.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the tokens of the specified unit in a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="handler">The callback to call for each token.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("enumerateTagsInRange:unit:scheme:options:usingBlock:")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
-		/// <param name="range">The range of the tag.</param>
-		///         <param name="unit">The lexical unit of the tag.</param>
-		///         <param name="scheme">The schemes for which to enumerate the corresponding tags.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="handler">A handler to run on enumerated tags.</param>
-		///         <summary>Enumerates over a filtered list of tags and applies a handler.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the tokens of the specified unit in a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="handler">The callback to call for each token.</param>
 		[Wrap ("EnumerateTags (range, unit, scheme.GetConstant ()!, options, handler)")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NLTagScheme scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
-		/// <param name="characterIndex">To be added.</param>
-		/// <param name="unit">To be added.</param>
-		/// <param name="scheme">To be added.</param>
-		/// <param name="tokenRange">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Returns the tag for the token that contains the specified character index.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>The tag for the token, or <see langword="null" /> if the token doesn't have a tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("tagAtIndex:unit:scheme:tokenRange:")]
 		[return: NullAllowed]
 		NSString GetTag (nuint characterIndex, NLTokenUnit unit, NSString scheme, out NSRange tokenRange);
 
-		/// <param name="characterIndex">To be added.</param>
-		/// <param name="unit">To be added.</param>
-		/// <param name="scheme">To be added.</param>
-		/// <param name="tokenRange">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Returns the tag for the token that contains the specified character index.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>The tag for the token, or <see langword="null" /> if the token doesn't have a tag.</returns>
 		[return: NullAllowed]
 		[Wrap ("GetTag (characterIndex, unit, scheme.GetConstant ()!, out tokenRange)")]
 		NSString GetTag (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, out NSRange tokenRange);
 
-		/// <param name="range">The index range of the characters from which to get tags.</param>
-		///         <param name="unit">The token unit for the tags to retrieve.</param>
-		///         <param name="scheme">The tag scheme for the tags to retrieve.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="tokenRanges">Location to store the ranges of the tokens for the returned tags.</param>
-		///         <summary>Returns the tags and ranges for a string range and unit.</summary>
-		///         <returns>The tags and ranges for the string range and unit.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the tags for the tokens of the specified unit in a range of <see cref="String" />.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="tokenRanges">When this method returns, the ranges of the tokens, in the same order as the returned tags.</param>
+		/// <returns>The tags for the tokens.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("tagsInRange:unit:scheme:options:tokenRanges:")]
 		NSString [] GetTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, [NullAllowed] out NSValue [] tokenRanges);
 
-		/// <param name="range">To be added.</param>
-		///         <param name="unit">To be added.</param>
-		///         <param name="scheme">To be added.</param>
-		///         <param name="options">To be added.</param>
-		///         <param name="tokenRanges">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the tags for the tokens of the specified unit in a range of <see cref="String" />.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="tokenRanges">When this method returns, the ranges of the tokens, in the same order as the returned tags.</param>
+		/// <returns>The tags for the tokens.</returns>
 		[Wrap ("GetTags (range, unit, scheme.GetConstant ()!, options, out tokenRanges)")]
 		NSString [] GetTags (NSRange range, NLTokenUnit unit, NLTagScheme scheme, NLTaggerOptions options, [NullAllowed] out NSValue [] tokenRanges);
 
 		/// <param name="language">The new language value.</param>
 		///         <param name="range">The range to which to apply the change.</param>
 		///         <summary>Sets the language for the specified range.</summary>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setLanguage:range:")]
 		void SetLanguage (NSString language, NSRange range);
@@ -413,21 +400,18 @@ namespace NaturalLanguage {
 		/// <param name="language">The new language value.</param>
 		///         <param name="range">The range to which to apply the change.</param>
 		///         <summary>Sets the language for the specified range.</summary>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("SetLanguage (language.GetConstant ()!, range)")]
 		void SetLanguage (NLLanguage language, NSRange range);
 
 		/// <param name="orthography">The orthography to set for the range.</param>
 		///         <param name="range">The range for which to assign an orthography.</param>
 		///         <summary>Assigns an orthography to a range.</summary>
-		///         <remarks>To be added.</remarks>
 		[Export ("setOrthography:range:")]
 		void SetOrthography (NSOrthography orthography, NSRange range);
 
 		/// <param name="models">The models to assign to the tag schemes.</param>
 		///         <param name="tagScheme">The tag scheme for which to assign the models.</param>
 		///         <summary>Assigns models to a tag scheme.</summary>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setModels:forTagScheme:")]
 		void SetModels (NLModel [] models, NSString tagScheme);
@@ -435,14 +419,12 @@ namespace NaturalLanguage {
 		/// <param name="models">The models to assign to the tag schemes.</param>
 		///         <param name="tagScheme">The tag scheme for which to assign the models.</param>
 		///         <summary>Assigns models to a tag scheme.</summary>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("SetModels (models, tagScheme.GetConstant ()!)")]
 		void SetModels (NLModel [] models, NLTagScheme tagScheme);
 
 		/// <param name="tagScheme">The tag scheme for which to get corresponding models.</param>
 		///         <summary>Returns the models that generate tags from the specified scheme.</summary>
 		///         <returns>The models that generate tags from the specified scheme.</returns>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("modelsForTagScheme:")]
 		NLModel [] GetModels (NSString tagScheme);
@@ -450,35 +432,66 @@ namespace NaturalLanguage {
 		/// <param name="tagScheme">The tag scheme for which to get corresponding models.</param>
 		///         <summary>Returns the models that generate tags from the specified scheme.</summary>
 		///         <returns>The models that generate tags from the specified scheme.</returns>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("GetModels (tagScheme.GetConstant ()!)")]
 		NLModel [] GetModels (NLTagScheme tagScheme);
 
+		/// <summary>Sets the gazetteers to use for the specified tag scheme.</summary>
+		/// <param name="gazetteers">The gazetteers to use. Their tags override the tags from the model for the terms they contain. If there's more than one gazetteer, the tagger chooses a gazetteer based on the language of the text.</param>
+		/// <param name="tagScheme">The tag scheme.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setGazetteers:forTagScheme:")]
 		void SetGazetteers (NLGazetteer [] gazetteers, NSString tagScheme);
 
+		/// <summary>Sets the gazetteers to use for the specified tag scheme.</summary>
+		/// <param name="gazetteers">The gazetteers to use. Their tags override the tags from the model for the terms they contain. If there's more than one gazetteer, the tagger chooses a gazetteer based on the language of the text.</param>
+		/// <param name="tagScheme">The tag scheme.</param>
 		[Wrap ("SetGazetteers (gazetteers, tagScheme.GetConstant ()!)")]
 		void SetGazetteers (NLGazetteer [] gazetteers, NLTagScheme tagScheme);
 
+		/// <summary>Returns the gazetteers for the specified tag scheme.</summary>
+		/// <param name="tagScheme">The tag scheme whose gazetteers to get.</param>
+		/// <returns>The gazetteers for <paramref name="tagScheme" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("gazetteersForTagScheme:")]
 		NLGazetteer [] GetGazetteers (NSString tagScheme);
 
+		/// <summary>Returns the gazetteers for the specified tag scheme.</summary>
+		/// <param name="tagScheme">The tag scheme whose gazetteers to get.</param>
+		/// <returns>The gazetteers for <paramref name="tagScheme" />.</returns>
 		[Wrap ("GetGazetteers (tagScheme.GetConstant ()!)")]
 		NLGazetteer [] GetGazetteers (NLTagScheme tagScheme);
 
+		/// <summary>Requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+		/// <param name="language">The language whose assets to request.</param>
+		/// <param name="tagScheme">The tag scheme whose assets to request.</param>
+		/// <param name="completionHandler">The callback to call, on an arbitrary thread, with the result of the request and any error that occurred.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Async]
 		[Export ("requestAssetsForLanguage:tagScheme:completionHandler:")]
 		void RequestAssets (NSString language, NSString tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
 
+		/// <summary>Requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+		/// <param name="language">The language whose assets to request.</param>
+		/// <param name="tagScheme">The tag scheme whose assets to request.</param>
+		/// <param name="completionHandler">The callback to call, on an arbitrary thread, with the result of the request and any error that occurred.</param>
 		[Static]
-		[Async]
+		[Async (XmlDocs = """
+			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+			<param name="language">The language whose assets to request.</param>
+			<param name="tagScheme">The tag scheme whose assets to request.</param>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available.</returns>
+			""")]
 		[Wrap ("RequestAssets (language.GetConstant ()!, tagScheme.GetConstant ()!, completionHandler)")]
 		void RequestAssets (NLLanguage language, NLTagScheme tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
 
+		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="maximumCount">The maximum number of tags to return.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>A dictionary of probabilities, keyed by tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:")]
@@ -491,12 +504,22 @@ namespace NaturalLanguage {
 		[Export ("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:")]
 		NSDictionary<NSString, NSNumber> GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount, IntPtr tokenRange);
 
+		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="maximumCount">The maximum number of tags to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Wrap ("GetTagHypotheses (characterIndex, unit, scheme, maximumCount, IntPtr.Zero)")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> GetNativeTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount);
 
+		/// <summary>Returns the smallest range that covers all the tokens of the specified unit that intersect the specified range.</summary>
+		/// <param name="range">The range of <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <returns>The smallest range that covers all the tokens that intersect <paramref name="range" />. If <paramref name="range" /> is empty, the range of the token at its location.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("tokenRangeForRange:unit:")]
 		NSRange GetTokenRange (NSRange range, NLTokenUnit unit);

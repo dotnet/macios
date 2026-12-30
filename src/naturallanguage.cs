@@ -735,16 +735,16 @@ namespace NaturalLanguage {
 		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
 		/// <param name="language">The language of the embedding.</param>
 		/// <param name="revision">The revision of the embedding.</param>
-		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
+		/// <returns>The word embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("wordEmbeddingForLanguage:revision:")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language, nuint revision);
 
-		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
 		/// <param name="language">The language of the embedding.</param>
-		/// <param name="revision">The revision of the embedding.</param>
+		/// <param name="revision">This parameter is ignored.</param>
 		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[Static]
 		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
@@ -770,7 +770,7 @@ namespace NaturalLanguage {
 		/// <param name="firstString">The first string.</param>
 		/// <param name="secondString">The second string.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
-		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />.</returns>
+		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />. A cosine distance is in the range from 0 to 2.</returns>
 		[Export ("distanceBetweenString:andString:distanceType:")]
 		double GetDistance (string firstString, string secondString, NLDistanceType distanceType);
 
@@ -785,7 +785,7 @@ namespace NaturalLanguage {
 		/// <summary>Finds the nearest neighbors of the specified string within a maximum distance, and calls a handler for each of them.</summary>
 		/// <param name="string">The string whose neighbors to find.</param>
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
-		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:")]
@@ -803,7 +803,7 @@ namespace NaturalLanguage {
 		/// <summary>Returns the nearest neighbors of the specified string within a maximum distance.</summary>
 		/// <param name="string">The string whose neighbors to find.</param>
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
-		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
 		[Export ("neighborsForString:maximumCount:maximumDistance:distanceType:")]
@@ -834,7 +834,7 @@ namespace NaturalLanguage {
 		/// <summary>Finds the nearest neighbors of the specified vector within a maximum distance, and calls a handler for each of them.</summary>
 		/// <param name="vector">The vector whose neighbors to find.</param>
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
-		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
 		[Export ("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:")]
@@ -851,7 +851,7 @@ namespace NaturalLanguage {
 		/// <summary>Returns the nearest neighbors of the specified vector within a maximum distance.</summary>
 		/// <param name="vector">The vector whose neighbors to find.</param>
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
-		/// <param name="maxDistance">The maximum distance from the string or vector for a neighbor to be included.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance.</returns>
 		[Export ("neighborsForVector:maximumCount:maximumDistance:distanceType:")]
@@ -970,7 +970,7 @@ namespace NaturalLanguage {
 		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
 		/// <param name="language">The language of the embedding.</param>
 		/// <param name="revision">The revision of the embedding.</param>
-		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
+		/// <returns>The sentence embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
@@ -981,7 +981,7 @@ namespace NaturalLanguage {
 		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
 		/// <param name="language">The language of the embedding.</param>
 		/// <param name="revision">The revision of the embedding.</param>
-		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
+		/// <returns>The sentence embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[TV (14, 0), iOS (14, 0)]
 		[Static]
 		[Wrap ("GetSentenceEmbedding (language.GetConstant ()!, revision)")]

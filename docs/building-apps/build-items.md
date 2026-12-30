@@ -441,9 +441,24 @@ When building an app, the supplied symbols for bundled native frameworks and
 dynamic libraries are copied next to the app's dSYM and included when archiving.
 Multi-runtime builds merge same-named symbol bundles to preserve each architecture's symbols.
 Supplying symbols does not require running `dsymutil` on the native reference.
-If a universal app combines a framework from different sources for different
-architectures, the SDK instead generates a dSYM from the merged framework when
-debug symbol generation is enabled.
+
+When building for multiple runtime identifiers, each native library name must
+come from a single native reference. For example, a `libfoo.xcframework` must
+contain every slice needed for the runtime identifiers that use it. It can
+leave out a slice for a runtime identifier that doesn't use `libfoo`. Different
+runtime identifiers can use different native references, as long as their
+library names are different:
+
+```xml
+<ItemGroup>
+    <NativeReference Include="a/libfoo.xcframework" Condition="'$(RuntimeIdentifier)' == 'osx-x64'" />
+    <NativeReference Include="b/libbar.xcframework" Condition="'$(RuntimeIdentifier)' == 'osx-arm64'" />
+</ItemGroup>
+```
+
+Including different native references with the same library name for different
+runtime identifiers, such as `a/libfoo.xcframework` for one runtime identifier
+and `b/libfoo.xcframework` for another, is undefined behavior.
 
 The following metadata can be set on `NativeReference` items:
 

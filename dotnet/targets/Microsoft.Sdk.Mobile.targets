@@ -415,6 +415,10 @@
 			<Output TaskParameter="Devices" ItemName="Devices" />
 			<Output TaskParameter="DiscardedDevices" ItemName="DiscardedDevices" />
 		</GetAvailableDevices>
+		<!-- 'dotnet run' only selects a device automatically if it's the only one listed, so don't let the Mac prevent that. -->
+		<ItemGroup Condition="'$(_CanRunIPadAppOnMac)' == 'true' And '@(Devices->Count())' == '2'">
+			<Devices Remove="$(_IPadAppOnMacDeviceName)" />
+		</ItemGroup>
 	</Target>
 
 	<Target Name="_ComputeIPadAppOnMacDevice"

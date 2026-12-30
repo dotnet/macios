@@ -3,13 +3,13 @@
 using CoreFoundation;
 
 namespace NaturalLanguage {
+	/// <summary>A strongly typed dictionary that maps string keys to arrays of strings.</summary>
+	/// <remarks>This type is used to create an <see cref="NLGazetteer" />, where each key is a label and each value is the list of terms that get that label.</remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	// nicer replacement for `NSDictionary<NSString, NSArray<NSString>>`
-	/// <summary>A strongly typed dictionary that maps string keys to arrays of strings.</summary>
-	/// <remarks>This type is used to create an <see cref="NLGazetteer" />, where each key is a label and each value is the list of terms that get that label.</remarks>
 	public class NLStrongDictionary : DictionaryContainer {
 
 #if !COREBUILD
@@ -19,7 +19,7 @@ namespace NaturalLanguage {
 		}
 
 		/// <summary>Creates a new <see cref="NLStrongDictionary" /> that wraps the specified dictionary.</summary>
-		/// <param name="dictionary">The dictionary to wrap. Its keys must be strings, and its values must be arrays of strings.</param>
+		/// <param name="dictionary">The dictionary to wrap. Its keys must be strings, and its values must be arrays of strings. To change entries, pass an <see cref="NSMutableDictionary" />.</param>
 		public NLStrongDictionary (NSDictionary dictionary) : base (dictionary)
 		{
 		}

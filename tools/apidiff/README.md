@@ -8,6 +8,17 @@ E.g. for the ref pack `Microsoft.iOS.Ref.net8.0_17.5` with the version `17.5.803
 STABLE_NUGET_VERSION_iOS=net8.0_17.5/17.5.8030
 ```
 
+Run `python3 tools/apidiff/check_baseline_freshness.py net11.0` from the repository root to compare
+the four pins with the latest listed stable ref packs for that .NET line. Pass the stable .NET line
+explicitly: it can differ from the branch's build target. The check uses the Microsoft NuGet proxy
+and does not download packages or build the repository. It exits with `0` if the pins are current,
+`1` if any are stale, or `2` if it cannot verify them.
+
+The separate Azure pipeline `tools/devops/automation/run-api-baseline-freshness.yml` runs daily even
+without commits and can be run manually. It does not gate PRs. To schedule it on a branch, that
+branch must contain the checker and the pipeline YAML. Run the offline fixtures with
+`PYTHONPATH=tools/apidiff python3 -B -m unittest discover -s tools/apidiff/tests`.
+
 # New Revisions
 
 On the bots each revision rebuilds every assemblies. Each of them will be compared to the downloaded stable version from the stable NuGet. Any changes (addition/removal) to the public API will be reported in HTML files.

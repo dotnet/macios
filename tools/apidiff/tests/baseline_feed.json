@@ -1,0 +1,40 @@
+{
+  "index": {
+    "resources": [
+      {"@type": "PackageBaseAddress/3.0.0", "@id": "https://feed.invalid/flat/"},
+      {"@type": "SearchQueryService/3.0.0-beta", "@id": "https://feed.invalid/query"}
+    ]
+  },
+  "results": {
+    "Microsoft.iOS.Ref.net11.0": {
+      "0": {
+        "totalHits": "0",
+        "data": [
+          {"id": "Microsoft.iOS.Ref.net11.0_27.9", "version": "27.9.99"},
+          {"id": "Microsoft.iOS.Ref.net11.0_27.12", "version": "27.12.100-preview.1"},
+          {"id": "Microsoft.iOS.Ref.net11.0_27.12.Msi.arm64", "version": "27.12.100"},
+          {"id": "Microsoft.iOS.Ref.net12.0_27.12", "version": "27.12.100"}
+        ]
+      },
+      "50": {
+        "totalHits": "0",
+        "data": [{"id": "Microsoft.iOS.Ref.net11.0_27.10", "version": "27.10.1"}]
+      }
+    },
+    "Microsoft.tvOS.Ref.net11.0": {
+      "0": {
+        "data": [
+          {"id": "Microsoft.tvOS.Ref.net11.0_27.9", "version": "27.9.100"},
+          {"id": "Microsoft.tvOS.Ref.net11.0_27.9", "version": "27.9.99"}
+        ]
+      }
+    },
+    "Microsoft.MacCatalyst.Ref.net11.0": {
+      "0": {"data": [{"id": "Microsoft.MacCatalyst.Ref.net11.0_27.9", "version": "27.9.99"}]}
+    },
+    "Microsoft.macOS.Ref.net11.0": {
+      "0": {"data": [{"id": "Microsoft.macOS.Ref.net11.0_27.9", "version": "27.9.99"}]}
+    }
+  },
+  "empty": {"totalHits": "0", "data": []}
+}

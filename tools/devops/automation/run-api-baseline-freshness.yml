@@ -1,0 +1,31 @@
+trigger: none
+pr: none
+
+parameters:
+- name: stableDotnetLine
+  displayName: Stable .NET line to monitor
+  type: string
+  default: net11.0
+
+schedules:
+- cron: "0 6 * * *"
+  displayName: Check API baselines daily at 6:00 UTC
+  branches:
+    include:
+    - main
+    - release/11.0.1xx
+  always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+jobs:
+- job: check_api_baselines
+  displayName: Check API baseline freshness
+  timeoutInMinutes: 5
+  steps:
+  - checkout: self
+  - bash: python3 tools/apidiff/check_baseline_freshness.py "$STABLE_DOTNET_LINE"
+    displayName: Compare API baselines with published stable reference packs
+    env:
+      STABLE_DOTNET_LINE: ${{ parameters.stableDotnetLine }}

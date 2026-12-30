@@ -81,7 +81,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			var src = Source!.ItemSpec;
 			if (!File.Exists (src) && !Directory.Exists (src)) {
-				Log.LogError (MSBStrings.E7131 /* The source '{0}' does not exist. */, src);
+				Log.LogError (7131, null, MSBStrings.E7131 /* The source '{0}' does not exist. */, src);
 				return false;
 			}
 
@@ -97,7 +97,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (StringUtils.TryParseArguments (AdditionalArguments, out var additionalArgs, out var ex)) {
 					args.AddRange (additionalArgs);
 				} else {
-					Log.LogError (MSBStrings.E7132 /* Unable to parse the 'AdditionalArguments' value: {0} */, AdditionalArguments);
+					Log.LogError (7132, null, MSBStrings.E7132 /* Unable to parse the 'AdditionalArguments' value: {0} */, AdditionalArguments);
 					return false;
 				}
 			}
@@ -119,6 +119,15 @@ namespace Xamarin.MacDev.Tasks {
 					copiedFiles.Add (Destination);
 				}
 				CopiedFiles = copiedFiles.ToArray ();
+			} else if (TouchDestinationFiles) {
+				// Ditto preserves source timestamps; refresh them so downstream post-processing doesn't reuse stale stamps.
+				var destination = Destination!.ItemSpec;
+				if (Directory.Exists (destination)) {
+					foreach (var file in Directory.EnumerateFiles (destination, "*", SearchOption.AllDirectories))
+						File.SetLastWriteTimeUtc (file, DateTime.UtcNow);
+				} else if (File.Exists (destination)) {
+					File.SetLastWriteTimeUtc (destination, DateTime.UtcNow);
+				}
 			}
 
 			return !Log.HasLoggedErrors;

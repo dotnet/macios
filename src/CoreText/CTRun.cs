@@ -35,16 +35,15 @@ using CoreGraphics;
 namespace CoreText {
 
 	// defined as uint32_t - System/Library/Frameworks/CoreText.framework/Headers/CTRun.h
-	/// <summary>An enumeration whose values describe the <see cref="CoreText.CTRun.Status" /> of a <see cref="CoreText.CTRun" />.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Flags that describe a glyph run's direction, ordering, and drawing requirements.</summary>
 	public enum CTRunStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>None of the run status flags is set.</summary>
 		NoStatus = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The glyph run has right-to-left direction.</summary>
 		RightToLeft = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The run's glyphs were reordered, so their string indices no longer strictly increase or decrease in the run's direction.</summary>
 		NonMonotonic = (1 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>The run requires a nonidentity text matrix in the graphics context to draw correctly.</summary>
 		HasNonIdentityMatrix = (1 << 2),
 	}
 

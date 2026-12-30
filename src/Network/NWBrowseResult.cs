@@ -61,6 +61,7 @@ namespace Network {
 		[DllImport (Constants.NetworkLibrary)]
 		unsafe static extern void nw_browse_result_enumerate_interfaces (OS_nw_browse_result result, BlockLiteral* enumerator);
 
+		[UserDelegateType (typeof (Func<NWInterface, bool>))]
 		[UnmanagedCallersOnly]
 		static byte TrampolineEnumerateInterfacesHandler (IntPtr block, IntPtr inter)
 		{
@@ -87,6 +88,7 @@ namespace Network {
 				delegate* unmanaged<IntPtr, IntPtr, byte> trampoline = &TrampolineEnumerateInterfacesHandler;
 				using var block = new BlockLiteral (trampoline, handler, typeof (NWBrowseResult), nameof (TrampolineEnumerateInterfacesHandler));
 				nw_browse_result_enumerate_interfaces (GetCheckedHandle (), &block);
+				GC.KeepAlive (this);
 			}
 		}
 	}

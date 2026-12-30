@@ -526,13 +526,12 @@ namespace AudioToolbox {
 
 	// typedef UInt32 -> MusicPlayer.h
 	/// <summary>An enumeration whose values specify the <see cref="AudioToolbox.MusicSequence.SequenceType" /> property of a <see cref="AudioToolbox.MusicSequence" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MusicSequenceType : uint {
 		/// <summary>A normal MIDI music sequence. The tempo track defines beats-per-second.</summary>
 		Beats = 0x62656174,     // 'beat'
-		/// <summary>A MIDI sequence saved with SMPTE timecode.</summary>
+		/// <summary>A sequence measured in seconds, with a single tempo event at 60 beats per minute. A MIDI file uses SMPTE timecode.</summary>
 		Seconds = 0x73656373,   // 'secs'
-		/// <summary>Indicates an audio sample. The tempo track defines samples-per-second.</summary>
+		/// <summary>A sequence measured in audio samples. A single tempo event gives the sample rate. This sequence type cannot be saved to a MIDI file.</summary>
 		Samples = 0x73616d70,   // 'samp'
 	}
 }

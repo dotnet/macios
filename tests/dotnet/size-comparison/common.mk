@@ -35,16 +35,16 @@ report: check
 	echo "Created $(abspath ./report.md)"
 	gist "$(abspath ./report.md)"
 
-COMMON_ARGS=/p:Configuration=Release $(DOTNET_BUILD_VERBOSITY)
+COMMON_ARGS=/p:Configuration=Release
 
 build: $(TARGETS)
-	$(DOTNET) build $(PROJECT_NEW_FILE) $(COMMON_ARGS) /bl:$@.binlog /p:RuntimeIdentifier=ios-arm64
+	$(Q_BUILD) $(DOTNET) build $(PROJECT_NEW_FILE) $(COMMON_ARGS) $(DOTNET_BUILD_VERBOSITY) /bl:$@.binlog /p:RuntimeIdentifier=ios-arm64
 
 run: $(TARGETS)
-	$(DOTNET) run   $(PROJECT_NEW_FILE) $(COMMON_ARGS) /bl:$@.binlog /p:RuntimeIdentifier=ios-arm64
+	$(DOTNET) run   $(PROJECT_NEW_FILE) $(COMMON_ARGS) $(MSBUILD_VERBOSITY) /bl:$@.binlog /p:RuntimeIdentifier=ios-arm64
 
 run-sim: $(TARGETS)
-	$(DOTNET) run   $(PROJECT_NEW_FILE) $(COMMON_ARGS) /bl:$@.binlog /p:RuntimeIdentifier=iossimulator-arm64
+	$(DOTNET) run   $(PROJECT_NEW_FILE) $(COMMON_ARGS) $(MSBUILD_VERBOSITY) /bl:$@.binlog /p:RuntimeIdentifier=iossimulator-arm64
 
 .install-workloads.stamp:
 	$(DOTNET) workload install maui-ios --skip-manifest-update

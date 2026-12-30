@@ -12,10 +12,9 @@ SUBDIRS += mtouch
 
 SUBDIRS+=mlaunch
 
-SUBDIRS += dotnet-linker
-
 ifndef NO_XCODE
 SUBDIRS += spawner
 endif
 
 SUBDIRS += assembly-preparer
+SUBDIRS += analyzers

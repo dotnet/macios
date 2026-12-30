@@ -216,86 +216,97 @@ namespace CoreFoundation {
 		NSString ErrorDomain { get; }
 	}
 
+	/// <summary>Enumerates the predefined transforms that <see cref="CoreFoundation.CFMutableString.Transform(CoreFoundation.CFStringTransform,System.Boolean)" /> can apply to a string.</summary>
+	/// <remarks>Most transforms can also be applied in reverse.</remarks>
 	enum CFStringTransform {
-		/// <summary>To be added.</summary>
+		/// <summary>Removes nonspacing combining marks, such as accents, from the string.</summary>
 		[Field ("kCFStringTransformStripCombiningMarks")]
 		StripCombiningMarks,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string from any supported script to Latin.</summary>
 		[Field ("kCFStringTransformToLatin")]
 		ToLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts full-width characters to their half-width equivalents. The reverse transform converts half-width characters to full-width.</summary>
 		[Field ("kCFStringTransformFullwidthHalfwidth")]
 		FullwidthHalfwidth,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Katakana.</summary>
 		[Field ("kCFStringTransformLatinKatakana")]
 		LatinKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Hiragana.</summary>
 		[Field ("kCFStringTransformLatinHiragana")]
 		LatinHiragana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Hiragana and Katakana.</summary>
 		[Field ("kCFStringTransformHiraganaKatakana")]
 		HiraganaKatakana,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates Mandarin Chinese (Han characters) to Latin (Pinyin).</summary>
 		[Field ("kCFStringTransformMandarinLatin")]
 		MandarinLatin,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Hangul.</summary>
 		[Field ("kCFStringTransformLatinHangul")]
 		LatinHangul,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Arabic.</summary>
 		[Field ("kCFStringTransformLatinArabic")]
 		LatinArabic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Hebrew.</summary>
 		[Field ("kCFStringTransformLatinHebrew")]
 		LatinHebrew,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Thai.</summary>
 		[Field ("kCFStringTransformLatinThai")]
 		LatinThai,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Cyrillic.</summary>
 		[Field ("kCFStringTransformLatinCyrillic")]
 		LatinCyrillic,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Transliterates the string between Latin and Greek.</summary>
 		[Field ("kCFStringTransformLatinGreek")]
 		LatinGreek,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters that aren't printable ASCII characters to XML hexadecimal character references, such as <c>&amp;#x3B1;</c>.</summary>
 		[Field ("kCFStringTransformToXMLHex")]
 		ToXmlHex,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Converts characters that aren't printable ASCII characters to their Unicode names, such as <c>\N{LATIN CAPITAL LETTER U WITH DIAERESIS}</c>.</summary>
 		[Field ("kCFStringTransformToUnicodeName")]
 		ToUnicodeName,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Removes diacritics from the string.</summary>
 		[Field ("kCFStringTransformStripDiacritics")]
 		StripDiacritics,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
+	/// <summary>Enumerates the levels of a log message.</summary>
 	public enum OSLogLevel : byte {
 		// These values must match the os_log_type_t enum in <os/log.h>.
+		/// <summary>The default level.</summary>
 		Default = 0x00,
+		/// <summary>An informational message.</summary>
 		Info = 0x01,
+		/// <summary>A debugging message.</summary>
 		Debug = 0x02,
+		/// <summary>An error.</summary>
 		Error = 0x10,
+		/// <summary>A fault.</summary>
 		Fault = 0x11,
 	}
 
+	/// <summary>Enumerates the byte orders.</summary>
 	[Native]
 	public enum CFByteOrder : long {
+		/// <summary>The byte order is unknown.</summary>
 		Unknown,
+		/// <summary>Little-endian byte order.</summary>
 		LittleEndian,
+		/// <summary>Big-endian byte order.</summary>
 		BigEndian,
 	}
 

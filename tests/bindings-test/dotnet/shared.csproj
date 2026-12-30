@@ -36,6 +36,7 @@
     <NativeReference Include="$(TestLibrariesDirectory)\.libs\libtest.xcframework">
       <Kind>Static</Kind>
       <Frameworks>CoreLocation Foundation ModelIO</Frameworks>
+      <LinkerFlags>-lz</LinkerFlags>
     </NativeReference>
 
     <NativeReference Include="$(TestLibrariesDirectory)\.libs\SwiftTest.xcframework">

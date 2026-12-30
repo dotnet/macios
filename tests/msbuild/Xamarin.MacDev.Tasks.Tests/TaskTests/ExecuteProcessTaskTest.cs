@@ -36,5 +36,38 @@ namespace Xamarin.MacDev.Tasks {
 
 			Assert.That (Engine.Logger.MessageEvents.Select (message => message.Message), Is.EqualTo (values.Select (value => $"<{value}>")));
 		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NonZeroExitCode (bool ignoreExitCode)
+		{
+			if (!OperatingSystem.IsMacOS ())
+				Assert.Ignore ("This test uses /usr/bin/false.");
+
+			var task = CreateTask<ExecuteProcess> ();
+			task.FileName = "/usr/bin/false";
+			task.IgnoreExitCode = ignoreExitCode;
+
+			ExecuteTask (task, ignoreExitCode ? 0 : 1);
+			if (!ignoreExitCode)
+				Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT0117"));
+		}
+
+		[Test]
+		public void Cancel ()
+		{
+			if (!OperatingSystem.IsMacOS ())
+				Assert.Ignore ("This test uses /bin/sleep.");
+
+			var task = CreateTask<ExecuteProcess> ();
+			task.FileName = "/bin/sleep";
+			task.Arguments = [new TaskItem ("60")];
+
+			var execution = System.Threading.Tasks.Task.Run (task.Execute);
+			task.Cancel ();
+
+			Assert.That (execution.Wait (TimeSpan.FromSeconds (30)), Is.True, "Completed");
+			Assert.That (execution.Result, Is.False, "Result");
+		}
 	}
 }

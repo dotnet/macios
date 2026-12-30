@@ -47,11 +47,18 @@ namespace Xamarin.MacDev.Tasks {
 #endif
 
 			var output = new List<ITaskItem> ();
+			var completed = false;
 			void LogLine (string line)
 			{
-				Log.LogMessage (MessageImportance.High, line);
-				if (ConsoleToMSBuild && !string.IsNullOrWhiteSpace (line))
-					output.Add (new TaskItem (line.Trim ().Replace ("%", "%25")));
+				// The output readers can outlive the process if it left a child holding the pipes open,
+				// so stop logging once the task is done.
+				lock (output) {
+					if (completed)
+						return;
+					Log.LogMessage (MessageImportance.High, line);
+					if (ConsoleToMSBuild && !string.IsNullOrWhiteSpace (line))
+						output.Add (new TaskItem (line.Trim ().Replace ("%", "%25")));
+				}
 			}
 
 			var execution = new Execution {
@@ -78,7 +85,10 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			ConsoleOutput = output.ToArray ();
+			lock (output) {
+				completed = true;
+				ConsoleOutput = output.ToArray ();
+			}
 
 			if (cancellation.IsCancellationRequested)
 				return false;

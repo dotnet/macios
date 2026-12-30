@@ -212,7 +212,7 @@ namespace Xamarin.Tests {
 			File.WriteAllText (mlaunchPath, $"#!/bin/sh\n{{ printf '[%s]' \"$@\"; printf '\\n'; }} >> '{mlaunchOutput}'\n");
 			File.SetUnixFileMode (mlaunchPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
-			const string additionalArgument = "literal $HOME * ' argument";
+			const string additionalArgument = "literal $HOME ' argument";
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Device"] = "explicit-device";
 			properties ["EnableCodeSigning"] = "false";

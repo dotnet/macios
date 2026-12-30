@@ -258,7 +258,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect barcodes.</summary>
 	[Native]
 	enum VNDetectBarcodesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectBarcodesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'Three' instead.")]

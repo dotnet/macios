@@ -140,53 +140,56 @@ namespace NaturalLanguage {
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NLModel {
-		/// <param name="url">The location of the custom tagging or language recognition model.</param>
-		///         <param name="error">A location in which to write any errors that occur.</param>
-		///         <summary>Creates and returns a new NLModel from the custom tagging or language recognition model at the specified <paramref name="url" />.</summary>
-		///         <returns>The new model.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NLModel" /> from the compiled custom model at the specified URL.</summary>
+		/// <param name="url">The location of the compiled custom text classification or word tagging model.</param>
+		/// <param name="error">If the model could not be loaded, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The new model, or <see langword="null" /> if the model could not be loaded.</returns>
 		[Static]
 		[Export ("modelWithContentsOfURL:error:")]
 		[return: NullAllowed]
 		NLModel Create (NSUrl url, [NullAllowed] out NSError error);
 
-		/// <param name="mlModel">The model to import.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>Creates and returns a new NLModel from the provided custom tagging or language recognition model.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NLModel" /> from the specified Core ML model.</summary>
+		/// <param name="mlModel">The Core ML text classification or word tagging model to import.</param>
+		/// <param name="error">If the model could not be created, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The new model, or <see langword="null" /> if the model could not be created.</returns>
 		[Static]
 		[Export ("modelWithMLModel:error:")]
 		[return: NullAllowed]
 		NLModel Create (MLModel mlModel, [NullAllowed] out NSError error);
 
 		/// <summary>Gets the configuration information, such as which language the model supports, or the current version of the model.</summary>
-		///         <value>The configuration information, such as which language the model supports, or the current version of the model.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The configuration information, such as which language the model supports, or the current version of the model.</value>
 		[Export ("configuration", ArgumentSemantic.Copy)]
 		NLModelConfiguration Configuration { get; }
 
+		/// <summary>Returns the label that the model predicts for the specified string.</summary>
 		/// <param name="string">The string for which to get a prediction.</param>
-		///         <summary>Returns the prediction for the string.</summary>
-		///         <returns>The prediction for the string.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <returns>The predicted label, or <see langword="null" /> if the model can't predict a label.</returns>
 		[Export ("predictedLabelForString:")]
 		[return: NullAllowed]
 		string GetPredictedLabel (string @string);
 
-		/// <param name="tokens">The strings for which to get a prediction.</param>
-		///         <summary>Returns the prediction for the strings.</summary>
-		///         <returns>The prediction for the strings.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the labels that the model predicts for the specified tokens.</summary>
+		/// <param name="tokens">The tokens for which to get predictions.</param>
+		/// <returns>An array with one predicted label for each token in <paramref name="tokens" />.</returns>
 		[Export ("predictedLabelsForTokens:")]
 		string [] GetPredictedLabels (string [] tokens);
 
+		/// <summary>Returns the most likely labels for the specified string, along with their probabilities.</summary>
+		/// <param name="string">The string for which to get predictions.</param>
+		/// <param name="maximumCount">The maximum number of labels to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by label.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("predictedLabelHypothesesForString:maximumCount:")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> GetNativePredictedLabelHypotheses (string @string, nuint maximumCount);
 
+		/// <summary>Returns the most likely labels for each of the specified tokens, along with their probabilities.</summary>
+		/// <param name="tokens">The tokens for which to get predictions.</param>
+		/// <param name="maximumCount">The maximum number of labels to return for each token.</param>
+		/// <returns>An array with one dictionary of probabilities, keyed by label, for each token in <paramref name="tokens" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("predictedLabelHypothesesForTokens:maximumCount:")]

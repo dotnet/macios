@@ -232,6 +232,8 @@ public class RunIPadAppOnMacTest {
 		var devices = File.ReadAllLines (Path.Combine (directory, "devices.txt"));
 		const string mac = "My Mac (Designed for iPad)|My Mac (Designed for iPad)|Mac|My Mac (Designed for iPad)|ios-arm64";
 		Assert.That (devices.Contains (mac), Is.EqualTo (expected), "Mac destination");
+		if (expected)
+			Assert.That (devices [0], Is.EqualTo (mac), "Mac destination must come first");
 		Assert.That (File.Exists (Path.Combine (directory, "build-ran.txt")), Is.False, "discovery must not build the app");
 	}
 

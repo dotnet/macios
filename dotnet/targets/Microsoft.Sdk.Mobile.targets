@@ -392,18 +392,6 @@
 		<PropertyGroup>
 			<_FilterDevicesToRuntimeIdentifier Condition="'$(_XamarinUsingDefaultRuntimeIdentifier)' != 'true'">$(RuntimeIdentifier)</_FilterDevicesToRuntimeIdentifier>
 		</PropertyGroup>
-		<GetAvailableDevices
-			Condition="'$(IsMacEnabled)' == 'true'"
-			SessionId="$(BuildSessionId)"
-			AppBundleManifestPath="$(_AppBundleManifestPath)"
-			RuntimeIdentifier="$(_FilterDevicesToRuntimeIdentifier)"
-			SdkDevPath="$(_SdkDevPath)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
-			Verbose="$(Verbose)"
-		>
-			<Output TaskParameter="Devices" ItemName="Devices" />
-			<Output TaskParameter="DiscardedDevices" ItemName="DiscardedDevices" />
-		</GetAvailableDevices>
 		<ItemGroup Condition="'$(_CanRunIPadAppOnMac)' == 'true'">
 			<Devices Include="$(_IPadAppOnMacDeviceName)">
 				<Description>$(_IPadAppOnMacDeviceName)</Description>
@@ -415,6 +403,18 @@
 				<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
 			</Devices>
 		</ItemGroup>
+		<GetAvailableDevices
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			AppBundleManifestPath="$(_AppBundleManifestPath)"
+			RuntimeIdentifier="$(_FilterDevicesToRuntimeIdentifier)"
+			SdkDevPath="$(_SdkDevPath)"
+			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			Verbose="$(Verbose)"
+		>
+			<Output TaskParameter="Devices" ItemName="Devices" />
+			<Output TaskParameter="DiscardedDevices" ItemName="DiscardedDevices" />
+		</GetAvailableDevices>
 	</Target>
 
 	<Target Name="_ComputeIPadAppOnMacDevice"

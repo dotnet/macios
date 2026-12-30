@@ -108,10 +108,11 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 		}).ToArray ();
 
 		// sort the devices, so we return them in a stable order
-		// Booted simulators come first so the interactive device selection shows running simulators at the top.
+		// Physical devices come before simulators, with booted simulators first within their group.
 		var sortedDevices = devices
 			.Where (d => !d.Discarded) // discard discarded devices
-			.OrderByDescending (d => d.Item.GetMetadata ("State") == "Booted") // booted simulators first
+			.OrderByDescending (d => d.Item.GetMetadata ("Type") == "Device")
+			.ThenByDescending (d => d.Item.GetMetadata ("State") == "Booted") // booted simulators first
 			.ThenByDescending (d => d.MinimumOSVersion) // newer devices first (probably has duplicates)
 			.ThenBy (d => d.Item.GetMetadata ("Name")) // then sort by name (may have duplicates)
 			.ThenBy (d => d.Item.ItemSpec); // and finally by UDID, which should be unique

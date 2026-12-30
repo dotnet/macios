@@ -48,6 +48,9 @@ namespace Xamarin.MacDev.Tasks {
 		[Output]
 		public string MlaunchArguments { get; set; } = string.Empty;
 
+		[Output]
+		public string? MlaunchShellCommand { get; set; }
+
 		public IPhoneDeviceType DeviceType {
 			get {
 				switch (Platform) {
@@ -390,7 +393,7 @@ namespace Xamarin.MacDev.Tasks {
 			Log.LogError (7258, null, MSBStrings.E7258, sb.ToString ().TrimEnd ()); // No applicable and available devices found.{0}
 		}
 
-		protected string GenerateCommandLineCommands ()
+		List<string> GetArguments ()
 		{
 			var sb = new List<string> ();
 			string? selectedSimulator = null;
@@ -475,7 +478,12 @@ namespace Xamarin.MacDev.Tasks {
 			foreach (var arg in AdditionalArguments)
 				sb.Add (arg.ItemSpec);
 
-			return StringUtils.FormatArguments (sb);
+			return sb;
+		}
+
+		static string QuoteForShell (string argument)
+		{
+			return "'" + argument.Replace ("'", "'\\''") + "'";
 		}
 
 		static string GetTerminalName (int fd)
@@ -552,7 +560,10 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			MlaunchArguments = GenerateCommandLineCommands ();
+			var arguments = GetArguments ();
+			MlaunchArguments = StringUtils.FormatArguments (arguments);
+			if (!string.IsNullOrEmpty (LaunchApp))
+				MlaunchShellCommand = QuoteForShell (MlaunchPath) + " " + string.Join (" ", arguments.Select (QuoteForShell));
 			return !Log.HasLoggedErrors;
 		}
 

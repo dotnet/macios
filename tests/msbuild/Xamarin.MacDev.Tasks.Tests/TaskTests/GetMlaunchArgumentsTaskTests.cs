@@ -56,6 +56,56 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void RunTargetAndScriptPassLiteralBundlePath ()
+		{
+			if (!OperatingSystem.IsMacOS ())
+				Assert.Ignore ("The mobile Run target requires macOS.");
+
+			var directory = Cache.CreateTemporaryDirectory ();
+			var projectDirectory = Path.Combine (directory, "Parent's $HOME [draft]; notes");
+			Directory.CreateDirectory (projectDirectory);
+			var project = Path.Combine (projectDirectory, "run.proj");
+			var launcher = Path.Combine (directory, "test-launcher");
+			var script = Path.Combine (directory, "launch.sh");
+			var outputPath = Path.Combine (directory, "arguments.txt");
+			File.WriteAllText (launcher, "#!/bin/sh\nprintf '%s\\n' \"$@\" > arguments.txt\n");
+			File.SetUnixFileMode (launcher, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+
+			var targets = Path.Combine (Configuration.RootPath, "dotnet", "targets", "Microsoft.Sdk.Mobile.targets");
+			File.WriteAllText (project, $$"""
+				<Project>
+					<UsingTask TaskName="Xamarin.MacDev.Tasks.GetMlaunchArguments" AssemblyFile="{{typeof (GetMlaunchArguments).Assembly.Location}}" />
+					<PropertyGroup>
+						<Device>explicit-device</Device>
+						<MlaunchPath>{{launcher}}</MlaunchPath>
+						<MlaunchRunScript>{{script}}</MlaunchRunScript>
+						<RunWorkingDirectory>{{directory}}</RunWorkingDirectory>
+						<_AppBundleManifestPath>$(MSBuildProjectFullPath)</_AppBundleManifestPath>
+						<_AppBundlePath>App.app</_AppBundlePath>
+						<_ComputedTargetFrameworkMoniker>{{TargetFramework.GetTargetFramework (ApplePlatform.iOS)}}</_ComputedTargetFrameworkMoniker>
+						<_MlaunchCaptureOutput>false</_MlaunchCaptureOutput>
+						<_SdkIsSimulator>false</_SdkIsSimulator>
+						<_SdkVersion>26.2</_SdkVersion>
+					</PropertyGroup>
+					<Import Project="{{targets}}" />
+					<Target Name="DeployToDevice" />
+					<Target Name="_PrepareRunMobile" />
+					<Target Name="ComputeRunArguments" DependsOnTargets="_ComputeMlaunchRunArguments" />
+				</Project>
+				""");
+
+			var expectedArguments = new [] { "--launchdev", Path.Combine (projectDirectory, "App.app") + "/", "--devname", "explicit-device", "--wait-for-exit:true" };
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out var output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (outputPath), Is.EqualTo (expectedArguments.Append ("--")), "Run arguments");
+
+			File.Delete (outputPath);
+			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory);
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (outputPath), Is.EqualTo (expectedArguments), "Script arguments");
+		}
+
+		[Test]
 		public void ErrorsIfDevicesItemGroupIsEmpty ()
 		{
 			var task = CreateTask<GetMlaunchArguments> ();

@@ -178,14 +178,15 @@
 			WaitForExit="$(_MlaunchWaitForExit)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
+			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
 
 		<WriteLinesToFile
+			Condition="'$(MlaunchRunScript)' != ''"
 			File="$(MlaunchRunScript)"
-			Lines="'$(MlaunchPath)' $(MlaunchRunArguments)"
+			Lines="$([MSBuild]::Escape($(_MlaunchRunShellCommand)))"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
-			Condition="'$(MlaunchRunScript)' != ''"
 			 />
 
 		<PropertyGroup>
@@ -196,7 +197,12 @@
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<PropertyGroup>
+			<!-- Keep explicit RunCommand or RunArguments overrides and the command set by ShowRunHelp. -->
+			<_RunShellCommand>$(RunCommand) $(RunArguments)</_RunShellCommand>
+			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And '$(RunCommand)' == '$(MlaunchPath)' And '$(RunArguments)' == '$(MlaunchRunArguments) -- '">$(_MlaunchRunShellCommand) --</_RunShellCommand>
+		</PropertyGroup>
+		<Exec Command="$(_RunShellCommand)" WorkingDirectory="$(RunWorkingDirectory)" />
 	</Target>
 
 	<!-- This is only needed for mobile platforms, RunCommand and RunArguments are defined for macOS in Microsoft.macOS.Sdk.targets. -->

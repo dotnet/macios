@@ -3,13 +3,13 @@
 using CoreFoundation;
 
 namespace NaturalLanguage {
+	/// <summary>A strongly typed dictionary that maps strings to vectors of floating-point values.</summary>
+	/// <remarks>This type is used to create a custom word embedding with <see cref="NLEmbedding.Write(NLVectorDictionary,NLLanguage?,nuint,NSUrl,out NSError)" />, where each key is a word and each value is the vector for that word.</remarks>
 	[SupportedOSPlatform ("ios")]
 	[SupportedOSPlatform ("maccatalyst")]
 	[SupportedOSPlatform ("macos")]
 	[SupportedOSPlatform ("tvos")]
 	// nicer replacement for `NSDictionary<NSString, NSArray<NSNumber>>`
-	/// <summary>A strongly typed dictionary that maps strings to vectors of floating-point values.</summary>
-	/// <remarks>This type is used to create a custom word embedding with <see cref="NLEmbedding.Write(NLVectorDictionary,NLLanguage?,nuint,NSUrl,out NSError)" />, where each key is a word and each value is the vector for that word.</remarks>
 	public class NLVectorDictionary : DictionaryContainer {
 
 #if !COREBUILD
@@ -19,7 +19,7 @@ namespace NaturalLanguage {
 		}
 
 		/// <summary>Creates a new <see cref="NLVectorDictionary" /> that wraps the specified dictionary.</summary>
-		/// <param name="dictionary">The dictionary to wrap. Its keys must be strings, and its values must be arrays of numbers.</param>
+		/// <param name="dictionary">The dictionary to wrap. Its keys must be strings, and its values must be arrays of numbers. To change entries, pass an <see cref="NSMutableDictionary" />.</param>
 		public NLVectorDictionary (NSDictionary dictionary) : base (dictionary)
 		{
 		}

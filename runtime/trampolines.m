@@ -767,7 +767,6 @@ void
 xamarin_release_trampoline (id self, SEL sel)
 {
 	unsigned long ref_count;
-	bool detach = false;
 
 	pthread_mutex_lock (&refcount_mutex);
 
@@ -785,7 +784,6 @@ xamarin_release_trampoline (id self, SEL sel)
 
 	if (ref_count == 2 && xamarin_has_managed_ref_safe (self)) {
 		xamarin_switch_gchandle (self, true /* weak */);
-		detach = true;
 	}
 
 	pthread_mutex_unlock (&refcount_mutex);
@@ -793,17 +791,12 @@ xamarin_release_trampoline (id self, SEL sel)
 	/* Invoke the real release method */
 	xamarin_invoke_objc_method_implementation (self, sel, (IMP) xamarin_release_trampoline);
 
-	if (detach)
-		mono_thread_detach_if_exiting ();
 }
 
 void
 xamarin_notify_dealloc (id self, GCHandle gchandle)
 {
 	GCHandle exception_gchandle = INVALID_GCHANDLE;
-
-	/* This is needed because we call into managed code below (xamarin_unregister_nsobject) */
-	MONO_THREAD_ATTACH;
 
 	/* Object is about to die. Unregister it and free any gchandles we may have */
 #if defined(DEBUG_REF_COUNTING)
@@ -821,11 +814,7 @@ xamarin_notify_dealloc (id self, GCHandle gchandle)
 	}
 #endif
 
-	MONO_THREAD_DETACH;
-
 	xamarin_process_managed_exception_gchandle (exception_gchandle);
-
-	mono_thread_detach_if_exiting ();
 }
 
 id

@@ -47782,7 +47782,6 @@ T:FSKit.FSItem
 T:FSKit.FSItemAttributes
 T:FSKit.FSItemGetAttributesRequest
 T:FSKit.FSItemSetAttributesRequest
-T:FSKit.FSKitFunctions
 T:FSKit.FSListXattrsResult
 T:FSKit.FSLookupItemKoioResult
 T:FSKit.FSLookupItemResult

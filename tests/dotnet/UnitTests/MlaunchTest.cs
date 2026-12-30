@@ -53,7 +53,7 @@ namespace Xamarin.Tests {
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
 			var relativeAppPath = appPath.Substring (Path.GetDirectoryName (project_path)!.Length + 1) + "/";
-			var expectedScriptContents = $"{QuoteForShell (mlaunchPath)} '--installdev' {QuoteForShell (relativeAppPath)} '--wait-for-exit:false'";
+			var expectedScriptContents = $"'{mlaunchPath}' '--installdev' '{relativeAppPath}' '--wait-for-exit:false'";
 			Assert.That (scriptContents, Is.EqualTo (expectedScriptContents), "Script contents");
 		}
 
@@ -209,6 +209,7 @@ namespace Xamarin.Tests {
 			var temporaryDirectory = Cache.CreateTemporaryDirectory ();
 			var mlaunchPath = Path.Combine (temporaryDirectory, "mlaunch ' $HOME");
 			var mlaunchOutput = Path.Combine (temporaryDirectory, "mlaunch-output.txt");
+			var runScript = Path.Combine (temporaryDirectory, "run.sh");
 			File.WriteAllText (mlaunchPath, $"#!/bin/sh\n{{ printf '[%s]' \"$@\"; printf '\\n'; }} >> '{mlaunchOutput}'\n");
 			File.SetUnixFileMode (mlaunchPath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
@@ -218,6 +219,7 @@ namespace Xamarin.Tests {
 			properties ["EnableCodeSigning"] = "false";
 			properties ["MlaunchAdditionalArgumentsProperty"] = additionalArgument;
 			properties ["MlaunchPath"] = mlaunchPath;
+			properties ["MlaunchRunScript"] = runScript;
 
 			var cleanProperties = new Dictionary<string, string> (properties) {
 				["BuildProjectReferences"] = "false",
@@ -230,6 +232,10 @@ namespace Xamarin.Tests {
 			Assert.That (invocations, Has.Length.EqualTo (2), "mlaunch invocation count");
 			Assert.That (invocations [0], Does.StartWith ("[--installdev]["), "install invocation");
 			Assert.That (invocations [1], Does.StartWith ("[--launchdev][").And.EndWith ($"[{additionalArgument}][--]"), "run invocation");
+
+			var scriptResult = Execution.RunAsync ("/bin/sh", [runScript], timeout: TimeSpan.FromSeconds (30)).Result;
+			Assert.That (scriptResult.ExitCode, Is.Zero, scriptResult.Output.MergedOutput);
+			Assert.That (File.ReadLines (mlaunchOutput).Last () + "[--]", Is.EqualTo (invocations [1]), "script invocation");
 		}
 
 		public static object [] GetMlaunchRunArgumentsTestCases ()
@@ -289,13 +295,11 @@ namespace Xamarin.Tests {
 			Assert.That (mlaunchRunArguments, Does.Match (expectedArguments.ToString ()), "arguments");
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
-			var expectedScriptContents = Regex.Escape ($"{QuoteForShell (mlaunchPath)} '{(isSim ? "--launchsim" : "--launchdev")}' {QuoteForShell (appPath + "/")}");
+			var expectedScriptContents = Regex.Escape ($"'{mlaunchPath}' '{(isSim ? "--launchsim" : "--launchdev")}' '{appPath}/'");
 			if (isSim)
 				expectedScriptContents += $" '--device' '{device}'";
 			Assert.That (scriptContents, Does.Match ($"^{expectedScriptContents} '--wait-for-exit:true'$"), "Script contents");
 		}
-
-		static string QuoteForShell (string value) => "'" + value.Replace ("'", "'\"'\"'") + "'";
 
 		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

@@ -244,6 +244,9 @@
     <PropertyGroup>
       <MetalBundleSubDirectory Condition="'$(SdkIsDesktop)' == 'true'">Contents/Resources/</MetalBundleSubDirectory>
     </PropertyGroup>
+    <ItemGroup Condition="'$(_SdkIsSimulator)' != 'true' Or '$(SdkIsDesktop)' == 'true'">
+      <FileWrites Include="$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air;$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" />
+    </ItemGroup>
   </Target>
 
   <Target Name="CustomMetalSmelting" Inputs="@(CustomMetalSmeltingInput)" Outputs="$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air;$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" Condition="'$(_SdkIsSimulator)' != 'true' Or '$(SdkIsDesktop)' == 'true'" DependsOnTargets="_GenerateBundleName;_DetectSdkLocations;ComputeMetalOutputPath" BeforeTargets="BeforeBuild">
@@ -269,9 +272,6 @@
       EnvironmentVariables="DEVELOPER_DIR=$([MSBuild]::Escape($(_SdkDevPath)))"
       FileName="xcrun"
     />
-    <ItemGroup>
-      <FileWrites Include="$(IntermediateOutputPath)/$(MetalBundleSubDirectory)fragmentShader.air;$(AppBundleDir)/$(MetalBundleSubDirectory)fragmentShader.metallib" />
-    </ItemGroup>
   </Target>
 
   <Target Name="BuildTestLibraries" Inputs="@(GeneratedTestInput)" Outputs="@(GeneratedTestOutput)" BeforeTargets="BeforeBuild"

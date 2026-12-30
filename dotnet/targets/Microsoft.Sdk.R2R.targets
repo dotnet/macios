@@ -319,7 +319,7 @@
 	<Target Name="_CreateR2RModuleFrameworks"
 			Condition="'$(CreateR2RFramework)' == 'true'"
 			Inputs="%(_R2RModule.ObjectFile)"
-			Outputs="%(_R2RModule.FrameworkOutput);%(_R2RModule.InfoPlistPath);%(_R2RModule.FrameworkSymlinks)"
+			Outputs="%(_R2RModule.FrameworkOutput);%(_R2RModule.InfoPlistPath)"
 			>
 
 		<!-- Create framework directory structure -->
@@ -338,19 +338,19 @@
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
 			Condition="'$(_DesktopFramework)' == 'true'"
-			Arguments="-fs;Versions/A/Resources;%(_R2RModule.FrameworkPath)/Resources"
+			Arguments="-hfs;Versions/A/Resources;%(_R2RModule.FrameworkPath)/Resources"
 			FileName="ln"
 		/>
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
 			Condition="'$(_DesktopFramework)' == 'true'"
-			Arguments="-fs;Versions/A/%(_R2RModule.FrameworkName);%(_R2RModule.FrameworkPath)/%(_R2RModule.FrameworkName)"
+			Arguments="-hfs;Versions/A/%(_R2RModule.FrameworkName);%(_R2RModule.FrameworkPath)/%(_R2RModule.FrameworkName)"
 			FileName="ln"
 		/>
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
 			Condition="'$(_DesktopFramework)' == 'true'"
-			Arguments="-fs;A;%(_R2RModule.FrameworkPath)/Versions/Current"
+			Arguments="-hfs;A;%(_R2RModule.FrameworkPath)/Versions/Current"
 			FileName="ln"
 		/>
 

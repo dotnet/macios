@@ -62,7 +62,7 @@
 			</RuntimeEnvironmentVariable>
 		</ItemGroup>
 		<ExecuteProcess
-			Condition="'$(StandardOutputPath)' == '' Or '$(StandardErrorPath)' == ''"
+			Condition="'$(_IsDotNetWatch)' == 'true' And $([MSBuild]::IsOSPlatform('osx')) And ('$(StandardOutputPath)' == '' Or '$(StandardErrorPath)' == '')"
 			ConsoleToMSBuild="true"
 			FileName="tty"
 			IgnoreExitCode="true"

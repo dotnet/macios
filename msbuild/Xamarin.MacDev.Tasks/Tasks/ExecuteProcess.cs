@@ -25,7 +25,6 @@ namespace Xamarin.MacDev.Tasks {
 		public string FileName { get; set; } = "";
 
 		public ITaskItem [] Arguments { get; set; } = [];
-		public string? CommandLineArguments { get; set; }
 		public ITaskItem [] EnvironmentVariables { get; set; } = [];
 		public string? WorkingDirectory { get; set; }
 		public bool IgnoreExitCode { get; set; }
@@ -40,17 +39,12 @@ namespace Xamarin.MacDev.Tasks {
 				return ExecuteRemotely ();
 
 			var startInfo = new ProcessStartInfo { FileName = FileName };
-			if (!string.IsNullOrEmpty (CommandLineArguments)) {
-				// The .NET SDK exposes RunArguments as an already-formatted command line.
-				startInfo.Arguments = CommandLineArguments;
-			} else {
 #if NET
-				foreach (var argument in Arguments)
-					startInfo.ArgumentList.Add (GetArgumentValue (argument));
+			foreach (var argument in Arguments)
+				startInfo.ArgumentList.Add (GetArgumentValue (argument));
 #else
-				startInfo.Arguments = StringUtils.FormatDotNetProcessArguments (Arguments.Select (GetArgumentValue));
+			startInfo.Arguments = StringUtils.FormatDotNetProcessArguments (Arguments.Select (GetArgumentValue));
 #endif
-			}
 
 			var output = new List<ITaskItem> ();
 			void LogLine (string line)

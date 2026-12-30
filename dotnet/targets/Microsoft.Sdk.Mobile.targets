@@ -120,11 +120,11 @@
 	</Target>
 
 	<Target Name="_DeployToDevice" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true'">
-		<ExecuteProcess
+		<!-- Explicit overrides are shell commands, just like the generated install script. -->
+		<Exec
 			SessionId="$(BuildSessionId)"
 			Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))"
-			CommandLineArguments="$(MlaunchInstallArguments)"
-			FileName="$(MlaunchPath)"
+			Command="$(_MlaunchInstallShellCommand)"
 		/>
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
@@ -212,15 +212,17 @@
 			 />
 
 		<PropertyGroup>
+			<_MlaunchRunArgumentSeparator> -- </_MlaunchRunArgumentSeparator>
+			<_GeneratedRunArguments>$(_GeneratedMlaunchRunArguments)$(_MlaunchRunArgumentSeparator)</_GeneratedRunArguments>
 			<RunCommand>$(MlaunchPath)</RunCommand>
-			<RunArguments>$(MlaunchRunArguments) -- </RunArguments>
+			<RunArguments>$(MlaunchRunArguments)$(_MlaunchRunArgumentSeparator)</RunArguments>
 		</PropertyGroup>
 	</Target>
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
 		<PropertyGroup>
-			<_UseMlaunchRunItems Condition="'@(_MlaunchRunArgument)' != '' And $([System.String]::Equals('$(RunCommand)', '$(MlaunchPath)')) And $([System.String]::Equals('$(RunArguments)', '$(_GeneratedMlaunchRunArguments) -- '))">true</_UseMlaunchRunItems>
+			<_UseMlaunchRunItems Condition="'@(_MlaunchRunArgument)' != '' And $([System.String]::Equals('$(RunCommand)', '$(MlaunchPath)')) And $([System.String]::Equals('$(RunArguments)', '$(_GeneratedRunArguments)'))">true</_UseMlaunchRunItems>
 		</PropertyGroup>
 		<ExecuteProcess
 			Condition="'$(_UseMlaunchRunItems)' == 'true'"
@@ -228,10 +230,10 @@
 			FileName="$(RunCommand)"
 			WorkingDirectory="$(RunWorkingDirectory)"
 		/>
-		<ExecuteProcess
+		<!-- Keep shell semantics for RunCommand and RunArguments overrides. -->
+		<Exec
 			Condition="'$(_UseMlaunchRunItems)' != 'true'"
-			CommandLineArguments="$(RunArguments)"
-			FileName="$(RunCommand)"
+			Command="$(RunCommand) $(RunArguments)"
 			WorkingDirectory="$(RunWorkingDirectory)"
 		/>
 	</Target>

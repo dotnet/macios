@@ -175,7 +175,9 @@ namespace UIKit {
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
+#if !__MACOS__
 		[MacCatalyst (13, 1)]
+#endif
 		[Static]
 		[Export ("systemFontOfSize:weight:")]
 		[return: AlwaysReturnNewInstance]
@@ -219,7 +221,9 @@ namespace UIKit {
 		/// <remarks>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
+#if !__MACOS__
 		[MacCatalyst (13, 1)]
+#endif
 		[Static]
 		[Export ("monospacedDigitSystemFontOfSize:weight:")]
 		[return: AlwaysReturnNewInstance]
@@ -312,7 +316,9 @@ namespace UIKit {
 		/// <param name="size">The size of the font in points.</param>
 		/// <param name="weight">The weight of the font.</param>
 		/// <returns>The monospaced system font.</returns>
+#if !__MACOS__
 		[MacCatalyst (13, 1)]
+#endif
 		[Static]
 		[Export ("monospacedSystemFontOfSize:weight:")]
 		[return: AlwaysReturnNewInstance]
@@ -447,7 +453,10 @@ namespace UIKit {
 		/// <param name="weight">The native font weight.</param>
 		/// <param name="width">The native font width.</param>
 		/// <returns>A newly allocated managed wrapper for the system font.</returns>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0), Mac (13, 0)]
+		[iOS (16, 0), TV (16, 0), Mac (13, 0)]
+#if !__MACOS__
+		[MacCatalyst (16, 0)]
+#endif
 		[Static]
 		[Export ("systemFontOfSize:weight:width:")]
 		[return: AlwaysReturnNewInstance]
@@ -455,7 +464,10 @@ namespace UIKit {
 
 #if !XAMCORE_5_0
 		/// <summary>Creates a system font with a weight and width. Use <see cref="CreateSystemFont(nfloat, nfloat, nfloat)" /> instead.</summary>
-		[iOS (16, 0), TV (16, 0), MacCatalyst (16, 0), Mac (13, 0)]
+		[iOS (16, 0), TV (16, 0), Mac (13, 0)]
+#if !__MACOS__
+		[MacCatalyst (16, 0)]
+#endif
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Never)]
 		[Wrap ("CreateSystemFont (fontSize, weight, width)")]

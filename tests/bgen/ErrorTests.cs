@@ -579,6 +579,8 @@ namespace BI1128Tests {
 				Defines = new [] { define },
 			};
 			bgen.AddTestApiDefinition ("always-return-new-instance.cs");
+			// Use a persistent temporary directory: bgen fails to delete its own temporary directory on Windows when it stops with an error.
+			bgen.CreateTemporaryBinding ();
 			bgen.AssertExecuteError ("invalid fresh-wrapper return type");
 			bgen.AssertError (1132, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
 		}

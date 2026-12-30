@@ -14790,8 +14790,6 @@ M:NaturalLanguage.NLGazetteer.#ctor(NaturalLanguage.NLStrongDictionary,System.Nu
 M:NaturalLanguage.NLGazetteer.Create(Foundation.NSUrl,Foundation.NSError@)
 M:NaturalLanguage.NLGazetteer.GetLabel(System.String)
 M:NaturalLanguage.NLGazetteer.Write(NaturalLanguage.NLStrongDictionary,System.Nullable{NaturalLanguage.NLLanguage},Foundation.NSUrl,Foundation.NSError@)
-M:NaturalLanguage.NLModel.GetPredictedLabelHypotheses(System.String,System.UIntPtr)
-M:NaturalLanguage.NLModel.GetPredictedLabelHypotheses(System.String[],System.UIntPtr)
 M:NaturalLanguage.NLTagger.GetGazetteers(NaturalLanguage.NLTagScheme)
 M:NaturalLanguage.NLTagger.GetTagHypotheses(System.UIntPtr,NaturalLanguage.NLTokenUnit,NaturalLanguage.NLTagScheme,System.UIntPtr,Foundation.NSRange@)
 M:NaturalLanguage.NLTagger.GetTagHypotheses(System.UIntPtr,NaturalLanguage.NLTokenUnit,NaturalLanguage.NLTagScheme,System.UIntPtr)

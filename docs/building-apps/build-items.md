@@ -441,6 +441,9 @@ When building an app, the supplied symbols for bundled native frameworks and
 dynamic libraries are copied next to the app's dSYM and included when archiving.
 Multi-runtime builds merge same-named symbol bundles to preserve each architecture's symbols.
 Supplying symbols does not require running `dsymutil` on the native reference.
+If a dynamic library has vendor symbols for only some runtimes, the build also
+generates symbols for the merged library. The partial vendor symbols are kept in
+`libMyLibrary.dylib.dSYM`, separate from the generated `libMyLibrary.dSYM`.
 
 When building for multiple runtime identifiers, each native library name must
 come from a single native reference. For example, a `libfoo.xcframework` must
@@ -636,6 +639,13 @@ Applicable to all platforms.
 
 `<XcodeProject>` can be used to build and consume the outputs
 of Xcode framework projects created in Xcode or elsewehere.
+
+Building these items from Windows requires a connection to a Mac. For iOS binding
+projects built using Pair to Mac, the Xcode project sources are copied to the
+Mac and built there. The Mac zips the resulting XCFrameworks, and the
+`.xcframework.zip` files are copied back to Windows to create the binding
+resource packages. Apps use the XCFrameworks on the Mac directly, so nothing
+is zipped or copied back to Windows.
 
 The `Include` metadata should point to the path of the XCODEPROJ file to be built.
 

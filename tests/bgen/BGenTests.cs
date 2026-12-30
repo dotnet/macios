@@ -792,6 +792,15 @@ namespace Test {
 			var bgen = BuildFile (profile, "bindastests.cs");
 			bgen.AssertNoWarnings ();
 			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			foreach (var name in new [] { "GetScrollEnum", "set_ScrollFooEnum", "set_ScrollFooEnum2" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var instructions = method.Body.Instructions;
+				var wrapperKeepAlives = instructions.Count (v => v.Previous?.OpCode != OpCodes.Ldarg_0 &&
+					v.Operand is MethodReference called && called.Name == "KeepAlive" && called.DeclaringType.FullName == "System.GC");
+				Assert.That (wrapperKeepAlives, Is.EqualTo (method.Parameters.Count), name + " must keep each shared NSString alive, not just the receiver");
+				Assert.That (instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name),
+					Does.Not.Contain ("Dispose"), name + " must not dispose shared NSString constants");
+			}
 			var conversions = new Dictionary<string, string> {
 				{ "BoolMethod", "ToNullableBool" },
 				{ "IntMethod", "ToNullableInt32" },

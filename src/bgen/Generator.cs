@@ -1549,7 +1549,7 @@ public partial class Generator : IMemberGatherer {
 				DeclareInvoker (mi);
 			}
 
-			foreach (var pi in t.GetProperties (BindingFlags.Instance | BindingFlags.Public)) {
+			foreach (var pi in t.GatherProperties (BindingFlags.Instance | BindingFlags.Public, this)) {
 				if (pi.IsUnavailable (this))
 					continue;
 
@@ -1979,7 +1979,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				print ("public {0} (NSDictionary? dictionary) : base (dictionary) {{}}\n", typeName);
 
-				foreach (var pi in dictType.GetProperties ()) {
+				foreach (var pi in dictType.GatherProperties (this)) {
 					if (pi.IsUnavailable (this))
 						continue;
 
@@ -3982,7 +3982,7 @@ public partial class Generator : IMemberGatherer {
 	{
 		if (source.IsEnum)
 			yield break;
-		foreach (var method in source.GetMethods (BindingFlags.Public | BindingFlags.Instance))
+		foreach (var method in source.GatherMethods (BindingFlags.Public | BindingFlags.Instance, this))
 			yield return method;
 		foreach (var parent in source.GetInterfaces ()) {
 			// skip interfaces that aren't available on the current platform
@@ -3993,7 +3993,7 @@ public partial class Generator : IMemberGatherer {
 			if (parent.FullName != "System.IDisposable" &&
 				parent.FullName != "System.Collections.IEnumerable" &&
 				!(parent.IsGenericType && parent.GetGenericTypeDefinition ().FullName == "System.Collections.Generic.IEnumerable`1")) {
-				foreach (var method in parent.GetMethods (BindingFlags.Public | BindingFlags.Instance)) {
+				foreach (var method in parent.GatherMethods (BindingFlags.Public | BindingFlags.Instance, this)) {
 					// Skip methods the interface implements (with a default implementation) unless they have an Export attributes
 					if (!method.IsAbstract) {
 						var exportAttribute = GetExportAttribute (method);
@@ -4008,7 +4008,7 @@ public partial class Generator : IMemberGatherer {
 
 	public IEnumerable<PropertyInfo> GetTypeContractProperties (Type source)
 	{
-		foreach (var prop in source.GetProperties ())
+		foreach (var prop in source.GatherProperties (this))
 			yield return prop;
 		foreach (var parent in source.GetInterfaces ()) {
 			// skip interfaces that aren't available on the current platform
@@ -4017,7 +4017,7 @@ public partial class Generator : IMemberGatherer {
 			// skip case where the interface implemented comes from an already built assembly (e.g. monotouch.dll)
 			// e.g. the Handle property won't have an [Export] since it's present to satisfyINativeObject
 			if (parent.Name != "INativeObject") {
-				foreach (var prop in parent.GetProperties ())
+				foreach (var prop in parent.GatherProperties (this))
 					yield return prop;
 			}
 		}
@@ -7320,7 +7320,7 @@ public partial class Generator : IMemberGatherer {
 
 					string? previous_miname = null;
 					int miname_count = 0;
-					foreach (var mi in dtype.GetMethods ().OrderBy (m => m.Name, StringComparer.Ordinal)) {
+					foreach (var mi in dtype.GatherMethods (this).OrderBy (m => m.Name, StringComparer.Ordinal)) {
 						if (ShouldSkipEventGeneration (mi))
 							continue;
 
@@ -7506,7 +7506,7 @@ public partial class Generator : IMemberGatherer {
 				Nomenclator.ForgetDelegateApiNames ();
 				// Now add the instance vars and event handlers
 				foreach (var dtype in bta.Events.OrderBy (d => d.Name, StringComparer.Ordinal)) {
-					foreach (var mi in dtype.GetMethods ().OrderBy (m => m.Name, StringComparer.Ordinal)) {
+					foreach (var mi in dtype.GatherMethods (this).OrderBy (m => m.Name, StringComparer.Ordinal)) {
 						if (ShouldSkipEventGeneration (mi))
 							continue;
 

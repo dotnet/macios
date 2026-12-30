@@ -100,6 +100,11 @@ public static class ReflectionExtensions {
 		return baseType;
 	}
 
+	public static List<PropertyInfo> GatherProperties (this Type type, Generator generator)
+	{
+		return type.GatherProperties (BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static, generator);
+	}
+
 	//
 	// Returns true if the specified method info or property info is not
 	// available in the current platform (because it has the attribute
@@ -131,6 +136,16 @@ public static class ReflectionExtensions {
 			);
 	}
 
+	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
+	{
+		return new List<PropertyInfo> (type.GetProperties (flags));
+	}
+
+	public static List<MethodInfo> GatherMethods (this Type type, Generator generator)
+	{
+		return type.GatherMethods (BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static, generator);
+	}
+
 	public static bool IsInternal (this MemberInfo mi, Generator generator)
 	{
 		return generator.AttributeManager.HasAttribute<InternalAttribute> (mi);
@@ -144,5 +159,10 @@ public static class ReflectionExtensions {
 	public static bool IsInternal (this Type type, Generator generator)
 	{
 		return generator.AttributeManager.HasAttribute<InternalAttribute> (type);
+	}
+
+	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
+	{
+		return new List<MethodInfo> (type.GetMethods (flags));
 	}
 }

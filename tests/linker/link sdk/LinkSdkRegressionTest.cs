@@ -570,6 +570,13 @@ namespace LinkSdk {
 		}
 
 		[Test]
+		// Trimmed apps don't support this by default in .NET, but we do.
+		public void DefaultToolboxItem ()
+		{
+			Assert.That (new ToolboxItemAttribute (true).ToolboxItemTypeName, Does.StartWith ("System.Drawing.Design.ToolboxItem"));
+		}
+
+		[Test]
 		public void Pointer_5200 ()
 		{
 			// ensure the linker did not remove the type, which is used by the runtime

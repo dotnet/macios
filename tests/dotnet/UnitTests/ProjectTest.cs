@@ -951,7 +951,12 @@ namespace Xamarin.Tests {
 				}
 			}
 			var result = DotNet.AssertBuild (project_path, properties);
-			AssertThatLinkerDidNotExecute (result);
+			if (configuration == "Release") {
+				// The trimmer also runs without a Mac, so that people get any trimmer warnings.
+				AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_RunILLink", "The trimmer should have executed.");
+			} else {
+				AssertThatLinkerDidNotExecute (result);
+			}
 			switch (platform) {
 			case ApplePlatform.iOS:
 				var appExecutable = Path.Combine (appPath, Path.GetFileName (project_path));

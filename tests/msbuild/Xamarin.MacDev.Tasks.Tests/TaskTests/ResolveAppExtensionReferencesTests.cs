@@ -9,6 +9,8 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
+using Microsoft.Build.Evaluation;
+using Microsoft.Build.Execution;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using NUnit.Framework;
@@ -19,6 +21,70 @@ using Xamarin.Tests;
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
 	public class ResolveAppExtensionReferencesTests : TestBase {
+		[Test]
+		public void CollectPostProcessingItems (
+			[Values (ApplePlatform.iOS, ApplePlatform.TVOS, ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform)
+		{
+			var directory = Cache.CreateTemporaryDirectory ();
+			var desktop = platform == ApplePlatform.MacOSX || platform == ApplePlatform.MacCatalyst;
+			var contents = desktop ? "Contents" : "";
+			var executableRelativePath = desktop ? "Contents/MacOS/executable" : "executable";
+			var extensions = new [] {
+				CreateExtension (Path.Combine (directory, "Legacy"), "Legacy", contents, "NSExtension"),
+				CreateExtension (Path.Combine (directory, "Modern"), "Modern", contents, "EXAppExtensionAttributes"),
+				new TaskItem (Path.Combine (directory, "Service", "Service.xpc")),
+			};
+			foreach (var extension in extensions) {
+				Directory.CreateDirectory (extension.ItemSpec);
+				var executable = new TaskItem (Path.Combine (Path.GetFileName (extension.ItemSpec), executableRelativePath));
+				executable.SetMetadata ("IsAppExtension", "true");
+				executable.SetMetadata ("IsXPCService", extension.ItemSpec.EndsWith (".xpc", StringComparison.Ordinal).ToString ());
+				executable.SetMetadata ("NoSymbolStrip", "false");
+				executable.SetMetadata ("NoDSymUtil", "false");
+				executable.SetMetadata ("DSymName", Path.GetFileName (extension.ItemSpec) + ".dSYM");
+				var writer = CreateTask<WriteItemsToFile> ();
+				writer.File = new TaskItem (Path.Combine (Path.GetDirectoryName (extension.ItemSpec) ?? throw new InvalidOperationException (), "postprocessing.items"));
+				writer.Items = new [] { executable };
+				writer.ItemName = "Executable";
+				writer.IncludeMetadata = true;
+				writer.Overwrite = true;
+				ExecuteTask (writer);
+			}
+			var projectPath = Path.Combine (directory, "Parent.proj");
+			new XDocument (new XElement ("Project",
+				new XElement ("UsingTask", new XAttribute ("TaskName", "RemoveDuplicates"), new XAttribute ("AssemblyFile", typeof (Microsoft.Build.Tasks.RemoveDuplicates).Assembly.Location)),
+				new XElement ("PropertyGroup",
+					new XElement ("_TaskAssemblyName", typeof (ResolveAppExtensionReferences).Assembly.Location),
+					new XElement ("_ComputedTargetFrameworkMoniker", TargetFramework.GetTargetFramework (platform).ToString ()),
+					new XElement ("_PlatformName", platform == ApplePlatform.MacOSX ? "macOS" : platform.ToString ()),
+					new XElement ("IsMacEnabled", "true"),
+					new XElement ("_AppBundlePath", Path.Combine (directory, "Parent.app")),
+					new XElement ("AppBundleDir", Path.Combine (directory, "Parent.app")),
+					new XElement ("_AppBundleName", "Parent"),
+					new XElement ("AppBundleExtension", ".app"),
+					new XElement ("_MtouchSymbolsList", Path.Combine (directory, "symbols")),
+					new XElement ("DeviceSpecificIntermediateOutputPath", Path.Combine (directory, "obj") + "/")),
+				new XElement ("ItemGroup", extensions.Select (v => new XElement ("_ResolvedAppExtensionReferences", new XAttribute ("Include", v.ItemSpec)))),
+				new XElement ("Import", new XAttribute ("Project", Path.Combine (Configuration.SourceRoot, "msbuild/Xamarin.Shared/Xamarin.Shared.targets"))),
+				new [] { "_ResolveAppExtensionReferences", "_ResolveWatchAppReferences", "_CompileToNative", "_ParseBundlerArguments", "_ExpandNativeReferences" }
+					.Select (v => new XElement ("Target", new XAttribute ("Name", v)))
+			)).Save (projectPath);
+			using var collection = new ProjectCollection ();
+			var project = new ProjectInstance (projectPath, null, null, collection);
+			var success = project.Build ("_CollectItemsForPostProcessing", new ILogger [] { Engine.Logger });
+			Assert.That (success, Is.True, string.Join (Environment.NewLine, Engine.Logger.ErrorEvents.Select (v => v.Message)));
+			var items = project.GetItems ("_PostProcessingItem").Where (v => v.GetMetadataValue ("IsAppExtension") == "true").ToArray ();
+			var containers = new [] { "PlugIns", "Extensions", "XPCServices" };
+			Assert.That (items.Length, Is.EqualTo (extensions.Length), "Collected extensions");
+			for (var i = 0; i < extensions.Length; i++) {
+				var bundle = Path.GetFileName (extensions [i].ItemSpec);
+				var item = items.Single (v => v.GetMetadataValue ("DSymName") == bundle + ".dSYM");
+				Assert.That (item.EvaluatedInclude.Replace ('\\', '/'), Is.EqualTo (Path.Combine ("Parent.app", contents, containers [i], bundle, executableRelativePath)), bundle);
+				Assert.That (item.GetMetadataValue ("NoSymbolStrip"), Is.EqualTo ("false"), "Strip " + bundle);
+				Assert.That (item.GetMetadataValue ("NoDSymUtil"), Is.EqualTo ("false"), "dSYM " + bundle);
+			}
+		}
+
 		[Test]
 		public void MixedExtensions (
 			[Values (ApplePlatform.iOS, ApplePlatform.TVOS, ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform)

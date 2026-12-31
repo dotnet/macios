@@ -286,10 +286,10 @@ namespace Xamarin.Tests {
 				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
 
-			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", properties: properties);
 			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 

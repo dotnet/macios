@@ -136,9 +136,62 @@ public static class ReflectionExtensions {
 			);
 	}
 
+	public static IEnumerable<Type> GetAvailableInterfaces (this Type type, Generator generator)
+	{
+		return type.GetInterfaces ().Where (p => !p.IsUnavailable (generator));
+	}
+
+	public static IEnumerable<PropertyInfo> GetAvailableProperties (this Type type, BindingFlags flags, Generator generator)
+	{
+		return type.GetProperties (flags).Where (p => !p.IsUnavailable (generator));
+	}
+
+	public static IEnumerable<MethodInfo> GetAvailableMethods (this Type type, BindingFlags flags, Generator generator)
+	{
+		return type.GetMethods (flags).Where (m => !m.IsUnavailable (generator));
+	}
+
+	// Keep original declarations so redeclarations don't hide propagation attributes.
+	static IEnumerable<Type> GetAvailableProtocolHierarchy (this Type type, Generator generator)
+	{
+		for (var current = type; current != generator.TypeCache.System_Object; current = GetBaseType (current, generator)) {
+			if (current.IsUnavailable (generator))
+				continue;
+			yield return current;
+			foreach (var protocol in current.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)))
+				yield return protocol;
+		}
+	}
+
 	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
 	{
-		return new List<PropertyInfo> (type.GetProperties (flags));
+		var properties = new List<PropertyInfo> (type.GetAvailableProperties (flags, generator));
+
+		var propertyNames = new HashSet<string> (properties.Select (p => p.Name));
+		propertyNames.UnionWith (type.GetAvailableInterfaces (generator).SelectMany (p => p.GatherProperties (flags, generator)).Where (p => !p.IsUnavailable (generator)).Select (p => p.Name));
+		var declarations = new Dictionary<string, PropertyInfo> ();
+		foreach (var property in properties)
+			declarations.TryAdd (property.Name, property);
+		// Collect ancestor members to propagate to this class.
+		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
+			if (parent.IsUnavailable (generator))
+				continue;
+			// Prefer writable peer protocols without moving ancestors ahead of nearer declarations.
+			var protocolProperties = parent.GetAvailableInterfaces (generator)
+				.SelectMany (p => p.GetAvailableProtocolHierarchy (generator).SelectMany (p => p.GetAvailableProperties (flags, generator)).GroupBy (p => p.Name))
+				.OrderByDescending (group => group.First ().CanRead && group.First ().CanWrite)
+				.SelectMany (group => group);
+			foreach (var property in parent.GetAvailableProperties (flags, generator).Concat (protocolProperties)) {
+				if (!declarations.TryGetValue (property.Name, out var nearest)) {
+					nearest = property;
+					declarations.Add (property.Name, property);
+				}
+				if (generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (property) && propertyNames.Add (property.Name))
+					properties.Add (nearest);
+			}
+		}
+
+		return properties;
 	}
 
 	public static List<MethodInfo> GatherMethods (this Type type, Generator generator)
@@ -163,6 +216,26 @@ public static class ReflectionExtensions {
 
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
-		return new List<MethodInfo> (type.GetMethods (flags));
+		var methods = new List<MethodInfo> (type.GetAvailableMethods (flags, generator));
+		var protocolMethods = type.GetAvailableInterfaces (generator).SelectMany (p => p.GatherMethods (flags, generator)).Where (m => !m.IsUnavailable (generator)).ToArray ();
+		var declarations = new List<MethodInfo> ();
+
+		// Collect ancestor members to propagate to this class.
+		for (var parent = GetBaseType (type, generator); parent != generator.TypeCache.System_Object; parent = GetBaseType (parent, generator)) {
+			if (parent.IsUnavailable (generator))
+				continue;
+			declarations.AddRange (parent.GetAvailableMethods (flags, generator).Concat (parent.GetAvailableInterfaces (generator).SelectMany (p => p.GetAvailableProtocolHierarchy (generator)).SelectMany (p => p.GetAvailableMethods (flags, generator))).Where (m => !m.IsSpecialName));
+		}
+		foreach (var method in declarations) {
+			if (!generator.AttributeManager.HasAttribute<PropagateToSubclassesAttribute> (method))
+				continue;
+			if (protocolMethods.Any (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType))))
+				continue;
+			var nearest = methods.Concat (declarations).First (m => m.Name == method.Name && m.GetParameters ().Select (p => p.ParameterType).SequenceEqual (method.GetParameters ().Select (p => p.ParameterType)));
+			if (!methods.Contains (nearest))
+				methods.Add (nearest);
+		}
+
+		return methods;
 	}
 }

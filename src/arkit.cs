@@ -1249,6 +1249,8 @@ namespace ARKit {
 	[DisableDefaultCtor]
 	interface ARConfiguration : NSCopying {
 
+		/// <summary>Gets whether this configuration class is supported on the current device.</summary>
+		[PropagateToSubclasses]
 		[Static]
 		[Export ("isSupported")]
 		bool IsSupported { get; }

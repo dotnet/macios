@@ -1277,6 +1277,7 @@ namespace ARKit {
 		[Export ("frameSemantics", ArgumentSemantic.Assign)]
 		ARFrameSemantics FrameSemantics { get; set; }
 
+		[PropagateToSubclasses]
 		[Static]
 		[Export ("supportsFrameSemantics:")]
 		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
@@ -1372,10 +1373,6 @@ namespace ARKit {
 		[iOS (13, 4)]
 		[Export ("sceneReconstruction", ArgumentSemantic.Assign)]
 		ARSceneReconstruction SceneReconstruction { get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	/// <summary>An <see cref="ARKit.ARConfiguration" /> that only tracks the device orientation and uses the device's rear-facing cameras.</summary>
@@ -1392,10 +1389,6 @@ namespace ARKit {
 		///         <remarks>To be added.</remarks>
 		[Export ("autoFocusEnabled")]
 		bool AutoFocusEnabled { [Bind ("isAutoFocusEnabled")] get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	/// <summary>Visualization options for use with the <see cref="SceneKit.SCNView.DebugOptions" /> property of <see cref="ARKit.ARSCNView" />.</summary>
@@ -1454,10 +1447,6 @@ namespace ARKit {
 		[iOS (27, 0)]
 		[Export ("environmentTexturingEnabled")]
 		bool EnvironmentTexturingEnabled { [Bind ("isEnvironmentTexturingEnabled")] get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> that defines the features available in <see cref="ARFaceGeometry" /> .</summary>
@@ -2047,10 +2036,6 @@ namespace ARKit {
 
 		[Export ("maximumNumberOfTrackedImages")]
 		nint MaximumNumberOfTrackedImages { get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	/// <summary>A resource-intensive <see cref="ARKit.ARConfiguration" /> used during development to create <see cref="ARKit.ARReferenceObject" /> data.</summary>
@@ -2072,10 +2057,6 @@ namespace ARKit {
 
 		[Export ("planeDetection", ArgumentSemantic.Assign)]
 		ARPlaneDetection PlaneDetection { get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	/// <summary>Source for environmentally-based lighting.</summary>
@@ -2333,10 +2314,6 @@ namespace ARKit {
 		[Export ("maximumNumberOfTrackedImages")]
 		nint MaximumNumberOfTrackedImages { get; set; }
 
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
-
 		[iOS (14, 3)]
 		[Export ("appClipCodeTrackingEnabled")]
 		bool AppClipCodeTrackingEnabled { get; set; }
@@ -2360,10 +2337,6 @@ namespace ARKit {
 
 		[NullAllowed, Export ("initialWorldMap", ArgumentSemantic.Strong)]
 		ARWorldMap InitialWorldMap { get; set; }
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	[BaseType (typeof (NSObject))]
@@ -2806,10 +2779,6 @@ namespace ARKit {
 		[Export ("new")]
 		[return: Release]
 		ARGeoTrackingConfiguration Create ();
-
-		[Static]
-		[Export ("supportsFrameSemantics:")]
-		bool SupportsFrameSemantics (ARFrameSemantics frameSemantics);
 	}
 
 	[iOS (14, 0)]

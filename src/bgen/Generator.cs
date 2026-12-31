@@ -1792,6 +1792,7 @@ public partial class Generator : IMemberGatherer {
 				print (by_ref_init.ToString ());
 
 			use_temp_return = mi.ReturnType != TypeCache.System_Void;
+			ValidateAlwaysReturnNewInstance (mi, null);
 			if (use_temp_return)
 				GetReturnsWrappers (mi, null, null, out cast_a, out cast_b);
 
@@ -3063,14 +3064,25 @@ public partial class Generator : IMemberGatherer {
 
 	bool AlwaysReturnsNewInstance (MethodInfo mi, MemberInformation? minfo)
 	{
-		var alwaysReturnNewInstance = AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (mi.ReturnParameter)
+		return AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (mi.ReturnParameter)
 			|| (mi.IsSpecialName && mi.Name.StartsWith ("get_", StringComparison.Ordinal)
 				&& AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (minfo?.Property ?? GetProperty (mi, getter: true, setter: false)));
-		if (alwaysReturnNewInstance && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
+	}
+
+	void ValidateAlwaysReturnNewInstance (MethodInfo mi, MemberInformation? minfo)
+	{
+		if (AlwaysReturnsNewInstance (mi, minfo) && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
 			|| AttributeManager.HasAttribute<AbstractAttribute> (mi.ReturnType)
-			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true))
+			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true
+			|| AttributeManager.HasAttribute<BindAsAttribute> (mi.ReturnParameter)))
 			throw new BindingException (1132, true, mi.DeclaringType, mi.Name);
-		return alwaysReturnNewInstance;
+	}
+
+	void RejectAlwaysReturnNewInstance (PropertyInfo property)
+	{
+		if (AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (property)
+			|| AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (property.GetMethod?.ReturnParameter))
+			throw new BindingException (1132, true, property.DeclaringType, property.Name);
 	}
 
 	//
@@ -3724,8 +3736,7 @@ public partial class Generator : IMemberGatherer {
 	//
 	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, string? var_name, BodyOption body_options, PropertyInfo? propInfo = null)
 	{
-		if (mi.ReturnType == TypeCache.System_Void || mi.Name == "Constructor")
-			AlwaysReturnsNewInstance (mi, minfo);
+		ValidateAlwaysReturnNewInstance (mi, minfo);
 		var type = minfo.type;
 		var category_type = minfo.category_extension_type;
 		var is_appearance = minfo.is_appearance;
@@ -4218,6 +4229,9 @@ public partial class Generator : IMemberGatherer {
 		var mod = minfo.GetVisibility ();
 		Type? inlinedType = pi.DeclaringType == type ? null : type;
 		GetAccessorInfo (pi, out var getter, out var setter, out var generate_getter, out var generate_setter);
+
+		if (wrap is not null || minfo.has_inner_wrap_attribute)
+			RejectAlwaysReturnNewInstance (pi);
 
 		if (generate_setter && pi.PropertyType == TypeCache.System_ReadOnlySpan_Char && GetSetterExportAttribute (pi) is not null &&
 			(!minfo.is_sealed || !minfo.is_wrapper) && !AttributeManager.HasAttribute<NotImplementedAttribute> (setter))
@@ -4804,6 +4818,9 @@ public partial class Generator : IMemberGatherer {
 		// skip if we provide a manual implementation that would conflict with the generated code
 		if (AttributeManager.HasAttribute<ManualAttribute> (mi))
 			return;
+
+		if (minfo.wrap_method is not null && AlwaysReturnsNewInstance (mi, minfo))
+			throw new BindingException (1132, true, mi.DeclaringType, mi.Name);
 
 		if (minfo.is_export && mi.GetParameters ().Any (pi => pi.ParameterType == TypeCache.System_ReadOnlySpan_Char))
 			throw new BindingException (1133, true, mi.DeclaringType?.FullName, mi.Name);
@@ -6814,6 +6831,7 @@ public partial class Generator : IMemberGatherer {
 					continue;
 
 				if (AttributeManager.HasAttribute<FieldAttribute> (pi)) {
+					RejectAlwaysReturnNewInstance (pi);
 					field_exports.Add (pi);
 
 					if (AttributeManager.HasAttribute<NotificationAttribute> (pi))

@@ -34,6 +34,20 @@ namespace NewInstances {
 		[Export ("invalid")]
 		[return: AlwaysReturnNewInstance, BindAs (typeof (int))]
 		NSNumber Invalid ();
+#elif FIELD_PROPERTY
+		[Field ("InvalidFont", "__Internal")]
+		[AlwaysReturnNewInstance]
+		NSString Invalid { get; }
+#elif WRAP_PROPERTY
+		[Wrap ("PrinterFont")]
+		[AlwaysReturnNewInstance]
+		Font Invalid { get; }
+#elif WRAP_GETTER
+		Font Invalid { [Wrap ("PrinterFont")] [return: AlwaysReturnNewInstance] get; }
+#elif WRAP_METHOD
+		[Wrap ("PrinterFont")]
+		[return: AlwaysReturnNewInstance]
+		Font Invalid ();
 #endif
 
 		[Static]

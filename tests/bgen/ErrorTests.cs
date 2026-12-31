@@ -200,6 +200,10 @@ namespace GeneratorTests {
 		[TestCase ("ABSTRACT_RETURN_TYPE")]
 		[TestCase ("DICTIONARY_RETURN_TYPE")]
 		[TestCase ("BINDAS_RETURN_TYPE")]
+		[TestCase ("FIELD_PROPERTY")]
+		[TestCase ("WRAP_PROPERTY")]
+		[TestCase ("WRAP_GETTER")]
+		[TestCase ("WRAP_METHOD")]
 		public void AlwaysReturnNewInstanceInvalidReturn (string define)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
@@ -208,8 +212,8 @@ namespace GeneratorTests {
 				Defines = new [] { define },
 			};
 			bgen.AddTestApiDefinition ("always-return-new-instance.cs");
-			bgen.AssertExecuteError ("invalid fresh-wrapper return type");
-			bgen.AssertError (1132, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
+			bgen.AssertExecuteError ("invalid use of AlwaysReturnNewInstance");
+			bgen.AssertError (1132, "'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], which requires a concrete NSObject binding return type without [BindAs] and cannot be used with [Field] or [Wrap].");
 		}
 
 		[Test]

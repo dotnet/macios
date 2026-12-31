@@ -363,13 +363,14 @@ type parameter declared by the binding.
 Fast enumeration requires an instance of a native collection. Apply the
 attribute to the collection's class or protocol binding instead.
 
-### <a name='BI1132'/>BI1132: The return value of '\*.\*' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.
+### <a name='BI1132'/>BI1132: '\*.\*' uses [AlwaysReturnNewInstance], which requires a concrete NSObject binding return type without [BindAs] and cannot be used with [Field] or [Wrap].
 
 `[return: AlwaysReturnNewInstance]` (or `[AlwaysReturnNewInstance]` on a property)
 creates a fresh managed wrapper instead of looking up an existing wrapper in the
 runtime cache. Use it only for concrete Objective-C binding classes with an
-accessible native-handle constructor. Nullable results remain null, and retained
-return values are released after the new wrapper takes its own reference.
+accessible native-handle constructor. Don't combine it with `[BindAs]`, `[Field]`,
+or `[Wrap]`. Nullable results remain null, and retained return values are released
+after the new wrapper takes its own reference.
 
 ### <a name='BI1133'/>BI1133: The member '\*.\*' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C.
 

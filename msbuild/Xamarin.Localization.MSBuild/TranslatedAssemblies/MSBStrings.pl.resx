@@ -414,7 +414,7 @@
         <value>Żadna z tożsamości podpisywania ({0}) nie jest zgodna z określonym profilem informacyjnym „{1}”.</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Znaleziono {0} profilów aprowizacji pasujących do nazwy „{1}”. Zamiast tego ustaw właściwość CodesignProvision na identyfikator UUID właściwego profilu: „{2}”.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>Pakiet xcframework „{0}” nie obsługuje żądanych architektur „{1}” dla platformy „{2}” i wariantu platformy „{3}”. Obsługiwane architektury: „{4}”. Skontaktuj się z dostawcą pakietu xcframework, aby uzyskać wersję obsługującą te architektury.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Konflikt opcji „{0}” i „{1}”. Element „{1}” zostanie zignorowany.</value>
@@ -573,7 +573,7 @@
         <value>Nie można przeanalizować niestandardowych argumentów konsolidatora „-{0}”: {1}</value>
     </data>
   <data name="E0190" xml:space="preserve">
-        <value>The NativeReference item '{0}' does not exist.</value>
+        <value>Element NativeReference „{0}” nie istnieje.</value>
         <comment>
             NativeReference: do not translate (this is the name of an item in the project file).
         </comment>
@@ -1477,7 +1477,7 @@ Do not translate Info.plist, UIApplicationSceneManifest, UIKit, https://aka.ms/u
 Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, or -framework.</comment>
     </data>
   <data name="E7207" xml:space="preserve">
-        <value>Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects.</value>
+        <value>Tworzenie pakietu NuGet (na przykład za pomocą polecenia „dotnet pack”) nie jest obsługiwane w przypadku projektów aplikacji ani rozszerzeń aplikacji.</value>
         <comment>Shown when trying to create a NuGet package from an app or app extension project. Do not translate 'dotnet pack' or NuGet.</comment>
     </data>
   <data name="E7229" xml:space="preserve">
@@ -1631,6 +1631,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
+  <data name="W7278" xml:space="preserve">
+        <value>The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.</value>
+        <comment>Shown when referencing an executable project instead of a class library.
+{0} - The path to the referenced project.
+WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
+    </data>
   <data name="W7279" xml:space="preserve">
         <value>Nie można znaleźć wyodrębnionego pliku ani katalogu „{0}”.</value>
         <comment>{0}: extracted resource path.</comment>
@@ -1658,7 +1664,7 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <value>Nieprawidłowa wartość dla elementu „MtouchHttpClientHandler” („{0}”, musi być „NSUrlSessionHandler” lub „CFNetworkHandler” (bądź wcale nie jest ustawiona).</value>
     </data>
   <data name="E7295" xml:space="preserve">
-        <value>The bundle '{0}' enables the hardened runtime with ad-hoc signing and contains bundled native code ('{1}'). Hardened-runtime library validation requires the app and bundled native code to have the same certificate-derived Team ID, which ad-hoc signatures do not provide. Set 'CodesignKey' to a valid Apple signing identity.</value>
+        <value>Pakiet „{0}” włącza wzmocnione środowisko uruchomieniowe, używając podpisywania ad hoc, i zawiera dołączony kod natywny („{1}”). Weryfikacja bibliotek przez wzmocnione środowisko uruchomieniowe wymaga, aby aplikacja i dołączony kod natywny miały ten sam identyfikator Team ID pochodzący z certyfikatu, którego nie zapewniają podpisy ad hoc. Ustaw wartość „CodesignKey” na prawidłową tożsamość podpisywania Apple.</value>
         <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
 {0} - The app or extension bundle.
 {1} - A bundled native library or framework.
@@ -1668,5 +1674,9 @@ CodesignKey and Team ID should not be translated.</comment>
         <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
         <comment>{0} - The path to the native library manifest.
 {1} - The filename of the native library.</comment>
+    </data>
+  <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

@@ -598,10 +598,34 @@ Example:
 
 Applicable to all platforms.
 
+## UnmanagedEntryPointsAssembly
+
+For NativeAOT builds, `UnmanagedEntryPointsAssembly` specifies assemblies whose
+methods with `[UnmanagedCallersOnly (EntryPoint = "...")]` are exported to native
+code. Use assembly names without a file extension:
+
+```xml
+<ItemGroup>
+    <UnmanagedEntryPointsAssembly Include="MyLibrary" />
+</ItemGroup>
+```
+
+User assemblies, the platform assembly, and assemblies containing generated
+registrar callbacks are included automatically. Unrelated SDK/framework assemblies
+are not scanned automatically; add them explicitly if their named entry points
+are needed. Methods without an `EntryPoint` name do not require this item.
+
 ## XcodeProject
 
 `<XcodeProject>` can be used to build and consume the outputs
 of Xcode framework projects created in Xcode or elsewehere.
+
+Building these items from Windows requires a connection to a Mac. For iOS binding
+projects built using Pair to Mac, the Xcode project sources are copied to the
+Mac and built there. The Mac zips the resulting XCFrameworks, and the
+`.xcframework.zip` files are copied back to Windows to create the binding
+resource packages. Apps use the XCFrameworks on the Mac directly, so nothing
+is zipped or copied back to Windows.
 
 The `Include` metadata should point to the path of the XCODEPROJ file to be built.
 

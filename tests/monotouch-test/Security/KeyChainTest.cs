@@ -223,7 +223,7 @@ namespace MonoTouchFixtures.Security {
 				SecKeyChain.QueryAsRecord (query, out rc);
 				Assert.That (rc, Is.EqualTo (SecStatusCode.Success), "Query");
 			} finally {
-				SecKeyChain.Remove (query);
+				SecKeyChain.Remove (new SecRecord (SecKind.InternetPassword) { Server = server, Account = "account" });
 			}
 		}
 #endif

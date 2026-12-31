@@ -140,6 +140,26 @@ namespace Xamarin.Tests {
 			AssertCleanDirectory (objDirectory);
 		}
 
+		[Test]
+		public void SeparateOutDir ()
+		{
+			var platform = ApplePlatform.iOS;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
+			var projectPath = GetCleanProject (platform);
+			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
+			var managedDirectory = Path.Combine (Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath), "bin", "managed");
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["OutDir"] = managedDirectory + Path.DirectorySeparatorChar;
+			DotNet.AssertBuild (projectPath, properties);
+			Assert.That (Path.Combine (binDirectory, "NativeLink.cache"), Does.Exist, "Native cache outside OutDir");
+			Assert.That (Path.Combine (managedDirectory, "CleanApp.dll"), Does.Exist, "Managed output in OutDir");
+			DotNet.Execute ("clean", projectPath, properties);
+			AssertCleanDirectory (binDirectory);
+			AssertCleanDirectory (managedDirectory);
+			AssertCleanDirectory (GetObjDir (projectPath, platform, runtimeIdentifier));
+		}
+
 		[TestCase (ApplePlatform.iOS, "ios-arm64", false)]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
 		[TestCase (ApplePlatform.TVOS, "tvos-arm64", false)]

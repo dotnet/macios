@@ -2081,6 +2081,9 @@
 			<_DynamicLibraryToReidentify Include="@(_FileNativeReference)" Condition="'%(Kind)' == 'Dynamic'">
 				<SourceItemGroup>_FileNativeReference</SourceItemGroup>
 				<ComputedRelativePath>%(_FileNativeReference.RelativePath)</ComputedRelativePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(_FileNativeReference.Identity).dSYM</dSYMSourcePath>
+				<IsAppExtension>$(IsAppExtension)</IsAppExtension>
+				<IsXPCService>$(IsXpcService)</IsXPCService>
 			</_DynamicLibraryToReidentify>
 			<!-- Set ComputedRelativePath from Filename and Extension if not set (i.e. RelativePath didn't exist on the item) -->
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference' And '%(_DynamicLibraryToReidentify.ComputedRelativePath)' == ''">
@@ -2091,7 +2094,26 @@
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference'">
 				<UpdatedId Condition="'%(_DynamicLibraryToReidentify.DynamicLibraryId)' == ''">$([System.String]::Copy('$(_ExecutablePathPrefix)%(_DynamicLibraryToReidentify.ComputedRelativePath)').Replace('\', '/'))</UpdatedId>
 				<ReidentifiedPath Condition="'%(_DynamicLibraryToReidentify.ReidentifiedPath)' == ''">$(_IntermediateNativeLibraryDir)/%(_DynamicLibraryToReidentify.ComputedRelativePath)</ReidentifiedPath>
+				<NativeLibraryIdentity>%(Identity)</NativeLibraryIdentity>
 			</_DynamicLibraryToReidentify>
+			<!-- Remoting rewrites item identities, so normalize symbol paths separately from native-library inputs. -->
+			<_DynamicLibraryDSymSource Include="@(_DynamicLibraryToReidentify->'%(dSYMSourcePath)')" />
+		</ItemGroup>
+		<GetFullPaths
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_DynamicLibraryToReidentify)' != ''"
+			Items="@(_DynamicLibraryDSymSource)"
+			>
+			<Output TaskParameter="Output" ItemName="_DynamicLibraryDSymSourceWithFullPaths" />
+		</GetFullPaths>
+		<ItemGroup Condition="'$(IsMacEnabled)' == 'true'">
+			<_DynamicLibraryDSymSourceWithFullPaths>
+				<dSYMSourcePath>$([System.String]::Copy('%(Identity)').Replace('\', '/'))</dSYMSourcePath>
+			</_DynamicLibraryDSymSourceWithFullPaths>
+			<_DynamicLibraryToReidentify Remove="@(_DynamicLibraryToReidentify)" />
+			<_DynamicLibraryToReidentify Include="@(_DynamicLibraryDSymSourceWithFullPaths->'%(NativeLibraryIdentity)')" RemoveMetadata="NativeLibraryIdentity" />
+			<_DynamicLibraryDSymSource Remove="@(_DynamicLibraryDSymSource)" />
+			<_DynamicLibraryDSymSourceWithFullPaths Remove="@(_DynamicLibraryDSymSourceWithFullPaths)" />
 		</ItemGroup>
 	</Target>
 

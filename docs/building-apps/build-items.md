@@ -426,6 +426,28 @@ Other capitalization, such as `.Framework` or `.FRAMEWORK`, produces warning
 `MT7200` because the framework may not be linked or bundled
 correctly. Rename the directory and update the reference to use `.framework`.
 
+Vendor-provided debug symbols can be placed next to a native reference (for
+example, `MyLibrary.framework.dSYM` next to `MyLibrary.framework`, or
+`libMyLibrary.dylib.dSYM` next to `libMyLibrary.dylib`). Binding projects include
+these directories in their binding resource package, whether compressed or
+uncompressed. For a zipped framework, include the `.dSYM` alongside the framework
+inside the zip.
+
+For XCFrameworks, include the debug symbols in the selected platform slice's
+`dSYMs` directory. These symbols are preserved when extracting compressed
+XCFrameworks and binding resource packages.
+
+When building an app, the supplied symbols for bundled native frameworks and
+dynamic libraries are copied next to the app's dSYM and included when archiving.
+Multi-runtime builds merge same-named symbol bundles to preserve each architecture's symbols.
+Supplying symbols does not require running `dsymutil` on the native reference.
+If a dynamic library has vendor symbols for only some runtimes, the build also
+generates symbols for the merged library. The partial vendor symbols are kept in
+`libMyLibrary.dylib.dSYM`, separate from the generated `libMyLibrary.dSYM`.
+For frameworks with partial coverage, vendor symbols are kept in
+`MyLibrary.framework.vendor.dSYM`, separate from the generated
+`MyLibrary.framework.dSYM`.
+
 The following metadata can be set on `NativeReference` items:
 
 * `Kind`: The type of native binary: `Static` (`*.a`), `Dynamic` (`*.dylib`), or `Framework` (`*.framework`). Required for all `NativeReference` items in binding projects (`IsBindingProject=true`), and for direct `*.a` and `*.dylib` `NativeReference` items in application projects. In application projects, `Kind` is inferred automatically for `*.framework`, `*.xcframework`, and `*.xcframework.zip` items from the resolved native binary.

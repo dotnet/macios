@@ -335,7 +335,7 @@ namespace Xamarin.Tests {
 		}
 
 		// Assert that the expected dSYMs exist for all binaries in the app bundle, and that no unexpected dSYMs exist.
-		protected void AssertExpectedDSyms (ApplePlatform platform, string appPath)
+		protected void AssertExpectedDSyms (ApplePlatform platform, string appPath, params string [] dylibsWithVendorSymbols)
 		{
 			var appContainerDir = Path.GetDirectoryName (appPath)!;
 			var appBundleName = Path.GetFileName (appPath);
@@ -361,8 +361,8 @@ namespace Xamarin.Tests {
 			var contentsRelativeDir = GetRelativeDylibDirectory (platform);
 			var contentsDir = string.IsNullOrEmpty (contentsRelativeDir) ? appPath : Path.Combine (appPath, contentsRelativeDir);
 			if (Directory.Exists (contentsDir)) {
-				foreach (var dylib in Directory.GetFiles (contentsDir, "*.dylib")) {
-					var fileName = Path.GetFileNameWithoutExtension (dylib);
+				foreach (var dylib in Directory.GetFiles (contentsDir).Where (v => v.EndsWith (".dylib", StringComparison.Ordinal) || v.EndsWith (".so", StringComparison.Ordinal))) {
+					var fileName = dylibsWithVendorSymbols.Contains (Path.GetFileName (dylib)) ? Path.GetFileName (dylib) : Path.GetFileNameWithoutExtension (dylib);
 					expectedDSyms.Add (fileName + ".dSYM");
 				}
 			}

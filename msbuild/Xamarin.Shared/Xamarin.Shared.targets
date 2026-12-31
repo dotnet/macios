@@ -154,6 +154,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_XCFrameworkNativeReference Include="@(NativeReference -> '%(Identity)')" Condition="$([MSBuild]::ValueOrDefault('%(FileName)%(Extension)', '').EndsWith('.xcframework.zip'))" />
 			<_FrameworkNativeReference Include="@(NativeReference -> '%(Identity)/%(Filename)')" Condition="'%(Extension)' == '.framework'" />
 			<_FileNativeReference Include="@(NativeReference)" Condition="'%(Extension)' != '.framework' And '%(Extension)' != '.xcframework' And '%(Extension)' != '.zip'" />
+			<_CompressedNativeReference Include="@(NativeReference)" Condition="'%(Extension)' == '.zip'" />
 
 			<_ReferencesWithNativeReferencesToExpand Include="@(ReferencePath)" Condition="Exists('%(RelativeDir)%(Filename).resources.zip') Or Exists('%(RelativeDir)%(Filename).resources')" />
 			<_NativeReferencesToExpand Include="@(_XCFrameworkNativeReference);@(_FrameworkNativeReference)" />
@@ -184,10 +185,17 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<BindingResourcePath>$(OutputPath)$(AssemblyName).resources</BindingResourcePath>
 	</PropertyGroup>
 
+	<Target Name="_CollectBindingResourceDebugSymbols">
+		<ItemGroup>
+			<_BindingResourceDebugSymbols Include="%(NativeReference.Identity).dSYM/**/*" Condition="'@(NativeReference)' != ''" />
+			<_BindingResourceDebugSymbols Include="%(NativeReference.Identity)/**/*.dSYM/**/*" Condition="'@(NativeReference)' != ''" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="_CreateBindingResourcePackage"
 		Condition="'$(_DisableBindingProjectBuild)' != 'true'"
-		DependsOnTargets="_ExpandNativeReferences"
-		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference);@(_XcodeProjectBuildStamp)"
+		DependsOnTargets="_ExpandNativeReferences;_CollectBindingResourceDebugSymbols"
+		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference);@(_CompressedNativeReference);@(_BindingResourceDebugSymbols);@(_XcodeProjectBuildStamp)"
 		Outputs="$(BindingResourcePath).stamp">
 
 		<!-- CompressBindingResourcePackage specifies whether the package should be compressed (zipped) or not
@@ -206,6 +214,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Compress="$(CompressBindingResourcePackage)"
 			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
 			>
+			<Output TaskParameter="PackagedFiles" ItemName="FileWrites" />
 		</CreateBindingResourcePackage>
 
 		<MakeDir
@@ -218,6 +227,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			>
 			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
 		</Touch>
+		<ItemGroup>
+			<FileWrites Include="$(BindingResourcePath).zip" Condition="Exists('$(BindingResourcePath).zip')" />
+			<FileWrites Include="$(BindingResourcePath)/**/*" />
+		</ItemGroup>
 	</Target>
 
 	<!--
@@ -3307,7 +3320,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<!-- Store where this item came from -->
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<!-- If the item in question came with a .dSYM directory, this would be the path to it: -->
-				<dSYMSourcePath>%(Identity).dSYM</dSYMSourcePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(Identity).dSYM</dSYMSourcePath>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
@@ -3316,7 +3329,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<!-- Store where this item came from -->
 				<ItemSourcePath>%(Identity)</ItemSourcePath>
 				<!-- If the item in question came with a .dSYM directory, this would be the path to it: -->
-				<dSYMSourcePath>%(Identity).dSYM</dSYMSourcePath>
+				<dSYMSourcePath Condition="'%(_FileNativeReference.dSYMSourcePath)' == ''">%(Identity).dSYM</dSYMSourcePath>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
@@ -3423,8 +3436,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_CollectItemsForPostProcessing;
 			_StoreCollectedItemsForPostProcessing;
 			_PreparePostProcessing;
-			_GenerateDSym;
 			_ComputeXCFrameworkDSyms;
+			_GenerateDSym;
 			_CopyXCFrameworkDSyms;
 			_NativeStripFiles;
 			_StripMergeableLibraryMetadata;
@@ -3467,7 +3480,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		Condition="'$(_PostProcess)' == 'true'"
 		Inputs="@(_GenerateDSymItems->'$(_AppContainerDir)%(Identity)')"
 		Outputs="%(_GenerateDSymItems.dSYMUtilStampFile)"
-		DependsOnTargets="_PreparePostProcessing"
+		DependsOnTargets="_PreparePostProcessing;_ComputeXCFrameworkDSyms"
 		>
 
 		<!-- Remove any pre-existing dSYM directories -->
@@ -3511,15 +3524,37 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 
 		<ItemGroup>
+			<_DSymSourceItem Include="@(_PostProcessingItem)" />
+			<_DSymSourceItem Include="@(_FrameworksFromAppExtensions)">
+				<ItemSourcePath>%(Identity)</ItemSourcePath>
+				<dSYMSourcePath>$([System.IO.Path]::GetDirectoryName('%(Identity)')).dSYM</dSYMSourcePath>
+			</_DSymSourceItem>
+			<_MultiRidNativeDSymSource Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Dynamic' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != ''" />
+			<_MultiRidNativeDSymSource Include="@(_MultiRidFrameworkPostProcessingItem)" />
+			<_DSymSourceItem Include="@(_MultiRidNativeDSymSource)" />
+			<_DSymSourceItem>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_DSymSourceItem>
+			<_GenerateDSymItems>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_GenerateDSymItems>
 			<!-- Compute the potential dSYMs directory for each framework in the post-processing items.
 			     For a framework at path/to/xcframework/ios-arm64/MyFramework.framework/MyFramework,
 			     the dSYMs directory would be at path/to/xcframework/ios-arm64/dSYMs -->
 			<_XCFrameworkDSymCandidate
-				Include="@(_GenerateDSymItems)"
-				Condition="'%(_GenerateDSymItems.ItemSourcePath)' != ''"
+				Include="@(_DSymSourceItem)"
+				Condition="'%(_DSymSourceItem.ItemSourcePath)' != ''"
 			>
-				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_GenerateDSymItems.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
+				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.ItemSourcePath)'))))/dSYMs</DSymSourceDir>
+				<DSymSourceDir Condition="'%(_DSymSourceItem.Kind)' == 'Dynamic' And '%(_DSymSourceItem.dSYMSourcePath)' != ''">$([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.dSYMSourcePath)'))/dSYMs</DSymSourceDir>
 			</_XCFrameworkDSymCandidate>
+			<_AdjacentDSymCandidate Include="@(_DSymSourceItem)" Condition="'%(_DSymSourceItem.dSYMSourcePath)' != ''">
+				<DSymSourceDir>$([System.IO.Path]::GetDirectoryName('%(_DSymSourceItem.dSYMSourcePath)'))</DSymSourceDir>
+			</_AdjacentDSymCandidate>
+			<_AdjacentDSymCandidate>
+				<DSymSourceDir Condition="'%(_AdjacentDSymCandidate.DSymSourceDir)' == ''">.</DSymSourceDir>
+			</_AdjacentDSymCandidate>
 		</ItemGroup>
 
 		<!-- Find which dSYMs actually exist using a task instead of the MSBuild Exists() function.
@@ -3536,28 +3571,93 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="Entries" ItemName="_XCFrameworkDSymToCopy" />
 		</GetFileSystemEntries>
 
+		<GetFileSystemEntries
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(_AdjacentDSymCandidate)' != ''"
+			DirectoryPath="@(_AdjacentDSymCandidate->'%(DSymSourceDir)')"
+			IncludeDirectories="true"
+			Pattern="$([System.IO.Path]::GetFileName('%(_AdjacentDSymCandidate.dSYMSourcePath)'))"
+			Recursive="false"
+			>
+			<Output TaskParameter="Entries" ItemName="_XCFrameworkDSymToCopy" />
+		</GetFileSystemEntries>
+
 		<ItemGroup>
+			<!-- Keep generation enabled if any contributing runtime lacks vendor symbols. -->
+			<_MultiRidNativeWithSymbols Include="@(_XCFrameworkDSymToCopy)" Condition="'$(RuntimeIdentifiers)' != '' And ('%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' Or '%(_XCFrameworkDSymToCopy.Kind)' == 'Framework') And ('%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))' Or '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '%(_XCFrameworkDSymToCopy.DSymName)')" />
+			<_MultiRidNativeWithoutSymbols Include="@(_MultiRidNativeDSymSource)" />
+			<_MultiRidNativeWithoutSymbols Remove="@(_MultiRidNativeWithSymbols)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidNativeWithoutSymbols>
+				<PostProcessingIdentity>%(Identity)</PostProcessingIdentity>
+			</_MultiRidNativeWithoutSymbols>
+			<_DSymForGenerationSuppression Include="@(_XCFrameworkDSymToCopy)" />
+			<_DSymForGenerationSuppression Remove="@(_MultiRidNativeWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_IncompleteMultiRidNativeSymbols Include="@(_MultiRidNativeWithSymbols)" />
+			<_IncompleteMultiRidNativeSymbols Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_MultiRidNativeWithSymbols Remove="@(_MultiRidNativeWithoutSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_GenerateDSymItems Remove="@(_MultiRidNativeWithSymbols)" MatchOnMetadata="PostProcessingIdentity" MatchOnMetadataOptions="PathLike" />
+			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="ItemSourcePath" MatchOnMetadataOptions="PathLike" Condition="'%(_DSymForGenerationSuppression.Kind)' == 'Dynamic' And '%(_DSymForGenerationSuppression.Filename)%(_DSymForGenerationSuppression.Extension)' == '$([System.IO.Path]::GetFileName(`%(_DSymForGenerationSuppression.dSYMSourcePath)`))'" />
+			<_DSymForGenerationSuppression>
+				<DSymName>%(Filename)%(Extension)</DSymName>
+				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
+			</_DSymForGenerationSuppression>
+			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="DSymName" />
+			<_GenerateDSymItems Remove="@(_DSymForGenerationSuppression)" MatchOnMetadata="dSYMSourcePath" MatchOnMetadataOptions="PathLike" />
+			<!-- Keep partial vendor symbols separate from the generated bundle for the merged binary. -->
+			<_XCFrameworkDSymToCopy Remove="@(_IncompleteMultiRidNativeSymbols)" />
+			<_IncompleteMultiRidNativeSymbols>
+				<DSymName>$([System.IO.Path]::GetFileName('%(PostProcessingIdentity)')).dSYM</DSymName>
+				<DSymName Condition="'%(Kind)' == 'Framework'">%(Filename).vendor.dSYM</DSymName>
+				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
+				<SpecificSubdirectory>%(Filename)%(Extension)</SpecificSubdirectory>
+			</_IncompleteMultiRidNativeSymbols>
 			<!-- The dSYM directory is named the same as the DSymName metadata used for the copy destination. -->
 			<_XCFrameworkDSymToCopy>
 				<DSymName>%(Filename)%(Extension)</DSymName>
+				<dSYMSourcePath>%(Identity)</dSYMSourcePath>
+				<SpecificSubdirectory>%(Filename)%(Extension)</SpecificSubdirectory>
 			</_XCFrameworkDSymToCopy>
+			<_XCFrameworkDSymToCopy Include="@(_IncompleteMultiRidNativeSymbols)" />
 		</ItemGroup>
+
+		<GetFileSystemEntries
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			DirectoryPath="@(_XCFrameworkDSymToCopy)"
+			Pattern="*"
+			Recursive="true"
+			IncludeDirectories="false"
+			>
+			<Output TaskParameter="Entries" ItemName="_XCFrameworkDSymFilesToCopy" />
+		</GetFileSystemEntries>
 	</Target>
 
 	<Target
 		Name="_CopyXCFrameworkDSyms"
 		Condition="'$(_PostProcess)' == 'true'"
 		DependsOnTargets="_ComputeXCFrameworkDSyms"
-		Inputs="@(_XCFrameworkDSymToCopy->'%(Identity)/Contents/Info.plist')"
-		Outputs="@(_XCFrameworkDSymToCopy->'$(_OutputDsymLocation)%(DSymName)/Contents/Info.plist')"
+		Inputs="@(_XCFrameworkDSymFilesToCopy)"
+		Outputs="@(_XCFrameworkDSymFilesToCopy->'$(_OutputDsymLocation)%(DSymName)/%(RecursiveDir)')"
 		>
 
 		<Ditto
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == ''"
 			Source="%(_XCFrameworkDSymToCopy.Identity)"
 			Destination="$(_OutputDsymLocation)%(_XCFrameworkDSymToCopy.DSymName)"
+			>
+			<Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+		</Ditto>
+		<MergeAppBundles
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' != '' And '@(_XCFrameworkDSymToCopy)' != ''"
+			InputAppBundles="@(_XCFrameworkDSymToCopy->Distinct())"
+			OutputAppBundle="$(_OutputDsymLocation)%(_XCFrameworkDSymToCopy.DSymName)"
+			SdkDevPath="$(_SdkDevPath)"
 		/>
+		<ItemGroup>
+			<FileWrites Include="@(_XCFrameworkDSymFilesToCopy->'$(_OutputDsymLocation)%(DSymName)/%(RecursiveDir)')" />
+		</ItemGroup>
 	</Target>
 
 	<!-- This target will execute strip on items in the _NativeStripItems item group -->
@@ -3667,6 +3767,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			AppExtensionReferences="@(_ResolvedAppExtensionReferences)"
 			ArchiveDir="$(ArchiveDir)"
 			CustomBundleName="$(_CustomBundleName)"
+			DebugSymbols="@(_XCFrameworkDSymToCopy->'$(_OutputDsymLocation)%(DSymName)')"
 			InsightsApiKey="$(XamarinInsightsApiKey)"
 			ITunesSourceFiles="@(_ITunesSourceFile)"
 			OutputPath="$(DeviceSpecificOutputPath)"

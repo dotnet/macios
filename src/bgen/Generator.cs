@@ -2026,7 +2026,7 @@ public partial class Generator : IMemberGatherer {
 						while (!keyMemberNames.Add (cacheName))
 							cacheName = "_" + cacheName;
 						print ("static NSString? {0};", cacheName);
-						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, field.LibraryName == "+PDFKit" ? libraryName : libraryPath ?? libraryName);
+						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, libraryPath ?? libraryName);
 						PrintPlatformAttributes (pi);
 						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod (), pi);
 						print ("internal static NSString {0} {{", pi.Name);

@@ -1271,6 +1271,7 @@ namespace bgen {
                 return ResourceManager.GetString("BI1136", resourceCulture);
             }
         }
+        
         /// <summary>
         ///   Looks up a localized string similar to The strong dictionary property &apos;{0}.{1}&apos; must specify a [Field] attribute or a key container in [StrongDictionary]..
         /// </summary>

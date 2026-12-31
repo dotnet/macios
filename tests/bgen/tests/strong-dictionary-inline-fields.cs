@@ -32,7 +32,7 @@ namespace InlineStrongDictionary {
 		[Field ("NativeWriteOnly", "__Internal")]
 		int WriteOnly { set; }
 
-		[Field ("PDFDocumentTitleAttribute", "+PDFKit")]
+		[Field ("PDFDocumentTitleAttribute", "PdfKit")]
 		string PdfTitle { get; set; }
 
 		[iOS (18, 1), TV (18, 1), Mac (15, 1), MacCatalyst (18, 1)]

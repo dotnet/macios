@@ -27,7 +27,7 @@ namespace Xamarin.Tests {
 
 			var executable = GetNativeExecutable (platform, appPath);
 			var libraries = MachO.Read (executable).SelectMany (v => v.load_commands).OfType<DylibLoadCommand> ().Select (v => v.name);
-			Assert.That (libraries, Has.Some.Contains ("/Quartz.framework/"), "PDFKit dictionary retains Quartz");
+			Assert.That (libraries, Has.Some.Contains ("/PDFKit.framework/"), "PDFKit dictionary retains its framework");
 			if (CanExecute (platform, runtimeIdentifier))
 				ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, executable);
 		}

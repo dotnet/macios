@@ -510,28 +510,28 @@ namespace PdfKit {
 	interface PdfDocumentAttributes {
 
 		/// <summary>Gets or sets the document's title.</summary>
-		[Field ("PDFDocumentTitleAttribute", "+PDFKit")]
+		[Field ("PDFDocumentTitleAttribute")]
 		string Title { get; set; }
 		/// <summary>Gets or sets the document's author.</summary>
-		[Field ("PDFDocumentAuthorAttribute", "+PDFKit")]
+		[Field ("PDFDocumentAuthorAttribute")]
 		string Author { get; set; }
 		/// <summary>Gets or sets the document's subject.</summary>
-		[Field ("PDFDocumentSubjectAttribute", "+PDFKit")]
+		[Field ("PDFDocumentSubjectAttribute")]
 		string Subject { get; set; }
 		/// <summary>Gets or sets the name of the application that created the original document.</summary>
-		[Field ("PDFDocumentCreatorAttribute", "+PDFKit")]
+		[Field ("PDFDocumentCreatorAttribute")]
 		string Creator { get; set; }
 		/// <summary>Gets or sets the name of the application that produced the PDF.</summary>
-		[Field ("PDFDocumentProducerAttribute", "+PDFKit")]
+		[Field ("PDFDocumentProducerAttribute")]
 		string Producer { get; set; }
 		/// <summary>Gets or sets the document's creation date.</summary>
-		[Field ("PDFDocumentCreationDateAttribute", "+PDFKit")]
+		[Field ("PDFDocumentCreationDateAttribute")]
 		NSDate CreationDate { get; set; }
 		/// <summary>Gets or sets the document's last modification date.</summary>
-		[Field ("PDFDocumentModificationDateAttribute", "+PDFKit")]
+		[Field ("PDFDocumentModificationDateAttribute")]
 		NSDate ModificationDate { get; set; }
 		/// <summary>Gets or sets the keywords associated with the document.</summary>
-		[Field ("PDFDocumentKeywordsAttribute", "+PDFKit")]
+		[Field ("PDFDocumentKeywordsAttribute")]
 		string [] Keywords { get; set; }
 	}
 
@@ -542,35 +542,35 @@ namespace PdfKit {
 
 		/// <summary>Gets or sets the owner password, which grants full access to the document.</summary>
 		/// <remarks>An owner password is required to encrypt the document.</remarks>
-		[Field ("PDFDocumentOwnerPasswordOption", "+PDFKit")]
+		[Field ("PDFDocumentOwnerPasswordOption")]
 		string OwnerPassword { get; set; }
 		/// <summary>Gets or sets the optional password used to open the document with user-level permissions.</summary>
-		[Field ("PDFDocumentUserPasswordOption", "+PDFKit")]
+		[Field ("PDFDocumentUserPasswordOption")]
 		string UserPassword { get; set; }
 
 		/// <summary>Gets or sets the access permissions for the saved document.</summary>
 		[iOS (15, 0)]
-		[Field ("PDFDocumentAccessPermissionsOption", "+PDFKit")]
+		[Field ("PDFDocumentAccessPermissionsOption")]
 		string AccessPermissions { get; set; }
 
 		/// <summary>Gets or sets whether to render annotations into the page content instead of saving them as annotations.</summary>
 		[iOS (16, 0)]
-		[Field ("PDFDocumentBurnInAnnotationsOption", "+PDFKit")]
+		[Field ("PDFDocumentBurnInAnnotationsOption")]
 		bool BurnInAnnotations { get; set; }
 
 		/// <summary>Gets or sets whether to run optical character recognition (OCR) and save the result as invisible, selectable text.</summary>
 		[iOS (16, 0)]
-		[Field ("PDFDocumentSaveTextFromOCROption", "+PDFKit")]
+		[Field ("PDFDocumentSaveTextFromOCROption")]
 		bool SaveTextFromOcr { get; set; }
 
 		/// <summary>Gets or sets whether to encode images as JPEG when saving.</summary>
 		[iOS (16, 4)]
-		[Field ("PDFDocumentSaveImagesAsJPEGOption", "+PDFKit")]
+		[Field ("PDFDocumentSaveImagesAsJPEGOption")]
 		bool SaveImagesAsJpeg { get; set; }
 
 		/// <summary>Gets or sets whether to optimize images for on-screen viewing.</summary>
 		[iOS (16, 4)]
-		[Field ("PDFDocumentOptimizeImagesForScreenOption", "+PDFKit")]
+		[Field ("PDFDocumentOptimizeImagesForScreenOption")]
 		bool OptimizeImagesForScreen { get; set; }
 	}
 

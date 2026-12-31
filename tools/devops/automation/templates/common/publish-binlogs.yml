@@ -6,11 +6,19 @@ parameters:
 - name: artifact
   type: string
 
+- name: repositoryPath
+  type: string
+  default: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
+
+- name: macBuild
+  type: boolean
+  default: false
+
 steps:
 - bash: |
     set -e
     mkdir -p "$BINLOG_DIRECTORY"
-    rsync -am --include '*/' --include '*.binlog' --exclude '*' "$SOURCE_DIRECTORY" "$BINLOG_DIRECTORY/"
+    rsync -am --no-links --include '*/' --include '*.[bB][iI][nN][lL][oO][gG]' --exclude '*' "$SOURCE_DIRECTORY" "$BINLOG_DIRECTORY/"
   displayName: Copy build binlogs
   condition: always()
   continueOnError: true
@@ -18,11 +26,18 @@ steps:
     SOURCE_DIRECTORY: ${{ parameters.sourceDirectory }}
     BINLOG_DIRECTORY: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
 
+- template: redact-binlogs.yml
+  parameters:
+    path: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
+    repositoryPath: ${{ parameters.repositoryPath }}
+    condition: always()
+    macBuild: ${{ parameters.macBuild }}
+
 - template: publish-pipeline-artifact.yml
   parameters:
     use1ES: false
     displayName: Publish build binlogs
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.artifact }}
     artifact: ${{ parameters.artifact }}-$(System.StageAttempt)-$(System.JobAttempt)
-    condition: always()
+    condition: and(always(), eq(variables['redactBinlogs.ready'], 'true'))
     continueOnError: true

@@ -120,6 +120,7 @@ stages:
     - template: /tools/devops/automation/templates/common/publish-binlogs.yml
       parameters:
         sourceDirectory: $(Build.SourcesDirectory)
+        repositoryPath: $(Build.SourcesDirectory)
         artifact: fuzzing-binlogs
 
   # Runs on a fresh agent: it never builds anything, it only submits the published drop.
@@ -215,6 +216,7 @@ stages:
         - template: /tools/devops/automation/templates/common/publish-binlogs.yml
           parameters:
             artifact: asan-build-binlogs
+            macBuild: true
 
     # This runs after the build template's teardown steps, so that failures there are reported too.
     - pwsh: >-

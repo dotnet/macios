@@ -312,13 +312,19 @@ steps:
   timeoutInMinutes: 1
   condition: eq(variables['Agent.JobStatus'], 'SucceededWithIssues')
 
+- template: ../common/redact-binlogs.yml
+  parameters:
+    path: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
+    secrets:
+      BINLOG_SECRET_XMA_PASSWORD: $(XMA.Password)
+
 - pwsh: $(Build.SourcesDirectory)\$(BUILD_REPOSITORY_TITLE)\tools\devops\automation\scripts\fetch-remote-binlogs.ps1
   displayName: 'Fetch remote binlogs'
-  timeoutInMinutes: 5
-  condition: always()
+  timeoutInMinutes: 15
+  condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
   continueOnError: true
   env:
-    XMA_PASSWORD: $(XMA.Password)
+    BINLOG_SECRET_XMA_PASSWORD: $(XMA.Password)
 
 # Copy the binlogs to the html report
 - pwsh: |
@@ -334,7 +340,7 @@ steps:
     }
   displayName: Copy test binlogs to the html report
   continueOnError: true
-  condition: succeededOrFailed()
+  condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
 
 - pwsh: '& "$(Build.SourcesDirectory)\$Env:BUILD_REPOSITORY_TITLE\tools\devops\automation\scripts\prepare-windows-test-results.ps1"'
   displayName: 'Prepare tests results and Html Report'
@@ -371,7 +377,7 @@ steps:
     usePat: true
   timeoutInMinutes: 30
   continueOnError: true
-  condition: succeededOrFailed()
+  condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
 
 - template: ../common/archive-html-report.yml
   parameters:
@@ -406,7 +412,7 @@ steps:
     }
   displayName: Copy all binlogs
   continueOnError: true
-  condition: succeededOrFailed()
+  condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
 
 # Publish all the binlogs we collected in the previous step
 - task: PublishPipelineArtifact@1
@@ -415,7 +421,7 @@ steps:
     targetPath: $(Build.ArtifactStagingDirectory)/windows-binlogs
     artifactName: windows-binlogs-test-$(Build.BuildId)-$(System.StageAttempt)-$(System.StageAttempt)-$(System.JobAttempt)
   continueOnError: true
-  condition: succeededOrFailed()
+  condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))
 
 - pwsh: |
     Remove-Item "$(ID_RSA_PATH)"

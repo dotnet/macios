@@ -127,7 +127,11 @@ steps:
               continueOnError: true
               condition: succeededOrFailed()
 
-            # Publish all the binlogs we collected in the previous step
+            - template: ../common/redact-binlogs.yml
+              parameters:
+                path: $(Build.ArtifactStagingDirectory)/all-binlogs
+                macBuild: true
+
             - template: ../common/publish-pipeline-artifact.yml
               parameters:
                 use1ES: ${{ parameters.use1ES }}
@@ -135,4 +139,4 @@ steps:
                 path: $(Build.ArtifactStagingDirectory)/all-binlogs
                 artifact: '${{ parameters.uploadPrefix }}all-binlogs-$(Build.BuildId)-$(System.StageAttempt)-$(System.JobAttempt)'
                 continueOnError: true
-                condition: succeededOrFailed()
+                condition: and(succeededOrFailed(), eq(variables['redactBinlogs.ready'], 'true'))

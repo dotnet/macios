@@ -71,6 +71,7 @@ steps:
 - template: ../common/publish-binlogs.yml
   parameters:
     artifact: api-diff-binlogs
+    macBuild: true
 
 # publish the resulting artifact
 - task: PublishPipelineArtifact@1

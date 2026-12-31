@@ -376,6 +376,9 @@ namespace Foundation {
 					"Properties can only be modified before sending the first request.");
 		}
 
+		static bool IsUrlError (NSError error)
+			=> error.Domain == NSError.NSUrlErrorDomain || error.Domain == NSError.CFNetworkErrorDomain;
+
 		static Exception createExceptionForNSError (NSError error)
 		{
 			var innerException = new NSErrorException (error);
@@ -384,7 +387,7 @@ namespace Foundation {
 			// errors that exists in both share the same error code, so we can use a single switch/case
 			// this also ease watchOS integration as if does not expose CFNetwork but (I would not be 
 			// surprised if it)could return some of it's error codes
-			if ((error.Domain == NSError.NSUrlErrorDomain) || (error.Domain == NSError.CFNetworkErrorDomain)) {
+			if (IsUrlError (error)) {
 				// Apple docs: https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Constants/index.html#//apple_ref/doc/constant_group/URL_Loading_System_Error_Codes
 				// .NET docs: http://msdn.microsoft.com/en-us/library/system.net.webexceptionstatus(v=vs.110).aspx
 				switch ((NSUrlError) (long) error.Code) {
@@ -1152,17 +1155,21 @@ namespace Foundation {
 						inflight.CancellationTokenSource.Cancel ();
 						inflight.Errored = true;
 
-						var nativeException = createExceptionForNSError (error ?? serverError!);
-						var nativeExceptionIsSecureConnectionError = nativeException is HttpRequestException requestException &&
-							requestException.HttpRequestError == HttpRequestError.SecureConnectionError;
+						var nativeError = error ?? serverError!;
+						var nativeException = createExceptionForNSError (nativeError);
 						Exception? exception;
 						bool isClientCertificateException;
 						lock (inflight.Lock) {
 							exception = inflight.Exception;
 							isClientCertificateException = inflight.IsClientCertificateException;
 						}
-						if (isClientCertificateException && !nativeExceptionIsSecureConnectionError)
-							exception = null;
+						if (isClientCertificateException) {
+							// NSURLSession can report a missing client certificate as a lost connection.
+							var mayBeCertificateFailure = nativeException is HttpRequestException { HttpRequestError: HttpRequestError.SecureConnectionError } ||
+								(IsUrlError (nativeError) && nativeError.Code == (nint) NSUrlError.NetworkConnectionLost);
+							if (!mayBeCertificateFailure)
+								exception = null;
+						}
 
 						var exc = exception ?? nativeException;  // client errors wont happen if we get server errors
 						inflight.CompletionSource.TrySetException (exc);

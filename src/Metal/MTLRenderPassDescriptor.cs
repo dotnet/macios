@@ -13,7 +13,7 @@ namespace Metal {
 		}
 
 		/// <summary>Fills <paramref name="positions" /> with programmable sample positions.</summary>
-		/// <param name="positions">An array to fill with sample positions, or <see langword="null" /> to only get the number of custom sample positions.</param>
+		/// <param name="positions">An array to fill with sample positions.</param>
 		/// <returns>The number of custom sample positions that were previously set.</returns>
 		/// <remarks>The array is only modified if it's large enough to hold all the custom sample positions.</remarks>
 		public unsafe nuint GetSamplePositions (MTLSamplePosition [] positions)

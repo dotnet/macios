@@ -2509,7 +2509,7 @@ namespace Xamarin.Tests {
 						return false;
 
 					return true;
-				});
+				}).Select (Path.GetFullPath);
 		}
 
 		// This is copied from the KillEverything method in xharness/Microsoft.DotNet.XHarness.iOS.Shared/Hardware/SimulatorDevice.cs and modified to work here.

@@ -24,6 +24,59 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		static extern bool class_addMethod (IntPtr cls, IntPtr name, IntPtr imp, string types);
 
 		[Test]
+		public void NativeGenericBlocks ()
+		{
+			using var tester = new Bindings.Test.GenericBlockTester<NSString> ();
+			using var first = new NSString ("first");
+			using var second = new NSString ("second");
+			var callback = tester.Callback;
+			Assert.That (callback (first, second), Is.SameAs (first), "Native callback");
+
+			using var values = NSArray<NSString>.FromNSObjects (first);
+			var invoked = false;
+			var nestedCallback = tester.NestedCallback;
+			using var result = nestedCallback (values, value => {
+				Assert.That (value, Is.SameAs (first), "Nested block argument");
+				invoked = true;
+				return second;
+			});
+			Assert.That (invoked, Is.True, "Nested block invoked");
+			Assert.That (result.Count, Is.EqualTo ((nuint) 1), "Native array count");
+			Assert.That (result [0], Is.SameAs (second), "Native array element");
+		}
+
+		[Preserve (AllMembers = true)]
+		class VariantGenericBlockTester : Bindings.Test.GenericBlockTester<NSString> {
+			readonly Func<NSObject, NSObject, NSString> callback;
+
+			public VariantGenericBlockTester (Func<NSObject, NSObject, NSString> callback)
+			{
+				this.callback = callback;
+			}
+
+			public override Func<NSString, NSString, NSString> Callback => callback;
+		}
+
+		[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+		delegate NativeHandle GenericCallbackInvoker (IntPtr block, NativeHandle first, NativeHandle second);
+
+		[Test]
+		public unsafe void GenericBlockVariance ()
+		{
+			using var first = new NSString ("first");
+			using var second = new NSString ("second");
+			using var tester = new VariantGenericBlockTester ((value, other) => {
+				Assert.That (value, Is.SameAs (first), "Variant first argument");
+				Assert.That (other, Is.SameAs (second), "Variant second argument");
+				return second;
+			});
+			var block = Messaging.IntPtr_objc_msgSend (tester.Handle, Selector.GetHandle ("callback"));
+			Assert.That (block, Is.Not.EqualTo (IntPtr.Zero), "Variant returned block");
+			var result = ((BlockLiteral*) block)->GetDelegateForBlock<GenericCallbackInvoker> () (block, first.Handle, second.Handle);
+			Assert.That (result, Is.EqualTo (second.Handle), "Variant block result");
+		}
+
+		[Test]
 		[BindingImpl (BindingImplOptions.Optimizable)]
 		public unsafe void SignatureA ()
 		{

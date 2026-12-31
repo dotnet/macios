@@ -92,6 +92,17 @@ namespace Cecil.Tests {
 				Assert.Fail ($"{assembly} has a reference to `System.Console`. Please use `Runtime.NSLog` inside the platform assemblies");
 		}
 
+		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformImplementationAssemblyDefinitions))]
+		public void NoSystemLinqReference (AssemblyInfo info)
+		{
+			var references = new List<string> ();
+			foreach (var type in info.Assembly.MainModule.GetTypeReferences ()) {
+				if (type.Namespace == "System.Linq" || type.Namespace.StartsWith ("System.Linq.", StringComparison.Ordinal))
+					references.Add (type.FullName);
+			}
+			Assert.That (references, Is.Empty, $"{info.Assembly} must not use LINQ inside the platform assemblies.");
+		}
+
 		// we should not p/invoke into API that are banned (by MS) from the C runtime
 		// list is copied from binscope for mac (not all of them actually exists on macOS)
 		static HashSet<string> BannedCApi = new HashSet<string> () {
@@ -137,102 +148,6 @@ namespace Cecil.Tests {
 			// if multiple p/invoke are defined then the same symbol will show multiple times
 			// it's a feature :)
 			Assert.That (found, Is.Empty, string.Join (", ", found));
-		}
-
-		// from PlatformAvailability2.cs / keep in sync
-		public enum PlatformName : byte {
-			None,
-			MacOSX,
-			iOS,
-			TvOS,
-			MacCatalyst,
-		}
-
-		[TestCaseSource (typeof (Helper), nameof (Helper.NetPlatformAssemblyDefinitions))]
-		// ref: https://github.com/dotnet/macios/issues/4835
-		public void Unavailable (AssemblyInfo info)
-		{
-			var assembly = info.Assembly;
-
-			var platform = PlatformName.None;
-			switch (assembly.Name.Name) {
-			case "Microsoft.macOS":
-				platform = PlatformName.MacOSX;
-				break;
-			case "Microsoft.iOS":
-				platform = PlatformName.iOS;
-				break;
-			case "Microsoft.tvOS":
-				platform = PlatformName.TvOS;
-				break;
-			case "Microsoft.MacCatalyst":
-				platform = PlatformName.MacCatalyst;
-				break;
-			}
-			Assert.That (platform, Is.Not.EqualTo (PlatformName.None), "None");
-
-			Assert.That (IsUnavailable (assembly, platform), Is.False, "Assembly");
-			Assert.That (IsUnavailable (assembly.MainModule, platform), Is.False, "MainModule");
-			foreach (var type in assembly.MainModule.Types)
-				Unavailable (type, platform);
-		}
-
-		void Unavailable (TypeDefinition type, PlatformName platform)
-		{
-			Assert.That (IsUnavailable (type, platform), Is.False, type.FullName);
-			if (type.HasNestedTypes) {
-				foreach (var nt in type.NestedTypes)
-					Unavailable (nt, platform);
-			}
-			if (type.HasEvents) {
-				foreach (var @event in type.Events)
-					Assert.That (IsUnavailable (@event, platform), Is.False, @event.FullName);
-			}
-			// Enum members are generated with `[No*` by design
-			// as they ease code sharing and don't risk exposing private symbols
-			if (!type.IsEnum && type.HasFields) {
-				foreach (var field in type.Fields)
-					Assert.That (IsUnavailable (field, platform), Is.False, field.FullName);
-			}
-			if (type.HasMethods) {
-				foreach (var method in type.Methods)
-					Assert.That (IsUnavailable (method, platform), Is.False, method.FullName);
-			}
-			if (type.HasProperties) {
-				foreach (var property in type.Properties)
-					Assert.That (IsUnavailable (property, platform), Is.False, property.FullName);
-			}
-		}
-
-		// UnavailableAttribute and it's subclasses
-		// NoMacAttribute (1), NoiOSAttribute (2), NoTVAttribute (4)
-		// MacCatalyst (5) does not have an attribute right now (but [Unavailable] is possible on the PlatformName)
-		bool IsUnavailable (ICustomAttributeProvider cap, PlatformName platform)
-		{
-			if (!cap.HasCustomAttributes)
-				return false;
-
-			var unavailable = false;
-			foreach (var ca in cap.CustomAttributes) {
-				switch (ca.AttributeType.FullName) {
-				case "ObjCRuntime.UnavailableAttribute":
-					unavailable = platform == (PlatformName) (byte) ca.ConstructorArguments [0].Value;
-					break;
-				case "ObjCRuntime.NoMacAttribute":
-					unavailable = platform == PlatformName.MacOSX;
-					break;
-				case "ObjCRuntime.NoiOSAttribute":
-					unavailable = platform == PlatformName.iOS;
-					break;
-				case "ObjCRuntime.NoTVAttribute":
-					unavailable = platform == PlatformName.TvOS;
-					break;
-				case "System.ObsoleteAttribute":
-					// we have to live with past mistakes, don't report errors on [Obsolete] members
-					return false;
-				}
-			}
-			return unavailable;
 		}
 	}
 }

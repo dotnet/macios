@@ -124,7 +124,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!TryGetSameMetadata (moduleName, module, "AdditionalArguments", out var additionalArguments))
 					continue;
 				if (!StringUtils.TryParseArguments (additionalArguments, out var parsedAdditionalArguments, out var ex)) {
-					Log.LogError (7240, null, MSBStrings.E7240, additionalArguments, moduleName, ex.Message);
+					Log.LogError (7302, null, MSBStrings.E7302, additionalArguments, moduleName, ex.Message);
 					continue;
 				}
 
@@ -229,7 +229,7 @@ namespace Xamarin.MacDev.Tasks {
 			value = values [0];
 			if (values.Length == 1)
 				return true;
-			Log.LogError (7239, null, MSBStrings.E7239, moduleName, metadataName, values [0], values [1]);
+			Log.LogError (7301, null, MSBStrings.E7301, moduleName, metadataName, values [0], values [1]);
 			return false;
 		}
 

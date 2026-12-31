@@ -18,7 +18,6 @@ namespace CoreHaptics {
 #endif
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEventParameter {
@@ -35,7 +34,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticDynamicParameter {
@@ -46,32 +44,41 @@ namespace CoreHaptics {
 		[Export ("value")]
 		float Value { get; set; }
 
+		/// <summary>Gets or sets the relative time.</summary>
+		/// <value>The relative time, in seconds.</value>
 		[Export ("relativeTime")]
 		double RelativeTime { get; set; }
 
+		/// <summary>Creates a new <see cref="CHHapticDynamicParameter" /> instance.</summary>
+		/// <param name="parameterId">The parameter identifier.</param>
+		/// <param name="value">The value.</param>
+		/// <param name="time">The time, in seconds.</param>
 		[Export ("initWithParameterID:value:relativeTime:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([BindAs (typeof (CHHapticDynamicParameterId))] NSString parameterId, float value, double time);
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticParameterCurveControlPoint {
+		/// <summary>Gets or sets the relative time.</summary>
+		/// <value>The relative time, in seconds.</value>
 		[Export ("relativeTime")]
 		double RelativeTime { get; set; }
 
 		[Export ("value")]
 		float Value { get; set; }
 
+		/// <summary>Creates a new <see cref="CHHapticParameterCurveControlPoint" /> instance.</summary>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="value">The value.</param>
 		[Export ("initWithRelativeTime:value:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (double time, float value);
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticParameterCurve {
@@ -79,19 +86,24 @@ namespace CoreHaptics {
 		[Export ("parameterID")]
 		NSString ParameterId { get; }
 
+		/// <summary>Gets or sets the relative time.</summary>
+		/// <value>The relative time, in seconds.</value>
 		[Export ("relativeTime")]
 		double RelativeTime { get; set; }
 
 		[Export ("controlPoints")]
 		CHHapticParameterCurveControlPoint [] ControlPoints { get; }
 
+		/// <summary>Creates a new <see cref="CHHapticParameterCurve" /> instance.</summary>
+		/// <param name="parameterId">The parameter identifier.</param>
+		/// <param name="controlPoints">The control points.</param>
+		/// <param name="relativeTime">The relative time, in seconds.</param>
 		[Export ("initWithParameterID:controlPoints:relativeTime:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([BindAs (typeof (CHHapticDynamicParameterId))] NSString parameterId, CHHapticParameterCurveControlPoint [] controlPoints, double relativeTime);
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEvent {
@@ -102,21 +114,43 @@ namespace CoreHaptics {
 		[Export ("eventParameters")]
 		CHHapticEventParameter [] EventParameters { get; }
 
+		/// <summary>Gets or sets the relative time.</summary>
+		/// <value>The relative time, in seconds.</value>
 		[Export ("relativeTime")]
 		double RelativeTime { get; set; }
 
+		/// <summary>Gets or sets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; set; }
 
+		/// <summary>Creates a new <see cref="CHHapticEvent" /> instance.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="eventParams">The event parameters.</param>
+		/// <param name="time">The time, in seconds.</param>
 		[Export ("initWithEventType:parameters:relativeTime:")]
 		NativeHandle Constructor ([BindAs (typeof (CHHapticEventType))] NSString type, CHHapticEventParameter [] eventParams, double time);
 
+		/// <summary>Creates a new <see cref="CHHapticEvent" /> instance.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="eventParams">The event parameters.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("initWithEventType:parameters:relativeTime:duration:")]
 		NativeHandle Constructor ([BindAs (typeof (CHHapticEventType))] NSString type, CHHapticEventParameter [] eventParams, double time, double duration);
 
+		/// <summary>Creates a new <see cref="CHHapticEvent" /> instance.</summary>
+		/// <param name="resourceId">The audio resource identifier.</param>
+		/// <param name="eventParams">The event parameters.</param>
+		/// <param name="time">The time, in seconds.</param>
 		[Export ("initWithAudioResourceID:parameters:relativeTime:")]
 		NativeHandle Constructor (nuint resourceId, CHHapticEventParameter [] eventParams, double time);
 
+		/// <summary>Creates a new <see cref="CHHapticEvent" /> instance.</summary>
+		/// <param name="resourceId">The audio resource identifier.</param>
+		/// <param name="eventParams">The event parameters.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("initWithAudioResourceID:parameters:relativeTime:duration:")]
 		NativeHandle Constructor (nuint resourceId, CHHapticEventParameter [] eventParams, double time, double duration);
 	}
@@ -124,7 +158,6 @@ namespace CoreHaptics {
 	interface ICHHapticParameterAttributes { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticParameterAttributes {
 		[Abstract]
@@ -143,7 +176,6 @@ namespace CoreHaptics {
 	interface ICHHapticDeviceCapability { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticDeviceCapability {
 		[Abstract]
@@ -170,21 +202,34 @@ namespace CoreHaptics {
 	interface ICHHapticPatternPlayer { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticPatternPlayer {
+		/// <summary>Starts playback at the specified time.</summary>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("startAtTime:error:")]
 		bool Start (double time, [NullAllowed] out NSError outError);
 
+		/// <summary>Stops playback at the specified time.</summary>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("stopAtTime:error:")]
 		bool Stop (double time, [NullAllowed] out NSError outError);
 
+		/// <summary>Sends dynamic parameters at the specified time.</summary>
+		/// <param name="parameters">The parameters.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("sendParameters:atTime:error:")]
 		bool Send (CHHapticDynamicParameter [] parameters, double time, [NullAllowed] out NSError outError);
 
+		/// <summary>Schedules a parameter curve at the specified time.</summary>
+		/// <param name="parameterCurve">The parameter curve.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("scheduleParameterCurve:atTime:error:")]
 		bool Schedule (CHHapticParameterCurve parameterCurve, double time, [NullAllowed] out NSError outError);
@@ -201,17 +246,25 @@ namespace CoreHaptics {
 	interface ICHHapticAdvancedPatternPlayer { }
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface CHHapticAdvancedPatternPlayer : CHHapticPatternPlayer {
+		/// <summary>Pauses playback at the specified time.</summary>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("pauseAtTime:error:")]
 		bool Pause (double time, [NullAllowed] out NSError outError);
 
+		/// <summary>Resumes playback at the specified time.</summary>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("resumeAtTime:error:")]
 		bool Resume (double time, [NullAllowed] out NSError outError);
 
+		/// <summary>Seeks to the specified offset.</summary>
+		/// <param name="offsetTime">The offset time, in seconds.</param>
+		/// <param name="outError">On return, the error if the operation failed.</param>
 		[Abstract]
 		[Export ("seekToOffset:error:")]
 		bool Seek (double offsetTime, [NullAllowed] out NSError outError);
@@ -220,6 +273,8 @@ namespace CoreHaptics {
 		[Export ("loopEnabled")]
 		bool LoopEnabled { get; set; }
 
+		/// <summary>Gets or sets the loop end.</summary>
+		/// <value>The loop end, in seconds.</value>
 		[Abstract]
 		[Export ("loopEnd")]
 		double LoopEnd { get; set; }
@@ -238,7 +293,6 @@ namespace CoreHaptics {
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticEngine {
@@ -247,6 +301,8 @@ namespace CoreHaptics {
 		[Export ("capabilitiesForHardware")]
 		ICHHapticDeviceCapability GetHardwareCapabilities ();
 
+		/// <summary>Gets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; }
 
@@ -273,7 +329,6 @@ namespace CoreHaptics {
 		NativeHandle Constructor ([NullAllowed] out NSError error);
 
 		[NoMac] // AVAudioSession is not available on macOS.
-		[MacCatalyst (13, 1)]
 		[Export ("initWithAudioSession:error:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] AVAudioSession audioSession, [NullAllowed] out NSError error);
@@ -313,7 +368,7 @@ namespace CoreHaptics {
 		[Export ("playPatternFromData:error:")]
 		bool PlayPattern (NSData data, [NullAllowed] out NSError outError);
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("playsAudioOnly")]
 		bool PlaysAudioOnly { get; set; }
 	}
@@ -321,7 +376,6 @@ namespace CoreHaptics {
 	[Static]
 	[Internal]
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	partial interface CHHapticPatternDefinitionKeys {
 		[Field ("CHHapticPatternKeyVersion")]
 		NSString VersionKey { get; }
@@ -362,17 +416,16 @@ namespace CoreHaptics {
 		[Field ("CHHapticPatternKeyParameterCurveControlPoints")]
 		NSString ParameterCurveControlPointsKey { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("CHHapticPatternKeyEventWaveformUseVolumeEnvelope")]
 		NSString EventWaveformUseVolumeEnvelopeKey { get; }
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("CHHapticPatternKeyEventWaveformLoopEnabled")]
 		NSString EventWaveformLoopEnabledKey { get; }
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("CHHapticPatternDefinitionKeys")]
 	partial interface CHHapticPatternDefinition {
 		double Version { get; set; }
@@ -395,15 +448,16 @@ namespace CoreHaptics {
 		[Export ("ParameterCurveControlPointsKey")]
 		NSObject WeakParameterCurveControlPoints { get; set; }
 		[Advice ("The default value is true.")]
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		bool EventWaveformUseVolumeEnvelope { get; set; }
 	}
 
 	[TV (14, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CHHapticPattern {
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -419,7 +473,7 @@ namespace CoreHaptics {
 		[Wrap ("this (patternDefinition.GetDictionary ()!, out outError)")]
 		NativeHandle Constructor (CHHapticPatternDefinition patternDefinition, [NullAllowed] out NSError outError);
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("initWithContentsOfURL:error:")]
 		NativeHandle Constructor (NSUrl url, [NullAllowed] out NSError error);
 
@@ -435,18 +489,18 @@ namespace CoreHaptics {
 
 	[Static]
 	[Internal]
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	partial interface CHHapticAudioResourceKeys {
 		[Field ("CHHapticAudioResourceKeyUseVolumeEnvelope")]
 		NSString UseVolumeEnvelopeKey { get; }
 
-		[TV (16, 0), MacCatalyst (16, 0), iOS (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Field ("CHHapticAudioResourceKeyLoopEnabled")]
 		NSString LoopEnabledKey { get; }
 
 	}
 
-	[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+	[iOS (15, 0), TV (15, 0)]
 	[StrongDictionary ("CHHapticAudioResourceKeys")]
 	partial interface CHHapticAudioResourceDefinition {
 		[Advice ("The default value is true.")]

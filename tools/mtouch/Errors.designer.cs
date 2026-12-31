@@ -544,7 +544,7 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid ABI: {0}. Supported ABIs are: i386, x86_64, armv7, armv7+llvm, armv7+llvm+thumb2, armv7s, armv7s+llvm, armv7s+llvm+thumb2, armv7k, armv7k+llvm, arm64, arm64+llvm, arm64_32 and arm64_32+llvm..
+        ///   Looks up a localized string similar to Invalid ABI: {0}. Supported ABIs are: x86_64 and arm64..
         /// </summary>
         public static string MT0015 {
             get {

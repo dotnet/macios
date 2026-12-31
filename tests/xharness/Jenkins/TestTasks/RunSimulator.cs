@@ -123,7 +123,7 @@ namespace Xharness.Jenkins.TestTasks {
 				await testTask.Runner!.RunAsync ();
 			}
 			testTask.ExecutionResult = testTask.Runner.Result;
-			if (!string.IsNullOrEmpty (testTask.Runner.FailureMessage))
+			if (testTask.Runner.Result != TestExecutingResult.Succeeded && !string.IsNullOrEmpty (testTask.Runner.FailureMessage))
 				testTask.FailureMessage = testTask.Runner.FailureMessage;
 
 			testTask.KnownFailure = null;

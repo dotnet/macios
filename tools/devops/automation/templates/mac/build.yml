@@ -46,9 +46,7 @@ steps:
     repositoryAlias: ${{ parameters.repositoryAlias }}
     commit: ${{ parameters.commit }}
 
-- template: agent-cleanser/v1.yml@yaml-templates # Uninstalls mono, Xamarin.Mac (if installed) plus cleanses the Provisionator Xcode cache and kills processes at the end
-  parameters:
-    CleanseProcesses: true
+- template: ../common/agent-cleanser.yml
 
 # Write a generic failure message to the failure comment file, so a failure will be reported
 # if something goes wrong before we successfully complete the tests (in which case we delete the file).
@@ -58,7 +56,6 @@ steps:
   env:
     CONTEXT: ${{ parameters.statusContext }}
     GITHUB_TOKEN: $(GitHub.Token)
-    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
 - bash: $(System.DefaultWorkingDirectory)/$(BUILD_REPOSITORY_TITLE)/tools/devops/automation/scripts/bash/remove-ui-prompt.sh
   env:
@@ -80,23 +77,7 @@ steps:
   continueOnError: true
   timeoutInMinutes: 60
 
-- bash: |
-    if [[ $(ioreg -l | grep -e 'VMware' | wc -l) -ne 0 ]]; then
-      echo "Using VMware virtualization."
-      echo "##vso[task.setvariable variable=VM_VENDOR]VMware"
-    fi
-
-    if [[ $(ioreg -l | grep -e 'VirtualBox' | wc -l) -ne 0 ]]; then
-      echo "Using VirtualBox virtualization."
-      echo "##vso[task.setvariable variable=VM_VENDOR]VirtualBox"
-    fi
-
-    if [[ $(ioreg -l | grep -e 'Parallels' | wc -l) -ne 0 ]]; then
-      echo "Using Parallels virtualization."
-      echo "##vso[task.setvariable variable=VM_VENDOR]Parallels"
-    fi
-
-  displayName: 'Set VM Vendor'
+- template: ../common/detect-vm.yml
 
 - bash: |
     sudo rm -Rf $(Build.SourcesDirectory)/package
@@ -126,6 +107,7 @@ steps:
     fi
   displayName: 'Provision 7z'
   timeoutInMinutes: 30
+  retryCountOnTaskFailure: ${{ parameters.retryCount }}
   env:
     REPOSITORY_PATH: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)
 
@@ -182,7 +164,6 @@ steps:
   env:
     CONTEXT: ${{ parameters.statusContext }}
     GITHUB_TOKEN: $(GitHub.Token)
-    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
     MONO_DEBUG: no-gdb-backtrace
     TEST_BOT: $(Agent.Name)
     IS_PR: $(parameters.isPr)
@@ -243,5 +224,4 @@ steps:
   parameters:
     rootFolder: '$(BUILD_REPOSITORY_TITLE)/jenkins-results'
     artifactName: '${{ parameters.uploadPrefix }}HtmlReport-${{ parameters.stageName }}${{ parameters.label }}-$(System.JobAttempt)'
-
 

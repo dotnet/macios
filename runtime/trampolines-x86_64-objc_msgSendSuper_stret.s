@@ -16,6 +16,15 @@ _xamarin_dyn_objc_msgSendSuper_stret:
 #include "trampolines-x86_64-objc_msgSend-copyframe.inc"
 
 Lbeforeinvoke:
+	# Bindings set objc_super->super_class to NULL to request a normal (non-super)
+	# message send, see ObjCSuper (NSObject, bool). In that case call objc_msgSend_stret
+	# with the receiver instead.
+	cmpq	$0, 8(%rsi)
+	jne	Lsupercall
+	movq	(%rsi), %rsi
+	call	_objc_msgSend_stret
+	jmp	Lafterinvoke
+Lsupercall:
 call	_objc_msgSendSuper_stret
 
 #include "trampolines-x86_64-objc_msgSend-post.inc"

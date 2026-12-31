@@ -212,4 +212,127 @@ public class OptimizeGeneratedCodeHandlerTests : BaseClass {
 			i.OpCode.Code == Code.Ldc_I4_2);
 		Assert.That (hasDeadCode, Is.False, "Dead code (return 2) should be eliminated");
 	}
+
+	[Test]
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void UnifiedMessageSend (ApplePlatform platform)
+	{
+		// Bindings send messages with 'new ObjCSuper (this, IsDirectBinding)' and objc_msgSendSuper. Nothing subclasses
+		// NSDate, so IsDirectBinding is known to be true for NSDate, and the optimizer turns this into a plain objc_msgSend
+		// call. MyUuid subclasses NSUuid, so IsDirectBinding isn't known for NSUuid, and the code must stay the same.
+		// IsDirectBinding is known to be true for MyWrapper too: MyWrapper.Copied must be changed like NSDate (even though
+		// the C# compiler creates the struct differently there), but the other methods use the address of the struct twice,
+		// branch into the code that would be changed, load a static field between creating the struct and using it, or call a
+		// P/Invoke whose objc_msgSend version is private, so they must stay the same.
+		var code = @"
+		using System;
+		using System.Runtime.InteropServices;
+		using Foundation;
+		using ObjCRuntime;
+
+		class MyUuid : NSUuid {
+		}
+
+		[Register (""MyWrapper"", true)]
+		class MyWrapper : NSObject {
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSend"")]
+			static extern IntPtr IntPtr_objc_msgSend (IntPtr receiver, IntPtr selector);
+
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSendSuper"")]
+			static extern unsafe IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiver, IntPtr selector);
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr ReusedAddress ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				var address = &objcSuper;
+				return IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""a"")) + IntPtr_objc_msgSendSuper (address, Selector.GetHandle (""b""));
+			}
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr Loop (int count)
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				IntPtr rv;
+				do {
+					rv = IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+				} while (--count > 0);
+				return rv;
+			}
+
+			// The C# compiler creates the struct with 'newobj' and copies it into the variable here (because of the 'using' variable).
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr Copied ()
+			{
+				using var disposable = new NSObject ();
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				return IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+			}
+
+			// Loading a static field can run a static constructor, which could change the handle.
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr StaticFieldInBetween ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				return Add (Holder.Value, IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a"")));
+			}
+
+			static IntPtr Add (IntPtr a, IntPtr b) => a + b;
+
+			[BindingImpl (BindingImplOptions.Optimizable)]
+			public unsafe IntPtr PrivateDirect ()
+			{
+				var objcSuper = new ObjCSuper (this, IsDirectBinding);
+				return OtherMessaging.IntPtr_objc_msgSendSuper (&objcSuper, Selector.GetHandle (""a""));
+			}
+		}
+
+		static class OtherMessaging {
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSend"")]
+			static extern IntPtr IntPtr_objc_msgSend (IntPtr receiver, IntPtr selector);
+
+			[DllImport (""/usr/lib/libobjc.dylib"", EntryPoint = ""objc_msgSendSuper"")]
+			public static extern unsafe IntPtr IntPtr_objc_msgSendSuper (ObjCSuper* receiver, IntPtr selector);
+		}
+
+		static class Holder {
+			public static IntPtr Value;
+		}";
+
+		using var preparer = CreatePreparer (platform, p => {
+			p.Registrar = RegistrarMode.Dynamic;
+			p.Optimizations.InlineIsDirectBinding = true;
+		}, code, out _, extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		AssertPrepare (preparer);
+
+		var assemblies = preparer.Configuration.DerivedLinkContext.GetAssemblies ();
+		string [] GetCalls (string assemblyName, string typeName, string methodName)
+		{
+			var method = assemblies.Single (v => v.Name.Name == assemblyName).MainModule.GetType (typeName).Methods.Single (v => v.Name == methodName);
+			return method.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name).ToArray ();
+		}
+
+		var platformAssemblyName = $"Microsoft.{platform.AsString ()}";
+		var dateCalls = GetCalls (platformAssemblyName, "Foundation.NSDate", "get_SecondsSinceReferenceDate");
+		Assert.That (dateCalls, Does.Contain ("Double_objc_msgSend"), "NSDate");
+		Assert.That (dateCalls, Does.Not.Contain ("Double_objc_msgSendSuper"), "NSDate");
+
+		var uuidCalls = GetCalls (platformAssemblyName, "Foundation.NSUuid", "AsString");
+		Assert.That (uuidCalls, Does.Contain ("NativeHandle_objc_msgSendSuper"), "NSUuid");
+		Assert.That (uuidCalls, Does.Not.Contain ("NativeHandle_objc_msgSend"), "NSUuid");
+
+		foreach (var methodName in new [] { "ReusedAddress", "Loop", "StaticFieldInBetween", "PrivateDirect" }) {
+			var wrapperCalls = GetCalls ("Test", "MyWrapper", methodName);
+			Assert.That (wrapperCalls, Does.Not.Contain ("get_IsDirectBinding"), $"MyWrapper.{methodName}: IsDirectBinding inlined");
+			Assert.That (wrapperCalls, Does.Contain (".ctor"), $"MyWrapper.{methodName}: ObjCSuper");
+			Assert.That (wrapperCalls, Does.Not.Contain ("IntPtr_objc_msgSend"), $"MyWrapper.{methodName}");
+		}
+
+		var copiedCalls = GetCalls ("Test", "MyWrapper", "Copied");
+		Assert.That (copiedCalls, Does.Contain ("IntPtr_objc_msgSend"), "MyWrapper.Copied");
+		Assert.That (copiedCalls, Does.Not.Contain ("IntPtr_objc_msgSendSuper"), "MyWrapper.Copied");
+	}
 }

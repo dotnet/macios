@@ -74,7 +74,7 @@ namespace MonoTouchFixtures.NaturalLanguage {
 			foreach (var key in native.Keys) {
 				var tag = key.ToString ();
 				Assert.That (probabilities.Keys, Does.Contain (tag));
-				Assert.That (probabilities [tag], Is.EqualTo (native [key].DoubleValue), tag);
+				Assert.That (probabilities [tag], Is.EqualTo (native [key]?.DoubleValue), tag);
 			}
 		}
 

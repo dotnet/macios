@@ -47,6 +47,7 @@ ship to every .NET Apple developer.
 | **`[Obsolete]` messages must be helpful** | Obsolete messages should tell users what to use instead: `[Obsolete ("Use '.ctor (ICPListTemplateItem [], string, string)' constructor instead.")]`. |
 | **Renaming properties is breaking** | Even `Items` → `Items2` is acceptable as a temporary measure when the correct type must coexist with the old type behind `XAMCORE_5_0`. |
 | **Parameter name changes are breaking** | Changing a public method's parameter name (including case) breaks named arguments and late-bound scenarios. |
+| **Supported C# `LangVersion`** | Assume customers compile with the C# language version supported by the SDK targeted by this branch; compatibility with every older `LangVersion` isn't a requirement ([#27217 discussion](https://github.com/dotnet/macios/pull/27217#issuecomment-7836104383)). Still, don't make an older version impossible to use when a simple workaround preserves compatibility; if there isn't one, older-version support alone isn't a blocker. |
 
 ---
 
@@ -173,9 +174,13 @@ non-C# text files (XML, shell scripts, YAML, etc.).
 
 ## 12. Testing
 
+Do not request tests that check how a project under `tests/` works.
+This applies to both test projects and tools such as `tests/xharness`.
+For harness changes, running the relevant tests through xharness is enough.
+
 | Check | What to look for |
 |-------|-----------------|
-| **Bug fixes need regression tests** | Every PR that fixes a bug should include a test. If the PR says "fixes #1234" but adds no test, ask for one. |
+| **Product bug fixes need regression tests** | For a bug fix in product code outside `tests/`, ask for a regression test if one is missing. The test can live under `tests/`. |
 | **Test assertions must be specific** | Avoid `Assert.That (a == b, Is.True)` — it gives poor failure messages. Prefer `Assert.That (a, Is.EqualTo (b))`. One exception: when testing a specific comparison operator. |
 | **NUnit conventions** | Use `[TestFixture]`, `[Test]`, `[TestCase]`. Use `Assert.That` with NUnit constraints for rich failure messages. |
 | **Platform-specific test guards** | Use `TestRuntime.AssertXcodeVersion()` to skip tests on older OS versions. Scope the guard to the right platform — if a test works on iOS but not macOS, wrap in `#if MONOMAC` not a blanket skip. |

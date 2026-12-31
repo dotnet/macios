@@ -55,6 +55,52 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			}
 		}
 
+		// The NSObject protocol declares 'self' as returning id, so the dynamic registrar
+		// must marshal these pointer return values as objects instead of ordinary pointers.
+		[TestCase (false)]
+		[TestCase (true)]
+		public void IntPtrReturnForId (bool returnNull)
+		{
+			using var value = new NSObject ();
+			using var obj = new IntPtrReturnForIdClass ();
+			var expected = returnNull ? IntPtr.Zero : (IntPtr) value.Handle;
+			obj.ReturnValue = expected;
+
+			Assert.That (Messaging.IntPtr_objc_msgSend (obj.Handle, Selector.GetHandle ("self")), Is.EqualTo (expected), "Return value");
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeHandleReturnForId (bool returnNull)
+		{
+			using var value = new NSObject ();
+			using var obj = new NativeHandleReturnForIdClass ();
+			var expected = returnNull ? NativeHandle.Zero : value.Handle;
+			obj.ReturnValue = expected;
+
+			Assert.That (Messaging.IntPtr_objc_msgSend (obj.Handle, Selector.GetHandle ("self")), Is.EqualTo ((IntPtr) expected), "Return value");
+		}
+
+		class IntPtrReturnForIdClass : NSObject {
+			public IntPtr ReturnValue;
+
+			[Export ("self")]
+			public IntPtr GetSelf ()
+			{
+				return ReturnValue;
+			}
+		}
+
+		class NativeHandleReturnForIdClass : NSObject {
+			public NativeHandle ReturnValue;
+
+			[Export ("self")]
+			public NativeHandle GetSelf ()
+			{
+				return ReturnValue;
+			}
+		}
+
 		[Test]
 		public void ClosedGenericSignatures ()
 		{

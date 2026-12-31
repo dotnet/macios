@@ -336,16 +336,18 @@ namespace Xamarin.Tests {
 
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = "Debug";
+			properties ["MtouchLink"] = "SdkOnly";
 			properties ["UseMonoRuntime"] = "false";
-			properties ["_CopyLinkerOutputToWindows"] = "true";
 
 			var result = DotNet.AssertBuild (projectPath, properties, timeout: TimeSpan.FromMinutes (15));
 			AssertThatLinkerExecuted (result);
+			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_RunILLink", "Local ILLink on Windows");
+			Assert.That (BinLog.PrintToString (result.BinLogPath), Does.Contain ("Task \"ILLink\""), "The SDK ILLink task should run locally on Windows");
 			Assert.That (BinLog.TryFindPropertyValue (result.BinLogPath, "_ExportedSymbolsFile", out var exportedSymbolsFile), Is.True, "Exported symbols file property");
 			Assert.That (exportedSymbolsFile, Is.EqualTo ("/dev/null"), "Empty export list must not require transferring an empty file to the remote Mac");
 
 			var assemblyPath = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers), "linked", "TrimmerMetadataLibrary.dll");
-			Assert.That (assemblyPath, Does.Exist, "Linked library should be copied back to Windows");
+			Assert.That (assemblyPath, Does.Exist, "Linked library should exist on Windows");
 
 			using var assembly = Mono.Cecil.AssemblyDefinition.ReadAssembly (assemblyPath);
 			var model = assembly.MainModule.GetType ("TrimmerMetadataLibrary.MetadataModel");

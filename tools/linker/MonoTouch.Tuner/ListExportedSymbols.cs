@@ -155,8 +155,21 @@ namespace Xamarin.Linker.Steps {
 
 		void AddRequiredObjectiveCType (TypeDefinition type)
 		{
-			if (TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
-				DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
+			if (!TryGetRequiredObjectiveCType (DerivedLinkContext, type, out var exportedName))
+				return;
+
+			// Post-processing reads pre-ILC assemblies, so their Swift bridge types alone do not
+			// prove they survived trimming. Keep roots for class lookups that survived ILC.
+			var app = DerivedLinkContext.App;
+			if (app.XamarinRuntime == XamarinRuntime.NativeAOT &&
+				Configuration.InlineClassGetHandle == InlineClassGetHandleMode.Strict &&
+				Annotations.GetAction (type.Module.Assembly) == AssemblyAction.Link &&
+				Configuration.Profile.IsProductAssembly (type.Module.Assembly) &&
+				app.ClassesReferencedByInlinedClassGetHandle is not null &&
+				!app.IsClassReferencedByInlinedClassGetHandle (exportedName))
+				return;
+
+			DerivedLinkContext.RequiredSymbols.AddObjectiveCClass (exportedName).AddMember (type);
 		}
 
 		// Returns true if the specified type represents an Objective-C class that should be referenced as a required symbol, so that the native linker doesn't link it away.
@@ -249,8 +262,6 @@ namespace Xamarin.Linker.Steps {
 					Select (v => Path.GetFileNameWithoutExtension (v)).
 					Select (v => v.StartsWith ("lib", StringComparison.OrdinalIgnoreCase) ? v.Substring (3) : v);
 				var monoLibraryVariations = new HashSet<string> (monoLibraryVariationsEnumerable);
-				if (app.XamarinRuntime == XamarinRuntime.MonoVM)
-					monoLibraryVariations.Add ("System.Globalization.Native"); // System.Private.CoreLib has P/Invokes pointing to libSystem.Globalization.Native, but they're actually in libmonosgen-2.0
 				monoLibraryVariations.UnionWith (monoLibraryVariations.Select (v => "lib" + v).ToArray ());
 				monoLibraryVariations.UnionWith (monoLibraryVariations.Select (v => v + ".dylib").ToArray ());
 				// If the P/Invoke points to any of those libraries, then we add it as a P/Invoke symbol.

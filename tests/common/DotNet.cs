@@ -3,6 +3,9 @@
 using System.IO;
 using System.Linq;
 using System.Text;
+#if !MSBUILD_TASKS
+using System.Text.Json;
+#endif
 using System.Xml;
 
 using Xamarin.Utils;
@@ -178,18 +181,15 @@ namespace Xamarin.Tests {
 			return ExecuteCommand (tool, env, args);
 		}
 
-		public static string GetProperty (string projectPath, string propertyName, Dictionary<string, string>? properties = null)
+		// Evaluating a project without running any targets doesn't restore it, and without a restore
+		// any build files from NuGet packages (such as the platform packages in .NET 12+) aren't imported.
+		static void RestoreForEvaluation (string projectPath, Dictionary<string, string>? properties, Dictionary<string, string?>? environment = null)
 		{
-			if (!File.Exists (projectPath))
-				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
-
 			var args = new List<string> ();
-			args.Add ("build");
+			args.Add ("restore");
 			args.Add (projectPath);
-			args.Add ($"-getProperty:{propertyName}");
 			args.Add ("-nologo");
 			args.Add ("-verbosity:quiet");
-
 			if (properties is not null) {
 				foreach (var prop in properties) {
 					if (prop.Value.IndexOfAny (new char [] { ';' }) >= 0) {
@@ -199,19 +199,7 @@ namespace Xamarin.Tests {
 					}
 				}
 			}
-
-			var env = new Dictionary<string, string?> ();
-			env ["MSBuildSDKsPath"] = null;
-			env ["MSBUILD_EXE_PATH"] = null;
-
-			var rv = Execution.RunAsync (Executable, args, env, null, workingDirectory: Path.GetDirectoryName (projectPath), timeout: TimeSpan.FromMinutes (2)).Result;
-			var output = rv.Output.MergedOutput;
-
-			if (rv.ExitCode != 0)
-				throw new Exception ($"Failed to get property '{propertyName}' from project '{projectPath}'. Exit code: {rv.ExitCode}. Output: {output}");
-
-			// Extract the property value from the output
-			return output.Trim ();
+			ExecuteCommand (Executable, environment, args.ToArray ());
 		}
 
 		public static ExecutionResult ExecuteCommand (string exe, params string [] args)
@@ -406,7 +394,7 @@ namespace Xamarin.Tests {
 			}
 		}
 
-		public static string GetProperty (string projectPath, string name, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null)
+		public static string GetProperty (string projectPath, string name, Dictionary<string, string>? properties = null, string? target = null, Dictionary<string, string?>? environment = null)
 		{
 			// MSBuild writes a trailing newline after the value in the result file.
 			return Get (projectPath, name, "Property", target, properties, environment).Trim ();
@@ -418,11 +406,15 @@ namespace Xamarin.Tests {
 			return Get (projectPath, name, "Item", target, properties, environment);
 		}
 
-		static string Get (string projectPath, string name, string what, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null)
+		static string Get (string projectPath, string name, string what, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null, bool logDiagnostics = true)
 		{
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
 
+			if (string.IsNullOrEmpty (target))
+				RestoreForEvaluation (projectPath, properties, environment);
+
+			// Keep query results separate from any diagnostics written to the console.
 			var outputFile = Path.Combine (Cache.CreateTemporaryDirectory (), "evaluateOutput.txt");
 
 			var args = new List<string> ();
@@ -434,10 +426,12 @@ namespace Xamarin.Tests {
 			args.Add ("-nologo");
 			args.Add ("-verbosity:quiet");
 			args.Add ($"-getResultOutputFile:{outputFile}");
-			var binlogPath = Path.Combine (Path.GetDirectoryName (projectPath)!, $"log-get{what}-{DateTime.Now:yyyyMMdd_HHmmss}.binlog");
-			args.Add ($"-bl:{binlogPath}");
-			args.Add ($"-v:diag");
-			Console.WriteLine ($"Binlog: {binlogPath}");
+			if (logDiagnostics) {
+				var binlogPath = Path.Combine (Path.GetDirectoryName (projectPath)!, $"log-get{what}-{DateTime.Now:yyyyMMdd_HHmmss}.binlog");
+				args.Add ($"-bl:{binlogPath}");
+				args.Add ($"-v:diag");
+				Console.WriteLine ($"Binlog: {binlogPath}");
+			}
 
 			if (properties is not null) {
 				foreach (var prop in properties) {
@@ -451,6 +445,20 @@ namespace Xamarin.Tests {
 			ExecuteCommand (Executable, environment, args.ToArray ());
 			return File.ReadAllText (outputFile);
 		}
+
+#if !MSBUILD_TASKS
+		internal static Dictionary<string, string> GetProperties (string projectPath, string [] names, Dictionary<string, string>? properties = null)
+		{
+			// MSBuild returns plain text when querying one property.
+			if (names.Length < 2)
+				throw new ArgumentException ("Specify at least two property names.", nameof (names));
+
+			using var result = JsonDocument.Parse (Get (projectPath, string.Join (',', names), "Property", properties: properties, logDiagnostics: false));
+			return result.RootElement.GetProperty ("Properties").EnumerateObject ().ToDictionary (
+				property => property.Name,
+				property => property.Value.GetString ()?.Trim () ?? throw new InvalidDataException ($"MSBuild returned null for property '{property.Name}' in '{projectPath}'."));
+		}
+#endif
 
 		public static void CompareApps (string old_app, string new_app)
 		{

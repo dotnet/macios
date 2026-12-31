@@ -258,13 +258,25 @@ class MainClass {
 			var targets = BinLog.GetAllTargets (result.BinLogPath);
 			AssertTargetNotExecuted (targets, "_ExecutePrepareAssemblies", "Incremental NativeAOT preparation");
 			AssertTargetNotExecuted (targets, "_ExecutePostprocessAssembliesAfterIlc", "Incremental NativeAOT post-processing");
+
+			var entryPointsPath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers, configuration), "linker-items", "_RegistrarUnmanagedEntryPointsAssembly.items");
+			Assert.That (entryPointsPath, Does.Exist, "Persisted NativeAOT entry-point assemblies");
+			File.Delete (entryPointsPath);
+
+			result = DotNet.AssertBuild (project_path, properties);
+			targets = BinLog.GetAllTargets (result.BinLogPath);
+			AssertTargetExecuted (targets, "_ExecutePrepareAssemblies", "Missing entry-point list reruns preparation");
+			Assert.That (entryPointsPath, Does.Exist, "Restored NativeAOT entry-point assemblies");
+			AssertTargetExecuted (targets, "_XamarinComputeIlcCompileInputs", "ILC reads the restored entry-point list");
 		}
 
 		[TestCase ("trimmable-static", null, null, true)]
 		[TestCase ("managed-static", null, null, false)]
 		[TestCase ("trimmable-static", "false", null, false)]
 		[TestCase ("trimmable-static", null, "true", false)]
-		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval)
+		[TestCase ("trimmable-static", null, null, true, "-trim-register-attributes")]
+		[TestCase ("trimmable-static", null, null, true, null, "false")]
+		public void ExportAttributeRemovalEligibility (string registrar, string? trimExportAttributes, string? dynamicRegistrationSupported, bool expectedRemoval, string? optimization = null, string? trimRegisterAttributes = null)
 		{
 			var platform = ApplePlatform.iOS;
 			var runtimeIdentifiers = "iossimulator-arm64";
@@ -284,20 +296,45 @@ class MainClass {
 				properties ["TrimExportAttributes"] = trimExportAttributes;
 			if (dynamicRegistrationSupported is not null)
 				properties ["DynamicRegistrationSupported"] = dynamicRegistrationSupported;
+			if (optimization is not null)
+				properties ["AppBundleExtraOptions"] = $"--optimize={optimization}";
+			if (trimRegisterAttributes is not null)
+				properties ["TrimRegisterAttributes"] = trimRegisterAttributes;
 
-			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
+			var target = "Compile;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
 			var assemblyDirectory = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "postprocessed-assemblies");
 			DotNet.AssertBuild (projectPath, properties, target: target);
 			var platformAssemblyPath = Path.Combine (assemblyDirectory, Configuration.GetBaseLibraryName (platform));
 			var appAssemblyPath = Path.Combine (assemblyDirectory, project + ".dll");
 
 			AssertExportMetadata (platformAssemblyPath, appAssemblyPath, !expectedRemoval);
+			var expectedRegisterRemoval = registrar == "trimmable-static" && dynamicRegistrationSupported != "true" && optimization != "-trim-register-attributes" && trimRegisterAttributes != "false";
+			AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, !expectedRegisterRemoval);
+
+			if (trimRegisterAttributes == "false") {
+				properties ["TrimRegisterAttributes"] = "true";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, false);
+				properties ["TrimRegisterAttributes"] = "false";
+				DotNet.AssertBuild (projectPath, properties, target: target);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, true);
+			}
 
 			if (expectedRemoval) {
 				properties ["DynamicRegistrationSupported"] = "true";
 				DotNet.AssertBuild (projectPath, properties, target: target);
 				AssertExportMetadata (platformAssemblyPath, appAssemblyPath, true);
+				AssertRegisterMetadata (platformAssemblyPath, appAssemblyPath, true);
 			}
+		}
+
+		static void AssertRegisterMetadata (string platformAssemblyPath, string appAssemblyPath, bool expectedDirectWrapper)
+		{
+			using var assembly = AssemblyDefinition.ReadAssembly (platformAssemblyPath);
+			AssertAttribute (assembly.MainModule.GetType ("Foundation.NSBundle"), "RegisterAttribute", expectedDirectWrapper, "direct-binding wrapper registration");
+			AssertAttribute (assembly.MainModule.GetType ("Foundation.NSObject"), "RegisterAttribute", true, "wrapper ancestor registration");
+			using var appAssembly = AssemblyDefinition.ReadAssembly (appAssemblyPath);
+			AssertAttribute (appAssembly.MainModule.GetType ("ExportAttributeRemovalApp.ExportMetadataApplicationType"), "RegisterAttribute", true, "application subclass registration");
 		}
 
 		static void AssertExportMetadata (string platformAssemblyPath, string appAssemblyPath, bool expected)
@@ -338,7 +375,7 @@ class MainClass {
 			if (explicitlyEnabled)
 				properties ["TrimExportAttributes"] = "true";
 
-			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies";
+			var target = "Compile;_ComputeLinkerArguments;_PrepareAssemblies";
 			var expectedMessage = "Export attributes cannot be removed because the application uses an NSXpcInterface overload that obtains a selector from MethodInfo.";
 			if (explicitlyEnabled) {
 				for (var i = 0; i < 2; i++) {

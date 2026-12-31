@@ -35,8 +35,7 @@ using CGFontIndex = System.UInt16;
 namespace CoreText {
 
 	#region Glyph Info Values
-	/// <summary>A class whose static fields specify character collections.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Identifies the character collection used to interpret a glyph's character identifier.</summary>
 	public enum CTCharacterCollection : ushort {
 		/// <summary>The character identifier is the same as the glyph index.</summary>
 		IdentityMapping = 0,

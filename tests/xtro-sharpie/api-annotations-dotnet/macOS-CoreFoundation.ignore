@@ -45,3 +45,6 @@
 !missing-field! kCFUserNotificationKeyboardTypesKey not bound
 !missing-field! kCFURLVolumeAvailableCapacityForImportantUsageKey not bound
 !missing-field! kCFURLVolumeAvailableCapacityForOpportunisticUsageKey not bound
+
+# Dispatch return types: https://github.com/dotnet/macios/pull/27313
+!wrong-pinvoke-signature! dispatch_main (System.IntPtr CoreFoundation.DispatchQueue::dispatch_main()): return type: native void, managed System.IntPtr

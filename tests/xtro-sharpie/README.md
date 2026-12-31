@@ -112,6 +112,16 @@ Those should be _good enough_ to be execute on the bots on each build. They must
 
 E.g. rules might be too noisy and require refinement, either in code or in external files. Until they have zero defect they must be commented;
 
+### P/Invoke signatures
+
+When xtro finds a C declaration for a P/Invoke, it checks the return type and
+the number and types of fixed parameters. For declarations with an assembly
+alias, it matches the linker symbol instead of the source name. For known
+scalar types, it compares arm64 ABI class and width, not signedness. It skips
+Objective-C message dispatch, which uses the selector's signature rather than
+the header prototype. It does not validate struct layouts, pointee or callback
+types, marshalling it cannot infer, or variadic arguments.
+
 ### Callback nullability
 
 `NullabilityCheck` compares block parameters and return values with the managed

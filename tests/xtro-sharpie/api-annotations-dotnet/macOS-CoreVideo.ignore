@@ -1,3 +1,6 @@
 # opengl was deprecated
 !missing-field! kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey not bound
 !missing-field! kCVPixelBufferIOSurfaceOpenGLTextureCompatibilityKey not bound
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! CVDisplayLinkRetain (System.Void CoreVideo.CVDisplayLink::CVDisplayLinkRetain(System.IntPtr)): return type: native CVDisplayLinkRef, managed System.Void

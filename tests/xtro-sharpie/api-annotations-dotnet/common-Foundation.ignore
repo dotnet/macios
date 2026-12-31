@@ -1286,3 +1286,6 @@
 !missing-null-allowed! 'System.Void Foundation.NSUserActivity::GetContinuationStreams(System.Action`3<Foundation.NSInputStream,Foundation.NSOutputStream,Foundation.NSError>)' is missing a '?' on parameter 'completionHandler' block parameter #0
 !missing-null-allowed! 'System.Void Foundation.NSUserActivity::GetContinuationStreams(System.Action`3<Foundation.NSInputStream,Foundation.NSOutputStream,Foundation.NSError>)' is missing a '?' on parameter 'completionHandler' block parameter #1
 !missing-null-allowed! 'System.Void Foundation.NSUserActivity::GetContinuationStreams(System.Action`3<Foundation.NSInputStream,Foundation.NSOutputStream,Foundation.NSError>)' is missing a '?' on parameter 'completionHandler' block parameter #2
+
+# P/Invoke signature differences present when the check was enabled.
+!wrong-pinvoke-signature! NSDecimalNormalize (System.UIntPtr Foundation.NSDecimal::NSDecimalNormalize(Foundation.NSDecimal*,Foundation.NSDecimal*)): parameter count: native 3, managed 2

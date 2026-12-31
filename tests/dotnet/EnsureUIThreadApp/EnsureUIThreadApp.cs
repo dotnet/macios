@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Threading;
 
 using Foundation;
 using ObjCRuntime;
@@ -33,7 +34,13 @@ namespace EnsureUIThreadApp {
 #elif TEST_EVENT_DELEGATE_OPT_OUT
 			if (!Application.CheckForEventAndDelegateMismatches)
 				throw new InvalidOperationException ("Mismatch checks were not enabled during runtime startup.");
+			if (!Application.CheckForIllegalCrossThreadCalls)
+				throw new InvalidOperationException ("Cross-thread checks were not enabled during runtime startup.");
+			if (SynchronizationContext.Current is null)
+				throw new InvalidOperationException ("The runtime did not install a synchronization context.");
 			Application.CheckForEventAndDelegateMismatches = false;
+			Application.CheckForIllegalCrossThreadCalls = false;
+			SynchronizationContext.SetSynchronizationContext (OptOutDelegate.Context);
 #if __MACOS__
 			using var appDelegate = new OptOutDelegate ();
 			Application.SharedApplication.Delegate = appDelegate;
@@ -76,14 +83,23 @@ namespace EnsureUIThreadApp {
 	[Register ("OptOutDelegate")]
 #if __MACOS__
 	class OptOutDelegate : AppKit.NSApplicationDelegate {
-		public override void DidFinishLaunching (NSNotification notification)
 #else
 	class OptOutDelegate : UIKit.UIApplicationDelegate {
+#endif
+		internal static readonly SynchronizationContext Context = new ();
+
+#if __MACOS__
+		public override void DidFinishLaunching (NSNotification notification)
+#else
 		public override bool FinishedLaunching (UIKit.UIApplication application, NSDictionary? launchOptions)
 #endif
 		{
 			if (Application.CheckForEventAndDelegateMismatches)
 				throw new InvalidOperationException ("Application.Main re-enabled mismatch checks after a runtime opt-out.");
+			if (Application.CheckForIllegalCrossThreadCalls)
+				throw new InvalidOperationException ("Application.Main re-enabled cross-thread checks after a runtime opt-out.");
+			if (SynchronizationContext.Current != Context)
+				throw new InvalidOperationException ("Application.Main replaced the app's synchronization context.");
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 			Environment.Exit (0);
 #if !__MACOS__

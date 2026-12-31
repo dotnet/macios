@@ -1,13 +1,17 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 
 using Microsoft.Build.Framework;
+using Microsoft.Build.Utilities;
 
 using Xamarin.Localization.MSBuild;
+using Xamarin.Messaging.Build.Client;
+using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks {
-	public class CreateXcArchive : XcodeBuildTask {
+	public class CreateXcArchive : XcodeBuildTask, ITaskCallback {
 
 		// Task input parameters
 		public string ProjectPath { get; set; } = string.Empty;
@@ -21,6 +25,12 @@ namespace Xamarin.MacDev.Tasks {
 		public string DerivedDataPath { get; set; } = string.Empty;
 
 		public string PackageCachePath { get; set; } = string.Empty;
+
+		public string [] InputExcludeDirectories { get; set; } = [];
+
+		public string [] CopiedSourceFiles { get; set; } = [];
+
+		public string SourceFileList { get; set; } = "";
 
 
 		readonly string [] archive_args = new string [] {
@@ -37,7 +47,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			if (!string.IsNullOrEmpty (ProjectPath)) {
 				args.Add ("-project");
-				args.Add (ProjectPath);
+				args.Add (Path.GetFullPath (ProjectPath));
 			}
 
 			if (!string.IsNullOrEmpty (SchemeName)) {
@@ -82,8 +92,65 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
+			if (ShouldExecuteRemotely ()) {
+				CopiedSourceFiles = GetAdditionalItemsToBeCopied ().Select (item => GetRemotePath (item.ItemSpec)).ToArray ();
+				ProjectPath = GetRemotePath (ProjectPath);
+				DerivedDataPath = GetRemotePath (DerivedDataPath);
+				PackageCachePath = GetRemotePath (PackageCachePath);
+				SourceFileList = GetRemotePath (SourceFileList);
+				return base.Execute ();
+			}
+
+			if (CopiedSourceFiles.Length > 0)
+				SynchronizeSourceFiles ();
+
 			return base.Execute ();
 		}
+
+		protected void SynchronizeSourceFiles ()
+		{
+			var currentFiles = new HashSet<string> (CopiedSourceFiles.Select (path => PathUtils.ResolveSymbolicLinks (Path.GetFullPath (path))), StringComparer.Ordinal);
+			if (File.Exists (SourceFileList)) {
+				foreach (var previousFile in File.ReadAllLines (SourceFileList)) {
+					var resolvedPath = PathUtils.ResolveSymbolicLinks (Path.GetFullPath (previousFile));
+					if (!currentFiles.Contains (resolvedPath) && PathUtils.IsPathContained (WorkingDirectory, previousFile))
+						File.Delete (previousFile);
+				}
+			}
+			Directory.CreateDirectory (Path.GetDirectoryName (Path.GetFullPath (SourceFileList)));
+			File.WriteAllLines (SourceFileList, CopiedSourceFiles);
+		}
+
+		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()
+		{
+			if (!Directory.Exists (WorkingDirectory))
+				yield break;
+
+			foreach (var item in GetSourceFiles (WorkingDirectory))
+				yield return item;
+		}
+
+		IEnumerable<ITaskItem> GetSourceFiles (string directory)
+		{
+			var fullPath = Path.GetFullPath (directory).TrimEnd (Path.DirectorySeparatorChar);
+			var comparison = Path.DirectorySeparatorChar == '\\' ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+			if (InputExcludeDirectories.Any (excluded => !string.IsNullOrEmpty (excluded) &&
+				(string.Equals (Path.GetFullPath (excluded).TrimEnd (Path.DirectorySeparatorChar), fullPath, comparison) ||
+				PathUtils.IsPathContained (excluded, directory))))
+				yield break;
+
+			foreach (var file in Directory.EnumerateFiles (directory))
+				yield return new TaskItem (file);
+
+			foreach (var subdirectory in Directory.EnumerateDirectories (directory)) {
+				foreach (var item in GetSourceFiles (subdirectory))
+					yield return item;
+			}
+		}
+
+		public bool ShouldCopyToBuildServer (ITaskItem item) => true;
+
+		public bool ShouldCreateOutputFile (ITaskItem item) => false;
 
 	}
 }

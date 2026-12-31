@@ -159,7 +159,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaTypes {
 		/// <summary>Indicates video.</summary>
 		[Field ("AVMediaTypeVideo")]
@@ -202,10 +201,12 @@ namespace AVFoundation {
 		[Field ("AVMediaTypeDepthData")]
 		DepthData = 10,
 
+		/// <summary>Indicates an auxiliary picture track, which contains video samples that aren't meant to be displayed.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaTypeAuxiliaryPicture")]
 		AuxiliaryPicture = 11,
 
+		/// <summary>Indicates haptic content.</summary>
 		[Field ("AVMediaTypeHaptic")]
 		Haptic = 12,
 	}
@@ -290,7 +291,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media characteristics.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaCharacteristics {
 		/// <summary>Indicates visual media.</summary>
 		[Field ("AVMediaCharacteristicVisual")]
@@ -352,40 +352,50 @@ namespace AVFoundation {
 		[Field ("AVMediaCharacteristicVoiceOverTranslation")]
 		VoiceOverTranslation = 14,
 
+		/// <summary>Indicates content that the content author marked as original to the main production, as opposed to translated or other derived content.</summary>
 		[Field ("AVMediaCharacteristicIsOriginalContent")]
 		IsOriginalContent = 15,
 
+		/// <summary>Indicates a track that contains HDR video.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaCharacteristicContainsHDRVideo")]
 		ContainsHdrVideo = 16,
 
+		/// <summary>Indicates a track that contains an alpha channel.</summary>
 		[Field ("AVMediaCharacteristicContainsAlphaChannel")]
 		ContainsAlphaChannel = 17,
 
+		/// <summary>Indicates a video track that carries extra stereoscopic metadata, which can affect how stereoscopic views are interpreted. This doesn't mean that the video itself contains stereoscopic views; for that, see <see cref="ContainsStereoMultiviewVideo" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicCarriesVideoStereoMetadata")]
 		CarriesVideoStereoMetadata = 18,
 
+		/// <summary>Indicates a track that contains stereoscopic video in a multiview compression format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicContainsStereoMultiviewVideo")]
 		ContainsStereoMultiviewVideo = 19,
 
+		/// <summary>Indicates audio that has been processed to make speech easier to understand.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicEnhancesSpeechIntelligibility")]
 		EnhancesSpeechIntelligibility = 20,
 
+		/// <summary>Indicates a video track that carries information about its horizontal field of view.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicIndicatesHorizontalFieldOfView")]
 		IndicatesHorizontalFieldOfView = 21,
 
+		/// <summary>Indicates haptic content that the content author marked as providing minimal tactile stimulation.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicTactileMinimal")]
 		TactileMinimal = 22,
 
+		/// <summary>Indicates a video track that should be displayed with a non-rectilinear projection, such as an equirectangular projection. The format description of the track specifies the exact kind of projection.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicIndicatesNonRectilinearProjection")]
 		IndicatesNonRectilinearProjection = 23,
 
+		/// <summary>Indicates a track that was generated automatically by a machine, as opposed to content authored by a human.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicMachineGenerated")]
 		MachineGenerated = 24,
@@ -397,34 +407,34 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates metadata formats.</summary>
 	enum AVMetadataFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>HTTP Live Streaming metadata.</summary>
 		[Field ("AVMetadataFormatHLSMetadata")]
 		FormatHlsMetadata = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>iTunes metadata.</summary>
 		[Field ("AVMetadataFormatiTunesMetadata")]
 		FormatiTunesMetadata = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ID3 metadata.</summary>
 		[Field ("AVMetadataFormatID3Metadata")]
 		FormatID3Metadata = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ISO user data.</summary>
 		[Field ("AVMetadataFormatISOUserData")]
 		FormatISOUserData = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>QuickTime user data.</summary>
 		[Field ("AVMetadataFormatQuickTimeUserData")]
 		FormatQuickTimeUserData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Metadata of unknown origin, for example metadata provided by a generic interface such as the AudioToolbox audio file API.</summary>
 		[Field ("AVMetadataFormatUnknown")]
 		Unknown = 5,
 	}
 
 	/// <summary>Enumerates universal type information for AVFoundation file types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVFileTypes {
 		/// <summary>Indicates the Apple QuickTime Movie format</summary>
 		[Field ("AVFileTypeQuickTimeMovie")]
@@ -438,7 +448,7 @@ namespace AVFoundation {
 		[Field ("AVFileTypeAppleM4V")]
 		AppleM4V = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates the 3GPP format.</summary>
 		[Field ("AVFileType3GPP")]
 		ThreeGpp = 3,
 
@@ -510,23 +520,28 @@ namespace AVFoundation {
 		[Field ("AVFileTypeTIFF")]
 		Tiff = 20,
 
+		/// <summary>Indicates the Apple iTunes Timed Text (iTT) caption format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeAppleiTT")]
 		AppleiTT = 21,
 
+		/// <summary>Indicates the Scenarist Closed Caption (SCC) format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeSCC")]
 		Scc = 22,
 
+		/// <summary>Indicates the Apple Haptics Audio Pattern (AHAP) format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVFileTypeAHAP")]
 		Ahap = 23,
 
 		// DICOM = Digital Imaging and Communications in Medicine
+		/// <summary>Indicates the Digital Imaging and Communications in Medicine (DICOM) format.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVFileTypeDICOM")]
 		Dicom = 24,
 
+		/// <summary>Indicates the QuickTime audio format.</summary>
 		[MacCatalyst (26, 1), TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		[Field ("AVFileTypeQuickTimeAudio")]
 		QuickTimeAudio = 25,
@@ -4189,7 +4204,7 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionCategoryAudioProcessing")]
 		AudioProcessing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use this category to send separate audio streams to several outputs at the same time, for example a USB output and headphones. It can be used for playback, recording, or both. By default, recording uses the most recently connected eligible input.</summary>
 		[Field ("AVAudioSessionCategoryMultiRoute")]
 		MultiRoute,
 	}
@@ -12544,124 +12559,137 @@ namespace AVFoundation {
 		AVTimedMetadataGroup TimedMetadataGroup { get; }
 	}
 
-	/// <summary>Enumerates barcode descriptions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the types of metadata objects, such as faces, bodies and machine-readable codes, that can be detected during capture.</summary>
 	[Flags]
 	enum AVMetadataObjectType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No metadata object type.</summary>
 		[Field (null)]
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a detected face.</summary>
 		[Field ("AVMetadataObjectTypeFace")]
 		Face = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Aztec code.</summary>
 		[Field ("AVMetadataObjectTypeAztecCode")]
 		AztecCode = 1 << 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 128 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode128Code")]
 		Code128Code = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Code")]
 		Code39Code = 1 << 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 mod 43 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Mod43Code")]
 		Code39Mod43Code = 1 << 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 93 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode93Code")]
 		Code93Code = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-13 barcode, including UPC-A.</summary>
 		[Field ("AVMetadataObjectTypeEAN13Code")]
 		EAN13Code = 1 << 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-8 barcode.</summary>
 		[Field ("AVMetadataObjectTypeEAN8Code")]
 		EAN8Code = 1 << 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a PDF417 code.</summary>
 		[Field ("AVMetadataObjectTypePDF417Code")]
 		PDF417Code = 1 << 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a QR code.</summary>
 		[Field ("AVMetadataObjectTypeQRCode")]
 		QRCode = 1 << 9,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a UPC-E barcode.</summary>
 		[Field ("AVMetadataObjectTypeUPCECode")]
 		UPCECode = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Interleaved 2 of 5 barcode.</summary>
 		[Field ("AVMetadataObjectTypeInterleaved2of5Code")]
 		Interleaved2of5Code = 1 << 11,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an ITF-14 barcode.</summary>
 		[Field ("AVMetadataObjectTypeITF14Code")]
 		ITF14Code = 1 << 12,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Data Matrix code.</summary>
 		[Field ("AVMetadataObjectTypeDataMatrixCode")]
 		DataMatrixCode = 1 << 13,
 
+		/// <summary>Identifies a detected cat's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeCatBody")]
 		CatBody = 1 << 14,
 
+		/// <summary>Identifies a detected dog's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeDogBody")]
 		DogBody = 1 << 15,
 
+		/// <summary>Identifies a detected human body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanBody")]
 		HumanBody = 1 << 16,
 
+		/// <summary>Identifies a detected salient object, which is an object that is likely to draw attention.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeSalientObject")]
 		SalientObject = 1 << 17,
 
+		/// <summary>Identifies a Codabar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeCodabarCode")]
 		CodabarCode = 1 << 18,
 
+		/// <summary>Identifies a GS1 DataBar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarCode")]
 		GS1DataBarCode = 1 << 19,
 
+		/// <summary>Identifies a GS1 DataBar Expanded barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarExpandedCode")]
 		GS1DataBarExpandedCode = 1 << 20,
 
+		/// <summary>Identifies a GS1 DataBar Limited barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarLimitedCode")]
 		GS1DataBarLimitedCode = 1 << 21,
 
+		/// <summary>Identifies a Micro QR code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroQRCode")]
 		MicroQRCode = 1 << 22,
 
+		/// <summary>Identifies a MicroPDF417 code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroPDF417Code")]
 		MicroPdf417Code = 1 << 23,
 
+		/// <summary>Identifies a detected full human body.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanFullBody")]
 		HumanFullBody = 1 << 24,
 
 #if !XAMCORE_5_0
+		/// <summary>Use <see cref="CatHead" /> instead.</summary>
 		[Obsolete ("Use 'CatHead' instead.")]
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		AVMetadataObjectTypeCatHead = 1 << 25,
 #endif
 
+		/// <summary>Identifies a detected cat's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeCatHead")]
 		CatHead = 1 << 25,
 
+		/// <summary>Identifies a detected dog's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeDogHead")]
 		DogHead = 1 << 26,
@@ -18095,43 +18123,52 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeBuiltInDualCamera")]
 		BuiltInDualCamera,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A device that combines a color camera and an infrared camera, which provides depth data that is synchronized with the color camera's frames.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTrueDepthCamera")]
 		BuiltInTrueDepthCamera,
 
+		/// <summary>A camera whose focal length is shorter than <see cref="AVFoundation.AVCaptureDeviceType.BuiltInWideAngleCamera" />.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInUltraWideCamera")]
 		BuiltInUltraWideCamera,
 
+		/// <summary>A device that combines ultra-wide, wide-angle and telephoto cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTripleCamera")]
 		BuiltInTripleCamera,
 
+		/// <summary>A device that combines ultra-wide and wide-angle cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInDualWideCamera")]
 		BuiltInDualWideCamera,
 
+		/// <summary>A deprecated synonym for <see cref="External" />. Use that value instead.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		[Field ("AVCaptureDeviceTypeExternalUnknown")]
 		ExternalUnknown,
 
+		/// <summary>A device that combines a color camera and a LiDAR camera, which provides high-accuracy depth data that is synchronized with the color camera's frames.</summary>
 		[TV (17, 0), NoMac, iOS (15, 4)]
 		[Field ("AVCaptureDeviceTypeBuiltInLiDARDepthCamera")]
 		BuiltInLiDarDepthCamera,
 
+		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification. On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("AVCaptureDeviceTypeExternal")]
 		External,
 
+		/// <summary>A microphone. On iOS and tvOS, there's only one device of this type, and the system decides which physical microphone it uses, such as the built-in microphone or a headset.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeMicrophone")]
 		Microphone,
 
+		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera. On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeContinuityCamera")]
 		ContinuityCamera,
 
+		/// <summary>A distortion-corrected view from an ultra-wide camera that approximates an overhead camera pointing at a desk.</summary>
 		[NoTV, NoMacCatalyst, NoiOS]
 		[Field ("AVCaptureDeviceTypeDeskViewCamera")]
 		DeskViewCamera,
@@ -18147,11 +18184,12 @@ namespace AVFoundation {
 		BuiltInInnerUltraWideCamera,
 	}
 
+	/// <summary>Enumerates the media types for which capture authorization can be checked or requested.</summary>
 	[TV (17, 0)] // matches API that uses it.
 	enum AVAuthorizationMediaType {
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture video.</summary>
 		Video,
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture audio.</summary>
 		Audio,
 	}
 
@@ -19365,25 +19403,26 @@ namespace AVFoundation {
 		// any new fields must set a single new bit, since this is a [Flags] enum
 	}
 
+	/// <summary>Enumerates the levels of system pressure, such as thermal load, that can affect capture.</summary>
 	[TV (17, 0), NoMac]
 	enum AVCaptureSystemPressureLevel {
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is normal.</summary>
 		[Field ("AVCaptureSystemPressureLevelNominal")]
 		Nominal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is slightly elevated.</summary>
 		[Field ("AVCaptureSystemPressureLevelFair")]
 		Fair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is highly elevated. Capture performance may be affected, so reducing the frame rate is advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelSerious")]
 		Serious,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is critically elevated. Capture quality and performance are significantly affected, so reducing the frame rate is highly advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelCritical")]
 		Critical,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is beyond critical. The system has already stopped capture and interrupted the capture session.</summary>
 		[Field ("AVCaptureSystemPressureLevelShutdown")]
 		Shutdown,
 	}

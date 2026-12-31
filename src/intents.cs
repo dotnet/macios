@@ -41,7 +41,6 @@ namespace Intents {
 	interface NSUnitPower : NSUnit { }
 
 	/// <summary>Enumerates the results of an <see cref="Intents.INBookRestaurantReservationIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INBookRestaurantReservationIntentCode : long {
@@ -71,7 +70,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the record types for audio or video calls.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum INCallRecordType : long {
 		/// <summary>The form of the call could not be determined.</summary>
@@ -86,8 +84,11 @@ namespace Intents {
 		Latest,
 		/// <summary>A voicemail.</summary>
 		Voicemail,
+		/// <summary>The call is ringing.</summary>
 		Ringing,
+		/// <summary>The call is connected and in progress.</summary>
 		InProgress,
+		/// <summary>The call is on hold.</summary>
 		OnHold,
 	}
 
@@ -255,7 +256,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetAvailableRestaurantReservationBookingDefaultsIntentResponseCode : long {
@@ -268,7 +268,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetAvailableRestaurantReservationBookingsIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetAvailableRestaurantReservationBookingsIntentCode : long {
@@ -283,7 +282,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetRestaurantGuestIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetRestaurantGuestIntentResponseCode : long {
@@ -319,7 +317,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates results codes for the <see cref="Intents.INGetUserCurrentRestaurantReservationBookingsIntent" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INGetUserCurrentRestaurantReservationBookingsIntentResponseCode : long {
@@ -334,7 +331,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates errors associated with Intents / SiriKit.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	[ErrorDomain ("INIntentErrorDomain")]
@@ -357,11 +353,11 @@ namespace Intents {
 		NoHandlerProvidedForIntent = 2003,
 		/// <summary>The extension's intent does not match the intent names provided in info.plist.</summary>
 		InvalidIntentName = 2004,
-		/// <summary>To be added.</summary>
+		/// <summary>No app is available to handle the intent.</summary>
 		NoAppAvailable = 2005,
 		/// <summary>Too much time has elapsed for the underlying request.</summary>
 		RequestTimedOut = 3001,
-		/// <summary>To be added.</summary>
+		/// <summary>Information needed to process the intent is missing.</summary>
 		MissingInformation = 3002,
 		/// <summary>The user vocabulary file is not at the specified location.</summary>
 		InvalidUserVocabularyFileLocation = 4000,
@@ -369,46 +365,47 @@ namespace Intents {
 		ExtensionLaunchingTimeout = 5000,
 		/// <summary>An error occurred while trying to start communication with an extension.</summary>
 		ExtensionBringUpFailed = 5001,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified error occurred while handling an intent image.</summary>
 		ImageGeneric = 6000,
-		/// <summary>To be added.</summary>
+		/// <summary>No service is available to handle the intent image.</summary>
 		ImageNoServiceAvailable = 6001,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be saved.</summary>
 		ImageStorageFailed = 6002,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be loaded.</summary>
 		ImageLoadingFailed = 6003,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be retrieved.</summary>
 		ImageRetrievalFailed = 6004,
-		/// <summary>To be added.</summary>
+		/// <summary>An image proxy loop occurred while handling the intent image.</summary>
 		ImageProxyLoop = 6005,
-		/// <summary>To be added.</summary>
+		/// <summary>The proxy for the intent image is invalid.</summary>
 		ImageProxyInvalid = 6006,
-		/// <summary>To be added.</summary>
+		/// <summary>The image proxy did not respond before the timeout.</summary>
 		ImageProxyTimeout = 6007,
-		/// <summary>To be added.</summary>
+		/// <summary>The service that handles intent images failed.</summary>
 		ImageServiceFailure = 6008,
-		/// <summary>To be added.</summary>
+		/// <summary>The intent image could not be resized.</summary>
 		ImageScalingFailed = 6009,
-		/// <summary>To be added.</summary>
+		/// <summary>The app was denied permission to perform the operation.</summary>
 		PermissionDenied = 6010,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be created.</summary>
 		VoiceShortcutCreationFailed = 7000,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be retrieved.</summary>
 		VoiceShortcutGetFailed = 7001,
-		/// <summary>To be added.</summary>
+		/// <summary>The voice shortcut could not be deleted.</summary>
 		VoiceShortcutDeleteFailed = 7002,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified encoding error occurred.</summary>
 		EncodingGeneric = 8000,
-		/// <summary>To be added.</summary>
+		/// <summary>The data could not be encoded.</summary>
 		EncodingFailed = 8001,
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified decoding error occurred.</summary>
 		DecodingGeneric = 9000,
+		/// <summary>The system could not create an App Intent representation of the intent.</summary>
 		UnableToCreateAppIntentRepresentation = 10000,
+		/// <summary>No corresponding App Intent is available.</summary>
 		NoAppIntent = 10001,
 	}
 
 	/// <summary>Enumerates the state of an intent handling response.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	public enum INIntentHandlingStatus : long {
@@ -424,12 +421,11 @@ namespace Intents {
 		Failure,
 		/// <summary>Developers should use this code to indicate that processing of the intent should be done in the app.</summary>
 		DeferredToApplication,
-		/// <summary>To be added.</summary>
+		/// <summary>The user must confirm the interaction before the intent can be handled.</summary>
 		UserConfirmationRequired,
 	}
 
 	/// <summary>Enumerates the direction of information flow relative to the device.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (14, 0)]
 	[Native]
 	public enum INInteractionDirection : long {
@@ -585,7 +581,7 @@ namespace Intents {
 	[NoTV]
 	[Native]
 	public enum INPersonSuggestionType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No contact information is selected for donation.</summary>
 		None = 0,
 		/// <summary>Indicates the person's social media information, not their actual name, should be used.</summary>
 		SocialProfile = 1,
@@ -649,15 +645,15 @@ namespace Intents {
 		FadeFilter = (1 << 22),
 		/// <summary>The Process image effect.</summary>
 		ProcessFilter = (1 << 23),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches photos taken in Portrait mode.</summary>
 		PortraitPhoto = (1uL << 24),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos.</summary>
 		LivePhoto = (1uL << 25),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Loop effect applied.</summary>
 		LoopPhoto = (1uL << 26),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Bounce effect applied.</summary>
 		BouncePhoto = (1uL << 27),
-		/// <summary>To be added.</summary>
+		/// <summary>Matches Live Photos with the Long Exposure effect applied.</summary>
 		LongExposurePhoto = (1uL << 28),
 	}
 
@@ -746,7 +742,7 @@ namespace Intents {
 		/// <summary>Developers should use this code to indicate a failure because the user is not eligible to either send or receive funds via money transfer.</summary>
 		[NoMac]
 		FailureNotEligible,
-		/// <summary>To be added.</summary>
+		/// <summary>The payment request failed because the user must accept the terms and conditions.</summary>
 		[NoMac]
 		FailureTermsAndConditionsAcceptanceRequired,
 	}
@@ -778,11 +774,11 @@ namespace Intents {
 		FailureRequiringAppLaunchServiceTemporarilyUnavailable,
 		/// <summary>Developers should use this code to indicate a failure because the previous ride has not been completed.</summary>
 		FailureRequiringAppLaunchPreviousRideNeedsCompletion,
+		/// <summary>The scheduled ride is outside the service area, and the user must open the app to resolve it.</summary>
 		FailureRequiringAppLaunchRideScheduledTooFar,
 	}
 
 	/// <summary>Enumerates the status of a restaurant reservation.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INRestaurantReservationUserBookingStatus : ulong {
@@ -909,6 +905,7 @@ namespace Intents {
 		FailureMessageServiceNotAvailable,
 		/// <summary>Developers should use this code to indicate that they failed to process the intent because too many results were returned.</summary>
 		FailureMessageTooManyResults,
+		/// <summary>The search failed because the user must authenticate in the app.</summary>
 		[iOS (17, 0)]
 		FailureRequiringInAppAuthentication,
 	}
@@ -952,6 +949,8 @@ namespace Intents {
 		FailureRequiringAppLaunch,
 		/// <summary>Developers should use this code to indicate that the messaging service is not currently available.</summary>
 		FailureMessageServiceNotAvailable,
+		/// <summary>The message could not be sent because the user must authenticate in the app.</summary>
+		[iOS (17, 0), Mac (14, 0), MacCatalyst (17, 0)]
 		FailureRequiringInAppAuthentication,
 	}
 
@@ -986,7 +985,7 @@ namespace Intents {
 		FailureNoBankAccount,
 		/// <summary>Developers should use this code to indicate they failed to process the intent because the user is not eligible to perform the transaction.</summary>
 		FailureNotEligible,
-		/// <summary>To be added.</summary>
+		/// <summary>The payment could not be sent because the user must accept the terms and conditions.</summary>
 		FailureTermsAndConditionsAcceptanceRequired,
 	}
 
@@ -1142,7 +1141,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the authorization of the developer's Intent.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[Native]
 	public enum INSiriAuthorizationStatus : long {
@@ -1259,7 +1257,6 @@ namespace Intents {
 	}
 
 	/// <summary>Enumerates the kind of thing a <see cref="Intents.INVocabulary" /> string represents.</summary>
-	/// <remarks>To be added.</remarks>
 	[Unavailable (PlatformName.MacOSX)]
 	[TV (14, 0)]
 	[Native]
@@ -1286,10 +1283,15 @@ namespace Intents {
 		NotebookItemTitle = 500,
 		/// <summary>Identifies a notebook item group name.</summary>
 		NotebookItemGroupName,
+		/// <summary>The user-specific vocabulary contains playlist titles.</summary>
 		MediaPlaylistTitle = 700,
+		/// <summary>The user-specific vocabulary contains names of music artists.</summary>
 		MediaMusicArtistName,
+		/// <summary>The user-specific vocabulary contains audiobook titles.</summary>
 		MediaAudiobookTitle,
+		/// <summary>The user-specific vocabulary contains the names of audiobook authors.</summary>
 		MediaAudiobookAuthorName,
+		/// <summary>The user-specific vocabulary contains show titles.</summary>
 		MediaShowTitle,
 	}
 
@@ -1664,6 +1666,7 @@ namespace Intents {
 		Voicemail,
 		/// <summary>Indicates that the call destination is a redial of an earlier call.</summary>
 		Redial,
+		/// <summary>Indicates that the destination is the caller from a previous incoming call.</summary>
 		CallBack,
 	}
 
@@ -1682,8 +1685,11 @@ namespace Intents {
 		Latest = (1 << 3),
 		/// <summary>Indicates that voicemails should be searched.</summary>
 		Voicemail = (1 << 4),
+		/// <summary>Includes calls that are ringing.</summary>
 		Ringing = (1 << 5),
+		/// <summary>Includes calls that are in progress.</summary>
 		InProgress = (1 << 6),
+		/// <summary>Includes calls that are on hold.</summary>
 		OnHold = (1 << 7),
 	}
 
@@ -1840,24 +1846,27 @@ namespace Intents {
 		MediaPass,
 		/// <summary>Indicates media with audio data.</summary>
 		MediaAudio,
-		/// <summary>To be added.</summary>
+		/// <summary>The message reports that a payment was sent.</summary>
 		PaymentSent,
-		/// <summary>To be added.</summary>
+		/// <summary>The message asks its recipient for a payment.</summary>
 		PaymentRequest,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a note associated with a payment.</summary>
 		PaymentNote,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains an Animoji.</summary>
 		Animoji,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a shared activity snippet.</summary>
 		ActivitySnippet,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a file attachment.</summary>
 		File,
-		/// <summary>To be added.</summary>
+		/// <summary>The message contains a link.</summary>
 		Link,
+		/// <summary>The message represents a reaction to another message.</summary>
 		[iOS (17, 0)]
 		Reaction,
+		/// <summary>The message contains an animated image, such as a GIF.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0)]
 		MediaAnimatedImage,
+		/// <summary>The message contains an attachment from a third-party app.</summary>
 		[iOS (18, 0), MacCatalyst (18, 0)]
 		ThirdPartyAttachment,
 	}
@@ -1928,7 +1937,7 @@ namespace Intents {
 		CredentialsUnverified = 1,
 		/// <summary>The payer had no account.</summary>
 		NoAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The selected payer does not have a valid handle for the payment request.</summary>
 		NoValidHandle,
 	}
 
@@ -1962,9 +1971,9 @@ namespace Intents {
 		FailureCredentialsUnverified,
 		/// <summary>Developers should use this code to indicate a failure in finding the account.</summary>
 		FailureAccountNotFound,
-		/// <summary>To be added.</summary>
+		/// <summary>The account search failed because the user must accept the terms and conditions.</summary>
 		FailureTermsAndConditionsAcceptanceRequired,
-		/// <summary>To be added.</summary>
+		/// <summary>The account search failed because the user is not eligible to use the service.</summary>
 		FailureNotEligible,
 	}
 
@@ -1996,12 +2005,14 @@ namespace Intents {
 		Offline,
 		/// <summary>Indicates that the recipient was not enabled in the messaging service.</summary>
 		MessagingServiceNotEnabledForRecipient,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient does not have a handle that the messaging service can use.</summary>
 		NoValidHandle,
-		/// <summary>To be added.</summary>
+		/// <summary>The handle requested for the recipient is not valid for the messaging service.</summary>
 		RequestedHandleInvalid,
-		/// <summary>To be added.</summary>
+		/// <summary>The recipient has no handle matching the requested label.</summary>
 		NoHandleForLabel,
+		/// <summary>The app must authenticate the user before it can resolve the recipient.</summary>
+		[iOS (17, 0), Mac (14, 0), MacCatalyst (17, 0)]
 		RequiringInAppAuthentication,
 	}
 
@@ -2027,7 +2038,7 @@ namespace Intents {
 		InsufficientFunds,
 		/// <summary>Indicates that the payee has no account.</summary>
 		NoAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The selected payee does not have a valid handle for receiving the payment.</summary>
 		NoValidHandle,
 	}
 
@@ -2099,14 +2110,15 @@ namespace Intents {
 		Completed,
 	}
 
+	/// <summary>Specifies whether a task supports being marked complete.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INTaskType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Whether the task supports completion is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The task does not support being marked complete.</summary>
 		NotCompletable,
-		/// <summary>To be added.</summary>
+		/// <summary>The task can be marked complete.</summary>
 		Completable,
 	}
 
@@ -2148,11 +2160,11 @@ namespace Intents {
 		RequestPayment,
 		/// <summary>The code makes a payment.</summary>
 		SendPayment,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for transit that does not specify a particular mode.</summary>
 		Transit,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for bus travel.</summary>
 		Bus,
-		/// <summary>To be added.</summary>
+		/// <summary>A visual code for subway travel.</summary>
 		Subway,
 	}
 
@@ -2235,16 +2247,17 @@ namespace Intents {
 		FailureMaxStreamLimitReached = 11,
 	}
 
+	/// <summary>Specifies how media playback repeats.</summary>
 	[TV (14, 0), NoMac]
 	[Native]
 	public enum INPlaybackRepeatMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The repeat setting is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Plays the media without repeating it.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the entire playback queue.</summary>
 		All,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats the current item.</summary>
 		One,
 	}
 
@@ -2274,21 +2287,23 @@ namespace Intents {
 		PhysicalActivityIncomplete,
 	}
 
+	/// <summary>Controls how the system predicts upcoming media actions for an app.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INUpcomingMediaPredictionMode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses the system's default media prediction behavior.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Limits media predictions to intents the app explicitly suggests.</summary>
 		OnlyPredictSuggestedIntents = 1,
 	}
 
+	/// <summary>Specifies whether a relevant shortcut provides information or performs an action.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum INRelevantShortcutRole : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The shortcut performs an action.</summary>
 		Action,
-		/// <summary>To be added.</summary>
+		/// <summary>The shortcut provides information.</summary>
 		Information,
 	}
 
@@ -2934,6 +2949,7 @@ namespace Intents {
 	/// <summary>Enumerates Intents / SiriKit intent types.</summary>
 	[NoTV]
 	public enum INIntentIdentifier {
+		/// <summary>No native intent identifier is associated with the value.</summary>
 		[Field (null)]
 		None = -1,
 
@@ -3066,14 +3082,17 @@ namespace Intents {
 		[Field ("INGetRideStatusIntentIdentifier")]
 		GetRideStatus,
 
+		/// <summary>Identifies the intent to start a call.</summary>
 		[NoMac, iOS (14, 0)]
 		[Field ("INStartCallIntentIdentifier")]
 		StartCall,
 
+		/// <summary>Identifies the intent to answer an incoming call.</summary>
 		[NoTV, iOS (16, 2)]
 		[Field ("INAnswerCallIntentIdentifier")]
 		AnswerCall,
 
+		/// <summary>Identifies the intent to end a call.</summary>
 		[NoTV, iOS (16, 2)]
 		[Field ("INHangUpCallIntentIdentifier")]
 		HangUpCall,
@@ -3122,6 +3141,7 @@ namespace Intents {
 		[Field ("INPersonHandleLabelOther")]
 		Other,
 
+		/// <summary>Labels a person's contact handle as a school contact.</summary>
 		[iOS (14, 0)]
 		[Field ("INPersonHandleLabelSchool")]
 		School,
@@ -3189,10 +3209,12 @@ namespace Intents {
 		[Field ("INPersonRelationshipManager")]
 		Manager,
 
+		/// <summary>Identifies the person referred to as a son.</summary>
 		[NoTV]
 		[Field ("INPersonRelationshipSon")]
 		Son,
 
+		/// <summary>Identifies the person referred to as a daughter.</summary>
 		[NoTV]
 		[Field ("INPersonRelationshipDaughter")]
 		Daughter,
@@ -3274,15 +3296,15 @@ namespace Intents {
 		[Field ("INWorkoutNameIdentifierExercise")]
 		Exercise,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a hiking workout.</summary>
 		[Field ("INWorkoutNameIdentifierHike")]
 		Hike,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a workout that alternates high-intensity exercise with recovery intervals.</summary>
 		[Field ("INWorkoutNameIdentifierHighIntensityIntervalTraining")]
 		HighIntensityIntervalTraining,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a swimming workout.</summary>
 		[Field ("INWorkoutNameIdentifierSwim")]
 		Swim,
 	}

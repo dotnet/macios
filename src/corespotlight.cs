@@ -2746,7 +2746,9 @@ namespace CoreSpotlight {
 #else
 	public enum CSSearchQuerySourceOptions : long {
 #endif
+		/// <summary>The query searches the default sources.</summary>
 		Default = 0,
+		/// <summary>The query can also search mail. This requires the <c>com.apple.corespotlight.search.allow.mail</c> entitlement.</summary>
 		AllowMail = 1 << 0,
 	}
 

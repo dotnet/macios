@@ -41,11 +41,13 @@ namespace VideoSubscriberAccount {
 		UserCancelled = 2,
 		/// <summary>A transient error has occurred.</summary>
 		ServiceTemporarilyUnavailable = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The user's subscription provider didn't allow the request. For example, the subscription tier doesn't include the requested resource, or the user must sign in again but the request doesn't allow interruption.</summary>
 		ProviderRejected = 4,
 		/// <summary>The provider does not recognize the verification token provided by the app.</summary>
 		InvalidVerificationToken = 5,
+		/// <summary>The system rejected the request.</summary>
 		Rejected = 6,
+		/// <summary>The TV provider feature isn't supported in the device's current region.</summary>
 		Unsupported = 7,
 	}
 
@@ -64,12 +66,15 @@ namespace VideoSubscriberAccount {
 	}
 
 #if !XAMCORE_5_0
+	/// <summary>Enumerates options for querying user accounts. Use <see cref="VSUserAccountQueryOptions" /> instead.</summary>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete ("Use 'VSUserAccountQueryOptions' instead.")]
 	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
 	[Native]
 	enum VSUserAccountQueryOption : ulong {
+		/// <summary>Return only the user accounts registered on the current device.</summary>
 		None = 0,
+		/// <summary>Also return the user accounts registered on other devices signed in to the user's iCloud account.</summary>
 		AllDevices,
 	}
 #endif // !XAMCORE_5_0
@@ -468,17 +473,18 @@ namespace VideoSubscriberAccount {
 		Api,
 	}
 
+	/// <summary>Enumerates the levels of access a subscriber has to content.</summary>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[NoMacCatalyst]
 	[Native]
 	public enum VSSubscriptionAccessLevel : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The default access level. Setting a subscription with this access level raises an exception.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber has access to content that is offered for free to users with a valid account.</summary>
 		FreeWithAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber also has access to content that is offered as part of a paid subscription.</summary>
 		Paid,
 	}
 

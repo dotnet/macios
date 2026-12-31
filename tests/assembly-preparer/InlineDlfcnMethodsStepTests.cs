@@ -8,11 +8,11 @@ namespace AssemblyPreparerTests;
 
 public class InlineDlfcnMethodsStepTests : BaseClass {
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void MarkedTest (ApplePlatform platform, bool isCoreCLR)
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void MarkedTest (ApplePlatform platform)
 	{
 		var code = @"
 		using System;
@@ -27,7 +27,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 			}
 		}";
 
-		AssertPrepare (platform, isCoreCLR, code, out var assemblyDefinition);
+		AssertPrepare (platform, code, out var assemblyDefinition);
 
 		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
 		var platformReference = assemblyDefinition.MainModule.AssemblyReferences.Single (v => v.Name == $"Microsoft.{platform.AsString ()}");
@@ -53,11 +53,51 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 	}
 
 	[Test]
-	[TestCase (ApplePlatform.MacCatalyst, false)]
-	[TestCase (ApplePlatform.iOS, false)]
-	[TestCase (ApplePlatform.TVOS, false)]
-	[TestCase (ApplePlatform.MacOSX, true)]
-	public void HotReloadCompatibleBuildLeavesReloadableAssemblyUnmodified (ApplePlatform platform, bool isCoreCLR)
+	public void HelperNamesDoNotCollide ()
+	{
+		// The value getter for 'Foo' and the address getter for 'Foo_IntPtr' must be different methods.
+		var code = @"
+		using System;
+		using Foundation;
+		using ObjCRuntime;
+
+		class MyClass : NSObject {
+			IntPtr GetValue () => Dlfcn.GetIntPtr (IntPtr.Zero, ""Foo"");
+			IntPtr GetAddress () => Dlfcn.dlsym (IntPtr.Zero, ""Foo_IntPtr"");
+		}";
+
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, code, out var assemblyDefinition, inlineDlfcnMethods: "strict");
+
+		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
+
+		static MethodDefinition GetCalledDlfcnMethod (MethodDefinition method)
+		{
+			var call = method.Body.Instructions.Single (v => v.OpCode == OpCodes.Call && v.Operand is MethodReference mr && mr.DeclaringType.Name == "Dlfcn");
+			return ((MethodReference) call.Operand).Resolve ();
+		}
+
+		static string GetPInvokeName (MethodDefinition method)
+		{
+			var pinvoke = GetCalledDlfcnMethod (method);
+			Assert.That (pinvoke.IsPInvokeImpl, Is.True, $"Expected {method} to call a P/Invoke, but it calls {pinvoke}");
+			return pinvoke.Name;
+		}
+
+		var valueHelper = GetCalledDlfcnMethod (type.Methods.Single (v => v.Name == "GetValue"));
+		var addressHelper = GetCalledDlfcnMethod (type.Methods.Single (v => v.Name == "GetAddress"));
+
+		Assert.Multiple (() => {
+			Assert.That (GetPInvokeName (GetCalledDlfcnMethod (valueHelper)), Is.EqualTo ("xamarin_Dlfcn_Foo_Native"), "Value helper");
+			Assert.That (GetPInvokeName (addressHelper), Is.EqualTo ("xamarin_Dlfcn_Foo_IntPtr_Native"), "Address helper");
+		});
+	}
+
+	[Test]
+	[TestCase (ApplePlatform.MacCatalyst)]
+	[TestCase (ApplePlatform.iOS)]
+	[TestCase (ApplePlatform.TVOS)]
+	[TestCase (ApplePlatform.MacOSX)]
+	public void HotReloadCompatibleBuildLeavesReloadableAssemblyUnmodified (ApplePlatform platform)
 	{
 		// A [Field] symbol referenced via Dlfcn, exactly the shape that compatibility-mode inlining
 		// (the default for Debug builds) would normally collect as a native symbol.
@@ -77,7 +117,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		// The test assembly is a reloadable (Copy) assembly, and we're building for Hot Reload compatibility,
 		// so the assembly must be left byte-unmodified: no inlining, no generated P/Invokes or helper members.
 		// Use compatibility mode (the Debug default) so the referenced [Field] symbol is eligible for collection.
-		var modified = AssertPrepare (platform, isCoreCLR, RegistrarMode.Dynamic, code, out var assemblyDefinition, out var preparer, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy", inlineDlfcnMethods: "compatibility");
+		var modified = AssertPrepare (platform, RegistrarMode.Dynamic, code, out var assemblyDefinition, out var preparer, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy", inlineDlfcnMethods: "compatibility");
 		Assert.That (modified, Is.False, "The reloadable assembly must not be modified.");
 
 		var type = assemblyDefinition.MainModule.Types.Single (v => v.Name == "MyClass");
@@ -114,7 +154,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		}";
 
 		// Strict mode ensures the platform's Dlfcn calls would collect symbols if it were scanned.
-		var modified = AssertPrepare (ApplePlatform.iOS, false, RegistrarMode.Dynamic, code, out _, out var preparer,
+		var modified = AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, code, out _, out var preparer,
 			hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy", inlineDlfcnMethods: "strict",
 			extraConfig: "AreAnyAssembliesTrimmed=false\nPublishTrimmed=false");
 
@@ -128,7 +168,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 	[Test]
 	public void HotReloadCompatibleBuildStillInlinesTrimmedPlatformAssembly ()
 	{
-		AssertPrepare (ApplePlatform.iOS, false, RegistrarMode.Dynamic, "class MyClass {}", out _, out var preparer,
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, "class MyClass {}", out _, out var preparer,
 			hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy", inlineDlfcnMethods: "strict");
 
 		Assert.That (preparer.Configuration.InlinedDlfcnFields.TryGetValue ("Microsoft.iOS", out var inlinedFields), Is.True);
@@ -138,7 +178,7 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 	[Test]
 	public void NonHotReloadBuildStillInlinesUntrimmedPlatformAssembly ()
 	{
-		AssertPrepare (ApplePlatform.iOS, false, RegistrarMode.Dynamic, "class MyClass {}", out _, out var preparer,
+		AssertPrepare (ApplePlatform.iOS, RegistrarMode.Dynamic, "class MyClass {}", out _, out var preparer,
 			testAssemblyTrimMode: "copy", inlineDlfcnMethods: "strict",
 			extraConfig: "AreAnyAssembliesTrimmed=false\nPublishTrimmed=false");
 

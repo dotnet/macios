@@ -14,14 +14,13 @@ namespace CoreFoundation {
 	///     <remarks>To be added.</remarks>
 	public partial class CFBundle : NativeObject {
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>The type of a bundle, as reported by its package type code (<c>CFBundlePackageType</c>).</summary>
 		public enum PackageType {
-			/// <summary>To be added.</summary>
+			/// <summary>An application bundle (package type <c>APPL</c>).</summary>
 			Application,
-			/// <summary>To be added.</summary>
+			/// <summary>A framework bundle (package type <c>FMWK</c>).</summary>
 			Framework,
-			/// <summary>To be added.</summary>
+			/// <summary>Any other bundle, such as a loadable bundle or plug-in (package type <c>BNDL</c> or an unrecognized type).</summary>
 			Bundle,
 		}
 

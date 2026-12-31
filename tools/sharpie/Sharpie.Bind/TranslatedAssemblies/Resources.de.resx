@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Die Fehlermeldung für den Code {0} wurde nicht gefunden. Melden Sie diese fehlende Meldung auf GitHub unter https://github.com/dotnet/macios/issues/new.</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Ein unerwarteter Fehler ist aufgetreten: {0}. Füllen Sie einen Fehlerbericht unter https://github.com/dotnet/macios/issues aus.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Nicht unterstütztes Konstrukt: {0}. Generierte Bindungen sind möglicherweise unvollständig. Melden Sie ein Problem bei https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Das Ausgabeverzeichnis muss angegeben werden.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Fehler beim Analysieren der Übersetzungseinheit (Fehler: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Fehler beim Erstellen der Übersetzungseinheit aus unbekannten Gründen. Melden Sie ein Problem bei https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Fehler bei der Kompilierung: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Fehler beim Berechnen des Plattformassemblyspeicherorts für die Plattform {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Der Assemblypfad der berechneten Plattform ist für die Plattform {0}nicht vorhanden: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Fehler beim Berechnen des Toolkettenpfads für die Plattform „{0}“: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Fehler beim SDK-Pfad („xcrun --show-sdk-path“ fehlgeschlagen): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Der Pfad zum Ressourcenverzeichnis von Clang ist erforderlich.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Das angegebene Clang-Ressourcenverzeichnis ist nicht vorhanden: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Das Clang-Ressourcenverzeichnis wurde nicht gefunden, da es nicht so aussieht, als ob wir es in einem NuGet ausführen.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Das Clang-Ressourcenverzeichnis wurde nicht gefunden, da das Verzeichnis {0} nicht vorhanden ist.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>Das Framework „{0}“ wurde in der Liste der ausgeschlossenen Frameworks angegeben, aber nicht im SDK gefunden.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Unbekanntes Argument: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Es kann nicht sowohl ein Quellframework als auch eine Quelldatei angegeben werden.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>Das Framework „{0}“ ist nicht vorhanden.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>Das Framework „{0}“ verfügt nicht über einen Regenschirmheader oder keine Modulzuordnung.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Interner Fehler: {0}. Melden Sie ein Problem bei https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Während der Kompilierung ist eine Warnung aufgetreten: {0}</value>
+	</data>
+</root>

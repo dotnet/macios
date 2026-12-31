@@ -9,8 +9,48 @@
 #include <unistd.h>
 #include <zlib.h>
 #include "libtest.h"
+#include "../../runtime/native-support.h"
+
+int
+x_test_format_diagnostic (const char *text, char *buffer, size_t capacity)
+{
+	int descriptors [2];
+	if (pipe (descriptors) != 0)
+		return -1;
+	int result = xamarin_write_formatted (descriptors [1], "%s: %i\n", text, 42);
+	close (descriptors [1]);
+	ssize_t count = read (descriptors [0], buffer, capacity - 1);
+	close (descriptors [0]);
+	if (count < 0)
+		return -1;
+	buffer [count] = 0;
+	return result;
+}
+
+int
+x_test_error_description (int error, char *buffer, size_t size)
+{
+	errno = EBUSY;
+	struct XamarinErrorDescription description = xamarin_error_description (error);
+	int saved_errno = errno;
+	strlcpy (buffer, description.text, size);
+	return saved_errno;
+}
 
 NSString *x_GlobalString = @"There's nothing cruvus here!";
+
+@implementation StructArrayTest
+-(void) recordPoints: (CGPoint *) points count: (NSInteger) count
+{
+	_callCount++;
+	_lastCount = count;
+	_lastBufferWasNull = points == NULL;
+}
+-(void) recordNullablePoints: (CGPoint *) points count: (NSInteger) count
+{
+	[self recordPoints: points count: count];
+}
+@end
 
 // Strong enum
 NSString *StrongEnumA = @"A";

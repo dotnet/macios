@@ -91,22 +91,37 @@ namespace AccessorySetupKit {
 		ASAccessoryWiFiAwarePairedDeviceId WifiAwarePairedDeviceId { get; }
 	}
 
+	/// <summary>Enumerates the kinds of event that an accessory session reports.</summary>
 	[Native]
 	[iOS (18, 0)]
 	public enum ASAccessoryEventType : long {
+		/// <summary>An unknown event occurred. This is a placeholder value for initializing event types.</summary>
 		Unknown = 0,
+		/// <summary>The discovery session activated.</summary>
 		Activated = 10,
+		/// <summary>The discovery session was invalidated.</summary>
 		Invalidated = 11,
+		/// <summary>The migration of an accessory completed.</summary>
 		MigrationComplete = 20,
+		/// <summary>The session added an accessory.</summary>
 		AccessoryAdded = 30,
+		/// <summary>The session removed an accessory.</summary>
 		AccessoryRemoved = 31,
+		/// <summary>The properties of an accessory changed.</summary>
 		AccessoryChanged = 32,
+		/// <summary>The session discovered an accessory. The app only receives this event if its picker uses the filter discovery results option.</summary>
 		Discovered = 33,
+		/// <summary>The discovery session picker appeared.</summary>
 		PickerDidPresent = 40,
+		/// <summary>The discovery session picker was dismissed.</summary>
 		PickerDidDismiss = 50,
+		/// <summary>The discovery session picker started bridging with an accessory.</summary>
 		PickerSetupBridging = 60,
+		/// <summary>The discovery session picker setup failed.</summary>
 		PickerSetupFailed = 70,
+		/// <summary>The discovery session picker started pairing with a Bluetooth accessory.</summary>
 		PickerSetupPairing = 80,
+		/// <summary>The discovery session picker started renaming an accessory.</summary>
 		PickerSetupRename = 90,
 	}
 
@@ -387,6 +402,8 @@ namespace AccessorySetupKit {
 		[Export ("defaultSettings")]
 		ASPickerDisplaySettings DefaultSettings { get; }
 
+		/// <summary>Gets or sets the discovery timeout.</summary>
+		/// <value>The discovery timeout, in seconds.</value>
 		[Export ("discoveryTimeout")]
 		double DiscoveryTimeout { get; set; }
 
@@ -397,18 +414,26 @@ namespace AccessorySetupKit {
 
 	[Static]
 	partial interface ASPickerDisplaySettingsDiscoveryTimeout {
+		/// <summary>Gets the short discovery timeout.</summary>
+		/// <value>A short discovery timeout, in seconds.</value>
 		[iOS (26, 0)]
 		[Field ("ASPickerDisplaySettingsDiscoveryTimeoutShort")]
 		double Short { get; }
 
+		/// <summary>Gets the medium discovery timeout.</summary>
+		/// <value>A medium discovery timeout, in seconds.</value>
 		[iOS (26, 0)]
 		[Field ("ASPickerDisplaySettingsDiscoveryTimeoutMedium")]
 		double Medium { get; }
 
+		/// <summary>Gets the long discovery timeout.</summary>
+		/// <value>A long discovery timeout, in seconds.</value>
 		[iOS (26, 0)]
 		[Field ("ASPickerDisplaySettingsDiscoveryTimeoutLong")]
 		double Long { get; }
 
+		/// <summary>Gets the value for an unbounded discovery timeout.</summary>
+		/// <value>A value that disables the discovery timeout; finite discovery timeouts are measured in seconds.</value>
 		[iOS (26, 1)]
 		[Field ("ASPickerDisplaySettingsDiscoveryTimeoutUnbounded")]
 		double Unbounded { get; }

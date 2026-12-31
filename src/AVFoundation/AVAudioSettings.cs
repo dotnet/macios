@@ -28,6 +28,7 @@
 
 using CoreFoundation;
 using AudioToolbox;
+using System.Runtime.InteropServices;
 
 #nullable enable
 
@@ -311,11 +312,24 @@ namespace AVFoundation {
 			}
 		}
 
-		/// <summary>Represents channel layout information for playback.</summary>
-		///         <value>
-		///         </value>
-		///         <remarks>The property uses constant AVChannelLayoutKey value to access the underlying dictionary.</remarks>
-		public AudioChannelLayout ChannelLayout {
+		/// <summary>Gets or sets the audio channel layout.</summary>
+		/// <value>The channel layout, or <see langword="null" /> if not set. Setting <see langword="null" /> removes the entry.</value>
+		/// <exception cref="InvalidOperationException">The stored data does not contain a complete channel layout.</exception>
+		/// <remarks>The layout is stored as data under the AVChannelLayoutKey dictionary key.</remarks>
+		public unsafe AudioChannelLayout? ChannelLayout {
+			get {
+				var data = GetNativeValue<NSData> (AVAudioSettings.AVChannelLayoutKey);
+				if (data is null)
+					return null;
+				if (data.Length < 12)
+					throw new InvalidOperationException ("The channel layout data is missing its header.");
+				var channelCount = Marshal.ReadInt32 (data.Bytes, 8);
+				if (channelCount < 0 || (nuint) channelCount > (data.Length - 12) / (nuint) sizeof (AudioChannelDescription))
+					throw new InvalidOperationException ("The channel layout data is missing channel descriptions.");
+				var layout = AudioChannelLayout.FromHandle (data.Bytes);
+				GC.KeepAlive (data);
+				return layout;
+			}
 			set {
 				SetNativeValue (AVAudioSettings.AVChannelLayoutKey, value is null ? null : value.AsData ());
 			}

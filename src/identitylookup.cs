@@ -13,7 +13,6 @@ namespace IdentityLookup {
 	/// <summary>Enumerates actions that can be taken in response to a message.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum ILMessageFilterAction : long {
 		/// <summary>Indicates that there is not enough information to choose an action.</summary>
@@ -22,36 +21,35 @@ namespace IdentityLookup {
 		Allow = 1,
 		/// <summary>Indicates that the message will be filtered.</summary>
 		Junk = 2,
+		/// <summary>Filters the message into the promotions category instead of showing it normally.</summary>
 		[iOS (14, 0)]
-		[Introduced (PlatformName.MacCatalyst, 14, 0)]
 		Promotion = 3,
+		/// <summary>Filters the message into the transactions category instead of showing it normally.</summary>
 		[iOS (14, 0)]
-		[Introduced (PlatformName.MacCatalyst, 14, 0)]
 		Transaction = 4,
 	}
 
+	/// <summary>Errors that can occur when a message filter extension defers a query to its server.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("ILMessageFilterErrorDomain")]
 	[Native]
 	public enum ILMessageFilterError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>A system error prevented the extension from completing the request.</summary>
 		System = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension's server URL is missing from its <c>Info.plist</c> or is invalid.</summary>
 		InvalidNetworkUrl = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The containing app is not authorized to let the extension contact the configured server.</summary>
 		NetworkUrlUnauthorized = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The request to the message filter server failed.</summary>
 		NetworkRequestFailed = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The extension has already deferred this message filter query to the server.</summary>
 		RedundantNetworkDeferral = 5,
 	}
 
 	/// <summary>Enumerates message classification actions.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum ILClassificationAction : long {
 		/// <summary>Indicates that no action should be taken.</summary>
@@ -64,28 +62,41 @@ namespace IdentityLookup {
 		ReportJunkAndBlockSender = 3,
 	}
 
-	[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+	/// <summary>Enumerates the sub-actions to take in response to a received message.</summary>
+	[NoTV, NoMac, iOS (16, 0)]
 	[Native]
 	public enum ILMessageFilterSubAction : long {
+		/// <summary>Not enough information to decide on an action. In a query response, the message is shown normally.</summary>
 		None = 0,
+		/// <summary>Prevents the message from being shown normally and filters it as an Other transactional message.</summary>
 		TransactionalOthers = 10000,
+		/// <summary>Prevents the message from being shown normally and filters it as a finance message.</summary>
 		TransactionalFinance = 10001,
+		/// <summary>Prevents the message from being shown normally and filters it as an Orders (e-commerce) message.</summary>
 		TransactionalOrders = 10002,
+		/// <summary>Prevents the message from being shown normally and filters it as a reminder message.</summary>
 		TransactionalReminders = 10003,
+		/// <summary>Prevents the message from being shown normally and filters it as a health message.</summary>
 		TransactionalHealth = 10004,
+		/// <summary>Prevents the message from being shown normally and filters it as a weather message.</summary>
 		TransactionalWeather = 10005,
+		/// <summary>Prevents the message from being shown normally and filters it as a carrier message.</summary>
 		TransactionalCarrier = 10006,
+		/// <summary>Prevents the message from being shown normally and filters it as a rewards message.</summary>
 		TransactionalRewards = 10007,
+		/// <summary>Prevents the message from being shown normally and filters it as a government message.</summary>
 		TransactionalPublicServices = 10008,
+		/// <summary>Prevents the message from being shown normally and filters it as an Other promotional message.</summary>
 		PromotionalOthers = 20000,
+		/// <summary>Prevents the message from being shown normally and filters it as an offers message.</summary>
 		PromotionalOffers = 20001,
+		/// <summary>Prevents the message from being shown normally and filters it as a coupons message.</summary>
 		PromotionalCoupons = 20002,
 	}
 
 	/// <summary>Base class for message filter extensions.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface ILMessageFilterExtension {
@@ -94,7 +105,6 @@ namespace IdentityLookup {
 	/// <summary>Represents the extension context for a message filter.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSExtensionContext))]
 	interface ILMessageFilterExtensionContext {
@@ -118,7 +128,6 @@ namespace IdentityLookup {
 	/// <summary>Interface that is used by a message filter extension to respond to queries.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface ILMessageFilterQueryHandling {
 
@@ -135,7 +144,6 @@ namespace IdentityLookup {
 	/// <summary>Represents a request to a message filter to examine a message from an unknown sender for filtering.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILMessageFilterQueryRequest : NSSecureCoding {
@@ -146,7 +154,7 @@ namespace IdentityLookup {
 		[NullAllowed, Export ("messageBody")]
 		string MessageBody { get; }
 
-		[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+		[NoTV, NoMac, iOS (16, 0)]
 		[NullAllowed, Export ("receiverISOCountryCode")]
 		string ReceiverIsoCountryCode { get; }
 	}
@@ -154,7 +162,6 @@ namespace IdentityLookup {
 	/// <summary>Represents a message query response.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface ILMessageFilterQueryResponse : NSSecureCoding {
@@ -162,7 +169,7 @@ namespace IdentityLookup {
 		[Export ("action", ArgumentSemantic.Assign)]
 		ILMessageFilterAction Action { get; set; }
 
-		[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+		[NoTV, NoMac, iOS (16, 0)]
 		[Export ("subAction", ArgumentSemantic.Assign)]
 		ILMessageFilterSubAction SubAction { get; set; }
 	}
@@ -170,7 +177,6 @@ namespace IdentityLookup {
 	/// <summary>Represents a response to a network request by the filter extension.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILNetworkResponse : NSSecureCoding {
@@ -185,7 +191,6 @@ namespace IdentityLookup {
 	/// <summary>A classification request.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ILClassificationRequest))]
 	[DisableDefaultCtor]
 	interface ILCallClassificationRequest : NSSecureCoding {
@@ -197,7 +202,6 @@ namespace IdentityLookup {
 	/// <summary>An incoming call.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ILCommunication))]
 	[DisableDefaultCtor]
 	interface ILCallCommunication {
@@ -210,7 +214,6 @@ namespace IdentityLookup {
 	[Abstract]
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILClassificationRequest : NSSecureCoding {
@@ -220,7 +223,6 @@ namespace IdentityLookup {
 	/// <summary>Handles the classification of messages to mark them as junk, mark them as not junk, and/or to block the sender.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILClassificationResponse : NSSecureCoding {
@@ -228,7 +230,6 @@ namespace IdentityLookup {
 		[Export ("action", ArgumentSemantic.Assign)]
 		ILClassificationAction Action { get; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("userString")]
 		string UserString { get; set; }
 
@@ -245,7 +246,6 @@ namespace IdentityLookup {
 	[Abstract]
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILCommunication : NSSecureCoding {
@@ -263,7 +263,6 @@ namespace IdentityLookup {
 	/// <summary>A request to report a message.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ILClassificationRequest))]
 	[DisableDefaultCtor]
 	interface ILMessageClassificationRequest : NSSecureCoding {
@@ -275,7 +274,6 @@ namespace IdentityLookup {
 	/// <summary>An incoming SMS message.</summary>
 	[NoMac]
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ILCommunication))]
 	[DisableDefaultCtor]
 	interface ILMessageCommunication {
@@ -287,7 +285,7 @@ namespace IdentityLookup {
 		bool IsEqualTo (ILMessageCommunication communication);
 	}
 
-	[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[Protocol]
 	interface ILMessageFilterCapabilitiesQueryHandling {
 		[Abstract]
@@ -295,7 +293,7 @@ namespace IdentityLookup {
 		void HandleQueryRequest (ILMessageFilterCapabilitiesQueryRequest capabilitiesQueryRequest, ILMessageFilterExtensionContext context, Action<ILMessageFilterCapabilitiesQueryResponse> completion);
 	}
 
-	[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ILMessageFilterCapabilitiesQueryResponse : NSSecureCoding {
 		[BindAs (typeof (ILMessageFilterSubAction []))]
@@ -307,7 +305,7 @@ namespace IdentityLookup {
 		NSNumber [] PromotionalSubActions { get; set; }
 	}
 
-	[NoTV, NoMac, MacCatalyst (16, 0), iOS (16, 0)]
+	[NoTV, NoMac, iOS (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ILMessageFilterCapabilitiesQueryRequest : NSSecureCoding {

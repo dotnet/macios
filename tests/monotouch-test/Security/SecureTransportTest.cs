@@ -7,6 +7,7 @@
 // Copyright 2014 Xamarin Inc.
 //
 
+using System.Collections.Generic;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
@@ -27,6 +28,26 @@ namespace MonoTouchFixtures.Security {
 
 		const int errSecParam = -50;
 		const int errSecAllocate = -108;
+
+		[Test]
+		public void SetCertificateEnumeratesOnce ()
+		{
+			using var identity = IdentityTest.GetIdentity ();
+			using var certificate = identity.Certificate;
+			using var ssl = new SslContext (SslProtocolSide.Client, SslConnectionType.Stream);
+			var enumerationCount = 0;
+
+			IEnumerable<SecCertificate> Certificates ()
+			{
+				enumerationCount++;
+				if (enumerationCount > 1)
+					throw new InvalidOperationException ("The certificate sequence was enumerated more than once.");
+				yield return certificate;
+			}
+
+			Assert.That (ssl.SetCertificate (identity, Certificates ()), Is.EqualTo (SslStatus.Success), "SetCertificate");
+			Assert.That (enumerationCount, Is.EqualTo (1), "Enumeration count");
+		}
 
 		[Test]
 		public void StreamDefaults ()

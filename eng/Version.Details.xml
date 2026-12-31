@@ -43,21 +43,21 @@
       <Sha>23eb1c2c9465fe76c810c8a69982c1254161f4b0</Sha>
     </Dependency>
     <!-- This is a subscription of the .NET 10/Xcode 27.3 versions of our packages -->
-    <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_27.3" Version="27.3.10078">
+    <Dependency Name="Microsoft.MacCatalyst.Sdk.net10.0_27.3" Version="27.3.10080">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>1aadd7d8d0a2d6295a40b0fed679ace0c9298ee6</Sha>
+      <Sha>ba2eabb98ae969ceee411bb34336321c09c271ca</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.macOS.Sdk.net10.0_27.3" Version="27.3.10078">
+    <Dependency Name="Microsoft.macOS.Sdk.net10.0_27.3" Version="27.3.10080">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>1aadd7d8d0a2d6295a40b0fed679ace0c9298ee6</Sha>
+      <Sha>ba2eabb98ae969ceee411bb34336321c09c271ca</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.iOS.Sdk.net10.0_27.3" Version="27.3.10078">
+    <Dependency Name="Microsoft.iOS.Sdk.net10.0_27.3" Version="27.3.10080">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>1aadd7d8d0a2d6295a40b0fed679ace0c9298ee6</Sha>
+      <Sha>ba2eabb98ae969ceee411bb34336321c09c271ca</Sha>
     </Dependency>
-    <Dependency Name="Microsoft.tvOS.Sdk.net10.0_27.3" Version="27.3.10078">
+    <Dependency Name="Microsoft.tvOS.Sdk.net10.0_27.3" Version="27.3.10080">
       <Uri>https://github.com/dotnet/macios</Uri>
-      <Sha>1aadd7d8d0a2d6295a40b0fed679ace0c9298ee6</Sha>
+      <Sha>ba2eabb98ae969ceee411bb34336321c09c271ca</Sha>
     </Dependency>
     <Dependency Name="Microsoft.iOS.Sdk.net11.0_27.2" Version="27.2.11078">
       <Uri>https://github.com/dotnet/macios</Uri>

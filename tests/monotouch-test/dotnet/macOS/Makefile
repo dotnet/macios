@@ -34,7 +34,7 @@ build: $(TARGETS)
 build-specific:
 	$(Q) rm -rf $(TOP)/tests/monotouch-test/dotnet/macOS/bin $(TOP)/tests/monotouch-test/dotnet/macOS/obj
 	$(Q) echo "BUILD    monotouch-test.csproj (binlog: $(abspath $@.binlog))"
-	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(BUILD_PARAMETERS) $(BUILD_ARGUMENTS) /p:UseMonoRuntime=false $(if $(BUILD_ARGUMENTS),,$(UNIVERSAL_BUILD_ARGUMENTS)) $(DOTNET_BUILD_VERBOSITY)
+	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(CONFIG_ARGUMENT) $(BUILD_PARAMETERS) $(BUILD_ARGUMENTS) /p:UseMonoRuntime=false $(if $(BUILD_ARGUMENTS),,$(UNIVERSAL_BUILD_ARGUMENTS)) $(DOTNET_BUILD_VERBOSITY)
 
 exec: $(TARGETS)
 	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/*/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"

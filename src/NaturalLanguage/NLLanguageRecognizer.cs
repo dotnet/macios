@@ -29,9 +29,10 @@ namespace NaturalLanguage {
 
 	public partial class NLLanguageRecognizer {
 
-		/// <summary>Returns the language in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was most likely written.</summary>
+		/// <summary>Returns the language in which the specified text was most likely written.</summary>
 		/// <param name="string">The text to recognize.</param>
-		/// <returns>The language in which the text was most likely written.</returns>
+		/// <returns>The language in which the text was most likely written, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</returns>
+		/// <remarks>Use this method to identify the language of a single piece of text without creating an <see cref="NLLanguageRecognizer" />.</remarks>
 		public static NLLanguage GetDominantLanguage (string @string)
 		{
 			var nsstring = CFString.CreateNative (@string);
@@ -43,8 +44,9 @@ namespace NaturalLanguage {
 			}
 		}
 
-		/// <summary>Returns the most likely languages for the previously processed text, ranked by confidence.</summary>
+		/// <summary>Returns the most likely languages for the text that was analyzed with <see cref="Process(System.String)" />, along with their probabilities.</summary>
 		/// <param name="maxHypotheses">The maximum number of language hypotheses to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by language.</returns>
 		public Dictionary<NLLanguage, double> GetLanguageHypotheses (nuint maxHypotheses)
 		{
 			using (var hypo = GetNativeLanguageHypotheses (maxHypotheses)) {
@@ -52,8 +54,9 @@ namespace NaturalLanguage {
 			}
 		}
 
-		/// <summary>Gets or sets a list of language hints.</summary>
-		/// <value>A list of language hints.</value>
+		/// <summary>Gets or sets the prior probabilities of the languages, as hints for the recognizer.</summary>
+		/// <value>A dictionary of prior probabilities, keyed by language.</value>
+		/// <remarks>Languages that don't have a language identifier, such as <see cref="NLLanguage.Unevaluated" />, are ignored when setting this property.</remarks>
 		public Dictionary<NLLanguage, double> LanguageHints {
 			get {
 				return NLLanguageExtensions.Convert (NativeLanguageHints);

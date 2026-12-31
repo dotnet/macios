@@ -519,8 +519,14 @@
   <data name="BI1131" xml:space="preserve">
 		<value>Atrybutu [NSFastEnumeration] w '{0}' nie można użyć w powiązaniu statycznym ani w kategorii.</value>
 	</data>
+  <data name="BI1132" xml:space="preserve">
+		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+	</data>
   <data name="BI1133" xml:space="preserve">
 		<value>Członek „{0}.{1}” ma parametr typu ReadOnlySpan&lt;char&gt; i nie można go eksportować do środowiska Objective-C. W przypadku przeciążeń typu span przeznaczonych wyłącznie dla kodu zarządzanego użyj elementu [Bind] zamiast [Export].</value>
+	</data>
+  <data name="BI1134" xml:space="preserve">
+		<value>Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}</value>
 	</data>
   <data name="BI1135" xml:space="preserve">
 		<value>Atrybuty dostępności elementu „{0}” są sprzeczne: został on zarówno wprowadzony, jak i oznaczony jako niedostępny w elemencie „{1}”. Usuń jeden ze sprzecznych atrybutów.</value>

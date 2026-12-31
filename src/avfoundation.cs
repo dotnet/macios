@@ -159,7 +159,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaTypes {
 		/// <summary>Indicates video.</summary>
 		[Field ("AVMediaTypeVideo")]
@@ -202,10 +201,12 @@ namespace AVFoundation {
 		[Field ("AVMediaTypeDepthData")]
 		DepthData = 10,
 
+		/// <summary>Indicates an auxiliary picture track, which contains video samples that aren't meant to be displayed.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaTypeAuxiliaryPicture")]
 		AuxiliaryPicture = 11,
 
+		/// <summary>Indicates haptic content.</summary>
 		[Field ("AVMediaTypeHaptic")]
 		Haptic = 12,
 	}
@@ -290,7 +291,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media characteristics.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaCharacteristics {
 		/// <summary>Indicates visual media.</summary>
 		[Field ("AVMediaCharacteristicVisual")]
@@ -352,40 +352,50 @@ namespace AVFoundation {
 		[Field ("AVMediaCharacteristicVoiceOverTranslation")]
 		VoiceOverTranslation = 14,
 
+		/// <summary>Indicates content that the content author marked as original to the main production, as opposed to translated or other derived content.</summary>
 		[Field ("AVMediaCharacteristicIsOriginalContent")]
 		IsOriginalContent = 15,
 
+		/// <summary>Indicates a track that contains HDR video.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaCharacteristicContainsHDRVideo")]
 		ContainsHdrVideo = 16,
 
+		/// <summary>Indicates a track that contains an alpha channel.</summary>
 		[Field ("AVMediaCharacteristicContainsAlphaChannel")]
 		ContainsAlphaChannel = 17,
 
+		/// <summary>Indicates a video track that carries extra stereoscopic metadata, which can affect how stereoscopic views are interpreted. This doesn't mean that the video itself contains stereoscopic views; for that, see <see cref="ContainsStereoMultiviewVideo" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicCarriesVideoStereoMetadata")]
 		CarriesVideoStereoMetadata = 18,
 
+		/// <summary>Indicates a track that contains stereoscopic video in a multiview compression format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicContainsStereoMultiviewVideo")]
 		ContainsStereoMultiviewVideo = 19,
 
+		/// <summary>Indicates audio that has been processed to make speech easier to understand.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicEnhancesSpeechIntelligibility")]
 		EnhancesSpeechIntelligibility = 20,
 
+		/// <summary>Indicates a video track that carries information about its horizontal field of view.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicIndicatesHorizontalFieldOfView")]
 		IndicatesHorizontalFieldOfView = 21,
 
+		/// <summary>Indicates haptic content that the content author marked as providing minimal tactile stimulation.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicTactileMinimal")]
 		TactileMinimal = 22,
 
+		/// <summary>Indicates a video track that should be displayed with a non-rectilinear projection, such as an equirectangular projection. The format description of the track specifies the exact kind of projection.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicIndicatesNonRectilinearProjection")]
 		IndicatesNonRectilinearProjection = 23,
 
+		/// <summary>Indicates a track that was generated automatically by a machine, as opposed to content authored by a human.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicMachineGenerated")]
 		MachineGenerated = 24,
@@ -397,34 +407,34 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates metadata formats.</summary>
 	enum AVMetadataFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>HTTP Live Streaming metadata.</summary>
 		[Field ("AVMetadataFormatHLSMetadata")]
 		FormatHlsMetadata = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>iTunes metadata.</summary>
 		[Field ("AVMetadataFormatiTunesMetadata")]
 		FormatiTunesMetadata = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ID3 metadata.</summary>
 		[Field ("AVMetadataFormatID3Metadata")]
 		FormatID3Metadata = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ISO user data.</summary>
 		[Field ("AVMetadataFormatISOUserData")]
 		FormatISOUserData = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>QuickTime user data.</summary>
 		[Field ("AVMetadataFormatQuickTimeUserData")]
 		FormatQuickTimeUserData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Metadata of unknown origin, for example metadata provided by a generic interface such as the AudioToolbox audio file API.</summary>
 		[Field ("AVMetadataFormatUnknown")]
 		Unknown = 5,
 	}
 
 	/// <summary>Enumerates universal type information for AVFoundation file types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVFileTypes {
 		/// <summary>Indicates the Apple QuickTime Movie format</summary>
 		[Field ("AVFileTypeQuickTimeMovie")]
@@ -438,7 +448,7 @@ namespace AVFoundation {
 		[Field ("AVFileTypeAppleM4V")]
 		AppleM4V = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates the 3GPP format.</summary>
 		[Field ("AVFileType3GPP")]
 		ThreeGpp = 3,
 
@@ -510,23 +520,28 @@ namespace AVFoundation {
 		[Field ("AVFileTypeTIFF")]
 		Tiff = 20,
 
+		/// <summary>Indicates the Apple iTunes Timed Text (iTT) caption format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeAppleiTT")]
 		AppleiTT = 21,
 
+		/// <summary>Indicates the Scenarist Closed Caption (SCC) format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeSCC")]
 		Scc = 22,
 
+		/// <summary>Indicates the Apple Haptics Audio Pattern (AHAP) format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVFileTypeAHAP")]
 		Ahap = 23,
 
 		// DICOM = Digital Imaging and Communications in Medicine
+		/// <summary>Indicates the Digital Imaging and Communications in Medicine (DICOM) format.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVFileTypeDICOM")]
 		Dicom = 24,
 
+		/// <summary>Indicates the QuickTime audio format.</summary>
 		[MacCatalyst (26, 1), TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		[Field ("AVFileTypeQuickTimeAudio")]
 		QuickTimeAudio = 25,
@@ -1954,15 +1969,13 @@ namespace AVFoundation {
 		[Export ("AUAudioUnit")]
 		AUAudioUnit AUAudioUnit { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the latency.</summary>
+		/// <value>The latency, in seconds.</value>
 		[Export ("latency")]
 		double Latency { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the output presentation latency.</summary>
+		/// <value>The output presentation latency, in seconds.</value>
 		[Export ("outputPresentationLatency")]
 		double OutputPresentationLatency { get; }
 	}
@@ -1974,8 +1987,7 @@ namespace AVFoundation {
 	[DisableDefaultCtor] // documented as a base class - returned Handle is nil
 	interface AVAudioIONode {
 		/// <summary>The presentation, or hardware, latency.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The presentation latency, in seconds.</value>
 		[Export ("presentationLatency")]
 		double PresentationLatency { get; }
 
@@ -2166,6 +2178,8 @@ namespace AVFoundation {
 		[Export ("numberOfChannels")]
 		nuint NumberOfChannels { get; }
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -2191,13 +2205,14 @@ namespace AVFoundation {
 		[Export ("volume")]
 		float Volume { get; set; } // defined as 'float'
 
-		/// <param name="volume">To be added.</param>
-		///         <param name="duration">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Changes the volume over the specified duration.</summary>
+		/// <param name="volume">The volume.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("setVolume:fadeDuration:")]
 		void SetVolume (float volume, double duration);
 
+		/// <summary>Gets or sets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; set; }
 
@@ -2229,8 +2244,7 @@ namespace AVFoundation {
 		float AveragePower (nuint channelNumber); // defined as 'float'
 
 		/// <summary>A value that increases while the <see cref="AVFoundation.AVAudioPlayer" /> is playing or paused. Used for synchronizing multiple audio players.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The device current time, in seconds.</value>
 		[Export ("deviceCurrentTime")]
 		double DeviceCurrentTime { get; }
 
@@ -2240,21 +2254,20 @@ namespace AVFoundation {
 		[Export ("pan")]
 		float Pan { get; set; } // defined as 'float'
 
-		/// <param name="time">To be added.</param>
-		///         <summary>Begins playback at a certain delay, relative to the current playback time.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>
-		///           <para>The value of <paramref name="time" /> must be greater than or equal to the <see cref="AVFoundation.AVAudioPlayer.DeviceCurrentTime" /> property (use <see cref="AVFoundation.AVAudioPlayer.CurrentTime" /> to move the playhead back in time, if necessary). </para>
-		///           <para>Multiple <see cref="AVFoundation.AVAudioPlayer" />s can be synchronized using this method:</para>
-		///           <example>
-		///             <code lang="csharp lang-csharp"><![CDATA[
+		/// <summary>Schedules playback at the specified device time.</summary>
+		/// <param name="time">The playback start time, in seconds, on the clock used by <see cref="DeviceCurrentTime" />. Must be greater than <see cref="DeviceCurrentTime" />.</param>
+		/// <returns><see langword="true" /> if playback starts successfully; otherwise, <see langword="false" />.</returns>
+		/// <remarks>
+		///   <para>Use a future device time to synchronize multiple players. To change the playback position, set <see cref="CurrentTime" /> instead.</para>
+		///   <example>
+		///     <code lang="csharp"><![CDATA[
 		/// var shortStartDelay = 0.01;
 		/// var now = player.DeviceCurrentTime;
 		/// player.PlayAtTime(now + shortStartDelay);
 		/// player2.PlayAtTime(now + shortStartDelay);
-		///           ]]></code>
-		///           </example>
-		///         </remarks>
+		///     ]]></code>
+		///   </example>
+		/// </remarks>
 		[Export ("playAtTime:")]
 		bool PlayAtTime (double time);
 
@@ -2723,6 +2736,8 @@ namespace AVFoundation {
 		double currentTime { get; }
 #endif
 
+		/// <summary>Gets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; }
 
@@ -2785,8 +2800,7 @@ namespace AVFoundation {
 		bool RecordAt (double time, double duration);
 
 		/// <summary>A value that increases while the <see cref="AVFoundation.AVAudioRecorder" /> is recording or paused. May be used for synchronizing multiple recorders.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The device current time, in seconds.</value>
 		[Export ("deviceCurrentTime")]
 		double DeviceCurrentTime { get; }
 
@@ -3008,12 +3022,10 @@ namespace AVFoundation {
 		[Export ("setPreferredHardwareSampleRate:error:")]
 		bool SetPreferredHardwareSampleRate (double sampleRate, out NSError outError);
 
-		/// <param name="duration">To be added.</param>
-		///         <param name="outError">On failure, this contains the error details.</param>
-		///         <summary>Sets the preferred duration, in seconds, of the IO buffer.</summary>
-		///         <returns>
-		///           <see langword="true" /> if the request was successful, otherwise the outError parameter contains an instance of NSError describing the problem.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Sets the preferred duration, in seconds, of the IO buffer.</summary>
+		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="outError">On failure, this contains the error details.</param>
+		/// <returns><see langword="true" /> if the request succeeded; otherwise, <see langword="false" />, with details in <paramref name="outError" />.</returns>
 		[NoMac]
 		[Export ("setPreferredIOBufferDuration:error:")]
 		bool SetPreferredIOBufferDuration (double duration, out NSError outError);
@@ -3871,15 +3883,6 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionOrientationRight")]
 		NSString OrientationRight { get; }
 
-		[Internal, Field ("AVAudioSessionPolarPatternOmnidirectional")]
-		NSString PolarPatternOmnidirectional_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternCardioid")]
-		NSString PolarPatternCardioid_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternSubcardioid")]
-		NSString PolarPatternSubcardioid_ { get; }
-
 		[NoTV, NoMac, iOS (14, 0)]
 		[Field ("AVAudioSessionPolarPatternStereo")]
 		NSString PolarPatternStereo { get; }
@@ -4189,7 +4192,7 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionCategoryAudioProcessing")]
 		AudioProcessing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use this category to send separate audio streams to several outputs at the same time, for example a USB output and headphones. It can be used for playback, recording, or both. By default, recording uses the most recently connected eligible input.</summary>
 		[Field ("AVAudioSessionCategoryMultiRoute")]
 		MultiRoute,
 	}
@@ -4242,6 +4245,32 @@ namespace AVFoundation {
 		[MacCatalyst (26, 2), NoTV, NoMac, iOS (26, 2)]
 		[Field ("AVAudioSessionModeDualRoute")]
 		DualRoute,
+	}
+
+	/// <summary>Enumerates microphone directivity values.</summary>
+	[MacCatalyst (13, 1)]
+	enum AVAudioDataSourcePolarPattern {
+		/// <summary>The polar pattern is unavailable or unrecognized.</summary>
+		[DefaultEnumValue]
+		[Field (null)]
+		Unknown = 0,
+
+		/// <summary>The microphone picks up sound equally from all directions.</summary>
+		[Field ("AVAudioSessionPolarPatternOmnidirectional")]
+		Omnidirectional = 1,
+
+		/// <summary>The microphone is most sensitive to sound from the front and rejects sound from the rear.</summary>
+		[Field ("AVAudioSessionPolarPatternCardioid")]
+		Cardioid = 2,
+
+		/// <summary>The microphone favors sound from the front but picks up more sound from the sides and rear than a cardioid pattern.</summary>
+		[Field ("AVAudioSessionPolarPatternSubcardioid")]
+		Subcardioid = 3,
+
+		/// <summary>Captures stereo audio using the audio session's preferred input orientation.</summary>
+		[NoTV, NoMac, iOS (14, 0), MacCatalyst (14, 0)]
+		[Field ("AVAudioSessionPolarPatternStereo")]
+		Stereo = 4,
 	}
 
 	[NoMac]
@@ -5042,17 +5071,14 @@ namespace AVFoundation {
 		[Static, Export ("timeWithHostTime:sampleTime:atRate:")]
 		AVAudioTime FromHostTime (ulong hostTime, long sampleTime, double sampleRate);
 
-		/// <param name="seconds">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts seconds to host clock ticks.</summary>
+		/// <param name="seconds">The duration, in seconds.</param>
 		[Static, Export ("hostTimeForSeconds:")]
 		ulong HostTimeForSeconds (double seconds);
 
-		/// <param name="hostTime">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts host clock ticks to seconds.</summary>
+		/// <param name="hostTime">The host time, in host clock ticks.</param>
+		/// <returns>The corresponding time, in seconds.</returns>
 		[Static, Export ("secondsForHostTime:")]
 		double SecondsForHostTime (ulong hostTime);
 
@@ -5714,13 +5740,21 @@ namespace AVFoundation {
 	[BaseType (typeof (NSObject))]
 	interface AVFragmentedAssetMinder {
 
+		/// <summary>Creates a new <see cref="AVFragmentedAssetMinder" /> instance.</summary>
+		/// <param name="asset">The asset.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Static]
 		[Export ("fragmentedAssetMinderWithAsset:mindingInterval:")]
 		AVFragmentedAssetMinder FromAsset (AVAsset asset, double mindingInterval);
 
+		/// <summary>Creates a new <see cref="AVFragmentedAssetMinder" /> instance.</summary>
+		/// <param name="asset">The asset.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Export ("initWithAsset:mindingInterval:")]
 		NativeHandle Constructor (IAVFragmentMinding asset, double mindingInterval);
 
+		/// <summary>Gets or sets the minding interval.</summary>
+		/// <value>The minding interval, in seconds.</value>
 		[Export ("mindingInterval")]
 		double MindingInterval { get; set; }
 
@@ -12544,124 +12578,137 @@ namespace AVFoundation {
 		AVTimedMetadataGroup TimedMetadataGroup { get; }
 	}
 
-	/// <summary>Enumerates barcode descriptions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the types of metadata objects, such as faces, bodies and machine-readable codes, that can be detected during capture.</summary>
 	[Flags]
 	enum AVMetadataObjectType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No metadata object type.</summary>
 		[Field (null)]
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a detected face.</summary>
 		[Field ("AVMetadataObjectTypeFace")]
 		Face = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Aztec code.</summary>
 		[Field ("AVMetadataObjectTypeAztecCode")]
 		AztecCode = 1 << 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 128 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode128Code")]
 		Code128Code = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Code")]
 		Code39Code = 1 << 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 mod 43 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Mod43Code")]
 		Code39Mod43Code = 1 << 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 93 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode93Code")]
 		Code93Code = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-13 barcode, including UPC-A.</summary>
 		[Field ("AVMetadataObjectTypeEAN13Code")]
 		EAN13Code = 1 << 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-8 barcode.</summary>
 		[Field ("AVMetadataObjectTypeEAN8Code")]
 		EAN8Code = 1 << 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a PDF417 code.</summary>
 		[Field ("AVMetadataObjectTypePDF417Code")]
 		PDF417Code = 1 << 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a QR code.</summary>
 		[Field ("AVMetadataObjectTypeQRCode")]
 		QRCode = 1 << 9,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a UPC-E barcode.</summary>
 		[Field ("AVMetadataObjectTypeUPCECode")]
 		UPCECode = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Interleaved 2 of 5 barcode.</summary>
 		[Field ("AVMetadataObjectTypeInterleaved2of5Code")]
 		Interleaved2of5Code = 1 << 11,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an ITF-14 barcode.</summary>
 		[Field ("AVMetadataObjectTypeITF14Code")]
 		ITF14Code = 1 << 12,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Data Matrix code.</summary>
 		[Field ("AVMetadataObjectTypeDataMatrixCode")]
 		DataMatrixCode = 1 << 13,
 
+		/// <summary>Identifies a detected cat's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeCatBody")]
 		CatBody = 1 << 14,
 
+		/// <summary>Identifies a detected dog's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeDogBody")]
 		DogBody = 1 << 15,
 
+		/// <summary>Identifies a detected human body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanBody")]
 		HumanBody = 1 << 16,
 
+		/// <summary>Identifies a detected salient object, which is an object that is likely to draw attention.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeSalientObject")]
 		SalientObject = 1 << 17,
 
+		/// <summary>Identifies a Codabar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeCodabarCode")]
 		CodabarCode = 1 << 18,
 
+		/// <summary>Identifies a GS1 DataBar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarCode")]
 		GS1DataBarCode = 1 << 19,
 
+		/// <summary>Identifies a GS1 DataBar Expanded barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarExpandedCode")]
 		GS1DataBarExpandedCode = 1 << 20,
 
+		/// <summary>Identifies a GS1 DataBar Limited barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarLimitedCode")]
 		GS1DataBarLimitedCode = 1 << 21,
 
+		/// <summary>Identifies a Micro QR code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroQRCode")]
 		MicroQRCode = 1 << 22,
 
+		/// <summary>Identifies a MicroPDF417 code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroPDF417Code")]
 		MicroPdf417Code = 1 << 23,
 
+		/// <summary>Identifies a detected full human body.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanFullBody")]
 		HumanFullBody = 1 << 24,
 
 #if !XAMCORE_5_0
+		/// <summary>Use <see cref="CatHead" /> instead.</summary>
 		[Obsolete ("Use 'CatHead' instead.")]
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		AVMetadataObjectTypeCatHead = 1 << 25,
 #endif
 
+		/// <summary>Identifies a detected cat's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeCatHead")]
 		CatHead = 1 << 25,
 
+		/// <summary>Identifies a detected dog's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeDogHead")]
 		DogHead = 1 << 26,
@@ -12738,6 +12785,8 @@ namespace AVFoundation {
 		[Export ("initWithData:soundBankURL:error:")]
 		NativeHandle Constructor (NSData data, [NullAllowed] NSUrl sounddBankUrl, out NSError outError);
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -13443,14 +13492,22 @@ namespace AVFoundation {
 	[NoTV]
 	[BaseType (typeof (AVFragmentedAssetMinder))]
 	interface AVFragmentedMovieMinder {
+		/// <summary>Creates a new <see cref="AVFragmentedMovieMinder" /> instance.</summary>
+		/// <param name="movie">The movie.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Static]
 		[Export ("fragmentedMovieMinderWithMovie:mindingInterval:")]
 		AVFragmentedMovieMinder FromMovie (AVFragmentedMovie movie, double mindingInterval);
 
+		/// <summary>Creates a new <see cref="AVFragmentedMovieMinder" /> instance.</summary>
+		/// <param name="movie">The movie.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Export ("initWithMovie:mindingInterval:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (AVFragmentedMovie movie, double mindingInterval);
 
+		/// <summary>Gets or sets the minding interval.</summary>
+		/// <value>The minding interval, in seconds.</value>
 		[Export ("mindingInterval")]
 		double MindingInterval { get; set; }
 
@@ -18093,43 +18150,52 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeBuiltInDualCamera")]
 		BuiltInDualCamera,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A device that combines a color camera and an infrared camera, which provides depth data that is synchronized with the color camera's frames.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTrueDepthCamera")]
 		BuiltInTrueDepthCamera,
 
+		/// <summary>A camera whose focal length is shorter than <see cref="AVFoundation.AVCaptureDeviceType.BuiltInWideAngleCamera" />.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInUltraWideCamera")]
 		BuiltInUltraWideCamera,
 
+		/// <summary>A device that combines ultra-wide, wide-angle and telephoto cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTripleCamera")]
 		BuiltInTripleCamera,
 
+		/// <summary>A device that combines ultra-wide and wide-angle cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInDualWideCamera")]
 		BuiltInDualWideCamera,
 
+		/// <summary>A deprecated synonym for <see cref="External" />. Use that value instead.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		[Field ("AVCaptureDeviceTypeExternalUnknown")]
 		ExternalUnknown,
 
+		/// <summary>A device that combines a color camera and a LiDAR camera, which provides high-accuracy depth data that is synchronized with the color camera's frames.</summary>
 		[TV (17, 0), NoMac, iOS (15, 4)]
 		[Field ("AVCaptureDeviceTypeBuiltInLiDARDepthCamera")]
 		BuiltInLiDarDepthCamera,
 
+		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification. On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("AVCaptureDeviceTypeExternal")]
 		External,
 
+		/// <summary>A microphone. On iOS and tvOS, there's only one device of this type, and the system decides which physical microphone it uses, such as the built-in microphone or a headset.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeMicrophone")]
 		Microphone,
 
+		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera. On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeContinuityCamera")]
 		ContinuityCamera,
 
+		/// <summary>A distortion-corrected view from an ultra-wide camera that approximates an overhead camera pointing at a desk.</summary>
 		[NoTV, NoMacCatalyst, NoiOS]
 		[Field ("AVCaptureDeviceTypeDeskViewCamera")]
 		DeskViewCamera,
@@ -18145,11 +18211,12 @@ namespace AVFoundation {
 		BuiltInInnerUltraWideCamera,
 	}
 
+	/// <summary>Enumerates the media types for which capture authorization can be checked or requested.</summary>
 	[TV (17, 0)] // matches API that uses it.
 	enum AVAuthorizationMediaType {
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture video.</summary>
 		Video,
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture audio.</summary>
 		Audio,
 	}
 
@@ -19363,25 +19430,26 @@ namespace AVFoundation {
 		// any new fields must set a single new bit, since this is a [Flags] enum
 	}
 
+	/// <summary>Enumerates the levels of system pressure, such as thermal load, that can affect capture.</summary>
 	[TV (17, 0), NoMac]
 	enum AVCaptureSystemPressureLevel {
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is normal.</summary>
 		[Field ("AVCaptureSystemPressureLevelNominal")]
 		Nominal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is slightly elevated.</summary>
 		[Field ("AVCaptureSystemPressureLevelFair")]
 		Fair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is highly elevated. Capture performance may be affected, so reducing the frame rate is advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelSerious")]
 		Serious,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is critically elevated. Capture quality and performance are significantly affected, so reducing the frame rate is highly advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelCritical")]
 		Critical,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is beyond critical. The system has already stopped capture and interrupted the capture session.</summary>
 		[Field ("AVCaptureSystemPressureLevelShutdown")]
 		Shutdown,
 	}
@@ -20406,6 +20474,8 @@ namespace AVFoundation {
 		[Export ("canUseNetworkResourcesForLiveStreamingWhilePaused", ArgumentSemantic.Assign)]
 		bool CanUseNetworkResourcesForLiveStreamingWhilePaused { get; set; }
 
+		/// <summary>Gets or sets the preferred forward buffer duration.</summary>
+		/// <value>The preferred forward buffer duration, in seconds.</value>
 		[Export ("preferredForwardBufferDuration")]
 		double PreferredForwardBufferDuration { get; set; }
 
@@ -20829,10 +20899,9 @@ namespace AVFoundation {
 		[Export ("isContentAuthorizedForPlayback")]
 		bool IsContentAuthorizedForPlayback ();
 
-		/// <param name="timeoutInterval">To be added.</param>
-		/// <param name="handler">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Requests authorization to play protected content with the specified timeout.</summary>
+		/// <param name="timeoutInterval">The timeout interval, in seconds.</param>
+		/// <param name="handler">The callback to invoke.</param>
 		[NoMacCatalyst]
 		[Export ("requestContentAuthorizationAsynchronouslyWithTimeoutInterval:completionHandler:")]
 		void RequestContentAuthorizationAsynchronously (/* NSTimeInterval */ double timeoutInterval, Action handler);
@@ -20883,6 +20952,8 @@ namespace AVFoundation {
 	// Objective-C exception thrown.  Name: NSInvalidArgumentException Reason: *** initialization method -init cannot be sent to an abstract object of class AVPlayerItemOutput: Create a concrete instance!
 	[DisableDefaultCtor]
 	interface AVPlayerItemOutput {
+		/// <summary>Converts a host time to an item time.</summary>
+		/// <param name="hostTimeInSeconds">The time, in seconds.</param>
 		[Export ("itemTimeForHostTime:")]
 		CMTime GetItemTime (double hostTimeInSeconds);
 
@@ -20979,6 +21050,8 @@ namespace AVFoundation {
 		[Export ("delegateQueue"), NullAllowed]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -21361,6 +21434,8 @@ namespace AVFoundation {
 		[Export ("setDelegate:queue:")]
 		void SetDelegate ([NullAllowed] IAVPlayerItemOutputPullDelegate delegateClass, [NullAllowed] DispatchQueue delegateQueue);
 
+		/// <summary>Requests notification before new media data becomes available.</summary>
+		/// <param name="advanceInterval">The advance interval, in seconds.</param>
 		[Export ("requestNotificationOfMediaDataChangeWithAdvanceInterval:")]
 		void RequestNotificationOfMediaDataChange (double advanceInterval);
 	}
@@ -21425,6 +21500,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("delegateQueue", ArgumentSemantic.Copy)]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -21498,12 +21575,18 @@ namespace AVFoundation {
 		[Export ("playbackSessionID"), NullAllowed]
 		string PlaybackSessionID { get; }
 
+		/// <summary>Gets the playback start offset.</summary>
+		/// <value>The playback start offset, in seconds.</value>
 		[Export ("playbackStartOffset")]
 		double PlaybackStartOffset { get; }
 
+		/// <summary>Gets the segments downloaded duration.</summary>
+		/// <value>The segments downloaded duration, in seconds.</value>
 		[Export ("segmentsDownloadedDuration")]
 		double SegmentsDownloadedDuration { get; }
 
+		/// <summary>Gets the duration watched.</summary>
+		/// <value>The duration watched, in seconds.</value>
 		[Export ("durationWatched")]
 		double DurationWatched { get; }
 
@@ -21534,6 +21617,8 @@ namespace AVFoundation {
 		[Export ("numberOfMediaRequests")]
 		nint NumberOfMediaRequests { get; }
 
+		/// <summary>Gets the startup time.</summary>
+		/// <value>The startup time, in seconds.</value>
 		[Export ("startupTime")]
 		double StartupTime { get; }
 
@@ -21566,6 +21651,8 @@ namespace AVFoundation {
 		[Export ("switchBitrate")]
 		double SwitchBitrate { get; }
 
+		/// <summary>Gets the transfer duration.</summary>
+		/// <value>The transfer duration, in seconds.</value>
 		[Export ("transferDuration")]
 		double TransferDuration { get; }
 
@@ -23317,17 +23404,14 @@ namespace AVFoundation {
 		[Export ("dataWithSMPTEResolution:error:")]
 		NSData GetData (nint smpteResolution, out NSError outError);
 
-		/// <param name="beats">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a position in the sequence from beats to seconds.</summary>
+		/// <param name="beats">The position in the sequence, in beats.</param>
+		/// <returns>The corresponding position in the sequence, in seconds.</returns>
 		[Export ("secondsForBeats:")]
 		double GetSeconds (double beats);
 
-		/// <param name="seconds">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a position in the sequence from seconds to beats.</summary>
+		/// <param name="seconds">The position in the sequence, in seconds.</param>
 		[Export ("beatsForSeconds:")]
 		double GetBeats (double seconds);
 
@@ -23349,15 +23433,13 @@ namespace AVFoundation {
 		// AVAudioSequencer_Player Category
 		// Inlined due to properties
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the current position in seconds.</summary>
+		/// <value>The current position in seconds, in seconds.</value>
 		[Export ("currentPositionInSeconds")]
 		double CurrentPositionInSeconds { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the current position in beats.</summary>
+		/// <value>The current position, in beats.</value>
 		[Export ("currentPositionInBeats")]
 		double CurrentPositionInBeats { get; set; }
 
@@ -23493,9 +23575,8 @@ namespace AVFoundation {
 		[Export ("lengthInBeats")]
 		double LengthInBeats { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the length in seconds.</summary>
+		/// <value>The length in seconds, in seconds.</value>
 		[Export ("lengthInSeconds")]
 		double LengthInSeconds { get; set; }
 
@@ -23867,6 +23948,8 @@ namespace AVFoundation {
 		[Export ("contentTimeForTransition")]
 		CMTime ContentTimeForTransition { get; }
 
+		/// <summary>Gets or sets the automatic acceptance interval.</summary>
+		/// <value>The automatic acceptance interval, in seconds.</value>
 		[Export ("automaticAcceptanceInterval")]
 		double AutomaticAcceptanceInterval { get; set; }
 
@@ -26209,6 +26292,8 @@ namespace AVFoundation {
 		[Export ("numberOfFramesDisplayedUsingOptimizedCompositing")]
 		nint NumberOfFramesDisplayedUsingOptimizedCompositing { get; }
 
+		/// <summary>Gets the total accumulated frame delay.</summary>
+		/// <value>The total accumulated frame delay, in seconds.</value>
 		[Export ("totalAccumulatedFrameDelay")]
 		double TotalAccumulatedFrameDelay { get; }
 	}
@@ -26839,6 +26924,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("delegateQueue")]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -27018,9 +27105,13 @@ namespace AVFoundation {
 		[Export ("mediaResourceRequestCount")]
 		nint MediaResourceRequestCount { get; }
 
+		/// <summary>Gets the time spent recovering from stall.</summary>
+		/// <value>The time spent recovering from stall, in seconds.</value>
 		[Export ("timeSpentRecoveringFromStall")]
 		double TimeSpentRecoveringFromStall { get; }
 
+		/// <summary>Gets the time spent in initial startup.</summary>
+		/// <value>The time spent in initial startup, in seconds.</value>
 		[Export ("timeSpentInInitialStartup")]
 		double TimeSpentInInitialStartup { get; }
 
@@ -27038,6 +27129,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("variant")]
 		AVAssetVariant Variant { get; }
 
+		/// <summary>Gets the time taken.</summary>
+		/// <value>The time taken, in seconds.</value>
 		[Export ("timeTaken")]
 		double TimeTaken { get; }
 
@@ -27177,6 +27270,8 @@ namespace AVFoundation {
 		[Export ("indexFileURL")]
 		NSUrl IndexFileUrl { get; }
 
+		/// <summary>Gets the segment duration.</summary>
+		/// <value>The segment duration, in seconds.</value>
 		[MacCatalyst (26, 0), iOS (26, 0), Mac (26, 0), TV (26, 0)]
 		[Export ("segmentDuration")]
 		double SegmentDuration { get; }
@@ -27484,6 +27579,8 @@ namespace AVFoundation {
 		[Export ("bytesDownloadedCount")]
 		nint BytesDownloadedCount { get; }
 
+		/// <summary>Gets the download duration.</summary>
+		/// <value>The download duration, in seconds.</value>
 		[Export ("downloadDuration")]
 		double DownloadDuration { get; }
 
@@ -27641,9 +27738,13 @@ namespace AVFoundation {
 		[Export ("setDelegate:queue:")]
 		void SetDelegate ([NullAllowed] IAVCaptureTimecodeGeneratorDelegate @delegate, [NullAllowed] DispatchQueue callbackQueue);
 
+		/// <summary>Gets or sets the synchronization timeout.</summary>
+		/// <value>The synchronization timeout, in seconds.</value>
 		[Export ("synchronizationTimeout")]
 		double SynchronizationTimeout { get; set; }
 
+		/// <summary>Gets or sets the timecode alignment offset.</summary>
+		/// <value>The timecode alignment offset, in seconds.</value>
 		[Export ("timecodeAlignmentOffset")]
 		double TimecodeAlignmentOffset { get; set; }
 

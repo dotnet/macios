@@ -46,6 +46,7 @@ namespace Xharness {
 		{
 			await verboseLoggingSetup.WaitAsync ();
 			try {
+				ThrowIfHostGpuHung ();
 				if (verboseLoggingEnabled.Contains (udid)) {
 					log.WriteLine ($"Verbose logging already enabled for simulator {udid}; skipping setup.");
 					return;
@@ -148,7 +149,6 @@ namespace Xharness {
 
 		async Task RetryOnTimeoutAsync (Func<Task> operation)
 		{
-			ThrowIfHostGpuHung ();
 			try {
 				await operation ();
 			} catch (TimeoutException ex) {

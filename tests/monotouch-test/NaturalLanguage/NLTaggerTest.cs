@@ -61,40 +61,44 @@ namespace MonoTouchFixtures.NaturalLanguage {
 		}
 
 		[Test]
-		public void GetTagHypotheses ()
+		public void GetTagProbabilities ()
 		{
 			TestRuntime.AssertXcodeVersion (12, TestRuntime.MinorXcode12APIMismatch);
-			using (var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = Text }) {
-				var dict = tagger.GetTagHypotheses (0, NLTokenUnit.Sentence, NLTagScheme.LexicalClass, nuint.MaxValue);
-				Assert.That (dict.Count, Is.EqualTo (1), "Count");
-				var item = dict [NLLanguage.Unevaluated];
-				Assert.That (item, Is.EqualTo (1.0d), "value");
+			const NLTagScheme scheme = NLTagScheme.LexicalClass;
+			var nativeScheme = scheme.GetConstant () ?? throw new InvalidOperationException ("Missing lexical class tag scheme.");
+			using var tagger = new NLTagger (scheme) { String = Text };
+			using var native = tagger.GetNativeTagHypotheses (0, NLTokenUnit.Word, nativeScheme, 5);
+			var probabilities = tagger.GetTagProbabilities (0, NLTokenUnit.Word, scheme, 5);
+			Assert.That (probabilities, Is.Not.Empty);
+			Assert.That (probabilities.Count, Is.EqualTo ((int) native.Count));
+			foreach (var key in native.Keys) {
+				var tag = key.ToString ();
+				Assert.That (probabilities.Keys, Does.Contain (tag));
+				Assert.That (probabilities [tag], Is.EqualTo (native [key]?.DoubleValue), tag);
 			}
 		}
 
 		[Test]
-		public void GetTagHypotheses_Range ()
+		public void GetTagProbabilities_Range ()
 		{
 			TestRuntime.AssertXcodeVersion (12, TestRuntime.MinorXcode12APIMismatch);
-			using (var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = Text }) {
-				var dict = tagger.GetTagHypotheses (0, NLTokenUnit.Sentence, NLTagScheme.LexicalClass, nuint.MaxValue, out NSRange range);
-				Assert.That (dict.Count, Is.EqualTo (1), "Count");
-				var item = dict [NLLanguage.Unevaluated];
-				Assert.That (item, Is.EqualTo (1.0d), "value");
-				Assert.That (range.Location, Is.EqualTo ((nint) 0), "Location");
-				Assert.That (range.Length, Is.EqualTo ((nint) 88), "Length");
-			}
+			const NLTagScheme scheme = NLTagScheme.LexicalClass;
+			using var tagger = new NLTagger (scheme) { String = Text };
+			var expected = tagger.GetTagProbabilities (0, NLTokenUnit.Word, scheme, 5);
+			var probabilities = tagger.GetTagProbabilities (0, NLTokenUnit.Word, scheme, 5, out var range);
+			Assert.That (probabilities, Is.EqualTo (expected));
+			Assert.That (range.Location, Is.EqualTo ((nint) 0), "Location");
+			Assert.That (range.Length, Is.EqualTo ((nint) 3), "Length");
 		}
 
 		[Test]
-		public void GetNativeTagHypothesesNullSchemeTest ()
+		public void GetTagProbabilities_InvalidScheme ()
 		{
 			TestRuntime.AssertXcodeVersion (12, TestRuntime.MinorXcode12APIMismatch);
-			using (var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = Text }) {
-				var fakeScheme = (NLTagScheme) int.MaxValue;
-				Assert.Throws<ArgumentOutOfRangeException> (() => { _ = tagger.GetTagHypotheses (0, NLTokenUnit.Sentence, fakeScheme, nuint.MaxValue); }, "We should throw an ArgumentOutOfRangeException if GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount, IntPtr tokenRange) has a null value for the 'scheme' parameter.");
-				Assert.Throws<ArgumentOutOfRangeException> (() => { _ = tagger.GetTagHypotheses (0, NLTokenUnit.Sentence, fakeScheme, nuint.MaxValue, out NSRange range); }, "We should throw an ArgumentOutOfRangeException if GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount, IntPtr tokenRange) has a null value for the 'scheme' parameter.");
-			}
+			using var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = Text };
+			var invalidScheme = (NLTagScheme) int.MaxValue;
+			Assert.Throws<ArgumentOutOfRangeException> (() => tagger.GetTagProbabilities (0, NLTokenUnit.Word, invalidScheme, 5));
+			Assert.Throws<ArgumentOutOfRangeException> (() => tagger.GetTagProbabilities (0, NLTokenUnit.Word, invalidScheme, 5, out _));
 		}
 	}
 }

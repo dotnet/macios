@@ -109,12 +109,6 @@ namespace CoreFoundation {
 		[DllImport (Constants.libSystemLibrary)]
 		static extern int os_workgroup_max_parallel_threads (IntPtr wg, IntPtr attr);
 
-		[DllImport (Constants.libSystemLibrary)]
-		static extern int os_workgroup_copy_port (IntPtr wg, out uint mach_port);
-
-		[DllImport (Constants.libSystemLibrary)]
-		static extern IntPtr os_workgroup_create_with_port (IntPtr name, uint mach_port);
-
 		[Preserve (Conditional = true)]
 		internal OSWorkgroup (NativeHandle handle, bool owns)
 			: base (handle, owns, verify: true)
@@ -210,14 +204,17 @@ namespace CoreFoundation {
 			}
 		}
 
+#if MONOMAC
+		[DllImport (Constants.libSystemLibrary)]
+		static extern int os_workgroup_copy_port (IntPtr wg, out uint mach_port);
+
+		[DllImport (Constants.libSystemLibrary)]
+		static extern IntPtr os_workgroup_create_with_port (IntPtr name, uint mach_port);
+
 		/// <summary>Create a workgroup from a Mach port.</summary>
 		/// <param name="name">An optional name for the workgroup.</param>
 		/// <param name="machPort">The Mach port to create the workgroup from.</param>
 		/// <returns>The new workgroup, or <see langword="null" /> if it couldn't be created.</returns>
-		[SupportedOSPlatform ("macos")]
-		[UnsupportedOSPlatform ("ios")]
-		[UnsupportedOSPlatform ("maccatalyst")]
-		[UnsupportedOSPlatform ("tvos")]
 		public static OSWorkgroup? Create (string? name, uint machPort)
 		{
 			using var namePtr = new TransientString (name, TransientString.Encoding.Ansi);
@@ -228,10 +225,6 @@ namespace CoreFoundation {
 		/// <summary>Get a Mach port that represents this workgroup.</summary>
 		/// <param name="machPort">The Mach port. The caller owns a send right to it.</param>
 		/// <returns>True if successful, false otherwise.</returns>
-		[SupportedOSPlatform ("macos")]
-		[UnsupportedOSPlatform ("ios")]
-		[UnsupportedOSPlatform ("maccatalyst")]
-		[UnsupportedOSPlatform ("tvos")]
 		public bool TryCopyPort (out uint machPort)
 		{
 			return TryCopyPort (out machPort, out _);
@@ -241,16 +234,13 @@ namespace CoreFoundation {
 		/// <param name="machPort">The Mach port. The caller owns a send right to it.</param>
 		/// <param name="error">The error code returned by the native function (0 on success).</param>
 		/// <returns>True if successful, false otherwise.</returns>
-		[SupportedOSPlatform ("macos")]
-		[UnsupportedOSPlatform ("ios")]
-		[UnsupportedOSPlatform ("maccatalyst")]
-		[UnsupportedOSPlatform ("tvos")]
 		public bool TryCopyPort (out uint machPort, out int error)
 		{
 			error = os_workgroup_copy_port (GetCheckedHandle (), out machPort);
 			GC.KeepAlive (this);
 			return error == 0;
 		}
+#endif // MONOMAC
 #endif // !COREBUILD
 	}
 

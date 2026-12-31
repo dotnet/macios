@@ -21,3 +21,7 @@
 ## used in src/Darwin/KernelNotification.cs
 !unknown-pinvoke! kevent bound
 !unknown-pinvoke! kqueue bound
+
+## defined in <os/workgroup_object.h>
+!unknown-pinvoke! os_workgroup_copy_port bound
+!unknown-pinvoke! os_workgroup_create_with_port bound

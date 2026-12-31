@@ -42,8 +42,6 @@
 
 ## present in <os/workgroup*.h>
 !unknown-pinvoke! os_workgroup_cancel bound
-!unknown-pinvoke! os_workgroup_copy_port bound
-!unknown-pinvoke! os_workgroup_create_with_port bound
 !unknown-pinvoke! os_workgroup_create_with_workgroup bound
 !unknown-pinvoke! os_workgroup_interval_finish bound
 !unknown-pinvoke! os_workgroup_interval_start bound

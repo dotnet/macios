@@ -6378,12 +6378,20 @@ namespace Metal {
 		nuint EndOfFragmentSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLRenderPassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLRenderPassDescriptor" />.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLRenderPassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLRenderPassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 

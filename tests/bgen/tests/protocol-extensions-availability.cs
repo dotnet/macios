@@ -33,6 +33,13 @@ namespace ProtocolExtensionsAvailability {
 		void OptionalMethod ();
 	}
 
+	[Obsoleted (PlatformName.TvOS, 14, 0)]
+	[Protocol]
+	interface ObsoletedBeforeMinimumProtocol {
+		[Export ("optionalMethod")]
+		void OptionalMethod ();
+	}
+
 	[iOS (15, 0)]
 	[Protocol]
 	interface IntroducedAtMinimumProtocol {

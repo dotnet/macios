@@ -7,7 +7,6 @@ using System.Linq;
 using System.Reflection;
 using System.Xml;
 
-using Foundation;
 using ObjCRuntime;
 
 #nullable enable
@@ -139,34 +138,7 @@ public static class ReflectionExtensions {
 
 	public static List<PropertyInfo> GatherProperties (this Type type, BindingFlags flags, Generator generator)
 	{
-		var properties = new List<PropertyInfo> (type.GetProperties (flags));
-
-		if (generator.IsPublicMode)
-			return properties;
-
-		Type parentType = GetBaseType (type, generator);
-		if (parentType != generator.TypeCache.NSObject) {
-			if (generator.AttributeManager.HasAttribute<ModelAttribute> (parentType)) {
-				foreach (PropertyInfo pinfo in parentType.GetProperties (flags)) {
-					bool toadd = true;
-					var modelea = generator.GetExportAttribute (pinfo, out _);
-
-					if (modelea is null)
-						continue;
-
-					foreach (PropertyInfo exists in properties) {
-						var origea = generator.GetOneExportAttribute (exists);
-						if (origea.Selector == modelea.Selector)
-							toadd = false;
-					}
-
-					if (toadd)
-						properties.Add (pinfo);
-				}
-			}
-		}
-
-		return properties;
+		return new List<PropertyInfo> (type.GetProperties (flags));
 	}
 
 	public static List<MethodInfo> GatherMethods (this Type type, Generator generator)
@@ -191,20 +163,6 @@ public static class ReflectionExtensions {
 
 	public static List<MethodInfo> GatherMethods (this Type type, BindingFlags flags, Generator generator)
 	{
-		var methods = new List<MethodInfo> (type.GetMethods (flags));
-
-		if (generator.IsPublicMode)
-			return methods;
-
-		Type parentType = GetBaseType (type, generator);
-
-		if (parentType != generator.TypeCache.NSObject) {
-			if (generator.AttributeManager.HasAttribute<ModelAttribute> (parentType))
-				foreach (MethodInfo minfo in parentType.GetMethods ())
-					if (generator.AttributeManager.HasAttribute<ExportAttribute> (minfo))
-						methods.Add (minfo);
-		}
-
-		return methods;
+		return new List<MethodInfo> (type.GetMethods (flags));
 	}
 }

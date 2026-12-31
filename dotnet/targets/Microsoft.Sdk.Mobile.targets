@@ -169,6 +169,7 @@
 			EnvironmentVariables="@(MlaunchEnvironmentVariables)"
 			LaunchApp="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_AppBundlePath)'))"
 			MlaunchPath="$(MlaunchPath)"
+			RunScriptPath="$(MlaunchRunScript)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkVersion="$(_SdkVersion)"
@@ -180,14 +181,6 @@
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
 			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
-
-		<WriteLinesToFile
-			Condition="'$(MlaunchRunScript)' != ''"
-			File="$(MlaunchRunScript)"
-			Lines="$([MSBuild]::Escape($(_MlaunchRunShellCommand)))"
-			Overwrite="true"
-			WriteOnlyWhenDifferent="true"
-			 />
 
 		<PropertyGroup>
 			<_MlaunchRunCommand>$(MlaunchPath)</_MlaunchRunCommand>

@@ -73,6 +73,26 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void RunTargetAndScriptPassBackslashes ()
+		{
+			var environmentVariable = """
+				<ItemGroup>
+					<RuntimeEnvironmentVariable Include="TEST_VALUE" Value="a\b" />
+				</ItemGroup>
+				""";
+			var directory = CreateRunProject ("Project", out var project, out var script, environmentVariable);
+
+			var exitCode = ExecutionHelper.Execute (DotNet.Executable, ["msbuild", project, "-t:Run", "-nodeReuse:false"], out StringBuilder output, directory, TimeSpan.FromMinutes (5));
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Does.Contain ("--setenv=TEST_VALUE=a\\b"), "Run arguments");
+
+			File.Delete (Path.Combine (directory, "arguments.txt"));
+			exitCode = ExecutionHelper.Execute ("/bin/sh", [script], out output, directory, TimeSpan.FromMinutes (1));
+			Assert.That (exitCode, Is.EqualTo (0), output.ToString ());
+			Assert.That (File.ReadAllLines (Path.Combine (directory, "arguments.txt")), Does.Contain ("--setenv=TEST_VALUE=a\\b"), "Script arguments");
+		}
+
+		[Test]
 		public void RunTargetHonorsRunCommandOverride ()
 		{
 			var overrideTarget = """

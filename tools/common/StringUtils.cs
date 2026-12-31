@@ -118,6 +118,18 @@ namespace Xamarin.Utils {
 			return string.Join (" ", QuoteForProcess (arguments)!);
 		}
 
+		// Quote input for a POSIX shell, using single quotes.
+		// An apostrophe can't be escaped inside single quotes, so end the quoted string, add a double-quoted apostrophe, and start a new quoted string.
+		public static string QuoteForShell (string f)
+		{
+			return "'" + f.Replace ("'", "'\"'\"'") + "'";
+		}
+
+		public static string FormatArgumentsForShell (IList<string> arguments)
+		{
+			return string.Join (" ", arguments.Select (QuoteForShell));
+		}
+
 		public static string? Unquote (string input)
 		{
 			if (input is null || input.Length == 0 || input [0] != shellQuoteChar)

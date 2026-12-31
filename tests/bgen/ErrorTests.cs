@@ -155,7 +155,9 @@ namespace UnusedInterfaces {
 using Foundation;
 using ObjCRuntime;
 
-interface IGlobalProtocol {}
+interface IGlobalProtocol {
+	void Method ();
+}
 
 [Protocol]
 interface GlobalProtocol {}
@@ -189,7 +191,9 @@ namespace RecognizedInterfaces {
 	interface BoundModel {}
 
 	class Outer {
-		public interface INestedProtocol {}
+		public interface INestedProtocol {
+			void Method ();
+		}
 
 		[Protocol]
 		public interface NestedProtocol {}
@@ -348,10 +352,22 @@ namespace UnusedNotifications {
 		NSString UnavailableTypeNotification { get; }
 	}
 
-	interface UnusedArguments {}
-	interface NonFieldArguments {}
-	interface UnavailableArguments {}
-	interface UnavailableTypeArguments {}
+	interface UnusedArguments {
+		[Export (""value"")]
+		string Value { get; }
+	}
+	interface NonFieldArguments {
+		[Export (""value"")]
+		string Value { get; }
+	}
+	interface UnavailableArguments {
+		[Export (""value"")]
+		string Value { get; }
+	}
+	interface UnavailableTypeArguments {
+		[Export (""value"")]
+		string Value { get; }
+	}
 }");
 			bgen.AssertExecute ("base interfaces and notification arguments referenced by unused or unavailable definitions");
 			bgen.AssertNoWarnings ();

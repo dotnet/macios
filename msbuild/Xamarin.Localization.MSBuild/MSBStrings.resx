@@ -2023,6 +2023,15 @@ WarnOnExecutableProjectReferences is an MSBuild property name and must not be tr
 {1} - A bundled native library or framework.
 CodesignKey and Team ID should not be translated.</comment>
     </data>
+    <data name="M7296" xml:space="preserve">
+        <value>Deleting the app's previous build output, because these build inputs changed since the previous build: {0}</value>
+        <comment>Shown when a build input that rarely changes (such as a NuGet package, the Xcode version, or a trimming property) changed, so the build starts over.
+{0} - A list of changed inputs, each formatted as: Name ('old value' -&gt; 'new value'). Don't translate the input names.</comment>
+    </data>
+    <data name="M7297" xml:space="preserve">
+        <value>Deleting the app's previous build output, because there's no record of the build inputs the previous build used.</value>
+        <comment>Shown when the build can't tell whether the build inputs changed (for instance when the previous build was done with an older SDK), so the build starts over.</comment>
+    </data>
     <data name="E7299" xml:space="preserve">
         <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
         <comment>{0} - The path to the native library manifest.

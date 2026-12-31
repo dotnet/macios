@@ -181,8 +181,15 @@ namespace Xamarin.Tests {
 
 		internal static bool TryGetVariable (string variable, [NotNullWhen (true)] out string? value)
 		{
+			// A non-empty environment variable overrides the configuration files, but an empty one doesn't.
 			value = Environment.GetEnvironmentVariable (variable);
-			return value is not null || make_config.TryGetValue (variable, out value);
+			if (!string.IsNullOrEmpty (value))
+				return true;
+			if (make_config.TryGetValue (variable, out var configured)) {
+				value = configured;
+				return true;
+			}
+			return value is not null;
 		}
 
 		public static IList<string> GetVariableArray (string variable, string @default = "")

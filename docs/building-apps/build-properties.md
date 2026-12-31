@@ -1032,14 +1032,16 @@ If a project is a binding project.
 
 ## IsMacEnabled
 
-Whether Apple-native build steps can execute locally or on a connected Mac.
+Whether Apple-native build steps can run on a local Mac or a connected Mac.
 
-Defaults to `true` on macOS and `false` on other operating systems. A connected
-Windows build sets this property when establishing the connection to its Mac.
+Defaults to `true` on macOS and `false` on other operating systems. When building
+from Windows, the build sets this property to `true` after it connects to a Mac.
+Remote builds are currently supported only for iOS projects built from Windows.
 
-On Linux, `dotnet build` compiles the managed code without running the Apple-native
-build steps. This does not produce a functional `.app` bundle; native compilation,
-resource processing, signing, and packaging still require a Mac and Xcode.
+On a non-Mac host without a connection to a Mac, `dotnet build` compiles the managed
+code without running the Apple-native build steps. This does not produce a
+functional `.app` bundle; native compilation, resource processing, signing, and
+packaging still require a Mac and Xcode.
 
 ## IsXPCService
 

@@ -3,7 +3,7 @@
 using System.IO;
 using System.Xml;
 
-var expectedArgumentCount = 11;
+var expectedArgumentCount = 12;
 if (args.Length != expectedArgumentCount) {
 	Console.WriteLine ($"Need {expectedArgumentCount} arguments, got {args.Length}");
 	return 1;
@@ -22,14 +22,9 @@ var supportedApiVersions = args [argumentIndex++].Split (new char [] { ' ' }, St
 var versionsPropsPath = args [argumentIndex++];
 var ridNoArch = args [argumentIndex++];
 var appleManifestVersion = args [argumentIndex++];
+var runtimeWorkloadIdentifiers = args [argumentIndex++].Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
 var platformLowerCase = platform.ToLowerInvariant ();
-string [] runtimeWorkloadIdentifiers = platform switch {
-	"iOS" => ["ios-arm64", "iossimulator-arm64", "iossimulator-x64"],
-	"tvOS" => ["tvos-arm64", "tvossimulator-arm64", "tvossimulator-x64"],
-	"MacCatalyst" => ["maccatalyst-arm64", "maccatalyst-x64"],
-	_ => [],
-};
 
 var allApiVersions = new List<string> (supportedApiVersions);
 allApiVersions = allApiVersions.Select (v => v.Replace ('-', '_')).ToList ();

@@ -176,7 +176,13 @@ namespace Xamarin.Utils {
 				p.StartInfo.FileName = FileName;
 				p.StartInfo.Arguments = Arguments is not null ? StringUtils.FormatArguments (Arguments) : "";
 				p.StartInfo.UseShellExecute = false;
+#if NET11_0_OR_GREATER
+				// Only let the child process inherit its standard handles, so that it doesn't keep open any
+				// stdout/stderr pipes of other processes started at the same time.
+				p.StartInfo.InheritedHandles = [];
+#else
 				p.StartInfo.RedirectStandardInput = CloseStandardInput;
+#endif
 				p.StartInfo.RedirectStandardOutput = true;
 				p.StartInfo.RedirectStandardError = true;
 				if (!string.IsNullOrEmpty (WorkingDirectory))
@@ -210,9 +216,16 @@ namespace Xamarin.Utils {
 						}
 
 						var stopwatch = Stopwatch.StartNew ();
+#if NET11_0_OR_GREATER
+						using (var standardInput = CloseStandardInput ? File.OpenNullHandle () : null) {
+							p.StartInfo.StandardInputHandle = standardInput;
+							p.Start ();
+						}
+#else
 						p.Start ();
 						if (CloseStandardInput)
 							p.StandardInput.Close ();
+#endif
 						var pid = p.Id;
 
 						var stdoutThread = StartOutputThread (tcs, lockobj, p.StandardOutput, StandardOutputLineCallback, $"StandardOutput reader for {p.StartInfo.FileName} (PID: {pid})");

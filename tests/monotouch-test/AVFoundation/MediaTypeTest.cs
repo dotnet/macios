@@ -75,5 +75,18 @@ namespace MonoTouchFixtures.AVFoundation {
 
 			Assert.That (constant.Handle, Is.EqualTo (handle), "Shared audio media type constant handle");
 		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void GetValuePreservesMediaTypeConstant (bool nullable)
+		{
+			var constant = AVMediaTypes.Audio.GetConstant () ?? throw new AssertionException ("Could not get the audio media type constant.");
+			var handle = constant.Handle;
+
+			var value = nullable ? AVMediaTypesExtensions.GetNullableValue (handle) : AVMediaTypesExtensions.GetValue (handle);
+
+			Assert.That (value, Is.EqualTo (AVMediaTypes.Audio), "Media type");
+			Assert.That (constant.Handle, Is.EqualTo (handle), "Shared audio media type constant handle");
+		}
 	}
 }

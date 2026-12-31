@@ -58,7 +58,6 @@ using Xamarin.Utils;
 #nullable enable
 
 public partial class Generator : IMemberGatherer {
-	internal bool IsPublicMode;
 	internal const string NativeHandleType = "NativeHandle";
 	BindingTouch BindingTouch;
 	BGenFrameworks Frameworks { get { return BindingTouch.Frameworks!; } }
@@ -200,6 +199,9 @@ public partial class Generator : IMemberGatherer {
 		// formatted: used as an actual type name
 		// !formatted: used in the method name
 		if (mai.IsAligned)
+			return "IntPtr";
+
+		if (mai.IsPointerArray)
 			return "IntPtr";
 
 		if (mai.Type.IsEnum)
@@ -637,6 +639,7 @@ public partial class Generator : IMemberGatherer {
 		pars.Add (new TrampolineParameterInfo ("IntPtr", "block"));
 		var parameters = mi.GetParameters ();
 		foreach (var pi in parameters) {
+			ValidatePointerParameter (pi);
 			var isForced = HasForcedAttribute (pi, out var isForcedOwns);
 
 			if (pi != parameters [0])
@@ -843,6 +846,14 @@ public partial class Generator : IMemberGatherer {
 
 		var safe_name = pi.Name.GetSafeParamName ();
 
+		if (AttributeManager.HasAttribute<PointerAsArrayAttribute> (pi)) {
+			var elementType = TypeManager.FormatType (mi.DeclaringType, pi.ParameterType.GetElementType () ??
+				throw InvalidPointerParameter (pi, "The parameter must have a struct element type."));
+			by_ref_init.AppendLine ($"fixed ({elementType}* {safe_name}__pointer = {safe_name}) {{");
+			post_return.AppendLine ("}");
+			return $"(IntPtr) {safe_name}__pointer";
+		}
+
 		if (TypeManager.IsWrappedType (pi.ParameterType))
 			return safe_name + "__handle__";
 
@@ -1032,6 +1043,7 @@ public partial class Generator : IMemberGatherer {
 			sb.Append ("_stret");
 
 		foreach (var pi in mi.GetParameters ()) {
+			ValidatePointerParameter (pi);
 			if (IsTarget (pi))
 				continue;
 			sb.Append ("_");
@@ -1343,10 +1355,9 @@ public partial class Generator : IMemberGatherer {
 		return rv;
 	}
 
-	public Generator (BindingTouch binding_touch, Api api, bool is_public_mode, bool external, bool debug)
+	public Generator (BindingTouch binding_touch, Api api, bool external, bool debug)
 	{
 		BindingTouch = binding_touch;
-		IsPublicMode = is_public_mode;
 		this.external = external;
 		this.debug = debug;
 		this.api = api;
@@ -2971,6 +2982,7 @@ public partial class Generator : IMemberGatherer {
 		int parCount = parameters.Length;
 		for (int pari = 0; pari < parCount; pari++) {
 			var pi = parameters [pari];
+			ValidatePointerParameter (pi);
 
 			if (comma)
 				sb.Append (", ");
@@ -3020,7 +3032,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				sb.Append (TypeManager.FormatType (declaringType, parType, nullabilityBytes));
 				// some `IntPtr` are decorated with `[NullAttribute]`
-				if (!parType.IsValueType) {
+				if (!parType.IsValueType && !parType.IsPointer) {
 					if (AttributeManager.IsNullable (pi)) {
 						sb.Append ('?');
 					} else if (pi.Position == 0 && mi is MethodInfo minfo) {
@@ -3478,7 +3490,9 @@ public partial class Generator : IMemberGatherer {
 				convs.AppendFormat (GenerateMarshalString (probe_null), pi.Name, pi.Name.GetSafeParamName ());
 				disposes.AppendFormat (GenerateDisposeString (probe_null), pi.Name);
 			} else if (mai.Type.TryIsArray (out var etype)) {
-				if (HasBindAsAttribute (pi)) {
+				if (mai.IsPointerArray) {
+					// The array is pinned by MarshalParameter instead of converted to NSArray.
+				} else if (HasBindAsAttribute (pi)) {
 					AppendToBindAsConversion (mi, pi.Name, convs, disposes, pi: pi);
 				} else if (HasBindAsAttribute (propInfo)) {
 					disposes.AppendFormat ("\nnsb_{0}?.Dispose ();", propInfo.Name);
@@ -3612,6 +3626,7 @@ public partial class Generator : IMemberGatherer {
 
 		foreach (var pi in mi.GetParameters ()) {
 			var safe_name = pi.Name.GetSafeParamName ();
+			ValidatePointerParameter (pi);
 			if (!BindThirdPartyLibrary) {
 				if (!mi.IsSpecialName && IsModel (pi.ParameterType)) {
 					// don't warn on obsoleted API, there's likely a new version that fix this
@@ -3639,6 +3654,16 @@ public partial class Generator : IMemberGatherer {
 			} else if (needs_null_check && !allowNullString) {
 				print ("if ({0} is null)", safe_name);
 				print ("\tObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof ({0}));", safe_name);
+			}
+			if (AttributeManager.HasAttribute<PointerAsArrayAttribute> (pi)) {
+				var (length, signed) = GetPointerArrayLength (mi, pi);
+				var lengthParameter = AttributeManager.GetOneCustomAttribute<PointerAsArrayAttribute> (pi).LengthFromParameter;
+				var invalidArgument = lengthParameter is null ? safe_name : lengthParameter.GetSafeParamName ();
+				var lengthName = $"__pointer_array_length_{pi.Position}";
+				print ($"var {lengthName} = {length};");
+				var negativeCheck = signed ? $"{lengthName} < 0 || " : "";
+				print ($"if ({negativeCheck}(ulong) {lengthName} > (ulong) ({safe_name}?.LongLength ?? 0))");
+				print ($"\tthrow new ArgumentOutOfRangeException (nameof ({invalidArgument}));");
 			}
 		}
 	}
@@ -4381,6 +4406,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		if (generate_getter) {
+			minfo.is_return_release = getter is not null && AttributeManager.HasAttribute<ReleaseAttribute> (getter.ReturnParameter);
 			var ba = GetBindAttribute (getter);
 			var sel = ba is not null ? ba.Selector! : export?.Selector!;
 
@@ -4390,6 +4416,8 @@ public partial class Generator : IMemberGatherer {
 				PrintExport (minfo, sel, export!.ArgumentSemantic);
 			}
 
+			if (minfo.is_return_release)
+				print ("[return: ReleaseAttribute ()]");
 			PrintAttributes (pi.GetGetMethod (), platform: true, preserve: true, advice: true, notImplemented: true, inlinedType: inlinedType, dynamicDependency: true);
 			if (minfo.is_protocol_member && !minfo.is_static) {
 				print ("get {");
@@ -4425,6 +4453,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				print ("}\n");
 			}
+			minfo.is_return_release = false;
 		}
 		if (generate_setter) {
 			var ba = GetBindAttribute (setter);
@@ -5023,10 +5052,10 @@ public partial class Generator : IMemberGatherer {
 	}
 
 	// A [FactoryMethod] can only be applied to an Objective-C 'init' selector: either "init"
-	// itself, or a selector that starts with "init" followed by an uppercase letter.
+	// itself (including "init:"), or a selector that starts with "init" followed by an uppercase letter.
 	static bool IsInitSelector (string selector)
 	{
-		if (selector == "init")
+		if (selector == "init" || selector.StartsWith ("init:", StringComparison.Ordinal))
 			return true;
 		return selector.Length > 4 && selector.StartsWith ("init", StringComparison.Ordinal) && char.IsUpper (selector [4]);
 	}
@@ -5566,8 +5595,8 @@ public partial class Generator : IMemberGatherer {
 				print ($"/// </remarks>");
 			}
 			// Extension methods without availability attributes of their own don't get the protocol's availability.
-			// So copy the protocol's availability to the class if the protocol is deprecated, or if any of its attributes has a version above the minimum OS version.
-			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind == AvailabilityKind.Deprecated || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
+			// Copy it if the protocol is deprecated or obsoleted, or any attribute has a version above the minimum OS version.
+			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind is AvailabilityKind.Deprecated or AvailabilityKind.Obsoleted || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
 				PrintPlatformAttributes (type);
 			PrintAttributes (type, preserve: true, advice: true);
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);

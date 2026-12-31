@@ -258,6 +258,16 @@ class MainClass {
 			var targets = BinLog.GetAllTargets (result.BinLogPath);
 			AssertTargetNotExecuted (targets, "_ExecutePrepareAssemblies", "Incremental NativeAOT preparation");
 			AssertTargetNotExecuted (targets, "_ExecutePostprocessAssembliesAfterIlc", "Incremental NativeAOT post-processing");
+
+			var entryPointsPath = Path.Combine (GetObjDir (project_path, platform, runtimeIdentifiers, configuration), "linker-items", "_RegistrarUnmanagedEntryPointsAssembly.items");
+			Assert.That (entryPointsPath, Does.Exist, "Persisted NativeAOT entry-point assemblies");
+			File.Delete (entryPointsPath);
+
+			result = DotNet.AssertBuild (project_path, properties);
+			targets = BinLog.GetAllTargets (result.BinLogPath);
+			AssertTargetExecuted (targets, "_ExecutePrepareAssemblies", "Missing entry-point list reruns preparation");
+			Assert.That (entryPointsPath, Does.Exist, "Restored NativeAOT entry-point assemblies");
+			AssertTargetExecuted (targets, "_XamarinComputeIlcCompileInputs", "ILC reads the restored entry-point list");
 		}
 
 		[TestCase ("trimmable-static", null, null, true)]
@@ -291,7 +301,7 @@ class MainClass {
 			if (trimRegisterAttributes is not null)
 				properties ["TrimRegisterAttributes"] = trimRegisterAttributes;
 
-			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
+			var target = "Compile;_ComputeLinkerArguments;_PrepareAssemblies;_SetDynamicRegistrationSupportedFeature;_SetTrimExportAttributesFeature;_ComputeFrameworkFilesToPublish;_ComputeDynamicLibrariesToPublish;ComputeFilesToPublish";
 			var assemblyDirectory = Path.Combine (GetObjDir (projectPath, platform, runtimeIdentifiers, configuration), "postprocessed-assemblies");
 			DotNet.AssertBuild (projectPath, properties, target: target);
 			var platformAssemblyPath = Path.Combine (assemblyDirectory, Configuration.GetBaseLibraryName (platform));
@@ -365,7 +375,7 @@ class MainClass {
 			if (explicitlyEnabled)
 				properties ["TrimExportAttributes"] = "true";
 
-			var target = "Compile;_ComputePublishTrimmed;_ComputeLinkMode;_ComputeLinkerArguments;_PrepareAssemblies";
+			var target = "Compile;_ComputeLinkerArguments;_PrepareAssemblies";
 			var expectedMessage = "Export attributes cannot be removed because the application uses an NSXpcInterface overload that obtains a selector from MethodInfo.";
 			if (explicitlyEnabled) {
 				for (var i = 0; i < 2; i++) {

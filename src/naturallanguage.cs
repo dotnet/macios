@@ -752,7 +752,7 @@ namespace NaturalLanguage {
 		NLEmbedding GetWordEmbedding (NLLanguage language, nuint revision);
 
 		/// <summary>Loads a custom word embedding from the specified file.</summary>
-		/// <param name="url">The location of the compiled word embedding.</param>
+		/// <param name="url">The location of the <c>.mlmodel</c> file that contains the word embedding.</param>
 		/// <param name="error">If the embedding could not be loaded, an object that describes the problem; otherwise, <see langword="null" />.</param>
 		/// <returns>The word embedding, or <see langword="null" /> if the embedding could not be loaded.</returns>
 		[Static]
@@ -767,8 +767,8 @@ namespace NaturalLanguage {
 		bool Contains (string @string);
 
 		/// <summary>Returns the distance between two strings in the vector space of the embedding.</summary>
-		/// <param name="firstString">The first string. It must be in the vocabulary of the embedding; use <see cref="Contains(System.String)" /> to check.</param>
-		/// <param name="secondString">The second string. It must be in the vocabulary of the embedding.</param>
+		/// <param name="firstString">The first string. For a word embedding, it must be in the vocabulary; use <see cref="Contains(System.String)" /> to check. A sentence embedding accepts any sentence.</param>
+		/// <param name="secondString">The second string. For a word embedding, it must be in the vocabulary. A sentence embedding accepts any sentence.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />. A cosine distance is in the range from 0 to 2.</returns>
 		[Export ("distanceBetweenString:andString:distanceType:")]
@@ -779,6 +779,7 @@ namespace NaturalLanguage {
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
@@ -788,6 +789,7 @@ namespace NaturalLanguage {
 		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
@@ -796,6 +798,7 @@ namespace NaturalLanguage {
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForString:maximumCount:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, NLDistanceType distanceType);
@@ -806,13 +809,14 @@ namespace NaturalLanguage {
 		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForString:maximumCount:maximumDistance:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 
 		/// <summary>Returns the vector for the specified string.</summary>
 		/// <param name="string">The string whose vector to get.</param>
-		/// <returns>The vector for <paramref name="string" />, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
+		/// <returns>The vector for <paramref name="string" />, or <see langword="null" /> if no vector is available, for example because this is a word embedding and <paramref name="string" /> isn't in its vocabulary. A sentence embedding accepts any sentence.</returns>
 		[Export ("vectorForString:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (float []))]
@@ -828,6 +832,7 @@ namespace NaturalLanguage {
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
@@ -837,6 +842,7 @@ namespace NaturalLanguage {
 		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
@@ -845,6 +851,7 @@ namespace NaturalLanguage {
 		/// <param name="maxCount">The maximum number of neighbors to find.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForVector:maximumCount:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType);
 
@@ -854,6 +861,7 @@ namespace NaturalLanguage {
 		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
 		/// <param name="distanceType">The method to use to measure the distance.</param>
 		/// <returns>The neighbors, in order of increasing distance.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForVector:maximumCount:maximumDistance:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 

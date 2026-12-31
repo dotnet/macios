@@ -69,6 +69,9 @@ namespace Metal {
 		}
 	}
 	public partial class MTLAttributeDescriptorArray {
+		/// <summary>Gets or sets the attribute descriptor at the specified index.</summary>
+		/// <value>The attribute descriptor at the specified index.</value>
+		/// <param name="idx">The index of the attribute descriptor to get or set.</param>
 		public MTLAttributeDescriptor this [nuint idx] {
 			get {
 				return ObjectAtIndexedSubscript (idx);

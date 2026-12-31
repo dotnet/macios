@@ -2844,6 +2844,7 @@ namespace Metal {
 		nuint BufferIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLAttributeDescriptor" /> objects that describe the attributes of a <see cref="MTLStageInputOutputDescriptor" />.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLAttributeDescriptorArray {
 		[Internal]

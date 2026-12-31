@@ -35809,7 +35809,6 @@ P:Metal.MTLAttribute.Name
 P:Metal.MTLAttributeDescriptor.BufferIndex
 P:Metal.MTLAttributeDescriptor.Format
 P:Metal.MTLAttributeDescriptor.Offset
-P:Metal.MTLAttributeDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLBinaryArchiveDescriptor.Url
 P:Metal.MTLBlitPassDescriptor.SampleBufferAttachments
 P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
@@ -48080,7 +48079,6 @@ T:Metal.MTLAccelerationStructureTriangleGeometryDescriptor
 T:Metal.MTLArchitecture
 T:Metal.MTLAttribute
 T:Metal.MTLAttributeDescriptor
-T:Metal.MTLAttributeDescriptorArray
 T:Metal.MTLBinaryArchiveDescriptor
 T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor

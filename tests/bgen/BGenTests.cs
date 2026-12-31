@@ -2528,15 +2528,63 @@ namespace Test {
 			var bgen = BuildFile (profile, "release-attribute.cs");
 			bgen.AssertNoWarnings ();
 
-			// The last argument in the call to GetNSObject, GetINativeObject or FromHandle (or any other object-creating methods) must be 'true'.
+			var expectedOwnership = new Dictionary<string, bool> {
+				{ "GetNSObject", true },
+				{ "GetNativeObject", true },
+				{ "GetINativeObject", true },
+				{ "CopyNSObjectArray", true },
+				{ "CopyNullableNSObjectArray", true },
+				{ "GetNSObjectArray", false },
+				{ "CopyNativeObjectArray", true },
+				{ "CopyNullableNativeObjectArray", true },
+				{ "GetNativeObjectArray", false },
+				{ "CopyStringArray", true },
+				{ "CopyNullableStringArray", true },
+				{ "GetStringArray", false },
+				{ "CopyIntArray", true },
+				{ "CopyNullableIntArray", true },
+				{ "GetIntArray", false },
+				{ "GetObjects", true },
+				{ "get_NewObject", true },
+				{ "get_NewWritableObject", true },
+				{ "get_NewObjectArray", true },
+			};
+			var assertOwnership = new Action<MethodDefinition, bool> ((method, owns) => {
+				var expected = owns ? Code.Ldc_I4_1 : Code.Ldc_I4_0;
+				var conversionCount = 0;
+				foreach (var ins in method.Body.Instructions) {
+					switch (ins.OpCode.Code) {
+					case Code.Call:
+					case Code.Calli:
+					case Code.Callvirt:
+						var mr = (MethodReference) ins.Operand;
+						switch (mr.Name) {
+						case "GetINativeObject":
+						case "GetNSObject":
+						case "FromHandle":
+						case "ArrayFromHandle":
+						case "StringArrayFromHandle":
+						case "ArrayFromHandleFunc":
+							var prev = ins.Previous;
+							Assert.That (prev.OpCode.Code, Is.EqualTo (expected), $"{method.Name}: {mr.Name} ownership");
+							conversionCount++;
+							break;
+						}
+						break;
+					}
+				}
+				Assert.That (conversionCount, Is.GreaterThan (0), $"{method.Name}: conversion calls");
+			});
+
+			// The last conversion argument must match the ownership declared in the fixture.
 			var methods = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods
 								.Where ((v) => !v.IsConstructor)
 								.Where (v => !v.IsSetter)
 								.Where (v => v.Name != "get_ClassHandle");
 			Assert.Multiple (() => {
 				foreach (var method in methods) {
-					Assert.That (PassesOwnsEqualsTrue (method), Is.True, method.Name);
-					Assert.That (method.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), method.Name);
+					assertOwnership (method, expectedOwnership [method.Name]);
+					Assert.That (method.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (expectedOwnership [method.Name] ? 1 : 0), method.Name);
 				}
 				var setter = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods.Single (method => method.Name == "set_NewWritableObject");
 				Assert.That (setter.MethodReturnType.CustomAttributes, Is.Empty, setter.Name);

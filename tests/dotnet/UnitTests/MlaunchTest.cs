@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 
 using Mono.Cecil;
 
@@ -226,7 +227,7 @@ namespace Xamarin.Tests {
 			var expectedArguments = new StringBuilder ();
 			var isSim = runtimeIdentifiers.Contains ("simulator");
 			expectedArguments.Append (isSim ? "--launchsim " : "--launchdev ");
-			expectedArguments.Append (appPath.Substring (Path.GetDirectoryName (project_path)!.Length + 1)).Append ('/');
+			expectedArguments.Append (Regex.Escape (StringUtils.QuoteForProcess (appPath + "/")));
 			if (isSim) {
 				expectedArguments.Append (" --device ");
 				expectedArguments.Append (device);

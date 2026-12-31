@@ -1715,7 +1715,13 @@
 			<_SwiftObjectDirectory>$(_IntermediateNativeLibraryDir)swift/</_SwiftObjectDirectory>
 		</PropertyGroup>
 		<ItemGroup>
-			<_SwiftSource Include="@(SwiftSource);@(_GeneratedSwiftSource)" />
+			<_SwiftSource Include="@(SwiftSource)" />
+			<!-- Make bridging headers relative to the project directory, so that the path is valid on the Mac when building remotely from Windows -->
+			<_SwiftSource Condition="'%(_SwiftSource.BridgingHeader)' != ''">
+				<BridgingHeader>$([MSBuild]::MakeRelative('$(MSBuildProjectDirectory)', $([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '%(_SwiftSource.BridgingHeader)'))))</BridgingHeader>
+			</_SwiftSource>
+			<!-- Generated Swift code (and its bridging header) is created on the Mac, so its paths are already valid there -->
+			<_SwiftSource Include="@(_GeneratedSwiftSource)" />
 			<_SwiftSource Condition="'%(_SwiftSource.ModuleName)' == ''">
 				<ModuleName>$(_SwiftDefaultModuleName)</ModuleName>
 			</_SwiftSource>
@@ -1735,6 +1741,7 @@
 		</PropertyGroup>
 		<ItemGroup Condition="@(_SwiftSource->Count()) &gt; 0">
 			<_SwiftSourceInputsLine Include="@(_SwiftSource->'Source=%(FullPath)|%(ModuleName)|%(BridgingHeader)|%(AdditionalArguments)')" />
+			<_SwiftSourceInputsLine Include="IsAppExtension=$(IsAppExtension)" />
 			<_SwiftSourceInputsLine Include="MinimumOSVersion=$(_MinimumOSVersion)" />
 			<_SwiftSourceInputsLine Include="SdkRoot=$(_SdkRoot)" />
 			<_SwiftSourceInputsLine Include="TargetArchitectures=$(TargetArchitectures)" />

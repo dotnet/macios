@@ -1281,6 +1281,8 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
 			Clean (project_path);
 			var properties = GetDefaultProperties (runtimeIdentifiers);
+			// With ReadyToRun the executable is re-linked on every build (see IncrementalBuildTest.Link), so turn it off to only test what the Swift code does.
+			properties ["PublishReadyToRun"] = "false";
 			var rv = DotNet.AssertBuild (project_path, properties);
 			AssertTargetExecuted (BinLog.GetAllTargets (rv.BinLogPath), "_CompileSwiftSources", "Initial build");
 

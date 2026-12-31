@@ -5621,14 +5621,21 @@ namespace Metal {
 		string Label { get; }
 	}
 
+	/// <summary>An array of rasterization rate sample values for one axis of a <see cref="MTLRasterizationRateLayerDescriptor" />.</summary>
 	[TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLRasterizationRateSampleArray {
+		/// <summary>Returns the sample value at the specified index.</summary>
+		/// <param name="index">The index of the sample value to return.</param>
+		/// <returns>The sample value at the specified index, or 0 if <paramref name="index" /> is out of range.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		NSNumber GetObject (nuint index);
 
+		/// <summary>Sets the sample value at the specified index.</summary>
+		/// <param name="value">The sample value to store. It's converted to a single-precision floating-point value.</param>
+		/// <param name="index">The index of the sample value to set.</param>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject (NSNumber value, nuint index);
 	}

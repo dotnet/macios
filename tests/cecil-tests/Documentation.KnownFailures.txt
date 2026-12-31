@@ -13342,8 +13342,6 @@ M:Metal.MTLRasterizationRateMapDescriptor.Create(Metal.MTLSize,System.UIntPtr,Me
 M:Metal.MTLRasterizationRateMapDescriptor.Create(Metal.MTLSize)
 M:Metal.MTLRasterizationRateMapDescriptor.GetLayer(System.UIntPtr)
 M:Metal.MTLRasterizationRateMapDescriptor.SetLayer(Metal.MTLRasterizationRateLayerDescriptor,System.UIntPtr)
-M:Metal.MTLRasterizationRateSampleArray.GetObject(System.UIntPtr)
-M:Metal.MTLRasterizationRateSampleArray.SetObject(Foundation.NSNumber,System.UIntPtr)
 M:Metal.MTLRegion.Create1D(System.IntPtr,System.IntPtr)
 M:Metal.MTLRegion.Create1D(System.UIntPtr,System.UIntPtr)
 M:Metal.MTLRegion.Create2D(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr)
@@ -48104,7 +48102,6 @@ T:Metal.MTLPrimitiveAccelerationStructureDescriptor
 T:Metal.MTLRasterizationRateLayerArray
 T:Metal.MTLRasterizationRateLayerDescriptor
 T:Metal.MTLRasterizationRateMapDescriptor
-T:Metal.MTLRasterizationRateSampleArray
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptor
 T:Metal.MTLRenderPipelineFunctionsDescriptor
 T:Metal.MTLResidencySetDescriptor

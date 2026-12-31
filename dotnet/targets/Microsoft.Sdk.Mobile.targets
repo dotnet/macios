@@ -11,6 +11,7 @@
 		<!-- this is the path to mlaunch relative to the root of the .NET installation -->
 		<!-- We used to use '_RelativeMlaunchPath' as the property name, but we've made it public, so it's RelativeMlaunchPath now, but keep setting/supporting the underscored version for a while -->
 		<RelativeMlaunchPath Condition="'$(RelativeMlaunchPath)' == '' And '$(_RelativeMlaunchPath)' != ''">$(_RelativeMlaunchPath)</RelativeMlaunchPath>
+		<RelativeMlaunchPath Condition="'$(RelativeMlaunchPath)' == '' And '$(UsingApplePackageSdk)' == 'true' And $([MSBuild]::IsOSPlatform('osx'))">$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(MlaunchPath)'))</RelativeMlaunchPath>
 		<RelativeMlaunchPath Condition="'$(RelativeMlaunchPath)' == ''">$(XamarinRelativeSdkRootDirectory)tools\bin\mlaunch</RelativeMlaunchPath>
 		<_RelativeMlaunchPath Condition="'$(_RelativeMlaunchPath)' == ''">$(RelativeMlaunchPath)</_RelativeMlaunchPath>
 
@@ -18,9 +19,44 @@
 		<Device Condition="'$(Device)' == ''">$(_DeviceName)</Device>
 	</PropertyGroup>
 
+	<!--
+		NuGet might restore Microsoft.Tools.Mlaunch from a fallback package folder instead of the global packages folder.
+		Find the package the same way NuGet does: in the global packages folder if it's installed there (has a .nupkg.metadata or .nupkg.sha512 file),
+		otherwise in the first fallback folder where it's installed (has a .nupkg.metadata file; NuGet ignores fallback folders with only a .nupkg.sha512 file).
+		Only do this if MlaunchPath still has the default value from Microsoft.Apple.Package.Sdk.template.props.
+	-->
+	<Target Name="_ResolveMlaunchPath" Condition="'$(_AppleDefaultMlaunchPath)' != '' And '$(MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">
+		<PropertyGroup>
+			<_AppleMlaunchPackageVersionLower>$(_AppleMlaunchPackageVersion.ToLowerInvariant())</_AppleMlaunchPackageVersionLower>
+			<_AppleMlaunchGlobalPackageDirectory Condition="'$(NuGetPackageRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)</_AppleMlaunchGlobalPackageDirectory>
+		</PropertyGroup>
+		<ItemGroup>
+			<_AppleNuGetPackageFolder Include="$(NuGetPackageFolders)" />
+			<_AppleMlaunchPackageDirectory
+				Include="$(_AppleMlaunchGlobalPackageDirectory)"
+				Condition="'$(_AppleMlaunchGlobalPackageDirectory)' != '' And (Exists('$(_AppleMlaunchGlobalPackageDirectory)/.nupkg.metadata') Or Exists('$(_AppleMlaunchGlobalPackageDirectory)/microsoft.tools.mlaunch.$(_AppleMlaunchPackageVersionLower).nupkg.sha512'))" />
+			<_AppleMlaunchPackageDirectory
+				Include="@(_AppleNuGetPackageFolder->'%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)')"
+				Condition="Exists('%(Identity)/microsoft.tools.mlaunch/$(_AppleMlaunchPackageVersionLower)/.nupkg.metadata')" />
+		</ItemGroup>
+		<PropertyGroup>
+			<_AppleMlaunchPackageDirectories>@(_AppleMlaunchPackageDirectory)</_AppleMlaunchPackageDirectories>
+			<_AppleResolvedMlaunchPath Condition="'$(_AppleMlaunchPackageDirectories)' != ''">$(_AppleMlaunchPackageDirectories.Split(';')[0])/mlaunch/bin/mlaunch</_AppleResolvedMlaunchPath>
+		</PropertyGroup>
+		<!-- Update the properties that still have the default values (the relative paths are computed in the property group at the top of this file) -->
+		<PropertyGroup Condition="'$(_AppleResolvedMlaunchPath)' != ''">
+			<_AppleDefaultRelativeMlaunchPath>$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(_AppleDefaultMlaunchPath)'))</_AppleDefaultRelativeMlaunchPath>
+			<_AppleResolvedRelativeMlaunchPath>$([MSBuild]::MakeRelative('$(NetCoreRoot)', '$(_AppleResolvedMlaunchPath)'))</_AppleResolvedRelativeMlaunchPath>
+			<MlaunchPath>$(_AppleResolvedMlaunchPath)</MlaunchPath>
+			<_MlaunchPath Condition="'$(_MlaunchPath)' == '$(_AppleDefaultMlaunchPath)'">$(_AppleResolvedMlaunchPath)</_MlaunchPath>
+			<RelativeMlaunchPath Condition="'$(RelativeMlaunchPath)' == '$(_AppleDefaultRelativeMlaunchPath)'">$(_AppleResolvedRelativeMlaunchPath)</RelativeMlaunchPath>
+			<_RelativeMlaunchPath Condition="'$(_RelativeMlaunchPath)' == '$(_AppleDefaultRelativeMlaunchPath)'">$(_AppleResolvedRelativeMlaunchPath)</_RelativeMlaunchPath>
+		</PropertyGroup>
+	</Target>
+
 	<Target
 		Name="ShowRunHelp"
-		DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices">
+		DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ResolveMlaunchPath">
 		<Error Condition="$([MSBuild]::IsOSPlatform('windows'))" Text="It's currently not supported to launch an app from the command line on Windows." />
 		<Error Condition="!Exists('$(_AppBundleManifestPath)')" Text="The app must be built before showing how to launch it." />
 
@@ -46,7 +82,7 @@
 	</Target>
 	<Target Name="_ShowRunHelpConditioned" Condition="'$(Help)' == 'true'" DependsOnTargets="ShowRunHelp" />
 
-	<Target Name="ComputeMlaunchInstallArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_ComputeMlaunchInstallArguments" />
+	<Target Name="ComputeMlaunchInstallArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_ResolveMlaunchPath;_ComputeMlaunchInstallArguments" />
 	<Target Name="_ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true' And '$(Help)' != 'true'">
 		<!-- Launching from the command line on windows hasn't been implemented: https://github.com/dotnet/macios/issues/16609 -->
 		<Error Condition="$([MSBuild]::IsOSPlatform('windows'))" Text="It's currently not supported to launch an app from the command line on Windows." />
@@ -95,7 +131,7 @@
 	<Target Name="DeployToDevice" DependsOnTargets="_ValidateHotReloadConfiguration;_DeployToDevice" Condition="'$(SdkIsMobile)' == 'true'">
 	</Target>
 
-	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ComputeMlaunchRunArguments" Condition="'$(SdkIsDesktop)' != 'true'" />
+	<Target Name="ComputeMlaunchRunArguments" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;_ShowRunHelpConditioned;_CopyStartupHooksToDevice;_ResolveMlaunchPath;_ComputeMlaunchRunArguments" Condition="'$(SdkIsDesktop)' != 'true'" />
 
 	<Target Name="_ComputeMlaunchRunArguments" Condition="'$(Help)' != 'true'">
 		<!-- Launching from the command line on windows hasn't been implemented: https://github.com/dotnet/macios/issues/16609 -->
@@ -118,7 +154,7 @@
 			<MlaunchEnvironmentVariables Include="__XAMARIN_DEBUG_MODE__=$(XamarinDebugMode)" Condition="'$(XamarinDebugMode)' != ''" />
 			<MlaunchEnvironmentVariables Include="__XAMARIN_DEBUG_PORT__=$(XamarinDebugPort)" Condition="'$(XamarinDebugPort)' != ''" />
 			<MlaunchEnvironmentVariables Include="__XAMARIN_DEBUG_HOSTS__=$(XamarinDebugHosts.Replace(';', '%3B'))" Condition="'$(XamarinDebugHosts)' != ''" />
-			<MlaunchEnvironmentVariables Include="__XAMARIN_DEBUG_CONNECT_TIMEOUT__=$(XamarinDebugConnectTimeout)" Condition="'$(XamarinDebugConnectTimeout)' != ''" />
+			<MlaunchEnvironmentVariables Include="__XAMARIN_DEBUG_CONNECTION_TIMEOUT__=$(XamarinDebugConnectTimeout)" Condition="'$(XamarinDebugConnectTimeout)' != ''" />
 			<!-- It's not possible to set an item group from the command line, so add support for setting a property (with semi-colon separated items) that we'll include into the item group -->
 			<MlaunchAdditionalArguments Include="$(MlaunchAdditionalArgumentsProperty)" Condition="'$(MlaunchAdditionalArgumentsProperty)' != ''" />
 		</ItemGroup>
@@ -131,7 +167,7 @@
 			Devices="@(Devices)"
 			DeviceName="$(Device)"
 			EnvironmentVariables="@(MlaunchEnvironmentVariables)"
-			LaunchApp="$(_AppBundlePath)"
+			LaunchApp="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_AppBundlePath)'))"
 			MlaunchPath="$(MlaunchPath)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkDevPath="$(_SdkDevPath)"

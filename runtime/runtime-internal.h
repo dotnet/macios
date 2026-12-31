@@ -14,8 +14,10 @@
 #include "xamarin/xamarin.h"
 #include "native-support.h"
 
-#define PRINT(...) do { xamarin_printf (__VA_ARGS__); } while (0);
-#define LOG(...) do { if (xamarin_log_level > 0) xamarin_printf (__VA_ARGS__); } while (0);
+#define PRINT(...) do { xamarin_c_printf (__VA_ARGS__); } while (0);
+#define LOG(...) do { if (xamarin_log_level > 0) xamarin_c_printf (__VA_ARGS__); } while (0);
+#define PRINT_OBJC(...) do { xamarin_objc_printf (__VA_ARGS__); } while (0);
+#define LOG_OBJC(...) do { if (xamarin_log_level > 0) xamarin_objc_printf (__VA_ARGS__); } while (0);
 
 void xamarin_launch_time_print (const char *msg);
 #define XAMARIN_LAUNCH_TIME_PRINT(msg) \
@@ -39,6 +41,7 @@ void *xamarin_marshal_return_value (SEL sel, MonoType *mtype, const char *type, 
 
 void xamarin_dyn_objc_msgSend ();
 void xamarin_dyn_objc_msgSendSuper ();
+void xamarin_process_nsexception_with_managed_pending (NSException *ns_exception, bool throwManagedAsDefault, GCHandle *output_exception);
 void xamarin_dyn_objc_msgSend_stret ();
 void xamarin_dyn_objc_msgSendSuper_stret ();
 

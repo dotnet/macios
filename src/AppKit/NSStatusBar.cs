@@ -12,12 +12,11 @@
 #nullable enable
 
 namespace AppKit {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies a predefined length for a status item created with <see cref="NSStatusBar.CreateStatusItem(NSStatusItemLength)" />.</summary>
 	public enum NSStatusItemLength {
-		/// <summary>To be added.</summary>
+		/// <summary>The status item's width changes to fit its content.</summary>
 		Variable = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The status item's width is the same as the status bar's thickness.</summary>
 		Square = -2,
 	}
 

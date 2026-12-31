@@ -42,6 +42,7 @@ CFLAGS=\
 	-Wno-objc-protocol-property-synthesis \
 	-Wignored-qualifiers \
 	-Wmissing-field-initializers \
+	-Wcstring-format-directive \
 	-Wcast-function-type-mismatch \
 	-Wsemicolon-before-method-body \
 	-Wsign-compare \
@@ -58,6 +59,10 @@ CFLAGS=\
 	-g \
 	-I.
 SWIFTFLAGS=-g -emit-library
+ifdef ENABLE_ADDRESS_SANITIZER
+CFLAGS += -fsanitize=address -fno-omit-frame-pointer
+SWIFTFLAGS += -sanitize=address
+endif
 
 SWIFT_TOOLCHAIN_iossimulator=iphonesimulator
 SWIFT_TOOLCHAIN_ios=iphoneos

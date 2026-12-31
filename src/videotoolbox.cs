@@ -21,7 +21,6 @@ namespace VideoToolbox {
 	interface VTDecompressionSession : VTSession { }
 
 	/// <summary>A class that encapsulates keys necessary for compression sessions. Used by <see cref="VideoToolbox.VTCompressionProperties" /></summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTCompressionPropertyKey {
 		// Buffers
@@ -73,7 +72,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_AllowOpenGOP")]
 		NSString AllowOpenGop { get; }
 
@@ -97,7 +95,6 @@ namespace VideoToolbox {
 		[Field ("kVTCompressionPropertyKey_Quality")]
 		NSString Quality { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_TargetQualityForAlpha")]
 		NSString TargetQualityForAlpha { get; }
 
@@ -125,7 +122,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTCompressionPropertyKey_H264EntropyMode")]
-		[MacCatalyst (13, 1)]
 		NSString H264EntropyMode { get; }
 
 		/// <summary>To be added.</summary>
@@ -134,7 +130,7 @@ namespace VideoToolbox {
 		[Field ("kVTCompressionPropertyKey_Depth")]
 		NSString Depth { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kVTCompressionPropertyKey_PreserveAlphaChannel")]
 		NSString PreserveAlphaChannel { get; }
 
@@ -156,14 +152,12 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTCompressionPropertyKey_RealTime")]
-		[MacCatalyst (13, 1)]
 		NSString RealTime { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTCompressionPropertyKey_MaximizePowerEfficiency")]
-		[MacCatalyst (13, 1)]
 		NSString MaximizePowerEfficiency { get; }
 
 		// Hints
@@ -186,7 +180,6 @@ namespace VideoToolbox {
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Field ("kVTCompressionPropertyKey_BaseLayerFrameRateFraction")]
 		NSString BaseLayerFrameRateFraction { get; }
 
@@ -199,11 +192,10 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_BaseLayerFrameRate")]
 		NSString BaseLayerFrameRate { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kVTCompressionPropertyKey_ReferenceBufferCount")]
 		NSString ReferenceBufferCount { get; }
 
@@ -286,25 +278,21 @@ namespace VideoToolbox {
 
 		// AlphaChannelMode
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_AlphaChannelMode")]
 		NSString AlphaChannelMode { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_GammaLevel")]
 		NSString GammaLevel { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_MasteringDisplayColorVolume")]
 		NSString MasteringDisplayColorVolume { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_ContentLightLevelInfo")]
 		NSString ContentLightLevelInfo { get; }
 
@@ -322,7 +310,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTCompressionPropertyKey_MultiPassStorage")]
-		[MacCatalyst (13, 1)]
 		NSString MultiPassStorage { get; }
 
 		// Encoder information
@@ -331,7 +318,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTCompressionPropertyKey_EncoderID")]
-		[MacCatalyst (13, 1)]
 		NSString EncoderId { get; }
 
 		[NoiOS, NoTV, NoMacCatalyst]
@@ -346,61 +332,56 @@ namespace VideoToolbox {
 		[Field ("kVTCompressionPropertyKey_RecommendedParallelizedSubdivisionMinimumDuration")]
 		NSString RecommendedParallelizedSubdivisionMinimumDuration { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTCompressionPropertyKey_UsingGPURegistryID")]
 		NSString UsingGpuRegistryId { get; }
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("kVTCompressionPropertyKey_HDRMetadataInsertionMode")]
 		NSString HdrMetadataInsertionMode { get; }
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("kVTCompressionPropertyKey_PrioritizeEncodingSpeedOverQuality")]
 		NSString PrioritizeEncodingSpeedOverQuality { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kVTCompressionPropertyKey_ConstantBitRate")]
 		NSString ConstantBitRate { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kVTCompressionPropertyKey_EstimatedAverageBytesPerFrame")]
 		NSString EstimatedAverageBytesPerFrame { get; }
 
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Field ("kVTCompressionPropertyKey_PreserveDynamicHDRMetadata")]
 		NSString PreserveDynamicHdrMetadata { get; }
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Field ("kVTVideoEncoderSpecification_EnableLowLatencyRateControl")]
 		NSString EnableLowLatencyRateControl { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTCompressionPropertyKey_BaseLayerBitRateFraction")]
 		NSString BaseLayerBitRateFraction { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTCompressionPropertyKey_EnableLTR")]
 		NSString EnableLtr { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTCompressionPropertyKey_MaxAllowedFrameQP")]
 		NSString MaxAllowedFrameQP { get; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Field ("kVTCompressionPropertyKey_MinAllowedFrameQP")]
 		NSString MinAllowedFrameQP { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTCompressionPropertyKey_SupportsBaseFrameQP")]
 		NSString SupportsBaseFrameQP { get; }
 
-		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
+		[TV (15, 4), iOS (15, 4)]
 		[Field ("kVTCompressionPropertyKey_OutputBitDepth")]
 		NSString OutputBitDepth { get; }
 
@@ -420,39 +401,39 @@ namespace VideoToolbox {
 		[Field ("kVTCompressionPropertyKey_SpatialAdaptiveQPLevel")]
 		NSString SpatialAdaptiveQPLevel { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_MVHEVCVideoLayerIDs")]
 		NSString MvHevcVideoLayerIds { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_MVHEVCViewIDs")]
 		NSString MvHevcViewIds { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs")]
 		NSString MvHevcLeftAndRightViewIds { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_HeroEye")]
 		NSString HeroEye { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_StereoCameraBaseline")]
 		NSString StereoCameraBaseline { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_HorizontalDisparityAdjustment")]
 		NSString HorizontalDisparityAdjustment { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_HasLeftStereoEyeView")]
 		NSString HasLeftStereoEyeView { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_HasRightStereoEyeView")]
 		NSString HasRightStereoEyeView { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTCompressionPropertyKey_HorizontalFieldOfView")]
 		NSString HorizontalFieldOfView { get; }
 
@@ -516,17 +497,21 @@ namespace VideoToolbox {
 	[StrongDictionary ("VTCompressionPresetKey", Suffix = "")]
 	interface VTCompressionPreset {
 		// FIXME: investigate stronger typing that NSDictionary
-		NSDictionary HighQuality { get; }
-		NSDictionary Balanced { get; }
-		NSDictionary HighSpeed { get; }
-		NSDictionary VideoConferencing { get; }
+		/// <summary>Gets or sets the encoder settings for the high-quality compression preset.</summary>
+		NSDictionary HighQuality { get; set; }
+		/// <summary>Gets or sets the encoder settings for the preset that balances quality and encoding speed.</summary>
+		NSDictionary Balanced { get; set; }
+		/// <summary>Gets or sets the encoder settings for the high-speed compression preset.</summary>
+		NSDictionary HighSpeed { get; set; }
+		/// <summary>Gets or sets the encoder settings for the low-latency video conferencing preset.</summary>
+		NSDictionary VideoConferencing { get; set; }
 
+		/// <summary>Gets or sets the encoder settings for the preset that maintains consistent quality across frames.</summary>
 		[TV (27, 0), MacCatalyst (27, 0), Mac (27, 0), iOS (27, 0)]
-		NSDictionary ConsistentQuality { get; }
+		NSDictionary ConsistentQuality { get; set; }
 	}
 
 	/// <summary>Enumerates how the alpha channel is stored in video.</summary>
-	[MacCatalyst (13, 1)]
 	enum VTAlphaChannelMode {
 		/// <summary>The color values aren't premultiplied by the alpha value.</summary>
 		[Field ("kVTAlphaChannelMode_StraightAlpha")]
@@ -538,27 +523,21 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed set of options for compression sessions</summary>
-	[MacCatalyst (13, 1)]
+	/// <remarks>Setters change only this dictionary; they do not make read-only VideoToolbox properties writable.</remarks>
 	[StrongDictionary ("VTCompressionPropertyKey")]
 	interface VTCompressionProperties {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the number of frames reported as pending in the compression session.</summary>
 		[Export ("NumberOfPendingFrames")]
-		int NumberOfPendingFrames { get; }
+		int NumberOfPendingFrames { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the value indicating whether the encoder and session client share a pixel buffer pool.</summary>
 		[Export ("PixelBufferPoolIsShared")]
-		bool PixelBufferPoolIsShared { get; }
+		bool PixelBufferPoolIsShared { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the encoder's pixel buffer attributes stored in the dictionary.</summary>
 		[Export ("VideoEncoderPixelBufferAttributes")]
-		NSDictionary VideoEncoderPixelBufferAttributes { get; }
+		NSDictionary VideoEncoderPixelBufferAttributes { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -587,7 +566,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("AllowOpenGop")]
 		bool AllowOpenGop { get; set; }
 
@@ -621,7 +599,7 @@ namespace VideoToolbox {
 		[Export ("Depth")]
 		CMPixelFormat Depth { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Export ("PreserveAlphaChannel")]
 		bool PreserveAlphaChannel { get; set; }
 
@@ -640,14 +618,12 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("RealTime")]
 		bool RealTime { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("MaximizePowerEfficiency")]
 		bool MaximizePowerEfficiency { get; set; }
 
@@ -663,9 +639,11 @@ namespace VideoToolbox {
 		[Export ("ExpectedFrameRate")]
 		double ExpectedFrameRate { get; set; }
 
+		/// <summary>Gets or sets the maximum rate, in frames per second, at which frames may be submitted during real-time encoding.</summary>
+		/// <remarks>This option applies only when real-time encoding is enabled.</remarks>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Export ("MaximumRealTimeFrameRate")]
-		double MaximumRealTimeFrameRate { get; }
+		double MaximumRealTimeFrameRate { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -676,23 +654,22 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("BaseLayerFrameRate")]
 		double BaseLayerFrameRate { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		/// <summary>Gets or sets the maximum number of reference buffers the encoder may use.</summary>
+		[iOS (16, 0), TV (16, 0)]
 		[Export ("ReferenceBufferCount")]
-		long ReferenceBufferCount { get; }
+		long ReferenceBufferCount { get; set; }
 
+		/// <summary>Gets or sets whether the encoder calculates mean squared error metrics for encoded frames.</summary>
 		[Mac (14, 4), iOS (17, 4), TV (17, 4), MacCatalyst (17, 4)]
 		[Export ("CalculateMeanSquaredError")]
-		bool CalculateMeanSquaredError { get; }
+		bool CalculateMeanSquaredError { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the value reporting whether the compression session uses a hardware-accelerated encoder.</summary>
 		[Export ("UsingHardwareAcceleratedVideoEncoder")]
-		bool UsingHardwareAcceleratedVideoEncoder { get; }
+		bool UsingHardwareAcceleratedVideoEncoder { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -733,14 +710,12 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("MasteringDisplayColorVolume")]
 		NSData MasteringDisplayColorVolume { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("ContentLightLevelInfo")]
 		NSData ContentLightLevelInfo { get; set; }
 
@@ -753,149 +728,158 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("EncoderId")]
 		string EncoderId { get; set; }
 
+		/// <summary>Gets or sets the encoder's recommended number of parallel compression sessions stored in the dictionary.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Export ("RecommendedParallelizationLimit")]
-		int RecommendedParallelizationLimit { get; }
+		int RecommendedParallelizationLimit { get; set; }
 
+		/// <summary>Gets or sets the recommended minimum frame count for each parallel encoding subdivision.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 		[Export ("RecommendedParallelizedSubdivisionMinimumFrameCount")]
-		ulong RecommendedParallelizedSubdivisionMinimumFrameCount { get; }
+		ulong RecommendedParallelizedSubdivisionMinimumFrameCount { get; set; }
 
+		/// <summary>Gets or sets the recommended minimum duration of each parallel encoding subdivision, stored as a CMTime dictionary.</summary>
 		[iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 		[Export ("RecommendedParallelizedSubdivisionMinimumDuration")]
-		NSDictionary RecommendedParallelizedSubdivisionMinimumDuration { get; }
+		NSDictionary RecommendedParallelizedSubdivisionMinimumDuration { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("TargetQualityForAlpha")]
 		float TargetQualityForAlpha { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("GammaLevel")]
 		double GammaLevel { get; set; }
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Gets or sets the GPU registry identifier reported by the encoder.</summary>
 		[Export ("UsingGpuRegistryId")]
-		uint UsingGpuRegistryId { get; }
+		uint UsingGpuRegistryId { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		[iOS (16, 0), TV (16, 0)]
 		[Export ("ConstantBitRate")]
 		long ConstantBitRate { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		/// <summary>Gets or sets the encoder's estimated average encoded frame size, in bytes, stored in the dictionary.</summary>
+		[iOS (16, 0), TV (16, 0)]
 		[Export ("EstimatedAverageBytesPerFrame")]
-		long EstimatedAverageBytesPerFrame { get; }
+		long EstimatedAverageBytesPerFrame { get; set; }
 
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Export ("PreserveDynamicHdrMetadata")]
 		bool PreserveDynamicHdrMetadata { get; set; }
 
 		[TV (14, 5)]
 		[iOS (14, 5)]
-		[MacCatalyst (14, 5)]
 		[Export ("EnableLowLatencyRateControl")]
 		bool EnableLowLatencyRateControl { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("BaseLayerBitRateFraction")]
 		float BaseLayerBitRateFraction { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("EnableLtr")]
 		bool EnableLtr { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("MaxAllowedFrameQP")]
 		uint MaxAllowedFrameQP { get; set; }
 
-		[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+		/// <summary>Gets or sets the minimum allowed quantization parameter for encoded frames.</summary>
+		[iOS (16, 0), TV (16, 0)]
 		[Export ("MinAllowedFrameQP")]
-		uint MinAllowedFrameQP { get; }
+		uint MinAllowedFrameQP { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Gets or sets the value reporting whether the encoder supports base frame quantization parameter requests.</summary>
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("SupportsBaseFrameQP")]
-		bool SupportsBaseFrameQP { get; }
+		bool SupportsBaseFrameQP { get; set; }
 
-		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
+		[TV (15, 4), iOS (15, 4)]
 		[Export ("OutputBitDepth")]
 		bool OutputBitDepth { get; set; }
 
+		/// <summary>Gets or sets the projection kind signaled in the encoded video's format description.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Export ("ProjectionKind")]
 #if XAMCORE_5_0
-		VTProjectionKind /* NSString */ ProjectionKind { get; }
+		VTProjectionKind /* NSString */ ProjectionKind { get; set; }
 #else
-		CMFormatDescriptionProjectionKind /* NSString */ ProjectionKind { get; }
+		CMFormatDescriptionProjectionKind /* NSString */ ProjectionKind { get; set; }
 #endif
 
+		/// <summary>Gets or sets the view packing kind signaled in the encoded video's format description.</summary>
 		[NoTV, Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		[Export ("ViewPackingKind")]
 #if XAMCORE_5_0
-		VTViewPackingKind /* NSString */ ViewPackingKind { get; }
+		VTViewPackingKind /* NSString */ ViewPackingKind { get; set; }
 #else
-		CMFormatDescriptionViewPackingKind /* NSString */ ViewPackingKind { get; }
+		CMFormatDescriptionViewPackingKind /* NSString */ ViewPackingKind { get; set; }
 #endif
 
+		/// <summary>Gets or sets the suggested number of frames the encoder retains for look-ahead analysis.</summary>
 		[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 		[Export ("SuggestedLookAheadFrameCount")]
-		nint /* NSNumber */ SuggestedLookAheadFrameCount { get; }
+		nint /* NSNumber */ SuggestedLookAheadFrameCount { get; set; }
 
+		/// <summary>Gets or sets the level of spatial adaptation applied to the quantization parameter.</summary>
 		[NoTV, Mac (15, 0), NoiOS, NoMacCatalyst]
 		[Export ("SpatialAdaptiveQPLevel")]
-		VTQPModulationLevel /* NSNumber */ SpatialAdaptiveQPLevel { get; }
+		VTQPModulationLevel /* NSNumber */ SpatialAdaptiveQPLevel { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("MvHevcVideoLayerIds")]
 		NSNumber [] MvHevcVideoLayerIds { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("MvHevcViewIds")]
 		NSNumber [] MvHevcViewIds { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("MvHevcLeftAndRightViewIds")]
 		NSNumber [] MvHevcLeftAndRightViewIds { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		/// <summary>Gets or sets the primary eye signaled in the encoded stereoscopic video's format description.</summary>
+		[iOS (17, 0), NoTV]
 		[Export ("HeroEye")]
 #if XAMCORE_5_0
-		VTHeroEye HeroEye { get; }
+		VTHeroEye HeroEye { get; set; }
 #else
 		[Obsolete ("Use the strongly typed 'VTHeroEye' instead.")]
-		string HeroEye { get; }
+		string HeroEye { get; set; }
 #endif
 
 #if !XAMCORE_6_0
+		/// <summary>Gets or sets the primary eye signaled in the encoded stereoscopic video's format description.</summary>
 #if XAMCORE_5_0
 		[Obsolete ("Use 'HeroEye' instead.")]
 #endif
 		[NoTV, MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Export ("HeroEye")]
-		VTHeroEye VTHeroEye { get; }
+		VTHeroEye VTHeroEye { get; set; }
 #endif
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		/// <summary>Gets or sets the stereo camera baseline signaled in the encoded video's format description.</summary>
+		[iOS (17, 0), NoTV]
 		[Export ("StereoCameraBaseline")]
-		uint StereoCameraBaseline { get; }
+		uint StereoCameraBaseline { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		/// <summary>Gets or sets the horizontal disparity adjustment signaled in the encoded video's format description.</summary>
+		[iOS (17, 0), NoTV]
 		[Export ("HorizontalDisparityAdjustment")]
-		int HorizontalDisparityAdjustment { get; }
+		int HorizontalDisparityAdjustment { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("HasLeftStereoEyeView")]
 		bool HasLeftStereoEyeView { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("HasRightStereoEyeView")]
 		bool HasRightStereoEyeView { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("HorizontalFieldOfView")]
 		uint HorizontalFieldOfView { get; set; }
 
@@ -922,9 +906,10 @@ namespace VideoToolbox {
 		[Export ("CameraCalibrationDataLensCollection")]
 		VTCompressionPropertyCameraCalibration [] CameraCalibrationDataLensCollection { get; set; }
 
+		/// <summary>Gets or sets the dictionary of supported compression presets and their encoder settings.</summary>
 		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Export ("SupportedPresetDictionaries")]
-		VTCompressionPreset SupportedPresetDictionaries { get; }
+		VTCompressionPreset SupportedPresetDictionaries { get; set; }
 
 		[TV (27, 0), MacCatalyst (27, 0), Mac (27, 0), iOS (27, 0)]
 		[Export ("ConstantQualityFactor")]
@@ -1132,7 +1117,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTProfileLevel" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTProfileLevelKeys {
 		// HEVC
@@ -1140,25 +1124,22 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTProfileLevel_HEVC_Main_AutoLevel")]
 		NSString Hevc_Main_AutoLevel { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTProfileLevel_HEVC_Main10_AutoLevel")]
 		NSString Hevc_Main10_AutoLevel { get; }
 
-		[TV (15, 4), iOS (15, 4), MacCatalyst (15, 4)]
+		[TV (15, 4), iOS (15, 4)]
 		[Field ("kVTProfileLevel_HEVC_Main42210_AutoLevel")]
 		NSString Hevc_Main42210_AutoLevel { get; }
 
 		[Field ("kVTProfileLevel_HEVC_Monochrome_AutoLevel")]
 		NSString Hevc_Monochrome_AutoLevel { get; }
 
-		[MacCatalyst (13, 0)]
 		[Field ("kVTProfileLevel_HEVC_Monochrome10_AutoLevel")]
 		NSString Hevc_Monochrome10_AutoLevel { get; }
 
@@ -1192,7 +1173,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_4_0")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_4_0 { get; }
 
 		/// <summary>The key for H.264, baseline profile, level 4.1.</summary>
@@ -1205,35 +1185,30 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_4_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_4_2 { get; }
 
 		/// <summary>The key for H.264, baseline profile, level 5.0.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_5_0")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_5_0 { get; }
 
 		/// <summary>The key for H.264, baseline profile, level 5.1.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_5_1")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_5_1 { get; }
 
 		/// <summary>The key for H.264, baseline profile, level 5.2.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_5_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_5_2 { get; }
 
 		/// <summary>The key for H.264, baseline profile, with automatically determined level.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Baseline_AutoLevel")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Baseline_AutoLevel { get; }
 
 		/// <summary>The key for H.264, main profile, level 3.0.</summary>
@@ -1270,7 +1245,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Main_4_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Main_4_2 { get; }
 
 		/// <summary>The key for H.264, main profile, level 5.0.</summary>
@@ -1283,21 +1257,18 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Main_5_1")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Main_5_1 { get; }
 
 		/// <summary>The key for H.264, main profile, level 5.2.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Main_5_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Main_5_2 { get; }
 
 		/// <summary>The key for H.264, main profile, with automatically determined level.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Main_AutoLevel")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Main_AutoLevel { get; }
 
 		/// <summary>The key for H.264, extended profile, level 5.0.</summary>
@@ -1310,49 +1281,42 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_Extended_AutoLevel")]
-		[MacCatalyst (13, 1)]
 		NSString H264_Extended_AutoLevel { get; }
 
 		/// <summary>The key for H.264, high profile, level 3.0.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_3_0")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_3_0 { get; }
 
 		/// <summary>The key for H.264, high profile, level 3.1.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_3_1")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_3_1 { get; }
 
 		/// <summary>The key for H.264, high profile, level 3.2.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_3_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_3_2 { get; }
 
 		/// <summary>The key for H.264, high profile, level 4.0.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_4_0")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_4_0 { get; }
 
 		/// <summary>The key for H.264, high profile, level 4.1.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_4_1")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_4_1 { get; }
 
 		/// <summary>The key for H.264, high profile, level 4.2.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_4_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_4_2 { get; }
 
 		/// <summary>The key for H.264, high profile, level 5.0.</summary>
@@ -1365,28 +1329,25 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_5_1")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_5_1 { get; }
 
 		/// <summary>The key for H.264, high profile, level 5.2.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_5_2")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_5_2 { get; }
 
 		/// <summary>The key for H.264, high profile, with automatically determined level.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTProfileLevel_H264_High_AutoLevel")]
-		[MacCatalyst (13, 1)]
 		NSString H264_High_AutoLevel { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTProfileLevel_H264_ConstrainedBaseline_AutoLevel")]
 		NSString H264_ConstrainedBaseline_AutoLevel { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTProfileLevel_H264_ConstrainedHigh_AutoLevel")]
 		NSString H264_ConstrainedHigh_AutoLevel { get; }
 
@@ -1487,7 +1448,6 @@ namespace VideoToolbox {
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTH264EntropyMode" />.</summary>
 	[Static]
-	[MacCatalyst (13, 1)]
 	interface VTH264EntropyModeKeys {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -1503,7 +1463,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed representation of a video encoder.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTVideoEncoderSpecificationKeys")]
 	interface VTVideoEncoderSpecification {
 
@@ -1527,17 +1486,14 @@ namespace VideoToolbox {
 		[Export ("EncoderID")]
 		string EncoderID { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("RequiredEncoderGpuRegistryId")]
 		uint RequiredEncoderGpuRegistryId { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("PreferredEncoderGpuRegistryId")]
 		uint PreferredEncoderGpuRegistryId { get; set; }
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTVideoEncoderSpecification" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTVideoEncoderSpecificationKeys {
 
@@ -1561,17 +1517,14 @@ namespace VideoToolbox {
 		[Field ("kVTVideoEncoderSpecification_EncoderID")]
 		NSString EncoderID { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderSpecification_RequiredEncoderGPURegistryID")]
 		NSString RequiredEncoderGpuRegistryId { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderSpecification_PreferredEncoderGPURegistryID")]
 		NSString PreferredEncoderGpuRegistryId { get; }
 	}
 
 	/// <summary>Strongly typed set of options.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTEncodeFrameOptionKey")]
 	interface VTEncodeFrameOptions {
 
@@ -1583,7 +1536,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTEncodeFrameOptions" /></summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTEncodeFrameOptionKey {
 		// Per-frame configuration
@@ -1594,26 +1546,26 @@ namespace VideoToolbox {
 		[Field ("kVTEncodeFrameOptionKey_ForceKeyFrame")]
 		NSString ForceKeyFrame { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTEncodeFrameOptionKey_AcknowledgedLTRTokens")]
 		NSString AcknowledgedLtrTokens { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTEncodeFrameOptionKey_BaseFrameQP")]
 		NSString BaseFrameQP { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTEncodeFrameOptionKey_ForceLTRRefresh")]
 		NSString ForceLtrRefresh { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTSampleAttachmentKey_RequireLTRAcknowledgementToken")]
 		NSString RequireLtrAcknowledgementToken { get; }
 	}
 
 	[Static]
 	interface VTSampleAttachmentKey {
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTSampleAttachmentKey_RequireLTRAcknowledgementToken")]
 		NSString RequireLtrAcknowledgementToken { get; }
 
@@ -1636,7 +1588,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary for decompression sessions. Used by <see cref="VideoToolbox.VTDecompressionProperties" /></summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTDecompressionPropertyKey {
 		// Pixel buffer pools
@@ -1657,7 +1608,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTDecompressionPropertyKey_OutputPoolRequestedMinimumBufferCount")]
-		[MacCatalyst (13, 1)]
 		NSString OutputPoolRequestedMinimumBufferCount { get; }
 
 		// Asynchronous state
@@ -1695,7 +1645,6 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTDecompressionPropertyKey_UsingHardwareAcceleratedVideoDecoder")]
-		[MacCatalyst (13, 1)]
 		NSString UsingHardwareAcceleratedVideoDecoder { get; }
 
 		// Decoder behavior
@@ -1704,14 +1653,12 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTDecompressionPropertyKey_RealTime")]
-		[MacCatalyst (13, 1)]
 		NSString RealTime { get; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[Field ("kVTDecompressionPropertyKey_MaximizePowerEfficiency")]
-		[MacCatalyst (13, 1)]
 		NSString MaximizePowerEfficiency { get; }
 
 		/// <summary>To be added.</summary>
@@ -1825,7 +1772,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTDecompressionProperty_TemporalLevelLimit")]
 		NSString TemporalLevelLimit { get; }
 
@@ -1853,7 +1799,6 @@ namespace VideoToolbox {
 		[Field ("kVTDecompressionPropertyKey_PixelFormatsWithReducedResolutionSupport")]
 		NSString PixelFormatsWithReducedResolutionSupport { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTDecompressionPropertyKey_UsingGPURegistryID")]
 		NSString UsingGpuRegistryId { get; }
 
@@ -1867,17 +1812,21 @@ namespace VideoToolbox {
 
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Field ("kVTDecompressionPropertyKey_PropagatePerFrameHDRDisplayMetadata")]
 		NSString PropagatePerFrameHdrDisplayMetadata { get; }
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("kVTDecompressionPropertyKey_GeneratePerFrameHDRDisplayMetadata")]
 		NSString GeneratePerFrameHdrDisplayMetadata { get; }
 
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
 		[Field ("kVTDecompressionPropertyKey_AllowBitstreamToChangeFrameDimensions")]
 		NSString AllowBitstreamToChangeFrameDimensions { get; }
+
+		/// <summary>Gets the option key for requesting stricter bitstream conformance validation.</summary>
+		[iOS (27, 3), TV (27, 3), MacCatalyst (27, 3), Mac (27, 3)]
+		[Field ("kVTDecompressionPropertyKey_EnableStrictBitstreamValidation")]
+		NSString EnableStrictBitstreamValidation { get; }
 
 		[NoiOS, NoTV, NoMacCatalyst, Mac (15, 0)]
 		[Field ("kVTDecompressionPropertyKey_DecoderProducesRAWOutput")]
@@ -1887,21 +1836,19 @@ namespace VideoToolbox {
 		[Field ("kVTDecompressionPropertyKey_RequestRAWOutput")]
 		NSString RequestRawWOutput { get; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Field ("kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs")]
 		NSString RequestedMvHevcVideoLayerIds { get; }
 	}
 
 	/// <summary>Strongly typed set of options for decompression sessions.</summary>
-	[MacCatalyst (13, 1)]
+	/// <remarks>Setters change only this dictionary; they do not make read-only VideoToolbox properties writable.</remarks>
 	[StrongDictionary ("VTDecompressionPropertyKey")]
 	interface VTDecompressionProperties {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the value indicating whether the decoder and session client share a pixel buffer pool.</summary>
 		[Export ("PixelBufferPoolIsShared")]
-		bool PixelBufferPoolIsShared { get; }
+		bool PixelBufferPoolIsShared { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -1909,51 +1856,38 @@ namespace VideoToolbox {
 		[Export ("OutputPoolRequestedMinimumBufferCount")]
 		uint OutputPoolRequestedMinimumBufferCount { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the number of frames reported as being decoded by the decompression session.</summary>
 		[Export ("NumberOfFramesBeingDecoded")]
-		uint NumberOfFramesBeingDecoded { get; }
+		uint NumberOfFramesBeingDecoded { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the earliest output presentation timestamp of frames being decoded, stored as a CMTime dictionary.</summary>
 		[Export ("MinOutputPresentationTimeStampOfFramesBeingDecoded")]
-		NSDictionary MinOutputPresentationTimeStampOfFramesBeingDecoded { get; }
+		NSDictionary MinOutputPresentationTimeStampOfFramesBeingDecoded { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the latest output presentation timestamp of frames being decoded, stored as a CMTime dictionary.</summary>
 		[Export ("MaxOutputPresentationTimeStampOfFramesBeingDecoded")]
-		NSDictionary MaxOutputPresentationTimeStampOfFramesBeingDecoded { get; }
+		NSDictionary MaxOutputPresentationTimeStampOfFramesBeingDecoded { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the value reporting whether the content being decoded has dependencies between frames.</summary>
 		[Export ("ContentHasInterframeDependencies")]
-		bool ContentHasInterframeDependencies { get; }
+		bool ContentHasInterframeDependencies { get; set; }
 
 		// Hardware acceleration
 		// hardware acceleration is default behavior on iOS.  no opt-in required.
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the value reporting whether the decompression session uses a hardware-accelerated decoder.</summary>
 		[Export ("UsingHardwareAcceleratedVideoDecoder")]
-		[MacCatalyst (13, 1)]
-		bool UsingHardwareAcceleratedVideoDecoder { get; }
+		bool UsingHardwareAcceleratedVideoDecoder { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("RealTime")]
 		bool RealTime { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("MaximizePowerEfficiency")]
 		bool MaximizePowerEfficiency { get; set; }
 
@@ -1985,33 +1919,24 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("TemporalLevelLimit")]
 		int TemporalLevelLimit { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the suggested decoder property dictionaries, ordered from highest to lowest quality of service.</summary>
 		[Export ("SuggestedQualityOfServiceTiers")]
-		NSDictionary [] SuggestedQualityOfServiceTiers { get; }
+		NSDictionary [] SuggestedQualityOfServiceTiers { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the supported pixel formats ordered from highest to lowest quality.</summary>
 		[Export ("SupportedPixelFormatsOrderedByQuality")]
-		CMPixelFormat [] SupportedPixelFormatsOrderedByQuality { get; }
+		CMPixelFormat [] SupportedPixelFormatsOrderedByQuality { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the supported pixel formats ordered from fastest to slowest decoding.</summary>
 		[Export ("SupportedPixelFormatsOrderedByPerformance")]
-		CMPixelFormat [] SupportedPixelFormatsOrderedByPerformance { get; }
+		CMPixelFormat [] SupportedPixelFormatsOrderedByPerformance { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the pixel formats reported as supporting reduced-resolution decoding.</summary>
 		[Export ("PixelFormatsWithReducedResolutionSupport")]
-		CMPixelFormat [] PixelFormatsWithReducedResolutionSupport { get; }
+		CMPixelFormat [] PixelFormatsWithReducedResolutionSupport { get; set; }
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -2025,17 +1950,15 @@ namespace VideoToolbox {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		[StrongDictionary]
-		[MacCatalyst (13, 1)]
 		[Export ("PixelTransferProperties")]
 		VTPixelTransferProperties PixelTransferSettings { get; set; }
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Gets or sets the GPU registry identifier reported by the decoder.</summary>
 		[Export ("UsingGpuRegistryId")]
-		uint UsingGpuRegistryId { get; }
+		uint UsingGpuRegistryId { get; set; }
 
 		[iOS (14, 1)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 1)]
 		[Export ("PropagatePerFrameHdrDisplayMetadata")]
 #if XAMCORE_5_0
 		bool PropagatePerFrameHdrDisplayMetadata { get; set; }
@@ -2043,29 +1966,38 @@ namespace VideoToolbox {
 		bool PropagatePerFrameHhrDisplayMetadata { get; set; }
 #endif
 
+		/// <summary>Gets or sets whether to generate per-frame HDR display metadata and attach it to decoded pixel buffers.</summary>
 		[Export ("GeneratePerFrameHdrDisplayMetadata")]
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
-		bool GeneratePerFrameHdrDisplayMetadata { get; }
+		[iOS (17, 0), TV (17, 0)]
+		bool GeneratePerFrameHdrDisplayMetadata { get; set; }
 
+		/// <summary>Gets or sets whether the bitstream may change the decoded frame dimensions.</summary>
 		[Export ("AllowBitstreamToChangeFrameDimensions")]
 		[iOS (18, 0), TV (18, 0), MacCatalyst (18, 0), Mac (15, 0)]
-		bool AllowBitstreamToChangeFrameDimensions { get; }
+		bool AllowBitstreamToChangeFrameDimensions { get; set; }
 
+		/// <summary>Gets or sets whether to request stricter bitstream conformance validation.</summary>
+		[Export ("EnableStrictBitstreamValidation")]
+		[iOS (27, 3), TV (27, 3), MacCatalyst (27, 3), Mac (27, 3)]
+		bool EnableStrictBitstreamValidation { get; set; }
+
+		/// <summary>Gets or sets the value reporting whether the decoder can produce RAW output requiring further processing.</summary>
 		[Export ("DecoderProducesRawOutput")]
 		[NoiOS, NoTV, NoMacCatalyst, Mac (15, 0)]
-		bool DecoderProducesRawOutput { get; }
+		bool DecoderProducesRawOutput { get; set; }
 
+		/// <summary>Gets or sets whether to request unprocessed RAW output from a decoder that supports it.</summary>
 		[Export ("RequestRawWOutput")]
 		[NoiOS, NoTV, NoMacCatalyst, Mac (15, 0)]
-		bool RequestRawWOutput { get; }
+		bool RequestRawWOutput { get; set; }
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		/// <summary>Gets or sets the MV-HEVC video layer identifiers requested for decoding.</summary>
+		[iOS (17, 0), NoTV]
 		[Export ("RequestedMvHevcVideoLayerIds")]
-		NSNumber [] RequestedMvHevcVideoLayerIds { get; }
+		NSNumber [] RequestedMvHevcVideoLayerIds { get; set; }
 	}
 
 	/// <summary>Strongly typed set of options.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTVideoDecoderSpecificationKeys")]
 	interface VTVideoDecoderSpecification {
 		/// <summary>To be added.</summary>
@@ -2080,21 +2012,16 @@ namespace VideoToolbox {
 		[Export ("RequireHardwareAcceleratedVideoDecoder")]
 		bool RequireHardwareAcceleratedVideoDecoder { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the registry identifier of the GPU that must be used for video decoding.</summary>
 		[Export ("RequiredDecoderGpuRegistryId")]
-		NSNumber RequiredDecoderGpuRegistryId { get; }
+		NSNumber RequiredDecoderGpuRegistryId { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the registry identifier of the preferred GPU for video decoding.</summary>
 		[Export ("PreferredDecoderGpuRegistryId")]
-		NSNumber PreferredDecoderGpuRegistryId { get; }
+		NSNumber PreferredDecoderGpuRegistryId { get; set; }
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTVideoDecoderSpecification" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTVideoDecoderSpecificationKeys {
 		/// <summary>To be added.</summary>
@@ -2123,7 +2050,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTDecompressionProperties.ReducedResolutionDecode" />.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTDecompressionResolutionKeys")]
 	interface VTDecompressionResolutionOptions {
 		/// <summary>To be added.</summary>
@@ -2140,7 +2066,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTEncodeFrameOptions" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTDecompressionResolutionKeys {
 		/// <summary>To be added.</summary>
@@ -2158,7 +2083,6 @@ namespace VideoToolbox {
 
 	// VTSession.h
 	/// <summary>Strongly typed set of options.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTPropertyKeys")]
 	interface VTPropertyOptions {
 		/// <summary>To be added.</summary>
@@ -2193,7 +2117,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTPropertyOptions" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTPropertyKeys {
 		/// <summary>To be added.</summary>
@@ -2240,7 +2163,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTPropertyType" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTPropertyTypeKeys {
 		/// <summary>To be added.</summary>
@@ -2263,7 +2185,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTPropertyOptions.ReadWriteStatus" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTPropertyReadWriteStatusKeys {
 		/// <summary>To be added.</summary>
@@ -2280,7 +2201,6 @@ namespace VideoToolbox {
 	}
 
 	// VTVideoEncoderList.h
-	[MacCatalyst (13, 1)]
 	[Static]
 	[Internal]
 	interface VTVideoEncoderList {
@@ -2299,37 +2219,30 @@ namespace VideoToolbox {
 		[Field ("kVTVideoEncoderList_EncoderName")]
 		NSString EncoderName { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_GPURegistryID")]
 		NSString GpuRegistryId { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_SupportedSelectionProperties")]
 		NSString SupportedSelectionProperties { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_PerformanceRating")]
 		NSString PerformanceRating { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_QualityRating")]
 		NSString QualityRating { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_InstanceLimit")]
 		NSString InstanceLimit { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTVideoEncoderList_IsHardwareAccelerated")]
 		NSString IsHardwareAccelerated { get; }
 
 		[iOS (14, 2)]
 		[TV (14, 2)]
-		[MacCatalyst (14, 2)]
 		[Field ("kVTVideoEncoderList_SupportsFrameReordering")]
 		NSString SupportsFrameReordering { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Field ("kVTVideoEncoderListOption_IncludeStandardDefinitionDVEncoders")]
 		NSString IncludeStandardDefinitionDVEncoders { get; }
 
@@ -2339,7 +2252,6 @@ namespace VideoToolbox {
 
 	// VTMultiPassStorage.h
 	/// <summary>A class that encapsulates keys necessary by <see cref="VideoToolbox.VTMultiPassStorageCreationOptions" /></summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	interface VTMultiPassStorageCreationOptionKeys {
 		/// <summary>To be added.</summary>
@@ -2350,7 +2262,6 @@ namespace VideoToolbox {
 	}
 
 	/// <summary>Strongly typed set of options.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTMultiPassStorageCreationOptionKeys")]
 	interface VTMultiPassStorageCreationOptions {
 		/// <summary>To be added.</summary>
@@ -2362,7 +2273,6 @@ namespace VideoToolbox {
 
 	// VTPixelTransferProperties are available in iOS 9 radar://22614931 https://trello.com/c/bTl6hRu9
 	/// <summary>Strongly typed set of options used by <see cref="VideoToolbox.VTDecompressionProperties.PixelTransferSettings" />.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTPixelTransferPropertyKeys")]
 	interface VTPixelTransferProperties {
 		/// <summary>To be added.</summary>
@@ -2382,18 +2292,15 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("DestinationICCProfile")]
 		NSData DestinationICCProfile { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("RealTime")]
 		bool RealTime { get; set; }
 	}
 
 	// VTPixelTransferProperties are available in iOS 9 radar://22614931 https://trello.com/c/bTl6hRu9
 	/// <summary>A class that encapsulates keys needed by <see cref="VideoToolbox.VTPixelTransferProperties" />.</summary>
-	[MacCatalyst (13, 1)]
 	[Static]
 	[AdvancedAttribute]
 	interface VTPixelTransferPropertyKeys {
@@ -2471,7 +2378,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTPixelTransferPropertyKey_DestinationColorPrimaries")]
 		NSString DestinationColorPrimaries { get; }
 
@@ -2480,7 +2386,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTPixelTransferPropertyKey_DestinationTransferFunction")]
 		NSString DestinationTransferFunction { get; }
 
@@ -2489,7 +2394,6 @@ namespace VideoToolbox {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kVTPixelTransferPropertyKey_DestinationICCProfile")]
 		NSString DestinationICCProfile { get; }
 
@@ -2501,12 +2405,11 @@ namespace VideoToolbox {
 		[Field ("kVTPixelTransferPropertyKey_DestinationYCbCrMatrix")]
 		NSString DestinationYCbCrMatrix { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kVTPixelTransferPropertyKey_RealTime")]
 		NSString RealTime { get; }
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[StrongDictionary ("VTPixelRotationPropertyKeys")]
 	interface VTPixelRotationProperties {
 		[Export ("FlipHorizontalOrientation")]
@@ -2516,7 +2419,7 @@ namespace VideoToolbox {
 		bool FlipVerticalOrientation { get; set; }
 	}
 
-	[iOS (16, 0), MacCatalyst (16, 0), TV (16, 0)]
+	[iOS (16, 0), TV (16, 0)]
 	[Static]
 	[Advanced]
 	interface VTPixelRotationPropertyKeys {
@@ -2775,33 +2678,40 @@ namespace VideoToolbox {
 	interface VTRawProcessingProperty {
 		ulong MetalDeviceRegistryId { get; set; }
 
-		NSDictionary OutputColorAttachments { get; }
+		/// <summary>Gets or sets the dictionary of color attachments reported for the RAW processor's output pixel buffers.</summary>
+		NSDictionary OutputColorAttachments { get; set; }
 
+		/// <summary>Gets or sets the RAW processor's processing metadata, formatted as the complete contents of a sidecar file.</summary>
 		[Mac (26, 0)]
-		NSData MetadataForSidecarFile { get; }
+		NSData MetadataForSidecarFile { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VTSampleAttachmentKey", Suffix = "")]
 	interface VTSampleAttachments {
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		NSNumber RequireLtrAcknowledgementToken { get; set; }
 
+		/// <summary>Gets or sets the quality metrics attached to an encoded sample.</summary>
 		[iOS (17, 4), TV (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
-		VTSampleAttachmentQualityMetrics QualityMetrics { get; }
+		VTSampleAttachmentQualityMetrics QualityMetrics { get; set; }
 	}
 
 	[StrongDictionary ("VTSampleAttachmentQualityMetricsKey", Suffix = "")]
 	[iOS (17, 4), TV (17, 4), Mac (14, 4), MacCatalyst (17, 4)]
 	interface VTSampleAttachmentQualityMetrics {
 		// This can be either CFNumber or CFArray, so we have to bind it as NSObject
-		NSObject LumaMeanSquaredError { get; }
+		/// <summary>Gets or sets the encoded luma channel's mean squared error.</summary>
+		/// <value>A number for single-view video, or an array of numbers containing one value per view for multiview video.</value>
+		NSObject LumaMeanSquaredError { get; set; }
 
 		// This can be either CFNumber or CFArray, so we have to bind it as NSObject
-		NSObject ChromaBlueMeanSquaredError { get; }
+		/// <summary>Gets or sets the encoded blue chroma channel's mean squared error.</summary>
+		/// <value>A number for single-view video, or an array of numbers containing one value per view for multiview video.</value>
+		NSObject ChromaBlueMeanSquaredError { get; set; }
 
 		// This can be either CFNumber or CFArray, so we have to bind it as NSObject
-		NSString ChromaRedMeanSquaredError { get; }
+		/// <summary>Gets or sets the string stored for the encoded red chroma channel's mean squared error entry.</summary>
+		NSString ChromaRedMeanSquaredError { get; set; }
 	}
 
 	[MacCatalyst (26, 0), TV (26, 0), iOS (26, 0), Mac (15, 4)]

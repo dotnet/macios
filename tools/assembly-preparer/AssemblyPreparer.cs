@@ -200,6 +200,7 @@ public class AssemblyPreparer : IDisposable {
 		}
 
 		steps.Add (new InlineDlfcnMethodsStep ());
+		steps.Add (new OptimizeObjCMsgSendStep ());
 
 		// Only add DetectApiUsageStep if it's needed:
 		// * If the user explicitly set $(DynamicRegistrationSupported), we don't need to compute the value, but
@@ -215,6 +216,7 @@ public class AssemblyPreparer : IDisposable {
 		steps.Add (new TrimmableRegistrarStep ());
 		steps.Add (new ManagedRegistrarLookupTablesStep ());
 		steps.Add (new InlineClassGetHandleStep ());
+		steps.Add (new RemoveAttributesStep ());
 		steps.Add (new SaveAssembliesStep ());
 
 		return RunSteps (steps, out exceptions);

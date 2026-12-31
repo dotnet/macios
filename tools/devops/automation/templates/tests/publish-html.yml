@@ -88,6 +88,7 @@ steps:
     GITHUB_TOKEN: $(GitHub.Token)
     TESTS_JOBSTATUS: $(TESTS_JOBSTATUS) # set by the runTests step
     TESTS_SUMMARY: $(TEST_SUMMARY_PATH)
+    # Set-PipelineResult needs this token to update the Azure DevOps build result when tests fail.
     ACCESSTOKEN: $(System.AccessToken)
     IS_PR: ${{ parameters.isPR }}
     ${{ if eq(parameters.repositoryAlias, 'self') }}:

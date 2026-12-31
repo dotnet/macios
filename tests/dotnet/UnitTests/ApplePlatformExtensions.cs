@@ -51,6 +51,20 @@ namespace Xamarin.Utils {
 		[TestCase (ApplePlatform.MacCatalyst)]
 		[TestCase (ApplePlatform.TVOS)]
 		[TestCase (ApplePlatform.MacOSX)]
+		public void DefaultLibraryTargetPlatformVersionIsSupported (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var platformName = platform.AsString ().ToUpperInvariant ();
+			var version = platform.GetDefaultTargetPlatformVersionLibrary ();
+			Assert.That (Configuration.GetVariable ($"{platformName}_TARGET_PLATFORM_VERSION_LIBRARY", ""), Is.EqualTo (version), "Configured default");
+			Assert.That (Configuration.GetVariableArray ($"SUPPORTED_API_VERSIONS_{platformName}"), Does.Contain ($"{Configuration.DotNetTfm}-{version}"), "Supported API versions");
+		}
+
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		[TestCase (ApplePlatform.TVOS)]
+		[TestCase (ApplePlatform.MacOSX)]
 		public void DefaultLibraryTargetPlatformVersion (ApplePlatform platform)
 		{
 			// We might have to change the assert if the first minor OS version we release for a given .NET version is >0 (this happened for both .NET 7 and .NET 8).

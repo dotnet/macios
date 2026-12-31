@@ -513,4 +513,25 @@
   <data name="BI1129" xml:space="preserve">
 		<value>'{1}' のセレクター '{0}' に無効な文字が含まれています。</value>
 	</data>
+  <data name="BI1130" xml:space="preserve">
+		<value>'{0}' の [NSFastEnumeration] 属性に無効な要素型 '{1}' が指定されています。ネイティブ オブジェクト型、プロトコル型、またはジェネリック型パラメーターの名前を使用します。</value>
+	</data>
+  <data name="BI1131" xml:space="preserve">
+		<value>'{0}' の [NSFastEnumeration] 属性は、静的バインドまたはカテゴリでは使用できません。</value>
+	</data>
+  <data name="BI1132" xml:space="preserve">
+		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+	</data>
+  <data name="BI1133" xml:space="preserve">
+		<value>メンバー '{0}.{1}' には ReadOnlySpan&lt;char&gt; パラメーターがあるため、Objective-C にエクスポートできません。マネージド専用の span オーバーロードには、[Export] ではなく [Bind] を使用します。</value>
+	</data>
+  <data name="BI1134" xml:space="preserve">
+		<value>Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}</value>
+	</data>
+  <data name="BI1135" xml:space="preserve">
+		<value>'{0}' の可用性属性は矛盾しています: '{1}' では導入され、使用できません。競合する属性の 1 つを削除してください。</value>
+	</data>
+  <data name="BI1136" xml:space="preserve">
+		<value>null 許容バインド '{0}' では、null 非許容の [BindAs] 型 '{1}' が使用されています。null 値を保持するには、[BindAs] で null 許容型を使用してください。</value>
+	</data>
 </root>

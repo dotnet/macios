@@ -209,6 +209,7 @@ namespace Introspection {
 			{ "Ctm", ApplePlatform.MacOSX }, // current transform matrix
 			{ "Ctor", All }, // constructor abbreviation
 			{ "Cubemap", All }, // graphics texture type
+			{ "Cvsd", ApplePlatform.MacOSX }, // Continuously Variable Slope Delta modulation (Bluetooth audio codec)
 			{ "Cymk", ApplePlatform.MacOSX }, // CMYK channel order
 			{ "Cymka", ApplePlatform.MacOSX }, // CMYK plus alpha
 			{ "Daap", All }, // Digital Audio Access Protocol
@@ -259,6 +260,7 @@ namespace Introspection {
 			{ "Dsfi", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // Apple API abbreviation
 			{ "Dstu", All & ~ApplePlatform.TVOS }, // Ukrainian standard acronym
 			{ "Dtls", All }, // Datagram TLS
+			{ "Dtmf", ApplePlatform.MacOSX }, // Dual-Tone Multi-Frequency (telephone tones)
 			{ "Dtmf", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // DTMF
 			{ "Dtss", ApplePlatform.MacOSX }, // audio format acronym
 			{ "dy", All }, // tensor dimension symbol
@@ -318,6 +320,7 @@ namespace Introspection {
 			{ "Freq", All }, // frequency abbreviation
 			{ "Froms", ApplePlatform.MacOSX }, // NSMetadataItemWhereFromsKey
 			{ "Ftps", All }, // FTP over TLS
+			{ "Fts", ApplePlatform.MacOSX }, // File Transfer Services (Bluetooth)
 			{ "Func", All }, // function abbreviation
 			{ "Gadu", All & ~ApplePlatform.TVOS }, // Gadu-Gadu messenger
 			{ "Gainmap", All }, // HDR image term
@@ -346,6 +349,7 @@ namespace Introspection {
 			{ "Handwashing", All & ~ApplePlatform.TVOS }, // compound word
 			{ "Hankaku", All & ~ApplePlatform.MacOSX }, // Japanese half-width text
 			{ "Hardlink", ApplePlatform.MacOSX }, // filesystem term
+			{ "Hci", ApplePlatform.MacOSX }, // Host Controller Interface (Bluetooth)
 			{ "Hdmi", All & ~ApplePlatform.MacOSX }, // video connector standard
 			{ "Hdr", All }, // high dynamic range
 			{ "Heic", All }, // file type
@@ -502,6 +506,7 @@ namespace Introspection {
 			{ "Mps", All }, // metal performance shaders
 			{ "Msaa", All }, // multisample anti-aliasing
 			{ "Msb", All }, // Most Significant Bit
+			{ "Msbc", ApplePlatform.MacOSX }, // modified Sub-Band Codec (Bluetooth audio codec)
 			{ "Msi", All }, // installer package format
 			{ "Mtc", All }, // acronym
 			{ "Mtgp", All }, // PRNG algorithm name
@@ -548,6 +553,7 @@ namespace Introspection {
 			{ "Ntsc", All }, // video standard acronym
 			{ "Nyquist", All & ~ApplePlatform.MacOSX }, // sampling theorem term
 			{ "Oaep", All }, // Optimal Asymmetric Encryption Padding
+			{ "Obex", ApplePlatform.MacOSX }, // OBject EXchange (Bluetooth)
 			{ "Objectness", All }, // ML detection score
 			{ "Ocr", All }, // optical character recognition
 			{ "Ocsp", All }, // Online Certificate Status Protocol
@@ -643,6 +649,7 @@ namespace Introspection {
 			{ "Replayable", All }, // valid English derivative
 			{ "Reprojection", All }, // graphics/vision term
 			{ "Rfc", All }, // Request for Comments
+			{ "Rfcomm", ApplePlatform.MacOSX }, // Radio Frequency Communication (Bluetooth)
 			{ "Rgb", All }, // red-green-blue
 			{ "Rgba", All }, // red-green-blue-alpha
 			{ "Rgbaf", All }, // RGBA float format
@@ -669,10 +676,12 @@ namespace Introspection {
 			{ "Sbr", All }, // Spectral Band Replication (AAC)
 			{ "Scc", All }, // subtitle/timing format
 			{ "Scn", All }, // SceneKit prefix
+			{ "Sco", ApplePlatform.MacOSX }, // Synchronous Connection-Oriented (Bluetooth audio link)
 			{ "Sdh", ApplePlatform.TVOS }, // subtitles for deaf/hard hearing
 			{ "Sdk", ApplePlatform.MacOSX | ApplePlatform.MacCatalyst }, // software development kit
 			{ "Sdnn", All & ~ApplePlatform.TVOS }, // Apple API abbreviation
 			{ "Sdof", ApplePlatform.MacOSX }, // synthetic depth of field
+			{ "Sdp", ApplePlatform.MacOSX }, // Service Discovery Protocol (Bluetooth)
 			{ "Sdpa", All }, // Scaled Dot Product Attention
 			{ "Sdr", All }, // standard dynamic range
 			{ "Sdtv", ApplePlatform.TVOS }, // acronym: Standard Definition Tele Vision

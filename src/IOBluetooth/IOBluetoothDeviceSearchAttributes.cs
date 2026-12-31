@@ -55,34 +55,36 @@ namespace IOBluetooth {
 		public IOBluetoothDeviceSearchDeviceAttributes [] DeviceAttributes { get; set; } = [];
 	}
 
+	// The native IOBluetoothDeviceSearchDeviceAttributes struct.
+	[StructLayout (LayoutKind.Sequential)]
+	unsafe struct NativeDeviceSearchDeviceAttributes {
+		public fixed byte Address [6];
+		public fixed byte Name [248];
+		public uint ServiceClassMajor;
+		public uint DeviceClassMajor;
+		public uint DeviceClassMinor;
+	}
+
+	// The native IOBluetoothDeviceSearchAttributes struct.
+	[StructLayout (LayoutKind.Sequential)]
+	unsafe struct NativeDeviceSearchAttributes {
+		public uint Options;
+		public uint MaxResults;
+		public uint DeviceAttributeCount;
+		public NativeDeviceSearchDeviceAttributes* AttributeList;
+	}
+
 	// Converts between IOBluetoothDeviceSearchAttributes and the native IOBluetoothDeviceSearchAttributes struct.
 	static unsafe class IOBluetoothSearchAttributesMarshaler {
 		const int NameLength = 248;
-
-		[StructLayout (LayoutKind.Sequential)]
-		struct NativeSearchAttributes {
-			public uint Options;
-			public uint MaxResults;
-			public uint DeviceAttributeCount;
-			public NativeDeviceAttributes* AttributeList;
-		}
-
-		[StructLayout (LayoutKind.Sequential)]
-		struct NativeDeviceAttributes {
-			public BluetoothDeviceAddress Address;
-			public fixed byte Name [NameLength];
-			public uint ServiceClassMajor;
-			public uint DeviceClassMajor;
-			public uint DeviceClassMinor;
-		}
 
 		// The struct and the device attributes are stored in a single block of memory, which the caller must keep alive.
 		public static NSMutableData ToNative (IOBluetoothDeviceSearchAttributes attributes)
 		{
 			var deviceAttributes = attributes.DeviceAttributes ?? [];
-			var data = NSMutableData.FromLength ((nint) (sizeof (NativeSearchAttributes) + deviceAttributes.Length * sizeof (NativeDeviceAttributes)));
-			var native = (NativeSearchAttributes*) data.MutableBytes;
-			var list = (NativeDeviceAttributes*) (native + 1);
+			var data = NSMutableData.FromLength ((nint) (sizeof (NativeDeviceSearchAttributes) + deviceAttributes.Length * sizeof (NativeDeviceSearchDeviceAttributes)));
+			var native = (NativeDeviceSearchAttributes*) data.MutableBytes;
+			var list = (NativeDeviceSearchDeviceAttributes*) (native + 1);
 
 			native->Options = (uint) attributes.Options;
 			native->MaxResults = attributes.MaxResults;
@@ -91,7 +93,7 @@ namespace IOBluetooth {
 
 			for (var i = 0; i < deviceAttributes.Length; i++) {
 				var source = deviceAttributes [i];
-				list [i].Address = source.Address;
+				source.Address.ToByteArray ().CopyTo (new Span<byte> (list [i].Address, 6));
 				list [i].ServiceClassMajor = source.ServiceClassMajor;
 				list [i].DeviceClassMajor = source.DeviceClassMajor;
 				list [i].DeviceClassMinor = source.DeviceClassMinor;
@@ -111,14 +113,14 @@ namespace IOBluetooth {
 			if (pointer == IntPtr.Zero)
 				return null;
 
-			var native = (NativeSearchAttributes*) pointer;
+			var native = (NativeDeviceSearchAttributes*) pointer;
 			var deviceAttributes = new IOBluetoothDeviceSearchDeviceAttributes [native->DeviceAttributeCount];
 			for (var i = 0; i < deviceAttributes.Length; i++) {
 				var source = native->AttributeList + i;
 				var name = new ReadOnlySpan<byte> (source->Name, NameLength);
 				var length = name.IndexOf ((byte) 0);
 				deviceAttributes [i] = new IOBluetoothDeviceSearchDeviceAttributes {
-					Address = source->Address,
+					Address = new BluetoothDeviceAddress (new ReadOnlySpan<byte> (source->Address, 6).ToArray ()),
 					Name = length == 0 ? null : Encoding.UTF8.GetString (length < 0 ? name : name.Slice (0, length)),
 					ServiceClassMajor = source->ServiceClassMajor,
 					DeviceClassMajor = source->DeviceClassMajor,

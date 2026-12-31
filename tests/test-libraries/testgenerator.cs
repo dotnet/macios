@@ -511,6 +511,10 @@ static class C {
 			"BluetoothHciLinkQualityInfo:BluetoothHCILinkQualityInfo",
 			"BluetoothHciRssiInfo:BluetoothHCIRSSIInfo",
 		], StructPlatforms.macOS);
+		Add ("IOBluetooth", [
+			"NativeDeviceSearchAttributes:IOBluetoothDeviceSearchAttributes",
+			"NativeDeviceSearchDeviceAttributes:IOBluetoothDeviceSearchDeviceAttributes",
+		], StructPlatforms.macOS, isInternal: true);
 		Add ("MapKit", [
 			"MKCoordinateRegion",
 			"MKCoordinateSpan",
@@ -722,6 +726,10 @@ static class C {
 			"BluetoothDeviceAddress",
 			"BluetoothPinCode",
 		], "Uses an InlineArray, which Marshal.SizeOf doesn't support. The size is checked in the monotouch-test IOBluetooth tests.");
+		Exclude ("IOBluetooth", [
+			"BluetoothDeviceAddress+Bytes",
+			"BluetoothPinCode+Bytes",
+		], "Storage for the InlineArray of its parent struct.");
 		Exclude ("MediaToolbox", [
 			"MTAudioProcessingTap+Callbacks",
 		], "Internal callback representation.");

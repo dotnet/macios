@@ -1586,7 +1586,7 @@ namespace IOBluetooth {
 	[NoMacCatalyst]
 	[Protocol (BackwardsCompatibleCodeGeneration = false), Model]
 	[BaseType (typeof (NSObject))]
-	interface IOBluetoothHandsFreeAudioGatewayDelegate : IOBluetoothHandsFreeDelegate {
+	interface IOBluetoothHandsFreeAudioGatewayDelegate {
 		/// <summary>Called when the Hands-Free device asks to hang up the current call.</summary>
 		/// <param name="device">The audio gateway that raised the event.</param>
 		/// <param name="hangup">The value sent with the hang-up request.</param>

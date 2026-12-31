@@ -292,7 +292,7 @@ AVFOUNDATION_SOURCES = \
 	AVFoundation/AVAssetTrack.cs \
 	AVFoundation/Events.cs \
 	AVFoundation/AudioRendererWasFlushedAutomaticallyEventArgs.cs \
-	AVFoundation/AVCaptureReactionType.rgen.cs \
+	AVFoundation/AVCaptureReactionType.cs \
 	AVFoundation/CMTagCollectionVideoOutputPreset.cs \
 
 # AVKit
@@ -1906,14 +1906,6 @@ SHARED_CORE_SOURCES = \
 	DotNetGlobals.cs \
 	MinimumVersions.cs \
 	MonoPInvokeCallbackAttribute.cs \
-	ObjCBindings/BindFromAttribute.cs \
-	ObjCBindings/BindingTypeAttribute.cs \
-	ObjCBindings/BindingTypeTag.cs \
-	ObjCBindings/ExportAttribute.cs \
-	ObjCBindings/ExportTag.cs \
-	ObjCBindings/FieldAttribute.cs \
-	ObjCBindings/FieldTag.cs \
-	ObjCBindings/ForcedTypeAttribute.cs \
 	ObjCRuntime/ArgumentSemantic.cs \
 	ObjCRuntime/BindAsAttribute.cs \
 	ObjCRuntime/Blocks.cs \

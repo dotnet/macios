@@ -104,12 +104,11 @@ method is Swift API we've bound manually, and as such it was marked as experimen
 
 It's no longer marked as experimental.
 
-## Rgen (APL0003)
+## Rgen (removed)
 
-Rgen is the new Roslyn codegenerator based binding tool. The tool is underdevelopment and its API is open to change until
-a stable release is announced.
-
-The diagnostic id for Rgen is APL0003.
+Rgen was an experimental Roslyn-based binding generator. Its `ObjCBindings`
+APIs are no longer included. See the [rgen RFC](https://github.com/dotnet/macios/issues/21308)
+for the status of the project.
 
 ---
 

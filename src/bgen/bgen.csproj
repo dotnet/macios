@@ -7,7 +7,6 @@
     <DefineConstants>DEBUG;BGENERATOR;NET_4_0;NO_AUTHENTICODE;STATIC;NO_SYMBOL_WRITER;NET</DefineConstants>
     <!-- help macios developers debug the generator during a build -->
     <DefineConstants Condition="'$(XAMMACIOS_DEBUGGER)' != ''">$(DefineConstants);XAMMACIOS_DEBUGGER</DefineConstants>
-    <NoWarn>APL0003</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,12 +24,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\ObjCBindings\BindingTypeAttribute.cs">
-      <Link>BindingTypeAttribute.cs</Link>
-    </Compile>
-    <Compile Include="..\ObjCBindings\BindingTypeTag.cs">
-      <Link>BindingTypeTag.cs</Link>
-    </Compile>
     <None Include="$(RepositoryPath)\docs\website\generator-errors.md">
       <Link>generator-errors.md</Link>
     </None>

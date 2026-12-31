@@ -15107,7 +15107,6 @@ M:NetworkExtension.NEVpnIkev2PpkConfiguration.#ctor(System.String,Foundation.NSD
 M:NetworkExtension.NEVpnManager.LoadFromPreferencesAsync
 M:NetworkExtension.NEVpnManager.RemoveFromPreferencesAsync
 M:NetworkExtension.NEVpnManager.SaveToPreferencesAsync
-M:ObjCBindings.ExportAttribute`1.#ctor
 M:ObjCRuntime.AssemblyRegistrationEventArgs.#ctor
 M:ObjCRuntime.BaseWrapper.#ctor(ObjCRuntime.NativeHandle,System.Boolean)
 M:ObjCRuntime.BaseWrapper.Release
@@ -49254,8 +49253,6 @@ T:NotificationCenter.NCWidgetListViewControllerShouldRemoveRow
 T:NotificationCenter.NCWidgetListViewControllerShouldReorderRow
 T:NotificationCenter.NCWidgetListViewGetController
 T:NotificationCenter.NCWidgetSearchViewController
-T:ObjCBindings.BindingTypeAttribute`1
-T:ObjCBindings.ExportAttribute`1
 T:ObjCRuntime.DisposableObject
 T:ObjCRuntime.NativeHandle
 T:ObjCRuntime.NativeNameAttribute

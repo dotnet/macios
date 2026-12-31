@@ -4,7 +4,6 @@ using Xamarin.Utils;
 
 public static class PlatformNameExtensionsBgen {
 
-	// wrapper that allows us to use the same code for rgen and bgen
 	public static string GetApplicationClassName (this PlatformName currentPlatform)
 	{
 		if (currentPlatform.TryGetApplicationClassName (out var applicationClassName))

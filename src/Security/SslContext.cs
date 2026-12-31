@@ -484,8 +484,6 @@ namespace Security {
 
 		NSArray Bundle (SecIdentity? identity, IEnumerable<SecCertificate>? certificates)
 		{
-			// The analyzer cannot deal with arrays, we manually keep alive the whole array below
-#pragma warning disable RBI0014
 			int i = identity is null ? 0 : 1;
 			var certificateList = certificates is null ? null : new List<SecCertificate> (certificates);
 			int n = certificateList?.Count ?? 0;
@@ -501,7 +499,6 @@ namespace Security {
 			GC.KeepAlive (certificates);
 			GC.KeepAlive (certificateList);
 			return result;
-#pragma warning restore RBI0014
 		}
 
 		/// <param name="identify">To be added.</param>

@@ -507,9 +507,7 @@ namespace ObjCRuntime {
 			if (rv is null)
 				return IntPtr.Zero;
 			rv.DangerousRetain ().DangerousAutorelease ();
-#pragma warning disable RBI0014
 			return rv.Handle;
-#pragma warning restore RBI0014
 		}
 
 
@@ -1250,9 +1248,7 @@ namespace ObjCRuntime {
 						existing.Free ();
 				}
 				object_map [ptr] = handle;
-#pragma warning disable RBI0014
 				obj.Handle = ptr;
-#pragma warning restore RBI0014
 			}
 		}
 
@@ -2550,9 +2546,7 @@ namespace ObjCRuntime {
 			if (obj is null)
 				return NativeHandle.Zero;
 			obj.DangerousRetain ();
-#pragma warning disable RBI0014
 			return obj.GetHandle ();
-#pragma warning restore RBI0014
 		}
 
 		/// <summary>Retain and autorelease the given object, then return the object's handle.</summary>
@@ -2565,9 +2559,7 @@ namespace ObjCRuntime {
 				return NativeHandle.Zero;
 			obj.DangerousRetain ();
 			obj.DangerousAutorelease ();
-#pragma warning disable RBI0014
 			return obj.GetHandle ();
-#pragma warning restore RBI0014
 		}
 
 		/// <summary>Retain and autorelease the given object, then return the object's handle.</summary>

@@ -18090,6 +18090,42 @@ namespace AVFoundation {
 		NSSet<AVCaptureDevice> [] SupportedMultiCamDeviceSets { get; }
 	}
 
+	/// <summary>Enumerates the reaction effects that can be added to a video capture.</summary>
+	[TV (17, 0), iOS (17, 0)]
+	enum AVCaptureReactionType {
+		/// <summary>A thumbs-up reaction.</summary>
+		[Field ("AVCaptureReactionTypeThumbsUp")]
+		ThumbsUp,
+
+		/// <summary>A thumbs-down reaction.</summary>
+		[Field ("AVCaptureReactionTypeThumbsDown")]
+		ThumbsDown,
+
+		/// <summary>A balloons reaction.</summary>
+		[Field ("AVCaptureReactionTypeBalloons")]
+		Balloons,
+
+		/// <summary>A heart reaction.</summary>
+		[Field ("AVCaptureReactionTypeHeart")]
+		Heart,
+
+		/// <summary>A fireworks reaction.</summary>
+		[Field ("AVCaptureReactionTypeFireworks")]
+		Fireworks,
+
+		/// <summary>A rain reaction.</summary>
+		[Field ("AVCaptureReactionTypeRain")]
+		Rain,
+
+		/// <summary>A confetti reaction.</summary>
+		[Field ("AVCaptureReactionTypeConfetti")]
+		Confetti,
+
+		/// <summary>A lasers reaction.</summary>
+		[Field ("AVCaptureReactionTypeLasers")]
+		Lasers,
+	}
+
 	/// <summary>Enumerates the types of device that can capture audiovisual data.</summary>
 	[TV (17, 0)]
 	enum AVCaptureDeviceType {

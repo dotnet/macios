@@ -330,11 +330,8 @@ namespace Foundation {
 				var item = items [i];
 				if (item is null && !allowNullElements)
 					throw new ArgumentNullException ($"{nameof (items)}[{i}]");
-				// The analyzer cannot deal with arrays, we manually keep alive the whole array below
-#pragma warning disable RBI0014
 				IntPtr h = item is null ? NSNull.NullHandle : item.Handle;
 				handles [i] = h;
-#pragma warning restore RBI0014
 			}
 			var rv = FromIntPtrs (handles);
 			GC.KeepAlive (items);

@@ -16,7 +16,7 @@
 	<ItemGroup Condition="'$(CleanTestResources)' == 'true'">
 		<ProjectReference Include="$(CleanTestResourceLibrary)" />
 		<NativeReference Include="$(CleanTestXCFramework)" Kind="Framework" />
-		<BundleResource Include="../odr.txt" ResourceTags="CleanTest" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'" />
+		<BundleResource Include="../odr.txt" LogicalName="odr.txt" ResourceTags="CleanTest" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'" />
 	</ItemGroup>
 	<Target Name="WriteLateCleanFile" AfterTargets="_CreateAppBundle;_CreateMergedAppBundle" Condition="'$(WriteLateCleanFile)' == 'true'">
 		<WriteLinesToFile File="$(OutputPath)late-clean.cache" Lines="Native output" Overwrite="true" WriteOnlyWhenDifferent="true" />

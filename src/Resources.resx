@@ -651,7 +651,7 @@
 		<value>The [NSFastEnumeration] attribute on '{0}' can't be used on a static binding or a category.</value>
 	</data>
 	<data name="BI1132" xml:space="preserve">
-		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+		<value>'{0}.{1}' can't use [AlwaysReturnNewInstance]. It requires a concrete NSObject binding return type and can't be combined with [BindAs], [Field], or [Wrap].</value>
 	</data>
 	<data name="BI1133" xml:space="preserve">
 		<value>The member '{0}.{1}' has a ReadOnlySpan&lt;char&gt; parameter and cannot be exported to Objective-C. Use [Bind] instead of [Export] for managed-only span overloads.</value>

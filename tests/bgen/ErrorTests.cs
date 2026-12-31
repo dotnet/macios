@@ -209,7 +209,41 @@ namespace GeneratorTests {
 			};
 			bgen.AddTestApiDefinition ("always-return-new-instance.cs");
 			bgen.AssertExecuteError ("invalid fresh-wrapper return type");
-			bgen.AssertError (1132, "The return value of 'NewInstances.Font.Invalid' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.");
+			AssertInvalidAlwaysReturnNewInstance (bgen);
+		}
+
+		[Test]
+		[TestCase ("""[Field ("InvalidFont", "__Internal")] [AlwaysReturnNewInstance] NSString Invalid { get; }""")]
+		[TestCase ("""[Wrap ("PrinterFont")] [AlwaysReturnNewInstance] Font Invalid { get; }""")]
+		[TestCase ("""Font Invalid { [Wrap ("PrinterFont")] [return: AlwaysReturnNewInstance] get; }""")]
+		[TestCase ("""[Wrap ("PrinterFont")] [return: AlwaysReturnNewInstance] Font Invalid ();""")]
+		public void AlwaysReturnNewInstanceUnsupportedMember (string member)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (Profile.iOS.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = Profile.iOS,
+			};
+			bgen.CreateTemporaryBinding ($$"""
+				using Foundation;
+				using ObjCRuntime;
+
+				namespace NewInstances {
+					[BaseType (typeof (NSObject))]
+					interface Font {
+						[Export ("printerFont")]
+						Font PrinterFont { get; }
+
+						{{member}}
+					}
+				}
+				""");
+			bgen.AssertExecuteError ("unsupported use of AlwaysReturnNewInstance");
+			AssertInvalidAlwaysReturnNewInstance (bgen);
+		}
+
+		static void AssertInvalidAlwaysReturnNewInstance (BGenTool bgen)
+		{
+			bgen.AssertError (1132, "'NewInstances.Font.Invalid' can't use [AlwaysReturnNewInstance]. It requires a concrete NSObject binding return type and can't be combined with [BindAs], [Field], or [Wrap].");
 		}
 
 		[Test]

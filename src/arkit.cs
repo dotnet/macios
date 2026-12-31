@@ -1671,7 +1671,6 @@ namespace ARKit {
 		float NoseSneerRight { get; set; }
 
 		/// <summary>Gets or sets the coefficient for extension of the tongue.</summary>
-		/// <value>The extension of a tongue.</value>
 		[Field ("ARBlendShapeLocationTongueOut")]
 		float TongueOut { get; set; }
 	}

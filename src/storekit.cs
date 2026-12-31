@@ -970,7 +970,7 @@ namespace StoreKit {
 		NSString _Action { get; set; }
 
 		// Headers comment: Identifier of the iTunes Store item the user is trying to access which requires cloud service setup (NSNumber).
-		/// <summary>Gets or sets the identifier for the item for which access is being requested.</summary>
+		/// <summary>Gets or sets the identifier of the iTunes Store item the user wants to access.</summary>
 		[Field ("SKCloudServiceSetupOptionsITunesItemIdentifierKey")]
 		nint ITunesItemIdentifier { get; set; }
 

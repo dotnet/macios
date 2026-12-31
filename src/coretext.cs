@@ -474,28 +474,28 @@ namespace CoreText {
 	/// <summary>Progress, results, and errors reported while matching font descriptors.</summary>
 	[StrongDictionary]
 	interface CTFontDescriptorMatchingProgress {
-		/// <summary>Gets or sets the source font descriptor for the current match in the progress dictionary.</summary>
+		/// <summary>Gets or sets the source font descriptor for the current match.</summary>
 		[Field ("kCTFontDescriptorMatchingSourceDescriptor")]
 		CTFontDescriptor SourceDescriptor { get; set; }
-		/// <summary>Gets or sets the font descriptors to query in the progress dictionary.</summary>
+		/// <summary>Gets or sets the font descriptors to query.</summary>
 		[Field ("kCTFontDescriptorMatchingDescriptors")]
 		CTFontDescriptor [] Descriptors { get; set; }
-		/// <summary>Gets or sets the matched font descriptors in the progress dictionary.</summary>
+		/// <summary>Gets or sets the matched font descriptors.</summary>
 		[Field ("kCTFontDescriptorMatchingResult")]
 		CTFontDescriptor [] Result { get; set; }
-		/// <summary>Gets or sets the download progress percentage, from 0 to 100, in the progress dictionary.</summary>
+		/// <summary>Gets or sets the download progress, as a percentage from 0 to 100.</summary>
 		[Field ("kCTFontDescriptorMatchingPercentage")]
 		double Percentage { get; set; }
-		/// <summary>Gets or sets the byte size to download for the current font descriptor in the progress dictionary.</summary>
+		/// <summary>Gets or sets the size, in bytes, of the current font asset to download.</summary>
 		[Field ("kCTFontDescriptorMatchingCurrentAssetSize")]
 		long CurrentAssetSize { get; set; }
-		/// <summary>Gets or sets the total number of downloaded bytes in the progress dictionary.</summary>
+		/// <summary>Gets or sets the total number of downloaded bytes.</summary>
 		[Field ("kCTFontDescriptorMatchingTotalDownloadedSize")]
 		long TotalDownloadedSize { get; set; }
-		/// <summary>Gets or sets the total byte size of the font assets to download in the progress dictionary.</summary>
+		/// <summary>Gets or sets the total size, in bytes, of the font assets to download.</summary>
 		[Field ("kCTFontDescriptorMatchingTotalAssetSize")]
 		long TotalAssetSize { get; set; }
-		/// <summary>Gets or sets the font matching error in the progress dictionary.</summary>
+		/// <summary>Gets or sets the font matching error.</summary>
 		[Field ("kCTFontDescriptorMatchingError")]
 		NSError Error { get; set; }
 	}

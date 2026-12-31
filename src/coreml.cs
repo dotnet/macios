@@ -697,10 +697,10 @@ namespace CoreML {
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> that holds metadata related to a <see cref="CoreML.MLModel" />.</summary>
 	[StrongDictionary]
 	interface MLModelMetadata {
-		/// <summary>Gets or sets a developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
+		/// <summary>Gets or sets a description of the <see cref="CoreML.MLModel" /> for developers.</summary>
 		[Field ("MLModelDescriptionKey")]
 		string Description { get; set; }
-		/// <summary>Gets or sets a developer-meaningful version identifier for the <see cref="CoreML.MLModel" />.</summary>
+		/// <summary>Gets or sets the version identifier assigned to the <see cref="CoreML.MLModel" />.</summary>
 		[Field ("MLModelVersionStringKey")]
 		string VersionString { get; set; }
 		/// <summary>Gets or sets the author of the <see cref="CoreML.MLModel" />.</summary>

@@ -4251,7 +4251,7 @@ namespace CoreImage {
 		/// <summary>Gets or sets the tile size, as an integer stored in an <see cref="Foundation.NSNumber" />.</summary>
 		[Field ("kCIImageProviderTileSize")]
 		NSObject TileSize { get; set; }
-		/// <summary>User-supplied data.</summary>
+		/// <summary>Gets or sets user-supplied data passed to the image provider.</summary>
 		[Field ("kCIImageProviderUserInfo")]
 		NSObject UserInfo { get; set; }
 	}

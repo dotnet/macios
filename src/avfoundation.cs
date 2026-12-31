@@ -16917,7 +16917,7 @@ namespace AVFoundation {
 	}
 
 
-	/// <summary>A raw format for an embedded thumbnail image.</summary>
+	/// <summary>Format settings for an embedded thumbnail image.</summary>
 	[TV (17, 0)]
 	[StrongDictionary]
 	interface AVCapturePhotoSettingsThumbnailFormat {
@@ -16925,12 +16925,12 @@ namespace AVFoundation {
 		/// <value>The thumbnail codec.</value>
 		[Field ("AVVideoCodecKey")]
 		NSString Codec { get; set; }
-		/// <summary>Gets or sets the thumbnail width.</summary>
-		/// <value>The thumbnail width.</value>
+		/// <summary>Gets or sets the thumbnail width, in pixels.</summary>
+		/// <value>The thumbnail width, in pixels.</value>
 		[Field ("AVVideoWidthKey")]
 		NSNumber Width { get; set; }
-		/// <summary>Gets or sets the thumbnail height.</summary>
-		/// <value>The thumbnail height.</value>
+		/// <summary>Gets or sets the thumbnail height, in pixels.</summary>
+		/// <value>The thumbnail height, in pixels.</value>
 		[Field ("AVVideoHeightKey")]
 		NSNumber Height { get; set; }
 	}
@@ -21180,7 +21180,7 @@ namespace AVFoundation {
 		NSString AVVideoYCbCrMatrix { get; set; }
 	}
 
-	/// <summary>Contains clear aperture properties.</summary>
+	/// <summary>Contains clean aperture properties.</summary>
 	[StrongDictionary]
 	interface AVCleanApertureProperties {
 		/// <summary>Gets or sets the width of the clean aperture.</summary>
@@ -25586,7 +25586,8 @@ namespace AVFoundation {
 		/// <summary>Gets or sets the caption format's media type.</summary>
 		[Field ("AVCaptionMediaTypeKey")]
 		AVMediaTypes MediaType { get; set; }
-		/// <summary>Gets or sets whether caption timing uses the timecode frame duration.</summary>
+		/// <summary>Gets or sets the Boolean value stored under the timecode frame-duration key.</summary>
+		/// <remarks>The native option expects a frame duration, not a Boolean value. Use the underlying dictionary to supply a frame duration.</remarks>
 		[Field ("AVCaptionTimeCodeFrameDurationKey")]
 		bool UseTimeCodeFrameDuration { get; set; }
 		/// <summary>Gets or sets whether caption timing uses drop-frame timecode.</summary>

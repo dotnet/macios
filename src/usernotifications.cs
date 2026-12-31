@@ -388,7 +388,7 @@ namespace UserNotifications {
 		UNNotificationAttachment FromIdentifier (string identifier, NSUrl url, [NullAllowed] NSDictionary options, [NullAllowed] out NSError error);
 	}
 
-	/// <summary>A dictionary of values that control aspects of notification behavior.</summary>
+	/// <summary>Options for a notification attachment, such as its type and thumbnail.</summary>
 	[Unavailable (PlatformName.TvOS)]
 	[StrongDictionary]
 	interface UNNotificationAttachmentOptions {
@@ -402,21 +402,19 @@ namespace UserNotifications {
 		[Field ("UNNotificationAttachmentOptionsThumbnailHiddenKey")]
 		bool ThumbnailHidden { get; set; }
 
-		/// <summary>Gets or sets the clipping rectangle used to create the attachment's thumbnail.</summary>
-		/// <value>The clipping rectangle for displaying a thumbail image from a larger source image.</value>
+		/// <summary>Gets or sets the normalized clipping rectangle used to create the attachment's thumbnail.</summary>
+		/// <value>A rectangle with coordinates from 0 to 1.</value>
 		[Field ("UNNotificationAttachmentOptionsThumbnailClippingRectKey")]
 		CGRect ThumbnailClippingRect { get; set; }
 		// According to apple docs UNNotificationAttachmentOptionsThumbnailTimeKey
 		// can be either a CMTime or a NSNumber (in seconds). Exposing both options
 		// in the strong dictionary because watchOS does not have CMTime or
 		// CoreMedia framework at all.
-		/// <summary>Gets or sets the time within the attachment used to select its thumbnail.</summary>
-		/// <value>The number of a starting frame for an animated image.</value>
+		/// <summary>Gets or sets the time in the movie to use as its thumbnail.</summary>
 		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		CMTime ThumbnailTime { get; set; }
 
-		/// <summary>Gets or sets the time, in seconds, within the attachment used to select its thumbnail.</summary>
-		/// <value>The time offset at which to begin playing an animated attachment image.</value>
+		/// <summary>Gets or sets the movie time, in seconds, or animated image frame number to use as the thumbnail.</summary>
 		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		double ThumbnailTimeInSeconds { get; set; }
 	}

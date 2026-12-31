@@ -111,6 +111,7 @@ namespace VideoSubscriberAccount {
 	}
 
 
+	/// <summary>Additional information associated with a video subscriber account error.</summary>
 	[NoMacCatalyst]
 	[StrongDictionary]
 	interface VSErrorInfo {

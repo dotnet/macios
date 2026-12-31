@@ -4248,14 +4248,10 @@ namespace CoreImage {
 	/// <summary>Options used in various calls to <see cref="CoreImage.CIImage" /> involving <see cref="CoreImage.ICIImageProvider" /> objects.</summary>
 	[StrongDictionary]
 	interface CIImageProviderOptions {
-		/// <summary>A <see cref="Foundation.NSNumber" /> that holds an int that is the length of a tile square.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the tile size, as an integer stored in an <see cref="Foundation.NSNumber" />.</summary>
 		[Field ("kCIImageProviderTileSize")]
 		NSObject TileSize { get; set; }
 		/// <summary>User-supplied data.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("kCIImageProviderUserInfo")]
 		NSObject UserInfo { get; set; }
 	}
@@ -8424,42 +8420,47 @@ namespace CoreImage {
 		CIRenderTask StartTaskToClear (CIRenderDestination destination, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Options for encoding an image and its auxiliary data.</summary>
 	[StrongDictionary]
 	interface CIImageRepresentationOptions {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the lossy compression quality, from 0 to 1.</summary>
 		[Field ("kCGImageDestinationLossyCompressionQuality", "ImageIO")]
 		float LossyCompressionQuality { get; set; }
 
+		/// <summary>Gets or sets the depth data to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationAVDepthData")]
 		AVDepthData AVDepthData { get; set; }
 
+		/// <summary>Gets or sets the depth image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationDepthImage")]
 		CIImage DepthImage { get; set; }
 
+		/// <summary>Gets or sets the disparity image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationDisparityImage")]
 		CIImage DisparityImage { get; set; }
 
+		/// <summary>Gets or sets the portrait effects matte image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationPortraitEffectsMatteImage")]
 		CIImage PortraitEffectsMatteImage { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the portrait effects matte to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationAVPortraitEffectsMatte")]
 		AVPortraitEffectsMatte AVPortraitEffectsMatte { get; set; }
 
+		/// <summary>Gets or sets the semantic segmentation mattes to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationAVSemanticSegmentationMattes")]
 		AVSemanticSegmentationMatte [] SemanticSegmentationMattes { get; set; }
 
+		/// <summary>Gets or sets the skin semantic segmentation matte image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationSemanticSegmentationSkinMatteImage")]
 		CIImage SemanticSegmentationSkinMatteImage { get; set; }
 
+		/// <summary>Gets or sets the hair semantic segmentation matte image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationSemanticSegmentationHairMatteImage")]
 		CIImage SemanticSegmentationHairMatteImage { get; set; }
 
+		/// <summary>Gets or sets the teeth semantic segmentation matte image to include in the image representation.</summary>
 		[Field ("kCIImageRepresentationSemanticSegmentationTeethMatteImage")]
 		CIImage SemanticSegmentationTeethMatteImage { get; set; }
 

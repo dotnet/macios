@@ -26398,28 +26398,6 @@ P:AVFoundation.AVAudioRecorder.WeakDelegate
 P:AVFoundation.AVAudioRoutingArbiter.SharedRoutingArbiter
 P:AVFoundation.AVAudioSequencer.Rate
 P:AVFoundation.AVAudioSequencer.Tracks
-P:AVFoundation.AVAudioSequencerInfoDictionary.Album
-P:AVFoundation.AVAudioSequencerInfoDictionary.ApproximateDurationInSeconds
-P:AVFoundation.AVAudioSequencerInfoDictionary.Artist
-P:AVFoundation.AVAudioSequencerInfoDictionary.ChannelLayout
-P:AVFoundation.AVAudioSequencerInfoDictionary.Comments
-P:AVFoundation.AVAudioSequencerInfoDictionary.Composer
-P:AVFoundation.AVAudioSequencerInfoDictionary.Copyright
-P:AVFoundation.AVAudioSequencerInfoDictionary.EncodingApplication
-P:AVFoundation.AVAudioSequencerInfoDictionary.Genre
-P:AVFoundation.AVAudioSequencerInfoDictionary.Isrc
-P:AVFoundation.AVAudioSequencerInfoDictionary.KeySignature
-P:AVFoundation.AVAudioSequencerInfoDictionary.Lyricist
-P:AVFoundation.AVAudioSequencerInfoDictionary.NominalBitRate
-P:AVFoundation.AVAudioSequencerInfoDictionary.RecordedDate
-P:AVFoundation.AVAudioSequencerInfoDictionary.SourceBitDepth
-P:AVFoundation.AVAudioSequencerInfoDictionary.SourceEncoder
-P:AVFoundation.AVAudioSequencerInfoDictionary.SubTitle
-P:AVFoundation.AVAudioSequencerInfoDictionary.Tempo
-P:AVFoundation.AVAudioSequencerInfoDictionary.TimeSignature
-P:AVFoundation.AVAudioSequencerInfoDictionary.Title
-P:AVFoundation.AVAudioSequencerInfoDictionary.TrackNumber
-P:AVFoundation.AVAudioSequencerInfoDictionary.Year
 P:AVFoundation.AVAudioSession.AllowHapticsAndSystemSoundsDuringRecording
 P:AVFoundation.AVAudioSession.InputOrientation
 P:AVFoundation.AVAudioSession.IsEchoCancelledInputAvailable
@@ -26510,10 +26488,6 @@ P:AVFoundation.AVCaptionRendererScene.TimeRange
 P:AVFoundation.AVCaptionRuby.Alignment
 P:AVFoundation.AVCaptionRuby.Position
 P:AVFoundation.AVCaptionRuby.Text
-P:AVFoundation.AVCaptionSettings.MediaSubType
-P:AVFoundation.AVCaptionSettings.MediaType
-P:AVFoundation.AVCaptionSettings.UseDropFrameTimeCode
-P:AVFoundation.AVCaptionSettings.UseTimeCodeFrameDuration
 P:AVFoundation.AVCaptureAudioChannel.AveragePowerLevel
 P:AVFoundation.AVCaptureAudioChannel.PeakHoldLevel
 P:AVFoundation.AVCaptureAudioChannel.Volume
@@ -29108,8 +29082,6 @@ P:CoreAudioKit.CAInterAppAudioTransportView.PlayButtonColor
 P:CoreAudioKit.CAInterAppAudioTransportView.RecordButtonColor
 P:CoreAudioKit.CAInterAppAudioTransportView.RewindButtonColor
 P:CoreAudioKit.CANetworkBrowserWindowController.IsAvbSupported
-P:CoreBluetooth.CBConnectionEventMatchingOptions.PeripheralUuids
-P:CoreBluetooth.CBConnectionEventMatchingOptions.ServiceUuids
 P:CoreBluetooth.CBConnectPeripheralOptions.EnableTransportBridging
 P:CoreBluetooth.CBConnectPeripheralOptions.NotifyOnConnection
 P:CoreBluetooth.CBConnectPeripheralOptions.NotifyOnDisconnection
@@ -29183,10 +29155,6 @@ P:CoreGraphics.CGImagePropertiesGps.LatitudeRef
 P:CoreGraphics.CGImagePropertiesGps.LongitudeRef
 P:CoreGraphics.CGPDFInfo.CreateLinearizedPdf
 P:CoreGraphics.CGPDFInfo.CreatePdfA2u
-P:CoreGraphics.CGPdfTagProperties.ActualText
-P:CoreGraphics.CGPdfTagProperties.AlternativeText
-P:CoreGraphics.CGPdfTagProperties.LanguageText
-P:CoreGraphics.CGPdfTagProperties.TitleText
 P:CoreGraphics.CGToneMappingOptions.ContentAverageLightLevel
 P:CoreGraphics.CGToneMappingOptions.ExrToneMappingGammaDefog
 P:CoreGraphics.CGToneMappingOptions.ExrToneMappingGammaExposure
@@ -29545,14 +29513,6 @@ P:CoreImage.CIImageInitializationOptions.AuxiliarySemanticSegmentationHairMatte
 P:CoreImage.CIImageInitializationOptions.AuxiliarySemanticSegmentationSkinMatte
 P:CoreImage.CIImageInitializationOptions.AuxiliarySemanticSegmentationTeethMatte
 P:CoreImage.CIImageInitializationOptions.ToneMapHdrToSdr
-P:CoreImage.CIImageRepresentationOptions.AVDepthData
-P:CoreImage.CIImageRepresentationOptions.DepthImage
-P:CoreImage.CIImageRepresentationOptions.DisparityImage
-P:CoreImage.CIImageRepresentationOptions.PortraitEffectsMatteImage
-P:CoreImage.CIImageRepresentationOptions.SemanticSegmentationHairMatteImage
-P:CoreImage.CIImageRepresentationOptions.SemanticSegmentationMattes
-P:CoreImage.CIImageRepresentationOptions.SemanticSegmentationSkinMatteImage
-P:CoreImage.CIImageRepresentationOptions.SemanticSegmentationTeethMatteImage
 P:CoreImage.CIKaleidoscope.OutputImage
 P:CoreImage.CIKeystoneCorrection.FocalLength
 P:CoreImage.CIKeystoneCorrection.InputBottomLeft
@@ -30315,8 +30275,6 @@ P:CoreML.MLComputePlanCost.Weight
 P:CoreML.MLComputePlanDeviceUsage.PreferredComputeDevice
 P:CoreML.MLComputePlanDeviceUsage.SupportedComputeDevices
 P:CoreML.MLFeatureDescription.StateConstraint
-P:CoreML.MLFeatureValueImageOption.CropAndScale
-P:CoreML.MLFeatureValueImageOption.CropRect
 P:CoreML.MLGpuComputeDevice.MetalDevice
 P:CoreML.MLKey.Name
 P:CoreML.MLKey.Scope
@@ -32205,12 +32163,6 @@ P:Foundation.NSXpcListener.Delegate
 P:Foundation.NSXpcListener.Endpoint
 P:Foundation.NSXpcListener.ServiceListener
 P:Foundation.NSXpcListener.WeakDelegate
-P:Foundation.ProxyConfigurationDictionary.HttpEnable
-P:Foundation.ProxyConfigurationDictionary.HttpProxyHost
-P:Foundation.ProxyConfigurationDictionary.HttpProxyPort
-P:Foundation.ProxyConfigurationDictionary.HttpsEnable
-P:Foundation.ProxyConfigurationDictionary.HttpsProxyHost
-P:Foundation.ProxyConfigurationDictionary.HttpsProxyPort
 P:FSKit.FSActivateResult.RequestedAttributes
 P:FSKit.FSBlockDeviceResource.BlockCount
 P:FSKit.FSBlockDeviceResource.BlockSize
@@ -33639,9 +33591,6 @@ P:ImageIO.CGCopyImageSourceOptions.NullableMergeMetadata
 P:ImageIO.CGCopyImageSourceOptions.NullableShouldExcludeGps
 P:ImageIO.CGCopyImageSourceOptions.NullableShouldExcludeXmp
 P:ImageIO.CGCopyImageSourceOptions.Orientation
-P:ImageIO.CGImageAnimationOptions.DelayTime
-P:ImageIO.CGImageAnimationOptions.LoopCount
-P:ImageIO.CGImageAnimationOptions.StartIndex
 P:ImageIO.CGImageAuxiliaryDataInfo.ColorSpace
 P:ImageIO.CGImageDestinationOptions.AvisDictionary
 P:ImageIO.CGImageDestinationOptions.PreserveGainMap
@@ -37820,11 +37769,6 @@ P:PdfKit.IPdfViewDelegate.ParentViewController
 P:PdfKit.PdfAnnotation.ActivatableTextField
 P:PdfKit.PdfDocument.AccessPermissions
 P:PdfKit.PdfDocument.GetClassForAnnotationClass
-P:PdfKit.PdfDocumentWriteOptions.AccessPermissions
-P:PdfKit.PdfDocumentWriteOptions.BurnInAnnotations
-P:PdfKit.PdfDocumentWriteOptions.OptimizeImagesForScreen
-P:PdfKit.PdfDocumentWriteOptions.SaveImagesAsJpeg
-P:PdfKit.PdfDocumentWriteOptions.SaveTextFromOcr
 P:PdfKit.PdfPageImageInitializationOption.CompressionQuality
 P:PdfKit.PdfPageImageInitializationOption.MediaBox
 P:PdfKit.PdfPageImageInitializationOption.Rotation
@@ -45645,7 +45589,6 @@ T:AppKit.NSTextAttachmentCell
 T:AppKit.NSTextAttachmentViewProvider
 T:AppKit.NSTextBlock
 T:AppKit.NSTextCheckingController
-T:AppKit.NSTextCheckingOptions
 T:AppKit.NSTextContentManager
 T:AppKit.NSTextContentStorage
 T:AppKit.NSTextElement
@@ -45955,7 +45898,6 @@ T:AVFoundation.AVAudioApplication
 T:AVFoundation.AVAudioMix
 T:AVFoundation.AVAudioMixInputParameters
 T:AVFoundation.AVAudioRoutingArbiter
-T:AVFoundation.AVAudioSequencerInfoDictionary
 T:AVFoundation.AVAudioSessionCapability
 T:AVFoundation.AVAudioSessionPortExtensionBluetoothMicrophone
 T:AVFoundation.AVAudioSinkNode
@@ -45977,7 +45919,6 @@ T:AVFoundation.AVCaptionRegion
 T:AVFoundation.AVCaptionRenderer
 T:AVFoundation.AVCaptionRendererScene
 T:AVFoundation.AVCaptionRuby
-T:AVFoundation.AVCaptionSettings
 T:AVFoundation.AVCaptionSize
 T:AVFoundation.AVCaptureAudioFileOutput
 T:AVFoundation.AVCaptureAudioPreviewOutput
@@ -46137,7 +46078,6 @@ T:AVFoundation.AVMutableVideoCompositionLayerInstruction
 T:AVFoundation.AVOutputSettingsAssistant
 T:AVFoundation.AVParameterEvent
 T:AVFoundation.AVPersistableContentKeyRequest
-T:AVFoundation.AVPixelAspectRatioProperties
 T:AVFoundation.AVPlannedSegmentConfiguration
 T:AVFoundation.AVPlannedSegmentWritingRequest
 T:AVFoundation.AVPlannedVideoSegmentConfiguration
@@ -46585,11 +46525,8 @@ T:CoreAudioKit.AUPannerView
 T:CoreAudioKit.CABtleMidiWindowController
 T:CoreAudioKit.CAInterDeviceAudioViewController
 T:CoreAudioKit.CANetworkBrowserWindowController
-T:CoreBluetooth.AdvertisementData
-T:CoreBluetooth.CBConnectionEventMatchingOptions
 T:CoreBluetooth.CBConnectPeripheralOptions
 T:CoreBluetooth.CBL2CapChannel
-T:CoreBluetooth.RestoredState
 T:CoreData.NSBatchInsertRequest
 T:CoreData.NSBatchInsertRequestDictionaryHandler
 T:CoreData.NSBatchInsertRequestManagedObjectHandler
@@ -46633,7 +46570,6 @@ T:CoreGraphics.CGColorConversionOptions
 T:CoreGraphics.CGDisplayStreamKeys
 T:CoreGraphics.CGDisplayStreamYCbCrMatrixOptionKeys
 T:CoreGraphics.CGPDFOutlineOptions
-T:CoreGraphics.CGPdfTagProperties
 T:CoreGraphics.CGPdfTagType_Extensions
 T:CoreGraphics.CGRenderingBufferProvider.LockPointerCallback
 T:CoreGraphics.CGRenderingBufferProvider.ReleaseInfoCallback
@@ -46703,7 +46639,6 @@ T:CoreImage.CIDocumentEnhancer
 T:CoreImage.CIEdgePreserveUpsampleFilter
 T:CoreImage.CIGaborGradients
 T:CoreImage.CIGuidedFilter
-T:CoreImage.CIImageRepresentationOptions
 T:CoreImage.CIKeystoneCorrection
 T:CoreImage.CIKeystoneCorrectionCombined
 T:CoreImage.CIKeystoneCorrectionHorizontal
@@ -46771,7 +46706,6 @@ T:CoreMedia.CMFormatDescriptionExtensionKeys
 T:CoreMedia.CMFormatDescriptionExtensions
 T:CoreMedia.CMFormatDescriptionPixelAspectRatio
 T:CoreMedia.CMFormatDescriptionPixelAspectRatioKeys
-T:CoreMedia.CMHevcTemporalLevelInfoSettings
 T:CoreMedia.CMMetadataFormatDescription
 T:CoreMidi.Midi2DeviceInfo
 T:CoreMidi.MidiCIDevice
@@ -46800,7 +46734,6 @@ T:CoreML.MLComputePlan
 T:CoreML.MLComputePlanCost
 T:CoreML.MLComputePlanDeviceUsage
 T:CoreML.MLCpuComputeDevice
-T:CoreML.MLFeatureValueImageOption
 T:CoreML.MLGpuComputeDevice
 T:CoreML.MLKey
 T:CoreML.MLMetricKey
@@ -46894,7 +46827,6 @@ T:CoreTelephony.CTCellularPlanStatus
 T:CoreTelephony.CTCellularPlanStatusCheckValidityCompletionHandler
 T:CoreTelephony.CTCellularPlanStatusGetTokenCompletionHandler
 T:CoreText.CTFontDescriptor.CTFontDescriptorProgressHandler
-T:CoreText.CTFontDescriptorMatchingProgress
 T:CoreText.CTFontManager.CTFontManagerRequestFontsHandler
 T:CoreText.CTFontManager.CTFontRegistrationHandler
 T:CoreText.CTFontManagerErrorKeys
@@ -47248,7 +47180,6 @@ T:Foundation.NSXpcConnection
 T:Foundation.NSXpcInterface
 T:Foundation.NSXpcListener
 T:Foundation.NSXpcListenerEndpoint
-T:Foundation.ProxyConfigurationDictionary
 T:Foundation.RegisterDataRepresentationLoadHandler
 T:Foundation.RegisterFileRepresentationCompletionHandler
 T:Foundation.RegisterFileRepresentationLoadHandler
@@ -47654,7 +47585,6 @@ T:ImageCaptureCore.ICStatusNotificationKeys
 T:ImageIO.CGCopyImageSourceOptions
 T:ImageIO.CGImageAnimation
 T:ImageIO.CGImageAnimation.CGImageSourceAnimationHandler
-T:ImageIO.CGImageAnimationOptions
 T:ImageIO.CGImageDecodeOptions
 T:ImageIO.CGImageProviderPreferredTileSize
 T:ImageIO.IOCameraExtrinsics
@@ -48807,8 +48737,6 @@ T:PdfKit.PdfAnnotationStamp
 T:PdfKit.PdfAnnotationText
 T:PdfKit.PdfAnnotationTextWidget
 T:PdfKit.PdfAppearanceCharacteristics
-T:PdfKit.PdfDocumentAttributes
-T:PdfKit.PdfDocumentWriteOptions
 T:PdfKit.PdfPageImageInitializationOption
 T:PdfKit.PdfPageImageInitializationOptionKeys
 T:PdfKit.PdfViewScale
@@ -49064,7 +48992,6 @@ T:ScriptingBridge.SBElementArray
 T:ScriptingBridge.SBObject
 T:SearchKit.SKTextAnalysis
 T:SearchKit.SKTextAnalysisKeys
-T:Security.SecKeyKeyExchangeParameter
 T:Security.SecProtocolChallenge
 T:Security.SecProtocolChallengeComplete
 T:Security.SecProtocolKeyUpdate
@@ -49870,7 +49797,6 @@ T:VideoSubscriberAccount.VSAppleSubscription
 T:VideoSubscriberAccount.VSAutoSignInToken
 T:VideoSubscriberAccount.VSAutoSignInTokenUpdateContext
 T:VideoSubscriberAccount.VSCheckAccessOptionKeys
-T:VideoSubscriberAccount.VSErrorInfo
 T:VideoSubscriberAccount.VSSubscription
 T:VideoSubscriberAccount.VSSubscriptionRegistrationCenter
 T:VideoSubscriberAccount.VSUserAccount

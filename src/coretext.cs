@@ -471,6 +471,7 @@ namespace CoreText {
 		NSString RemoveDuplicates { get; }
 	}
 
+	/// <summary>Progress, results, and errors reported while matching font descriptors.</summary>
 	[StrongDictionary]
 	interface CTFontDescriptorMatchingProgress {
 		/// <summary>Gets or sets the source font descriptor for the current match in the progress dictionary.</summary>

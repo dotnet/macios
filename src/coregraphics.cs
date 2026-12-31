@@ -469,15 +469,20 @@ namespace CoreGraphics {
 		CGRect DestinationRect { get; set; }
 	}
 
+	/// <summary>Text and language properties for a tagged PDF element.</summary>
 	[StrongDictionary]
 	interface CGPdfTagProperties {
 		// <quote>The following CGPDFTagProperty keys are to be paired with CFStringRef values</quote>
+		/// <summary>Gets or sets the replacement text for the tagged content.</summary>
 		[Field ("kCGPDFTagPropertyActualText")]
 		string ActualText { get; set; }
+		/// <summary>Gets or sets the alternative description of the tagged content.</summary>
 		[Field ("kCGPDFTagPropertyAlternativeText")]
 		string AlternativeText { get; set; }
+		/// <summary>Gets or sets the title of the tagged element.</summary>
 		[Field ("kCGPDFTagPropertyTitleText")]
 		string TitleText { get; set; }
+		/// <summary>Gets or sets the language identifier for the tagged content.</summary>
 		[Field ("kCGPDFTagPropertyLanguageText")]
 		string LanguageText { get; set; }
 	}

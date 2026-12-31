@@ -964,32 +964,25 @@ namespace StoreKit {
 		// Headers comment: Action for setup entry point (of type SKCloudServiceSetupAction).
 		// FIXME: Once https://bugzilla.xamarin.com/show_bug.cgi?id=57870 is fixed we should have a wrapper on a new property
 		// `SKCloudServiceSetupAction Action { get; set; }` and avoid manual code.
+		/// <summary>Gets or sets the cloud service setup action.</summary>
 		[Internal]
 		[Field ("SKCloudServiceSetupOptionsActionKey")]
 		NSString _Action { get; set; }
 
 		// Headers comment: Identifier of the iTunes Store item the user is trying to access which requires cloud service setup (NSNumber).
 		/// <summary>Gets or sets the identifier for the item for which access is being requested.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("SKCloudServiceSetupOptionsITunesItemIdentifierKey")]
 		nint ITunesItemIdentifier { get; set; }
 
 		/// <summary>Gets or sets the affiliate token.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("SKCloudServiceSetupOptionsAffiliateTokenKey")]
 		string AffiliateToken { get; set; }
 
 		/// <summary>Gets or sets the campaign token.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("SKCloudServiceSetupOptionsCampaignTokenKey")]
 		string CampaignToken { get; set; }
 
 		/// <summary>Gets or sets the setup message identifier.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("SKCloudServiceSetupOptionsMessageIdentifierKey")]
 		string MessageIdentifier { get; set; }
 	}

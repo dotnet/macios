@@ -496,10 +496,13 @@ namespace CoreML {
 		MLFeatureValue Create (CGImage image, CGImagePropertyOrientation orientation, MLImageConstraint constraint, [NullAllowed] MLFeatureValueImageOption imageOptions, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Cropping and scaling options for creating an image feature value.</summary>
 	[StrongDictionary]
 	interface MLFeatureValueImageOption {
+		/// <summary>Gets or sets the image region to crop when creating the feature value.</summary>
 		[Field ("MLFeatureValueImageOptionCropRect")]
 		CGRect CropRect { get; set; }
+		/// <summary>Gets or sets the cropping and scaling method used to fit the image.</summary>
 		[Field ("MLFeatureValueImageOptionCropAndScale")]
 		VNImageCropAndScaleOption CropAndScale { get; set; }
 	}

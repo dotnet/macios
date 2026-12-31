@@ -394,35 +394,29 @@ namespace UserNotifications {
 	interface UNNotificationAttachmentOptions {
 
 		/// <summary>Gets or sets a type hint for the attachment.</summary>
-		///         <value>The type hint for the attachment.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The type hint for the attachment.</value>
 		[Field ("UNNotificationAttachmentOptionsTypeHintKey")]
 		string TypeHint { get; set; }
 
 		/// <summary>Gets or sets a value that controls whether the thumbnail image is hidden.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("UNNotificationAttachmentOptionsThumbnailHiddenKey")]
 		bool ThumbnailHidden { get; set; }
 
-		/// <summary>Gets or sets the clipping rectangle for displaying a thumbail image from a larger source image.</summary>
-		///         <value>The clipping rectangle for displaying a thumbail image from a larger source image.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the clipping rectangle used to create the attachment's thumbnail.</summary>
+		/// <value>The clipping rectangle for displaying a thumbail image from a larger source image.</value>
 		[Field ("UNNotificationAttachmentOptionsThumbnailClippingRectKey")]
 		CGRect ThumbnailClippingRect { get; set; }
 		// According to apple docs UNNotificationAttachmentOptionsThumbnailTimeKey
 		// can be either a CMTime or a NSNumber (in seconds). Exposing both options
 		// in the strong dictionary because watchOS does not have CMTime or
 		// CoreMedia framework at all.
-		/// <summary>Gets or sets the number of a starting frame for an animated attachment image.</summary>
-		///         <value>The number of a starting frame for an animated image.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the time within the attachment used to select its thumbnail.</summary>
+		/// <value>The number of a starting frame for an animated image.</value>
 		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		CMTime ThumbnailTime { get; set; }
 
-		/// <summary>Gets or sets the time offset at which to begin playing an animated attachment image.</summary>
-		///         <value>The time offset at which to begin playing an animated attachment image.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the time, in seconds, within the attachment used to select its thumbnail.</summary>
+		/// <value>The time offset at which to begin playing an animated attachment image.</value>
 		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		double ThumbnailTimeInSeconds { get; set; }
 	}

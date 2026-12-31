@@ -504,83 +504,70 @@ namespace PdfKit {
 		NSString CompressionQualityKey { get; }
 	}
 
+	/// <summary>Descriptive metadata associated with a PDF document.</summary>
 	[TV (18, 2)]
 	[StrongDictionary]
 	interface PdfDocumentAttributes {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the document's title.</summary>
 		[Field ("PDFDocumentTitleAttribute", "+PDFKit")]
 		string Title { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the document's author.</summary>
 		[Field ("PDFDocumentAuthorAttribute", "+PDFKit")]
 		string Author { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the document's subject.</summary>
 		[Field ("PDFDocumentSubjectAttribute", "+PDFKit")]
 		string Subject { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the name of the application that created the original document.</summary>
 		[Field ("PDFDocumentCreatorAttribute", "+PDFKit")]
 		string Creator { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the name of the application that produced the PDF.</summary>
 		[Field ("PDFDocumentProducerAttribute", "+PDFKit")]
 		string Producer { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the document's creation date.</summary>
 		[Field ("PDFDocumentCreationDateAttribute", "+PDFKit")]
 		NSDate CreationDate { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the document's last modification date.</summary>
 		[Field ("PDFDocumentModificationDateAttribute", "+PDFKit")]
 		NSDate ModificationDate { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the keywords associated with the document.</summary>
 		[Field ("PDFDocumentKeywordsAttribute", "+PDFKit")]
 		string [] Keywords { get; set; }
 	}
 
+	/// <summary>Options for saving a PDF document.</summary>
 	[TV (18, 2)]
 	[StrongDictionary]
 	interface PdfDocumentWriteOptions {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the password that grants permission to change the document's security settings.</summary>
 		[Field ("PDFDocumentOwnerPasswordOption", "+PDFKit")]
 		string OwnerPassword { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the password required to open the document.</summary>
 		[Field ("PDFDocumentUserPasswordOption", "+PDFKit")]
 		string UserPassword { get; set; }
 
+		/// <summary>Gets or sets the access permissions for the saved document.</summary>
 		[iOS (15, 0)]
 		[Field ("PDFDocumentAccessPermissionsOption", "+PDFKit")]
 		string AccessPermissions { get; set; }
 
+		/// <summary>Gets or sets whether to render annotations into the page content when saving.</summary>
 		[iOS (16, 0)]
 		[Field ("PDFDocumentBurnInAnnotationsOption", "+PDFKit")]
 		bool BurnInAnnotations { get; set; }
 
+		/// <summary>Gets or sets whether to include text recognized by optical character recognition (OCR).</summary>
 		[iOS (16, 0)]
 		[Field ("PDFDocumentSaveTextFromOCROption", "+PDFKit")]
 		bool SaveTextFromOcr { get; set; }
 
+		/// <summary>Gets or sets whether to encode images as JPEG when saving.</summary>
 		[iOS (16, 4)]
 		[Field ("PDFDocumentSaveImagesAsJPEGOption", "+PDFKit")]
 		bool SaveImagesAsJpeg { get; set; }
 
+		/// <summary>Gets or sets whether to optimize images for on-screen viewing.</summary>
 		[iOS (16, 4)]
 		[Field ("PDFDocumentOptimizeImagesForScreenOption", "+PDFKit")]
 		bool OptimizeImagesForScreen { get; set; }

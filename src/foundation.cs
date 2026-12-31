@@ -10658,20 +10658,27 @@ namespace Foundation {
 		void Cancel (Action<NSData> resumeCallback);
 	}
 
+	/// <summary>HTTP and HTTPS proxy settings.</summary>
 	[StrongDictionary]
 	interface ProxyConfigurationDictionary {
+		/// <summary>Gets or sets whether to use the HTTP proxy.</summary>
 		[Field ("kCFNetworkProxiesHTTPEnable")]
 		bool HttpEnable { get; set; }
+		/// <summary>Gets or sets the HTTP proxy's host name.</summary>
 		[Field ("kCFStreamPropertyHTTPProxyHost")]
 		string HttpProxyHost { get; set; }
+		/// <summary>Gets or sets the HTTP proxy's port number.</summary>
 		[Field ("kCFStreamPropertyHTTPProxyPort")]
 		int HttpProxyPort { get; set; }
+		/// <summary>Gets or sets whether to use the HTTPS proxy.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		[Field ("kCFNetworkProxiesHTTPSEnable")]
 		bool HttpsEnable { get; set; }
+		/// <summary>Gets or sets the HTTPS proxy's host name.</summary>
 		[Field ("kCFStreamPropertyHTTPSProxyHost")]
 		string HttpsProxyHost { get; set; }
+		/// <summary>Gets or sets the HTTPS proxy's port number.</summary>
 		[Field ("kCFStreamPropertyHTTPSProxyPort")]
 		int HttpsProxyPort { get; set; }
 	}

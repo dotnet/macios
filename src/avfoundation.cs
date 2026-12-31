@@ -16922,18 +16922,15 @@ namespace AVFoundation {
 	[StrongDictionary]
 	interface AVCapturePhotoSettingsThumbnailFormat {
 		/// <summary>Gets or sets the thumbnail codec.</summary>
-		///         <value>The thumbnail codec.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The thumbnail codec.</value>
 		[Field ("AVVideoCodecKey")]
 		NSString Codec { get; set; }
 		/// <summary>Gets or sets the thumbnail width.</summary>
-		///         <value>The thumbnail width.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The thumbnail width.</value>
 		[Field ("AVVideoWidthKey")]
 		NSNumber Width { get; set; }
 		/// <summary>Gets or sets the thumbnail height.</summary>
-		///         <value>The thumbnail height.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The thumbnail height.</value>
 		[Field ("AVVideoHeightKey")]
 		NSNumber Height { get; set; }
 	}
@@ -21170,17 +21167,12 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Contains color properties.</summary>
-	/// <remarks>To be added.</remarks>
 	[StrongDictionary]
 	interface AVColorProperties {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the color primaries used by the video.</summary>
 		[Field ("AVVideoColorPrimariesKey")]
 		NSString AVVideoColorPrimaries { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the transfer function used by the video.</summary>
 		[Field ("AVVideoTransferFunctionKey")]
 		NSString AVVideoTransferFunction { get; set; }
 		/// <summary>Gets or sets the YCbCr conversion matrix for the video color properties.</summary>
@@ -21189,57 +21181,40 @@ namespace AVFoundation {
 	}
 
 	/// <summary>Contains clear aperture properties.</summary>
-	/// <remarks>To be added.</remarks>
 	[StrongDictionary]
 	interface AVCleanApertureProperties {
 		/// <summary>Gets or sets the width of the clean aperture.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("AVVideoCleanApertureWidthKey")]
 		NSNumber Width { get; set; }
 		/// <summary>Gets or sets the height of the clean aperture.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("AVVideoCleanApertureHeightKey")]
 		NSNumber Height { get; set; }
 		/// <summary>Gets or sets the horizontal offset of the clean aperture.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("AVVideoCleanApertureHorizontalOffsetKey")]
 		NSNumber HorizontalOffset { get; set; }
 		/// <summary>Gets or sets the vertical offset of the clean aperture.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
 		[Field ("AVVideoCleanApertureVerticalOffsetKey")]
 		NSNumber VerticalOffset { get; set; }
 	}
 
+	/// <summary>Horizontal and vertical pixel spacing for a video's pixel aspect ratio.</summary>
 	[StrongDictionary]
 	interface AVPixelAspectRatioProperties {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the horizontal pixel spacing.</summary>
 		[Field ("AVVideoPixelAspectRatioHorizontalSpacingKey")]
 		NSNumber PixelAspectRatioHorizontalSpacing { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the vertical pixel spacing.</summary>
 		[Field ("AVVideoPixelAspectRatioVerticalSpacingKey")]
 		NSNumber PixelAspectRatioVerticalSpacing { get; set; }
 	}
 
 	/// <summary>Contains compression properties.</summary>
-	/// <remarks>To be added.</remarks>
 	[StrongDictionary]
 	interface AVCompressionProperties {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the clean aperture of the encoded video.</summary>
 		[Field ("AVVideoCleanApertureKey")]
 		AVCleanApertureProperties CleanAperture { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the pixel aspect ratio of the encoded video.</summary>
 		[Field ("AVVideoPixelAspectRatioKey")]
 		AVPixelAspectRatioProperties PixelAspectRatio { get; set; }
 	}
@@ -25601,15 +25576,20 @@ namespace AVFoundation {
 		AVCaptionGroup [] FlushAddedCaptionsIntoGroupsUpToTime (CMTime upToTime);
 	}
 
+	/// <summary>Media format and timecode settings for caption conversion.</summary>
 	[iOS (18, 0), NoTV]
 	[StrongDictionary]
 	interface AVCaptionSettings {
+		/// <summary>Gets or sets the caption format's media subtype.</summary>
 		[Field ("AVCaptionMediaSubTypeKey")]
 		AVMediaTypes MediaSubType { get; set; }
+		/// <summary>Gets or sets the caption format's media type.</summary>
 		[Field ("AVCaptionMediaTypeKey")]
 		AVMediaTypes MediaType { get; set; }
+		/// <summary>Gets or sets whether caption timing uses the timecode frame duration.</summary>
 		[Field ("AVCaptionTimeCodeFrameDurationKey")]
 		bool UseTimeCodeFrameDuration { get; set; }
+		/// <summary>Gets or sets whether caption timing uses drop-frame timecode.</summary>
 		[Field ("AVCaptionUseDropFrameTimeCodeKey")]
 		bool UseDropFrameTimeCode { get; set; }
 	}
@@ -26513,51 +26493,74 @@ namespace AVFoundation {
 	delegate void AVSampleBufferVideoRendererLoadVideoPerformanceMetricsCallback ([NullAllowed] AVVideoPerformanceMetrics videoPerformanceMetrics);
 
 	// the property types here are pure guesswork, Apple's documentation or headers don't say anything at all
+	/// <summary>Metadata associated with an audio sequencer's music sequence.</summary>
 	[TV (16, 0), iOS (16, 0)]
 	[StrongDictionary]
 	interface AVAudioSequencerInfoDictionary {
+		/// <summary>Gets or sets the album name.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyAlbum")]
 		string Album { get; set; }
+		/// <summary>Gets or sets the approximate duration, in seconds.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyApproximateDurationInSeconds")]
 		double ApproximateDurationInSeconds { get; set; }
+		/// <summary>Gets or sets the artist's name.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyArtist")]
 		string Artist { get; set; }
+		/// <summary>Gets or sets the audio channel layout.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyChannelLayout")]
 		NSObject ChannelLayout { get; set; }
+		/// <summary>Gets or sets comments about the sequence.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyComments")]
 		string Comments { get; set; }
+		/// <summary>Gets or sets the composer's name.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyComposer")]
 		string Composer { get; set; }
+		/// <summary>Gets or sets the copyright notice.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyCopyright")]
 		string Copyright { get; set; }
+		/// <summary>Gets or sets the name of the application that encoded the sequence.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyEncodingApplication")]
 		string EncodingApplication { get; set; }
+		/// <summary>Gets or sets the musical genre.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyGenre")]
 		string Genre { get; set; }
+		/// <summary>Gets or sets the International Standard Recording Code (ISRC).</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyISRC")]
 		NSObject Isrc { get; set; }
+		/// <summary>Gets or sets the musical key signature.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyKeySignature")]
 		string KeySignature { get; set; }
+		/// <summary>Gets or sets the lyricist's name.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyLyricist")]
 		string Lyricist { get; set; }
+		/// <summary>Gets or sets the nominal bit rate, in bits per second.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyNominalBitRate")]
 		double NominalBitRate { get; set; }
+		/// <summary>Gets or sets the recording date.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyRecordedDate")]
 		NSObject RecordedDate { get; set; }
+		/// <summary>Gets or sets the source audio's bit depth.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeySourceBitDepth")]
 		double SourceBitDepth { get; set; }
+		/// <summary>Gets or sets the name of the source encoder.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeySourceEncoder")]
 		string SourceEncoder { get; set; }
+		/// <summary>Gets or sets the subtitle.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeySubTitle")]
 		string SubTitle { get; set; }
+		/// <summary>Gets or sets the tempo, in beats per minute.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyTempo")]
 		double Tempo { get; set; }
+		/// <summary>Gets or sets the musical time signature.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyTimeSignature")]
 		string TimeSignature { get; set; }
+		/// <summary>Gets or sets the title.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyTitle")]
 		string Title { get; set; }
+		/// <summary>Gets or sets the track number.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyTrackNumber")]
 		int TrackNumber { get; set; }
+		/// <summary>Gets or sets the year associated with the sequence.</summary>
 		[Field ("AVAudioSequencerInfoDictionaryKeyYear")]
 		string Year { get; set; }
 	}

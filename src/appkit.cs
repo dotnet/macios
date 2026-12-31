@@ -17262,47 +17262,32 @@ namespace AppKit {
 		void DidEncounterSyncMessage (NSSpeechSynthesizer sender, string message);
 	}
 
+	/// <summary>Options that provide context and replacement rules for text checking.</summary>
 	[NoMacCatalyst]
 	[StrongDictionary]
 	interface NSTextCheckingOptions {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the orthography used to identify the text's languages and scripts.</summary>
 		[Field ("NSTextCheckingOrthographyKey")]
 		NSOrthography Orthography { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the quotation marks used for quote substitution.</summary>
 		[Field ("NSTextCheckingQuotesKey")]
 		string [] Quotes { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the text replacements used during substitution.</summary>
 		[Field ("NSTextCheckingReplacementsKey")]
 		NSDictionary Replacements { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the reference date used to interpret relative dates.</summary>
 		[Field ("NSTextCheckingReferenceDateKey")]
 		NSDate ReferenceDate { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the time zone used to interpret dates and times.</summary>
 		[Field ("NSTextCheckingReferenceTimeZoneKey")]
 		NSTimeZone ReferenceTimeZone { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the URL of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentURLKey")]
 		NSUrl DocumentUrl { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the title of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentTitleKey")]
 		string DocumentTitle { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the author of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentAuthorKey")]
 		string DocumentAuthor { get; set; }
 	}

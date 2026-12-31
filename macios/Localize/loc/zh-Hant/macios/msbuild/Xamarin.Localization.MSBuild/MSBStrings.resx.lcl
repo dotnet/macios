@@ -3259,6 +3259,24 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7299" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[原生程式庫資訊清單 '{0}' 必須包含一個 BindingAssembly 根元素，且其中恰好包含一個名為 '{1}' 的 NativeReference。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7300" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Building XcodeProject items requires a connection to a Mac.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[建置 XcodeProject 項目需要連線至 Mac。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -4218,10 +4236,13 @@
       </Item>
       <Item ItemId=";W7179" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[正在忽略繫結資源套件 '{2}' 中原生參考 '{1}' 的中繼資料 '{0}': 此中繼資料由組建計算，無法在繫結資源套件資訊清單中設定。]]></Val>
+            <Val><![CDATA[正在忽略 '{2}' 中的原生參考 '{1}' 的中繼資料 '{0}': 此中繼資料由組建計算，無法在原生參考資訊清單中設定。]]></Val>
           </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          </Prev>
         </Str>
         <Disp Icon="Str" />
       </Item>
@@ -4338,6 +4359,15 @@
           <Val><![CDATA[Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[使用 'partial-static' 登錄器時，不支援修剪組件 '{0}'。因此已停用此組件的修剪功能。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7278" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[參考的專案 '{0}' 是可執行檔。可執行檔中的資源不會納入應用程式套件組合。請改為參考類別庫，或將 'WarnOnExecutableProjectReferences' 設定為 'false' 以停用此警告。]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

@@ -1183,6 +1183,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1132" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The return value of '{0}.{1}' uses [AlwaysReturnNewInstance]5D;, but is not a concrete NSObject binding type.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}.{1}'의 반환 값이 [AlwaysReturnNewInstance]5D; 사용하지만 구체적인 NSObject 바인딩 형식이 아닙니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";BI1133" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind]5D; instead of [Export]5D; for managed-only span overloads.]]></Val>

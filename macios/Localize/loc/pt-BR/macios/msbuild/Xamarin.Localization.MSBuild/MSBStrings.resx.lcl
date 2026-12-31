@@ -3259,6 +3259,21 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7299" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[O manifesto da biblioteca nativa '{0}' deve ter um elemento raiz BindingAssembly que contenha exatamente uma NativeReference chamada '{1}'.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7300" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Building XcodeProject items requires a connection to a Mac.]]></Val>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -4218,10 +4233,13 @@
       </Item>
       <Item ItemId=";W7179" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Ignorando o '{0}' de metadados para o '{1}' de referência nativo no pacote de recursos de associação '{2}': esses metadados são computados pelo build e não podem ser definidos em um manifesto do pacote de recursos de associação.]]></Val>
+            <Val><![CDATA[Ignorando o '{0}' de metadados para o '{1}' de referência nativo no '{2}': esses metadados são computados pelo build e não podem ser definidos em um manifesto de referência nativo.]]></Val>
           </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          </Prev>
         </Str>
         <Disp Icon="Str" />
       </Item>
@@ -4339,6 +4357,12 @@
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Não há suporte para o corte do assembly '{0}' ao usar o registrador 'partial-static'. O corte foi desabilitado para esse assembly.]]></Val>
           </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7278" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.]]></Val>
         </Str>
         <Disp Icon="Str" />
       </Item>

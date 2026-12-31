@@ -34,7 +34,8 @@ namespace Xamarin.MacDev.Tasks {
 
 			ExecuteTask (task);
 
-			Assert.That (Engine.Logger.MessageEvents.Select (message => message.Message), Is.EqualTo (values.Select (value => $"<{value}>")));
+			var output = Engine.Logger.MessageEvents.Where (message => message.Importance == MessageImportance.High).Select (message => message.Message);
+			Assert.That (output, Is.EqualTo (values.Select (value => $"<{value}>")));
 		}
 
 		[Test]

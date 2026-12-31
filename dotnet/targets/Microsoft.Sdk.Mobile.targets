@@ -121,10 +121,15 @@
 
 	<Target Name="_DeployToDevice" DependsOnTargets="_DetectSdkLocations;_GenerateBundleName;_DetectAppManifest;ComputeAvailableDevices;ComputeMlaunchInstallArguments" Condition="'$(SdkIsMobile)' == 'true'">
 		<!-- Explicit overrides are shell commands, just like the generated install script. -->
-		<Exec
+		<ItemGroup Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))">
+			<_MlaunchInstallShellArgument Include="-c" />
+			<_MlaunchInstallShellArgument Include="Command" Value="'$(MlaunchPath)' $(MlaunchInstallArguments)" />
+		</ItemGroup>
+		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
-			Condition="!$([System.String]::Equals('$(MlaunchInstallArguments)', '$(_GeneratedMlaunchInstallArguments)'))"
-			Command="'$(MlaunchPath)' $(MlaunchInstallArguments)"
+			Condition="'@(_MlaunchInstallShellArgument)' != ''"
+			Arguments="@(_MlaunchInstallShellArgument)"
+			FileName="/bin/sh"
 		/>
 		<ExecuteProcess
 			SessionId="$(BuildSessionId)"
@@ -231,9 +236,14 @@
 			WorkingDirectory="$(RunWorkingDirectory)"
 		/>
 		<!-- Keep shell semantics for RunCommand and RunArguments overrides. -->
-		<Exec
+		<ItemGroup Condition="'$(_UseMlaunchRunItems)' != 'true'">
+			<_MlaunchRunShellArgument Include="-c" />
+			<_MlaunchRunShellArgument Include="Command" Value="$(RunCommand) $(RunArguments)" />
+		</ItemGroup>
+		<ExecuteProcess
 			Condition="'$(_UseMlaunchRunItems)' != 'true'"
-			Command="$(RunCommand) $(RunArguments)"
+			Arguments="@(_MlaunchRunShellArgument)"
+			FileName="/bin/sh"
 			WorkingDirectory="$(RunWorkingDirectory)"
 		/>
 	</Target>

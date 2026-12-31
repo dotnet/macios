@@ -3,11 +3,11 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 
+using Microsoft.Build.Evaluation;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
@@ -18,6 +18,9 @@ using Xamarin.Utils;
 #nullable enable
 
 namespace Xamarin.MacDev.Tasks {
+	// Runs an executable with one argument per item, without going through a shell.
+	// Unlike Exec, this task intentionally doesn't detect canonical errors and warnings in the tool's output:
+	// the output is logged as messages, and a non-zero exit code is reported as a single error.
 	public class ExecuteProcess : XamarinTask, ICancelableTask, ITaskCallback {
 		readonly CancellationTokenSource cancellation = new ();
 
@@ -38,13 +41,20 @@ namespace Xamarin.MacDev.Tasks {
 			if (ShouldExecuteRemotely ())
 				return ExecuteRemotely ();
 
+			var arguments = Arguments.Select (GetArgumentValue).ToArray ();
+			var formattedArguments = StringUtils.FormatDotNetProcessArguments (arguments);
 			var startInfo = new ProcessStartInfo { FileName = FileName };
 #if NET
-			foreach (var argument in Arguments)
-				startInfo.ArgumentList.Add (GetArgumentValue (argument));
+			foreach (var argument in arguments)
+				startInfo.ArgumentList.Add (argument);
 #else
-			startInfo.Arguments = StringUtils.FormatDotNetProcessArguments (Arguments.Select (GetArgumentValue));
+			startInfo.Arguments = formattedArguments;
 #endif
+
+			var commandLine = StringUtils.FormatDotNetProcessArguments ([FileName]) + " " + formattedArguments;
+			if (WorkingDirectory is string workingDirectory && workingDirectory.Length > 0)
+				commandLine = $"cd {StringUtils.Quote (workingDirectory)} && {commandLine}";
+			Log.LogMessage (MessageImportance.Normal, commandLine);
 
 			var output = new List<ITaskItem> ();
 			var completed = false;
@@ -57,7 +67,7 @@ namespace Xamarin.MacDev.Tasks {
 						return;
 					Log.LogMessage (MessageImportance.High, line);
 					if (ConsoleToMSBuild && !string.IsNullOrWhiteSpace (line))
-						output.Add (new TaskItem (line.Trim ().Replace ("%", "%25")));
+						output.Add (new TaskItem (ProjectCollection.Escape (line.Trim ())));
 				}
 			}
 
@@ -80,7 +90,7 @@ namespace Xamarin.MacDev.Tasks {
 
 			try {
 				execution.RunAsync (startInfo).GetAwaiter ().GetResult ();
-			} catch (Win32Exception ex) {
+			} catch (Exception ex) {
 				Log.LogErrorFromException (ex);
 				return false;
 			}

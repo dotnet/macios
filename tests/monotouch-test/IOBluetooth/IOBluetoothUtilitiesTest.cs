@@ -77,6 +77,7 @@ namespace MonoTouchFixtures.IOBluetooth {
 			var channel = new L2CapChannel ();
 			Assert.Throws<ArgumentNullException> (() => channel.WriteSync (null!), "Null");
 			Assert.Throws<ArgumentOutOfRangeException> (() => channel.WriteSync (new byte [ushort.MaxValue + 1]), "Oversized");
+			Assert.That (channel.WriteSync (new byte [0]), Is.EqualTo (0), "Empty");
 		}
 
 		[Test]
@@ -85,6 +86,7 @@ namespace MonoTouchFixtures.IOBluetooth {
 			var channel = new RfcommChannel ();
 			Assert.Throws<ArgumentNullException> (() => channel.WriteSync (null!), "Null");
 			Assert.Throws<ArgumentOutOfRangeException> (() => channel.WriteSync (new byte [ushort.MaxValue + 1]), "Oversized");
+			Assert.That (channel.WriteSync (new byte [0]), Is.EqualTo (0), "Empty");
 		}
 	}
 }

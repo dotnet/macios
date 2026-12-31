@@ -43,6 +43,14 @@ namespace Xamarin.Tests {
 			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers);
 			var result = ExecutionHelper.Execute ("codesign", new [] { "--verify", "--deep", "--strict", appPath }, out var output, TimeSpan.FromSeconds (15));
 			Assert.That (result, Is.EqualTo (0), output);
+
+			var executable = GetNativeExecutable (platform, appPath);
+			File.Delete (executable);
+			DotNet.AssertBuild (projectPath, universalProperties);
+			Assert.That (executable, Does.Exist, "Rebuild restores deleted merged executable");
+			Directory.Delete (appPath, true);
+			DotNet.AssertBuild (projectPath, universalProperties);
+			Assert.That (executable, Does.Exist, "Rebuild restores deleted merged bundle");
 		}
 
 		[Test]

@@ -19,6 +19,11 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 	<Import Project="$(MSBuildThisFileDirectory)Xamarin.Messaging.Apple.targets" Condition="Exists('$(MSBuildThisFileDirectory)Xamarin.Messaging.Apple.targets') And '$(MessagingAppleTargetsImported)' != 'true'" />
 
 	<PropertyGroup>
+		<_CleanAppleBuildDependsOn>
+			EvaluateRemoteBuild;
+			_SayHello;
+			$(_CleanAppleBuildDependsOn);
+		</_CleanAppleBuildDependsOn>
 		<!-- Allows to delete the entire build directory for the app in the Mac, which means that all the SessionId based generated directories will be deleted. -->
         <!-- Specially useful for CI builds where the user wants to clean previous builds -->
 		<RemoveAppDir Condition="'$(RemoveAppDir)' == ''">false</RemoveAppDir>
@@ -30,10 +35,13 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<LocalOutputReportFileName>OutputAssembliesReport.txt</LocalOutputReportFileName>
 	</PropertyGroup>
 
-	<!-- AfterClean belongs to Microsoft.Common.CurrentVersion.targets and it's the last target of the $(CleanDependsOn) -->
-	<!-- so it will run after the Clean completes but before the _SayGoodBye targets, so we ensure to run the remote clean between those two -->
-	<Target Name="_CleanMacBuild" Condition="'$(IsRemoteBuild)' == 'true'" AfterTargets="AfterClean">
-		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
+	<!-- Run for each selected RID, including internal cleans that do not call AfterClean. -->
+	<Target Name="_CleanMacBuild"
+		Condition="'$(IsRemoteBuild)' == 'true'"
+		BeforeTargets="_CleanAppleFileWrites">
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true' And ('$(RuntimeIdentifiers)' == '' Or '$(_CanOutputAppBundle)' != 'true')" Directories="$(OutputPath);$(IntermediateOutputPath)" RemoveAppDir="$(RemoveAppDir)" ContinueOnError="true" />
+		<RemoveDir SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Directories="$(DeviceSpecificOutputPath)AppBundle" ContinueOnError="true" />
+		<Delete SessionId="$(BuildSessionId)" Condition="'$(MtouchTargetsEnabled)' == 'true'" Files="$(IntermediateOutputPath)$(LocalOutputReportFileName)" TreatErrorsAsWarnings="true" />
 	</Target>
 
 	<!-- Target meant to run locally (Windows), as part of a remote build, to obtain information of the OutputPath for .dll files, generating a resulting report file with it -->
@@ -63,9 +71,21 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<Zip Condition="'@(FilesToCopyBack)' != ''" SessionId="$(BuildSessionId)" WorkingDirectory="$(AppBundleDir)" Sources="@(FilesToCopyBack)" OutputFile="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue"/>
 
 		<!-- Task that will run locally and unzip the changed files copied from the Mac to the local output path -->
-		<Unzip Condition="Exists('$(ChangedOutputFilesZipFile)')" ZipFilePath="$(ChangedOutputFilesZipFile)" ExtractionPath="$(OutputPath)" ContinueOnError="WarnAndContinue"/>
+		<Unzip Condition="Exists('$(ChangedOutputFilesZipFile)')" ExtractionPath="$(OutputPath)" ZipFilePath="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue"/>
 
 		<!-- Task that will run remotely and delete the zip file in both Mac and Windows -->
 		<Delete SessionId="$(BuildSessionId)" Condition="'$(CleanChangedOutputFilesZipFile)' == 'true' And Exists('$(ChangedOutputFilesZipFile)')" Files="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue"/>
+		<ItemGroup>
+			<!-- Unzip's TouchedFiles includes pre-existing inner RID outputs, not just the extracted DLL/PDB files. -->
+			<_CopiedOutputFile Include="@(FilesToCopyBack -> '$(OutputPath)%(Filename)%(Extension)')" />
+			<_CopiedOutputFile Include="$(ChangedOutputFilesZipFile)" Condition="Exists('$(ChangedOutputFilesZipFile)')" />
+			<FileWrites Include="@(_CopiedOutputFile)" Condition="Exists('%(Identity)')" />
+		</ItemGroup>
+		<!-- The main recorder has already run, and MSBuild won't execute the same target twice. -->
+		<WriteLinesToFile
+			Condition="@(_CopiedOutputFile -> Count()) != 0"
+			File="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt"
+			Lines="@(_CopiedOutputFile -> '%(FullPath)')"
+			Overwrite="false" />
 	</Target>
 </Project>

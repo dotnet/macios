@@ -146,6 +146,14 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Assert.That (Engine.Logger.WarningsEvents.Count, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 			Assert.That (task.NativeFrameworks?.Select (v => v.ItemSpec), Is.EqualTo (new [] { Path.Combine (tmpdir, "obj", name + ".zip", name, "XTest") }), "Resolved framework");
+			var extractedFile = Path.Combine (tmpdir, "obj", name + ".zip", name, "XTest");
+			var stampFile = Path.Combine (tmpdir, "obj", name + ".zip", name + ".stamp");
+			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (new [] { stampFile, extractedFile }), "Extracted files and stamp");
+			File.SetLastWriteTimeUtc (stampFile, DateTime.UtcNow.AddMinutes (1));
+			var stampTime = File.GetLastWriteTimeUtc (stampFile);
+			ExecuteTask (task);
+			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (new [] { stampFile, extractedFile }), "Cached files and stamp");
+			Assert.That (File.GetLastWriteTimeUtc (stampFile), Is.EqualTo (stampTime), "Cached extraction preserves stamp");
 		}
 
 		[TestCase (".framework", false)]

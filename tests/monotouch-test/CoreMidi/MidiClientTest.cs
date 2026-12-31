@@ -80,8 +80,17 @@ namespace MonoTouchFixtures.CoreMidi {
 		public void PacketFailedConstruction ()
 		{
 			Assert.Throws<ArgumentNullException> (() => new MidiPacket (0, (byte []) null), "Null array");
+			Assert.Throws<InvalidOperationException> (() => new FailedMidiPacket (), "Derived constructor");
 			GC.Collect ();
 			GC.WaitForPendingFinalizers ();
+		}
+
+		sealed class FailedMidiPacket : MidiPacket {
+			public FailedMidiPacket () : base (0, GetBytes ())
+			{
+			}
+
+			static byte [] GetBytes () => throw new InvalidOperationException ();
 		}
 #pragma warning restore CS0618
 #endif

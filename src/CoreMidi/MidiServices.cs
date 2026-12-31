@@ -1096,12 +1096,12 @@ namespace CoreMidi {
 		{
 #if !XAMCORE_5_0
 			// A delegating constructor can throw before field initializers run.
-			if (bytesLock is null)
-				return;
-			lock (bytesLock) {
-				disposed = true;
-				if (pinnedBytes.IsAllocated)
-					pinnedBytes.Free ();
+			if (bytesLock is not null) {
+				lock (bytesLock) {
+					disposed = true;
+					if (pinnedBytes.IsAllocated)
+						pinnedBytes.Free ();
+				}
 			}
 #endif
 			// make sure we don't leave pointers to potentially freed memory.

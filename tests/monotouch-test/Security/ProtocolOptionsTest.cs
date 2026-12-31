@@ -55,6 +55,7 @@ namespace MonoTouchFixtures.Security {
 				options.AddTlsCipherSuiteGroup (TlsCipherSuiteGroup.Legacy);
 				using (var dd = DispatchData.FromByteBuffer (new byte [1])) {
 					options.SetTlsPreSharedKeyIdentityHint (dd);
+					options.AddPreSharedKey (dd, dd);
 				}
 			}
 		}

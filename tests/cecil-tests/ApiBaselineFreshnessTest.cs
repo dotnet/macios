@@ -39,77 +39,93 @@ namespace Cecil.Tests {
 		public async Task StableReferencePacksAreCurrent ()
 		{
 			Configuration.IgnoreIfAnyIgnoredPlatforms ();
-			var platforms = Configuration.GetVariableArray ("DOTNET_PLATFORMS");
-			var expectedPlatforms = Configuration.GetAllPlatforms ().Select (platform => platform.AsString ()).ToHashSet (StringComparer.Ordinal);
-			if (platforms.Count != expectedPlatforms.Count || !expectedPlatforms.SetEquals (platforms))
-				Assert.Ignore ("The test requires DOTNET_PLATFORMS to list each platform exactly once.");
+			var platforms = Configuration.GetIncludedPlatforms ().Select (platform => platform.AsString ()).ToArray ();
 			var dotnetTfm = Configuration.DotNetTfm;
 			var dotnetVersion = Configuration.DotNetVersion;
-			var config = File.ReadAllText (Path.Combine (Configuration.SourceRoot, "Make.config"));
 			Baseline [] baselines;
 			try {
-				baselines = platforms.Select (platform => ReadBaseline (config, platform)).ToArray ();
+				baselines = platforms.Select (ReadBaseline).ToArray ();
 			} catch (InvalidDataException ex) {
 				ReportFailure (ex.Message);
 				return;
 			}
+
+			// Query all feeds at the same time, so that an unreachable feed doesn't delay the others.
 			using var client = new HttpClient ();
+			using var timeout = new CancellationTokenSource (TimeSpan.FromSeconds (20));
+			var feeds = await Task.WhenAll (ServiceIndexes.Select (index => QueryFeed (client, index, platforms, dotnetTfm, dotnetVersion, timeout.Token)));
+
+			var failures = new List<string> ();
 			var errors = new List<string> ();
-			foreach (var index in ServiceIndexes) {
-				Baseline [] published;
-				try {
-					using var timeout = new CancellationTokenSource (TimeSpan.FromSeconds (20));
-					var endpoint = await GetSearchEndpoint (client, index, timeout.Token);
-					published = await Task.WhenAll (platforms.Select (platform => FindLatest (client, endpoint, platform, dotnetTfm, dotnetVersion, timeout.Token)));
-				} catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or JsonException or OperationCanceledException) {
-					errors.Add ($"{index}: {ex.Message}");
-					continue;
-				}
-
-				var failures = new List<string> ();
-				var unverified = new List<string> ();
-				for (var i = 0; i < platforms.Count; i++) {
+			var pending = Enumerable.Range (0, platforms.Length).ToList ();
+			for (var f = 0; f < ServiceIndexes.Length && pending.Count > 0; f++) {
+				var index = ServiceIndexes [f];
+				var unresolved = new List<int> ();
+				foreach (var i in pending) {
+					var (latest, error) = feeds [f] [i];
 					var current = baselines [i];
-					var latest = published [i];
+					if (latest is null) {
+						errors.Add ($"{index}: {platforms [i]}: {error}");
+						unresolved.Add (i);
+						continue;
+					}
 					var comparison = current.Key.CompareTo (latest.Key);
-					if (comparison < 0)
+					if (comparison < 0) {
 						failures.Add ($"{platforms [i]}: {current.Text} in Make.config is stale. {index} lists a newer version: {latest.Text}.");
-					else if (comparison > 0)
-						unverified.Add ($"{platforms [i]}: the feed returned {latest.Text}, which is older than the configured {current.Text}.");
+					} else if (comparison > 0) {
+						errors.Add ($"{index}: {platforms [i]}: the feed returned {latest.Text}, which is older than the configured {current.Text}.");
+						unresolved.Add (i);
+					} else if (index != NuGetServiceIndex) {
+						// The proxy search can omit published packs. A newer match proves staleness,
+						// but no newer match does not prove the pin is current.
+						errors.Add ($"{index}: {platforms [i]}: the proxy found no newer pack, but its search can omit published packs.");
+						unresolved.Add (i);
+					}
 				}
-				if (failures.Count > 0) {
-					foreach (var error in errors)
-						TestContext.WriteLine ($"Could not verify with NuGet feed: {error}");
-					ReportFailure (string.Join (Environment.NewLine, failures));
-				}
-				if (unverified.Count > 0) {
-					errors.Add ($"{index}:{Environment.NewLine}{string.Join (Environment.NewLine, unverified)}");
-					continue;
-				}
-				// The proxy search can omit published packs. A newer match proves staleness,
-				// but no newer match does not prove the pins are current.
-				if (index != NuGetServiceIndex) {
-					errors.Add ($"{index}: the proxy found no newer packs, but its search can omit published packs.");
-					continue;
-				}
-				return;
+				pending = unresolved;
 			}
 
-			Assert.Ignore ($"API baseline verification unavailable:{Environment.NewLine}{string.Join (Environment.NewLine, errors)}");
+			if (failures.Count > 0) {
+				foreach (var error in errors)
+					TestContext.WriteLine ($"Could not verify with NuGet feed: {error}");
+				ReportFailure (string.Join (Environment.NewLine, failures));
+			}
+			if (pending.Count > 0)
+				Assert.Ignore ($"API baseline verification unavailable:{Environment.NewLine}{string.Join (Environment.NewLine, errors)}");
 		}
 
-		static Baseline ReadBaseline (string config, string platform)
+		static Baseline ReadBaseline (string platform)
 		{
-			var matches = Regex.Matches (config, $@"^STABLE_NUGET_VERSION_{platform}[ \t]*=[ \t]*(?<value>net(?<dotnet>[0-9]+\.[0-9]+)_(?<sdk>[0-9]+\.[0-9]+)/(?<package>[0-9]+(?:\.[0-9]+){{2,3}}))[ \t]*\r?$", RegexOptions.Multiline);
-			if (matches.Count == 1) {
-				var groups = matches [0].Groups;
-				if (Version.TryParse (groups ["dotnet"].Value, out var dotnet) &&
-					Version.TryParse (groups ["sdk"].Value, out var sdk) &&
-					Version.TryParse (groups ["package"].Value, out var package))
-					return new Baseline (groups ["value"].Value, dotnet, sdk, Normalize (package));
-			}
-			throw new InvalidDataException ($"Expected one valid STABLE_NUGET_VERSION_{platform} in Make.config.");
+			var name = $"STABLE_NUGET_VERSION_{platform}";
+			var value = Configuration.GetVariable (name, "");
+			var match = Regex.Match (value, @"^net(?<dotnet>[0-9]+\.[0-9]+)_(?<sdk>[0-9]+\.[0-9]+)/(?<package>[0-9]+(?:\.[0-9]+){2,3})$");
+			if (match.Success &&
+				Version.TryParse (match.Groups ["dotnet"].Value, out var dotnet) &&
+				Version.TryParse (match.Groups ["sdk"].Value, out var sdk) &&
+				Version.TryParse (match.Groups ["package"].Value, out var package))
+				return new Baseline (value, dotnet, sdk, Normalize (package));
+			throw new InvalidDataException ($"Invalid {name} value: '{value}'.");
 		}
+
+		static async Task<(Baseline? Latest, string? Error) []> QueryFeed (HttpClient client, string index, string [] platforms, string dotnetTfm, Version dotnetVersion, CancellationToken cancellationToken)
+		{
+			Uri endpoint;
+			try {
+				endpoint = await GetSearchEndpoint (client, index, cancellationToken);
+			} catch (Exception ex) when (IsFeedError (ex)) {
+				return platforms.Select (_ => ((Baseline?) null, (string?) ex.Message)).ToArray ();
+			}
+			return await Task.WhenAll (platforms.Select (async platform => {
+				try {
+					return ((Baseline?) await FindLatest (client, endpoint, platform, dotnetTfm, dotnetVersion, cancellationToken), (string?) null);
+				} catch (Exception ex) when (IsFeedError (ex)) {
+					return (null, ex.Message);
+				}
+			}));
+		}
+
+		static bool IsFeedError (Exception ex) =>
+			ex is HttpRequestException or IOException or InvalidDataException or JsonException or OperationCanceledException;
 
 		static void ReportFailure (string message)
 		{

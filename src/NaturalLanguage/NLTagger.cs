@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace NaturalLanguage {
 
@@ -11,6 +12,7 @@ namespace NaturalLanguage {
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[Obsolete ("Use 'GetTagProbabilities' to preserve the original tags.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public Dictionary<NLLanguage, double> GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, nuint maximumCount)
 		{
 			var constant = scheme.GetConstant ();
@@ -25,6 +27,7 @@ namespace NaturalLanguage {
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[Obsolete ("Use 'GetTagProbabilities' to preserve the original tags.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public Dictionary<NLLanguage, double> GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, nuint maximumCount, out NSRange tokenRange)
 		{
 			var constant = scheme.GetConstant ();

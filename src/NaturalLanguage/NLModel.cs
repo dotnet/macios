@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace NaturalLanguage {
 
@@ -10,6 +11,7 @@ namespace NaturalLanguage {
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[Obsolete ("Use 'GetPredictedLabelProbabilities' to preserve the original labels.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public Dictionary<NLLanguage, double> GetPredictedLabelHypotheses (string @string, nuint maximumCount)
 		{
 			using (var hypo = GetNativePredictedLabelHypotheses (@string, maximumCount))
@@ -21,6 +23,7 @@ namespace NaturalLanguage {
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[Obsolete ("Use 'GetPredictedLabelProbabilities' to preserve the original labels.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public Dictionary<NLLanguage, double> [] GetPredictedLabelHypotheses (string [] tokens, nuint maximumCount)
 		{
 			var hypos = GetNativePredictedLabelHypotheses (tokens, maximumCount);

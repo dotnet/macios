@@ -15,6 +15,11 @@
     
     <data name="SkippingUnownedFile" xml:space="preserve">
         <value>Not tracking '{0}' for cleanup because it is outside the output directories or passes through a symbolic link.</value>
+        <comment>{0} is the path excluded from cleanup.</comment>
+    </data>
+    <data name="CleanupPathInspectionFailed" xml:space="preserve">
+        <value>Could not verify cleanup ownership of '{0}': {1}</value>
+        <comment>{0} is the path being inspected; {1} is the filesystem error.</comment>
     </data>
 
     <data name="M0001" xml:space="preserve">

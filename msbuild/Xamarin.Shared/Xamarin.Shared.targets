@@ -59,6 +59,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreateInstallerPackage" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreatePkgInfo" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.CreateSymbolsPackage" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.DeleteOwnedFiles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.DetectDebugNetworkConfiguration" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.DetectSdkLocations" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.DetectSigningIdentity" AssemblyFile="$(_TaskAssemblyName)" />
@@ -389,25 +390,21 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
-		<GetOwnedFiles
-			SessionId="$(BuildSessionId)"
-			Directories="$(OutDir);$(OutputPath);$(IntermediateOutputPath)"
-			Files="@(_AppleFileWritesToClean)">
-			<Output TaskParameter="OwnedFiles" ItemName="_AppleOwnedFilesToClean" />
-		</GetOwnedFiles>
 		<ItemGroup>
 			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
-			<_AppleFilesToClean Include="@(_AppleOwnedFilesToClean -> Distinct())" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
+			<_AppleFilesToClean Include="@(_AppleFileWritesToClean -> Distinct())" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
 		</ItemGroup>
-		<Delete
+		<DeleteOwnedFiles
 			SessionId="$(BuildSessionId)"
+			Directories="$(OutDir);$(OutputPath);$(IntermediateOutputPath)"
 			Files="@(_AppleFilesToClean)"
 			TreatErrorsAsWarnings="true">
+			<Output TaskParameter="OwnedFiles" ItemName="_AppleOwnedFilesToClean" />
 			<Output TaskParameter="DeletedFiles" ItemName="_AppleDeletedFileWrites" />
-		</Delete>
+		</DeleteOwnedFiles>
 		<!-- Retry failed local deletions, without tracking remote-only files across offline cleans. -->
 		<ItemGroup>
-			<_AppleRemainingFileWrites Include="@(_AppleFilesToClean)" Exclude="@(_AppleDeletedFileWrites)" Condition="Exists('%(Identity)')" />
+			<_AppleRemainingFileWrites Include="@(_AppleOwnedFilesToClean)" Exclude="@(_AppleDeletedFileWrites)" Condition="Exists('%(Identity)')" />
 			<_AppleRemainingManagedFileWrites Include="@(_AppleManagedFileWritesToClean)" Condition="Exists('%(Identity)')" />
 		</ItemGroup>
 		<MakeDir Condition="@(_AppleRemainingFileWrites -> Count()) != 0 Or @(_AppleRemainingManagedFileWrites -> Count()) != 0" Directories="$(IntermediateOutputPath)" />

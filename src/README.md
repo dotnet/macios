@@ -172,10 +172,6 @@ are published and installed alongside `bgen.dll` in each SDK; the task satellite
 are installed alongside `Xamarin.MacDev.Tasks.dll`. Diagnostics
 use the current UI culture and fall back to English when a translation is missing.
 Update the English resource file rather than editing generated translations.
-Before building the satellites, `bgen/FilterLocalizedResources.xslt` omits four
-known obsolete English diagnostics so they fall back to the current English text.
-The filter matches the old text as well as the resource key, so refreshed OneLoc
-translations are included automatically.
 
 See [Localization Wiki][Localization-wiki] for more details on our localization process
 

@@ -11,7 +11,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
-using System.Xml.Xsl;
 using System.Resources;
 using Xamarin.Tests;
 
@@ -34,12 +33,7 @@ namespace Xamarin.MacDev.Tasks {
 		public void InProcessBindingGeneratorResources (string language, string cultureName)
 		{
 			var sourceDirectory = Path.Combine (Configuration.SourceRoot, "src");
-			var transform = new XslCompiledTransform ();
-			transform.Load (Path.Combine (sourceDirectory, "bgen", "FilterLocalizedResources.xslt"));
-			var translated = new XDocument ();
-			using (var reader = System.Xml.XmlReader.Create (Path.Combine (sourceDirectory, "TranslatedAssemblies", $"Resources.{language}.resx")))
-			using (var writer = translated.CreateWriter ())
-				transform.Transform (reader, writer);
+			var translated = XDocument.Load (Path.Combine (sourceDirectory, "TranslatedAssemblies", $"Resources.{language}.resx"));
 			var entries = translated.Descendants ("data").ToDictionary (
 				v => v.Attribute ("name")?.Value ?? throw new InvalidOperationException ("Missing resource name."),
 				v => v.Element ("value")?.Value ?? throw new InvalidOperationException ("Missing resource value."));

@@ -11,6 +11,8 @@ using NUnit.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
+using Configuration = Xamarin.Tests.Configuration;
+
 #nullable enable
 
 namespace Cecil.Tests {

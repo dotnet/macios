@@ -6391,21 +6391,36 @@ namespace Metal {
 		nuint MotionKeyframeCount { get; set; }
 	}
 
+	/// <summary>Describes where a render pass stores the GPU counter samples it takes.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the render pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the start of vertex processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("startOfVertexSampleIndex")]
 		nuint StartOfVertexSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the end of vertex processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("endOfVertexSampleIndex")]
 		nuint EndOfVertexSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the start of fragment processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("startOfFragmentSampleIndex")]
 		nuint StartOfFragmentSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the end of fragment processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("endOfFragmentSampleIndex")]
 		nuint EndOfFragmentSampleIndex { get; set; }
 	}

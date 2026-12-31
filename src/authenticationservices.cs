@@ -28,11 +28,11 @@ namespace AuthenticationServices {
 	[Native]
 	[ErrorDomain ("ASCredentialIdentityStoreErrorDomain")]
 	public enum ASCredentialIdentityStoreErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because of an internal error.</summary>
 		InternalError = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is disabled.</summary>
 		StoreDisabled = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is busy. Try the operation again later.</summary>
 		StoreBusy = 2,
 	}
 
@@ -49,6 +49,7 @@ namespace AuthenticationServices {
 		UserInteractionRequired = 100,
 		/// <summary>The identity could not be found.</summary>
 		CredentialIdentityNotFound = 101,
+		/// <summary>A passkey registration request was rejected because one of the request's excluded credentials matches a known passkey.</summary>
 		MatchedExcludedCredential = 102,
 	}
 
@@ -78,14 +79,15 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates errors associated with a <see cref="AuthenticationServices.ASWebAuthenticationSession" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (16, 0)]
 	[Native]
 	[ErrorDomain ("ASWebAuthenticationSessionErrorDomain")]
 	public enum ASWebAuthenticationSessionErrorCode : long {
 		/// <summary>The login was cancelled.</summary>
 		CanceledLogin = 1,
+		/// <summary>The session didn't have a presentation context provider when <see cref="AuthenticationServices.ASWebAuthenticationSession.Start" /> was called.</summary>
 		PresentationContextNotProvided = 2,
+		/// <summary>The presentation context can't show the authentication UI. On iOS, make sure the window is in a foreground scene.</summary>
 		PresentationContextInvalid = 3,
 	}
 

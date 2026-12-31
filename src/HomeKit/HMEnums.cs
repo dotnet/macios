@@ -853,197 +853,385 @@ namespace HomeKit {
 	// conveniance enum (ObjC uses NSString)
 	/// <summary>Enumerates known types of <see cref="HomeKit.HMService" />.</summary>
 	[Flags]
+#if XAMCORE_5_0
+	public enum HMServiceType : ulong {
+#else
 	public enum HMServiceType {
+#endif
 		/// <summary>Indicates the absence of a service.</summary>
 		None,
 
 		/// <summary>The service represents a light bulb.</summary>
 		[Field ("HMServiceTypeLightbulb")]
+#if XAMCORE_5_0
+		LightBulb = 1UL << 0,
+#else
 		LightBulb,
+#endif
 
 		/// <summary>The service represents a switch.</summary>
 		[Field ("HMServiceTypeSwitch")]
+#if XAMCORE_5_0
+		Switch = 1UL << 1,
+#else
 		Switch,
+#endif
 
 		/// <summary>The service represents a thermostat.</summary>
 		[Field ("HMServiceTypeThermostat")]
+#if XAMCORE_5_0
+		Thermostat = 1UL << 2,
+#else
 		Thermostat,
+#endif
 
 		/// <summary>The service represents a garage door opener.</summary>
 		[Field ("HMServiceTypeGarageDoorOpener")]
+#if XAMCORE_5_0
+		GarageDoorOpener = 1UL << 3,
+#else
 		GarageDoorOpener,
+#endif
 
 		/// <summary>Indicates accessory information.</summary>
 		[Field ("HMServiceTypeAccessoryInformation")]
+#if XAMCORE_5_0
+		AccessoryInformation = 1UL << 4,
+#else
 		AccessoryInformation,
+#endif
 
 		/// <summary>The service represents a fan.</summary>
 		[Field ("HMServiceTypeFan")]
+#if XAMCORE_5_0
+		Fan = 1UL << 5,
+#else
 		Fan,
+#endif
 
 		/// <summary>The service represents an outlet.</summary>
 		[Field ("HMServiceTypeOutlet")]
+#if XAMCORE_5_0
+		Outlet = 1UL << 6,
+#else
 		Outlet,
+#endif
 
 		/// <summary>The service represents a lock mechanism.</summary>
 		[Field ("HMServiceTypeLockMechanism")]
+#if XAMCORE_5_0
+		LockMechanism = 1UL << 7,
+#else
 		LockMechanism,
+#endif
 
 		/// <summary>The service manages locks.</summary>
 		[Field ("HMServiceTypeLockManagement")]
+#if XAMCORE_5_0
+		LockManagement = 1UL << 8,
+#else
 		LockManagement,
+#endif
 
 		/// <summary>A sensor that monitors air quality.</summary>
 		[Field ("HMServiceTypeAirQualitySensor")]
+#if XAMCORE_5_0
+		AirQualitySensor = 1UL << 9,
+#else
 		AirQualitySensor,
+#endif
 
 		/// <summary>An energy storage device.</summary>
 		[Field ("HMServiceTypeBattery")]
+#if XAMCORE_5_0
+		Battery = 1UL << 10,
+#else
 		Battery,
+#endif
 
 		/// <summary>A sensor that detects CO2.</summary>
 		[Field ("HMServiceTypeCarbonDioxideSensor")]
+#if XAMCORE_5_0
+		CarbonDioxideSensor = 1UL << 11,
+#else
 		CarbonDioxideSensor,
+#endif
 
 		/// <summary>A sensor that detects CO.</summary>
 		[Field ("HMServiceTypeCarbonMonoxideSensor")]
+#if XAMCORE_5_0
+		CarbonMonoxideSensor = 1UL << 12,
+#else
 		CarbonMonoxideSensor,
+#endif
 
 		/// <summary>A sensor that detects physical contact.</summary>
 		[Field ("HMServiceTypeContactSensor")]
+#if XAMCORE_5_0
+		ContactSensor = 1UL << 13,
+#else
 		ContactSensor,
+#endif
 
 		/// <summary>A door.</summary>
 		[Field ("HMServiceTypeDoor")]
+#if XAMCORE_5_0
+		Door = 1UL << 14,
+#else
 		Door,
+#endif
 
 		/// <summary>A sensor that monitors the water content of the air.</summary>
 		[Field ("HMServiceTypeHumiditySensor")]
+#if XAMCORE_5_0
+		HumiditySensor = 1UL << 15,
+#else
 		HumiditySensor,
+#endif
 
 		/// <summary>A sensor for detecting seepage.</summary>
 		[Field ("HMServiceTypeLeakSensor")]
+#if XAMCORE_5_0
+		LeakSensor = 1UL << 16,
+#else
 		LeakSensor,
+#endif
 
 		/// <summary>A sensor that monitors luminance.</summary>
 		[Field ("HMServiceTypeLightSensor")]
+#if XAMCORE_5_0
+		LightSensor = 1UL << 17,
+#else
 		LightSensor,
+#endif
 
 		/// <summary>A device that senses movement.</summary>
 		[Field ("HMServiceTypeMotionSensor")]
+#if XAMCORE_5_0
+		MotionSensor = 1UL << 18,
+#else
 		MotionSensor,
+#endif
 
 		/// <summary>A device that detects occupancy using an unspecified technology.</summary>
 		[Field ("HMServiceTypeOccupancySensor")]
+#if XAMCORE_5_0
+		OccupancySensor = 1UL << 19,
+#else
 		OccupancySensor,
+#endif
 
 		/// <summary>A system that can be armed and will trigger alerts.</summary>
 		[Field ("HMServiceTypeSecuritySystem")]
+#if XAMCORE_5_0
+		SecuritySystem = 1UL << 20,
+#else
 		SecuritySystem,
+#endif
 
 		/// <summary>A switch that maintains internal state and rules.</summary>
 		[Field ("HMServiceTypeStatefulProgrammableSwitch")]
+#if XAMCORE_5_0
+		StatefulProgrammableSwitch = 1UL << 21,
+#else
 		StatefulProgrammableSwitch,
+#endif
 
 		/// <summary>A switch that does not maintain internal state.</summary>
 		[Field ("HMServiceTypeStatelessProgrammableSwitch")]
+#if XAMCORE_5_0
+		StatelessProgrammableSwitch = 1UL << 22,
+#else
 		StatelessProgrammableSwitch,
+#endif
 
 		/// <summary>A detector used to monitor smoke or fire.</summary>
 		[Field ("HMServiceTypeSmokeSensor")]
+#if XAMCORE_5_0
+		SmokeSensor = 1UL << 23,
+#else
 		SmokeSensor,
+#endif
 
 		/// <summary>A thermometer.</summary>
 		[Field ("HMServiceTypeTemperatureSensor")]
+#if XAMCORE_5_0
+		TemperatureSensor = 1UL << 24,
+#else
 		TemperatureSensor,
+#endif
 
 		/// <summary>A pane of glass.</summary>
 		[Field ("HMServiceTypeWindow")]
+#if XAMCORE_5_0
+		Window = 1UL << 25,
+#else
 		Window,
+#endif
 
 		/// <summary>Drapes or shades.</summary>
 		[Field ("HMServiceTypeWindowCovering")]
+#if XAMCORE_5_0
+		WindowCovering = 1UL << 26,
+#else
 		WindowCovering,
+#endif
 
 		/// <summary>A camera management interface.</summary>
 		[Field ("HMServiceTypeCameraRTPStreamManagement")]
+#if XAMCORE_5_0
+		CameraRtpStreamManagement = 1UL << 27,
+#else
 		CameraRtpStreamManagement,
+#endif
 
 		/// <summary>A video camera.</summary>
 		[Field ("HMServiceTypeCameraControl")]
+#if XAMCORE_5_0
+		CameraControl = 1UL << 28,
+#else
 		CameraControl,
+#endif
 
 		/// <summary>An audio sensor.</summary>
 		[Field ("HMServiceTypeMicrophone")]
+#if XAMCORE_5_0
+		Microphone = 1UL << 29,
+#else
 		Microphone,
+#endif
 
 		/// <summary>A speaker.</summary>
 		[Field ("HMServiceTypeSpeaker")]
+#if XAMCORE_5_0
+		Speaker = 1UL << 30,
+#else
 		Speaker,
+#endif
 
 		/// <summary>A doorbell.</summary>
 		[Field ("HMServiceTypeDoorbell")]
+#if XAMCORE_5_0
+		Doorbell = 1UL << 31,
+#else
 		Doorbell,
+#endif
 
 		/// <summary>Controls an air purifier and reports its operating state.</summary>
 		[Field ("HMServiceTypeAirPurifier")]
+#if XAMCORE_5_0
+		AirPurifier = 1UL << 32,
+#else
 		AirPurifier,
+#endif
 
 		/// <summary>Controls a fan that circulates or exhausts air.</summary>
 		[Field ("HMServiceTypeVentilationFan")]
+#if XAMCORE_5_0
+		VentilationFan = 1UL << 33,
+#else
 		VentilationFan,
+#endif
 
 		/// <summary>Reports filter life and whether the filter needs replacing.</summary>
 		[Field ("HMServiceTypeFilterMaintenance")]
+#if XAMCORE_5_0
+		FilterMaintenance = 1UL << 34,
+#else
 		FilterMaintenance,
+#endif
 
 		/// <summary>Controls heating and cooling and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHeaterCooler")]
+#if XAMCORE_5_0
+		HeaterCooler = 1UL << 35,
+#else
 		HeaterCooler,
+#endif
 
 		/// <summary>Controls humidification and dehumidification and reports the current operating state.</summary>
 		[Field ("HMServiceTypeHumidifierDehumidifier")]
+#if XAMCORE_5_0
+		HumidifierDehumidifier = 1UL << 36,
+#else
 		HumidifierDehumidifier,
+#endif
 
 		/// <summary>Controls adjustable slats and reports their state.</summary>
 		[Field ("HMServiceTypeSlats")]
+#if XAMCORE_5_0
+		Slats = 1UL << 37,
+#else
 		Slats,
+#endif
 
 		/// <summary>Defines how to label multiple services of the same type on one accessory.</summary>
 		[Field ("HMServiceTypeLabel")]
+#if XAMCORE_5_0
+		Label = 1UL << 38,
+#else
 		Label,
+#endif
 
 		/// <summary>Controls watering and reports the irrigation system's status.</summary>
 		[Field ("HMServiceTypeIrrigationSystem")]
+#if XAMCORE_5_0
+		IrrigationSystem = 1UL << 39,
+#else
 		IrrigationSystem,
+#endif
 
 		/// <summary>Controls a valve and reports whether it is in use.</summary>
 		[Field ("HMServiceTypeValve")]
+#if XAMCORE_5_0
+		Valve = 1UL << 40,
+#else
 		Valve,
+#endif
 
 		/// <summary>Controls water delivery from a faucet.</summary>
 		[Field ("HMServiceTypeFaucet")]
+#if XAMCORE_5_0
+		Faucet = 1UL << 41,
+#else
 		Faucet,
+#endif
 
 		/// <summary>Controls a television's playback, picture settings, and input selection.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeTelevision")]
+#if XAMCORE_5_0
+		Television = 1UL << 42,
+#else
 		Television,
+#endif
 
 		/// <summary>Describes a selectable television input and its visibility.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeInputSource")]
+#if XAMCORE_5_0
+		InputSource = 1UL << 43,
+#else
 		InputSource,
+#endif
 
 		/// <summary>Represents a Wi-Fi router and reports its HomeKit configuration status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiRouter")]
+#if XAMCORE_5_0
+		WiFiRouter = 1UL << 44,
+#else
 		WiFiRouter,
+#endif
 
 		/// <summary>Represents a Wi-Fi satellite and reports its connection status.</summary>
 		[TV (18, 0), NoMac, iOS (18, 0), MacCatalyst (18, 0)]
 		[Field ("HMServiceTypeWiFiSatellite")]
+#if XAMCORE_5_0
+		WiFiSatellite = 1UL << 45,
+#else
 		WiFiSatellite,
+#endif
 	}
 
 	// conveniance enum (ObjC uses NSString)

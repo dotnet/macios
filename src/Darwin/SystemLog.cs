@@ -30,6 +30,7 @@
 #if MONOMAC
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Darwin {
 
@@ -49,15 +50,32 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>Legacy option values passed to Apple System Log when opening a client.</summary>
+		/// <summary>Options for opening an Apple System Log client.</summary>
 		[Flags]
 		public enum Option {
-			/// <summary>Intended to send log output to standard error. This member has value zero and does not set the native standard-error option.</summary>
-			Stderr,
-			/// <summary>A legacy option intended for immediate connection setup. Its value instead sets the native standard-error option.</summary>
-			NoDelay,
-			/// <summary>Intended to prevent remote changes to the client's filter mask. Its value instead sets the native no-delay option, which no longer has an effect.</summary>
-			NoRemote,
+			/// <summary>Opens the client without any options.</summary>
+			None = 0x0,
+#if XAMCORE_5_0
+			/// <summary>Also writes log messages to standard error.</summary>
+			LogToStderr = 0x1,
+			/// <summary>Also writes log messages to standard error.</summary>
+			Stderr = LogToStderr,
+			/// <summary>A legacy option that no longer has any effect.</summary>
+			NoDelay = 0x2,
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
+			NoRemote = 0x4,
+#else
+			/// <summary>Opens the client without any options. Use <see cref="LogToStderr" /> to also write to standard error.</summary>
+			[Obsolete ("Use 'LogToStderr' instead.")]
+			[EditorBrowsable (EditorBrowsableState.Never)]
+			Stderr = None,
+			/// <summary>A legacy option that no longer has any effect.</summary>
+			NoDelay = 1,
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
+			NoRemote = 2,
+			/// <summary>Also writes log messages to standard error.</summary>
+			LogToStderr = 0x8,
+#endif
 		}
 
 		/// <inheritdoc />
@@ -72,7 +90,7 @@ namespace Darwin {
 		extern static void asl_close (IntPtr handle);
 
 		[DllImport (Constants.SystemLibrary)]
-		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, Option /* uint32_t */ options);
+		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, uint options);
 
 		static IntPtr asl_open (string ident, string facility, Option options)
 		{
@@ -82,7 +100,19 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (facility));
 			using var identStr = new TransientString (ident);
 			using var facilityStr = new TransientString (facility);
-			return asl_open (identStr, facilityStr, options);
+#if XAMCORE_5_0
+			var nativeOptions = (uint) options;
+#else
+			// Translate the managed flags and pass through any other bits.
+			var nativeOptions = unchecked ((uint) (options & ~(Option.LogToStderr | Option.NoDelay | Option.NoRemote)));
+			if ((options & Option.LogToStderr) != 0)
+				nativeOptions |= 0x1;
+			if ((options & Option.NoDelay) != 0)
+				nativeOptions |= 0x2;
+			if ((options & Option.NoRemote) != 0)
+				nativeOptions |= 0x4;
+#endif
+			return asl_open (identStr, facilityStr, nativeOptions);
 		}
 
 		SystemLog ()
@@ -96,12 +126,12 @@ namespace Darwin {
 		{
 		}
 
-		/// <param name="ident">To be added.</param>
-		///         <param name="facility">To be added.</param>
-		///         <param name="options">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
-		public SystemLog (string ident, string facility, Option options = 0)
+		/// <summary>Opens an Apple System Log client.</summary>
+		/// <param name="ident">The sender name.</param>
+		/// <param name="facility">The log facility name.</param>
+		/// <param name="options">The client options. The default is <see cref="Option.None" />.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="ident" /> or <paramref name="facility" /> is <see langword="null" />.</exception>
+		public SystemLog (string ident, string facility, Option options = Option.None)
 			: base (asl_open (ident, facility, options), true)
 		{
 		}

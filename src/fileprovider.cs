@@ -9,6 +9,7 @@
 // Copyright 2019 Microsoft Corporation
 //
 
+using System.ComponentModel;
 using CoreGraphics;
 using UniformTypeIdentifiers;
 
@@ -149,36 +150,59 @@ namespace FileProvider {
 	[ErrorDomain ("NSFileProviderErrorDomain")]
 	[Native ("NSFileProviderErrorCode")]
 	enum NSFileProviderError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user credentials can't be verified.</summary>
 		NotAuthenticated = -1000,
-		/// <summary>To be added.</summary>
+		/// <summary>An item with the same parent and file name (or a file name that differs only in case) already exists.</summary>
 		FilenameCollision = -1001,
-		/// <summary>To be added.</summary>
+		/// <summary>The sync anchor is too old, and the system must sync again from scratch.</summary>
 		SyncAnchorExpired = -1002,
-		/// <summary>To be added.</summary>
+		/// <summary>The page token is too old, and the system must sync again from scratch. This is the same value as <see cref="FileProvider.NSFileProviderError.SyncAnchorExpired" />.</summary>
 		PageExpired = SyncAnchorExpired,
-		/// <summary>To be added.</summary>
+		/// <summary>The item wasn't uploaded because it would exceed the account's quota.</summary>
 		InsufficientQuota = -1003,
-		/// <summary>To be added.</summary>
+		/// <summary>The servers couldn't be reached.</summary>
 		ServerUnreachable = -1004,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested item doesn't exist.</summary>
 		NoSuchItem = -1005,
-		VersionOutOfDate = -1006,
+		/// <summary>The file provider rejected the deletion of the item.</summary>
+		DeletionRejected = -1006,
+#if !XAMCORE_5_0
+		/// <summary>An obsolete alias for <see cref="FileProvider.NSFileProviderError.DeletionRejected" />.</summary>
+		[Obsolete ("Use 'DeletionRejected' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		VersionOutOfDate = DeletionRejected,
+#endif
+		/// <summary>The directory couldn't be deleted because it isn't empty.</summary>
 		DirectoryNotEmpty = -1007,
+		/// <summary>No file provider could be found in the app.</summary>
 		ProviderNotFound = -2001,
+		/// <summary>On macOS, the app's file provider was disabled because of app translocation.</summary>
 		ProviderTranslocated = -2002,
+		/// <summary>On macOS, the registered file provider is older than the one in this app.</summary>
 		OlderExtensionVersionRunning = -2003,
+		/// <summary>On macOS, the registered file provider is newer than the one in this app.</summary>
 		NewerExtensionVersionFound = -2004,
+		/// <summary>Synchronization can't happen. When a provider returns this error while creating or updating an item, the system doesn't retry syncing that item until the operating system or the extension is updated, or the item is modified on disk.</summary>
 		CannotSynchronize = -2005,
+		/// <summary>A directory couldn't be evicted because it contains items that can't be evicted.</summary>
 		NonEvictableChildren = -2006,
+		/// <summary>An item couldn't be evicted because it has edits that haven't been synced yet.</summary>
 		UnsyncedEdits = -2007,
+		/// <summary>An item couldn't be evicted because it doesn't have the evicting capability.</summary>
 		NonEvictable = -2008,
+		/// <summary>The requested version of the item is no longer available.</summary>
 		VersionNoLongerAvailable = -2009,
+		/// <summary>The provider doesn't want to sync the item, so the item is excluded from sync.</summary>
 		ExcludedFromSync = -2010,
+		/// <summary>The operation couldn't be completed because the user disabled the domain.</summary>
 		DomainDisabled = -2011,
+		/// <summary>The system is temporarily unable to handle requests for the domain. The same call is expected to succeed later.</summary>
 		ProviderDomainTemporarilyUnavailable = -2012,
+		/// <summary>No domain with the identifier used to create the file provider manager is registered in the system.</summary>
 		ProviderDomainNotFound = -2013,
+		/// <summary>The system couldn't find a launchable <c>com.apple.fileprovider-nonui</c> app extension for the domain's app bundle.</summary>
 		ApplicationExtensionNotFound = -2014,
+		/// <summary>A modification that was set to fail on conflicts failed because it conflicts with the version on the server.</summary>
 		LocalVersionConflictingWithServer = -2015,
 	}
 
@@ -258,29 +282,32 @@ namespace FileProvider {
 	[Native]
 	[Flags]
 	enum NSFileProviderItemCapabilities : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The file can be opened for reading. For a folder, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.ContentEnumerating" />.</summary>
 		Reading = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The file can be opened for writing. For a folder, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.AddingSubItems" />.</summary>
 		Writing = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be moved to another folder.</summary>
 		Reparenting = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be renamed.</summary>
 		Renaming = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be moved to the trash.</summary>
 		Trashing = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The item can be deleted.</summary>
 		Deleting = 1 << 5,
+		/// <summary>The item can be evicted, which removes its local copy once it's fully uploaded, not in use and has no local changes.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'NSFileProviderContentPolicy' instead.")]
 		Evicting = 1 << 6,
+		/// <summary>The item can be excluded from sync.</summary>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		ExcludingFromSync = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Items can be imported into the folder. For a file, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.Writing" />.</summary>
 		AddingSubItems = Writing,
-		/// <summary>To be added.</summary>
+		/// <summary>The folder's contents can be enumerated. For a file, this is the same as <see cref="FileProvider.NSFileProviderItemCapabilities.Reading" />.</summary>
 		ContentEnumerating = Reading,
 	}
 
@@ -1082,6 +1109,8 @@ namespace FileProvider {
 		[NullAllowed, Export ("domainVersion")]
 		NSFileProviderDomainVersion DomainVersion { get; }
 
+		/// <summary>Gets the refresh interval.</summary>
+		/// <value>The refresh interval, in seconds.</value>
 		[Abstract]
 		[Export ("refreshInterval")]
 		double RefreshInterval { get; }

@@ -1895,8 +1895,12 @@ namespace AppKit {
 		[Export ("elementCount")]
 		nint ElementCount { get; }
 
+		/// <summary>Gets a path element and writes its associated points to a buffer.</summary>
+		/// <param name="index">The zero-based index of the path element.</param>
+		/// <param name="points">A buffer with at least three entries to receive the element's points.</param>
+		/// <returns>The type of the path element.</returns>
 		[Export ("elementAtIndex:associatedPoints:"), Internal]
-		NSBezierPathElement _ElementAt (nint index, IntPtr points);
+		NSBezierPathElement _ElementAt (nint index, [PointerAsArray (Length = 3)] CGPoint [] points);
 
 		[Export ("elementAtIndex:")]
 		NSBezierPathElement ElementAt (nint index);
@@ -1910,8 +1914,14 @@ namespace AppKit {
 		[Export ("appendBezierPathWithRect:")]
 		void AppendPathWithRect (CGRect rect);
 
-		[Export ("appendBezierPathWithPoints:count:"), Internal]
-		void _AppendPathWithPoints (IntPtr points, nint count);
+		/// <summary>Appends connected line segments from a prefix of a point buffer.</summary>
+		/// <param name="points">The ordered vertices to append.</param>
+		/// <param name="count">The nonnegative number of points to copy, at most the array length.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="points" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentOutOfRangeException"><paramref name="count" /> is negative or exceeds the length of <paramref name="points" />.</exception>
+		/// <remarks>The points are copied during this call. A zero count appends no points.</remarks>
+		[Export ("appendBezierPathWithPoints:count:")]
+		void Append ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
 
 		[Export ("appendBezierPathWithOvalInRect:")]
 		void AppendPathWithOvalInRect (CGRect rect);

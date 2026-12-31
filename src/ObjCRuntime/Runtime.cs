@@ -2367,9 +2367,9 @@ namespace ObjCRuntime {
 			unsafe {
 				var map = options->RegistrationMap;
 				if (map is not null && map->protocol_count > 0) {
-					var token = Class.GetTokenReference (type);
+					var token = Class.GetTokenReference (type, throw_exception: false);
 					var tokens = map->protocol_map.protocol_tokens;
-					for (int i = 0; i < map->protocol_count; i++) {
+					for (int i = 0; token != INVALID_TOKEN_REF && i < map->protocol_count; i++) {
 						if (tokens [i] == token)
 							return map->protocol_map.protocols [i];
 					}
@@ -2379,7 +2379,8 @@ namespace ObjCRuntime {
 			if (type.IsInterface) {
 				var pa = type.GetCustomAttribute<ProtocolAttribute> (false);
 				if (pa is not null) {
-					var handle = Protocol.objc_getProtocol (pa.Name);
+					var name = global::Registrar.Registrar.SanitizeObjectiveCName (pa.Name ?? type.FullName);
+					var handle = Protocol.objc_getProtocol (name);
 					if (handle != IntPtr.Zero)
 						return handle;
 				}

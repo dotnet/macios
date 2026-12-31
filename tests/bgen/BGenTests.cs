@@ -2217,6 +2217,10 @@ namespace Test {
 				var property = type.Properties.Single (v => v.Name == name);
 				Assert.That (property.SetMethod.Parameters [0].CustomAttributes.Any (v => v.AttributeType.FullName == "System.Diagnostics.CodeAnalysis.AllowNullAttribute"), Is.True, $"{name}: AllowNull");
 				Asserts.DoesNotThrowExceptions (property.SetMethod, $"{name}: setter accepts null");
+				Assert.That (property.SetMethod.Body.Instructions
+					.Where (v => v.Operand is MethodReference)
+					.Select (v => ((MethodReference) v.Operand).Name),
+					Does.Not.Contain ("ThrowArgumentNullException"), $"{name}: setter accepts null without a helper guard");
 			}
 
 			var contents = File.ReadAllText (Path.Combine (bgen.TmpDirectory!, "AllowNullProperties", "Properties.g.cs"));

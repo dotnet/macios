@@ -434,7 +434,6 @@
 			_WriteAppManifest;
 			SelectRegistrar;
 			_ComputeLinkerInputs;
-			_RootRuntimeInitialization;
 			_GenerateLinkerDependencyCache;
 			_ForceLinkerRerun;
 		</_ComputeLinkerArgumentsDependsOn>
@@ -914,6 +913,8 @@
 		</ItemGroup>
 
 		<ItemGroup>
+			<!-- Native code calls SafeInitialize even when the app has no managed references to the platform assembly. -->
+			<TrimmerRootDescriptor Include="$(_XamarinSdkRootDirectory)targets/Runtime.RootDescriptor.xml" />
 			<!-- _BundlerXmlDefinitions comes from any -xml arguments to mtouch/mmp -->
 			<TrimmerRootDescriptor Include="@(_BundlerXmlDefinitions)" />
 			<!-- LinkDescription can be defined in the user's csproj -->
@@ -927,25 +928,6 @@
 			Overwrite="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_CustomLinkerOptionsFile)" />
-		</ItemGroup>
-	</Target>
-
-	<Target Name="_RootRuntimeInitialization">
-		<PropertyGroup>
-			<_RuntimeRootDescriptor>$(DeviceSpecificIntermediateOutputPath)runtime-root-descriptor.xml</_RuntimeRootDescriptor>
-		</PropertyGroup>
-		<!-- Native code calls SafeInitialize even when the app has no managed references to the platform assembly. -->
-		<WriteLinesToFile
-			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true'"
-			CopyToWindows="true"
-			File="$(_RuntimeRootDescriptor)"
-			Lines="&lt;linker&gt;&lt;assembly fullname=&quot;$(_PlatformAssemblyName)&quot;&gt;&lt;type fullname=&quot;ObjCRuntime.Runtime&quot; preserve=&quot;nothing&quot;&gt;&lt;method name=&quot;SafeInitialize&quot; /&gt;&lt;/type&gt;&lt;/assembly&gt;&lt;/linker&gt;"
-			Overwrite="true"
-			WriteOnlyWhenDifferent="true" />
-		<ItemGroup>
-			<TrimmerRootDescriptor Include="$(_RuntimeRootDescriptor)" />
-			<FileWrites Include="$(_RuntimeRootDescriptor)" />
 		</ItemGroup>
 	</Target>
 

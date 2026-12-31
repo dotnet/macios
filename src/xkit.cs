@@ -808,7 +808,7 @@ namespace UIKit {
 
 		/// <summary>Gets the glyph identifier for a glyph name.</summary>
 		/// <param name="aName">The glyph name.</param>
-		/// <returns>The glyph identifier, or zero if the glyph does not exist.</returns>
+		/// <returns>The glyph identifier, or <see cref="uint.MaxValue" /> if the glyph does not exist.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
 #if XAMCORE_5_0
 		[Export ("glyphWithName:")]
@@ -1135,6 +1135,7 @@ namespace UIKit {
 		/// <param name="packedGlyphs">A buffer of glyphs in the native short glyph-packing format.</param>
 		/// <param name="length">The size of the packed glyph buffer in bytes.</param>
 		[NoiOS, NoTV, NoMacCatalyst]
+		[Internal]
 		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use 'GetAdvancements' with Core Graphics glyphs instead.")]
 		[Export ("getAdvancements:forPackedGlyphs:length:")]
 		void GetAdvancementsForPackedGlyphs (IntPtr advancements, IntPtr packedGlyphs, nuint length);
@@ -1334,7 +1335,7 @@ namespace UIKit {
 		/// <summary>The preferred headline font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for headline text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]
@@ -1346,7 +1347,7 @@ namespace UIKit {
 		/// <summary>The preferred body font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for body text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]
@@ -1358,7 +1359,7 @@ namespace UIKit {
 		/// <summary>The preferred subheadline font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for subheadline text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]
@@ -1370,7 +1371,7 @@ namespace UIKit {
 		/// <summary>The preferred footnote font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for footnote text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]
@@ -1382,7 +1383,7 @@ namespace UIKit {
 		/// <summary>The preferred primary caption font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for primary caption text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]
@@ -1394,7 +1395,7 @@ namespace UIKit {
 		/// <summary>The preferred secondary caption font. Use <see cref="CreatePreferredFont(UIFontTextStyle)" /> instead.</summary>
 		/// <value>The preferred font for secondary caption text.</value>
 		/// <remarks>
-		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="GetPreferredFontForTextStyle(UIFontTextStyle, UITraitCollection)" />).</para>
+		///   <para>To implement dynamic type, application developers must act in reaction to <see cref="UIApplication.Notifications.ObserveContentSizeCategoryChanged(EventHandler{UIContentSizeCategoryChangedEventArgs})" /> (see remarks and example at <see cref="CreatePreferredFont(NSString)" />).</para>
 		///   <para tool="threads">This can be used from a background thread.</para>
 		/// </remarks>
 		[NoMac]

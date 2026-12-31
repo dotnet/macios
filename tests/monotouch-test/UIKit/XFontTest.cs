@@ -132,11 +132,13 @@ namespace MonoTouchFixtures.XKit {
 			yield return Factory ("ControlContentFontOfSize", () => XFont.ControlContentFontOfSize (12));
 			yield return Factory ("CreatePreferredFont", () => {
 				using var options = new NSDictionary ();
-				return XFont.CreatePreferredFont ("NSFontTextStyleBody", options);
+				var textStyle = NSFontTextStyle.Body.GetConstant ()?.ToString () ?? throw new AssertionException ("The body text style is unavailable.");
+				return XFont.CreatePreferredFont (textStyle, options);
 			});
 			yield return Factory ("GetPreferredFont", () => {
 				using var options = new NSDictionary ();
-				return XFont.GetPreferredFont ("NSFontTextStyleBody", options);
+				var textStyle = NSFontTextStyle.Body.GetConstant ()?.ToString () ?? throw new AssertionException ("The body text style is unavailable.");
+				return XFont.GetPreferredFont (textStyle, options);
 			});
 			yield return Factory ("CreateVerticalFont", () => {
 				using var font = XFont.CreateSystemFont (12);

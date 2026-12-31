@@ -938,11 +938,11 @@ namespace UIKit {
 
 		/// <summary>Creates a screen font using the specified rendering mode.</summary>
 		/// <param name="renderingMode">The rendering mode to use.</param>
-		/// <returns>A new managed font wrapper.</returns>
+		/// <returns>A new managed font wrapper, or <see langword="null" /> if no screen font is available.</returns>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Export ("screenFontWithRenderingMode:")]
 		[Deprecated (PlatformName.MacOSX, 10, 13)]
-		[return: AlwaysReturnNewInstance]
+		[return: AlwaysReturnNewInstance, NullAllowed]
 		NSFont CreateScreenFont (NSFontRenderingMode renderingMode);
 
 #if !XAMCORE_5_0

@@ -2504,6 +2504,7 @@ namespace Test {
 					case Code.Callvirt:
 						var mr = (MethodReference) ins.Operand;
 						switch (mr.Name) {
+						case "GetCreatableNativeObject":
 						case "GetINativeObject":
 						case "GetNSObject":
 						case "FromHandle":

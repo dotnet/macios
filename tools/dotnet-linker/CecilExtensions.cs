@@ -12,7 +12,7 @@ using Xamarin.Bundler;
 
 namespace Xamarin.Linker {
 
-	static class Cecil_Extensions {
+	public static class Cecil_Extensions {
 		public static VariableDefinition AddVariable (this MethodBody self, TypeReference variableType)
 		{
 			var rv = new VariableDefinition (variableType);

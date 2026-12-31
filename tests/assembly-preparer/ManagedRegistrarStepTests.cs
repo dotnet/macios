@@ -11,6 +11,118 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class ManagedRegistrarStepTests : BaseClass {
+	[TestCase (RegistrarMode.ManagedStatic)]
+	[TestCase (RegistrarMode.TrimmableStatic)]
+	public void ExportedConstructorFreeFactoryParameters (RegistrarMode registrar)
+	{
+		var code = """
+			using Foundation;
+			using ObjCRuntime;
+
+			public sealed class Wrapper : INativeObject, ICreatableNativeObject<Wrapper> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static Wrapper ICreatableNativeObject<Wrapper>.Create (NativeHandle handle, bool owns) => new Wrapper ();
+			}
+
+			public abstract class FactoryBase<T> : INativeObject, ICreatableNativeObject<T> where T : FactoryBase<T>, new () {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static T ICreatableNativeObject<T>.Create (NativeHandle handle, bool owns) => new T ();
+			}
+
+			public sealed class InheritedWrapper : FactoryBase<InheritedWrapper> { }
+			public sealed class GenericWrapper<T> : INativeObject, ICreatableNativeObject<GenericWrapper<T>> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static GenericWrapper<T> ICreatableNativeObject<GenericWrapper<T>>.Create (NativeHandle handle, bool owns) => new GenericWrapper<T> ();
+			}
+
+			public sealed class ClosedSelfWrapper<T> : INativeObject, ICreatableNativeObject<ClosedSelfWrapper<int>> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static ClosedSelfWrapper<int> ICreatableNativeObject<ClosedSelfWrapper<int>>.Create (NativeHandle handle, bool owns) => new ClosedSelfWrapper<int> ();
+			}
+
+			public class Receiver : NSObject {
+				[Export ("scalar:inherited:")]
+				public void Scalar (Wrapper value, InheritedWrapper inherited) { }
+				[Export ("generic:")]
+				public void Generic (GenericWrapper<int> value) { }
+				[Export ("closed:reference:output:")]
+				public void Closed (ClosedSelfWrapper<int> value, ref ClosedSelfWrapper<int> reference, out ClosedSelfWrapper<int> output) { output = value; }
+				[Export ("reference:inherited:")]
+				public void Reference (ref Wrapper value, ref InheritedWrapper inherited) { }
+				[Export ("output:inherited:")]
+				public void Output (out Wrapper value, out InheritedWrapper inherited) { value = null; inherited = null; }
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = registrar, code, out _);
+		AssertPrepare (preparer);
+
+		var assembly = preparer.Configuration.DerivedLinkContext.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var callbacks = preparer.Configuration.AssemblyTrampolineInfos [assembly];
+		Assert.That (callbacks.Select (v => v.Target.Name), Does.Contain ("Scalar").And.Contain ("Generic").And.Contain ("Reference").And.Contain ("Output"), "All exported conversion paths");
+		var scalar = callbacks.Single (v => v.Target.Name == "Scalar").Trampoline;
+		Assert.That (scalar.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).Name),
+			Does.Contain ("ObjCRuntime.ICreatableNativeObject<Wrapper>.Create").And.Contain ("Create"), "Direct and inherited source factory calls");
+		var generic = callbacks.Single (v => v.Target.Name == "Generic").Trampoline;
+		Assert.That (generic.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName).Any (v => v.Contains ("GenericWrapper`1<System.Int32>")),
+			Is.True, "Closed generic exported parameter keeps concrete factory type arguments");
+		var closed = callbacks.Single (v => v.Target.Name == "Closed").Trampoline;
+		Assert.That (closed.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => ((MethodReference) v.Operand).DeclaringType.FullName),
+			Does.Contain ("ClosedSelfWrapper`1<System.Int32>"), "Specialized self factory call");
+		var refFactoryCalls = closed.Body.Instructions.Where (v => v.OpCode == OpCodes.Call).Select (v => v.Operand).OfType<GenericInstanceMethod> ()
+			.Where (v => v.Name == "ICreatableNativeObject_native_to_managed").ToArray ();
+		Assert.That (refFactoryCalls, Has.Length.EqualTo (1), "Ref uses constrained source-factory conversion; out needs no input conversion");
+		Assert.That (refFactoryCalls.Select (v => v.GenericArguments.Single ().FullName),
+			Is.All.EqualTo ("ClosedSelfWrapper`1<System.Int32>"), "Ref/out factory arguments stay closed");
+	}
+
+	[Test]
+	public void RelocatedInheritedFactoryAllowsWrapperAssemblyAccess ()
+	{
+		var code = """
+			using Foundation;
+			using ObjCRuntime;
+
+			class FactoryBase : INativeObject, ICreatableNativeObject<Wrapper> {
+				public NativeHandle Handle => NativeHandle.Zero;
+				static Wrapper ICreatableNativeObject<Wrapper>.Create (NativeHandle handle, bool owns) => new Wrapper ();
+			}
+			class Wrapper : FactoryBase { }
+			class Receiver : NSObject {
+				[Export ("accept:")]
+				public void Accept (Wrapper value) { }
+			}
+			""";
+		var tempDir = Xamarin.Cache.CreateTemporaryDirectory ();
+		var extraConfig = $"""
+			TypeMapOutputDirectory={Path.Combine (tempDir, "typemaps")}
+			UnmanagedCallersOnlyMapPath={Path.Combine (tempDir, "uco.txt")}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.TrimmableStatic,
+			code, out _, extraConfig: extraConfig, hotReloadCompatibleBuild: true, testAssemblyTrimMode: "copy");
+		var config = preparer.Configuration;
+		var context = config.DerivedLinkContext;
+		new LoadAssembliesStep ().Process (context);
+		var assembly = context.GetAssemblies ().Single (v => v.Name.Name == "Test");
+		var wrapper = assembly.MainModule.Types.Single (v => v.Name == "Wrapper");
+		using var wrapperAssembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("FactoryWrappers", new Version (1, 0)), "FactoryWrappers", ModuleKind.Dll);
+		// Put the requested wrapper in a different assembly from both the export and its inherited factory.
+		assembly.MainModule.Types.Remove (wrapper);
+		wrapperAssembly.MainModule.Types.Add (wrapper);
+		config.Assemblies.Add (wrapperAssembly);
+		config.AssemblyResolver.CacheAssembly (wrapperAssembly);
+		context.Annotations.SetAction (wrapperAssembly, Mono.Linker.AssemblyAction.Copy);
+
+		new ManagedRegistrarStep ().Process (context);
+
+		Assert.That (config.Exceptions, Is.Empty, "Preparation errors");
+		var companion = RegistrarCompanionAssembly.GetOrCreate (config, assembly);
+		var factory = assembly.MainModule.Types.Single (v => v.Name == "FactoryBase").Methods.Single (v => v.Overrides.Count > 0);
+		Assert.That (config.AssemblyTrampolineInfos [assembly].Select (v => v.Target.Name), Does.Contain ("Accept"), "Exported conversion generated");
+		Assert.That (companion.AccessesAssemblies, Does.Contain (wrapperAssembly), "Relocated trampoline can access the requested wrapper");
+		Assert.That (wrapper.IsNotPublic, Is.True, "Wrapper visibility unchanged");
+		Assert.That (factory.IsPrivate, Is.True, "Inherited factory stays private");
+	}
+
 	[TestCase (RegistrarMode.TrimmableStatic, false, "link")]
 	[TestCase (RegistrarMode.TrimmableStatic, false, "copy")]
 	[TestCase (RegistrarMode.TrimmableStatic, true, "copy")]

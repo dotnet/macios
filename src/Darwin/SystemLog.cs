@@ -36,7 +36,7 @@ namespace Darwin {
 
 	/// <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
-	public class SystemLog : DisposableObject {
+	public class SystemLog : DisposableObject, ICreatableNativeObject<SystemLog> {
 		static SystemLog? _default;
 
 		/// <summary>To be added.</summary>
@@ -120,7 +120,8 @@ namespace Darwin {
 		{
 		}
 
-		[Preserve (Conditional = true)]
+		static SystemLog ICreatableNativeObject<SystemLog>.Create (NativeHandle handle, bool owns) => new SystemLog (handle, owns);
+
 		SystemLog (NativeHandle handle, bool owns)
 			: base (handle, owns)
 		{
@@ -287,7 +288,7 @@ namespace Darwin {
 
 	/// <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
-	public class Message : DisposableObject {
+	public class Message : DisposableObject, ICreatableNativeObject<Message> {
 		/// <summary>Specifies whether to create an Apple System Log entry or a search query.</summary>
 		public enum Kind {
 			/// <summary>An entry containing fields to log.</summary>
@@ -327,7 +328,8 @@ namespace Darwin {
 			True = 7,
 		}
 
-		[Preserve (Conditional = true)]
+		static Message ICreatableNativeObject<Message>.Create (NativeHandle handle, bool owns) => new Message (handle, owns);
+
 		internal Message (NativeHandle handle, bool owns)
 			: base (handle, owns)
 		{

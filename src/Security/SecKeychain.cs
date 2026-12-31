@@ -22,11 +22,12 @@ namespace Security {
 	[SupportedOSPlatform ("macos")]
 	[ObsoletedOSPlatform ("macos10.10", "SecKeychain is deprecated.")]
 #if XAMCORE_5_0
-	public class SecKeychain2 : NativeObject {
+	public class SecKeychain2 : NativeObject, ICreatableNativeObject<SecKeychain> {
 #else
-	public class SecKeychain : NativeObject {
+	public class SecKeychain : NativeObject, ICreatableNativeObject<SecKeychain> {
 #endif
-		[Preserve (Conditional = true)]
+		static SecKeychain ICreatableNativeObject<SecKeychain>.Create (NativeHandle handle, bool owns) => new SecKeychain (handle, owns);
+
 #if XAMCORE_5_0
 		internal SecKeychain2 (NativeHandle handle, bool owns)
 #else

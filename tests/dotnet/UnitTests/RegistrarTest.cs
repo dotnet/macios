@@ -14,6 +14,26 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
+		[TestCase ("managed-static")]
+		[TestCase ("trimmable-static")]
+		public void ConstructorFreeNativeObjectFactories (string registrar)
+		{
+			const ApplePlatform platform = ApplePlatform.MacOSX;
+			const string runtimeIdentifier = "osx-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("NativeObjectFactories", runtimeIdentifiers: runtimeIdentifier, platform: platform, out _);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Registrar"] = registrar;
+			properties ["UseMonoRuntime"] = "false";
+			properties ["LinkMode"] = "Full";
+			var result = DotNet.AssertBuild (projectPath, properties);
+			AssertThatLinkerExecuted (result);
+			ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+		}
+
 		[TestCase (false)]
 		[TestCase (true)]
 		public void NativeOnlyConstructor (bool publishAot)

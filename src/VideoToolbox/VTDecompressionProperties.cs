@@ -21,7 +21,7 @@ namespace VideoToolbox {
 		/// <remarks>Changing this dictionary entry does not replace a decompression session's pixel buffer pool.</remarks>
 		public CVPixelBufferPool? PixelBufferPool {
 			get {
-				return GetNativeValue<CVPixelBufferPool> (VTDecompressionPropertyKey.PixelBufferPool);
+				return TryGetNativeValue (VTDecompressionPropertyKey.PixelBufferPool, out var handle) ? Runtime.GetCreatableNativeObject<CVPixelBufferPool> (handle, false) : null;
 			}
 			set {
 				SetNativeValue (VTDecompressionPropertyKey.PixelBufferPool, value);

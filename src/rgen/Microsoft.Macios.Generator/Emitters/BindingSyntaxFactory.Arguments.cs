@@ -124,7 +124,7 @@ static partial class BindingSyntaxFactory {
 					VariableAssignment (
 						variableName: parameter.Name,
 						value: GetINativeObject (
-							nsObjectType: parameter.Type.WithNullable (isNullable: false).GetIdentifierSyntax (), 
+							nsObjectType: parameter.Type.WithNullable (isNullable: false), 
 							args: [
 								Argument (IdentifierName (GetNameForVariableType (parameter.Name, VariableType.Handle)!)),
 							], 
@@ -173,12 +173,13 @@ static partial class BindingSyntaxFactory {
 				],
 			
 			// by ref we need to create a native handle for the NSArray 
-			{ IsByRef: true, Type.IsArray: true, Type.ArrayElementTypeIsWrapped: true }
+			{ IsByRef: true, Type.IsArray: true, Type.ArrayElementTypeIsWrapped: true } or
+			{ IsByRef: true, Type.IsArray: true, Type.ArrayElementIsCreatableNativeObject: true }
 				=> [
 					VariableAssignment (
  						variableName: parameter.Name,
 					    value: GetCFArrayFromHandle (
-						    nsObjectType: parameter.Type.ToArrayElementType ().WithNullable (isNullable: false).GetIdentifierSyntax (), 
+						    nsObjectType: parameter.Type.ToArrayElementType ().WithNullable (isNullable: false), 
 						    args: [ 
 							    Argument (IdentifierName(GetNameForVariableType (parameter.Name, VariableType.NSArray)!)) 
 						    ], 
@@ -290,6 +291,26 @@ static partial class BindingSyntaxFactory {
 
 			// structs just need the pointer
 			{ IsByRef: true, Type.IsStruct: true} => [],
+
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true, ReferenceKind: ReferenceKind.Out }
+				=> [
+					VariableInitialization (
+						variableName: GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!,
+						value: DefaultExpression (NativeHandle))
+				],
+
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true, Type.IsNullable: true }
+				=> [
+					VariableInitialization (
+						variableName: GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!,
+						value: InvocationExpression (MemberAccessExpression (
+							SyntaxKind.SimpleMemberAccessExpression,
+							IdentifierName (argumentInfo.Name),
+							IdentifierName ("GetHandle"))))
+				],
+
+			{ IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true }
+				=> [GetHandleAuxVariable (argumentInfo)!],
 			
 			{ IsByRef: true, Type.IsArray: false, Type.IsINativeObject: true, Type.IsNSObject: false }
 				=> [
@@ -488,7 +509,8 @@ static partial class BindingSyntaxFactory {
 				=> AsPointer (parameterType, [ArgumentForParameter (argumentInfo.Name, ReferenceKind.Ref)]),
 			
 			// ref parameters that are wrapped types, we need to use the native handle of the wrapped type
-			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsWrapped: true } 
+			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsWrapped: true } or
+			{ Parameter.IsByRef: true, Type.IsArray: false, Type.IsCreatableNativeObject: true }
 				=> PrefixUnaryExpression (
 					SyntaxKind.AddressOfExpression, 
 					IdentifierName (GetNameForVariableType (argumentInfo.Name, VariableType.Handle)!)), 

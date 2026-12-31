@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 using Mono.Cecil;
@@ -14,7 +15,7 @@ namespace Xamarin.Linker {
 	// Holds the state for a per-assembly companion TypeMap assembly (_<Asm>.TypeMap.dll)
 	// that's shared between ManagedRegistrarStep and TrimmableRegistrarStep when
 	// HotReloadCompatibleBuild is enabled.
-	internal sealed class RegistrarCompanionAssembly {
+	public sealed class RegistrarCompanionAssembly {
 		public static string GetName (AssemblyDefinition userAssembly)
 		{
 			var name = userAssembly.Name.Name;
@@ -46,6 +47,18 @@ namespace Xamarin.Linker {
 			Assembly = assembly;
 			Path = path;
 			IgnoresAccessChecksToCtor = ignoresAccessChecksToCtor;
+		}
+
+		public void AddAccessCheckAttributes (AppBundleRewriter abr)
+		{
+			/*
+			 * [assembly: IgnoresAccessChecksTo ("...")] (the attribute type is created by RegistrarCompanionAssembly.GetOrCreate)
+			 */
+			foreach (var accessesAssembly in AccessesAssemblies.OrderBy (v => v.FullName)) {
+				var attrib = abr.CreateAttribute (IgnoresAccessChecksToCtor);
+				attrib.ConstructorArguments.Add (new CustomAttributeArgument (abr.System_String, accessesAssembly.Name.Name));
+				Assembly.CustomAttributes.Add (attrib);
+			}
 		}
 
 		// Returns the companion assembly for the given user assembly, creating it (an empty assembly

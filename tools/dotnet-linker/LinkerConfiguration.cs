@@ -111,7 +111,7 @@ namespace Xamarin.Linker {
 		SortedDictionary<string, string> msbuild_properties = new SortedDictionary<string, string> (StringComparer.Ordinal);
 
 		AppBundleRewriter? abr;
-		internal AppBundleRewriter AppBundleRewriter {
+		public AppBundleRewriter AppBundleRewriter {
 			get {
 				if (abr is null)
 					abr = new AppBundleRewriter (this);

@@ -428,6 +428,12 @@ namespace ObjCRuntime {
 			*ptr = rv;
 		}
 
+		unsafe static void ICreatableNativeObject_native_to_managed<T> (IntPtr* ptr, ref T? value, ref T? copy) where T : class, INativeObject, ICreatableNativeObject<T>
+		{
+			value = ptr is not null ? Runtime.GetCreatableNativeObject<T> (*ptr, false) : null;
+			copy = value;
+		}
+
 		unsafe static void INativeObject_native_to_managed<T> (IntPtr* ptr, ref T? value, ref T? copy, RuntimeTypeHandle implementationType) where T : class, INativeObject
 		{
 			if (ptr is not null) {

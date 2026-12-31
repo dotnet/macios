@@ -1302,6 +1302,36 @@ namespace CoreGraphics {
 				"value",
 				$"{Global ("ObjCRuntime.Dlfcn")}.SetNFloat ({Global ("ObjCRuntime.Libraries.CoreGraphics")}.Handle, \"kCGColorSpaceGenericGray\", value)"];
 
+			const string creatableNativeObjectFieldProperty = @"
+using System;
+using Foundation;
+using ObjCRuntime;
+using ObjCBindings;
+
+namespace CoreGraphics {
+
+	public class FactoryNativeObject : NativeObject, ICreatableNativeObject<FactoryNativeObject> {
+		public FactoryNativeObject (NativeHandle handle, bool owns) : base (handle, owns) {}
+		static FactoryNativeObject ICreatableNativeObject<FactoryNativeObject>.Create (NativeHandle handle, bool owns)
+			=> new (handle, owns);
+	}
+
+	[BindingType<Class>]
+	public partial class CGColorSpaceNames {
+
+		[Field<Property> (""kCGColorSpaceGenericGray"")]
+		public partial FactoryNativeObject GenericGray { get; }
+
+	}
+}
+";
+
+			yield return [
+				creatableNativeObjectFieldProperty,
+				"value",
+				"throw new NotSupportedException(\"Setting fields of type 'CoreGraphics.FactoryNativeObject' is not supported.\")"
+			];
+
 			const string cgsizeFieldProperty = @"
 using System;
 using Foundation;

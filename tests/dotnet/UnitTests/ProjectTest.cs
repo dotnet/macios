@@ -157,13 +157,12 @@ namespace Xamarin.Tests {
 			if (supportedOSPlatformVersion is not null)
 				properties ["SupportedOSPlatformVersion"] = supportedOSPlatformVersion;
 
-			var runtimeIdentifier = DotNet.GetProperty (projectPath, "RuntimeIdentifier", properties);
-			var runtimeIdentifiers = DotNet.GetProperty (projectPath, "RuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (projectPath, ["RuntimeIdentifier", "RuntimeIdentifiers"], properties);
 			var expectedRuntimeIdentifier = expectUniversal ? "" : $"{runtimeIdentifierPrefix}-{(Configuration.CanRunArm64 ? "arm64" : "x64")}";
 			var expectedRuntimeIdentifiers = expectUniversal ? $"{runtimeIdentifierPrefix}-x64;{runtimeIdentifierPrefix}-arm64" : "";
 
-			Assert.That (runtimeIdentifier, Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
-			Assert.That (runtimeIdentifiers, Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
+			Assert.That (values ["RuntimeIdentifier"], Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
+			Assert.That (values ["RuntimeIdentifiers"], Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
 		}
 
 		[TestCase (ApplePlatform.MacOSX, false)]
@@ -185,11 +184,10 @@ namespace Xamarin.Tests {
 			else
 				properties ["RuntimeIdentifier"] = expectedRuntimeIdentifier;
 
-			var runtimeIdentifier = DotNet.GetProperty (projectPath, "RuntimeIdentifier", properties);
-			var runtimeIdentifiers = DotNet.GetProperty (projectPath, "RuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (projectPath, ["RuntimeIdentifier", "RuntimeIdentifiers"], properties);
 
-			Assert.That (runtimeIdentifier, Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
-			Assert.That (runtimeIdentifiers, Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
+			Assert.That (values ["RuntimeIdentifier"], Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
+			Assert.That (values ["RuntimeIdentifiers"], Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
 		}
 
 		[Test]

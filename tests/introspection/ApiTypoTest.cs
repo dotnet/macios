@@ -260,8 +260,7 @@ namespace Introspection {
 			{ "Dsfi", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // Apple API abbreviation
 			{ "Dstu", All & ~ApplePlatform.TVOS }, // Ukrainian standard acronym
 			{ "Dtls", All }, // Datagram TLS
-			{ "Dtmf", ApplePlatform.MacOSX }, // Dual-Tone Multi-Frequency (telephone tones)
-			{ "Dtmf", ApplePlatform.iOS | ApplePlatform.MacCatalyst }, // DTMF
+			{ "Dtmf", ApplePlatform.iOS | ApplePlatform.MacCatalyst | ApplePlatform.MacOSX }, // Dual-Tone Multi-Frequency (telephone tones)
 			{ "Dtss", ApplePlatform.MacOSX }, // audio format acronym
 			{ "dy", All }, // tensor dimension symbol
 			{ "Eap", All }, // Extensible Authentication Protocol

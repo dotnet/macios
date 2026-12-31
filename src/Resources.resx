@@ -656,4 +656,7 @@
 	<data name="BI1128" xml:space="preserve">
 		<value>The [Field] member '{0}.{1}' sets SymbolAddress, but its type is '{2}'; only System.IntPtr is supported.</value>
 	</data>
+	<data name="BI1132" xml:space="preserve">
+		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+	</data>
 </root>

@@ -154,7 +154,11 @@ namespace UserNotifications {
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Announcement is always included.")]
 		Announcement = (1 << 7),
 		/// <summary>Indicates authorization to send time-sensitive notifications. Use the time-sensitive notifications entitlement instead.</summary>
-		[iOS (15, 0), TV (15, 0)]
+		[iOS (15, 0), TV (15, 0), Mac (12, 0), MacCatalyst (15, 0)]
+		[Deprecated (PlatformName.iOS, 15, 0, message: "Use the time-sensitive notifications entitlement instead.")]
+		[Deprecated (PlatformName.TvOS, 15, 0, message: "Use the time-sensitive notifications entitlement instead.")]
+		[Deprecated (PlatformName.MacOSX, 12, 0, message: "Use the time-sensitive notifications entitlement instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Use the time-sensitive notifications entitlement instead.")]
 		TimeSensitive = (1 << 8),
 	}
 

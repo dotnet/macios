@@ -17,15 +17,10 @@
 		</BuildDependsOn>
 	</PropertyGroup>
 	
-	<PropertyGroup>
-		<!-- Libraries that bundle their original resources only need a remote build if they have XcodeProject items, which EvaluateRemoteBuild checks (items can't be used here) -->
-		<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And ('$(BundleOriginalResources)' != 'true' Or '$(_CanOutputAppBundle)' == 'true')">True</IsRemoteBuild>
-	</PropertyGroup>
-
-	<Target Name="EvaluateRemoteBuild" BeforeTargets="EnsureMacConnection">
+	<Target Name="EvaluateRemoteBuild">
 		<PropertyGroup>
-			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And '@(XcodeProject->Count())' != '0'">True</IsRemoteBuild>
-			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == ''">False</IsRemoteBuild>
+			<IsRemoteBuild>True</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 

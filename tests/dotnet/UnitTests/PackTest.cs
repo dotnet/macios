@@ -188,23 +188,7 @@ namespace Xamarin.Tests {
 			BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, AddRemoteProperties ());
 		}
 
-		[Category ("RemoteWindows")]
-		[TestCase (ApplePlatform.iOS, true, true)]
-		[TestCase (ApplePlatform.iOS, true, false)]
-		[TestCase (ApplePlatform.iOS, false, true)]
-		public void BindingXcFrameworksProjectOnRemoteWindowsWithIsRemoteBuild (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework)
-		{
-			Configuration.IgnoreIfNotOnWindows ();
-			var properties = AddRemoteProperties ();
-			// This makes the library connect to the Mac, while the binding generator still runs locally.
-			// Set it in the project file, because a global property can't be overridden by the build anyway.
-			properties ["file:IsRemoteBuild"] = "true";
-			var rv = BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, properties);
-			var allTargets = BinLog.GetAllTargets (rv.BinLogPath).Where (v => !v.Skipped).Select (v => v.TargetName);
-			Assert.That (allTargets, Does.Contain ("_SayHello"), "Connected to the Mac");
-		}
-
-		ExecutionResult BindingXcFrameworksProjectImpl (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework, Dictionary<string, string>? properties = null)
+		void BindingXcFrameworksProjectImpl (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework, Dictionary<string, string>? properties = null)
 		{
 			var project = "bindings-xcframework-test";
 			var assemblyName = "bindings-framework-test";
@@ -235,7 +219,7 @@ namespace Xamarin.Tests {
 			if (compressedXcframework)
 				properties ["UseZippedXcframework"] = "true";
 
-			var rv = DotNet.AssertPack (project_path, properties, msbuildParallelism: false);
+			DotNet.AssertPack (project_path, properties, msbuildParallelism: false);
 
 			string nupkg;
 			if (Configuration.IsBuildingRemotely) {
@@ -320,8 +304,6 @@ namespace Xamarin.Tests {
 			expectedZipFiles.Sort ();
 
 			Assert.That (files.OrderBy (v => v), Is.EqualTo (expectedZipFiles), "nupkg");
-
-			return rv;
 		}
 
 		[Test]

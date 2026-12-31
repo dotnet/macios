@@ -389,16 +389,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
 		</ConvertToAbsolutePath>
-		<ItemGroup>
-			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
-			<_AppleCandidateFilesToClean Include="@(_AppleFileWritesToClean)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
-		</ItemGroup>
 		<GetOwnedFiles
 			SessionId="$(BuildSessionId)"
 			Directories="$(OutDir);$(IntermediateOutputPath)"
-			Files="@(_AppleCandidateFilesToClean)">
-			<Output TaskParameter="OwnedFiles" ItemName="_AppleFilesToClean" />
+			Files="@(_AppleFileWritesToClean)">
+			<Output TaskParameter="OwnedFiles" ItemName="_AppleOwnedFilesToClean" />
 		</GetOwnedFiles>
+		<ItemGroup>
+			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
+			<_AppleFilesToClean Include="@(_AppleOwnedFilesToClean)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
+		</ItemGroup>
 		<Delete
 			SessionId="$(BuildSessionId)"
 			Files="@(_AppleFilesToClean)"

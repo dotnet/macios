@@ -501,9 +501,8 @@ namespace Xamarin.MacDev.Tasks {
 
 			dylibDirectory = PathUtils.EnsureTrailingSlash (dylibDirectory);
 			metallibDirectory = PathUtils.EnsureTrailingSlash (metallibDirectory);
-			var contentsDirectory = Platform == ApplePlatform.MacOSX || Platform == ApplePlatform.MacCatalyst ? "Contents" : "";
-			var pluginsPrefix = Path.Combine (contentsDirectory, "PlugIns") + Path.DirectorySeparatorChar;
-			var extensionsPrefix = Path.Combine (contentsDirectory, "Extensions") + Path.DirectorySeparatorChar;
+			var pluginsPrefix = "PlugIns" + Path.DirectorySeparatorChar;
+			var extensionsPrefix = "Extensions" + Path.DirectorySeparatorChar;
 
 			foreach (var entry in EnumerateAppBundleEntries (appPath)) {
 				var relativePath = entry.Substring (appPath.Length);

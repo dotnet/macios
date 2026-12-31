@@ -169,6 +169,48 @@ namespace Xamarin.MacDev.Tasks {
 		}
 
 		[Test]
+		public void ExtensionContainerLibraries (
+			[Values (ApplePlatform.MacOSX, ApplePlatform.MacCatalyst, ApplePlatform.iOS, ApplePlatform.TVOS)] ApplePlatform platform)
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var appPath = Path.Combine (tmpdir, "Bundle.app");
+			var desktop = platform == ApplePlatform.MacOSX || platform == ApplePlatform.MacCatalyst;
+			var contents = desktop ? "Contents" : "";
+			var app = new TaskItem (appPath);
+			app.SetMetadata ("CodesignSigningKey", "app-key");
+			var bundles = new List<ITaskItem> { app };
+			var expectedKeys = new Dictionary<string, string> ();
+			foreach (var container in new [] { "PlugIns", "Extensions" }) {
+				var directory = Path.Combine (appPath, contents, container);
+				Directory.CreateDirectory (directory);
+				var appLibrary = Path.Combine (directory, "libFilter.dylib");
+				File.WriteAllText (appLibrary, "");
+				if (desktop)
+					expectedKeys.Add (appLibrary, "app-key");
+				var extensionPath = Path.Combine (directory, "Test.appex");
+				var extensionLibrary = Path.Combine (extensionPath, contents, "libExtension.dylib");
+				Directory.CreateDirectory (Path.GetDirectoryName (extensionLibrary) ?? throw new InvalidOperationException ());
+				File.WriteAllText (extensionLibrary, "");
+				var extension = new TaskItem (extensionPath);
+				extension.SetMetadata ("CodesignSigningKey", container + "-key");
+				bundles.Add (extension);
+				expectedKeys.Add (extensionLibrary, container + "-key");
+			}
+
+			var task = CreateTask<ComputeCodesignItems> ();
+			task.AppBundleDir = appPath;
+			task.CodesignBundle = bundles.ToArray ();
+			task.CodesignStampPath = Path.Combine (tmpdir, "codesign");
+			task.TargetFrameworkMoniker = TargetFramework.GetTargetFramework (platform).ToString ();
+			ExecuteTask (task);
+			Assert.That (Engine.Logger.WarningsEvents, Is.Empty, "No inherited signing metadata conflicts");
+			var libraries = task.OutputCodesignItems.Where (v => v.ItemSpec.EndsWith (".dylib", StringComparison.Ordinal)).ToArray ();
+			Assert.That (libraries.Select (v => v.ItemSpec), Is.EquivalentTo (expectedKeys.Keys), "Discovered libraries");
+			foreach (var library in libraries)
+				Assert.That (library.GetMetadata ("CodesignSigningKey"), Is.EqualTo (expectedKeys [library.ItemSpec]), library.ItemSpec);
+		}
+
+		[Test]
 		public void StampPaths (
 			[Values (ApplePlatform.iOS, ApplePlatform.TVOS, ApplePlatform.MacOSX, ApplePlatform.MacCatalyst)] ApplePlatform platform,
 			[Values (".", "bin/Debug", "../out", "../../out", "../../../out")] string outputPath,

@@ -82,15 +82,15 @@ namespace MonoTouchFixtures.XKit {
 			yield return Factory ("ScreenFont", () => {
 				using var font = XFont.CreateSystemFont (12);
 				return font.ScreenFont;
-			});
+			}, nullable: true);
 			yield return Factory ("ScreenFontWithRenderingMode", () => {
 				using var font = XFont.CreateSystemFont (12);
 				return font.ScreenFontWithRenderingMode (NSFontRenderingMode.Default);
-			});
+			}, nullable: true);
 			yield return Factory ("CreateScreenFont", () => {
 				using var font = XFont.CreateSystemFont (12);
 				return font.CreateScreenFont (NSFontRenderingMode.Default);
-			});
+			}, nullable: true);
 			yield return Factory ("CreateFromDescriptor_Transform", () => {
 				using var font = XFont.CreateSystemFont (12);
 				using var descriptor = font.FontDescriptor;
@@ -204,7 +204,7 @@ namespace MonoTouchFixtures.XKit {
 			using var first = factory ();
 			using var second = factory ();
 			if (first is null || second is null) {
-				Assert.That (nullable, Is.True, "Only user-selected fonts may be unavailable.");
+				Assert.That (nullable, Is.True, "Only factories marked as nullable may return null.");
 				Assert.That (first, Is.Null, "First font");
 				Assert.That (second, Is.Null, "Second font");
 				return;
@@ -264,9 +264,9 @@ namespace MonoTouchFixtures.XKit {
 			Assert.Throws<ArgumentNullException> (() => XFont.CreateFromName (null, XFont.IdentityMatrix), "Matrix name");
 			Assert.Throws<ArgumentNullException> (() => XFont.CreateFromName ("Helvetica", (nfloat []?) null), "Matrix");
 			using var font = XFont.CreateSystemFont (12);
-			var boundsException = Assert.Throws<ArgumentNullException> (() => font.GetBoundingRects ((ushort []?) null));
+			var boundsException = Assert.Throws<ArgumentNullException> (() => font.GetBoundingRects (null));
 			Assert.That (boundsException?.ParamName, Is.EqualTo ("glyphs"), "Bounding rectangles parameter");
-			var advancementsException = Assert.Throws<ArgumentNullException> (() => font.GetAdvancements ((ushort []?) null));
+			var advancementsException = Assert.Throws<ArgumentNullException> (() => font.GetAdvancements (null));
 			Assert.That (advancementsException?.ParamName, Is.EqualTo ("glyphs"), "Advancements parameter");
 #else
 			Assert.Throws<ArgumentNullException> (() => XFont.CreatePreferredFont (null), "Text style");
@@ -368,6 +368,14 @@ namespace MonoTouchFixtures.XKit {
 		}
 
 		[Test]
+		public void DisposedFontMatrix ()
+		{
+			var font = XFont.CreateSystemFont (12);
+			font.Dispose ();
+			Assert.Throws<ObjectDisposedException> (() => _ = font.Matrix);
+		}
+
+		[Test]
 		public void LegacyGlyphMetrics ()
 		{
 			using var font = XFont.CreateFromName ("Helvetica", 12) ?? throw new AssertionException ("Font is null.");
@@ -379,8 +387,8 @@ namespace MonoTouchFixtures.XKit {
 			Assert.That (font.GetBoundingRects (new uint [] { glyph }), Is.EqualTo (new [] { font.BoundingRectForGlyph (glyph) }), "Bounds");
 			Assert.That (font.GetAdvancements (new uint [] { glyph }), Is.EqualTo (new [] { font.AdvancementForGlyph (glyph) }), "Advancements");
 			uint [] empty = [];
-			Assert.That (font.GetBoundingRects (empty), Is.Empty, "Empty bounds");
-			Assert.That (font.GetAdvancements (empty), Is.Empty, "Empty advancements");
+			Assert.Throws<ArgumentException> (() => font.GetBoundingRects (empty), "Empty bounds");
+			Assert.Throws<ArgumentException> (() => font.GetAdvancements (empty), "Empty advancements");
 		}
 #endif
 

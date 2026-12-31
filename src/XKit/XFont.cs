@@ -5,6 +5,8 @@
 
 #nullable enable
 
+using System.Runtime.CompilerServices;
+
 using CoreGraphics;
 using CoreText;
 using CGGlyph = System.UInt16;
@@ -243,9 +245,12 @@ namespace UIKit {
 		}
 
 		/// <summary>Gets a copy of the font's six-element transformation matrix.</summary>
+		/// <exception cref="ObjectDisposedException">The font has been disposed.</exception>
 		public unsafe nfloat [] Matrix {
 			get {
-				var matrix = new ReadOnlySpan<nfloat> ((void*) _Matrix, 6).ToArray ();
+				var pointer = _Matrix;
+				ObjectDisposedException.ThrowIf (pointer == IntPtr.Zero, this);
+				var matrix = new ReadOnlySpan<nfloat> ((void*) pointer, 6).ToArray ();
 				GC.KeepAlive (this);
 				return matrix;
 			}
@@ -312,16 +317,20 @@ namespace UIKit {
 
 		/// <summary>Gets the bounding rectangles of legacy glyphs.</summary>
 		/// <param name="glyphs">The legacy glyph identifiers.</param>
-		/// <returns>The bounding rectangles in the same order as the glyphs.</returns>
+		/// <returns>The bounding rectangles in the same order as <paramref name="glyphs" />.</returns>
+		/// <exception cref="ArgumentException"><paramref name="glyphs" /> is empty.</exception>
+		/// <seealso cref="GetBoundingRects(ushort[])" />
 		[SupportedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.13", "Use 'GetBoundingRects' with Core Graphics glyphs instead.")]
+		[OverloadResolutionPriority (-1)]
 		public unsafe CGRect [] GetBoundingRects (uint [] glyphs)
 		{
 			ArgumentNullException.ThrowIfNull (glyphs);
+			if (glyphs.Length < 1)
+				throw new ArgumentException ("glyphs array is empty");
+
 			var bounds = new CGRect [glyphs.Length];
-			if (glyphs.Length == 0)
-				return bounds;
 			fixed (CGRect* boundsPointer = bounds)
 			fixed (uint* glyphsPointer = glyphs)
 				_GetBoundingRectsForGlyphs ((IntPtr) boundsPointer, (IntPtr) glyphsPointer, (nuint) glyphs.Length);
@@ -330,16 +339,20 @@ namespace UIKit {
 
 		/// <summary>Gets the advancements of legacy glyphs.</summary>
 		/// <param name="glyphs">The legacy glyph identifiers.</param>
-		/// <returns>The advancements in the same order as the glyphs.</returns>
+		/// <returns>The advancements in the same order as <paramref name="glyphs" />.</returns>
+		/// <exception cref="ArgumentException"><paramref name="glyphs" /> is empty.</exception>
+		/// <seealso cref="GetAdvancements(ushort[])" />
 		[SupportedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("maccatalyst")]
 		[ObsoletedOSPlatform ("macos10.13", "Use 'GetAdvancements' with Core Graphics glyphs instead.")]
+		[OverloadResolutionPriority (-1)]
 		public unsafe CGSize [] GetAdvancements (uint [] glyphs)
 		{
 			ArgumentNullException.ThrowIfNull (glyphs);
+			if (glyphs.Length < 1)
+				throw new ArgumentException ("glyphs array is empty");
+
 			var advancements = new CGSize [glyphs.Length];
-			if (glyphs.Length == 0)
-				return advancements;
 			fixed (CGSize* advancementsPointer = advancements)
 			fixed (uint* glyphsPointer = glyphs)
 				_GetAdvancementsForGlyphs ((IntPtr) advancementsPointer, (IntPtr) glyphsPointer, (nuint) glyphs.Length);

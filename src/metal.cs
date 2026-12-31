@@ -4914,6 +4914,8 @@ namespace Metal {
 	/// <summary>Contains a mutability description for a buffer.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLPipelineBufferDescriptor : NSCopying {
+		/// <summary>Gets or sets whether the buffer can be modified between the time it's bound and the time the pipeline runs.</summary>
+		/// <value>The mutability of the buffer. The default is <see cref="MTLMutability.Default" />, which means mutable for standard buffers and immutable for argument buffers.</value>
 		[Export ("mutability", ArgumentSemantic.Assign)]
 		MTLMutability Mutability { get; set; }
 	}

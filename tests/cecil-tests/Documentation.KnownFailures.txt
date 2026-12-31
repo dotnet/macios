@@ -35957,7 +35957,6 @@ P:Metal.MTLMeshRenderPipelineDescriptor.StencilAttachmentPixelFormat
 P:Metal.MTLMeshRenderPipelineDescriptor.SupportIndirectCommandBuffers
 P:Metal.MTLMotionKeyframeData.Buffer
 P:Metal.MTLMotionKeyframeData.Offset
-P:Metal.MTLPipelineBufferDescriptor.Mutability
 P:Metal.MTLPointerType.Access
 P:Metal.MTLPointerType.Alignment
 P:Metal.MTLPointerType.DataSize

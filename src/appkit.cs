@@ -6661,10 +6661,12 @@ namespace AppKit {
 	[NoMacCatalyst]
 	[BaseType (typeof (NSArrayController))]
 	interface NSDictionaryController {
+		/// <summary>Creates a key-value pair for a dictionary entry.</summary>
+		/// <value>A new key-value pair.</value>
 		// -(NSDictionaryControllerKeyValuePair * __nonnull)newObject;
 		[Export ("newObject")]
 		// [Verify (MethodToProperty)]
-		NSDictionaryControllerKeyValuePair NewObject { get; }
+		NSDictionaryControllerKeyValuePair NewObject { [return: Release] get; }
 
 		[Export ("initialKey")]
 		string InitialKey { get; set; }
@@ -9897,8 +9899,10 @@ namespace AppKit {
 		[Export ("objectClass")]
 		Class ObjectClass { get; set; }
 
+		/// <summary>Creates an object of the class specified by <see cref="ObjectClass" />.</summary>
+		/// <value>A new object that has not been added to the controller.</value>
 		[Export ("newObject")]
-		NSObject NewObject { get; }
+		NSObject NewObject { [return: Release] get; }
 
 		[Export ("addObject:")]
 		void AddObject (NSObject object1);

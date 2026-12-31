@@ -5675,7 +5675,6 @@ M:AVFoundation.AVTextStyleRule.FromPropertyList(Foundation.NSObject)
 M:AVFoundation.AVTextStyleRule.ToPropertyList(AVFoundation.AVTextStyleRule[])
 M:AVFoundation.AVTimedMetadataGroup.#ctor(AVFoundation.AVMetadataItem[],CoreMedia.CMTimeRange)
 M:AVFoundation.AVTimedMetadataGroup.#ctor(CoreMedia.CMSampleBuffer)
-M:AVFoundation.AVTimedMetadataGroup.CopyFormatDescription
 M:AVFoundation.AVUrlAsset.#ctor(Foundation.NSUrl,Foundation.NSDictionary)
 M:AVFoundation.AVUrlAsset.CompatibleTrack(AVFoundation.AVCompositionTrack)
 M:AVFoundation.AVUrlAsset.DidProvideContentKey(AVFoundation.AVContentKeySession,AVFoundation.AVContentKey)
@@ -13583,15 +13582,11 @@ M:MetalFX.MTLFXTemporalScalerDescriptor.SupportsMetal4FX(Metal.IMTLDevice)
 M:MetalKit.MTKMesh.#ctor(ModelIO.MDLMesh,Metal.IMTLDevice,Foundation.NSError@)
 M:MetalKit.MTKMeshBufferAllocator.#ctor(Metal.IMTLDevice)
 M:MetalKit.MTKTextureLoader.#ctor(Metal.IMTLDevice)
-M:MetalKit.MTKTextureLoader.FromName(System.String,System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,Foundation.NSDictionary,Foundation.NSError@)
 M:MetalKit.MTKTextureLoader.FromName(System.String,System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,Foundation.NSDictionary,MetalKit.MTKTextureLoaderCallback)
-M:MetalKit.MTKTextureLoader.FromName(System.String,System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,MetalKit.MTKTextureLoaderOptions,Foundation.NSError@)
 M:MetalKit.MTKTextureLoader.FromName(System.String,System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,MetalKit.MTKTextureLoaderOptions,MetalKit.MTKTextureLoaderCallback)
 M:MetalKit.MTKTextureLoader.FromNames(System.String[],System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,Foundation.NSDictionary,MetalKit.MTKTextureLoaderArrayCallback)
 M:MetalKit.MTKTextureLoader.FromNames(System.String[],System.Runtime.InteropServices.NFloat,AppKit.NSDisplayGamut,Foundation.NSBundle,MetalKit.MTKTextureLoaderOptions,MetalKit.MTKTextureLoaderArrayCallback)
-M:MetalKit.MTKTextureLoader.FromTexture(ModelIO.MDLTexture,Foundation.NSDictionary,Foundation.NSError@)
 M:MetalKit.MTKTextureLoader.FromTexture(ModelIO.MDLTexture,Foundation.NSDictionary,MetalKit.MTKTextureLoaderCallback)
-M:MetalKit.MTKTextureLoader.FromUrls(Foundation.NSUrl[],Foundation.NSDictionary,Foundation.NSError@)
 M:MetalKit.MTKTextureLoader.FromUrls(Foundation.NSUrl[],Foundation.NSDictionary,MetalKit.MTKTextureLoaderArrayCallback)
 M:MetalKit.MTKView.#ctor(CoreGraphics.CGRect,Metal.IMTLDevice)
 M:MetalKit.MTKView.Draw
@@ -14721,14 +14716,9 @@ M:ModelIO.MDLLightProbeIrradianceDataSource.GetSphericalHarmonicsCoefficients(Sy
 M:ModelIO.MDLMatrix4x4Array.#ctor(System.UIntPtr)
 M:ModelIO.MDLMatrix4x4Array.SetValues(CoreGraphics.NMatrix4[])
 M:ModelIO.MDLMatrix4x4Array.SetValues(CoreGraphics.NMatrix4d[])
-M:ModelIO.MDLMesh.CreateBox(System.Numerics.Vector3,CoreGraphics.NVector3i,ModelIO.MDLGeometryType,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
 M:ModelIO.MDLMesh.CreateCapsule(System.Numerics.Vector3,CoreGraphics.NVector2i,ModelIO.MDLGeometryType,System.Boolean,System.Int32,ModelIO.IMDLMeshBufferAllocator)
 M:ModelIO.MDLMesh.CreateCone(System.Numerics.Vector3,CoreGraphics.NVector2i,ModelIO.MDLGeometryType,System.Boolean,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
-M:ModelIO.MDLMesh.CreateCylindroid(System.Single,System.Numerics.Vector2,System.UIntPtr,System.UIntPtr,ModelIO.MDLGeometryType,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
-M:ModelIO.MDLMesh.CreateEllipsoid(System.Numerics.Vector3,System.UIntPtr,System.UIntPtr,ModelIO.MDLGeometryType,System.Boolean,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
-M:ModelIO.MDLMesh.CreateEllipticalCone(System.Single,System.Numerics.Vector2,System.UIntPtr,System.UIntPtr,ModelIO.MDLGeometryType,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
 M:ModelIO.MDLMesh.CreateHemisphere(System.Numerics.Vector3,CoreGraphics.NVector2i,ModelIO.MDLGeometryType,System.Boolean,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
-M:ModelIO.MDLMesh.CreatePlane(System.Numerics.Vector2,CoreGraphics.NVector2i,ModelIO.MDLGeometryType,ModelIO.IMDLMeshBufferAllocator)
 M:ModelIO.MDLMesh.CreateSphere(System.Numerics.Vector3,CoreGraphics.NVector2i,ModelIO.MDLGeometryType,System.Boolean,ModelIO.IMDLMeshBufferAllocator)
 M:ModelIO.MDLMesh.GenerateAmbientOcclusionTexture(CoreGraphics.NVector2i,System.IntPtr,System.Single,ModelIO.MDLObject[],System.String,System.String)
 M:ModelIO.MDLMesh.GenerateLightMapTexture(CoreGraphics.NVector2i,ModelIO.MDLLight[],ModelIO.MDLObject[],System.String,System.String)
@@ -15097,7 +15087,6 @@ M:NetworkExtension.NERelayManager.SaveToPreferences(System.Action{Foundation.NSE
 M:NetworkExtension.NERelayManager.SaveToPreferencesAsync
 M:NetworkExtension.NETransparentProxyManager.LoadAllFromPreferences(System.Action{NetworkExtension.NETransparentProxyManager[],Foundation.NSError})
 M:NetworkExtension.NETransparentProxyManager.LoadAllFromPreferencesAsync
-M:NetworkExtension.NETunnelProviderManager.CopyAppRules
 M:NetworkExtension.NETunnelProviderManager.CreatePerAppVpn
 M:NetworkExtension.NEUrlFilter.GetVerdict(Foundation.NSUrl,System.Action{NetworkExtension.NEUrlFilterVerdict})
 M:NetworkExtension.NEUrlFilter.GetVerdictAsync(Foundation.NSUrl)
@@ -22991,7 +22980,6 @@ P:AppKit.NSDictionaryController.InitialKey
 P:AppKit.NSDictionaryController.InitialValue
 P:AppKit.NSDictionaryController.LocalizedKeyDictionary
 P:AppKit.NSDictionaryController.LocalizedKeyTable
-P:AppKit.NSDictionaryController.NewObject
 P:AppKit.NSDictionaryControllerKeyValuePair.Key
 P:AppKit.NSDictionaryControllerKeyValuePair.LocalizedKey
 P:AppKit.NSDictionaryControllerKeyValuePair.Value
@@ -23793,7 +23781,6 @@ P:AppKit.NSObjectController.CanRemove
 P:AppKit.NSObjectController.Content
 P:AppKit.NSObjectController.EntityName
 P:AppKit.NSObjectController.FetchPredicate
-P:AppKit.NSObjectController.NewObject
 P:AppKit.NSObjectController.ObjectClass
 P:AppKit.NSObjectController.SelectedObjects
 P:AppKit.NSObjectController.Selection

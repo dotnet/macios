@@ -339,16 +339,21 @@ namespace MetalKit {
 			""")]
 		void FromCGImage (CGImage cgImage, [NullAllowed] MTKTextureLoaderOptions options, MTKTextureLoaderCallback completionHandler);
 
+		/// <summary>Loads a Metal texture from an image file.</summary>
+		/// <param name="url">The location of the image file.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Export ("newTextureWithContentsOfURL:options:error:"), Internal]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromUrl (NSUrl url, [NullAllowed] NSDictionary options, out NSError error);
 
-		/// <param name="url">The location of the image data to load.</param>
-		///         <param name="options">Options for loading the texture data.</param>
-		///         <param name="error">Contains the error, if one occurred.</param>
-		///         <summary>Creates a new Metal texture from the resource at the specified <paramref name="url" />.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Loads a Metal texture from an image file.</summary>
+		/// <param name="url">The location of the image file.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Wrap ("FromUrl (url, options.GetDictionary (), out error)")]
 		[return: NullAllowed]
 		IMTLTexture FromUrl (NSUrl url, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
@@ -381,42 +386,57 @@ namespace MetalKit {
 			""")]
 		void FromUrls (NSUrl [] urls, [NullAllowed] MTKTextureLoaderOptions options, MTKTextureLoaderArrayCallback completionHandler);
 
+		/// <summary>Loads Metal textures from image files.</summary>
+		/// <param name="urls">The locations of the image files.</param>
+		/// <param name="options">Options applied to every texture, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">An error for one failed load, or <see langword="null" /> if all textures load successfully.</param>
+		/// <returns>The loaded textures in the same order as <paramref name="urls" />, with <see langword="null" /> for each texture that could not be loaded.</returns>
 		[Export ("newTexturesWithContentsOfURLs:options:error:")]
+		[return: Release]
 		IMTLTexture [] FromUrls (NSUrl [] urls, [NullAllowed] NSDictionary options, out NSError error);
 
-		/// <param name="urls">The locations of the image data to load.</param>
-		///         <param name="options">Options for loading the texture data.</param>
-		///         <param name="error">Contains the error, if one occurred.</param>
-		///         <summary>Creates an array of new Metal textures from the resources at the specified <paramref name="urls" />.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Loads Metal textures from image files.</summary>
+		/// <param name="urls">The locations of the image files.</param>
+		/// <param name="options">Options applied to every texture, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">An error for one failed load, or <see langword="null" /> if all textures load successfully.</param>
+		/// <returns>The loaded textures in the same order as <paramref name="urls" />, with <see langword="null" /> for each texture that could not be loaded.</returns>
 		[Wrap ("FromUrls (urls, options.GetDictionary (), out error)")]
 		IMTLTexture [] FromUrls (NSUrl [] urls, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
 
+		/// <summary>Creates a Metal texture from image data.</summary>
+		/// <param name="data">The image data to load.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Export ("newTextureWithData:options:error:"), Internal]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromData (NSData data, [NullAllowed] NSDictionary options, out NSError error);
 
-		/// <param name="data">The texture data.</param>
-		///         <param name="options">Options for loading the texture data.</param>
-		///         <param name="error">Contains the error, if one occurred.</param>
-		///         <summary>Creates and returns a Metal texture from the specified image data and options.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a Metal texture from image data.</summary>
+		/// <param name="data">The image data to load.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Wrap ("FromData (data, options.GetDictionary (), out error)")]
 		[return: NullAllowed]
 		IMTLTexture FromData (NSData data, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
 
+		/// <summary>Creates a Metal texture from a Core Graphics image.</summary>
+		/// <param name="cgImage">The image to load.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Export ("newTextureWithCGImage:options:error:"), Internal]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromCGImage (CGImage cgImage, [NullAllowed] NSDictionary options, out NSError error);
 
-		/// <param name="cgImage">A Core Graphics image.</param>
-		///         <param name="options">Options for loading the texture data.</param>
-		///         <param name="error">Contains the error, if one occurred.</param>
-		///         <summary>Creates and returns a Metal texture from the specified Core Graphics image and options.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a Metal texture from a Core Graphics image.</summary>
+		/// <param name="cgImage">The image to load.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Wrap ("FromCGImage (cgImage, options.GetDictionary (), out error)")]
 		[return: NullAllowed]
 		IMTLTexture FromCGImage (CGImage cgImage, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
@@ -608,57 +628,72 @@ namespace MetalKit {
 			""")]
 		void FromTexture (MDLTexture texture, [NullAllowed] MTKTextureLoaderOptions options, MTKTextureLoaderCallback completionHandler);
 
+		/// <summary>Creates a Metal texture from a Model I/O texture.</summary>
+		/// <param name="texture">The texture to load.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Export ("newTextureWithMDLTexture:options:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromTexture (MDLTexture texture, [NullAllowed] NSDictionary options, out NSError error);
 
+		/// <summary>Creates a Metal texture from a Model I/O texture.</summary>
 		/// <param name="texture">The texture to load.</param>
-		///         <param name="options">Options for loading the texture data.</param>
-		///         <param name="error">Contains the error, if one occurred.</param>
-		///         <summary>Creates a new Metal texture from the specified <paramref name="texture" />.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Wrap ("FromTexture (texture, options.GetDictionary (), out error)")]
 		[return: NullAllowed]
 		IMTLTexture FromTexture (MDLTexture texture, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
 
-		/// <param name="name">To be added.</param>
-		/// <param name="scaleFactor">To be added.</param>
-		/// <param name="bundle">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		/// <param name="options">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		/// <param name="error">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Loads a Metal texture from a named texture or image asset.</summary>
+		/// <param name="name">The name of the asset in the asset catalog.</param>
+		/// <param name="scaleFactor">The scale factor of the asset variant to load.</param>
+		/// <param name="bundle">The bundle containing the asset, or <see langword="null" /> to use the main bundle.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Export ("newTextureWithName:scaleFactor:bundle:options:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromName (string name, nfloat scaleFactor, [NullAllowed] NSBundle bundle, [NullAllowed] NSDictionary options, out NSError error);
 
-		/// <param name="name">To be added.</param>
-		/// <param name="scaleFactor">To be added.</param>
-		/// <param name="bundle">To be added.</param>
-		/// <param name="options">To be added.</param>
-		/// <param name="error">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Loads a Metal texture from a named texture or image asset.</summary>
+		/// <param name="name">The name of the asset in the asset catalog.</param>
+		/// <param name="scaleFactor">The scale factor of the asset variant to load.</param>
+		/// <param name="bundle">The bundle containing the asset, or <see langword="null" /> to use the main bundle.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[Wrap ("FromName (name, scaleFactor, bundle, options.GetDictionary (), out error)")]
 		[return: NullAllowed]
 		IMTLTexture FromName (string name, nfloat scaleFactor, [NullAllowed] NSBundle bundle, [NullAllowed] MTKTextureLoaderOptions options, out NSError error);
 
+		/// <summary>Loads a Metal texture from a named asset for a display gamut.</summary>
+		/// <param name="name">The name of the texture or image asset in the asset catalog.</param>
+		/// <param name="scaleFactor">The scale factor of the asset variant to load.</param>
+		/// <param name="displayGamut">The display gamut of the asset variant to load.</param>
+		/// <param name="bundle">The bundle containing the asset, or <see langword="null" /> to use the main bundle.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
 		[Export ("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		IMTLTexture FromName (string name, nfloat scaleFactor, NSDisplayGamut displayGamut, [NullAllowed] NSBundle bundle, [NullAllowed] NSDictionary options, [NullAllowed] out NSError error);
 
+		/// <summary>Loads a Metal texture from a named asset for a display gamut.</summary>
+		/// <param name="name">The name of the texture or image asset in the asset catalog.</param>
+		/// <param name="scaleFactor">The scale factor of the asset variant to load.</param>
+		/// <param name="displayGamut">The display gamut of the asset variant to load.</param>
+		/// <param name="bundle">The bundle containing the asset, or <see langword="null" /> to use the main bundle.</param>
+		/// <param name="options">Texture loading options, or <see langword="null" /> to use the defaults.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The loaded texture, or <see langword="null" /> if loading fails.</returns>
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
@@ -728,9 +763,16 @@ namespace MetalKit {
 		NativeHandle Constructor (MDLMesh mesh, IMTLDevice device, out NSError error);
 
 		// generator does not like `out []` -> https://trello.com/c/sZYNalbB/524-generator-support-out
+		/// <summary>Creates Metal meshes from the meshes in a Model I/O asset.</summary>
+		/// <param name="asset">The asset containing the source meshes.</param>
+		/// <param name="device">The Metal device used to allocate the mesh buffers.</param>
+		/// <param name="sourceMeshes">On success, contains the Model I/O meshes corresponding to the returned Metal meshes.</param>
+		/// <param name="error">On failure, contains the error; otherwise, <see langword="null" />.</param>
+		/// <returns>The Metal meshes, or <see langword="null" /> if conversion fails.</returns>
 		[Internal] // there's another, manual, public API exposed
 		[Static]
 		[Export ("newMeshesFromAsset:device:sourceMeshes:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		MTKMesh [] FromAsset (MDLAsset asset, IMTLDevice device, out NSArray sourceMeshes, out NSError error);
 

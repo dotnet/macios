@@ -2190,9 +2190,12 @@ namespace NetworkExtension {
 		[Export ("forPerAppVPN")]
 		NETunnelProviderManager CreatePerAppVpn ();
 
+		/// <summary>Copies the rules that determine which apps use this VPN tunnel.</summary>
+		/// <returns>A copy of the app rules, or <see langword="null" />.</returns>
 		[NoTV]
 		[return: NullAllowed]
 		[Export ("copyAppRules")]
+		[return: Release]
 		NEAppRule [] CopyAppRules ();
 
 		// CopyAppRules was incorrectly bound to AppRules and it is only available on macOS

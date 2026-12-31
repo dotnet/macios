@@ -1593,73 +1593,122 @@ namespace ModelIO {
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		IntPtr InitMesh (MDLMesh mesh, int submeshIndex, uint subdivisionLevels, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a rectangular box mesh.</summary>
+		/// <param name="dimensions">The dimensions of the box.</param>
+		/// <param name="segments">The number of subdivisions along each axis.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new box mesh.</returns>
 		[Internal]
 		[Static]
 		[Export ("newBoxWithDimensions:segments:geometryType:inwardNormals:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh NewBoxWithDimensions (Vector3 dimensions, Vector3i segments, MDLGeometryType geometryType, bool inwardNormals, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a rectangular plane mesh.</summary>
+		/// <param name="dimensions">The dimensions of the plane.</param>
+		/// <param name="segments">The number of subdivisions along each axis of the plane.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new plane mesh.</returns>
 		[Static]
 		[Export ("newPlaneWithDimensions:segments:geometryType:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh CreatePlane (Vector2 dimensions, Vector2i segments, MDLGeometryType geometryType, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates an ellipsoid or half-ellipsoid mesh.</summary>
+		/// <param name="radii">The radii along the three axes.</param>
+		/// <param name="radialSegments">The number of segments around the mesh.</param>
+		/// <param name="verticalSegments">The number of segments along the vertical axis.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="hemisphere">Whether to generate only half of the ellipsoid.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new ellipsoid or half-ellipsoid mesh.</returns>
 		[Static]
 		[Export ("newEllipsoidWithRadii:radialSegments:verticalSegments:geometryType:inwardNormals:hemisphere:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh CreateEllipsoid (Vector3 radii, nuint radialSegments, nuint verticalSegments, MDLGeometryType geometryType, bool inwardNormals, bool hemisphere, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a cylinder mesh with an elliptical cross section.</summary>
+		/// <param name="height">The height of the cylinder.</param>
+		/// <param name="radii">The radii of the elliptical cross section.</param>
+		/// <param name="radialSegments">The number of segments around the cylinder.</param>
+		/// <param name="verticalSegments">The number of segments along the height.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new cylinder mesh.</returns>
 		[Static]
 		[Export ("newCylinderWithHeight:radii:radialSegments:verticalSegments:geometryType:inwardNormals:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh CreateCylindroid (float height, Vector2 radii, nuint radialSegments, nuint verticalSegments, MDLGeometryType geometryType, bool inwardNormals, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
-		/// <include file="../docs/api/ModelIO/MDLMesh.xml" path="/Documentation/Docs[@DocId='M:ModelIO.MDLMesh.CreateCapsule(System.Single,OpenTK.Vector2,System.nuint,System.nuint,System.nuint,ModelIO.MDLGeometryType,System.Boolean,ModelIO.IMDLMeshBufferAllocator)']/*" />
+		/// <summary>Creates a capsule mesh with a cylindrical body and rounded caps.</summary>
+		/// <param name="height">The height of the capsule.</param>
+		/// <param name="radii">The radii of the capsule's cross section.</param>
+		/// <param name="radialSegments">The number of segments around the capsule.</param>
+		/// <param name="verticalSegments">The number of segments along the cylindrical body.</param>
+		/// <param name="hemisphereSegments">The number of segments along each rounded cap.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new capsule mesh.</returns>
 		[Static]
 		[Export ("newCapsuleWithHeight:radii:radialSegments:verticalSegments:hemisphereSegments:geometryType:inwardNormals:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh CreateCapsule (float height, Vector2 radii, nuint radialSegments, nuint verticalSegments, nuint hemisphereSegments, MDLGeometryType geometryType, bool inwardNormals, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a cone mesh with an elliptical base.</summary>
+		/// <param name="height">The height of the cone.</param>
+		/// <param name="radii">The radii of the elliptical base.</param>
+		/// <param name="radialSegments">The number of segments around the cone.</param>
+		/// <param name="verticalSegments">The number of segments along the height.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new cone mesh.</returns>
 		[Static]
 		[Export ("newEllipticalConeWithHeight:radii:radialSegments:verticalSegments:geometryType:inwardNormals:allocator:")]
+		[return: Release]
 		[MarshalDirective (NativePrefix = "xamarin_simd__", Library = "__Internal")]
 		MDLMesh CreateEllipticalCone (float height, Vector2 radii, nuint radialSegments, nuint verticalSegments, MDLGeometryType geometryType, bool inwardNormals, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a regular icosahedron mesh.</summary>
 		/// <param name="radius">The radius of the icosahedron.</param>
-		///         <param name="inwardNormals">Whether to generate inward-pointing normals.</param>
-		///         <param name="allocator">
-		///           <para>The allocator to use instead of the default, internal allocator.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		///         <summary>Creates a regular icosohedron with the specified radius.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new icosahedron mesh.</returns>
 		[Static]
 		[Export ("newIcosahedronWithRadius:inwardNormals:allocator:")]
+		[return: Release]
 		MDLMesh CreateIcosahedron (float radius, bool inwardNormals, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
+		/// <summary>Creates a regular icosahedron mesh with the specified primitive type.</summary>
 		/// <param name="radius">The radius of the icosahedron.</param>
-		///         <param name="inwardNormals">Whether to generate inward-pointing normals.</param>
-		///         <param name="geometryType">Whether to create triangles, quadrilaterals, or lines.</param>
-		///         <param name="allocator">
-		///           <para>The allocator to use instead of the default, internal allocator.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		///         <summary>Creates a regular icosahedron from the specified parameters.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <param name="inwardNormals">Whether the normals point inward.</param>
+		/// <param name="geometryType">The primitive type used to build the mesh.</param>
+		/// <param name="allocator">The mesh buffer allocator, or <see langword="null" /> to use the default allocator.</param>
+		/// <returns>A new icosahedron mesh.</returns>
 		[Static]
 		[Export ("newIcosahedronWithRadius:inwardNormals:geometryType:allocator:")]
+		[return: Release]
 		MDLMesh CreateIcosahedron (float radius, bool inwardNormals, MDLGeometryType geometryType, [NullAllowed] IMDLMeshBufferAllocator allocator);
 
-		/// <param name="mesh">To be added.</param>
-		/// <param name="submeshIndex">To be added.</param>
-		/// <param name="subdivisionLevels">To be added.</param>
-		/// <summary>Subdivides the indexed submesh within the specified mesh, the specified number of times.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a mesh by subdividing a submesh of an existing mesh.</summary>
+		/// <param name="mesh">The source mesh.</param>
+		/// <param name="submeshIndex">The index of the submesh to subdivide.</param>
+		/// <param name="subdivisionLevels">The number of subdivision steps to perform.</param>
+		/// <returns>The subdivided mesh, or <see langword="null" /> if subdivision is not possible.</returns>
 		[Static]
 		[Export ("newSubdividedMesh:submeshIndex:subdivisionLevels:")]
+		[return: Release]
 		[return: NullAllowed]
 		MDLMesh CreateSubdividedMesh (MDLMesh mesh, nuint submeshIndex, nuint subdivisionLevels);
 
@@ -1797,60 +1846,60 @@ namespace ModelIO {
 
 	[Protocol]
 	interface MDLMeshBufferAllocator {
-		/// <param name="capacity">To be added.</param>
-		/// <summary>Creates and returns a new mesh buffer zone with the specified  <paramref name="capacity" />.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a memory zone for allocating mesh buffers.</summary>
+		/// <param name="capacity">The total capacity of the zone, in bytes.</param>
+		/// <returns>A new mesh buffer zone.</returns>
 		[Abstract]
 		[Export ("newZone:")]
+		[return: Release]
 		IMDLMeshBufferZone CreateZone (nuint capacity);
 
-		/// <param name="sizes">To be added.</param>
-		/// <param name="types">To be added.</param>
-		/// <summary>Creates a new zone that is large enough to contain buffers from the list of sizes and corresponding types.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a memory zone large enough for the specified buffers, including any required alignment.</summary>
+		/// <param name="sizes">The size of each buffer, in bytes.</param>
+		/// <param name="types">The <see cref="MDLMeshBufferType" /> value for each corresponding buffer size.</param>
+		/// <returns>A new zone with capacity for all the specified buffers.</returns>
 		[Abstract]
 		[Export ("newZoneForBuffersWithSize:andType:")]
+		[return: Release]
 		IMDLMeshBufferZone CreateZone (NSNumber [] sizes, NSNumber [] types);
 
-		/// <param name="length">To be added.</param>
-		/// <param name="type">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Allocates a mesh buffer in the default zone.</summary>
+		/// <param name="length">The size of the buffer, in bytes.</param>
+		/// <param name="type">The intended use of the buffer.</param>
+		/// <returns>A new mesh buffer.</returns>
 		[Abstract]
 		[Export ("newBuffer:type:")]
+		[return: Release]
 		IMDLMeshBuffer CreateBuffer (nuint length, MDLMeshBufferType type);
 
-		/// <param name="data">To be added.</param>
-		/// <param name="type">To be added.</param>
-		/// <summary>Creates a new buffer from the specified data, of the specified type, in the default zone of the implementor.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Allocates a mesh buffer in the default zone and fills it with data.</summary>
+		/// <param name="data">The data to copy into the buffer.</param>
+		/// <param name="type">The intended use of the buffer.</param>
+		/// <returns>A new mesh buffer containing the supplied data.</returns>
 		[Abstract]
 		[Export ("newBufferWithData:type:")]
+		[return: Release]
 		IMDLMeshBuffer CreateBuffer (NSData data, MDLMeshBufferType type);
 
-		/// <param name="zone">To be added.</param>
-		/// <param name="length">To be added.</param>
-		/// <param name="type">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Allocates a mesh buffer in a specified zone.</summary>
+		/// <param name="zone">The zone to allocate from, or <see langword="null" /> to use the default zone.</param>
+		/// <param name="length">The size of the buffer, in bytes.</param>
+		/// <param name="type">The intended use of the buffer.</param>
+		/// <returns>A new mesh buffer, or <see langword="null" /> if allocation fails.</returns>
 		[Abstract]
 		[Export ("newBufferFromZone:length:type:")]
+		[return: Release]
 		[return: NullAllowed]
 		IMDLMeshBuffer CreateBuffer ([NullAllowed] IMDLMeshBufferZone zone, nuint length, MDLMeshBufferType type);
 
-		/// <param name="zone">To be added.</param>
-		/// <param name="data">To be added.</param>
-		/// <param name="type">To be added.</param>
-		/// <summary>Creates a new buffer from the specified data, of the specified type, in the specified zone.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Allocates a mesh buffer in a specified zone and fills it with data.</summary>
+		/// <param name="zone">The zone to allocate from, or <see langword="null" /> to use the default zone.</param>
+		/// <param name="data">The data to copy into the buffer.</param>
+		/// <param name="type">The intended use of the buffer.</param>
+		/// <returns>A new mesh buffer containing the data, or <see langword="null" /> if allocation fails.</returns>
 		[Abstract]
 		[Export ("newBufferFromZone:data:type:")]
+		[return: Release]
 		[return: NullAllowed]
 		IMDLMeshBuffer CreateBuffer ([NullAllowed] IMDLMeshBufferZone zone, NSData data, MDLMeshBufferType type);
 	}

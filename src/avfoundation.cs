@@ -20359,8 +20359,12 @@ namespace AVFoundation {
 		[Export ("initWithItems:timeRange:")]
 		NativeHandle Constructor (AVMetadataItem [] items, CMTimeRange timeRange);
 
+		/// <summary>Creates a format description for the metadata items in this group.</summary>
+		/// <returns>A format description for the items in the group, or <see langword="null" />.</returns>
+		/// <remarks>Each metadata item must have a data type. This method raises a native exception if an item has no data type.</remarks>
 		[return: NullAllowed]
 		[Export ("copyFormatDescription")]
+		[return: Release]
 		CMFormatDescription CopyFormatDescription ();
 
 		[Export ("initWithSampleBuffer:")]

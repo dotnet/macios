@@ -192,11 +192,12 @@ namespace CoreData {
 		[Export ("save:")]
 		bool Save (out NSError error);
 
-		/// <param name="managedObject">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a cache node containing the persistent values of a managed object.</summary>
+		/// <param name="managedObject">The managed object whose values the node represents.</param>
+		/// <returns>A new cache node for <paramref name="managedObject" />.</returns>
+		/// <remarks>Subclasses must override this method to create and populate the node.</remarks>
 		[Export ("newCacheNodeForManagedObject:")]
+		[return: Release]
 		NSAtomicStoreCacheNode NewCacheNodeForManagedObject (NSManagedObject managedObject);
 
 		/// <param name="node">To be added.</param>
@@ -253,11 +254,12 @@ namespace CoreData {
 		[Export ("objectIDForEntity:referenceObject:")]
 		NSManagedObjectID ObjectIDForEntity (NSEntityDescription entity, NSObject data);
 
-		/// <param name="managedObject">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a unique reference value for a managed object in this store.</summary>
+		/// <param name="managedObject">The managed object to identify.</param>
+		/// <returns>A reference value that uniquely identifies <paramref name="managedObject" /> in the store.</returns>
+		/// <remarks>Subclasses must override this method to provide reference values for their storage format.</remarks>
 		[Export ("newReferenceObjectForManagedObject:")]
+		[return: Release]
 		NSAtomicStore NewReferenceObjectForManagedObject (NSManagedObject managedObject);
 
 		/// <param name="objectID">To be added.</param>
@@ -1393,27 +1395,30 @@ namespace CoreData {
 		[return: NullAllowed]
 		NSObject ExecuteRequest (NSPersistentStoreRequest request, [NullAllowed] NSManagedObjectContext context, out NSError error);
 
-		/// <param name="forObjectId">To be added.</param>
-		///         <param name="context">To be added.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>Returns a <see cref="CoreData.NSIncrementalStoreNode" /> for the persistent external values of the identified object and reports any errors in <paramref name="error" />.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Loads the persistent values of the identified object.</summary>
+		/// <param name="forObjectId">The identifier of the object to load.</param>
+		/// <param name="context">The managed object context requesting the values.</param>
+		/// <param name="error">On failure, contains an error describing why the values could not be loaded.</param>
+		/// <returns>A node containing the object's values, or <see langword="null" /> if loading fails.</returns>
+		/// <remarks>Subclasses must override this method. The node should include all attribute values and may include to-one relationships as object identifiers.</remarks>
 		[Export ("newValuesForObjectWithID:withContext:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		NSIncrementalStoreNode NewValues (NSManagedObjectID forObjectId, NSManagedObjectContext context, out NSError error);
 
-		/// <param name="forRelationship">To be added.</param>
-		///         <param name="forObjectI">To be added.</param>
-		///         <param name="context">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		///         <param name="error">To be added.</param>
-		///         <summary>Returns a new relationship for the specified relationship data.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Loads a relationship value for the identified object.</summary>
+		/// <param name="forRelationship">The relationship to load.</param>
+		/// <param name="forObjectI">The identifier of the object that owns the relationship.</param>
+		/// <param name="context">The requesting managed object context, or <see langword="null" />.</param>
+		/// <param name="error">On failure, contains an error describing why the relationship could not be loaded.</param>
+		/// <returns>
+		///   An object identifier for a to-one relationship, <see cref="NSNull" /> for an empty to-one relationship,
+		///   or a set or array of object identifiers for a to-many relationship.
+		///   Returns <see langword="null" /> if loading fails.
+		/// </returns>
+		/// <remarks>Subclasses must override this method.</remarks>
 		[Export ("newValueForRelationship:forObjectWithID:withContext:error:")]
+		[return: Release]
 		[return: NullAllowed]
 		NSObject NewValue (NSRelationshipDescription forRelationship, NSManagedObjectID forObjectI, [NullAllowed] NSManagedObjectContext context, out NSError error);
 
@@ -1446,12 +1451,13 @@ namespace CoreData {
 		[Export ("managedObjectContextDidUnregisterObjectsWithIDs:")]
 		void ManagedObjectContextDidUnregisterObjectsWithIds (NSObject [] objectIds);
 
-		/// <param name="forEntity">To be added.</param>
-		///         <param name="referenceObject">To be added.</param>
-		///         <summary>Developers should not override this method. Returns a new ID for the entity and description.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates an object identifier for an entity and a store-specific reference value.</summary>
+		/// <param name="forEntity">The entity of the object to identify.</param>
+		/// <param name="referenceObject">The value that uniquely identifies the object in this store.</param>
+		/// <returns>A new object identifier containing the entity and reference value.</returns>
+		/// <remarks>Subclasses should use this method rather than override it.</remarks>
 		[Export ("newObjectIDForEntity:referenceObject:")]
+		[return: Release]
 		NSManagedObjectID NewObjectIdFor (NSEntityDescription forEntity, NSObject referenceObject);
 
 		/// <param name="objectId">To be added.</param>
@@ -3653,11 +3659,11 @@ namespace CoreData {
 			""")]
 		void LoadPersistentStores (Action<NSPersistentStoreDescription, NSError> block);
 
-		/// <summary>Creates and returns a private managed object context.</summary>
-		///         <value>A private managed object context.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a managed object context that runs on a private queue.</summary>
+		/// <value>A new private-queue context associated with this container's persistent store coordinator.</value>
+		/// <remarks>Each access creates a new context. Use the context's <c>Perform</c> or <c>PerformAndWait</c> method to access its managed objects.</remarks>
 		[Export ("newBackgroundContext")]
-		NSManagedObjectContext NewBackgroundContext { get; }
+		NSManagedObjectContext NewBackgroundContext { [return: Release] get; }
 
 		/// <param name="block">The code to perform.</param>
 		///         <summary>Performs background task that is represented by <paramref name="block" /> on the managed object context that was passed to it.</summary>

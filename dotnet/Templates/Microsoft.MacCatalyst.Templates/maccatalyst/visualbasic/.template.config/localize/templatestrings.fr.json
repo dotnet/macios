@@ -2,11 +2,11 @@
   "author": "Microsoft",
   "name": "Application Mac Catalyst",
   "description": "Projet de création d’une application Mac Catalyst .NET",
-  "symbols/bundleId/displayName": "Bundle ID",
+  "symbols/bundleId/displayName": "ID d’offre groupée",
   "symbols/bundleId/description": "Remplace CFBundleIdentifier dans Info.plist",
-  "symbols/minOSVersion/displayName": "Minimum OS version",
+  "symbols/minOSVersion/displayName": "Version minimale du système d'exploitation",
   "symbols/minOSVersion/description": "Remplace SupportedOSPlatformVersion dans le fichier projet",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/description": "Infrastructure cible du projet.",
+  "symbols/Framework/choices/net12.0-maccatalyst/description": "Cible net12.0-maccatalyst",
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "Cible net11.0-maccatalyst"
 }

@@ -24,21 +24,19 @@ using LAContext = Foundation.NSObject;
 namespace AuthenticationServices {
 
 	/// <summary>Enumerates error codes associated with authentication service store requests.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Native]
 	[ErrorDomain ("ASCredentialIdentityStoreErrorDomain")]
 	public enum ASCredentialIdentityStoreErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because of an internal error.</summary>
 		InternalError = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is disabled.</summary>
 		StoreDisabled = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed because the credential identity store is busy. Try the operation again later.</summary>
 		StoreBusy = 2,
 	}
 
 	/// <summary>Error codes associated with Authentication Services extensions.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Native]
 	[ErrorDomain ("ASExtensionErrorDomain")]
@@ -51,6 +49,7 @@ namespace AuthenticationServices {
 		UserInteractionRequired = 100,
 		/// <summary>The identity could not be found.</summary>
 		CredentialIdentityNotFound = 101,
+		/// <summary>A passkey registration request was rejected because one of the request's excluded credentials matches a known passkey.</summary>
 		MatchedExcludedCredential = 102,
 	}
 
@@ -62,13 +61,11 @@ namespace AuthenticationServices {
 		// on tvOS and watchOS (which is incorrect)
 		[NoTV]
 		[NoMac, iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("ASExtensionLocalizedFailureReasonErrorKey")]
 		NSString LocalizedFailureReasonErrorKey { get; }
 	}
 
 	/// <summary>Enumerates the types of service identified.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Native]
 	public enum ASCredentialServiceIdentifierType : long {
@@ -82,20 +79,20 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates errors associated with a <see cref="AuthenticationServices.ASWebAuthenticationSession" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[TV (16, 0)]
-	[MacCatalyst (13, 1)]
 	[Native]
 	[ErrorDomain ("ASWebAuthenticationSessionErrorDomain")]
 	public enum ASWebAuthenticationSessionErrorCode : long {
 		/// <summary>The login was cancelled.</summary>
 		CanceledLogin = 1,
+		/// <summary>The session didn't have a presentation context provider when <see cref="AuthenticationServices.ASWebAuthenticationSession.Start" /> was called.</summary>
 		PresentationContextNotProvided = 2,
+		/// <summary>The presentation context can't show the authentication UI. On iOS, make sure the window is in a foreground scene.</summary>
 		PresentationContextInvalid = 3,
 	}
 
 	/// <summary>Enumerates the options for an authorization controller request.</summary>
-	[Flags, NoTV, iOS (16, 0), MacCatalyst (16, 0)]
+	[Flags, NoTV, iOS (16, 0)]
 	[Native]
 	public enum ASAuthorizationControllerRequestOptions : ulong {
 		/// <summary>Only shows credentials that are available right away, and fails if there aren't any.</summary>
@@ -180,7 +177,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates whether a web browser may manage public key credentials.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (16, 4)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum ASAuthorizationWebBrowserPublicKeyCredentialManagerAuthorizationState : long {
 		/// <summary>The user authorized the browser.</summary>
@@ -192,7 +189,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the types of credential requests.</summary>
-	[NoTV, iOS (17, 0), MacCatalyst (14, 0)]
+	[NoTV, iOS (17, 0)]
 	[Native]
 	public enum ASCredentialRequestType : long {
 		/// <summary>A request for a password.</summary>
@@ -245,7 +242,6 @@ namespace AuthenticationServices {
 	delegate void ASCredentialIdentityStoreGetCredentialIdentitiesHandler (IASCredentialIdentity [] credentialIdentities);
 
 	/// <summary>A class whose shared instance (see <see cref="AuthenticationServices.ASCredentialIdentityStore.SharedStore" />) holds credentials across providers.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
@@ -333,23 +329,22 @@ namespace AuthenticationServices {
 		void ReplaceCredentialIdentities (ASPasswordCredentialIdentity [] newCredentialIdentities, [NullAllowed] ASCredentialIdentityStoreCompletionHandler completion);
 
 		[Async]
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("saveCredentialIdentityEntries:completion:")]
 		void SaveCredentialIdentityEntries (IASCredentialIdentity [] credentialIdentities, [NullAllowed] Action<bool, NSError> completion);
 
 		[Async]
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("replaceCredentialIdentityEntries:completion:")]
 		void ReplaceCredentialIdentityEntries (IASCredentialIdentity [] newCredentialIdentities, [NullAllowed] Action<bool, NSError> completion);
 
 		[Async]
-		[iOS (17, 0), MacCatalyst (17, 0)]
+		[iOS (17, 0)]
 		[Export ("removeCredentialIdentityEntries:completion:")]
 		void RemoveCredentialIdentityEntries (IASCredentialIdentity [] credentialIdentities, [NullAllowed] Action<bool, NSError> completion);
 	}
 
 	/// <summary>Data related to the availability and capability of the credential identity store.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
@@ -371,7 +366,6 @@ namespace AuthenticationServices {
 	delegate void ASCredentialProviderExtensionRequestCompletionHandler (bool expired);
 
 	/// <summary>An <see cref="NSExtensionContext" /> subclass that provides context for a credential provider.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSExtensionContext))]
 	[DisableDefaultCtor]
@@ -394,12 +388,12 @@ namespace AuthenticationServices {
 		void CancelRequest (NSError error);
 
 		[Async]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("completeRegistrationRequestWithSelectedPasskeyCredential:completionHandler:")]
 		void CompleteRegistrationRequest (ASPasskeyRegistrationCredential credential, [NullAllowed] Action<bool> completionHandler);
 
 		[Async]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("completeAssertionRequestWithSelectedPasskeyCredential:completionHandler:")]
 		void CompleteAssertionRequest (ASPasskeyAssertionCredential credential, [NullAllowed] Action<bool> completionHandler);
 
@@ -425,7 +419,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Holds the identification for a credential service.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
@@ -469,7 +462,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Associates a <see cref="AuthenticationServices.ASPasswordCredentialIdentity.User" /> string with a record in the developer's credential database.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
@@ -519,7 +511,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>System-provided standard <see cref="UIViewController" /> for presenting a credential provider extension.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (UIViewController))]
 	interface ASCredentialProviderViewController {
@@ -558,19 +549,19 @@ namespace AuthenticationServices {
 		[Export ("prepareInterfaceForExtensionConfiguration")]
 		void PrepareInterfaceForExtensionConfiguration ();
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("prepareCredentialListForServiceIdentifiers:requestParameters:")]
 		void PrepareCredentialList (ASCredentialServiceIdentifier [] serviceIdentifiers, ASPasskeyCredentialRequestParameters requestParameters);
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("provideCredentialWithoutUserInteractionForRequest:")]
 		void ProvideCredentialWithoutUserInteraction (IASCredentialRequest credentialRequest);
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("prepareInterfaceToProvideCredentialForRequest:")]
 		void PrepareInterfaceToProvideCredential (IASCredentialRequest credentialRequest);
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("prepareInterfaceForPasskeyRegistration:")]
 		void PrepareInterfaceForPasskeyRegistration (IASCredentialRequest registrationRequest);
 
@@ -621,7 +612,6 @@ namespace AuthenticationServices {
 
 	/// <summary>Associates a username and a password.</summary>
 	/// <remarks>To be added.</remarks>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPasswordCredential : NSCopying, NSSecureCoding, ASAuthorizationCredential {
@@ -663,7 +653,6 @@ namespace AuthenticationServices {
 	/// <summary>Manages a one-time Safari login experience for the developer's app.</summary>
 	/// <remarks>To be added.</remarks>
 	[TV (16, 0)]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASWebAuthenticationSession {
@@ -695,16 +684,13 @@ namespace AuthenticationServices {
 		///   <para>After the initial call to this method, subsequent calls have no effect.</para>
 		/// </remarks>
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("cancel")]
 		void Cancel ();
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("presentationContextProvider", ArgumentSemantic.Weak)]
 		IASWebAuthenticationPresentationContextProviding PresentationContextProvider { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("prefersEphemeralWebBrowserSession")]
 		bool PrefersEphemeralWebBrowserSession { get; set; }
 
@@ -713,12 +699,10 @@ namespace AuthenticationServices {
 		NSDictionary AdditionalHeaderFields { get; set; }
 
 		[iOS (13, 4)]
-		[MacCatalyst (13, 1)]
 		[Export ("canStart")]
 		bool CanStart { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorization {
@@ -739,7 +723,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the information an app can request about the user.</summary>
-	[MacCatalyst (13, 1)]
 	enum ASAuthorizationScope {
 		/// <summary>The user's full name.</summary>
 		[Field ("ASAuthorizationScopeFullName")]
@@ -750,7 +733,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates whether a user is likely a real person.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASUserDetectionStatus : long {
 		/// <summary>The system doesn't support detecting this.</summary>
@@ -762,7 +744,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates whether large blob support is required for a credential.</summary>
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement : long {
 		/// <summary>Large blob support is required.</summary>
@@ -772,7 +754,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the large blob operations of an assertion request.</summary>
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation : long {
 		/// <summary>Reads the large blob.</summary>
@@ -782,7 +764,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates whether a credential request came from a different origin.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum ASPublicKeyCredentialClientDataCrossOriginValue : long {
 		/// <summary>The cross-origin value isn't set.</summary>
@@ -794,7 +776,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the types of authenticator attachment for a public key credential.</summary>
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum ASAuthorizationPublicKeyCredentialAttachment : long {
 		/// <summary>The authenticator is built into the device.</summary>
@@ -833,7 +815,6 @@ namespace AuthenticationServices {
 		NotChild,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "ASAuthorizationAppleIDCredential")]
 	[DisableDefaultCtor]
 	interface ASAuthorizationAppleIdCredential : ASAuthorizationCredential {
@@ -869,7 +850,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the states of an Apple ID credential.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdProviderCredentialState : long {
 		/// <summary>The user revoked the authorization.</summary>
@@ -882,7 +862,6 @@ namespace AuthenticationServices {
 		Transferred,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject), Name = "ASAuthorizationAppleIDProvider")]
 	interface ASAuthorizationAppleIdProvider : ASAuthorizationProvider {
 
@@ -898,7 +877,6 @@ namespace AuthenticationServices {
 		NSString CredentialRevokedNotification { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ASAuthorizationOpenIdRequest), Name = "ASAuthorizationAppleIDRequest")]
 	[DisableDefaultCtor] // NSInvalidArgumentException Reason: -[ASAuthorizationAppleIDRequest init]: unrecognized selector sent to instance 0x600002ff8b40 
 	interface ASAuthorizationAppleIdRequest {
@@ -909,7 +887,6 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationControllerDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	[Model]
 	[BaseType (typeof (NSObject))]
@@ -928,7 +905,6 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationControllerPresentationContextProviding { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface ASAuthorizationControllerPresentationContextProviding {
 
@@ -937,7 +913,6 @@ namespace AuthenticationServices {
 		UIWindow GetPresentationAnchor (ASAuthorizationController controller);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationController {
@@ -956,7 +931,6 @@ namespace AuthenticationServices {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("presentationContextProvider", ArgumentSemantic.Weak)]
 		IASAuthorizationControllerPresentationContextProviding PresentationContextProvider { get; set; }
 
@@ -972,24 +946,20 @@ namespace AuthenticationServices {
 		void PerformAutoFillAssistedRequests ();
 
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("performRequestsWithOptions:")]
 		void PerformRequests (ASAuthorizationControllerRequestOptions options);
 
 		[TV (18, 0), iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Export ("cancel")]
 		void Cancel ();
 	}
 
 	interface IASAuthorizationCredential { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface ASAuthorizationCredential : NSCopying, NSSecureCoding { }
 
 	/// <summary>Enumerates the errors that can occur during an authorization request.</summary>
-	[MacCatalyst (13, 1)]
 	[ErrorDomain ("ASAuthorizationErrorDomain")]
 	[Native]
 	public enum ASAuthorizationError : long {
@@ -1018,7 +988,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the operations of an authorization request.</summary>
-	[MacCatalyst (13, 1)]
 	enum ASAuthorizationOperation {
 		/// <summary>An implicit operation, where the system picks the operation.</summary>
 		[Field ("ASAuthorizationOperationImplicit")]
@@ -1037,7 +1006,6 @@ namespace AuthenticationServices {
 		Logout,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ASAuthorizationRequest), Name = "ASAuthorizationOpenIDRequest")]
 	[DisableDefaultCtor] // NSInvalidArgumentException Reason: -[ASAuthorizationOpenIDRequest init]: unrecognized selector sent to instance 0x600002ff0660 
 	interface ASAuthorizationOpenIdRequest {
@@ -1057,7 +1025,6 @@ namespace AuthenticationServices {
 		NSString RequestedOperation { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationPasswordProvider : ASAuthorizationProvider {
 
@@ -1065,7 +1032,6 @@ namespace AuthenticationServices {
 		ASAuthorizationPasswordRequest CreateRequest ();
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ASAuthorizationRequest))]
 	// Name: NSInvalidArgumentException Reason: -[ASAuthorizationPasswordRequest init]: unrecognized selector sent to instance 0x6000005f2dc0
 	[DisableDefaultCtor]
@@ -1073,11 +1039,9 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationProvider { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface ASAuthorizationProvider { }
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[Protocol]
 	interface ASAuthorizationProviderExtensionAuthorizationRequestHandler {
@@ -1091,7 +1055,6 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the operations of an authorization provider.</summary>
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	enum ASAuthorizationProviderAuthorizationOperation {
 		// no value yet - but we must handle `nil` as a default value
@@ -1102,18 +1065,15 @@ namespace AuthenticationServices {
 
 		/// <summary>The configuration was removed.</summary>
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationConfigurationRemoved")]
 		ConfigurationRemoved,
 
 		/// <summary>A direct request.</summary>
 		[NoTV, iOS (16, 0)]
-		[MacCatalyst (16, 0)]
 		[Field ("ASAuthorizationProviderAuthorizationOperationDirectRequest")]
 		DirectRequest,
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[NoTV]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationProviderExtensionAuthorizationRequest {
@@ -1136,7 +1096,7 @@ namespace AuthenticationServices {
 		[Export ("completeWithError:")]
 		void Complete (NSError error);
 
-		[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+		[NoTV, iOS (15, 0)]
 		[Export ("completeWithAuthorizationResult:")]
 		void Complete (ASAuthorizationProviderExtensionAuthorizationResult authorizationResult);
 
@@ -1172,21 +1132,18 @@ namespace AuthenticationServices {
 		NSDictionary AuthorizationOptions { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("callerManaged")]
 		bool CallerManaged { [Bind ("isCallerManaged")] get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("callerTeamIdentifier")]
 		string CallerTeamIdentifier { get; }
 
 		[iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("localizedCallerDisplayName")]
 		string LocalizedCallerDisplayName { get; }
 
-		[iOS (15, 4), MacCatalyst (15, 4)]
+		[iOS (15, 4)]
 		[Export ("userInterfaceEnabled")]
 		bool UserInterfaceEnabled { [Bind ("isUserInterfaceEnabled")] get; }
 
@@ -1201,7 +1158,6 @@ namespace AuthenticationServices {
 
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationRequest : NSCopying, NSSecureCoding {
@@ -1215,7 +1171,6 @@ namespace AuthenticationServices {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSingleSignOnCredential : ASAuthorizationCredential {
@@ -1236,13 +1191,12 @@ namespace AuthenticationServices {
 		[NullAllowed, Export ("authenticatedResponse", ArgumentSemantic.Copy)]
 		NSHttpUrlResponse AuthenticatedResponse { get; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("privateKeys")]
 		SecKey [] PrivateKeys { get; }
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSingleSignOnProvider : ASAuthorizationProvider {
@@ -1262,7 +1216,6 @@ namespace AuthenticationServices {
 	}
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (ASAuthorizationOpenIdRequest))]
 	[DisableDefaultCtor] // NSInvalidArgumentException Reason: -[ASAuthorizationSingleSignOnRequest init]: unrecognized selector sent to instance 0x60000095aa60
 	interface ASAuthorizationSingleSignOnRequest {
@@ -1270,13 +1223,12 @@ namespace AuthenticationServices {
 		[Export ("authorizationOptions", ArgumentSemantic.Copy)]
 		NSUrlQueryItem [] AuthorizationOptions { get; set; }
 
-		[iOS (15, 0), MacCatalyst (15, 0)]
+		[iOS (15, 0)]
 		[Export ("userInterfaceEnabled")]
 		bool UserInterfaceEnabled { [Bind ("isUserInterfaceEnabled")] get; set; }
 	}
 
 	/// <summary>Enumerates the types of the Sign in with Apple button, which determine its text.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonType : long {
 		/// <summary>The button says "Sign in with Apple".</summary>
@@ -1285,14 +1237,12 @@ namespace AuthenticationServices {
 		Continue,
 		/// <summary>The button says "Sign up with Apple".</summary>
 		[TV (13, 2), iOS (13, 2)]
-		[MacCatalyst (13, 1)]
 		SignUp,
 		/// <summary>The default button type. This is the same as <see cref="ASAuthorizationAppleIdButtonType.SignIn" />.</summary>
 		Default = SignIn,
 	}
 
 	/// <summary>Enumerates the styles of the Sign in with Apple button.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum ASAuthorizationAppleIdButtonStyle : long {
 		/// <summary>A white button with black text.</summary>
@@ -1303,7 +1253,6 @@ namespace AuthenticationServices {
 		Black = 2,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (UIControl), Name = "ASAuthorizationAppleIDButton")]
 	[DisableDefaultCtor]
 #if MONOMAC
@@ -1321,7 +1270,6 @@ namespace AuthenticationServices {
 		NativeHandle Constructor (ASAuthorizationAppleIdButtonType type, ASAuthorizationAppleIdButtonStyle style);
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Export ("cornerRadius")]
 		nfloat CornerRadius { get; set; }
 	}
@@ -1329,7 +1277,6 @@ namespace AuthenticationServices {
 	interface IASWebAuthenticationPresentationContextProviding { }
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface ASWebAuthenticationPresentationContextProviding {
 
@@ -1340,7 +1287,6 @@ namespace AuthenticationServices {
 
 	interface IASWebAuthenticationSessionRequestDelegate { }
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[NoTV]
 	[NoiOS]
 	[Protocol]
@@ -1372,7 +1318,6 @@ namespace AuthenticationServices {
 		void CancelWebAuthenticationSessionRequest (ASWebAuthenticationSessionRequest request);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 13, 0)]
 	[NoTV]
 	[NoiOS]
 	[BaseType (typeof (NSObject))]
@@ -1448,7 +1393,6 @@ namespace AuthenticationServices {
 	}
 
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (NSObject))]
@@ -1458,7 +1402,6 @@ namespace AuthenticationServices {
 
 	interface IASAccountAuthenticationModificationControllerDelegate { }
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[Protocol]
@@ -1475,7 +1418,6 @@ namespace AuthenticationServices {
 
 	interface IASAccountAuthenticationModificationControllerPresentationContextProviding { }
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[Protocol]
@@ -1486,7 +1428,6 @@ namespace AuthenticationServices {
 		UIWindow GetPresentationAnchor (ASAccountAuthenticationModificationController controller);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (NSObject))]
@@ -1506,7 +1447,6 @@ namespace AuthenticationServices {
 		void PerformRequest (ASAccountAuthenticationModificationRequest request);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (NSExtensionContext))]
@@ -1527,7 +1467,6 @@ namespace AuthenticationServices {
 		void CancelRequest (NSError error);
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (ASAccountAuthenticationModificationRequest))]
@@ -1547,7 +1486,6 @@ namespace AuthenticationServices {
 		NSDictionary UserInfo { get; }
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (ASAccountAuthenticationModificationRequest))]
@@ -1567,7 +1505,6 @@ namespace AuthenticationServices {
 		NSDictionary UserInfo { get; }
 	}
 
-	[Introduced (PlatformName.MacCatalyst, 14, 0)]
 	[iOS (14, 0)]
 	[NoTV, NoMac]
 	[BaseType (typeof (UIViewController))]
@@ -1592,7 +1529,7 @@ namespace AuthenticationServices {
 		void CancelRequest ();
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+	[iOS (15, 0), NoTV]
 	[Static]
 	interface ASAuthorizationPublicKeyCredentialAttestationKind {
 		[Field ("ASAuthorizationPublicKeyCredentialAttestationKindNone")]
@@ -1609,7 +1546,7 @@ namespace AuthenticationServices {
 	}
 
 #if !XAMCORE_5_0
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Static]
 	interface ASAuthorizationPublicKeyCredentialUserVerificationPreference {
 		[Field ("ASAuthorizationPublicKeyCredentialUserVerificationPreferencePreferred")]
@@ -1624,7 +1561,7 @@ namespace AuthenticationServices {
 #endif
 
 	/// <summary>Enumerates whether user verification is wanted for a public key credential.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 #if XAMCORE_5_0
 	enum ASAuthorizationPublicKeyCredentialUserVerificationPreference {
 #else
@@ -1644,7 +1581,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates whether a credential should be a resident key (stored on the authenticator).</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+	[iOS (15, 0), NoTV]
 	enum ASAuthorizationPublicKeyCredentialResidentKeyPreference {
 		/// <summary>A resident key isn't preferred.</summary>
 		[Field ("ASAuthorizationPublicKeyCredentialResidentKeyPreferenceDiscouraged")]
@@ -1658,7 +1595,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the transports a security key can use.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+	[iOS (15, 0), NoTV]
 	enum ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransport {
 		/// <summary>USB.</summary>
 		[Field ("ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB")]
@@ -1672,7 +1609,7 @@ namespace AuthenticationServices {
 	}
 
 	/// <summary>Enumerates the COSE algorithm identifiers.</summary>
-	[iOS (15, 0), MacCatalyst (15, 0), NoTV]
+	[iOS (15, 0), NoTV]
 	[Native]
 	enum ASCoseAlgorithmIdentifier : long {
 		/// <summary>ECDSA with P-256 and SHA-256.</summary>
@@ -1680,7 +1617,7 @@ namespace AuthenticationServices {
 	}
 
 	// Introduced in Xcode13 Beta3 but not used anywhere
-	// [iOS (15,0), MacCatalyst (15,0), NoTV]
+	// [iOS (15,0), NoTV]
 	// [Native]
 	// enum AscoseEllipticCurveIdentifier : long {
 	// 	P256 = 1,
@@ -1719,7 +1656,7 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationPublicKeyCredentialAssertion { }
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASAuthorizationPublicKeyCredentialAssertion : ASPublicKeyCredential {
 		[Abstract]
@@ -1735,7 +1672,7 @@ namespace AuthenticationServices {
 		NSData Signature { get; }
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[BaseType (typeof (ASAuthorizationRequest))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPlatformPublicKeyCredentialAssertionRequest : ASAuthorizationPublicKeyCredentialAssertionRequest {
@@ -1745,7 +1682,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPlatformPublicKeyCredentialDescriptor [] PlatformAllowedCredentials { get; set; }
 
 		[NullAllowed]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("largeBlob", ArgumentSemantic.Assign)]
 		ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput LargeBlob { get; set; }
 
@@ -1754,7 +1691,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialPrfAssertionInput Prf { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (ASAuthorizationRequest))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest : ASAuthorizationPublicKeyCredentialAssertionRequest {
@@ -1775,7 +1712,7 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationPublicKeyCredentialAssertionRequest { }
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASAuthorizationPublicKeyCredentialAssertionRequest : NSSecureCoding, NSCopying {
 		[Abstract]
@@ -1797,7 +1734,7 @@ namespace AuthenticationServices {
 
 	interface IASAuthorizationPublicKeyCredentialDescriptor { }
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASAuthorizationPublicKeyCredentialDescriptor : NSSecureCoding, NSCopying {
 		[Abstract]
@@ -1805,7 +1742,7 @@ namespace AuthenticationServices {
 		NSData CredentialId { get; set; }
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASAuthorizationPublicKeyCredentialRegistration : ASPublicKeyCredential {
 		[Abstract]
@@ -1813,7 +1750,7 @@ namespace AuthenticationServices {
 		NSData RawAttestationObject { get; }
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASAuthorizationPublicKeyCredentialRegistrationRequest : NSSecureCoding, NSCopying {
 		[Abstract]
@@ -1841,13 +1778,12 @@ namespace AuthenticationServices {
 		NSString UserVerificationPreference { get; set; }
 
 		[NoTV]
-		[MacCatalyst (13, 1)]
 		[Abstract]
 		[Export ("attestationPreference")]
 		NSString AttestationPreference { get; set; }
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[Protocol]
 	interface ASPublicKeyCredential : ASAuthorizationCredential {
 		[Abstract]
@@ -1859,7 +1795,7 @@ namespace AuthenticationServices {
 		NSData CredentialId { get; }
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPlatformPublicKeyCredentialDescriptor : ASAuthorizationPublicKeyCredentialDescriptor {
@@ -1868,7 +1804,7 @@ namespace AuthenticationServices {
 		NativeHandle Constructor (NSData credentialId);
 	}
 
-	[iOS (15, 0), MacCatalyst (15, 0), TV (16, 0)]
+	[iOS (15, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPlatformPublicKeyCredentialProvider : ASAuthorizationProvider {
@@ -1890,7 +1826,7 @@ namespace AuthenticationServices {
 		void CreateCredentialRegistrationRequest (NSData challenge, string name, NSData userId, ASAuthorizationPlatformPublicKeyCredentialRegistrationRequestStyle requestStyle);
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationProviderExtensionAuthorizationResult {
@@ -1913,7 +1849,7 @@ namespace AuthenticationServices {
 		SecKey [] PrivateKeys { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPublicKeyCredentialParameters : NSSecureCoding, NSCopying {
@@ -1924,7 +1860,7 @@ namespace AuthenticationServices {
 		ASCoseAlgorithmIdentifier Algorithm { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor : ASAuthorizationPublicKeyCredentialDescriptor {
@@ -1937,7 +1873,7 @@ namespace AuthenticationServices {
 		NSString [] Transports { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialProvider : ASAuthorizationProvider {
@@ -1955,7 +1891,7 @@ namespace AuthenticationServices {
 		string RelyingPartyIdentifier { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (ASAuthorizationRequest))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest : ASAuthorizationPublicKeyCredentialRegistrationRequest {
@@ -1988,21 +1924,21 @@ namespace AuthenticationServices {
 		NSString Other { get; }
 	}
 
-	[TV (16, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (16, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationPlatformPublicKeyCredentialAssertion : ASAuthorizationPublicKeyCredentialAssertion {
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("attachment")]
 		ASAuthorizationPublicKeyCredentialAttachment Attachment { get; }
 
 		[Obsolete ("Use 'LargeBlob2' instead, this property has an incorrect property type..")]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[NullAllowed]
 		[Export ("largeBlob", ArgumentSemantic.Assign)]
 		ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput LargeBlob { get; }
 
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[NullAllowed]
 		[Export ("largeBlob", ArgumentSemantic.Assign)]
 #if XAMCORE_5_0
@@ -2017,13 +1953,13 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialPrfAssertionOutput Prf { get; }
 	}
 
-	[TV (16, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (16, 0), iOS (15, 0)]
 	[BaseType (typeof (ASAuthorizationRequest))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest : ASAuthorizationPublicKeyCredentialRegistrationRequest {
 
 		[NullAllowed]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("largeBlob", ArgumentSemantic.Assign)]
 		ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput LargeBlob { get; set; }
 
@@ -2036,7 +1972,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPlatformPublicKeyCredentialRegistrationRequestStyle RequestStyle { get; set; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialAssertion : ASAuthorizationPublicKeyCredentialAssertion {
 
@@ -2050,7 +1986,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialPrfAssertionOutput Prf { get; }
 	}
 
-	[NoTV, iOS (15, 0), MacCatalyst (15, 0)]
+	[NoTV, iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationSecurityKeyPublicKeyCredentialRegistration : ASAuthorizationPublicKeyCredentialRegistration {
@@ -2066,16 +2002,16 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialPrfRegistrationOutput Prf { get; }
 	}
 
-	[TV (16, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (16, 0), iOS (15, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationPlatformPublicKeyCredentialRegistration : ASAuthorizationPublicKeyCredentialRegistration {
 
-		[iOS (17, 0), NoTV, MacCatalyst (17, 0)]
+		[iOS (17, 0), NoTV]
 		[Export ("attachment")]
 		ASAuthorizationPublicKeyCredentialAttachment Attachment { get; }
 
 		[NullAllowed]
-		[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+		[NoTV, iOS (17, 0)]
 		[Export ("largeBlob", ArgumentSemantic.Assign)]
 		ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput LargeBlob { get; }
 
@@ -2520,7 +2456,7 @@ namespace AuthenticationServices {
 		LAContext AuthenticatedContext { get; set; }
 	}
 
-	[NoTV, iOS (17, 4), MacCatalyst (16, 4)]
+	[NoTV, iOS (17, 4)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationWebBrowserPlatformPublicKeyCredential {
@@ -2537,16 +2473,14 @@ namespace AuthenticationServices {
 		[Export ("userHandle")]
 		NSData UserHandle { get; }
 
-		[MacCatalyst (17, 0)]
 		[Export ("providerName")]
 		string ProviderName { get; }
 
-		[MacCatalyst (17, 0)]
 		[NullAllowed, Export ("customTitle")]
 		string CustomTitle { get; }
 	}
 
-	[NoTV, iOS (17, 4), MacCatalyst (16, 4)]
+	[NoTV, iOS (17, 4)]
 	[BaseType (typeof (NSObject))]
 	[DesignatedDefaultCtor]
 	interface ASAuthorizationWebBrowserPublicKeyCredentialManager {
@@ -2570,7 +2504,7 @@ namespace AuthenticationServices {
 
 	delegate void ASSettingsHelperRequestToTurnOnCredentialProviderExtensionCallback (bool appWasEnabledForAutofill);
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASSettingsHelper {
@@ -2593,7 +2527,7 @@ namespace AuthenticationServices {
 
 	interface IASCredentialRequest { }
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Protocol]
 	interface ASCredentialRequest : NSSecureCoding, NSCopying {
 		[Abstract]
@@ -2605,7 +2539,7 @@ namespace AuthenticationServices {
 		IASCredentialIdentity CredentialIdentity { get; }
 	}
 
-	[NoTV, MacCatalyst (17, 0), iOS (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPasswordCredentialRequest : ASCredentialRequest {
@@ -2618,7 +2552,7 @@ namespace AuthenticationServices {
 		ASPasswordCredentialRequest Request (ASPasswordCredentialIdentity credentialIdentity);
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ASPasskeyRegistrationCredential : ASAuthorizationCredential {
 		[Export ("initWithRelyingParty:clientDataHash:credentialID:attestationObject:")]
@@ -2649,7 +2583,7 @@ namespace AuthenticationServices {
 		ASPasskeyRegistrationCredentialExtensionOutput ExtensionOutput { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPasskeyCredentialRequest : ASCredentialRequest {
@@ -2692,7 +2626,7 @@ namespace AuthenticationServices {
 
 	interface IASCredentialIdentity { }
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[Protocol]
 	interface ASCredentialIdentity {
 
@@ -2713,7 +2647,7 @@ namespace AuthenticationServices {
 		nint Rank { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPasskeyCredentialIdentity : NSCopying, NSSecureCoding, ASCredentialIdentity {
@@ -2743,7 +2677,7 @@ namespace AuthenticationServices {
 		new nint Rank { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface ASPasskeyAssertionCredential : ASAuthorizationCredential {
@@ -2781,7 +2715,7 @@ namespace AuthenticationServices {
 		ASPasskeyAssertionCredentialExtensionOutput ExtensionOutput { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPasskeyCredentialRequestParameters : NSSecureCoding, NSCopying {
@@ -2802,7 +2736,7 @@ namespace AuthenticationServices {
 		ASPasskeyAssertionCredentialExtensionInput ExtensionInput { get; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput {
@@ -2813,7 +2747,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement SupportRequirement { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput {
@@ -2827,7 +2761,7 @@ namespace AuthenticationServices {
 		NSData DataToWrite { get; set; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput {
@@ -2838,14 +2772,14 @@ namespace AuthenticationServices {
 		bool DidWrite { get; }
 	}
 
-	[NoTV, iOS (17, 0), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	interface ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput : NSCopying, NSSecureCoding {
 		[Export ("isSupported")]
 		bool IsSupported { get; }
 	}
 
-	[NoTV, iOS (17, 4), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 4)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface ASPublicKeyCredentialClientData {
@@ -2888,7 +2822,7 @@ namespace AuthenticationServices {
 		bool SetCustomLoginRequestBodyClaims (NSDictionary<NSString, NSObject> claims, [NullAllowed] out NSError error);
 	}
 
-	[NoTV, iOS (17, 4), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 4)]
 	[Protocol]
 	interface ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider {
 		[Abstract]
@@ -2905,7 +2839,7 @@ namespace AuthenticationServices {
 		ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest CreateCredentialRegistrationRequest (ASPublicKeyCredentialClientData clientData, string name, NSData userId, ASAuthorizationPlatformPublicKeyCredentialRegistrationRequestStyle requestStyle);
 	}
 
-	[NoTV, iOS (17, 4), MacCatalyst (17, 0)]
+	[NoTV, iOS (17, 4)]
 	[Protocol]
 	interface ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest {
 		[Abstract]
@@ -2918,8 +2852,6 @@ namespace AuthenticationServices {
 
 #if XAMCORE_5_0
 		[NoMacCatalyst]
-#else
-		[MacCatalyst (17, 0)] // not true, it's not available on Mac Catalyst, but we've released it this way so we need to keep it.
 #endif
 		[NoiOS]
 		[Abstract]

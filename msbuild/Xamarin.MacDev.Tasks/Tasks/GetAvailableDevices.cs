@@ -65,7 +65,8 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 
 		// filter to values we find in the app manifest, if it exists
 		if (File.Exists (AppBundleManifestPath)) {
-			var appManifest = PDictionary.OpenFile (AppBundleManifestPath);
+			if (!TryOpenPList (AppBundleManifestPath, out var appManifest))
+				return false;
 
 			var uiDeviceFamily = appManifest.GetUIDeviceFamily ();
 			// an iPhone app can run on an iPad, but an iPad app cannot run on an iPhone
@@ -119,7 +120,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 
 		if (Verbose) {
 			foreach (var dd in DiscardedDevices)
-				Log.LogWarning ("Discarded '{0}' because: {1}", dd.ItemSpec, dd.GetMetadata ("DiscardedReason"));
+				Log.LogWarning (7256, null, MSBStrings.W7256, dd.ItemSpec, dd.GetMetadata ("DiscardedReason")); // Discarded '{0}' because: {1}
 		}
 
 		return true;
@@ -170,7 +171,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 		// The service only logs a failed discovery at info level, so report the failures that left us without a device list.
 		// Unusable output (InvalidOutput) isn't reported as an error.
 		if (result.Status is PhysicalDeviceDiscoveryStatus.ExecutionFailed or PhysicalDeviceDiscoveryStatus.ToolUnavailable or PhysicalDeviceDiscoveryStatus.TimedOut)
-			Log.LogError (MSBStrings.E7200, result.ErrorMessage);
+			Log.LogError (7283, null, MSBStrings.E7283, result.ErrorMessage); // Failed to list physical devices with devicectl: {0}
 
 		foreach (var device in result.Devices) {
 			var udid = device.Udid;

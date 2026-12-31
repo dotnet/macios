@@ -34,6 +34,10 @@ namespace MonoTouchFixtures.NaturalLanguage {
 				Assert.DoesNotThrow (() => e = NLEmbedding.GetWordEmbedding (v), $"Throws: {v}");
 				if (e is not null) {
 					Assert.That (e, Is.Not.Null, "GetWordEmbedding");
+					using var supportedRevisions = NLEmbedding.GetSupportedRevisions (v);
+					var unsupportedRevision = supportedRevisions.LastIndex + 1;
+					using var unsupportedEmbedding = NLEmbedding.GetWordEmbedding (v, unsupportedRevision);
+					Assert.That (unsupportedEmbedding, Is.Null, $"Word embedding for {v}, unsupported revision {unsupportedRevision}");
 					Assert.That (e.GetVector ("Xamarin"), Is.Null, "GetVector");
 					Assert.That (e.TryGetVector ("Xamarin", out var vector), Is.False, "TryGetVector");
 					Assert.That (vector, Is.Null, "vector");

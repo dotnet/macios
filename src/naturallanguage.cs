@@ -742,12 +742,12 @@ namespace NaturalLanguage {
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language, nuint revision);
 
-		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
 		/// <param name="language">The language of the embedding.</param>
-		/// <param name="revision">This parameter is ignored.</param>
-		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[Static]
-		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
+		[Wrap ("GetWordEmbedding (language.GetConstant ()!, revision)")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NLLanguage language, nuint revision);
 

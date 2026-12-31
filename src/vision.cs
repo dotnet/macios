@@ -258,7 +258,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect barcodes.</summary>
 	[Native]
 	enum VNDetectBarcodesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectBarcodesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'Three' instead.")]
@@ -284,7 +284,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect face landmarks.</summary>
 	[Native]
 	enum VNDetectFaceLandmarksRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceLandmarksRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -297,7 +297,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect face rectangles.</summary>
 	[Native]
 	enum VNDetectFaceRectanglesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -356,7 +356,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackObjectRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -442,7 +442,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to classify images.</summary>
 	[Native]
 	enum VNClassifyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNClassifyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -462,7 +462,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to estimate face capture quality.</summary>
 	[Native]
 	enum VNDetectFaceCaptureQualityRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceCaptureQualityRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -488,7 +488,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to detect human rectangles.</summary>
 	[Native]
 	enum VNDetectHumanRectanglesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -500,7 +500,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate attention-based saliency images.</summary>
 	[Native]
 	enum VNGenerateAttentionBasedSaliencyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateAttentionBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -520,7 +520,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[Native]
 	enum VNGenerateImageFeaturePrintRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateImageFeaturePrintRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -532,7 +532,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to generate objectness-based saliency images.</summary>
 	[Native]
 	enum VNGenerateObjectnessBasedSaliencyImageRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateObjectnessBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -544,7 +544,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize animals.</summary>
 	[Native]
 	enum VNRecognizeAnimalsRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeAnimalsRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -565,7 +565,7 @@ namespace Vision {
 	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeTextRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]
@@ -596,7 +596,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectContourRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectContoursRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -606,7 +606,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectHumanBodyPoseRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanBodyPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -616,7 +616,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectHumanHandPoseRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanHandPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -626,7 +626,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNDetectTrajectoriesRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectTrajectoriesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -650,7 +650,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNGenerateOpticalFlowRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateOpticalFlowRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -668,7 +668,7 @@ namespace Vision {
 	[TV (14, 0), iOS (14, 0)]
 	[Native]
 	enum VNStatefulRequestRevision : ulong {
-		/// <summary>No specific revision; the system picks the default revision.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNStatefulRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
 		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
@@ -4905,10 +4905,14 @@ namespace Vision {
 	[DisableDefaultCtor]
 	interface VNVideoProcessorTimeIntervalCadence {
 
+		/// <summary>Creates a new <see cref="VNVideoProcessorTimeIntervalCadence" /> instance.</summary>
+		/// <param name="timeInterval">The time interval, in seconds.</param>
 		[Export ("initWithTimeInterval:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (double timeInterval);
 
+		/// <summary>Gets the time interval.</summary>
+		/// <value>The time interval, in seconds.</value>
 		[Export ("timeInterval")]
 		double TimeInterval { get; }
 	}

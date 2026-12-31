@@ -948,6 +948,7 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 						continue;
 
 					// The generated code stores the cache in a private static array in the same type. Don't remove the use of any other storage, someone else might use it.
+					// The generated cache array itself is only to be used by the generated getters, so we don't check whether other code uses it.
 					if (!IsPrivateCacheArray (method)) {
 						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
 						continue;
@@ -1156,9 +1157,7 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		return false;
 	}
 
-	// Checks that the first instruction loads a private static IntPtr[] field declared in the method's own type,
-	// and that nothing else uses that field, except the static constructor (to initialize it) and other generated getters.
-	// Otherwise removing the cache from the getter could change the behavior of other code that uses the array.
+	// Checks that the first instruction loads a private static IntPtr[] field declared in the method's own type.
 	static bool IsPrivateCacheArray (MethodDefinition method)
 	{
 		var instr = method.Body.Instructions.First (v => v.OpCode != OpCodes.Nop);
@@ -1167,27 +1166,7 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		var field = fr.Resolve ();
 		if (field is null || field.DeclaringType != method.DeclaringType || !field.IsStatic || !field.IsPrivate)
 			return false;
-		if (!(field.FieldType is ArrayType at && at.Rank == 1 && at.ElementType.Is ("System", "IntPtr")))
-			return false;
-
-		foreach (var m in field.DeclaringType.Methods) {
-			if (!m.HasBody)
-				continue;
-			var uses = m.Body.Instructions.Where (v => v.Operand is FieldReference f && f.Resolve () == field).ToArray ();
-			if (uses.Length == 0)
-				continue;
-			if (m.IsConstructor && m.IsStatic && uses.All (v => v.OpCode == OpCodes.Stsfld))
-				continue;
-			if (uses.Length == 1 && IsGeneratedCachePointerMethod (m, out var symbolName, out _) && IsFieldPropertyGetter (m, symbolName) && m.Body.Instructions.Any (IsDlfcnCacheCall))
-				continue;
-			return false;
-		}
-		return true;
-	}
-
-	static bool IsDlfcnCacheCall (Instruction instr)
-	{
-		return instr.OpCode == OpCodes.Call && instr.Operand is MethodReference mr && mr.DeclaringType.Is ("ObjCRuntime", "Dlfcn") && (mr.Name == "CachePointer" || mr.Name == "CacheStruct");
+		return field.FieldType is ArrayType at && at.Rank == 1 && at.ElementType.Is ("System", "IntPtr");
 	}
 
 	static string FormatMethod (MethodReference method)

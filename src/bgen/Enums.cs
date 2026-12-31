@@ -255,6 +255,7 @@ public partial class Generator {
 
 		if ((fields.Count > 0) || (null_field is not null)) {
 			var backingFieldTypeName = TypeManager.FormatType (type, backingFieldType);
+			// This cache array must only be used by the generated getters below: the InlineDlfcnMethodsStep removes the getters' use of it, and doesn't check whether any other code uses it.
 			print ("static IntPtr[] values = new IntPtr [{0}];", fields.Count);
 			print ("");
 

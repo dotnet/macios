@@ -138,22 +138,6 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 				Console.WriteLine (""Holder initialized"");
 				Slots = new IntPtr [1];
 			}
-		}
-
-		static class ObservedClass {
-			static readonly IntPtr Handle = IntPtr.Zero;
-			static IntPtr[] values = new IntPtr [1];
-
-			// Other code in the same type uses the cache: this should be left alone.
-			[Field (""NativeSymbol"", ""__Internal"")]
-			internal unsafe static NFloat ObservedStorage {
-				get {
-					fixed (IntPtr *storage = &values [0])
-						return Dlfcn.CacheStruct<NFloat> (Handle, ""NativeSymbol"", storage);
-				}
-			}
-
-			internal static bool HasCachedValue => values [0] != IntPtr.Zero;
 		}";
 
 		using var preparer = CreatePreparer (ApplePlatform.iOS, p => p.Registrar = RegistrarMode.Dynamic, code, out var testInfo, inlineDlfcnMethods: "strict", extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
@@ -168,8 +152,6 @@ public class InlineDlfcnMethodsStepTests : BaseClass {
 		Assert.That (GetInstructions (type.Properties.Single (v => v.Name == "UnknownPattern").GetMethod), Does.Contain ("call CacheStruct"), "UnknownPattern");
 		Assert.That (GetInstructions (type.Methods.Single (v => v.Name == "NotAField")), Does.Contain ("call CacheStruct"), "NotAField");
 		Assert.That (GetInstructions (type.Properties.Single (v => v.Name == "ExternalStorage").GetMethod), Does.Contain ("ldsfld Slots").And.Contain ("call CacheStruct"), "ExternalStorage");
-		var observedType = assemblyDefinition.MainModule.Types.Single (v => v.Name == "ObservedClass");
-		Assert.That (GetInstructions (observedType.Properties.Single (v => v.Name == "ObservedStorage").GetMethod), Does.Contain ("ldsfld values").And.Contain ("call CacheStruct"), "ObservedStorage");
 	}
 
 	static IEnumerable<string> GetInstructions (MethodDefinition method)

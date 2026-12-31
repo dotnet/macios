@@ -37,6 +37,7 @@ namespace CoreML {
 		Dictionary = 6,
 		/// <summary>Sequence data, such as a time series or words ordered as text.</summary>
 		Sequence = 7,
+		/// <summary>A model state that can be updated during each prediction.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 		State = 8,
 	}
@@ -53,13 +54,19 @@ namespace CoreML {
 		IO = 3,
 		/// <summary>Indicates an error relating to a custom layer.</summary>
 		CustomLayer = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an error in the custom model subsystem, such as when the custom model implementation can't be found.</summary>
 		CustomModel = 5,
+		/// <summary>Indicates an error while updating the model on the device, such as when the updated model can't be saved.</summary>
 		Update = 6,
+		/// <summary>Indicates that an unsupported model parameter was requested.</summary>
 		Parameters = 7,
+		/// <summary>Indicates that the model decryption key couldn't be downloaded, typically because of a network problem.</summary>
 		ModelDecryptionKeyFetch = 8,
+		/// <summary>Indicates an error while decrypting the model, such as when the decryption key is incorrect.</summary>
 		ModelDecryption = 9,
+		/// <summary>Indicates an error in the model collection deployment subsystem, typically because of a network problem.</summary>
 		ModelCollection = 10,
+		/// <summary>Indicates that the prediction was cancelled before it completed.</summary>
 		PredictionCancelled = 11,
 	}
 
@@ -69,12 +76,15 @@ namespace CoreML {
 		/// <summary>The array stores double-precision (64-bit) floating-point values.</summary>
 		Double = 0x10000 | 64,
 		// added in xcode12 but it's the same a `Double` and can be used in earlier versions
+		/// <summary>The array stores double-precision (64-bit) floating-point values. This is the same as <see cref="CoreML.MLMultiArrayDataType.Double" />.</summary>
 		Float64 = 0x10000 | 64,
 		/// <summary>The array stores single-precision (32-bit) floating point values.</summary>
 		Float32 = 0x10000 | 32,
+		/// <summary>The array stores half-precision (16-bit) floating-point values.</summary>
 		[iOS (16, 0), TV (16, 0)]
 		Float16 = 0x10000 | 16,
 		// added in xcode12 but it's the same a `Float32` and can be used in earlier versions
+		/// <summary>The array stores single-precision (32-bit) floating-point values. This is the same as <see cref="CoreML.MLMultiArrayDataType.Float32" />.</summary>
 		Float = 0x10000 | 32,
 		/// <summary>The array stores 32-bit integer values.</summary>
 		Int32 = 0x20000 | 32,
@@ -713,28 +723,16 @@ namespace CoreML {
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> that holds metadata related to a <see cref="CoreML.MLModel" />.</summary>
 	[StrongDictionary ("MLModelMetadataKeys")]
 	interface MLModelMetadata {
-		/// <summary>A developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Description { get; }
-		/// <summary>A developer-meaningful identifier of the version of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string VersionString { get; }
-		/// <summary>The author of the <see cref="CoreML.MLModel" />.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string Author { get; }
-		/// <summary>A name or short description of the license and link to a complete definition.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>
-		///           <para>This value should identify the license and provide a resource for the license's complete definition. For instance, "Creative Common License. More information available at http://places.csail.mit.edu"	.</para>
-		///         </remarks>
-		string License { get; }
-		/// <summary>Additional metadata defined by the model's creator.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string CreatorDefined { get; }
+		/// <summary>Gets or sets a developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
+		string Description { get; set; }
+		/// <summary>Gets or sets a developer-meaningful version identifier for the <see cref="CoreML.MLModel" />.</summary>
+		string VersionString { get; set; }
+		/// <summary>Gets or sets the author of the <see cref="CoreML.MLModel" />.</summary>
+		string Author { get; set; }
+		/// <summary>Gets or sets the name or short description of the model's license and a link to its complete definition.</summary>
+		string License { get; set; }
+		/// <summary>Gets or sets the additional metadata string defined by the model's creator.</summary>
+		string CreatorDefined { get; set; }
 	}
 
 	/// <summary>Represents an efficient multi-dimensional array.</summary>

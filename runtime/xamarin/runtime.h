@@ -381,9 +381,6 @@ public:
 @end
 #endif
 
-#define MONO_THREAD_ATTACH
-#define MONO_THREAD_DETACH
-
 void objc_release (id value);
 id objc_retain (id value);
 id objc_autorelease (id value);

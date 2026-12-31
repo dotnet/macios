@@ -4,7 +4,7 @@ namespace Security {
 
 	// this is a subset of OSStatus -> SInt32 -> signed int - see CoreFoundation.framework/Headers/CFBase.h
 	// values are defined in Security.framework/Headers/SecBase.h 
-	/// <summary>Status return from the SecKeyChain operations.</summary>
+	/// <summary>Status codes returned by Security framework functions, such as keychain, certificate and trust operations.</summary>
 	public enum SecStatusCode {
 		/// <summary>Success, there was no error.</summary>
 		Success = 0,
@@ -14,23 +14,23 @@ namespace Security {
 		DiskFull = -34,
 		/// <summary>Indicates an IO error.</summary>
 		IO = -36,
-		/// <summary>Indicates that a file is already open with read and write privileges.</summary>
+		/// <summary>Indicates that a file is already open with write permission.</summary>
 		OpWr = -49,
 		/// <summary>Invalid or incomplete parameters passed.</summary>
 		Param = -50,
-		/// <summary>Indicates that write permissions are already granted.</summary>
+		/// <summary>Indicates a write permissions error.</summary>
 		WritePermissions = -61,
 		/// <summary>Failure to allocate memory.</summary>
 		Allocate = -108,
 		/// <summary>Indicates that the user cancelled the operation.</summary>
 		UserCanceled = -128,
-		/// <summary>Indicates that authentication failed.</summary>
+		/// <summary>Indicates a bad parameter or an invalid state for the operation.</summary>
 		BadReq = -909,
 		/// <summary>Indicates an unspecified error in an internal component.</summary>
 		InternalComponent = -2070,
 		/// <summary>Indicates that an unknown Core Foundation error occurred.</summary>
 		CoreFoundationUnknown = -4960,
-		/// <summary>Indicates that a trust results were not available.</summary>
+		/// <summary>Indicates that no keychain is available.</summary>
 		NotAvailable = -25291,
 		/// <summary>The keychain is read only.</summary>
 		ReadOnly = -25292,
@@ -110,7 +110,7 @@ namespace Security {
 		UnknownFormat = -25257,
 		/// <summary>Indicates that an attempt was made to send a sensitive key unwrapped.</summary>
 		KeyIsSensitive = -25258,
-		/// <summary>Indicates that a module failed to load.</summary>
+		/// <summary>Indicates that an attempt was made to import multiple private keys.</summary>
 		MultiplePrivateKeys = -25259,
 		/// <summary>Indicates that a pass phrase is required.</summary>
 		PassphraseRequired = -25260,
@@ -124,8 +124,9 @@ namespace Security {
 		Pkcs12VerifyFailure = -25264,
 		/// <summary>Indicates that the parent of the certificate is not actually the signer.</summary>
 		NotSigner = -26267,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a required entitlement is missing.</summary>
 		MissingEntitlement = -34018,
+		/// <summary>Indicates that the client is restricted and isn't allowed to perform this operation.</summary>
 		RestrictedApi = -34020,
 		/// <summary>Indicates that a service was not available.</summary>
 		ServiceNotAvailable = -67585,
@@ -135,7 +136,7 @@ namespace Security {
 		DeviceReset = -67587,
 		/// <summary>Indicates that a device failed.</summary>
 		DeviceFailed = -67588,
-		/// <summary>Indicates that an application ACL subject could not be added..</summary>
+		/// <summary>Indicates that an application ACL subject could not be added.</summary>
 		AppleAddAppACLSubject = -67589,
 		/// <summary>Indicates that a public key was incomplete.</summary>
 		ApplePublicKeyIncomplete = -67590,
@@ -153,7 +154,7 @@ namespace Security {
 		QuotaExceeded = -67596,
 		/// <summary>Indicates that a file was too large.</summary>
 		FileTooBig = -67597,
-		/// <summary>Indicates that a database blob ws not valid.</summary>
+		/// <summary>Indicates that a database blob was not valid.</summary>
 		InvalidDatabaseBlob = -67598,
 		/// <summary>Indicates an invalid key blob.</summary>
 		InvalidKeyBlob = -67599,
@@ -203,13 +204,13 @@ namespace Security {
 		CRLPolicyFailed = -67621,   /* The CRL policy failed. */
 		/// <summary>Indicates that the issuing distribution point was not valid.</summary>
 		IDPFailure = -67622,    /* The issuing distribution point was not valid. */
-		/// <summary>Indicates that a email addresses could not be found.</summary>
+		/// <summary>Indicates an email address mismatch.</summary>
 		SMIMEEmailAddressesNotFound = -67623,   /* An email address mismatch was encountered. */
 		/// <summary>Indicates that a bad SMIME extended key usage was encountered.</summary>
 		SMIMEBadExtendedKeyUsage = -67624,  /* The appropriate extended key usage for SMIME was not found. */
 		/// <summary>Indicates that a bad SMIME key usage was encountered.</summary>
 		SMIMEBadKeyUsage = -67625,  /* The key usage is not compatible with SMIME. */
-		/// <summary>Indicates that a critical SMIME extended key usage was encountered where prohibited.</summary>
+		/// <summary>Indicates that the key usage extension was not marked as critical.</summary>
 		SMIMEKeyUsageNotCritical = -67626,  /* The key usage extension is not marked as critical. */
 		/// <summary>Indicates that the certificate did not contain the email address.</summary>
 		SMIMENoEmailAddress = -67627,   /* No email address was found in the certificate. */
@@ -249,15 +250,15 @@ namespace Security {
 		OCSPResponderSignatureRequired = -67644,    /* The OCSP responder requires a signature. */
 		/// <summary>Indicates that an OCSP responder determined that a request was unauthorized.</summary>
 		OCSPResponderUnauthorized = -67645, /* The OCSP responder rejected this request as unauthorized. */
-		/// <summary>Indicates that an OCSP response nonce is different thatn the request's.</summary>
+		/// <summary>Indicates that an OCSP response nonce is different than the request's.</summary>
 		OCSPResponseNonceMismatch = -67646, /* The OCSP response nonce did not match the request. */
 		/// <summary>Indicates that the length of a code signing chain was bad.</summary>
 		CodeSigningBadCertChainLength = -67647, /* Code signing encountered an incorrect certificate chain length. */
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that code signing found no basic constraints.</summary>
 		CodeSigningNoBasicConstraints = -67648, /* Code signing found no basic constraints. */
 		/// <summary>Indicates that the length of a code signing path was too long.</summary>
 		CodeSigningBadPathLengthConstraint = -67649,    /* Code signing encountered an incorrect path length constraint. */
-		/// <summary>Indicates that no basic constraints were found.</summary>
+		/// <summary>Indicates that code signing found no extended key usage.</summary>
 		CodeSigningNoExtendedKeyUsage = -67650, /* Code signing found no extended key usage. */
 		/// <summary>Indicates that a development-only certificate was used.</summary>
 		CodeSigningDevelopment = -67651,    /* Code signing indicated use of a development-only certificate. */
@@ -279,7 +280,7 @@ namespace Security {
 		MobileMeServerError = -67659,   /* A MobileMe server error occurred. */
 		/// <summary>Indicates that a MobileMe server was not available.</summary>
 		MobileMeServerNotAvailable = -67660,    /* The MobileMe server is not available. */
-		/// <summary>Indicates that no MobileMe server already exists.</summary>
+		/// <summary>Indicates that the MobileMe server reported that the item already exists.</summary>
 		MobileMeServerAlreadyExists = -67661,   /* The MobileMe server reported that the item already exists. */
 		/// <summary>Indicates a MobileMe server service error.</summary>
 		MobileMeServerServiceErr = -67662,  /* A MobileMe service error has occurred. */
@@ -287,11 +288,11 @@ namespace Security {
 		MobileMeRequestAlreadyPending = -67663, /* A MobileMe request is already pending. */
 		/// <summary>Indicates that no MobileMe request was pending.</summary>
 		MobileMeNoRequestPending = -67664,  /* MobileMe has no request pending. */
-		/// <summary>Indicates a mobile CSVR failure.</summary>
+		/// <summary>Indicates that a MobileMe certificate signing request could not be verified.</summary>
 		MobileMeCSRVerifyFailure = -67665,  /* A MobileMe CSR verification failure has occurred. */
 		/// <summary>Indicates a MobileMe consistency check failure.</summary>
 		MobileMeFailedConsistencyCheck = -67666,    /* MobileMe has found a failed consistency check. */
-		/// <summary>Indicates that the common security services manager ws not initialized.</summary>
+		/// <summary>Indicates that the common security services manager was not initialized.</summary>
 		NotInitialized = -67667,    /* A function was called without initializing CSSM. */
 		/// <summary>Indicates an invalid handle usage.</summary>
 		InvalidHandleUsage = -67668,    /* The CSSM handle does not match with the service type. */
@@ -325,11 +326,11 @@ namespace Security {
 		InvalidPassthroughID = -67682,  /* An invalid passthrough ID was encountered. */
 		/// <summary>Indicates an invalid network address.</summary>
 		InvalidNetworkAddress = -67683, /* An invalid network address was encountered. */
-		/// <summary>Indicatest that the CRL was already signed.</summary>
+		/// <summary>Indicates that the CRL was already signed.</summary>
 		CRLAlreadySigned = -67684,  /* The certificate revocation list is already signed. */
 		/// <summary>Indicates an invalid number of fields.</summary>
 		InvalidNumberOfFields = -67685, /* An invalid number of fields were encountered. */
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a verification failure occurred.</summary>
 		VerificationFailure = -67686,   /* A verification failure occurred. */
 		/// <summary>Indicates that an unknown tag was encountered.</summary>
 		UnknownTag = -67687,    /* An unknown tag was encountered. */
@@ -375,17 +376,17 @@ namespace Security {
 		PVCAlreadyConfigured = -67707,  /* The PVC is already configured. */
 		/// <summary>Indicates an invalid PVC</summary>
 		InvalidPVC = -67708,    /* An invalid PVC was encountered. */
-		/// <summary>Indicates that an EMM unload operation failed.</summary>
-		EMMLoadFailed = -67709, /* The EMM load has failed. */
 		/// <summary>Indicates that an EMM load operation failed.</summary>
+		EMMLoadFailed = -67709, /* The EMM load has failed. */
+		/// <summary>Indicates that an EMM unload operation failed.</summary>
 		EMMUnloadFailed = -67710,   /* The EMM unload has failed. */
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that an add-in load operation failed.</summary>
 		AddinLoadFailed = -67711,   /* The add-in load operation has failed. */
 		/// <summary>Indicates an invalid key reference.</summary>
 		InvalidKeyRef = -67712, /* An invalid key was encountered. */
 		/// <summary>Indicates an invalid key hierarchy.</summary>
 		InvalidKeyHierarchy = -67713,   /* An invalid key hierarchy was encountered. */
-		/// <summary>Indicates that an add-in failed to load.</summary>
+		/// <summary>Indicates that an add-in unload operation failed.</summary>
 		AddinUnloadFailed = -67714, /* The add-in unload operation has failed. */
 		/// <summary>Indicates that a library reference could not be found.</summary>
 		LibraryReferenceNotFound = -67715,  /* A library reference was not found. */
@@ -393,7 +394,7 @@ namespace Security {
 		InvalidAddinFunctionTable = -67716, /* An invalid add-in function table was encountered. */
 		/// <summary>Indicates an invalid service mask.</summary>
 		InvalidServiceMask = -67717,    /* An invalid service mask was encountered. */
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that a module was not loaded.</summary>
 		ModuleNotLoaded = -67718,   /* A module was not loaded. */
 		/// <summary>Indicates an invalid subservice ID.</summary>
 		InvalidSubServiceID = -67719,   /* An invalid subservice ID was encountered. */
@@ -409,7 +410,7 @@ namespace Security {
 		InputLengthError = -67724,  /* An input length error was encountered. */
 		/// <summary>Indicates an output length error.</summary>
 		OutputLengthError = -67725, /* An output length error was encountered. */
-		/// <summary>ndicates that an access privilege was not supported.</summary>
+		/// <summary>Indicates that an access privilege was not supported.</summary>
 		PrivilegeNotSupported = -67726, /* The privilege is not supported. */
 		/// <summary>Indicates that an error occurred on a device.</summary>
 		DeviceError = -67727,   /* A device error was encountered. */
@@ -603,7 +604,7 @@ namespace Security {
 		CertificateSuspended = -67821,  /* The certificate was suspended. */
 		/// <summary>Indicates that credentials were not sufficient for access.</summary>
 		InsufficientCredentials = -67822,   /* Insufficient credentials were detected. */
-		/// <summary>Indicates that an invalid action was not attempted.</summary>
+		/// <summary>Indicates that an action was not valid.</summary>
 		InvalidAction = -67823, /* The action was not valid. */
 		/// <summary>Indicates that the authority was not valid.</summary>
 		InvalidAuthority = -67824,  /* The authority was not valid. */
@@ -614,13 +615,13 @@ namespace Security {
 		/// <summary>Indicates that the CRL authority was not valid.</summary>
 		InvalidCRLAuthority = -67827,   /* The CRL authority was not valid. */
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the CRL authority was not valid. Use <see cref="InvalidCRLAuthority" /> instead.</summary>
 		[Obsolete ("Use InvalidCRLAuthority.")]
 		InvaldCRLAuthority = InvalidCRLAuthority,
 #endif
 		/// <summary>Indicates that the CRL encoding was not valid.</summary>
 		InvalidCRLEncoding = -67828,    /* The CRL encoding was not valid. */
-		/// <summary>Indicates that the CRL type was not valid..</summary>
+		/// <summary>Indicates that the CRL type was not valid.</summary>
 		InvalidCRLType = -67829,    /* The CRL type was not valid. */
 		/// <summary>Indicates that the CRL was not valid.</summary>
 		InvalidCRL = -67830,    /* The CRL was not valid. */
@@ -648,7 +649,7 @@ namespace Security {
 		InvalidTuple = -67841,  /* The tuple was not valid. */
 		/// <summary>Indicates that multiple values were used where not supported.</summary>
 		MultipleValuesUnsupported = -67842, /* Multiple values are not supported. */
-		/// <summary>Indicates that the policy is not trusted.</summary>
+		/// <summary>Indicates that the certificate was not trusted.</summary>
 		NotTrusted = -67843,    /* The trust policy was not trusted. */
 		/// <summary>Indicates that no default authority was found.</summary>
 		NoDefaultAuthority = -67844,    /* No default authority was detected. */
@@ -669,13 +670,13 @@ namespace Security {
 		/// <summary>Indicates an invalid credentials tuple.</summary>
 		InvalidTupleCredentials = -67852,   /* The tuple credentials are not valid. */
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates an invalid credentials tuple. Use <see cref="InvalidTupleCredentials" /> instead.</summary>
 		[Obsolete ("Use InvalidTupleCredentials.")]
 		InvalidTupleCredendtials = InvalidTupleCredentials,
 #endif
 		/// <summary>Indicates an invalid encoding.</summary>
 		InvalidEncoding = -67853,   /* The encoding was not valid. */
-		/// <summary>Indicates an invalid identity period.</summary>
+		/// <summary>Indicates an invalid validity period.</summary>
 		InvalidValidityPeriod = -67854, /* The validity period was not valid. */
 		/// <summary>Indicates an invalid requestor.</summary>
 		InvalidRequestor = -67855,  /* The requestor was not valid. */
@@ -729,7 +730,7 @@ namespace Security {
 		InvalidModifyMode = -67879, /* The modify mode is not valid. */
 		/// <summary>Indicates that a required extension was missing.</summary>
 		MissingRequiredExtension = -67880,  /* A required certificate extension is missing. */
-		/// <summary>Indicates that a noncritical extended key was encountered where they are disallowed.</summary>
+		/// <summary>Indicates that the extended key usage extension was not marked as critical.</summary>
 		ExtendedKeyUsageNotCritical = -67881,   /* The extended key usage extension was not marked critical. */
 		/// <summary>Indicates that a timestamp was missing.</summary>
 		TimestampMissing = -67882,  /* A timestamp was expected but was not found. */
@@ -741,7 +742,7 @@ namespace Security {
 		TimestampServiceNotAvailable = -67885,  /* The timestamp service is not available. */
 		/// <summary>Indicates that a bad algorithm ID was found in the timestamp.</summary>
 		TimestampBadAlg = -67886,   /* An unrecognized or unsupported Algorithm Identifier in timestamp. */
-		/// <summary>Indicates that the timestamp used an incorrect format.</summary>
+		/// <summary>Indicates that the timestamp transaction is not permitted or supported.</summary>
 		TimestampBadRequest = -67887,   /* The timestamp transaction is not permitted or supported. */
 		/// <summary>Indicates that the timestamp used an incorrect format.</summary>
 		TimestampBadDataFormat = -67888,    /* The timestamp data submitted has the wrong format. */
@@ -765,60 +766,66 @@ namespace Security {
 		TimestampRevocationWarning = -67897,    /* A timestamp authority revocation warning was issued. */
 		/// <summary>Indicates that a timestamp revocation notification has been issued.</summary>
 		TimestampRevocationNotification = -67898,   /* A timestamp authority revocation notification was issued. */
+		/// <summary>Indicates that the requested policy is not allowed for this certificate.</summary>
 		CertificatePolicyNotAllowed = -67899,
+		/// <summary>Indicates that the requested name is not allowed for this certificate.</summary>
 		CertificateNameNotAllowed = -67900,
+		/// <summary>Indicates that the certificate's validity period is longer than the maximum allowed.</summary>
 		CertificateValidityPeriodTooLong = -67901,
+		/// <summary>Indicates that the verified certificate is a certificate authority (CA) certificate instead of an end-entity certificate.</summary>
 		CertificateIsCA = -67902,
+		/// <summary>Indicates that the certificate contains multiple extensions with the same extension ID.</summary>
 		CertificateDuplicateExtension = -67903,
+		/// <summary>Indicates that a qualified certificate statement was expected but is missing.</summary>
 		MissingQualifiedCertStatement = -67904,
 	}
 
 	// typedef uint32_t SecPadding;
 	// values are defined in Security.framework/Headers/SecKey.h 
-	/// <summary>An enumeration whose values specify the type of padding to be used in encryption and decryption.</summary>
+	/// <summary>An enumeration whose values specify the type of padding used when encrypting, decrypting, signing or verifying data.</summary>
 	public enum SecPadding {
-		/// <summary>To be added.</summary>
+		/// <summary>No padding is added; the data is processed as is.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>PKCS #1 padding.</summary>
 		PKCS1 = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>PKCS #1 Optimal Asymmetric Encryption Padding (OAEP).</summary>
 		[NoMac]
 		OAEP = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of ECDSA signatures. The signature is in raw format: the big-endian r value followed by the s value.</summary>
 		Raw = 0x4000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of MD2 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[Obsolete ("Don't use hash algorithm.")]
 		[NoTV]
 		PKCS1MD2 = 0x8000,
 
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of MD5 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[Obsolete ("Don't use hash algorithm.")]
 		[NoTV]
 		PKCS1MD5 = 0x8001,
 
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of SHA-1 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		PKCS1SHA1 = 0x8002,
 
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of SHA-224 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA224 = 0x8003,
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of SHA-256 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA256 = 0x8004,
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of SHA-384 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA384 = 0x8005,
-		/// <summary>To be added.</summary>
+		/// <summary>For raw signing and verification of SHA-512 hashes, with ASN.1 and PKCS #1 padding.</summary>
 		[NoMac]
 		PKCS1SHA512 = 0x8006,
 	}
 
 	// typedef uint32_t SecTrustResultType;
 	// values are defined in Security.framework/Headers/SecTrust.h 
-	/// <summary>Result code for SecTrust.Evaluate</summary>
+	/// <summary>The result of evaluating the trust of a certificate with <see cref="SecTrust" />.</summary>
 	///     <remarks>In general both Proceed and Unspecified means you can trust the certificate, other values means it should not be trusted.</remarks>
 	[NativeName ("SecTrustResultType")]
 	public enum SecTrustResult {
@@ -827,7 +834,7 @@ namespace Security {
 		/// <summary>The certificate is trusted and the system is telling you to proceed with its intended usage.</summary>
 		Proceed,
 
-		/// <summary>Developers should not use this deprecated field. </summary>
+		/// <summary>The user must confirm the trust of the certificate before proceeding. The system no longer returns this value.</summary>
 		[Deprecated (PlatformName.iOS, 7, 0)]
 		[Deprecated (PlatformName.TvOS, 9, 0)]
 		[Deprecated (PlatformName.MacOSX, 10, 9)]
@@ -837,9 +844,9 @@ namespace Security {
 		Deny,
 		/// <summary>The certificate is trusted and the default system action should be executed. In general it means it's trusted and you can go on.</summary>
 		Unspecified,
-		/// <summary>Not enough information is available to trust this certificate. If extra information is supplied then it could be trusted (or not).</summary>
+		/// <summary>Trust evaluation failed, but the user can override the failure.</summary>
 		RecoverableTrustFailure,
-		/// <summary>The certificate could not be traced back to a trusted root.</summary>
+		/// <summary>Trust evaluation failed, and the user can't override the failure.</summary>
 		FatalTrustFailure,
 		/// <summary>An error occurred while trying to determine the certificate trust.</summary>
 		ResultOtherError,
@@ -848,10 +855,10 @@ namespace Security {
 	// convenience enum mapping to kSecUseAuthenticationUI* fields
 	/// <summary>Enumeration whose values represent valid options for <see cref="Security.SecRecord.AuthenticationUI" />.</summary>
 	public enum SecAuthenticationUI {
-		/// <summary>To be added.</summary>
+		/// <summary>No authentication UI option is set, so the system default (<see cref="Allow" />) is used. <see cref="SecRecord.AuthenticationUI" /> returns this value, but it can't be assigned.</summary>
 		NotSet = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The authentication UI can be shown if an item needs it.</summary>
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
@@ -859,7 +866,7 @@ namespace Security {
 		[Field ("kSecUseAuthenticationUIAllow")]
 		Allow,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The operation fails with <see cref="SecStatusCode.InteractionNotAllowed" /> if an item needs the authentication UI.</summary>
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.iOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "Use 'LAContext.InteractionNotAllowed' instead.")]
@@ -867,34 +874,38 @@ namespace Security {
 		[Field ("kSecUseAuthenticationUIFail")]
 		Fail,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Items that need the authentication UI are silently skipped. This value can only be used when searching for items.</summary>
 		[Field ("kSecUseAuthenticationUISkip")]
 		Skip,
 	}
 
 #if !__MACOS__
 	/// <summary>Enumeration defining valid options for <see cref="SecRecord.TokenID" />.</summary>
+#else
+	/// <summary>Enumerates the tokens that can store keychain items.</summary>
 #endif
 	public enum SecTokenID {
-		/// <summary>To be added.</summary>
+		/// <summary>No token is specified.</summary>
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The item is stored in, and protected by, the device's Secure Enclave. Only 256-bit elliptic curve private keys generated in the Secure Enclave are supported.</summary>
 		[Field ("kSecAttrTokenIDSecureEnclave")]
 		SecureEnclave,
 	}
 
+	/// <summary>Enumerates the cryptographic operations that can be performed with a <see cref="SecKey" />.</summary>
+	/// <remarks>Use with <see cref="SecKey.IsAlgorithmSupported (SecKeyOperationType, SecKeyAlgorithm)" /> to check whether a key supports an algorithm for a specific operation.</remarks>
 	[Native]
 	public enum SecKeyOperationType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Creating a digital signature.</summary>
 		Sign = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Verifying a digital signature.</summary>
 		Verify = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Encrypting data.</summary>
 		Encrypt = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Decrypting data.</summary>
 		Decrypt = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Performing a key exchange.</summary>
 		KeyExchange = 4,
 	}
 
@@ -904,19 +915,19 @@ namespace Security {
 	[Flags]
 	[Native]
 	public enum SecRevocation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No revocation method is specified.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Check revocation with the Online Certificate Status Protocol (OCSP).</summary>
 		OCSPMethod = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Check revocation with a Certificate Revocation List (CRL).</summary>
 		CRLMethod = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Prefer CRL checking over OCSP checking. This only matters when both methods are specified.</summary>
 		PreferCRL = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The policy fails unless a verified positive response is obtained. Without this flag, failing to reach the server isn't considered fatal.</summary>
 		RequirePositiveResponse = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>No network access is performed; only locally cached responses are used. This also disables fetching intermediate certificate authority certificates.</summary>
 		NetworkAccessDisabled = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>Either OCSP or CRL may be used, depending on the methods specified in the certificate and whether <see cref="PreferCRL" /> is set.</summary>
 		UseAnyAvailableMethod = OCSPMethod | CRLMethod,
 	}
 }

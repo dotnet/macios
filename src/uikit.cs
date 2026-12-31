@@ -62,7 +62,6 @@ using System.Runtime.CompilerServices;
 namespace UIKit {
 
 	/// <summary>A flagging enumeration for specifying the direction in which focus is moving.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIFocusHeading : ulong {
@@ -74,20 +73,21 @@ namespace UIKit {
 		Down = 1 << 1,
 		/// <summary>The focus is moving towards the user's left.</summary>
 		Left = 1 << 2,
-		/// <summary>The focus is moving to  the user's right.</summary>
+		/// <summary>The focus is moving to the user's right.</summary>
 		Right = 1 << 3,
 		/// <summary>The focus is moving forward through the collection.</summary>
 		Next = 1 << 4,
 		/// <summary>The focus is moving backwards through the collection.</summary>
 		Previous = 1 << 5,
+		/// <summary>The focus is moving to the first item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		First = 1uL << 8,
+		/// <summary>The focus is moving to the last item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		Last = 1uL << 9,
 	}
 
 	/// <summary>An enumeration whose values reflect the status of a background refresh. Available from <see cref="UIKit.UIApplication.BackgroundRefreshStatus" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSInteger -> UIApplication.h
 	public enum UIBackgroundRefreshStatus : long {
 		/// <summary>Indicates that backgrounding is implicitly restricted and cannot be enabled (e.g., due to parental restrictions).</summary>
@@ -99,7 +99,6 @@ namespace UIKit {
 	}
 
 	/// <summary>An enumeration whose values specify the results of a <see cref="UIKit.UIApplicationDelegate.DidReceiveRemoteNotification(UIKit.UIApplication,Foundation.NSDictionary,System.Action{UIKit.UIBackgroundFetchResult})" /> completion handler.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSUInteger -> UIApplication.h
 	public enum UIBackgroundFetchResult : ulong {
 		/// <summary>New data was downloaded successfully.</summary>
@@ -185,7 +184,9 @@ namespace UIKit {
 		Medium,
 		/// <summary>A strong impact.</summary>
 		Heavy,
+		/// <summary>A soft, flexible impact.</summary>
 		Soft,
+		/// <summary>A hard, rigid impact.</summary>
 		Rigid,
 	}
 
@@ -201,28 +202,30 @@ namespace UIKit {
 		Error,
 	}
 
+	/// <summary>Enumerates the errors returned by Guided Access functions.</summary>
 	[Native]
 	[ErrorDomain ("UIGuidedAccessErrorDomain")]
 	[NoTV]
 	public enum UIGuidedAccessErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to perform the requested action. For example, the app requested a configuration change but isn't locked into Single App Mode by a configuration profile.</summary>
 		PermissionDenied,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed for an unspecified reason.</summary>
 		Failed = long.MaxValue,
 	}
 
+	/// <summary>Enumerates the accessibility features that an app locked into Single App Mode can turn on or off.</summary>
 	[Flags, NoTV]
 	[Native]
 	public enum UIGuidedAccessAccessibilityFeature : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The VoiceOver screen reader.</summary>
 		VoiceOver = 1uL << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The Zoom screen magnifier.</summary>
 		Zoom = 1uL << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The AssistiveTouch feature, which provides an on-screen menu for device controls and gestures.</summary>
 		AssistiveTouch = 1uL << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The color inversion display filter.</summary>
 		InvertColors = 1uL << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The grayscale display filter.</summary>
 		GrayscaleDisplay = 1uL << 4,
 	}
 
@@ -3828,7 +3831,7 @@ namespace UIKit {
 	/// <include file="../docs/api/UIKit/UIContentSizeCategory.xml" path="/Documentation/Docs[@DocId='T:UIKit.UIContentSizeCategory']/*" />
 	[Static]
 	public enum UIContentSizeCategory {
-		/// <summary>To be added.</summary>
+		/// <summary>The content size category isn't specified.</summary>
 		[Field ("UIContentSizeCategoryUnspecified")]
 		Unspecified,
 
@@ -3860,23 +3863,23 @@ namespace UIKit {
 		[Field ("UIContentSizeCategoryExtraExtraExtraLarge")]
 		ExtraExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A medium accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityMedium")]
 		AccessibilityMedium,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityLarge")]
 		AccessibilityLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An extra-large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraLarge")]
 		AccessibilityExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An accessibility font size that's larger than <see cref="AccessibilityExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraLarge")]
 		AccessibilityExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>The largest accessibility font size, larger than <see cref="AccessibilityExtraExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraExtraLarge")]
 		AccessibilityExtraExtraExtraLarge,
 	}
@@ -6962,6 +6965,29 @@ namespace UIKit {
 #endif
 		string [] WritableTypeIdentifiers { get; }
 
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
+
 		// From UIColor (DynamicColors)
 
 		[Static]
@@ -7855,150 +7881,10 @@ namespace UIKit {
 		nfloat Black { get; }
 	}
 
-	[BaseType (typeof (NSObject))]
-	[ThreadSafe]
-	[DisableDefaultCtor] // iOS7 -> Objective-C exception thrown.  Name: NSInvalidArgumentException Reason: -[UIFont ctFontRef]: unrecognized selector sent to instance 0x15b283c0
-						 // note: because of bug 25511 (managed Dispose / native semi-factory) we need to return a copy of the UIFont for every static method that returns an UIFont
-	interface UIFont : NSCopying, NSSecureCoding {
-		[Static]
-		[Export ("systemFontOfSize:")]
-		[Internal] // bug 25511
-		IntPtr _SystemFontOfSize (nfloat size);
-
-		[EditorBrowsable (EditorBrowsableState.Advanced)] // we prefer to show the one using the enum
-		[Internal] // bug 25511
-		[Static]
-		[Export ("systemFontOfSize:weight:")]
-		IntPtr _SystemFontOfSize (nfloat size, nfloat weight);
-
-		[EditorBrowsable (EditorBrowsableState.Advanced)] // we prefer to show the one using the enum
-		[Internal] // bug 25511
-		[Static]
-		[Export ("monospacedDigitSystemFontOfSize:weight:")]
-		IntPtr _MonospacedDigitSystemFontOfSize (nfloat fontSize, nfloat weight);
-
-		[Static]
-		[Export ("boldSystemFontOfSize:")]
-		[Internal] // bug 25511
-		IntPtr _BoldSystemFontOfSize (nfloat size);
-
-		[Static]
-		[Export ("italicSystemFontOfSize:")]
-		[Internal] // bug 25511
-		IntPtr _ItalicSystemFontOfSize (nfloat size);
-
-		[Static]
-		[Export ("fontWithName:size:")]
-		[Internal] // bug 25511
-		IntPtr _FromName (string name, nfloat size);
-
-		[Static]
-		[Internal] // bug https://xamarin.github.io/bugzilla-archives/25/25511/bug.html
-		[Export ("monospacedSystemFontOfSize:weight:")]
-		IntPtr _MonospacedSystemFontOfSize (nfloat fontSize, nfloat weight);
-
-		[NoTV]
-		[Static]
-		[Export ("labelFontSize")]
-		nfloat LabelFontSize { get; }
-
-		[NoTV]
-		[Static]
-		[Export ("buttonFontSize")]
-		nfloat ButtonFontSize { get; }
-
-		[NoTV]
-		[Static]
-		[Export ("smallSystemFontSize")]
-		nfloat SmallSystemFontSize { get; }
-
-		[NoTV]
-		[Static]
-		[Export ("systemFontSize")]
-		nfloat SystemFontSize { get; }
-
-		[Export ("fontWithSize:")]
-		[Internal] // bug 25511
-		IntPtr _WithSize (nfloat size);
-
-		[Export ("familyName", ArgumentSemantic.Retain)]
-		string FamilyName { get; }
-
-		[Export ("fontName", ArgumentSemantic.Retain)]
-		string Name { get; }
-
-		[Export ("pointSize")]
-		nfloat PointSize { get; }
-
-		[Export ("ascender")]
-		nfloat Ascender { get; }
-
-		[Export ("descender")]
-		nfloat Descender { get; }
-
-		[Export ("leading")]
-		nfloat Leading { get; }
-
-		[Export ("capHeight")]
-		nfloat CapHeight { get; }
-
-		[Export ("xHeight")]
-		nfloat XHeight { get; }
-
-#if !XAMCORE_5_0
-		/// <summary>The size of the a lower cased "x", as measured in points.</summary>
-		///         <value>
-		///         </value>
-		///         <remarks>
-		///           <para>
-		///           </para>
-		///           <para tool="threads">This can be used from a background thread.</para>
-		///         </remarks>
-		[Obsolete ("Use the 'XHeight' property instead.")]
-		[Wrap ("XHeight", IsVirtual = true)]
-		nfloat xHeight { get; }
-#endif
-
-		[Export ("lineHeight")]
-		nfloat LineHeight { get; }
-
-		[Static]
-		[Export ("familyNames")]
-		string [] FamilyNames { get; }
-
-		[Static]
-		[Export ("fontNamesForFamilyName:")]
-		string [] FontNamesForFamilyName (string familyName);
-
-		[Export ("fontDescriptor")]
-		UIFontDescriptor FontDescriptor { get; }
-
-		[Static, Export ("fontWithDescriptor:size:")]
-		[Internal] // bug 25511
-		IntPtr _FromDescriptor (UIFontDescriptor descriptor, nfloat pointSize);
-
-		[Static, Export ("preferredFontForTextStyle:")]
-		[Internal] // bug 25511
-		IntPtr _GetPreferredFontForTextStyle (NSString uiFontTextStyle);
-
-		// FIXME the API is present but UITraitCollection is not exposed / rdar 27785753
-		[Static]
-		[Export ("preferredFontForTextStyle:compatibleWithTraitCollection:")]
-		[Internal]
-		IntPtr _GetPreferredFontForTextStyle (NSString uiFontTextStyle, [NullAllowed] UITraitCollection traitCollection);
-
-		[iOS (16, 0), TV (16, 0)]
-		[Static]
-		[Internal]
-		[Export ("systemFontOfSize:weight:width:")]
-		IntPtr _SystemFontOfSize (nfloat fontSize, nfloat weight, nfloat width);
-
-	}
 
 	/// <summary>Enumerates font styles for parts of a document.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum UIFontTextStyle {
-		/// <summary>Indicated headline text.</summary>
+		/// <summary>Indicates headline text.</summary>
 		[Field ("UIFontTextStyleHeadline")]
 		Headline,
 
@@ -8043,10 +7929,12 @@ namespace UIKit {
 		[Field ("UIFontTextStyleLargeTitle")]
 		LargeTitle,
 
+		/// <summary>Indicates an extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle")]
 		ExtraLargeTitle,
 
+		/// <summary>Indicates an extra-extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle2")]
 		ExtraLargeTitle2,
@@ -10579,6 +10467,29 @@ namespace UIKit {
 		new
 #endif
 		string [] WritableTypeIdentifiers { get; }
+
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("writableTypeIdentifiersForItemProvider", ArgumentSemantic.Copy)]
+		new string [] WritableTypeIdentifiersForItemProvider { get; }
+
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("itemProviderVisibilityForRepresentationWithTypeIdentifier:")]
+		new NSItemProviderRepresentationVisibility GetItemProviderVisibilityForTypeIdentifier (string typeIdentifier);
+
+		/// <inheritdoc />
+		[NoTV]
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads data for the identified type from an item provider.</summary>
+			<param name="typeIdentifier">A Uniform Type Identifier (UTI) indicating the type of data to load.</param>
+			<returns>A task that contains the loaded data.</returns>
+			""")]
+		[Export ("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:")]
+		[return: NullAllowed]
+		new NSProgress LoadData (string typeIdentifier, Action<NSData, NSError> completionHandler);
+#endif
 
 		[Static]
 		[Export ("systemImageNamed:")]
@@ -15844,6 +15755,13 @@ namespace UIKit {
 		, NSCoding
 #endif
 	{
+#if !TVOS
+		/// <inheritdoc />
+		[NoTV]
+		[Export ("encodeWithCoder:")]
+		new void EncodeTo (NSCoder encoder);
+#endif
+
 #if TVOS
 		[TV (26, 0)]
 		[Export ("init")]
@@ -32186,10 +32104,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSectionSnapshot<ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial section snapshot to the final section snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 	}
 
 	[TV (14, 0), iOS (14, 0)]
@@ -32204,10 +32121,9 @@ namespace UIKit {
 		[Export ("finalSnapshot")]
 		NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> FinalSnapshot { get; }
 
-#if false // https://github.com/dotnet/macios/issues/15577
+		/// <summary>Gets the item changes from the initial snapshot to the final snapshot.</summary>
 		[Export ("difference")]
-		NSOrderedCollectionDifference Difference { get; }
-#endif
+		NSOrderedCollectionDifference<ItemIdentifierType> Difference { get; }
 
 		[Export ("sectionTransactions")]
 		NSDiffableDataSourceSectionTransaction<SectionIdentifierType, ItemIdentifierType> [] SectionTransactions { get; }
@@ -34221,21 +34137,25 @@ namespace UIKit {
 		NativeHandle Constructor (CGRect frame);
 	}
 
-	[Static]
-	[Internal]
+	/// <summary>System font widths used when creating a font.</summary>
 	[TV (16, 0), iOS (16, 0)]
-	interface UIFontWidthConstants {
+	[BackingFieldType (typeof (nfloat))]
+	public enum UIFontWidth {
+		/// <summary>A condensed font width.</summary>
 		[Field ("UIFontWidthCondensed")]
-		nfloat Condensed { get; }
+		Condensed,
 
+		/// <summary>The standard font width.</summary>
 		[Field ("UIFontWidthStandard")]
-		nfloat Standard { get; }
+		Standard,
 
+		/// <summary>An expanded font width.</summary>
 		[Field ("UIFontWidthExpanded")]
-		nfloat Expanded { get; }
+		Expanded,
 
+		/// <summary>A compressed font width.</summary>
 		[Field ("UIFontWidthCompressed")]
-		nfloat Compressed { get; }
+		Compressed,
 	}
 
 	[NoTV, iOS (16, 4)]

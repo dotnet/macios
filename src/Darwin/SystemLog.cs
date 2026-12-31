@@ -30,6 +30,7 @@
 #if MONOMAC
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Darwin {
 
@@ -49,16 +50,32 @@ namespace Darwin {
 			}
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Options for opening an Apple System Log client.</summary>
 		[Flags]
 		public enum Option {
-			/// <summary>To be added.</summary>
-			Stderr,
-			/// <summary>To be added.</summary>
-			NoDelay,
-			/// <summary>To be added.</summary>
-			NoRemote,
+			/// <summary>Opens the client without any options.</summary>
+			None = 0x0,
+#if XAMCORE_5_0
+			/// <summary>Also writes log messages to standard error.</summary>
+			LogToStderr = 0x1,
+			/// <summary>Also writes log messages to standard error.</summary>
+			Stderr = LogToStderr,
+			/// <summary>A legacy option that no longer has any effect.</summary>
+			NoDelay = 0x2,
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
+			NoRemote = 0x4,
+#else
+			/// <summary>Opens the client without any options. Use <see cref="LogToStderr" /> to also write to standard error.</summary>
+			[Obsolete ("Use 'LogToStderr' instead.")]
+			[EditorBrowsable (EditorBrowsableState.Never)]
+			Stderr = None,
+			/// <summary>A legacy option that no longer has any effect.</summary>
+			NoDelay = 1,
+			/// <summary>Prevents remote changes to the client's log filter.</summary>
+			NoRemote = 2,
+			/// <summary>Also writes log messages to standard error.</summary>
+			LogToStderr = 0x8,
+#endif
 		}
 
 		/// <inheritdoc />
@@ -73,7 +90,7 @@ namespace Darwin {
 		extern static void asl_close (IntPtr handle);
 
 		[DllImport (Constants.SystemLibrary)]
-		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, Option /* uint32_t */ options);
+		extern static IntPtr asl_open (IntPtr ident, IntPtr facility, uint options);
 
 		static IntPtr asl_open (string ident, string facility, Option options)
 		{
@@ -83,7 +100,19 @@ namespace Darwin {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (facility));
 			using var identStr = new TransientString (ident);
 			using var facilityStr = new TransientString (facility);
-			return asl_open (identStr, facilityStr, options);
+#if XAMCORE_5_0
+			var nativeOptions = (uint) options;
+#else
+			// Translate the managed flags and pass through any other bits.
+			var nativeOptions = unchecked ((uint) (options & ~(Option.LogToStderr | Option.NoDelay | Option.NoRemote)));
+			if ((options & Option.LogToStderr) != 0)
+				nativeOptions |= 0x1;
+			if ((options & Option.NoDelay) != 0)
+				nativeOptions |= 0x2;
+			if ((options & Option.NoRemote) != 0)
+				nativeOptions |= 0x4;
+#endif
+			return asl_open (identStr, facilityStr, nativeOptions);
 		}
 
 		SystemLog ()
@@ -97,12 +126,12 @@ namespace Darwin {
 		{
 		}
 
-		/// <param name="ident">To be added.</param>
-		///         <param name="facility">To be added.</param>
-		///         <param name="options">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
-		public SystemLog (string ident, string facility, Option options = 0)
+		/// <summary>Opens an Apple System Log client.</summary>
+		/// <param name="ident">The sender name.</param>
+		/// <param name="facility">The log facility name.</param>
+		/// <param name="options">The client options. The default is <see cref="Option.None" />.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="ident" /> or <paramref name="facility" /> is <see langword="null" />.</exception>
+		public SystemLog (string ident, string facility, Option options = Option.None)
 			: base (asl_open (ident, facility, options), true)
 		{
 		}
@@ -259,44 +288,42 @@ namespace Darwin {
 	/// <summary>To be added.</summary>
 	///     <remarks>To be added.</remarks>
 	public class Message : DisposableObject {
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Specifies whether to create an Apple System Log entry or a search query.</summary>
 		public enum Kind {
-			/// <summary>To be added.</summary>
+			/// <summary>An entry containing fields to log.</summary>
 			Message,
-			/// <summary>To be added.</summary>
+			/// <summary>A message containing conditions for a log search.</summary>
 			Query,
 		}
 
-		/// <summary>To be added.</summary>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Operations and modifiers for Apple System Log query conditions. Use one operation per condition with any applicable modifiers.</summary>
 		[Flags]
 		public enum Op {
-			/// <summary>To be added.</summary>
+			/// <summary>Compare strings without regard to case.</summary>
 			CaseFold = 0x10,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the beginning of the logged value against the query value.</summary>
 			Prefix = 0x20,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare the end of the logged value against the query value.</summary>
 			Suffix = 0x40,
-			/// <summary>To be added.</summary>
+			/// <summary>Look for the query value anywhere in the logged value.</summary>
 			Substring = 0x60,
-			/// <summary>To be added.</summary>
+			/// <summary>Compare values as numbers rather than strings.</summary>
 			Numeric = 0x80,
-			/// <summary>To be added.</summary>
+			/// <summary>Match the logged value against an extended regular expression. The only applicable modifier is <see cref="CaseFold" />.</summary>
 			Regex = 0x100,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value equals the query value.</summary>
 			Equal = 1,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than the query value.</summary>
 			Greater = 2,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is greater than or equal to the query value.</summary>
 			GreaterEqual = 3,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than the query value.</summary>
 			Less = 4,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value is less than or equal to the query value.</summary>
 			LessEqual = 5,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the logged value differs from the query value.</summary>
 			NotEqual = 6,
-			/// <summary>To be added.</summary>
+			/// <summary>Match if the key exists, regardless of its value.</summary>
 			True = 7,
 		}
 

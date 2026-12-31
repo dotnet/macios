@@ -828,34 +828,21 @@ function check_xcode_components ()
 	xcrun -k
 }
 
-function install_shellcheck () {
+function install_homebrew_package () {
+	local package="$1"
 	if ! brew --version >& /dev/null; then
-		fail "Asked to install shellcheck, but brew is not installed."
+		fail "Asked to install $package, but brew is not installed."
 		return
 	fi
 
-	ok "Installing ${COLOR_BLUE}shellcheck${COLOR_RESET}..."
-	brew install shellcheck
-}
-
-function install_yamllint () {
-	if ! brew --version >& /dev/null; then
-		fail "Asked to install yamllint, but brew is not installed."
-		return
+	# Homebrew may skip another auto-update after a failed refresh on a CI agent.
+	if [[ -n "${TF_BUILD:-}" && -z "${homebrew_updated:-}" ]]; then
+		brew update
+		homebrew_updated=1
 	fi
 
-	ok "Installing ${COLOR_BLUE}yamllint${COLOR_RESET}..."
-	brew install yamllint
-}
-
-function install_python3 () {
-	if ! brew --version >& /dev/null; then
-		fail "Asked to install python3, but brew is not installed."
-		return
-	fi
-
-	ok "Installing ${COLOR_BLUE}python3${COLOR_RESET}..."
-	brew install python3
+	ok "Installing ${COLOR_BLUE}${package}${COLOR_RESET}..."
+	brew install "$package"
 }
 
 function check_shellcheck () {
@@ -867,7 +854,7 @@ IFS='
 	if SHELLCHECK_VERSION=($(shellcheck --version 2>/dev/null)); then
 		ok "Found shellcheck ${SHELLCHECK_VERSION[1]} (no specific version is required)"
 	elif ! test -z $PROVISION_SHELLCHECK; then
-		install_shellcheck
+		install_homebrew_package shellcheck
 	else
 		fail "You must install shellcheck. The easiest way is to use homebrew, and execute ${COLOR_MAGENTA}brew install shellcheck${COLOR_RESET}."
 	fi
@@ -884,7 +871,7 @@ IFS='
 	if YAMLLINT_VERSION=($(yamllint --version 2>/dev/null)); then
 		ok "Found ${YAMLLINT_VERSION[0]} (no specific version is required)"
 	elif ! test -z $PROVISION_YAMLLINT; then
-		install_yamllint
+		install_homebrew_package yamllint
 	else
 		fail "You must install yamllint. The easiest way is to use homebrew, and execute ${COLOR_MAGENTA}brew install yamllint${COLOR_RESET}."
 	fi
@@ -901,7 +888,7 @@ IFS='
 	if PYTHON3_VERSION=$(python3 --version 2>/dev/null); then
 		ok "Found $PYTHON3_VERSION (no specific version is required)"
 	elif ! test -z $PROVISION_PYTHON3; then
-		install_python3
+		install_homebrew_package python3
 	else
 		fail "You must install python3. The easiest way is to use homebrew, and execute ${COLOR_MAGENTA}brew install python3${COLOR_RESET}."
 	fi
@@ -939,22 +926,13 @@ function check_checkout_dir () {
 	ok "Checkout location will not result in test problems."
 }
 
-function install_7z () {
-	if ! brew --version >& /dev/null; then
-		fail "Asked to install 7z, but brew is not installed."
-		return
-	fi
-
-	brew install p7zip
-}
-
 function check_7z () {
 	if ! test -z $IGNORE_7Z; then return; fi
 
 
 	if ! 7z &> /dev/null; then
 		if ! test -z $PROVISION_7Z; then
-			install_7z
+			install_homebrew_package p7zip
 		else
 			fail "You must install 7z (no specific version is required)"
 		fi

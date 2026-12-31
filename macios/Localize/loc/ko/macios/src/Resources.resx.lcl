@@ -1183,6 +1183,24 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1133" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind]5D; instead of [Export]5D; for managed-only span overloads.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}.{1}' 멤버에는 ReadOnlySpan<char> 매개 변수가 있으므로 Objective-C로 내보낼 수 없습니다. 관리 코드에서만 사용하는 스팬 오버로드에는 [Export]5D; 대신 [Bind]5D;를 사용하세요.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1135" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The availability attributes on '{0}' are contradictory: it is both introduced and unavailable on '{1}'. Remove one of the conflicting attributes.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}'의 가용성 특성은 모순됩니다. '{1}'에서 도입되고 사용할 수 없습니다. 충돌하는 특성 중 하나를 제거하십시오.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";BI1136" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The nullable binding '{0}' uses the non-nullable [BindAs]5D; type '{1}'. Use a nullable type in [BindAs]5D; to preserve null values.]]></Val>

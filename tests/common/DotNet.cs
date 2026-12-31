@@ -178,18 +178,15 @@ namespace Xamarin.Tests {
 			return ExecuteCommand (tool, env, args);
 		}
 
-		public static string GetProperty (string projectPath, string propertyName, Dictionary<string, string>? properties = null)
+		// Evaluating a project without running any targets doesn't restore it, and without a restore
+		// any build files from NuGet packages (such as the platform packages in .NET 12+) aren't imported.
+		static void RestoreForEvaluation (string projectPath, Dictionary<string, string>? properties, Dictionary<string, string?>? environment = null)
 		{
-			if (!File.Exists (projectPath))
-				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
-
 			var args = new List<string> ();
-			args.Add ("build");
+			args.Add ("restore");
 			args.Add (projectPath);
-			args.Add ($"-getProperty:{propertyName}");
 			args.Add ("-nologo");
 			args.Add ("-verbosity:quiet");
-
 			if (properties is not null) {
 				foreach (var prop in properties) {
 					if (prop.Value.IndexOfAny (new char [] { ';' }) >= 0) {
@@ -199,19 +196,7 @@ namespace Xamarin.Tests {
 					}
 				}
 			}
-
-			var env = new Dictionary<string, string?> ();
-			env ["MSBuildSDKsPath"] = null;
-			env ["MSBUILD_EXE_PATH"] = null;
-
-			var rv = Execution.RunAsync (Executable, args, env, null, workingDirectory: Path.GetDirectoryName (projectPath), timeout: TimeSpan.FromMinutes (2)).Result;
-			var output = rv.Output.MergedOutput;
-
-			if (rv.ExitCode != 0)
-				throw new Exception ($"Failed to get property '{propertyName}' from project '{projectPath}'. Exit code: {rv.ExitCode}. Output: {output}");
-
-			// Extract the property value from the output
-			return output.Trim ();
+			ExecuteCommand (Executable, environment, args.ToArray ());
 		}
 
 		public static ExecutionResult ExecuteCommand (string exe, params string [] args)
@@ -406,7 +391,7 @@ namespace Xamarin.Tests {
 			}
 		}
 
-		public static string GetProperty (string projectPath, string name, string? target = null, Dictionary<string, string>? properties = null, Dictionary<string, string?>? environment = null)
+		public static string GetProperty (string projectPath, string name, Dictionary<string, string>? properties = null, string? target = null, Dictionary<string, string?>? environment = null)
 		{
 			// MSBuild writes a trailing newline after the value in the result file.
 			return Get (projectPath, name, "Property", target, properties, environment).Trim ();
@@ -423,6 +408,10 @@ namespace Xamarin.Tests {
 			if (!File.Exists (projectPath))
 				throw new FileNotFoundException ($"The project file '{projectPath}' does not exist.");
 
+			if (string.IsNullOrEmpty (target))
+				RestoreForEvaluation (projectPath, properties, environment);
+
+			// Keep query results separate from any diagnostics written to the console.
 			var outputFile = Path.Combine (Cache.CreateTemporaryDirectory (), "evaluateOutput.txt");
 
 			var args = new List<string> ();

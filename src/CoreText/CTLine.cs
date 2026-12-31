@@ -35,16 +35,15 @@ using CoreGraphics;
 namespace CoreText {
 
 	// defined as uint32_t - /System/Library/Frameworks/CoreText.framework/Headers/CTLine.h
-	/// <summary>An enumeration whose values specify valid options for line truncation.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTLine.GetTruncatedLine" />
+	/// <summary>Specifies which part of a line to remove when it exceeds the available width.</summary>
+	/// <altmember cref="CoreText.CTLine.GetTruncatedLine" />
 	[NativeName ("CTLineTruncationType")]
 	public enum CTLineTruncation : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>Removes text from the start of the line.</summary>
 		Start = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Removes text from the end of the line.</summary>
 		End = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Removes text from the middle while preserving both ends of the line.</summary>
 		Middle = 2,
 	}
 
@@ -88,7 +87,7 @@ namespace CoreText {
 		///
 		/// 	</summary>
 		UseOpticalBounds = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Includes extra space for common glyph sequences across languages to help avoid clipping. Has no effect with <see cref="UseGlyphPathBounds" />.</summary>
 		IncludeLanguageExtents = 1 << 5, // iOS8 and Mac 10.11
 	}
 

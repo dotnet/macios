@@ -7,6 +7,8 @@
 
 		1. We must give MAUI a change to set MtouchLink, which they do in Microsoft.Maui.Controls.iOS.targets
 		2. We must set SuppressTrimAnalysisWarnings before Microsoft.NET.ILLink.targets is included.
+		3. We must set PublishTrimmed and our defaults for the feature switches before Microsoft.NET.ILLink.targets is included,
+		   because that file sets a default value for numerous feature switches if PublishTrimmed=true.
 
 		1: Microsoft.Maui.Controls.iOS.targets is included like this:
 			a) Sdks/Microsoft.NET.Sdk/Sdk/Sdk.targets
@@ -20,7 +22,7 @@
 			i) packages/packages/microsoft.maui.controls.build.tasks/<version>/buildTransitive/netstandard2.0/Microsoft.Maui.Controls.Build.Tasks.Before.targets
 			j) packages/packages/microsoft.maui.controls.build.tasks/<version>/buildTransitive/net6.0-ios10.0/Microsoft.Maui.Controls.iOS.targets
 
-		2: Microsoft.NET.ILLink.targets is included like this:
+		2 and 3: Microsoft.NET.ILLink.targets is included like this:
 			a) Sdks/Microsoft.NET.Sdk/Sdk/Sdk.targets
 			b) Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets
 			c) packages/microsoft.net.illink.tasks/<version>/build/Microsoft.NET.ILLink.targets
@@ -48,33 +50,19 @@
 	</PropertyGroup>
 	<Import Project="$(MSBuildThisFileDirectory)Xamarin.Shared.Sdk.MSTest.props" Condition="'$(EnableMSTestRunner)' == 'true'" />
 	<PropertyGroup Condition="'$(TrimMode)' == ''">
-		<!-- Linking is always on for all assemblies when using NativeAOT - this is because we need to modify all assemblies in the linker for them to be compatible with NativeAOT -->
+		<!-- Linking is always on for all assemblies when using NativeAOT - that's just what NativeAOT does -->
 		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_UseNativeAot)' == 'true'">Full</_DefaultLinkMode>
 
-		<!-- Linking is off by default when using CoreCLR on macOS -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(UseMonoRuntime)' != 'true' And '$(_PlatformName)' == 'macOS'">None</_DefaultLinkMode>
+		<!-- Linking is off by for debug builds (on all platforms) -->
+		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_BundlerDebug)' == 'true'">None</_DefaultLinkMode>
 
-		<!-- Default linking is off when using CoreCLR in the simulator -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(UseMonoRuntime)' != 'true' And '$(_SdkIsSimulator)' == 'true'">None</_DefaultLinkMode>
-
-		<!-- Default linking is on for release builds for Mac Catalyst apps -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_PlatformName)' == 'MacCatalyst' And '$(Configuration)' == 'Release'">SdkOnly</_DefaultLinkMode>
-		<!-- Default linking is on for non-release builds for Mac Catalyst apps when building for arm64 -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_PlatformName)' == 'MacCatalyst' And '$(Configuration)' != 'Release' And $(RuntimeIdentifier.Contains('arm64'))">SdkOnly</_DefaultLinkMode>
-		<!-- Default linking is off for non-release builds for Mac Catalyst apps when not building for arm64 -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_PlatformName)' == 'MacCatalyst' And '$(Configuration)' != 'Release' And !$(RuntimeIdentifier.Contains('arm64'))">None</_DefaultLinkMode>
-		<!-- Otherwise, default linking is off for Mac Catalyst (this is just a safety net, because all possible scenarios should be handled already) -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_PlatformName)' == 'MacCatalyst'">None</_DefaultLinkMode>
-
-		<!-- Linking is on by default in the simulator when building for arm64, as long as the interpreter is not enabled and using MonoVM -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_SdkIsSimulator)' == 'true' And '$(UseMonoRuntime)' == 'true' And $(RuntimeIdentifier.Contains('arm64')) And '$(MtouchInterpreter)' == ''">SdkOnly</_DefaultLinkMode>
-		<!-- Linking is off by default in the simulator when not building for arm64 and using MonoVM -->
-		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == '' And '$(_SdkIsSimulator)' == 'true' And '$(UseMonoRuntime)' == 'true' And (!$(RuntimeIdentifier.Contains('arm64')) Or '$(MtouchInterpreter)' != '')">None</_DefaultLinkMode>
-		<!-- Otherwise, default linking is SdkOnly for iOS/tvOS apps -->
+		<!-- Otherwise, default linking is SdkOnly (on all platforms) -->
 		<_DefaultLinkMode Condition="'$(_DefaultLinkMode)' == ''">SdkOnly</_DefaultLinkMode>
-
 	</PropertyGroup>
 	<PropertyGroup>
+		<_LinkModeProperty Condition="'$(_PlatformName)' == 'macOS'">LinkMode</_LinkModeProperty>
+		<_LinkModeProperty Condition="'$(_PlatformName)' != 'macOS'">MtouchLink</_LinkModeProperty>
+
 		<_LinkMode Condition="'$(_LinkMode)' == '' And '$(_PlatformName)' == 'macOS'">$(LinkMode)</_LinkMode>
 		<_LinkMode Condition="'$(_LinkMode)' == '' And '$(_PlatformName)' != 'macOS'">$(MtouchLink)</_LinkMode>
 		<_LinkMode Condition="'$(_LinkMode)' == ''">$(_DefaultLinkMode)</_LinkMode>
@@ -86,6 +74,12 @@
 		<TrimMode Condition="'$(_LinkMode)' == 'SdkOnly'">partial</TrimMode>
 		<TrimMode Condition="'$(_LinkMode)' == 'Full'">full</TrimMode>
 		<!-- For None link mode we also need to set TrimMode for all assemblies. This is done later -->
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(OutputType)' == 'Exe' Or '$(IsAppExtension)' == 'true'">
+		<!-- If we're not trimming anything (the link mode is 'None'), there's nothing for the trimmer to do, so don't run it (unless PublishAot=true, which requires PublishTrimmed=true). -->
+		<PublishTrimmed Condition="'$(PublishTrimmed)' == '' And '$(PublishAot)' != 'true' And '$(_LinkMode)' == 'None' And '$(TrimMode)' == 'copy'">false</PublishTrimmed>
+		<PublishTrimmed Condition="'$(PublishTrimmed)' == ''">true</PublishTrimmed>
 	</PropertyGroup>
 
 	<PropertyGroup>
@@ -103,5 +97,64 @@
 
 		<!-- Always enable trim analyzers. This will report problems in code that's compiled, but not in any referenced packages / NuGets / projects, etc. -->
 		<EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == ''">true</EnableTrimAnalyzer>
+	</PropertyGroup>
+
+	<!--
+		Runtime libraries feature switches defaults
+		Available feature switches: https://github.com/dotnet/runtime/blob/master/docs/workflow/trimming/feature-switches.md
+	-->
+	<PropertyGroup>
+		<!-- We want the linker to link away debug support in the actual code unless we're building for Debug -->
+		<DebuggerSupport Condition="'$(DebuggerSupport)' == ''">$(_BundlerDebug)</DebuggerSupport>
+		<CustomResourceTypesSupport Condition="'$(CustomResourceTypesSupport)' == ''">false</CustomResourceTypesSupport>
+		<EnableUnsafeBinaryFormatterInDesigntimeLicenseContextSerialization Condition="'$(EnableUnsafeBinaryFormatterInDesigntimeLicenseContextSerialization)' == ''">false</EnableUnsafeBinaryFormatterInDesigntimeLicenseContextSerialization>
+		<EnableUnsafeBinaryFormatterSerialization Condition="'$(EnableUnsafeBinaryFormatterSerialization)' == ''">false</EnableUnsafeBinaryFormatterSerialization>
+		<EnableUnsafeUTF7Encoding Condition="'$(EnableUnsafeUTF7Encoding)' == ''">false</EnableUnsafeUTF7Encoding>
+		<EventSourceSupport Condition="'$(EventSourceSupport)' == '' And '$(Optimize)' == 'true' And '$(EnableDiagnostics)' != 'true'">false</EventSourceSupport>
+		<HttpActivityPropagationSupport Condition="'$(HttpActivityPropagationSupport)' == '' and '$(Optimize)' == 'true'">false</HttpActivityPropagationSupport>
+		<MetricsSupport Condition="'$(MetricsSupport)' == '' And '$(Optimize)' == 'true' And '$(EnableDiagnostics)' != 'true'">false</MetricsSupport>
+		<Http3Support Condition="'$(Http3Support)' == ''">false</Http3Support>
+		<InvariantGlobalization Condition="'$(InvariantGlobalization)' == ''">false</InvariantGlobalization>
+		<!-- Enable HybridGlobalization by default-->
+		<HybridGlobalization Condition="'$(InvariantGlobalization)' != 'true'">true</HybridGlobalization>
+		<UseSizeOptimizedLinq Condition="'$(UseSizeOptimizedLinq)' == ''">true</UseSizeOptimizedLinq>
+		<UseSystemResourceKeys Condition="'$(UseSystemResourceKeys)' == '' And '$(_BundlerDebug)' != 'true'">true</UseSystemResourceKeys>
+		<UseSystemResourceKeys Condition="'$(UseSystemResourceKeys)' == '' And '$(_BundlerDebug)' == 'true'">false</UseSystemResourceKeys>
+		<UseNativeHttpHandler Condition="'$(UseNativeHttpHandler)' == '' And '$(MtouchHttpClientHandler)' == 'HttpClientHandler'">false</UseNativeHttpHandler>
+		<UseNativeHttpHandler Condition="'$(_PlatformName)' != 'macOS' And '$(UseNativeHttpHandler)' == ''">true</UseNativeHttpHandler>
+		<AutoreleasePoolSupport Condition="'$(AutoreleasePoolSupport)' == ''">true</AutoreleasePoolSupport>
+		<!-- Enable the reflection-based json serializer by default. Ref: https://github.com/dotnet/macios/issues/18057 -->
+		<JsonSerializerIsReflectionEnabledByDefault Condition="'$(JsonSerializerIsReflectionEnabledByDefault)' == ''">true</JsonSerializerIsReflectionEnabledByDefault>
+		<EnableCppCLIHostActivation Condition="'$(EnableCppCLIHostActivation)' == ''">false</EnableCppCLIHostActivation>
+		<_EnableConsumingManagedCodeFromNativeHosting Condition="'$(_EnableConsumingManagedCodeFromNativeHosting)' == ''">false</_EnableConsumingManagedCodeFromNativeHosting>
+		<NullabilityInfoContextSupport Condition="'$(NullabilityInfoContextSupport)' == ''">false</NullabilityInfoContextSupport>
+		<BuiltInComInteropSupport Condition="'$(BuiltInComInteropSupport)' == ''">false</BuiltInComInteropSupport>
+		<!-- Verify DI trimmability at development-time, but turn the validation off for production/trimmed builds. -->
+		<VerifyDependencyInjectionOpenGenericServiceTrimmability Condition="'$(VerifyDependencyInjectionOpenGenericServiceTrimmability)' == '' And '$(_BundlerDebug)' != 'true'">false</VerifyDependencyInjectionOpenGenericServiceTrimmability>
+		<VerifyDependencyInjectionOpenGenericServiceTrimmability Condition="'$(VerifyDependencyInjectionOpenGenericServiceTrimmability)' == ''">true</VerifyDependencyInjectionOpenGenericServiceTrimmability>
+		<!-- NativeAOT does not support dynamic code; CoreCLR uses the dotnet/sdk default ('true'). -->
+		<!-- This should be set by dotnet/sdk instead, once https://github.com/dotnet/sdk/issues/25392 gets resolved.  -->
+		<DynamicCodeSupport Condition="'$(DynamicCodeSupport)' == '' And '$(_UseNativeAot)' == 'true'">false</DynamicCodeSupport>
+		<_ComObjectDescriptorSupport Condition="'$(_ComObjectDescriptorSupport)' == ''">false</_ComObjectDescriptorSupport>
+
+		<!-- StartupHookSupport is used for Hot Reload, so we enable it unless the Optimize flag is set, or we're compiling with NativeAOT (which doesn't support Hot Reload). -->
+		<!-- When we set StartupHookSupport=true ourselves, suppress the resulting trimmer warning (but not if the developer set it). -->
+		<_SuppressStartupHookSupportTrimWarning Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true' And '$(_UseNativeAot)' != 'true'">true</_SuppressStartupHookSupportTrimWarning>
+		<StartupHookSupport Condition="'$(StartupHookSupport)' == '' And '$(Optimize)' != 'true' And '$(_UseNativeAot)' != 'true'">true</StartupHookSupport>
+		<StartupHookSupport Condition="'$(StartupHookSupport)' == ''">false</StartupHookSupport>
+	</PropertyGroup>
+
+	<!--
+		If PublishTrimmed=true, .NET's defaults for these break code that would otherwise work, so only use those defaults if PublishAot=true:
+		* EnableConfigurationBindingGenerator: the generated code ignores init-only properties when binding to an existing object.
+		* _DataSetXmlSerializationSupport: XmlSerializer can't serialize a DataSet.
+		* _DefaultValueAttributeSupport: reading the value of [DefaultValue (typeof (decimal), "1.5")] throws an exception.
+		* _DesignerHostSupport: creating the [ToolboxItem (true)] attribute throws an exception.
+	-->
+	<PropertyGroup Condition="'$(PublishAot)' != 'true'">
+		<EnableConfigurationBindingGenerator Condition="'$(EnableConfigurationBindingGenerator)' == ''">false</EnableConfigurationBindingGenerator>
+		<_DataSetXmlSerializationSupport Condition="'$(_DataSetXmlSerializationSupport)' == ''">true</_DataSetXmlSerializationSupport>
+		<_DefaultValueAttributeSupport Condition="'$(_DefaultValueAttributeSupport)' == ''">true</_DefaultValueAttributeSupport>
+		<_DesignerHostSupport Condition="'$(_DesignerHostSupport)' == ''">true</_DesignerHostSupport>
 	</PropertyGroup>
 </Project>

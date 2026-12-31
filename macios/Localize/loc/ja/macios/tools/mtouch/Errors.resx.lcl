@@ -3487,6 +3487,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";MT4199" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Cannot export the instance selector 'retainCount' on the member '{0}.{1}' because the garbage collector must be able to call it without running managed code.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[ガベージ コレクターはマネージド コードを実行せずに呼び出せる必要があるため、メンバー '{0}.{1}' のインスタンス セレクター 'retainCount' をエクスポートできません。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";MT5101" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Missing '{0}' compiler. Please install Xcode 'Command-Line Tools' component]]></Val>
@@ -4255,6 +4264,15 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";MX0187" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid {0} value '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[{0} の値が無効です ('{1}')。]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";MX1009" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Could not copy the assembly '{0}' to '{1}': {2}]]></Val>
@@ -4727,7 +4745,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The native linker failed to execute: {0}. Please file a bug report at https://github.com/dotnet/macios/issues/new]D;]A; 		]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[ネイティブ リンカーが実行できませんでした: {0}。https://github.com/dotnet/macios/issues/new でバグ レポートを提出してください]D;]A; 		]]></Val>
+            <Val><![CDATA[ネイティブ リンカー {0} を実行できませんでした。https://github.com/dotnet/macios/issues/new でバグ レポートを提出してください]D;]A; 		]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

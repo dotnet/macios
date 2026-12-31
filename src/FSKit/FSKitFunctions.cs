@@ -12,6 +12,7 @@ using System.Diagnostics.CodeAnalysis;
 #nullable enable
 
 namespace FSKit {
+	/// <summary>Provides functions that create <see cref="NSError" /> instances from POSIX, Mach, and Cocoa error codes.</summary>
 #if !STABLE_FSKIT
 	[Experimental ("APL0002")]
 #endif

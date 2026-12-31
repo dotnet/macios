@@ -160,7 +160,6 @@ public class BindingTouch : IDisposable, IToolLog {
 				{ "q", "Quiet", v => Verbosity-- },
 				{ "v", "Sets verbose mode", v => Verbosity++ },
 				{ "e", "Generates smaller classes that can not be subclassed (previously called 'external mode')", v => config.IsExternal = true },
-				{ "p", "Sets private mode", v => config.IsPublicMode = false },
 				{ "baselib=", "Sets the base library", v => config.Baselibdll = v },
 				{ "attributelib=", "Sets the attribute library", v => config.Attributedll = v },
 #if !XAMCORE_5_0
@@ -363,7 +362,7 @@ public class BindingTouch : IDisposable, IToolLog {
 	bool TryGenerate (BindingTouchConfig config, Api api)
 	{
 		try {
-			var g = new Generator (this, api, config.IsPublicMode, config.IsExternal, config.IsDebug) {
+			var g = new Generator (this, api, config.IsExternal, config.IsDebug) {
 				BaseDir = config.BindingFilesOutputDirectory ?? config.TemporaryFileDirectory!,
 				InlineSelectors = config.InlineSelectors ?? (CurrentPlatform != PlatformName.MacOSX),
 			};
@@ -474,6 +473,8 @@ public class BindingTouch : IDisposable, IToolLog {
 	}
 
 #if MSBUILD_TASKS
+	Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+
 	public void LogError (Xamarin.Bundler.ProductException exception)
 	{
 		log.LogError (exception);

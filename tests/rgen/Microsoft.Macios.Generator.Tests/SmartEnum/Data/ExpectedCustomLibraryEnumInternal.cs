@@ -94,7 +94,7 @@ public static partial class CustomLibraryEnumInternalExtensions
 	/// <param name="handle">The native handle with the name of the constant to retrieve.</param>
 	public static CustomLibraryEnumInternal GetValue (global::ObjCRuntime.NativeHandle handle)
 	{
-		using var str = Runtime.GetNSObject<NSString> (handle)!;
+		var str = Runtime.GetNSObject<NSString> (handle)!;
 		return GetValue (str);
 	}
 
@@ -104,7 +104,7 @@ public static partial class CustomLibraryEnumInternalExtensions
 	/// <param name="handle">The native handle with the name of the constant to retrieve.</param>
 	public static CustomLibraryEnumInternal? GetNullableValue (global::ObjCRuntime.NativeHandle handle)
 	{
-		using var str = Runtime.GetNSObject<NSString> (handle);
+		var str = Runtime.GetNSObject<NSString> (handle);
 		if (str is null)
 			return null;
 		return GetValue (str);

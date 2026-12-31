@@ -1,10 +1,10 @@
 {
   "author": "Microsoft",
-  "name": "iOS Test Project",
-  "description": "A project for creating a .NET iOS test project using MSTest",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/bundleId/description": "Overrides the ApplicationId in the project file",
-  "symbols/minOSVersion/description": "Overrides SupportedOSPlatformVersion in the project file",
+  "name": "iOS テスト プロジェクト",
+  "description": "MSTest を使用して .NET iOS テスト プロジェクトを作成するためのプロジェクト",
+  "symbols/Framework/description": "プロジェクトのターゲット フレームワーク。",
+  "symbols/bundleId/description": "プロジェクト ファイルの ApplicationId を上書きします",
+  "symbols/minOSVersion/description": "プロジェクト ファイルの SupportedOSPlatformVersion をオーバーライドします",
   "symbols/Framework/choices/net12.0-ios/description": "Target net12.0-ios",
-  "symbols/Framework/choices/net11.0-ios/description": "Target net11.0-ios"
+  "symbols/Framework/choices/net11.0-ios/description": "net11.0-ios をターゲットにします"
 }

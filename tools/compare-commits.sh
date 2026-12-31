@@ -267,6 +267,17 @@ git log "$BASE_HASH..$CURRENT_HASH" --oneline $GIT_COLOR | sed 's/^/    /'
 
 BASE_HASH=$RESOLVED_BASE_HASH
 
+function save_base_binlogs ()
+{
+	if test -n "${API_DIFF_BINLOG_DIRECTORY:-}" && test -d "$OUTPUT_SRC_DIR/macios"; then
+		local destination="$API_DIFF_BINLOG_DIRECTORY/base"
+		if ! mkdir -p "$destination" ||
+				! rsync -am --include '*/' --include '*.binlog' --exclude '*' "$OUTPUT_SRC_DIR/macios/" "$destination/"; then
+			report_warning_line "Could not save binlogs from the base build."
+		fi
+	fi
+}
+
 # We'll clone macios again into a different directory, and build it
 
 function upon_exit ()
@@ -283,6 +294,7 @@ function upon_exit ()
 
 	# Clean up after ourselves
 	if test -z "$KEEP_BUILD"; then
+		save_base_binlogs
 		rm -Rf "$OUTPUT_TMP_DIR"
 	fi
 }

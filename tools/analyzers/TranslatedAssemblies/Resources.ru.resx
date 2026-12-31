@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Не используйте конструктор UIButton с поддержкой фабрики при создании подкласса</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>UIButton(UIButtonType) не может инициализировать подкласс UIButton, поскольку он оборачивает объект, возвращаемый собственной фабрикой. При создании подкласса используйте поддерживаемый базовый конструктор.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>UIButton(UIButtonType) вызывает собственную фабрику buttonWithType: у UIButton, а не инициализирует собственный экземпляр управляемого подкласса. При создании подкласса используйте конструктор по умолчанию или другой поддерживаемый инициализатор. Прямое создание с помощью new UIButton(type) допустимо.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Объявите конструктор NativeHandle в подклассах NSCell</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>В подклассе NSCell "{0}" отсутствует конструктор, принимающий единственный аргумент ObjCRuntime.NativeHandle. Добавьте этот конструктор, чтобы скопированные собственные ячейки можно было упаковать в управляемые экземпляры.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>Копирование собственной ячейки NSCell может создать экземпляр без вызова управляемого конструктора. Для каждого конкретного управляемого подкласса нужен собственный конструктор NativeHandle. Конструкторы не наследуются.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Реализуйте управляемое копирование в подклассах NSCell</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>В подклассе NSCell "{0}" не реализован метод Copy (NSZone). Переопределите этот метод, чтобы при копировании собственной ячейки копировалось управляемое состояние.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>При копировании собственной ячейки NSCell управляемые поля не копируются. Реализуйте или унаследуйте управляемую реализацию copyWithZone:, которая копирует необходимое управляемое состояние.</value>
+  </data>
+</root>

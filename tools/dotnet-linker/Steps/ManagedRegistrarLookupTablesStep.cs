@@ -504,9 +504,9 @@ namespace Xamarin.Linker {
 		void GenerateLookupUnmanagedFunction (TypeDefinition registrar_type, IList<TrampolineInfo> trampolineInfos)
 		{
 			MethodDefinition? lookupMethods = null;
-			if (App.IsAOTCompiled (abr.CurrentAssembly.Name.Name)) {
+			if (App.UseDirectUnmanagedCallersOnlyCalls) {
 				// Don't generate lookup code, because native code will call the EntryPoint for the UnmanagedCallerOnly methods directly.
-				App.Log (9, $"Not generating method lookup code for {abr.CurrentAssembly.Name.Name}, because it's AOT compiled");
+				App.Log (9, $"Not generating method lookup code for {abr.CurrentAssembly.Name.Name}, because native code calls its entry points directly");
 			} else if (trampolineInfos.Count > 0) {
 				// All the methods in a given assembly will have consecutive IDs (but might not start at 0).
 				if (trampolineInfos.First ().Id + trampolineInfos.Count - 1 != trampolineInfos.Last ().Id)

@@ -240,8 +240,14 @@ public class ApplyPreserveAttributeTests : BaseClass {
 					</ItemGroup>
 				</Project>
 			")),
+			// A Directory.Build.props stops MSBuild from importing any parent Directory.Build.props, so import the
+			// parent explicitly to keep the repository's settings (such as suppressing XCODE_*_PREVIEW diagnostics).
 			("Directory.Build.props", System.Text.Encoding.UTF8.GetBytes (@"
 				<Project>
+					<PropertyGroup>
+						<_ParentDirectoryBuildPropsPath>$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))</_ParentDirectoryBuildPropsPath>
+					</PropertyGroup>
+					<Import Project=""$(_ParentDirectoryBuildPropsPath)"" Condition=""'$(_ParentDirectoryBuildPropsPath)' != ''"" />
 					<PropertyGroup Condition=""'$(MSBuildProjectName)' == 'Target'"">
 						<BaseIntermediateOutputPath>$(MSBuildProjectDirectory)/obj-target/</BaseIntermediateOutputPath>
 					</PropertyGroup>

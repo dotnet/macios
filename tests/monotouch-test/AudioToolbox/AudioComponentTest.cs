@@ -14,6 +14,18 @@ namespace MonoTouchFixtures.AudioToolbox {
 	[Preserve (AllMembers = true)]
 	public class AudioComponentTest {
 
+#if !XAMCORE_5_0
+		[Test]
+		public void CreateConverterMultiSplitter ()
+		{
+#pragma warning disable CS0618
+			var description = AudioComponentDescription.CreateConverter (AudioTypeConverter.MultiSplitter);
+#pragma warning restore CS0618
+			Assert.That (description.ComponentType, Is.EqualTo (AudioComponentType.Mixer));
+			Assert.That (description.ComponentSubType, Is.EqualTo (AudioUnitSubType.MultiSplitter));
+		}
+#endif
+
 		[Test]
 		public void GetSetComponentList ()
 		{

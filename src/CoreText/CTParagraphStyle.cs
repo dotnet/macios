@@ -38,60 +38,57 @@ namespace CoreText {
 	#region Paragraph Style Values
 
 	// defined as uint8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
-	/// <summary>An enumeration whose values specify options for text alignment.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTParagraphStyle.Alignment" />
-	///     <altmember cref="CoreText.CTParagraphStyleSettings.Alignment" />
-	///     <altmember cref="CoreText.CTTextTab(CoreText.CTTextAlignment,System.Double)" />
+	/// <summary>Specifies how text is aligned between the paragraph margins.</summary>
+	/// <altmember cref="CoreText.CTParagraphStyle.Alignment" />
+	/// <altmember cref="CoreText.CTParagraphStyleSettings.Alignment" />
+	/// <altmember cref="CoreText.CTTextTab(CoreText.CTTextAlignment,System.Double)" />
 	public enum CTTextAlignment : byte {
-		/// <summary>To be added.</summary>
+		/// <summary>Aligns text with the left margin.</summary>
 		Left = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Aligns text with the right margin.</summary>
 		Right = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Centers text between the margins.</summary>
 		Center = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Aligns text with both margins, except for the last line, which uses natural alignment.</summary>
 		Justified = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses left or right alignment based on the direction of the first script in the paragraph.</summary>
 		Natural = 4,
 	}
 
 	// defined as uint8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
-	/// <summary>An enumeration whose values specify line-breaking options.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTParagraphStyle.LineBreakMode" />
-	///     <altmember cref="CoreText.CTParagraphStyleSettings.LineBreakMode" />
+	/// <summary>Specifies how to handle text that extends past the available line width.</summary>
+	/// <altmember cref="CoreText.CTParagraphStyle.LineBreakMode" />
+	/// <altmember cref="CoreText.CTParagraphStyleSettings.LineBreakMode" />
 	public enum CTLineBreakMode : byte {
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps at word boundaries when possible.</summary>
 		WordWrapping = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Wraps at character boundaries without requiring a word break.</summary>
 		CharWrapping = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Clips text that extends past the line width without adding an ellipsis.</summary>
 		Clipping = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the beginning of the line and places an ellipsis before the remaining text.</summary>
 		TruncatingHead = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the end of the line and places an ellipsis after the remaining text.</summary>
 		TruncatingTail = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Truncates the middle of the line and places an ellipsis between the remaining ends.</summary>
 		TruncatingMiddle = 5,
 	}
 
-	/// <summary>An enumeration whose values can be used as flags indicating writing directions.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the base writing direction of a paragraph or the direction and behavior of a bidirectional text run.</summary>
 	[Flags]
 	// defined as int8_t - /System/Library/Frameworks/CoreText.framework/Headers/CTParagraphStyle.h
 	public enum CTWritingDirection : sbyte {
-		/// <summary>To be added.</summary>
+		/// <summary>Lets the Unicode Bidirectional Algorithm determine the paragraph's base direction.</summary>
 		Natural = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies a left-to-right base direction.</summary>
 		LeftToRight = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Specifies a right-to-left base direction.</summary>
 		RightToLeft = 1,
 
 		// part of an unnamed enum inside CTStringAttributes.h
-		/// <summary>To be added.</summary>
+		/// <summary>Combines with a left-to-right or right-to-left direction to start a bidirectional embedding without overriding character direction.</summary>
 		Embedding = (0 << 1),
-		/// <summary>To be added.</summary>
+		/// <summary>Combines with a left-to-right or right-to-left direction to force characters in the run to that direction.</summary>
 		Override = (1 << 1),
 	}
 

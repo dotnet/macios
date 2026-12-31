@@ -70,14 +70,6 @@ namespace Cecil.Tests {
 					case "ObsoleteAttribute":
 						// this is fine
 						break;
-					case "IntroducedAttribute":
-					case "UnavailableAttribute":
-					case "iOSAttribute":
-					case "MacAttribute":
-					case "TVAttribute":
-					case "NoiOSAttribute":
-					case "NoMacAttribute":
-					case "NoTVAttribute":
 					case "SupportedOSPlatformAttribute":
 					case "UnsupportedOSPlatformAttribute":
 						found.Add ($"{type.FullName}.{f.Name}: {ca.AttributeType.Name}");

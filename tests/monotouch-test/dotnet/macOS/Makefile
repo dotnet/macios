@@ -1,17 +1,15 @@
 include ../shared.mk
 
-# To run monotouch-test with MonoVM:
-#    make run-monovm
 # To run monotouch-test with CoreCLR:
-#    make run-coreclr
+#    make run
 #
 # Any arguments to 'dotnet build' can be set using the BUILD_PARAMETERS variable
 #
-#    make run-coreclr BUILD_PARAMETERS="/p:MonoBundlingExtraArgs=--registrar:static /p:MmpDebug=true"
+#    make run BUILD_PARAMETERS="/p:MonoBundlingExtraArgs=--registrar:static /p:MmpDebug=true"
 #
 # Any arguments to the test executable can be set using the ARGUMENTS variable (for instance to select which test to run):
 #
-#    make run-coreclr ARGUMENTS="--test namespace.class.testname"
+#    make run ARGUMENTS="--test namespace.class.testname"
 #
 # The test run's output will be written to a timestamped temporary file in /tmp (so subsequent test runs will write to a new file).
 # The exact path to the log file will be printed during the test run.
@@ -20,36 +18,30 @@ include ../shared.mk
 TARGETS=prepare
 
 LOGFILENAME:=$(TMPDIR)/monotouch-test/$(shell date +%Y-%m-%d--%H:%M:%S).log
+UNIVERSAL_BUILD_ARGUMENTS="/p:RuntimeIdentifiers=osx-x64;osx-arm64"
 
-run-monovm: export XAMARIN_RUNTIME=MonoVM
-run-coreclr: export XAMARIN_RUNTIME=CoreCLR
-run-%: $(TARGETS)
+run: export RUNTIMEIDENTIFIER=
+run: export RUNTIMEIDENTIFIERS=
+run: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 	$(Q) $(MAKE) exec
 
-build-monovm: export XAMARIN_RUNTIME=MonoVM
-build-coreclr: export XAMARIN_RUNTIME=CoreCLR
-build-%: $(TARGETS)
+build: export RUNTIMEIDENTIFIER=
+build: export RUNTIMEIDENTIFIERS=
+build: $(TARGETS)
 	$(Q) $(MAKE) build-specific
 
 build-specific:
-	$(Q) test -n "$(XAMARIN_RUNTIME)" || (echo "$(COLOR_RED)You must set the variable $(COLOR_GRAY)XAMARIN_RUNTIME$(COLOR_RED) to select which runtime to use (to either $(COLOR_GRAY)CoreCLR$(COLOR_RED) or $(COLOR_GRAY)MonoVM$(COLOR_RED)).$(COLOR_CLEAR)"; exit 1)
 	$(Q) rm -rf $(TOP)/tests/monotouch-test/dotnet/macOS/bin $(TOP)/tests/monotouch-test/dotnet/macOS/obj
-	$(Q) echo "BUILD    monotouch-test.csproj (binlog: $(abspath $@-$(XAMARIN_RUNTIME).binlog))"
-	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@-$(XAMARIN_RUNTIME).binlog)" $(BUILD_PARAMETERS) /p:Configuration=$(XAMARIN_RUNTIME) /p:UseMonoRuntime=$(if $(subst MonoVM,,$(XAMARIN_RUNTIME)),false,true) $(DOTNET_BUILD_VERBOSITY)
+	$(Q) echo "BUILD    monotouch-test.csproj (binlog: $(abspath $@.binlog))"
+	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(CONFIG_ARGUMENT) $(BUILD_PARAMETERS) $(BUILD_ARGUMENTS) /p:UseMonoRuntime=false $(if $(BUILD_ARGUMENTS),,$(UNIVERSAL_BUILD_ARGUMENTS)) $(DOTNET_BUILD_VERBOSITY)
 
-exec-monovm: export XAMARIN_RUNTIME=MonoVM
-exec-coreclr: export XAMARIN_RUNTIME=CoreCLR
-exec-%: $(TARGETS)
-	$(Q) $(MAKE) exec
-
-exec:
-	$(Q) test -n "$(XAMARIN_RUNTIME)" || (echo "XAMARIN_RUNTIME is not set"; exit 1)
-	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/$(XAMARIN_RUNTIME)/$(DOTNET_TFM)-macos/osx-*/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"
+exec: $(TARGETS)
+	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/*/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"
 	$(Q) echo "Writing output to: $(COLOR_GRAY)$(LOGFILENAME)$(COLOR_CLEAR)"
 	$(Q) mkdir -p "$(dir $(LOGFILENAME))"
-	$(Q) echo "VM: $(XAMARIN_RUNTIME)" > "$(LOGFILENAME)"
-	$(Q) if ! $(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/$(XAMARIN_RUNTIME)/$(DOTNET_TFM)-macos/osx-*/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS) >> "$(LOGFILENAME)" 2>&1 ; then \
+	$(Q) echo "VM: CoreCLR" > "$(LOGFILENAME)"
+	$(Q) if ! $(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/*/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS) >> "$(LOGFILENAME)" 2>&1 ; then \
 		echo "❌ Test run failed"; \
 		grep "[[]FAIL[]]" "$(LOGFILENAME)"; \
 		grep "Tests run:" "$(LOGFILENAME)"; \

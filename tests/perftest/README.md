@@ -1,41 +1,15 @@
 # Benchmarks
 
-This folder contains a test suite to test performance in Xamarin.iOS/Xamarin.Mac.
+This folder contains a test suite to test performance in .NET for Apple platforms.
 
-There are three variations of the test suite:
-
-* Legacy mode (Xamarin).
-
-* .NET Mode (Mono): runs tests in .NET, with MonoVM.
-
-* .NET Mode (CoreCLR): runs tests using .NET, with CoreCLR.
+The test suite runs in .NET with CoreCLR.
 
 ## Running the benchmarks
 
-Run all three variations of the test suite:
+Run the test suite:
 
 ```shell
 make run-perftest
-```
-
-Run each variation:
-
-### Legacy mode
-
-```shell
-make run-perftest-with-legacy
-```
-
-### .NET Mode (Mono)
-
-```shell
-make run-perftest-with-mono
-```
-
-### .NET Mode (CoreCLR)
-
-```shell
-make run-perftest-with-coreclr
 ```
 
 ## Results
@@ -48,5 +22,5 @@ and that's where you'll find log files. Console output from the executable is
 stored as perflog-[timestamp].log, while BenchmarkDotNet results are exported
 to the results/ subfolder (in json, markdown, csv and html formats).
 
-There's no easy way to compare results across variations or runs (yet), the
+There's no easy way to compare results across CoreCLR runs (yet), the
 exported results will have to be examined by a human and compared that way.

@@ -5791,7 +5791,7 @@ namespace Metal {
 		MTLRasterizationRateLayerDescriptor GetObject (nuint layerIndex);
 
 		/// <summary>Sets the layer descriptor at the specified index.</summary>
-		/// <param name="layer">The layer descriptor to store. It replaces any layer descriptor previously stored at that index.</param>
+		/// <param name="layer">The layer descriptor to store, replacing any layer descriptor previously stored at that index, or <see langword="null" /> to remove the layer at that index.</param>
 		/// <param name="layerIndex">The index of the layer descriptor to set.</param>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLRasterizationRateLayerDescriptor layer, nuint layerIndex);

@@ -267,6 +267,7 @@ namespace Metal {
 		nuint StepRate { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLBufferLayoutDescriptor" /> objects that describe the buffer layouts of a <see cref="MTLStageInputOutputDescriptor" />.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLBufferLayoutDescriptorArray {
 		[Internal]

@@ -56,6 +56,9 @@ namespace Metal {
 		}
 	}
 	public partial class MTLBufferLayoutDescriptorArray {
+		/// <summary>Gets or sets the buffer layout descriptor at the specified index.</summary>
+		/// <value>The buffer layout descriptor at the specified index.</value>
+		/// <param name="idx">The index of the buffer layout descriptor to get or set.</param>
 		public MTLBufferLayoutDescriptor this [nuint idx] {
 			get {
 				return ObjectAtIndexedSubscript (idx);

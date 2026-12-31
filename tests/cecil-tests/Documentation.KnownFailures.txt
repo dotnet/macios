@@ -35819,7 +35819,6 @@ P:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLBufferLayoutDescriptor.StepFunction
 P:Metal.MTLBufferLayoutDescriptor.StepRate
 P:Metal.MTLBufferLayoutDescriptor.Stride
-P:Metal.MTLBufferLayoutDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLCaptureDescriptor.CaptureObject
 P:Metal.MTLCaptureDescriptor.Destination
 P:Metal.MTLCaptureDescriptor.OutputUrl
@@ -48087,7 +48086,6 @@ T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor
 T:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLBufferLayoutDescriptor
-T:Metal.MTLBufferLayoutDescriptorArray
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandQueueDescriptor

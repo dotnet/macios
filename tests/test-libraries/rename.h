@@ -125,6 +125,35 @@
 	#define StrongDictionaryCGPointField                 object_StrongDictionaryCGPointField
 	#define StrongDictionaryCMTimeField                  object_StrongDictionaryCMTimeField
 	#define StrongDictionaryUIEdgeInsetsField            object_StrongDictionaryUIEdgeInsetsField
+	#define AssociatedObjectLockHolder object_AssociatedObjectLockHolder
+	#define ClassWithNoDefaultCtor object_ClassWithNoDefaultCtor
+	#define Hitchhiker object_Hitchhiker
+	#define InitCallsVirtualMethod object_InitCallsVirtualMethod
+	#define InitReturnsNilClass object_InitReturnsNilClass
+	#define InitSurfacesSelfToManaged object_InitSurfacesSelfToManaged
+	#define ReuseSlotClassA object_ReuseSlotClassA
+	#define ReuseSlotClassB object_ReuseSlotClassB
+	#define StrongDictionaryArrayOfNormalEnumField object_StrongDictionaryArrayOfNormalEnumField
+	#define StrongDictionaryArrayOfStrongEnumField object_StrongDictionaryArrayOfStrongEnumField
+	#define StrongDictionaryDateTimeField object_StrongDictionaryDateTimeField
+	#define StrongDictionaryNormalEnumField object_StrongDictionaryNormalEnumField
+	#define StrongDictionaryStrongEnumField object_StrongDictionaryStrongEnumField
+	#define StrongEnumA object_StrongEnumA
+	#define StrongEnumB object_StrongEnumB
+	#define StrongEnumC object_StrongEnumC
+	#define ThreadExitObject object_ThreadExitObject
+	#define VeryGenericCollection object_VeryGenericCollection
+	#define VeryGenericConsumerClass object_VeryGenericConsumerClass
+	#define VeryGenericElementClass1 object_VeryGenericElementClass1
+	#define VeryGenericElementClass2 object_VeryGenericElementClass2
+	#define VeryGenericFactory object_VeryGenericFactory
+	#define WeakReferenceHolder object_WeakReferenceHolder
+	#define WeakReferencedObject object_WeakReferencedObject
+	#define x_get_nsobject_data_with_association_lock object_x_get_nsobject_data_with_association_lock
+	#define x_set_init_self_callback object_x_set_init_self_callback
+	#define x_set_reuse_alloc_callback object_x_set_reuse_alloc_callback
+	#define x_test_error_description object_x_test_error_description
+	#define x_test_format_diagnostic object_x_test_format_diagnostic
 #elif PREFIX == 2
 	#define theUltimateAnswer ar_theUltimateAnswer
 	#define useZLib           ar_useZLib
@@ -251,6 +280,35 @@
 	#define StrongDictionaryCGPointField                 ar_StrongDictionaryCGPointField
 	#define StrongDictionaryCMTimeField                  ar_StrongDictionaryCMTimeField
 	#define StrongDictionaryUIEdgeInsetsField            ar_StrongDictionaryUIEdgeInsetsField
+	#define AssociatedObjectLockHolder ar_AssociatedObjectLockHolder
+	#define ClassWithNoDefaultCtor ar_ClassWithNoDefaultCtor
+	#define Hitchhiker ar_Hitchhiker
+	#define InitCallsVirtualMethod ar_InitCallsVirtualMethod
+	#define InitReturnsNilClass ar_InitReturnsNilClass
+	#define InitSurfacesSelfToManaged ar_InitSurfacesSelfToManaged
+	#define ReuseSlotClassA ar_ReuseSlotClassA
+	#define ReuseSlotClassB ar_ReuseSlotClassB
+	#define StrongDictionaryArrayOfNormalEnumField ar_StrongDictionaryArrayOfNormalEnumField
+	#define StrongDictionaryArrayOfStrongEnumField ar_StrongDictionaryArrayOfStrongEnumField
+	#define StrongDictionaryDateTimeField ar_StrongDictionaryDateTimeField
+	#define StrongDictionaryNormalEnumField ar_StrongDictionaryNormalEnumField
+	#define StrongDictionaryStrongEnumField ar_StrongDictionaryStrongEnumField
+	#define StrongEnumA ar_StrongEnumA
+	#define StrongEnumB ar_StrongEnumB
+	#define StrongEnumC ar_StrongEnumC
+	#define ThreadExitObject ar_ThreadExitObject
+	#define VeryGenericCollection ar_VeryGenericCollection
+	#define VeryGenericConsumerClass ar_VeryGenericConsumerClass
+	#define VeryGenericElementClass1 ar_VeryGenericElementClass1
+	#define VeryGenericElementClass2 ar_VeryGenericElementClass2
+	#define VeryGenericFactory ar_VeryGenericFactory
+	#define WeakReferenceHolder ar_WeakReferenceHolder
+	#define WeakReferencedObject ar_WeakReferencedObject
+	#define x_get_nsobject_data_with_association_lock ar_x_get_nsobject_data_with_association_lock
+	#define x_set_init_self_callback ar_x_set_init_self_callback
+	#define x_set_reuse_alloc_callback ar_x_set_reuse_alloc_callback
+	#define x_test_error_description ar_x_test_error_description
+	#define x_test_format_diagnostic ar_x_test_format_diagnostic
 #else
 // keep original names
 #endif

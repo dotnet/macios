@@ -7375,15 +7375,20 @@ namespace Metal {
 		void SetObject ([NullAllowed] MTLAccelerationStructurePassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 	}
 
+	/// <summary>Describes the configuration of a acceleration-structure pass.</summary>
 	[iOS (16, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLAccelerationStructurePassDescriptor : NSCopying {
+		/// <summary>Gets a new acceleration-structure pass descriptor with default values.</summary>
+		/// <value>A new acceleration-structure pass descriptor with default values.</value>
 		[Static]
 		[Export ("accelerationStructurePassDescriptor")]
 		MTLAccelerationStructurePassDescriptor AccelerationStructurePassDescriptor { get; }
 
+		/// <summary>Gets the sample buffer attachments that describe where the acceleration-structure pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the acceleration-structure pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}

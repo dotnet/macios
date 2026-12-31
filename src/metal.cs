@@ -6458,21 +6458,21 @@ namespace Metal {
 
 	}
 
-	/// <summary>Describes the configuration of a resource-state pass.</summary>
+	/// <summary>Describes the configuration of a resource state pass.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLResourceStatePassDescriptor : NSCopying {
-		/// <summary>Creates a new resource-state pass descriptor with default values.</summary>
-		/// <returns>A new resource-state pass descriptor with default values.</returns>
+		/// <summary>Creates a new resource state pass descriptor with default values.</summary>
+		/// <returns>A new resource state pass descriptor with default values.</returns>
 		[Static]
 		[Export ("resourceStatePassDescriptor")]
 		MTLResourceStatePassDescriptor Create ();
 
-		/// <summary>Gets the sample buffer attachments that describe where the resource-state pass stores its GPU counter samples.</summary>
-		/// <value>The sample buffer attachments of the resource-state pass.</value>
+		/// <summary>Gets the sample buffer attachments that describe where the resource state pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the resource state pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLResourceStatePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}

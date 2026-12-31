@@ -27,6 +27,7 @@
 //
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using CoreFoundation;
 
 #nullable enable
@@ -55,8 +56,18 @@ namespace AudioToolbox {
 		IncompatibleCategory = 0x21636174, // '!cat'
 		/// <summary>The operation requires an explicitly set audio session category, but none was set.</summary>
 		NoCategorySet = 0x3f636174, // '?cat'
+#if XAMCORE_5_0
 		/// <summary>The audio session encountered an unspecified error.</summary>
-		UnspecifiedError = 0x77686371, // 'what'
+		UnspecifiedError = 0x77686174, // 'what'
+#else
+		/// <summary>Legacy value for an unspecified audio session error. Use <see cref="UnspecifiedError2" /> instead.</summary>
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		[Obsolete ("Use 'UnspecifiedError2' instead.")]
+		UnspecifiedError = 0x77686371, // Preserve the legacy value for compatibility.
+
+		/// <summary>The audio session encountered an unspecified error.</summary>
+		UnspecifiedError2 = 0x77686174, // 'what'
+#endif
 	}
 
 	/// <summary>An enumeration whose values represent the beginning and end of an audio session interruption.</summary>

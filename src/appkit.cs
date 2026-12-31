@@ -53,6 +53,7 @@ using UniformTypeIdentifiers;
 
 #if __MACCATALYST__
 using UIKit;
+using NSFont = UIKit.UIFont;
 #else
 using UIMenu = Foundation.NSObject;
 using UIMenuElement = Foundation.NSObject;
@@ -268,6 +269,9 @@ namespace AppKit {
 	[NoMacCatalyst]
 	[BaseType (typeof (NSObject), Delegates = new string [] { "WeakDelegate" }, Events = new Type [] { typeof (NSAnimationDelegate) })]
 	interface NSAnimation : NSCoding, NSCopying {
+		/// <summary>Creates a new <see cref="NSAnimation" /> instance.</summary>
+		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="animationCurve">The animation curve.</param>
 		[DesignatedInitializer]
 		[Export ("initWithDuration:animationCurve:")]
 		NativeHandle Constructor (double duration, NSAnimationCurve animationCurve);
@@ -287,6 +291,8 @@ namespace AppKit {
 		[Export ("currentProgress")]
 		float CurrentProgress { get; set; } /* NSAnimationProgress = float */
 
+		/// <summary>Gets or sets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; set; }
 
@@ -434,6 +440,8 @@ namespace AppKit {
 		[Export ("currentContext")]
 		NSAnimationContext CurrentContext { get; }
 
+		/// <summary>Gets or sets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		//Detected properties
 		[Export ("duration")]
 		double Duration { get; set; }
@@ -1894,8 +1902,12 @@ namespace AppKit {
 		[Export ("elementCount")]
 		nint ElementCount { get; }
 
+		/// <summary>Gets a path element and writes its associated points to a buffer.</summary>
+		/// <param name="index">The zero-based index of the path element.</param>
+		/// <param name="points">A buffer with at least three entries to receive the element's points.</param>
+		/// <returns>The type of the path element.</returns>
 		[Export ("elementAtIndex:associatedPoints:"), Internal]
-		NSBezierPathElement _ElementAt (nint index, IntPtr points);
+		NSBezierPathElement _ElementAt (nint index, [PointerAsArray (Length = 3)] CGPoint [] points);
 
 		[Export ("elementAtIndex:")]
 		NSBezierPathElement ElementAt (nint index);
@@ -1909,8 +1921,14 @@ namespace AppKit {
 		[Export ("appendBezierPathWithRect:")]
 		void AppendPathWithRect (CGRect rect);
 
-		[Export ("appendBezierPathWithPoints:count:"), Internal]
-		void _AppendPathWithPoints (IntPtr points, nint count);
+		/// <summary>Appends connected line segments from a prefix of a point buffer.</summary>
+		/// <param name="points">The ordered vertices to append.</param>
+		/// <param name="count">The nonnegative number of points to copy, at most the array length.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="points" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentOutOfRangeException"><paramref name="count" /> is negative or exceeds the length of <paramref name="points" />.</exception>
+		/// <remarks>The points are copied during this call. A zero count appends no points.</remarks>
+		[Export ("appendBezierPathWithPoints:count:")]
+		void Append ([PointerAsArray (LengthFromParameter = nameof (count))] CGPoint [] points, nint count);
 
 		[Export ("appendBezierPathWithOvalInRect:")]
 		void AppendPathWithOvalInRect (CGRect rect);
@@ -6525,6 +6543,8 @@ namespace AppKit {
 		[Export ("dateValue", ArgumentSemantic.Copy)]
 		NSDate DateValue { get; set; }
 
+		/// <summary>Gets or sets the time interval.</summary>
+		/// <value>The time interval, in seconds.</value>
 		[Export ("timeInterval")]
 		double TimeInterval { get; set; }
 
@@ -6588,6 +6608,8 @@ namespace AppKit {
 		[Export ("dateValue", ArgumentSemantic.Copy)]
 		NSDate DateValue { get; set; }
 
+		/// <summary>Gets or sets the time interval.</summary>
+		/// <value>The time interval, in seconds.</value>
 		[Export ("timeInterval")]
 		double TimeInterval { get; set; }
 
@@ -6615,14 +6637,13 @@ namespace AppKit {
 	[Model]
 	[Protocol]
 	interface NSDatePickerCellDelegate {
-		/// <param name="aDatePickerCell">To be added.</param>
-		/// <param name="proposedDateValue">To be added.</param>
-		/// <param name="proposedTimeInterval">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Validates the proposed date and time interval.</summary>
+		/// <param name="aDatePickerCell">The date picker cell being validated.</param>
+		/// <param name="proposedDateValue">The proposed date, which can be changed by the delegate.</param>
+		/// <param name="proposedTimeInterval">The proposed time interval, in seconds.</param>
 		[Export ("datePickerCell:validateProposedDateValue:timeInterval:"), EventArgs ("NSDatePickerValidator", XmlDocs = """
-			<summary>To be added.</summary>
-			<remarks>To be added.</remarks>
+			<summary>Raised for the <c>ValidateProposedDateValue</c> delegate callback.</summary>
+			<remarks>The <c>ProposedTimeInterval</c> value is expressed in seconds.</remarks>
 			""")]
 		void ValidateProposedDateValue (NSDatePickerCell aDatePickerCell, ref NSDate proposedDateValue, double proposedTimeInterval);
 	}
@@ -7227,6 +7248,8 @@ namespace AppKit {
 		bool ValidateUserInterfaceItem (INSValidatedUserInterfaceItem anItem);
 #pragma warning restore
 
+		/// <summary>Gets or sets the autosaving delay.</summary>
+		/// <value>The autosaving delay, in seconds.</value>
 		//Detected properties
 		[Export ("autosavingDelay")]
 		double AutosavingDelay { get; set; }
@@ -7663,407 +7686,6 @@ namespace AppKit {
 		NSFontPanelModeMask GetValidModes (NSFontPanel fontPanel);
 	}
 
-	[NoMacCatalyst]
-	[ThreadSafe]
-	[BaseType (typeof (NSObject))]
-	[DisableDefaultCtor] // crash at runtime (e.g. description). Documentation state: "You don’t create NSFont objects using the alloc and init methods."
-	partial interface NSFont : NSSecureCoding, NSCopying {
-		[Static]
-		[Internal]
-		[Export ("fontWithName:size:")]
-		IntPtr _FromFontName (string fontName, nfloat fontSize);
-
-		//[Static]
-		//[Export ("fontWithName:matrix:")]
-		//NSFont FromFontName (string fontName, float [] fontMatrix);
-
-		[Static]
-		[Internal]
-		[Export ("fontWithDescriptor:size:")]
-		IntPtr _FromDescription (NSFontDescriptor fontDescriptor, nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("fontWithDescriptor:textTransform:")]
-		IntPtr _FromDescription (NSFontDescriptor fontDescriptor, [NullAllowed] NSAffineTransform textTransform);
-
-		[Static]
-		[Internal]
-		[Export ("userFontOfSize:")]
-		IntPtr _UserFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("userFixedPitchFontOfSize:")]
-		IntPtr _UserFixedPitchFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Export ("setUserFont:")]
-		void SetUserFont ([NullAllowed] NSFont aFont);
-
-		[Static]
-		[Export ("setUserFixedPitchFont:")]
-		void SetUserFixedPitchFont ([NullAllowed] NSFont aFont);
-
-		[Static]
-		[Internal]
-		[Export ("systemFontOfSize:")]
-		IntPtr _SystemFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("boldSystemFontOfSize:")]
-		IntPtr _BoldSystemFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("labelFontOfSize:")]
-		IntPtr _LabelFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("titleBarFontOfSize:")]
-		IntPtr _TitleBarFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("menuFontOfSize:")]
-		IntPtr _MenuFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("menuBarFontOfSize:")]
-		IntPtr _MenuBarFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("messageFontOfSize:")]
-		IntPtr _MessageFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("paletteFontOfSize:")]
-		IntPtr _PaletteFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("toolTipsFontOfSize:")]
-		IntPtr _ToolTipsFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Internal]
-		[Export ("controlContentFontOfSize:")]
-		IntPtr _ControlContentFontOfSize (nfloat fontSize);
-
-		[Static]
-		[Export ("systemFontSize")]
-		nfloat SystemFontSize { get; }
-
-		[Static]
-		[Export ("smallSystemFontSize")]
-		nfloat SmallSystemFontSize { get; }
-
-		[Static]
-		[Export ("labelFontSize")]
-		nfloat LabelFontSize { get; }
-
-		[Static]
-		[Export ("systemFontSizeForControlSize:")]
-		nfloat SystemFontSizeForControlSize (NSControlSize controlSize);
-
-		[Export ("fontName")]
-		string FontName { get; }
-
-		[Export ("pointSize")]
-		nfloat PointSize { get; }
-
-		//[Export ("matrix")]
-		//  FIXME
-		//IntPtr *float Matrix { get; }
-
-		[Export ("familyName")]
-		string FamilyName { get; }
-
-		[Export ("displayName")]
-		string DisplayName { get; }
-
-		[Export ("fontDescriptor")]
-		NSFontDescriptor FontDescriptor { get; }
-
-		[Export ("textTransform")]
-		NSAffineTransform TextTransform { get; }
-
-		[Export ("numberOfGlyphs")]
-		nint GlyphCount { get; }
-
-		[Export ("mostCompatibleStringEncoding")]
-		NSStringEncoding MostCompatibleStringEncoding { get; }
-
-		[Export ("glyphWithName:")]
-		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-		uint GlyphWithName (string aName); /* NSGlyph = unsigned int */
-
-		[Export ("coveredCharacterSet")]
-		NSCharacterSet CoveredCharacterSet { get; }
-
-		[Export ("boundingRectForFont")]
-		CGRect BoundingRectForFont { get; }
-
-		[Export ("maximumAdvancement")]
-		CGSize MaximumAdvancement { get; }
-
-		[Export ("ascender")]
-		nfloat Ascender { get; }
-
-		[Export ("descender")]
-		nfloat Descender { get; }
-
-		[Export ("leading")]
-		nfloat Leading { get; }
-
-		[Export ("underlinePosition")]
-		nfloat UnderlinePosition { get; }
-
-		[Export ("underlineThickness")]
-		nfloat UnderlineThickness { get; }
-
-		[Export ("italicAngle")]
-		nfloat ItalicAngle { get; }
-
-		[Export ("capHeight")]
-		nfloat CapHeight { get; }
-
-		[Export ("xHeight")]
-		nfloat XHeight { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("isFixedPitch")]
-		bool IsFixedPitch { get; }
-
-		[Export ("boundingRectForGlyph:")]
-		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-		CGRect BoundingRectForGlyph (uint /* NSGlyph = unsigned int */ aGlyph);
-
-		[Export ("advancementForGlyph:")]
-		[Deprecated (PlatformName.MacOSX, 10, 13, message: "Use the 'CGGlyph' APIs instead.")]
-		CGSize AdvancementForGlyph (uint /* NSGlyph = unsigned int */ aGlyph);
-
-		[Export ("set")]
-		void Set ();
-
-		[Export ("setInContext:")]
-		void SetInContext (NSGraphicsContext graphicsContext);
-
-		[Export ("printerFont")]
-		[Deprecated (PlatformName.MacOSX, 10, 13)]
-		[Internal]
-		IntPtr _PrinterFont { get; }
-
-		[Export ("screenFont")]
-		[Deprecated (PlatformName.MacOSX, 10, 13)]
-		[Internal]
-		IntPtr _ScreenFont { get; }
-
-		[Export ("screenFontWithRenderingMode:")]
-		[Deprecated (PlatformName.MacOSX, 10, 13)]
-		[Internal]
-		IntPtr _ScreenFontWithRenderingMode (NSFontRenderingMode renderingMode);
-
-		[Export ("renderingMode")]
-		[Deprecated (PlatformName.MacOSX, 10, 13)]
-		NSFontRenderingMode RenderingMode { get; }
-
-		[Export ("isVertical")]
-		bool IsVertical { get; }
-
-		//
-		// Not a property because this causes the creation of a new font on request in the specified configuration.
-		//
-		[Export ("verticalFont")]
-		[Internal]
-		IntPtr _GetVerticalFont ();
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFamilyAttribute")]
-		NSString FamilyAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontNameAttribute")]
-		NSString NameAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFaceAttribute")]
-		NSString FaceAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontSizeAttribute")]
-		NSString SizeAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVisibleNameAttribute")]
-		NSString VisibleNameAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontMatrixAttribute")]
-		NSString MatrixAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAttribute")]
-		NSString VariationAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontCharacterSetAttribute")]
-		NSString CharacterSetAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontCascadeListAttribute")]
-		NSString CascadeListAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontTraitsAttribute")]
-		NSString TraitsAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFixedAdvanceAttribute")]
-		NSString FixedAdvanceAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFeatureSettingsAttribute")]
-		NSString FeatureSettingsAttribute { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontSymbolicTrait")]
-		NSString SymbolicTrait { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontWeightTrait")]
-		NSString WeightTrait { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontWidthTrait")]
-		NSString WidthTrait { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontSlantTrait")]
-		NSString SlantTrait { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAxisIdentifierKey")]
-		NSString VariationAxisIdentifierKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAxisMinimumValueKey")]
-		NSString VariationAxisMinimumValueKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAxisMaximumValueKey")]
-		NSString VariationAxisMaximumValueKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAxisDefaultValueKey")]
-		NSString VariationAxisDefaultValueKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontVariationAxisNameKey")]
-		NSString VariationAxisNameKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFeatureTypeIdentifierKey")]
-		NSString FeatureTypeIdentifierKey { get; }
-
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Field ("NSFontFeatureSelectorIdentifierKey")]
-		NSString FeatureSelectorIdentifierKey { get; }
-
-		[Static]
-		[Export ("systemFontOfSize:weight:")]
-		[Internal]
-		IntPtr _SystemFontOfSize (nfloat fontSize, nfloat weight);
-
-		[Static]
-		[Export ("systemFontOfSize:weight:width:")]
-		[Internal]
-		IntPtr _SystemFontOfSize (nfloat fontSize, nfloat weight, nfloat width);
-
-		[Static]
-		[Export ("monospacedDigitSystemFontOfSize:weight:")]
-		[Internal]
-		IntPtr _MonospacedDigitSystemFontOfSize (nfloat fontSize, nfloat weight);
-
-		[Export ("boundingRectForCGGlyph:")]
-		CGRect GetBoundingRect (CGGlyph glyph);
-
-		[Export ("advancementForCGGlyph:")]
-		CGSize GetAdvancement (CGGlyph glyph);
-
-		[Internal]
-		[Export ("getBoundingRects:forCGGlyphs:count:")]
-		void _GetBoundingRects (IntPtr bounds, IntPtr glyphs, nuint glyphCount);
-
-		[Internal]
-		[Export ("getAdvancements:forCGGlyphs:count:")]
-		void _GetAdvancements (IntPtr advancements, IntPtr glyphs, nuint glyphCount);
-
-		[Static]
-		[Export ("monospacedSystemFontOfSize:weight:")]
-		[Internal]
-		IntPtr _MonospacedSystemFont (nfloat fontSize, nfloat weight);
-
-		[Static]
-		[Export ("preferredFontForTextStyle:options:")]
-		NSFont GetPreferredFont (string textStyle, NSDictionary options);
-
-		[Export ("fontWithSize:")]
-		NSFont GetFont (nfloat fontSize);
-	}
 
 	[NoMacCatalyst]
 	interface NSFontCollectionChangedEventArgs {
@@ -9145,6 +8767,8 @@ namespace AppKit {
 		[Export ("modifierFlags")]
 		NSEventModifierMask ModifierFlags { get; }
 
+		/// <summary>Gets the timestamp.</summary>
+		/// <value>The timestamp, in seconds.</value>
 		[Export ("timestamp")]
 		double Timestamp { get; }
 
@@ -9344,6 +8968,9 @@ namespace AppKit {
 		[Export ("touchesMatchingPhase:inView:")]
 		NSSet TouchesMatchingPhase (NSTouchPhase phase, NSView view);
 
+		/// <summary>Starts generating periodic events after the specified delay.</summary>
+		/// <param name="delay">The delay, in seconds.</param>
+		/// <param name="period">The period, in seconds.</param>
 		[Static]
 		[Export ("startPeriodicEventsAfterDelay:withPeriod:")]
 		void StartPeriodicEventsAfterDelay (double delay, double period);
@@ -9352,18 +8979,59 @@ namespace AppKit {
 		[Export ("stopPeriodicEvents")]
 		void StopPeriodicEvents ();
 
+		/// <summary>Creates a mouse event with the specified timestamp.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="location">The location.</param>
+		/// <param name="flags">The modifier flags for the event.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="wNum">The window number.</param>
+		/// <param name="context">The context.</param>
+		/// <param name="eNum">The event number.</param>
+		/// <param name="cNum">The click count.</param>
+		/// <param name="pressure">The pressure.</param>
 		[Static]
 		[Export ("mouseEventWithType:location:modifierFlags:timestamp:windowNumber:context:eventNumber:clickCount:pressure:")]
 		NSEvent MouseEvent (NSEventType type, CGPoint location, NSEventModifierMask flags, double time, nint wNum, [NullAllowed] NSGraphicsContext context, nint eNum, nint cNum, float /* float, not CGFloat */ pressure);
 
+		/// <summary>Creates a keyboard event with the specified timestamp.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="location">The location.</param>
+		/// <param name="flags">The modifier flags for the event.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="wNum">The window number.</param>
+		/// <param name="context">The context.</param>
+		/// <param name="keys">The characters associated with the event.</param>
+		/// <param name="ukeys">The characters ignoring modifier keys.</param>
+		/// <param name="isARepeat">Whether this is a repeated key event.</param>
+		/// <param name="code">The key code.</param>
 		[Static]
 		[Export ("keyEventWithType:location:modifierFlags:timestamp:windowNumber:context:characters:charactersIgnoringModifiers:isARepeat:keyCode:")]
 		NSEvent KeyEvent (NSEventType type, CGPoint location, NSEventModifierMask flags, double time, nint wNum, [NullAllowed] NSGraphicsContext context, string keys, string ukeys, bool isARepeat, ushort code);
 
+		/// <summary>Creates a mouse-entered or mouse-exited event with the specified timestamp.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="location">The location.</param>
+		/// <param name="flags">The modifier flags for the event.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="wNum">The window number.</param>
+		/// <param name="context">The context.</param>
+		/// <param name="eNum">The event number.</param>
+		/// <param name="tNum">The tracking area number.</param>
+		/// <param name="data">The data.</param>
 		[Static]
 		[Export ("enterExitEventWithType:location:modifierFlags:timestamp:windowNumber:context:eventNumber:trackingNumber:userData:")]
 		NSEvent EnterExitEvent (NSEventType type, CGPoint location, NSEventModifierMask flags, double time, nint wNum, [NullAllowed] NSGraphicsContext context, nint eNum, nint tNum, IntPtr data);
 
+		/// <summary>Creates an event with the specified timestamp and application-defined data.</summary>
+		/// <param name="type">The type.</param>
+		/// <param name="location">The location.</param>
+		/// <param name="flags">The modifier flags for the event.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="wNum">The window number.</param>
+		/// <param name="context">The context.</param>
+		/// <param name="subtype">The subtype.</param>
+		/// <param name="d1">The first application-defined data value.</param>
+		/// <param name="d2">The second application-defined data value.</param>
 		[Static]
 		[Export ("otherEventWithType:location:modifierFlags:timestamp:windowNumber:context:subtype:data1:data2:")]
 		NSEvent OtherEvent (NSEventType type, CGPoint location, NSEventModifierMask flags, double time, nint wNum, [NullAllowed] NSGraphicsContext context, short subtype, nint d1, nint d2);
@@ -9380,14 +9048,20 @@ namespace AppKit {
 		[Export ("pressedMouseButtons")]
 		nuint CurrentPressedMouseButtons { get; }
 
+		/// <summary>Gets the double click interval.</summary>
+		/// <value>The double click interval, in seconds.</value>
 		[Static]
 		[Export ("doubleClickInterval")]
 		double DoubleClickInterval { get; }
 
+		/// <summary>Gets the key repeat delay.</summary>
+		/// <value>The key repeat delay, in seconds.</value>
 		[Static]
 		[Export ("keyRepeatDelay")]
 		double KeyRepeatDelay { get; }
 
+		/// <summary>Gets the key repeat interval.</summary>
+		/// <value>The key repeat interval, in seconds.</value>
 		[Static]
 		[Export ("keyRepeatInterval")]
 		double KeyRepeatInterval { get; }
@@ -11594,497 +11268,502 @@ namespace AppKit {
 		NSImage GetImage (string symbolName, [NullAllowed] NSBundle bundle, double variableValue);
 	}
 
+	/// <summary>Enumerates the names of standard system images.</summary>
+	/// <remarks>
+	///   <para>Images whose names end in <c>Template</c> are template images, which the system can process into variants for different situations, such as a selected table view row. Images whose names contain <c>Freestanding</c> are appropriate for borderless buttons.</para>
+	///   <para>Only use an image for its intended purpose, because the artwork can change between releases.</para>
+	/// </remarks>
 	public enum NSImageName {
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a Quick Look button.</summary>
 		[Field ("NSImageNameQuickLookTemplate")]
 		QuickLookTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that represents Bluetooth.</summary>
 		[Field ("NSImageNameBluetoothTemplate")]
 		BluetoothTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for an iChat Theater button.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameIChatTheaterTemplate")]
 		IChatTheaterTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that starts a slideshow.</summary>
 		[Field ("NSImageNameSlideshowTemplate")]
 		SlideshowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for an action button, which shows a menu with the same contents as the contextual menu of a related control.</summary>
 		[Field ("NSImageNameActionTemplate")]
 		ActionTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image to use as a badge for a smart item.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameSmartBadgeTemplate")]
 		SmartBadgeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a path button, which shows the path of an item.</summary>
 		[Field ("NSImageNamePathTemplate")]
 		PathTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image to place to the right of invalid data, for example when a required form field is empty.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameInvalidDataFreestandingTemplate")]
 		InvalidDataFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that shows a locked lock.</summary>
 		[Field ("NSImageNameLockLockedTemplate")]
 		LockLockedTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that shows an unlocked lock.</summary>
 		[Field ("NSImageNameLockUnlockedTemplate")]
 		LockUnlockedTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that always points right, regardless of the user interface layout direction.</summary>
 		[Field ("NSImageNameGoRightTemplate")]
 		GoRightTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image that always points left, regardless of the user interface layout direction.</summary>
 		[Field ("NSImageNameGoLeftTemplate")]
 		GoLeftTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A generic template image of a right-facing triangle. Prefer the go-forward, go-back, go-left or go-right images when they apply.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRightFacingTriangleTemplate")]
 		RightFacingTriangleTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A generic template image of a left-facing triangle. Prefer the go-forward, go-back, go-left or go-right images when they apply.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameLeftFacingTriangleTemplate")]
 		LeftFacingTriangleTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that adds an item.</summary>
 		[Field ("NSImageNameAddTemplate")]
 		AddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that removes an item.</summary>
 		[Field ("NSImageNameRemoveTemplate")]
 		RemoveTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that reveals an item, for example in the Finder.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRevealFreestandingTemplate")]
 		RevealFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that follows a link.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameFollowLinkFreestandingTemplate")]
 		FollowLinkFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that enters full-screen mode.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameEnterFullScreenTemplate")]
 		EnterFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that exits full-screen mode.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameExitFullScreenTemplate")]
 		ExitFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that stops an operation in progress.</summary>
 		[Field ("NSImageNameStopProgressTemplate")]
 		StopProgressTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that stops an operation in progress, for example inline with a progress indicator.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStopProgressFreestandingTemplate")]
 		StopProgressFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that refreshes content.</summary>
 		[Field ("NSImageNameRefreshTemplate")]
 		RefreshTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A freestanding template image for a button that refreshes content.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameRefreshFreestandingTemplate")]
 		RefreshFreestandingTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of a folder.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameFolder")]
 		Folder,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of an empty trash can.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTrashEmpty")]
 		TrashEmpty,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image of a full trash can.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTrashFull")]
 		TrashFull,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that goes to a home location.</summary>
 		[Field ("NSImageNameHomeTemplate")]
 		HomeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that shows bookmarks.</summary>
 		[Field ("NSImageNameBookmarksTemplate")]
 		BookmarksTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that alerts the user to a situation that needs attention.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameCaution")]
 		Caution,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates an available status.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusAvailable")]
 		StatusAvailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates a partially available status, such as idle or away.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusPartiallyAvailable")]
 		StatusPartiallyAvailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates an unavailable status.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusUnavailable")]
 		StatusUnavailable,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that indicates that no status is set.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameStatusNone")]
 		StatusNone,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The app's icon.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameApplicationIcon")]
 		ApplicationIcon,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The template image that a menu item shows when it is in the on state. Avoid drawing it outside of menus.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMenuOnStateTemplate")]
 		MenuOnStateTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The template image that a menu item shows when it is in the mixed state. Avoid drawing it outside of menus.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMenuMixedStateTemplate")]
 		MenuMixedStateTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that represents a guest user, for use in sharing or permissions interfaces.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameUserGuest")]
 		UserGuest,
 
-		/// <summary>To be added.</summary>
+		/// <summary>An image that represents MobileMe.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameMobileMe")]
 		MobileMe,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A template image for a button that shares content.</summary>
 		[Field ("NSImageNameShareTemplate")]
 		ShareTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that reveals more information about an item.</summary>
 		[Field ("NSImageNameTouchBarAddDetailTemplate")]
 		TouchBarAddDetailTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that adds an item.</summary>
 		[Field ("NSImageNameTouchBarAddTemplate")]
 		TouchBarAddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for an alarm.</summary>
 		[Field ("NSImageNameTouchBarAlarmTemplate")]
 		TouchBarAlarmTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows a muted audio input.</summary>
 		[Field ("NSImageNameTouchBarAudioInputMuteTemplate")]
 		TouchBarAudioInputMuteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents audio input.</summary>
 		[Field ("NSImageNameTouchBarAudioInputTemplate")]
 		TouchBarAudioInputTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows a muted audio output.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputMuteTemplate")]
 		TouchBarAudioOutputMuteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a high volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeHighTemplate")]
 		TouchBarAudioOutputVolumeHighTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a low volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeLowTemplate")]
 		TouchBarAudioOutputVolumeLowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows a medium volume.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeMediumTemplate")]
 		TouchBarAudioOutputVolumeMediumTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a volume indicator that shows that the volume is off.</summary>
 		[Field ("NSImageNameTouchBarAudioOutputVolumeOffTemplate")]
 		TouchBarAudioOutputVolumeOffTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows bookmarks.</summary>
 		[Field ("NSImageNameTouchBarBookmarksTemplate")]
 		TouchBarBookmarksTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the fill color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerFill")]
 		TouchBarColorPickerFill,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the text color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerFont")]
 		TouchBarColorPickerFont,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar image for a color picker that selects the stroke color.</summary>
 		[Field ("NSImageNameTouchBarColorPickerStroke")]
 		TouchBarColorPickerStroke,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts an audio call.</summary>
 		[Field ("NSImageNameTouchBarCommunicationAudioTemplate")]
 		TouchBarCommunicationAudioTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a video call.</summary>
 		[Field ("NSImageNameTouchBarCommunicationVideoTemplate")]
 		TouchBarCommunicationVideoTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that composes a new item, such as a message or document.</summary>
 		[Field ("NSImageNameTouchBarComposeTemplate")]
 		TouchBarComposeTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that deletes an item.</summary>
 		[Field ("NSImageNameTouchBarDeleteTemplate")]
 		TouchBarDeleteTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that downloads an item.</summary>
 		[Field ("NSImageNameTouchBarDownloadTemplate")]
 		TouchBarDownloadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that enters full-screen mode.</summary>
 		[Field ("NSImageNameTouchBarEnterFullScreenTemplate")]
 		TouchBarEnterFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that exits full-screen mode.</summary>
 		[Field ("NSImageNameTouchBarExitFullScreenTemplate")]
 		TouchBarExitFullScreenTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that fast-forwards media.</summary>
 		[Field ("NSImageNameTouchBarFastForwardTemplate")]
 		TouchBarFastForwardTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that copies an item to a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderCopyToTemplate")]
 		TouchBarFolderCopyToTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that moves an item to a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderMoveToTemplate")]
 		TouchBarFolderMoveToTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image of a folder.</summary>
 		[Field ("NSImageNameTouchBarFolderTemplate")]
 		TouchBarFolderTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows information about an item.</summary>
 		[Field ("NSImageNameTouchBarGetInfoTemplate")]
 		TouchBarGetInfoTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes back.</summary>
 		[Field ("NSImageNameTouchBarGoBackTemplate")]
 		TouchBarGoBackTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes down.</summary>
 		[Field ("NSImageNameTouchBarGoDownTemplate")]
 		TouchBarGoDownTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes forward.</summary>
 		[Field ("NSImageNameTouchBarGoForwardTemplate")]
 		TouchBarGoForwardTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that goes up.</summary>
 		[Field ("NSImageNameTouchBarGoUpTemplate")]
 		TouchBarGoUpTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows history.</summary>
 		[Field ("NSImageNameTouchBarHistoryTemplate")]
 		TouchBarHistoryTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that switches to an icon view.</summary>
 		[Field ("NSImageNameTouchBarIconViewTemplate")]
 		TouchBarIconViewTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that switches to a list view.</summary>
 		[Field ("NSImageNameTouchBarListViewTemplate")]
 		TouchBarListViewTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that opens an email composer.</summary>
 		[Field ("NSImageNameTouchBarMailTemplate")]
 		TouchBarMailTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that creates a new folder.</summary>
 		[Field ("NSImageNameTouchBarNewFolderTemplate")]
 		TouchBarNewFolderTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that creates a new message.</summary>
 		[Field ("NSImageNameTouchBarNewMessageTemplate")]
 		TouchBarNewMessageTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that opens an item in a web browser.</summary>
 		[Field ("NSImageNameTouchBarOpenInBrowserTemplate")]
 		TouchBarOpenInBrowserTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that pauses media playback.</summary>
 		[Field ("NSImageNameTouchBarPauseTemplate")]
 		TouchBarPauseTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that shows the playhead of a seekable media control.</summary>
 		[NoMacCatalyst]
 		[Field ("NSImageNameTouchBarPlayheadTemplate")]
 		TouchBarPlayheadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that toggles between playing and pausing media.</summary>
 		[Field ("NSImageNameTouchBarPlayPauseTemplate")]
 		TouchBarPlayPauseTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that plays media.</summary>
 		[Field ("NSImageNameTouchBarPlayTemplate")]
 		TouchBarPlayTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a Quick Look button.</summary>
 		[Field ("NSImageNameTouchBarQuickLookTemplate")]
 		TouchBarQuickLookTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts recording.</summary>
 		[Field ("NSImageNameTouchBarRecordStartTemplate")]
 		TouchBarRecordStartTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that stops recording.</summary>
 		[Field ("NSImageNameTouchBarRecordStopTemplate")]
 		TouchBarRecordStopTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that refreshes content.</summary>
 		[Field ("NSImageNameTouchBarRefreshTemplate")]
 		TouchBarRefreshTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rewinds media.</summary>
 		[Field ("NSImageNameTouchBarRewindTemplate")]
 		TouchBarRewindTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rotates an item counterclockwise.</summary>
 		[Field ("NSImageNameTouchBarRotateLeftTemplate")]
 		TouchBarRotateLeftTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that rotates an item clockwise.</summary>
 		[Field ("NSImageNameTouchBarRotateRightTemplate")]
 		TouchBarRotateRightTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a search.</summary>
 		[Field ("NSImageNameTouchBarSearchTemplate")]
 		TouchBarSearchTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shares content.</summary>
 		[Field ("NSImageNameTouchBarShareTemplate")]
 		TouchBarShareTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that shows or hides a sidebar.</summary>
 		[Field ("NSImageNameTouchBarSidebarTemplate")]
 		TouchBarSidebarTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 15 seconds ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAhead15SecondsTemplate")]
 		TouchBarSkipAhead15SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 30 seconds ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAhead30SecondsTemplate")]
 		TouchBarSkipAhead30SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips ahead in media.</summary>
 		[Field ("NSImageNameTouchBarSkipAheadTemplate")]
 		TouchBarSkipAheadTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 15 seconds back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBack15SecondsTemplate")]
 		TouchBarSkipBack15SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips 30 seconds back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBack30SecondsTemplate")]
 		TouchBarSkipBack30SecondsTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips back in media.</summary>
 		[Field ("NSImageNameTouchBarSkipBackTemplate")]
 		TouchBarSkipBackTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips to the end of media.</summary>
 		[Field ("NSImageNameTouchBarSkipToEndTemplate")]
 		TouchBarSkipToEndTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that skips to the start of media.</summary>
 		[Field ("NSImageNameTouchBarSkipToStartTemplate")]
 		TouchBarSkipToStartTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that starts a slideshow.</summary>
 		[Field ("NSImageNameTouchBarSlideshowTemplate")]
 		TouchBarSlideshowTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that tags an item.</summary>
 		[Field ("NSImageNameTouchBarTagIconTemplate")]
 		TouchBarTagIconTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that makes text bold.</summary>
 		[Field ("NSImageNameTouchBarTextBoldTemplate")]
 		TouchBarTextBoldTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that inserts a text box.</summary>
 		[Field ("NSImageNameTouchBarTextBoxTemplate")]
 		TouchBarTextBoxTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that centers text.</summary>
 		[Field ("NSImageNameTouchBarTextCenterAlignTemplate")]
 		TouchBarTextCenterAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that makes text italic.</summary>
 		[Field ("NSImageNameTouchBarTextItalicTemplate")]
 		TouchBarTextItalicTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that justifies text.</summary>
 		[Field ("NSImageNameTouchBarTextJustifiedAlignTemplate")]
 		TouchBarTextJustifiedAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that aligns text to the left.</summary>
 		[Field ("NSImageNameTouchBarTextLeftAlignTemplate")]
 		TouchBarTextLeftAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that inserts a text list.</summary>
 		[Field ("NSImageNameTouchBarTextListTemplate")]
 		TouchBarTextListTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that aligns text to the right.</summary>
 		[Field ("NSImageNameTouchBarTextRightAlignTemplate")]
 		TouchBarTextRightAlignTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that strikes through text.</summary>
 		[Field ("NSImageNameTouchBarTextStrikethroughTemplate")]
 		TouchBarTextStrikethroughTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that underlines text.</summary>
 		[Field ("NSImageNameTouchBarTextUnderlineTemplate")]
 		TouchBarTextUnderlineTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that adds a user.</summary>
 		[Field ("NSImageNameTouchBarUserAddTemplate")]
 		TouchBarUserAddTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents a group of users.</summary>
 		[Field ("NSImageNameTouchBarUserGroupTemplate")]
 		TouchBarUserGroupTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image that represents a user.</summary>
 		[Field ("NSImageNameTouchBarUserTemplate")]
 		TouchBarUserTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that turns the volume down.</summary>
 		[Field ("NSImageNameTouchBarVolumeDownTemplate")]
 		TouchBarVolumeDownTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that turns the volume up.</summary>
 		[Field ("NSImageNameTouchBarVolumeUpTemplate")]
 		TouchBarVolumeUpTemplate,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A Touch Bar template image for a button that removes an item.</summary>
 		[Field ("NSImageNameTouchBarRemoveTemplate")]
 		TouchBarRemoveTemplate,
 	}
@@ -13334,6 +13013,8 @@ namespace AppKit {
 		[Export ("buttonMask")]
 		nuint ButtonMask { get; set; }
 
+		/// <summary>Gets or sets the minimum press duration.</summary>
+		/// <value>The minimum press duration, in seconds.</value>
 		[Export ("minimumPressDuration")]
 		double MinimumPressDuration { get; set; }
 
@@ -16166,21 +15847,22 @@ namespace AppKit {
 		NSView AccessoryView { get; set; }
 	}
 
+	/// <summary>Enumerates the measurement units that an <see cref="AppKit.NSRulerView" /> can use.</summary>
 	[NoMacCatalyst]
 	enum NSRulerViewUnits {
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		[Field ("NSRulerViewUnitInches")]
 		Inches,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		[Field ("NSRulerViewUnitCentimeters")]
 		Centimeters,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Points.</summary>
 		[Field ("NSRulerViewUnitPoints")]
 		Points,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Picas.</summary>
 		[Field ("NSRulerViewUnitPicas")]
 		Picas,
 	}
@@ -16449,15 +16131,23 @@ namespace AppKit {
 		[Export ("maximumFramesPerSecond")]
 		nint MaximumFramesPerSecond { get; }
 
+		/// <summary>Gets the minimum refresh interval.</summary>
+		/// <value>The minimum refresh interval, in seconds.</value>
 		[Export ("minimumRefreshInterval")]
 		double MinimumRefreshInterval { get; }
 
+		/// <summary>Gets the maximum refresh interval.</summary>
+		/// <value>The maximum refresh interval, in seconds.</value>
 		[Export ("maximumRefreshInterval")]
 		double MaximumRefreshInterval { get; }
 
+		/// <summary>Gets the display update granularity.</summary>
+		/// <value>The display update granularity, in seconds.</value>
 		[Export ("displayUpdateGranularity")]
 		double DisplayUpdateGranularity { get; }
 
+		/// <summary>Gets the last display update timestamp.</summary>
+		/// <value>The last display update timestamp, in seconds.</value>
 		[Export ("lastDisplayUpdateTimestamp")]
 		double LastDisplayUpdateTimestamp { get; }
 
@@ -17891,6 +17581,8 @@ namespace AppKit {
 		[Export ("isPlaying")]
 		bool IsPlaying ();
 
+		/// <summary>Gets the duration of the sound.</summary>
+		/// <returns>The time interval, in seconds.</returns>
 		[Export ("duration")]
 		double Duration ();
 
@@ -17913,6 +17605,8 @@ namespace AppKit {
 		[Export ("volume")]
 		float Volume { get; set; } /* float, not CGFloat */
 
+		/// <summary>Gets or sets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; set; }
 
@@ -20275,6 +19969,9 @@ namespace AppKit {
 		[Export ("initWithViewAnimations:")]
 		NativeHandle Constructor (NSDictionary [] viewAnimations);
 
+		/// <summary>Creates a new <see cref="NSViewAnimation" /> instance.</summary>
+		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="animationCurve">The animation curve.</param>
 		[DesignatedInitializer]
 		[Export ("initWithDuration:animationCurve:")]
 		NativeHandle Constructor (double duration, NSAnimationCurve animationCurve);
@@ -23024,9 +22721,13 @@ namespace AppKit {
 		[Export ("tokenStyle")]
 		NSTokenStyle TokenStyle { get; set; }
 
+		/// <summary>Gets or sets the completion delay.</summary>
+		/// <value>The completion delay, in seconds.</value>
 		[Export ("completionDelay")]
 		double CompletionDelay { get; set; }
 
+		/// <summary>Gets the default completion delay.</summary>
+		/// <value>The default completion delay, in seconds.</value>
 		[Static]
 		[Export ("defaultCompletionDelay")]
 		double DefaultCompletionDelay { get; }
@@ -24359,9 +24060,13 @@ namespace AppKit {
 		[Export ("tokenStyle")]
 		NSTokenStyle TokenStyle { get; set; }
 
+		/// <summary>Gets or sets the completion delay.</summary>
+		/// <value>The completion delay, in seconds.</value>
 		[Export ("completionDelay")]
 		double CompletionDelay { get; set; }
 
+		/// <summary>Gets the default completion delay.</summary>
+		/// <value>The default completion delay, in seconds.</value>
 		[Static]
 		[Export ("defaultCompletionDelay")]
 		double DefaultCompletionDelay { get; }
@@ -25174,54 +24879,55 @@ namespace AppKit {
 		bool Visible { [Bind ("isVisible")] get; }
 	}
 
+	/// <summary>Enumerates the identifiers of standard Touch Bar items.</summary>
 	public enum NSTouchBarItemIdentifier {
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a small fixed space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFixedSpaceSmall")]
 		FixedSpaceSmall,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a large fixed space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFixedSpaceLarge")]
 		FixedSpaceLarge,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a flexible space in a Touch Bar.</summary>
 		[Field ("NSTouchBarItemIdentifierFlexibleSpace")]
 		FlexibleSpace,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a placeholder that shows the Touch Bars of items closer to the first responder. Without it, those Touch Bars replace this one entirely.</summary>
 		[Field ("NSTouchBarItemIdentifierOtherItemsProxy")]
 		OtherItemsProxy,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting special characters, such as emoji.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierCharacterPicker")]
 		CharacterPicker,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text color.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextColorPicker")]
 		TextColorPicker,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text style.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextStyle")]
 		TextStyle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for selecting the text alignment.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextAlignment")]
 		TextAlignment,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a control for inserting a text list style.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextList")]
 		TextList,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a group of text formatting controls.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierTextFormat")]
 		TextFormat,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies the standard candidate list item, used by <see cref="AppKit.NSCandidateListTouchBarItem" />.</summary>
 		[NoMacCatalyst]
 		[Field ("NSTouchBarItemIdentifierCandidateList")]
 		CandidateList,
@@ -25536,6 +25242,9 @@ namespace AppKit {
 		[ThreadSafe] // Bug 22909 - This can be called from a non-ui thread <= OS X 10.9
 		CGRect Frame { get; }
 
+		/// <summary>Gets the duration of an animated resize to the specified frame.</summary>
+		/// <param name="newFrame">The new frame.</param>
+		/// <returns>The time interval, in seconds.</returns>
 		[Export ("animationResizeTime:")]
 		double AnimationResizeTime (CGRect newFrame);
 
@@ -26368,6 +26077,11 @@ namespace AppKit {
 		[Export ("contentViewController", ArgumentSemantic.Strong)]
 		NSViewController ContentViewController { get; set; }
 
+		/// <summary>Tracks events matching the specified mask.</summary>
+		/// <param name="mask">The event types to track.</param>
+		/// <param name="timeout">The timeout, in seconds.</param>
+		/// <param name="mode">The mode.</param>
+		/// <param name="trackingHandler">The handler invoked for tracked events.</param>
 		[Export ("trackEventsMatchingMask:timeout:mode:handler:")]
 		void TrackEventsMatching (NSEventMask mask, double timeout, string mode, NSWindowTrackEventsMatchingCompletionHandler trackingHandler);
 
@@ -27019,23 +26733,21 @@ namespace AppKit {
 		[Export ("customWindowsToExitFullScreenForWindow:"), DelegateName ("NSWindowWindows"), DefaultValue (null)]
 		NSWindow [] CustomWindowsToExitFullScreen (NSWindow window);
 
-		/// <param name="window">To be added.</param>
-		/// <param name="duration">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Starts the custom full-screen animation.</summary>
+		/// <param name="window">The window.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("window:startCustomAnimationToEnterFullScreenWithDuration:"), EventArgs ("NSWindowDuration", XmlDocs = """
-			<summary>To be added.</summary>
-			<remarks>To be added.</remarks>
+			<summary>Raised for the <c>StartCustomAnimationToEnterFullScreen</c> delegate callback.</summary>
+			<remarks>The <c>Duration</c> value is expressed in seconds.</remarks>
 			""")]
 		void StartCustomAnimationToEnterFullScreen (NSWindow window, double duration);
 
-		/// <param name="window">To be added.</param>
-		/// <param name="duration">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Starts the custom full-screen animation.</summary>
+		/// <param name="window">The window.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("window:startCustomAnimationToExitFullScreenWithDuration:"), EventArgs ("NSWindowDuration", XmlDocs = """
-			<summary>To be added.</summary>
-			<remarks>To be added.</remarks>
+			<summary>Raised for the <c>StartCustomAnimationToExitFullScreen</c> delegate callback.</summary>
+			<remarks>The <c>Duration</c> value is expressed in seconds.</remarks>
 			""")]
 		void StartCustomAnimationToExitFullScreen (NSWindow window, double duration);
 
@@ -28102,97 +27814,98 @@ namespace AppKit {
 		NSUrl [] AttachmentFileUrls { get; }
 	}
 
+	/// <summary>Enumerates the names of built-in sharing services.</summary>
 	[NoMacCatalyst]
 	enum NSSharingServiceName {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Facebook. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnFacebook")]
 		PostOnFacebook,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Twitter. This service is no longer included with the system.</summary>
 		[Field ("NSSharingServiceNamePostOnTwitter")]
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		PostOnTwitter,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Sina Weibo. This service is no longer included with the system.</summary>
 		[Field ("NSSharingServiceNamePostOnSinaWeibo")]
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		PostOnSinaWeibo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that composes a new email message with the shared items.</summary>
 		[Field ("NSSharingServiceNameComposeEmail")]
 		ComposeEmail,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that composes a new message in Messages with the shared items.</summary>
 		[Field ("NSSharingServiceNameComposeMessage")]
 		ComposeMessage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that sends the shared items with AirDrop.</summary>
 		[Field ("NSSharingServiceNameSendViaAirDrop")]
 		SendViaAirDrop,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to Safari's Reading List.</summary>
 		[Field ("NSSharingServiceNameAddToSafariReadingList")]
 		AddToSafariReadingList,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to iPhoto.</summary>
 		[Field ("NSSharingServiceNameAddToIPhoto")]
 		AddToIPhoto,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that adds the shared items to Aperture.</summary>
 		[Field ("NSSharingServiceNameAddToAperture")]
 		AddToAperture,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a Twitter profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsTwitterProfileImage")]
 		UseAsTwitterProfileImage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as the desktop picture.</summary>
 		[Field ("NSSharingServiceNameUseAsDesktopPicture")]
 		UseAsDesktopPicture,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared image on Flickr. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostImageOnFlickr")]
 		PostImageOnFlickr,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Vimeo. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnVimeo")]
 		PostVideoOnVimeo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Youku. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnYouku")]
 		PostVideoOnYouku,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts the shared video on Tudou. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostVideoOnTudou")]
 		PostVideoOnTudou,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that starts a persistent CloudKit sharing session with other participants, instead of sending a copy of the shared items.</summary>
 		[Field ("NSSharingServiceNameCloudSharing")]
 		CloudSharing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on Tencent Weibo. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnTencentWeibo")]
 		PostOnTencentWeibo,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that posts on LinkedIn. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNamePostOnLinkedIn")]
 		PostOnLinkedIn,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a Facebook profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsFacebookProfileImage")]
 		UseAsFacebookProfileImage,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The service that uses the shared image as a LinkedIn profile image. This service is no longer included with the system.</summary>
 		[Deprecated (PlatformName.MacOSX, 10, 14, message: "Use the proprietary SDK instead.")]
 		[Field ("NSSharingServiceNameUseAsLinkedInProfileImage")]
 		UseAsLinkedInProfileImage,
@@ -29521,14 +29234,6 @@ namespace AppKit {
 		NSString ColorChangedNotification { get; }
 	}
 
-	partial interface NSFont {
-		[Notification, Field ("NSAntialiasThresholdChangedNotification")]
-		NSString AntialiasThresholdChangedNotification { get; }
-
-		[Notification, Field ("NSFontSetChangedNotification")]
-		NSString FontSetChangedNotification { get; }
-	}
-
 	partial interface NSHelpManager {
 		[Notification, Field ("NSContextHelpModeDidActivateNotification")]
 		NSString ContextHelpModeDidActivateNotification { get; }
@@ -29685,72 +29390,78 @@ namespace AppKit {
 	interface INSAccessibility { };
 	interface INSAccessibilityElement { };
 
+	/// <summary>Enumerates the orientations of an accessibility element.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The orientation is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The element is oriented vertically.</summary>
 		Vertical = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The element is oriented horizontally.</summary>
 		Horizontal = 2,
 	}
 
+	/// <summary>Enumerates the sort directions of an accessibility element, such as a table column.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilitySortDirection : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The sort direction is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are sorted in ascending order.</summary>
 		Ascending = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The contents are sorted in descending order.</summary>
 		Descending = 2,
 	}
 
+	/// <summary>Enumerates the types of markers on an accessibility ruler.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityRulerMarkerType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The marker type is unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A left-aligned tab stop.</summary>
 		TabStopLeft = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A right-aligned tab stop.</summary>
 		TabStopRight = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A center-aligned tab stop.</summary>
 		TabStopCenter = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A decimal-aligned tab stop.</summary>
 		TabStopDecimal = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A head (leading) indent marker.</summary>
 		IndentHead = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A tail (trailing) indent marker.</summary>
 		IndentTail = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A first-line indent marker.</summary>
 		IndentFirstLine = 7,
 	}
 
+	/// <summary>Enumerates the measurement units that an accessibility element, such as a ruler, can use.</summary>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityUnits : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The units are unknown.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Inches.</summary>
 		Inches = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Centimeters.</summary>
 		Centimeters = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Points.</summary>
 		Points = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Picas.</summary>
 		Picas = 4,
 	}
 
+	/// <summary>Enumerates the priority levels of accessibility notifications, such as announcements and layout changes.</summary>
+	/// <remarks>Assistive apps use the priority to decide how to handle a notification. For example, VoiceOver may speak a high-priority announcement immediately, but wait for current speech to finish before speaking a lower-priority one.</remarks>
 	[NoMacCatalyst]
 	[Native]
 	public enum NSAccessibilityPriorityLevel : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Low priority.</summary>
 		Low = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>Medium priority.</summary>
 		Medium = 50,
-		/// <summary>To be added.</summary>
+		/// <summary>High priority.</summary>
 		High = 90,
 	}
 
@@ -32898,9 +32609,19 @@ namespace AppKit {
 		[Export ("openGLContextForPixelFormat:")]
 		NSOpenGLContext GetOpenGLContext (NSOpenGLPixelFormat pixelFormat);
 
+		/// <summary>Determines whether the layer can draw at the specified time.</summary>
+		/// <param name="context">The context.</param>
+		/// <param name="pixelFormat">The pixel format.</param>
+		/// <param name="t">The time, in seconds.</param>
+		/// <param name="ts">The display timestamp.</param>
 		[Export ("canDrawInOpenGLContext:pixelFormat:forLayerTime:displayTime:")]
 		bool CanDraw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, ref CVTimeStamp ts);
 
+		/// <summary>Draws the layer at the specified time.</summary>
+		/// <param name="context">The context.</param>
+		/// <param name="pixelFormat">The pixel format.</param>
+		/// <param name="t">The time, in seconds.</param>
+		/// <param name="ts">The display timestamp.</param>
 		[Export ("drawInOpenGLContext:pixelFormat:forLayerTime:displayTime:")]
 		void Draw (NSOpenGLContext context, NSOpenGLPixelFormat pixelFormat, double t, ref CVTimeStamp ts);
 	}

@@ -1,11 +1,59 @@
 using System.Threading;
 
 using Bindings.Test;
+using CoreGraphics;
 
 namespace Xamarin.Tests {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class RuntimeTest {
+		[TestCase (false)]
+		[TestCase (true)]
+		public void StructArrayBounds (bool nullable)
+		{
+			using var obj = new StructArrayTest ();
+			var points = new [] { new CGPoint (1, 2), new CGPoint (3, 4) };
+			Action<CGPoint [], nint> record = nullable ? obj.RecordNullablePoints : obj.RecordPoints;
+
+			Assert.Throws<ArgumentOutOfRangeException> (() => record (points, -1), "negative count");
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 0), "negative count did not reach native code");
+			Assert.Throws<ArgumentOutOfRangeException> (() => record (points, points.Length + 1), "oversized count");
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 0), "oversized count did not reach native code");
+			Assert.Throws<ArgumentOutOfRangeException> (() => record (points, nint.MaxValue), "maximum count");
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 0), "maximum count did not reach native code");
+
+			record (points, 1);
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 1), "prefix reached native code");
+			Assert.That (obj.LastCount, Is.EqualTo ((nint) 1), "prefix length");
+			Assert.That (obj.LastBufferWasNull, Is.False, "prefix buffer");
+
+			record (points, points.Length);
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 2), "full array reached native code");
+			Assert.That (obj.LastCount, Is.EqualTo ((nint) points.Length), "full array length");
+		}
+
+		[Test]
+		public void StructArrayNullAndEmpty ()
+		{
+			using var obj = new StructArrayTest ();
+#pragma warning disable CS8625
+			Assert.Throws<ArgumentNullException> (() => obj.RecordPoints (null, 0), "required null buffer");
+#pragma warning restore CS8625
+			Assert.Throws<ArgumentOutOfRangeException> (() => obj.RecordNullablePoints (null, 1), "null buffer with nonzero count");
+			Assert.Throws<ArgumentOutOfRangeException> (() => obj.RecordNullablePoints (null, -1), "null buffer with negative count");
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 0), "invalid buffers did not reach native code");
+
+			obj.RecordNullablePoints (null, 0);
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 1), "null buffer reached native code");
+			Assert.That (obj.LastCount, Is.EqualTo ((nint) 0), "null count");
+			Assert.That (obj.LastBufferWasNull, Is.True, "null buffer");
+
+			obj.RecordPoints ([], 0);
+			Assert.That (obj.CallCount, Is.EqualTo ((nint) 2), "empty buffer reached native code");
+			Assert.That (obj.LastCount, Is.EqualTo ((nint) 0), "empty count");
+			Assert.That (obj.LastBufferWasNull, Is.True, "empty buffer");
+		}
+
 		[Test]
 		public void GlobalStringTest ()
 		{

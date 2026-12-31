@@ -19,7 +19,7 @@ Flag severity clearly in every comment:
 - ⚠️ **warning** — Should fix. Performance issues, missing validation, inconsistency with patterns.
 - 💡 **suggestion** — Consider changing. Style, readability, optional improvements.
 
-**Every eligible review should produce at least one inline comment.** Even clean PRs have opportunities for improvement — code consolidation, missing edge-case tests, documentation gaps, or binding improvements. Use 💡 suggestions for these. Only omit inline comments if the PR is truly trivial (e.g., a 1-line typo fix or dependency bump), or if every finding had to go in the review summary.
+**Every eligible review should produce at least one inline comment.** Even clean PRs have opportunities for improvement — code consolidation, missing edge-case tests for product code, documentation gaps, or binding improvements. Use 💡 suggestions for these. Only omit inline comments if the PR is truly trivial (e.g., a 1-line typo fix or dependency bump), or if every finding had to go in the review summary.
 
 ### Better, not perfect
 
@@ -90,7 +90,10 @@ For each changed file, check against the review rules. Record issues as:
 3. **Binding correctness** — wrong `[Export]` selectors, missing `[NullAllowed]`, incorrect return types, missing platform attributes
 4. **Safety** — thread safety, resource leaks, memory management issues
 5. **Performance** — O(n²) patterns, unnecessary allocations, missing caches
-6. **Missing tests** — untested error paths, edge cases, missing regression tests for bug fixes
+6. **Missing tests for product code** — look for untested error paths, edge cases, and missing regression tests for product code outside `tests/`. The tests can live under `tests/`.
+   Do not request tests that check how a project under `tests/` works, whether
+   it's a test project or a tool such as `tests/xharness`. For harness changes,
+   running the relevant tests through xharness is enough.
 7. **Code duplication** — near-identical methods that should be consolidated
 8. **Consistency** — dedup patterns mixed within the same PR, API return types inconsistent with repo conventions
 9. **Documentation** — misleading comments, undocumented behavioral decisions

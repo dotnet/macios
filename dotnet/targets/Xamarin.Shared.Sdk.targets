@@ -913,6 +913,8 @@
 		</ItemGroup>
 
 		<ItemGroup>
+			<!-- Native code calls SafeInitialize even when the app has no managed references to the platform assembly. -->
+			<TrimmerRootDescriptor Include="$(_XamarinSdkRootDirectory)targets/Runtime.RootDescriptor.xml" />
 			<!-- _BundlerXmlDefinitions comes from any -xml arguments to mtouch/mmp -->
 			<TrimmerRootDescriptor Include="@(_BundlerXmlDefinitions)" />
 			<!-- LinkDescription can be defined in the user's csproj -->

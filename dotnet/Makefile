@@ -45,6 +45,7 @@ $(1)_NUGET_TARGETS = \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/dotnet-xcsync.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.MaciOS.Sdk.Xcode.targets \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Microsoft.MaciOS.Analyzers.targets \
+	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Runtime.RootDescriptor.xml \
 	$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/analyzers/dotnet/cs/Microsoft.Macios.Analyzers.dll \
 
 endef
@@ -92,6 +93,10 @@ $(DOTNET_DESTDIR)/Microsoft.%: Microsoft.% | \
 	$(Q) $(CP) $< $@
 
 define CopyTargets
+$$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/Runtime.RootDescriptor.xml: targets/Runtime.RootDescriptor.xml.in Makefile | $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets
+	$$(Q_GEN) sed -e 's/@PLATFORM@/$(1)/g' $$< > $$@.tmp
+	$$(Q) mv $$@.tmp $$@
+
 $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets/%: targets/% | $$(DOTNET_DESTDIR)/$($(1)_NUGET_SDK_NAME)/targets
 	$$(Q) $$(CP) $$< $$@
 

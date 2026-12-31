@@ -1,0 +1,7 @@
+<linker>
+	<assembly fullname="Microsoft.@PLATFORM@">
+		<type fullname="ObjCRuntime.Runtime" preserve="nothing">
+			<method name="SafeInitialize" />
+		</type>
+	</assembly>
+</linker>

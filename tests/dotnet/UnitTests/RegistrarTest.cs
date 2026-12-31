@@ -73,6 +73,45 @@ namespace Xamarin.Tests {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
 
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64", true)]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64", false)]
+		public void WithoutAppleApiUsage (ApplePlatform platform, string runtimeIdentifier, bool useNativeAot)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GenerateProject (platform, nameof (WithoutAppleApiUsage), runtimeIdentifier, out _);
+			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException ("The generated project path has no directory.");
+			var mainPath = Path.Combine (projectDirectory, "Main.cs");
+			File.WriteAllText (mainPath, """
+				class MainClass {
+					static void Main ()
+					{
+						System.Console.WriteLine ("Hello World!");
+						System.Console.WriteLine (System.Environment.GetEnvironmentVariable ("MAGIC_WORD"));
+					}
+				}
+				""");
+
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["Configuration"] = "Release";
+			properties ["PublishAot"] = useNativeAot.ToString ();
+			properties ["_IsPublishing"] = "true";
+			properties ["TrimMode"] = "full";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifier, "Release");
+			if (!useNativeAot) {
+				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), Configuration.GetBaseLibraryName (platform));
+				Assert.That (assemblyPath, Does.Exist, "Platform assembly");
+				using var assembly = AssemblyDefinition.ReadAssembly (assemblyPath);
+				var runtime = assembly.MainModule.GetType ("ObjCRuntime.Runtime");
+				Assert.That (runtime, Is.Not.Null, "Runtime type");
+				Assert.That (runtime.Methods.Select (v => v.Name), Does.Contain ("SafeInitialize"), "Native initialization entry point");
+			}
+			ExecuteWithMagicWordAndAssert (platform, runtimeIdentifier, GetNativeExecutable (platform, appPath));
+		}
+
 		[TestCase (false)]
 		[TestCase (true)]
 		public void NativeOnlyConstructor (bool publishAot)

@@ -36076,9 +36076,6 @@ P:Metal.MTLRenderPipelineReflection.VertexBindings
 P:Metal.MTLResidencySetDescriptor.InitialCapacity
 P:Metal.MTLResidencySetDescriptor.Label
 P:Metal.MTLResourceStatePassDescriptor.SampleBufferAttachments
-P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
-P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.SampleBuffer
-P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
 P:Metal.MTLResourceViewPoolDescriptor.Label
 P:Metal.MTLResourceViewPoolDescriptor.ResourceViewCount
 P:Metal.MTLSamplerDescriptor.BorderColor
@@ -48086,7 +48083,6 @@ T:Metal.MTLRenderPipelineFunctionsDescriptor
 T:Metal.MTLResidencySetDescriptor
 T:Metal.MTLResourceId
 T:Metal.MTLResourceStatePassDescriptor
-T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor
 T:Metal.MTLResourceViewPoolDescriptor
 T:Metal.MTLSharedEventHandle
 T:Metal.MTLSharedEventListener

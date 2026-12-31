@@ -5718,15 +5718,22 @@ namespace Metal {
 		MTLSize SampleCount { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLRasterizationRateLayerDescriptor" /> objects that describe the layers of a <see cref="MTLRasterizationRateMapDescriptor" />.</summary>
 	[TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLRasterizationRateLayerArray {
+		/// <summary>Returns the layer descriptor at the specified index.</summary>
+		/// <param name="layerIndex">The index of the layer descriptor to return.</param>
+		/// <returns>The layer descriptor at the specified index, or <see langword="null" /> if no layer descriptor has been set at that index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		[return: NullAllowed]
 		MTLRasterizationRateLayerDescriptor GetObject (nuint layerIndex);
 
+		/// <summary>Sets the layer descriptor at the specified index.</summary>
+		/// <param name="layer">The layer descriptor to store. It replaces any layer descriptor previously stored at that index.</param>
+		/// <param name="layerIndex">The index of the layer descriptor to set.</param>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLRasterizationRateLayerDescriptor layer, nuint layerIndex);
 	}

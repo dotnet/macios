@@ -13334,8 +13334,6 @@ M:Metal.MTLMeshRenderPipelineDescriptor.Reset
 M:Metal.MTLMotionKeyframeData.Create
 M:Metal.MTLOrigin.#ctor(System.IntPtr,System.IntPtr,System.IntPtr)
 M:Metal.MTLPrimitiveAccelerationStructureDescriptor.Create
-M:Metal.MTLRasterizationRateLayerArray.GetObject(System.UIntPtr)
-M:Metal.MTLRasterizationRateLayerArray.SetObject(Metal.MTLRasterizationRateLayerDescriptor,System.UIntPtr)
 M:Metal.MTLRasterizationRateLayerDescriptor.#ctor(Metal.MTLSize)
 M:Metal.MTLRasterizationRateMapDescriptor.Create(Metal.MTLSize,Metal.MTLRasterizationRateLayerDescriptor)
 M:Metal.MTLRasterizationRateMapDescriptor.Create(Metal.MTLSize,System.UIntPtr,Metal.MTLRasterizationRateLayerDescriptor@)
@@ -48099,7 +48097,6 @@ T:Metal.MTLNewComputePipelineStateWithReflectionCompletionHandler
 T:Metal.MTLNewRenderPipelineStateWithReflectionCompletionHandler
 T:Metal.MTLPointerType
 T:Metal.MTLPrimitiveAccelerationStructureDescriptor
-T:Metal.MTLRasterizationRateLayerArray
 T:Metal.MTLRasterizationRateLayerDescriptor
 T:Metal.MTLRasterizationRateMapDescriptor
 T:Metal.MTLRenderPassSampleBufferAttachmentDescriptor

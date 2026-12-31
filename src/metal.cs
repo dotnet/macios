@@ -5131,9 +5131,12 @@ namespace Metal {
 		void SetDepthStencilStates (IMTLDepthStencilState [] depthStencilStates, NSRange range);
 	}
 
+	/// <summary>Describes a color attachment of a tile render pipeline.</summary>
 	[TV (14, 5)]
 	[BaseType (typeof (NSObject))]
 	interface MTLTileRenderPipelineColorAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the pixel format of the color attachment.</summary>
+		/// <value>The pixel format of the color attachment. The default is <see cref="MTLPixelFormat.Invalid" />.</value>
 		[Export ("pixelFormat", ArgumentSemantic.Assign)]
 		MTLPixelFormat PixelFormat { get; set; }
 	}

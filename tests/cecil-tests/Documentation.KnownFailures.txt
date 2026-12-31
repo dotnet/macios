@@ -36157,7 +36157,6 @@ P:Metal.MTLTextureViewDescriptor.PixelFormat
 P:Metal.MTLTextureViewDescriptor.SliceRange
 P:Metal.MTLTextureViewDescriptor.Swizzle
 P:Metal.MTLTextureViewDescriptor.TextureType
-P:Metal.MTLTileRenderPipelineColorAttachmentDescriptor.PixelFormat
 P:Metal.MTLTileRenderPipelineDescriptor.BinaryArchives
 P:Metal.MTLTileRenderPipelineDescriptor.ColorAttachments
 P:Metal.MTLTileRenderPipelineDescriptor.Label
@@ -48082,7 +48081,6 @@ T:Metal.MTLTensorReferenceType
 T:Metal.MTLTextureReferenceType
 T:Metal.MTLTextureSwizzleChannels
 T:Metal.MTLTextureViewDescriptor
-T:Metal.MTLTileRenderPipelineColorAttachmentDescriptor
 T:Metal.MTLTileRenderPipelineDescriptor
 T:Metal.MTLType
 T:Metal.MTLVertexAmplificationViewMapping

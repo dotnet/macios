@@ -117,7 +117,7 @@ namespace CoreGraphics {
 		[ObsoletedOSPlatform ("macos10.9")]
 		[ObsoletedOSPlatform ("maccatalyst13.1")]
 		[DllImport (Constants.CoreGraphicsLibrary)]
-		static extern byte CGDisplayIsCaptured (uint display);
+		static extern int /* boolean_t */ CGDisplayIsCaptured (uint display);
 
 		/// <param name="display">To be added.</param>
 		///         <summary>To be added.</summary>

@@ -6,7 +6,3 @@
 !missing-pinvoke! MIDIDriverEnableMonitoring is not bound
 !missing-pinvoke! MIDIGetDriverDeviceList is not bound
 !missing-pinvoke! MIDIGetDriverIORunLoop is not bound
-
-# P/Invoke signature differences present when the check was enabled.
-!wrong-pinvoke-signature! MIDIDeviceAddEntity (System.Int32 CoreMidi.MidiDevice::MIDIDeviceAddEntity(System.Int32,System.IntPtr,System.Byte,System.UIntPtr,System.UIntPtr,System.Int32)): parameter 6: native unsigned int *, managed System.Int32
-!wrong-pinvoke-signature! MIDIRestart (System.Void CoreMidi.Midi::MIDIRestart()): return type: native OSStatus, managed System.Void

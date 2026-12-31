@@ -293,7 +293,7 @@ namespace AddressBook {
 		}
 
 		[DllImport (Constants.AddressBookLibrary)]
-		extern static int ABPersonComparePeopleByName (IntPtr person1, IntPtr person2, ABPersonSortBy ordering);
+		extern static nint /* CFComparisonResult */ ABPersonComparePeopleByName (IntPtr person1, IntPtr person2, ABPersonSortBy ordering);
 		/// <include file="../../docs/api/AddressBook/ABPerson.xml" path="/Documentation/Docs[@DocId='M:AddressBook.ABPerson.CompareTo(AddressBook.ABPerson,AddressBook.ABPersonSortBy)']/*" />
 		public int CompareTo (ABPerson other, ABPersonSortBy ordering)
 		{
@@ -301,7 +301,7 @@ namespace AddressBook {
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (other));
 			if (ordering != ABPersonSortBy.FirstName && ordering != ABPersonSortBy.LastName)
 				throw new ArgumentException ("Invalid ordering value: " + ordering, "ordering");
-			int result = ABPersonComparePeopleByName (Handle, other.Handle, ordering);
+			int result = (int) ABPersonComparePeopleByName (Handle, other.Handle, ordering);
 			GC.KeepAlive (other);
 			return result;
 		}
@@ -1151,7 +1151,7 @@ namespace AddressBook {
 		}
 
 		[DllImport (Constants.AddressBookLibrary)]
-		extern static IntPtr ABPersonCopyImageDataWithFormat (IntPtr handle, nint format);
+		extern static IntPtr ABPersonCopyImageDataWithFormat (IntPtr handle, ABPersonImageFormat format);
 
 		/// <param name="format">To be added.</param>
 		///         <summary>To be added.</summary>
@@ -1159,7 +1159,7 @@ namespace AddressBook {
 		///         <remarks>To be added.</remarks>
 		public NSData? GetImage (ABPersonImageFormat format)
 		{
-			return Runtime.GetNSObject<NSData> (ABPersonCopyImageDataWithFormat (Handle, (nint) (long) format), true);
+			return Runtime.GetNSObject<NSData> (ABPersonCopyImageDataWithFormat (Handle, format), true);
 		}
 
 		[DllImport (Constants.AddressBookLibrary)]

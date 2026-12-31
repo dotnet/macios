@@ -481,6 +481,16 @@ namespace Security {
 			IntPtr* passwordData,
 			IntPtr itemRef);
 
+		// The SecKeychain*InternetPassword functions take FourCharCode values (SecProtocolType and SecAuthenticationType),
+		// and the corresponding kSecAttr* constants contain the same four characters (for instance kSecAttrProtocolFTP is "ftp ").
+		static int ToFourCharCode (IntPtr key)
+		{
+			var str = CFString.FromHandle (key);
+			if (str is null || str.Length != 4)
+				throw new ArgumentException (nameof (key));
+			return (str [0] << 24) | (str [1] << 16) | (str [2] << 8) | str [3];
+		}
+
 		[SupportedOSPlatform ("macos")]
 		[ObsoletedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("ios")]
@@ -498,8 +508,8 @@ namespace Security {
 			int pathLength,
 			byte []? path,
 			short port,
-			IntPtr protocol,
-			IntPtr authenticationType,
+			int /* SecProtocolType */ protocol,
+			int /* SecAuthenticationType */ authenticationType,
 			int passwordLength,
 			byte [] passwordData,
 			IntPtr itemRef);
@@ -521,8 +531,8 @@ namespace Security {
 			int pathLength,
 			byte* path,
 			short port,
-			IntPtr protocol,
-			IntPtr authenticationType,
+			int /* SecProtocolType */ protocol,
+			int /* SecAuthenticationType */ authenticationType,
 			int* passwordLength,
 			IntPtr* passwordData,
 			IntPtr itemRef);
@@ -589,8 +599,8 @@ namespace Security {
 				pathBytes?.Length ?? 0,
 				pathBytes,
 				port,
-				SecProtocolKeys.FromSecProtocol (protocolType),
-				KeysAuthenticationType.FromSecAuthenticationType (authenticationType),
+				ToFourCharCode (SecProtocolKeys.FromSecProtocol (protocolType)),
+				ToFourCharCode (KeysAuthenticationType.FromSecAuthenticationType (authenticationType)),
 				password?.Length ?? 0,
 				password!,
 				IntPtr.Zero);
@@ -664,8 +674,8 @@ namespace Security {
 										pathBytes?.Length ?? 0,
 										pathBytesPtr,
 										port,
-										SecProtocolKeys.FromSecProtocol (protocolType),
-										KeysAuthenticationType.FromSecAuthenticationType (authenticationType),
+										ToFourCharCode (SecProtocolKeys.FromSecProtocol (protocolType)),
+										ToFourCharCode (KeysAuthenticationType.FromSecAuthenticationType (authenticationType)),
 										&passwordLength,
 										&passwordPtr,
 										IntPtr.Zero);

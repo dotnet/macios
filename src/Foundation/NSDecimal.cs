@@ -99,15 +99,25 @@ namespace Foundation {
 		}
 
 		[DllImport (Constants.FoundationLibrary)]
-		unsafe static extern nuint NSDecimalNormalize (NSDecimal* number1, NSDecimal* number2);
-		/// <summary>Normalizes two <see cref="NSDecimal"/> values to have the same exponent.</summary>
+		unsafe static extern nuint NSDecimalNormalize (NSDecimal* number1, NSDecimal* number2, nuint roundingMode);
+		/// <summary>Normalizes two <see cref="NSDecimal"/> values to have the same exponent, using <see cref="NSRoundingMode.Plain" /> rounding.</summary>
 		/// <param name="number1">The first number to normalize.</param>
 		/// <param name="number2">The second number to normalize.</param>
 		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
-		public unsafe static NSCalculationError Normalize (ref NSDecimal number1, ref NSDecimal number2)
+		public static NSCalculationError Normalize (ref NSDecimal number1, ref NSDecimal number2)
+		{
+			return Normalize (ref number1, ref number2, NSRoundingMode.Plain);
+		}
+
+		/// <summary>Normalizes two <see cref="NSDecimal"/> values to have the same exponent.</summary>
+		/// <param name="number1">The first number to normalize.</param>
+		/// <param name="number2">The second number to normalize.</param>
+		/// <param name="mode">The <see cref="NSRoundingMode"/> to use if precision is lost.</param>
+		/// <returns>An <see cref="NSCalculationError"/> indicating whether the operation succeeded or failed.</returns>
+		public unsafe static NSCalculationError Normalize (ref NSDecimal number1, ref NSDecimal number2, NSRoundingMode mode)
 		{
 			fixed (NSDecimal* number1Ptr = &number1, number2Ptr = &number2) {
-				return (NSCalculationError) (ulong) NSDecimalNormalize (number1Ptr, number2Ptr);
+				return (NSCalculationError) (ulong) NSDecimalNormalize (number1Ptr, number2Ptr, (nuint) (ulong) mode);
 			}
 		}
 

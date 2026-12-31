@@ -1,3 +1,0 @@
-# P/Invoke signature differences present when the check was enabled.
-!wrong-pinvoke-signature! ABPersonComparePeopleByName (System.Int32 AddressBook.ABPerson::ABPersonComparePeopleByName(System.IntPtr,System.IntPtr,AddressBook.ABPersonSortBy)): return type: native CFComparisonResult, managed System.Int32
-!wrong-pinvoke-signature! ABPersonCopyImageDataWithFormat (System.IntPtr AddressBook.ABPerson::ABPersonCopyImageDataWithFormat(System.IntPtr,System.IntPtr)): parameter 2: native ABPersonImageFormat, managed System.IntPtr

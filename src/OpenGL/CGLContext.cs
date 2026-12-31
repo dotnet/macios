@@ -43,7 +43,7 @@ namespace OpenGL {
 		}
 
 		[DllImport (Constants.OpenGLLibrary)]
-		extern static void CGLRetainContext (IntPtr handle);
+		extern static IntPtr CGLRetainContext (IntPtr handle);
 
 		[DllImport (Constants.OpenGLLibrary)]
 		extern static void CGLReleaseContext (IntPtr handle);

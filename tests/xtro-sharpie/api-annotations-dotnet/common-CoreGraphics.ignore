@@ -99,7 +99,6 @@
 !missing-pinvoke! CGColorConversionInfoCreateForToneMapping is not bound
 
 # P/Invoke signature differences present when the check was enabled.
+# Messaging.CallVariadicFunction4 requires an all-IntPtr declaration; passing the 32-bit enums as IntPtr is ABI-compatible on arm64.
 !wrong-pinvoke-signature! CGColorConversionInfoCreateFromList (System.IntPtr CoreGraphics.CGColorConversionInfo::CGColorConversionInfoCreateFromList(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr)): parameter 3: native enum CGColorConversionInfoTransformType, managed System.IntPtr
 !wrong-pinvoke-signature! CGColorConversionInfoCreateFromList (System.IntPtr CoreGraphics.CGColorConversionInfo::CGColorConversionInfoCreateFromList(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr)): parameter 4: native enum CGColorRenderingIntent, managed System.IntPtr
-!wrong-pinvoke-signature! CGPDFArrayApplyBlock (System.Byte CoreGraphics.CGPDFArray::CGPDFArrayApplyBlock(System.IntPtr,ObjCRuntime.BlockLiteral*,System.IntPtr)): return type: native void, managed System.Byte
-!wrong-pinvoke-signature! CGShadingRelease (System.IntPtr CoreGraphics.CGShading::CGShadingRelease(System.IntPtr)): return type: native void, managed System.IntPtr

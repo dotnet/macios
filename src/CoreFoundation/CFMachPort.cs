@@ -49,12 +49,12 @@ namespace CoreFoundation {
 		}
 
 		[DllImport (Constants.CoreFoundationLibrary)]
-		extern static IntPtr CFMachPortGetPort (IntPtr handle);
+		extern static uint /* mach_port_t */ CFMachPortGetPort (IntPtr handle);
 
 		/// <summary>Gets the pointer to the wrapped Mach port instance.</summary>
 		public IntPtr MachPort {
 			get {
-				return CFMachPortGetPort (Handle);
+				return (IntPtr) CFMachPortGetPort (Handle);
 			}
 		}
 

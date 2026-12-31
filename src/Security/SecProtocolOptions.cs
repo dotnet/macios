@@ -9,6 +9,7 @@
 
 #nullable enable
 
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CoreFoundation;
 
@@ -279,8 +280,9 @@ namespace Security {
 		}
 
 		[DllImport (Constants.SecurityLibrary)]
-		static extern void sec_protocol_options_add_pre_shared_key (IntPtr handle, IntPtr dispatchDataParameter);
+		static extern void sec_protocol_options_add_pre_shared_key (IntPtr handle, IntPtr psk, IntPtr pskIdentity);
 
+#if !XAMCORE_5_0
 		/// <param name="parameters">To be added.</param>
 		///         <summary>To be added.</summary>
 		///         <remarks>To be added.</remarks>
@@ -292,12 +294,33 @@ namespace Security {
 		[ObsoletedOSPlatform ("tvos13.0", "Use non-DHE cipher suites instead.")]
 		[ObsoletedOSPlatform ("ios13.0", "Use non-DHE cipher suites instead.")]
 		[ObsoletedOSPlatform ("maccatalyst", "Use non-DHE cipher suites instead.")]
+		[Obsolete ("Use the 'AddPreSharedKey (DispatchData, DispatchData)' overload instead, this overload sets the Diffie-Hellman parameters instead of adding a pre-shared key.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public void AddPreSharedKey (DispatchData parameters)
 		{
 			if (parameters is null)
 				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (parameters));
 			sec_protocol_options_set_tls_diffie_hellman_parameters (GetCheckedHandle (), parameters.Handle);
 			GC.KeepAlive (parameters);
+		}
+#endif // !XAMCORE_5_0
+
+		/// <summary>Adds a pre-shared key (PSK) and its identity.</summary>
+		/// <param name="psk">The pre-shared key.</param>
+		/// <param name="pskIdentity">The identity of the pre-shared key.</param>
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("macos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		public void AddPreSharedKey (DispatchData psk, DispatchData pskIdentity)
+		{
+			if (psk is null)
+				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (psk));
+			if (pskIdentity is null)
+				ObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof (pskIdentity));
+			sec_protocol_options_add_pre_shared_key (GetCheckedHandle (), psk.Handle, pskIdentity.Handle);
+			GC.KeepAlive (psk);
+			GC.KeepAlive (pskIdentity);
 		}
 
 		[DllImport (Constants.SecurityLibrary)]

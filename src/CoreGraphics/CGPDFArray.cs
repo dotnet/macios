@@ -205,13 +205,12 @@ namespace CoreGraphics {
 		[SupportedOSPlatform ("tvos")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[DllImport (Constants.CoreGraphicsLibrary)]
-		unsafe extern static byte CGPDFArrayApplyBlock (/* CGPDFArrayRef */ IntPtr array, /* CGPDFArrayApplierBlock */ BlockLiteral* block, /* void* */ IntPtr info);
+		unsafe extern static void CGPDFArrayApplyBlock (/* CGPDFArrayRef */ IntPtr array, /* CGPDFArrayApplierBlock */ BlockLiteral* block, /* void* */ IntPtr info);
 
-		/// <param name="callback">To be added.</param>
-		///         <param name="info">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Calls <paramref name="callback" /> for each object in the array.</summary>
+		/// <param name="callback">The callback to call for each object. Return <see langword="false" /> to stop the enumeration.</param>
+		/// <param name="info">An optional object passed to <paramref name="callback" />.</param>
+		/// <returns>Always <see langword="true" />.</returns>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("macos")]
 		[SupportedOSPlatform ("tvos")]
@@ -227,7 +226,8 @@ namespace CoreGraphics {
 				using var block = new BlockLiteral (trampoline, callback, typeof (CGPDFArray), nameof (ApplyBlockHandler));
 				var gc_handle = info is null ? default (GCHandle) : GCHandle.Alloc (info);
 				try {
-					return CGPDFArrayApplyBlock (Handle, &block, info is null ? IntPtr.Zero : GCHandle.ToIntPtr (gc_handle)) != 0;
+					CGPDFArrayApplyBlock (Handle, &block, info is null ? IntPtr.Zero : GCHandle.ToIntPtr (gc_handle));
+					return true;
 				} finally {
 					if (info is not null)
 						gc_handle.Free ();

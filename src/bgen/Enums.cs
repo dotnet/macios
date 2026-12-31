@@ -381,6 +381,7 @@ public partial class Generator {
 
 			// create a helper method that will be only used by the binding when they encounter a bindas attr for a smart enum with a nsstring
 			if (!isBackingFieldValueType) {
+				// Runtime.GetNSObject can return a wrapper that another caller still holds.
 				if (BindingTouch.SupportsXmlDocumentation) {
 					print ($"/// <summary>Retrieves the <see cref=\"global::{type.FullName}\" /> value represented by the backing field value in <paramref name=\"handle\" />.</summary>");
 					print ($"/// <param name=\"handle\">The native handle with the name of the constant to retrieve.</param>");
@@ -389,7 +390,7 @@ public partial class Generator {
 				print ("public static {0} GetValue ({1} handle)", type.Name, NativeHandleType);
 				print ("{");
 				indent++;
-				print ("using var str = Runtime.GetNSObject<{0}> (handle){1};", backingFieldTypeName, !nullable ? "!" : "");
+				print ("var str = Runtime.GetNSObject<{0}> (handle){1};", backingFieldTypeName, !nullable ? "!" : "");
 				print ("return GetValue (str);");
 				indent--;
 				print ("}");
@@ -402,7 +403,7 @@ public partial class Generator {
 				print ("public static {0}? GetNullableValue ({1} handle)", type.Name, NativeHandleType);
 				print ("{");
 				indent++;
-				print ("using var str = Runtime.GetNSObject<{0}> (handle);", backingFieldTypeName);
+				print ("var str = Runtime.GetNSObject<{0}> (handle);", backingFieldTypeName);
 				print ("if (str is null)");
 				indent++;
 				print ("return null;");

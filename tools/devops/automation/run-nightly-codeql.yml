@@ -147,6 +147,7 @@ stages:
         onefuzzOSes: azurelinux3
       env:
         onefuzzDropDirectory: $(Pipeline.Workspace)/fuzzing
+        # OneFuzz uses the job token to authenticate uploads to its drop service.
         SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
 # Builds the macOS and Mac Catalyst SDKs with Address Sanitizer, and runs

@@ -57,6 +57,9 @@
 
 ## unsorted
 
+# The internal array wrapper requires three output slots. Call ElementAt(index) when no points are needed.
+!missing-null-allowed! 'AppKit.NSBezierPathElement AppKit.NSBezierPath::_ElementAt(System.IntPtr,CoreGraphics.CGPoint[])' is missing an [NullAllowed] on parameter #1
+
 !missing-enum! NSWritingDirectionFormatType not bound
 !missing-field! NSTextEffectLetterpressStyle not bound
 !missing-field! NSUserActivityDocumentURLKey not bound

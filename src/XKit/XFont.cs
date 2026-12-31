@@ -282,6 +282,8 @@ namespace UIKit {
 		/// <summary>Gets the bounding rectangle of each glyph.</summary>
 		/// <param name="glyphs">The glyph identifiers to measure.</param>
 		/// <returns>The glyph bounding rectangles, in the same order as <paramref name="glyphs" />.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="glyphs" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException"><paramref name="glyphs" /> is empty.</exception>
 		public unsafe CGRect [] GetBoundingRects (CGGlyph [] glyphs)
 		{
 			ArgumentNullException.ThrowIfNull (glyphs);
@@ -289,10 +291,8 @@ namespace UIKit {
 				throw new ArgumentException ("glyphs array is empty");
 
 			CGRect [] bounds = new CGRect [glyphs.Length];
-			fixed (CGRect* boundsPtr = bounds) {
-				fixed (CGGlyph* glyphsPtr = glyphs) {
-					_GetBoundingRects ((IntPtr) boundsPtr, (IntPtr) glyphsPtr, (nuint) glyphs.Length);
-				}
+			fixed (CGGlyph* glyphsPtr = glyphs) {
+				_GetBoundingRects (bounds, (IntPtr) glyphsPtr, (nuint) glyphs.Length);
 			}
 			return bounds;
 		}
@@ -300,6 +300,8 @@ namespace UIKit {
 		/// <summary>Gets the advancement of each glyph.</summary>
 		/// <param name="glyphs">The glyph identifiers to measure.</param>
 		/// <returns>The glyph advancements, in the same order as <paramref name="glyphs" />.</returns>
+		/// <exception cref="ArgumentNullException"><paramref name="glyphs" /> is <see langword="null" />.</exception>
+		/// <exception cref="ArgumentException"><paramref name="glyphs" /> is empty.</exception>
 		public unsafe CGSize [] GetAdvancements (CGGlyph [] glyphs)
 		{
 			ArgumentNullException.ThrowIfNull (glyphs);
@@ -307,10 +309,8 @@ namespace UIKit {
 				throw new ArgumentException ("glyphs array is empty");
 
 			CGSize [] advancements = new CGSize [glyphs.Length];
-			fixed (CGSize* advancementsPtr = advancements) {
-				fixed (CGGlyph* glyphsPtr = glyphs) {
-					_GetAdvancements ((IntPtr) advancementsPtr, (IntPtr) glyphsPtr, (nuint) glyphs.Length);
-				}
+			fixed (CGGlyph* glyphsPtr = glyphs) {
+				_GetAdvancements (advancements, (IntPtr) glyphsPtr, (nuint) glyphs.Length);
 			}
 			return advancements;
 		}

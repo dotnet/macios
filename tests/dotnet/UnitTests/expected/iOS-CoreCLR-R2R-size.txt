@@ -1,4 +1,4 @@
-AppBundleSize: 11,000,374 bytes (10,742.6 KB = 10.5 MB)
+AppBundleSize: 11,018,534 bytes (10,760.3 KB = 10.5 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 _Microsoft.iOS.TypeMap.dll:
     16,384 bytes (16.0 KB = 0.0 MB)
@@ -33,15 +33,15 @@ Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Secu
 Frameworks/SizeTestApp.r2r.framework/Info.plist:
     856 bytes (0.8 KB = 0.0 MB)
 Frameworks/SizeTestApp.r2r.framework/SizeTestApp.r2r:
-    3,379,664 bytes (3,300.5 KB = 3.2 MB)
+    3,396,136 bytes (3,316.5 KB = 3.2 MB)
 Info.plist:
     1,172 bytes (1.1 KB = 0.0 MB)
 Microsoft.iOS.dll:
-    64,000 bytes (62.5 KB = 0.1 MB)
+    65,536 bytes (64.0 KB = 0.1 MB)
 PkgInfo:
     8 bytes (0.0 KB = 0.0 MB)
 SizeTestApp:
-    124,776 bytes (121.9 KB = 0.1 MB)
+    124,928 bytes (122.0 KB = 0.1 MB)
 SizeTestApp.dll:
     6,144 bytes (6.0 KB = 0.0 MB)
 System.Collections.Immutable.dll:

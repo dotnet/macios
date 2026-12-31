@@ -396,7 +396,7 @@ xamarin_invoke_trampoline (enum TrampolineType trampoline_type, id self, SEL sel
 							if (exception_gchandle != INVALID_GCHANDLE)
 								goto exception_handling;
 							if (convert_enum) {
-								MonoReflectionMethod *rmethod = mono_method_get_object (domain, method, NULL);
+								MonoReflectionMethod *rmethod = mono_method_get_object (method, NULL);
 								ADD_TO_MONOOBJECT_RELEASE_LIST (rmethod);
 								bool is_out = xamarin_is_parameter_out (rmethod, (int) (i + mofs), &exception_gchandle) != 0;
 								if (exception_gchandle != INVALID_GCHANDLE)

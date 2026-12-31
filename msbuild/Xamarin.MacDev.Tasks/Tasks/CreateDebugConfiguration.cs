@@ -70,7 +70,7 @@ namespace Xamarin.MacDev.Tasks {
 				if (!File.Exists (path) || File.ReadAllText (path) != text)
 					File.WriteAllText (path, text);
 			} catch (Exception ex) {
-				Log.LogError (ex.Message);
+				Log.LogError (7264, path, Xamarin.Localization.MSBuild.MSBStrings.E7264, path, ex.Message); // Could not write debug configuration '{0}': {1}
 			}
 
 			return !Log.HasLoggedErrors;

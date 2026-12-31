@@ -1,4 +1,5 @@
 using System;
+using Microsoft.DotNet.XHarness.Common.Logging;
 using Microsoft.DotNet.XHarness.iOS.Shared;
 using System.Threading.Tasks;
 using Microsoft.DotNet.XHarness.iOS.Shared.Utilities;
@@ -11,7 +12,7 @@ namespace Xharness {
 	public static class IAppBundleInformationParserExtensions {
 		// This is a copy of this method: https://github.com/dotnet/xharness/blob/aa434d0c7e6eb46df1ec11b3c63add37d835c4d0/src/Microsoft.DotNet.XHarness.iOS.Shared/AppBundleInformationParser.cs#L43-L103
 		// And then augmented to handle that the path to the Info.plist might have $(RootTestsDirectory) in it.
-		public async static Task<AppBundleInformation> ParseFromProject2 (this IAppBundleInformationParser @this, AppBundleLocator? _appBundleLocator, string projectFilePath, TestTarget target, string buildConfiguration)
+		public async static Task<AppBundleInformation> ParseFromProject2 (this IAppBundleInformationParser @this, AppBundleLocator? _appBundleLocator, string projectFilePath, TestTarget target, string buildConfiguration, ILog log)
 		{
 			var csproj = new XmlDocument ();
 			csproj.LoadWithoutNetworkAccess (projectFilePath);
@@ -26,7 +27,6 @@ namespace Xharness {
 			infoPlist.LoadWithoutNetworkAccess (plistPath);
 
 			var bundleIdentifier = infoPlist.GetCFBundleIdentifier ();
-			var bundleExecutable = infoPlist.GetCFBundleExecutable ();
 
 			Extension? extension = null;
 			var extensionPointIdentifier = infoPlist.GetNSExtensionPointIdentifier ();
@@ -53,6 +53,13 @@ namespace Xharness {
 
 			if (!Directory.Exists (appPath))
 				throw new DirectoryNotFoundException ($"The app bundle directory `{appPath}` does not exist");
+
+			var builtAppInformation = await @this.ParseFromAppBundle (appPath, target, log);
+			var bundleExecutable = builtAppInformation.BundleExecutable;
+			if (string.IsNullOrEmpty (bundleExecutable)) {
+				bundleExecutable = appName;
+				log.WriteLine ($"The built app '{appPath}' has no CFBundleExecutable; using assembly name '{bundleExecutable}' for hang diagnostics.");
+			}
 
 			var launchAppPath = appPath;
 

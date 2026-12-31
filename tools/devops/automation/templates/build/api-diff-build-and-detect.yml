@@ -35,6 +35,10 @@ parameters:
 - name: XcodeChannel
   type: string
 
+- name: useACES
+  type: boolean
+  default: false
+
 # build the source code (build.yml) and detect changes (the nested api-diff.yml)
 steps:
 
@@ -50,6 +54,7 @@ steps:
     makeParallelism: '4'
     xcodeChannel: ${{ parameters.xcodeChannel }}
     use1ES: false
+    useACES: ${{ parameters.useACES }}
     requiredDiskSpace: 50
     statusContext: "API diff"
 
@@ -61,7 +66,11 @@ steps:
   env:
     PR_ID: ${{ parameters.prID }} # reusing jenkins vars, to be fixed
     AUTH_TOKEN_GITHUB_COM: ${{ parameters.gitHubToken }}
-    SYSTEM_ACCESSTOKEN: $(System.AccessToken) # needed to checkout AzDo repo dependencies
+    API_DIFF_BINLOG_DIRECTORY: $(Build.ArtifactStagingDirectory)/api-diff-binlogs
+
+- template: ../common/publish-binlogs.yml
+  parameters:
+    artifact: api-diff-binlogs
 
 # publish the resulting artifact
 - task: PublishPipelineArtifact@1

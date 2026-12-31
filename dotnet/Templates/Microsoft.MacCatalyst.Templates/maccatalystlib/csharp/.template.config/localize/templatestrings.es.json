@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Biblioteca de clases de Mac Catalyst",
   "description": "Un proyecto para crear una biblioteca de clases de Mac Catalyst de .NET",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/description": "Marco de destino del proyecto.",
+  "symbols/Framework/choices/net12.0-maccatalyst/description": "Destino Net12.0-maccatalyst",
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "Destino neto 11.0 maccatalyst"
 }

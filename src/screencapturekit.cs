@@ -837,7 +837,11 @@ namespace ScreenCaptureKit {
 
 		[NoiOS, NoTV, MacCatalyst (18, 2)]
 		[NullAllowed]
+#if XAMCORE_5_0
+		[BindAs (typeof (int?))]
+#else
 		[BindAs (typeof (int))]
+#endif
 		[Export ("maximumStreamCount", ArgumentSemantic.Strong)]
 		NSNumber MaximumStreamCount { get; set; }
 
@@ -1044,6 +1048,10 @@ namespace ScreenCaptureKit {
 		[Export ("initWithDelegate:")]
 		NativeHandle Constructor ([NullAllowed] ISCClipBufferingOutputDelegate @delegate);
 
+		/// <summary>Exports a clip with the specified duration.</summary>
+		/// <param name="url">The url.</param>
+		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="completionHandler">The callback invoked when the operation completes.</param>
 		[Async]
 		[Export ("exportClipToURL:duration:completionHandler:")]
 		void ExportClip (NSUrl url, double duration, [NullAllowed] SCClipBufferingOutputExportCompletionHandler completionHandler);

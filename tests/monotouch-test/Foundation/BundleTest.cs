@@ -7,6 +7,7 @@
 // Copyright 2012-2013 Xamarin Inc. All rights reserved.
 //
 
+using System.IO;
 using System.Net;
 #if MONOMAC
 using AppKit;
@@ -118,6 +119,25 @@ namespace MonoTouchFixtures.Foundation {
 			// on iOS8 device this now ends with "/StoreKit/sandboxReceipt" 
 			// instead of "/StokeKit/receipt"
 			Assert.That (main.AppStoreReceiptUrl.AbsoluteString, Does.EndWith ("eceipt"), "AppStoreReceiptUrl");
+		}
+
+		[Test]
+		public void ExecutableArchitectures ()
+		{
+			var expected = RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? NSBundleExecutableArchitecture.ARM64 : NSBundleExecutableArchitecture.X86_64;
+			// Avoid NUnit's collection constraints: they need generic code that NativeAOT doesn't generate for this enum array.
+			var architectures = main.ExecutableArchitectures ?? [];
+			Assert.That (Array.IndexOf (architectures, expected), Is.GreaterThanOrEqualTo (0), $"MainBundle: {string.Join (", ", architectures)}");
+
+			var path = Path.Combine (Path.GetTempPath (), $"{Guid.NewGuid ()}.bundle");
+			Directory.CreateDirectory (path);
+			try {
+				using var bundle = NSBundle.FromPath (path);
+				Assert.That (bundle, Is.Not.Null, "Bundle");
+				Assert.That (bundle?.ExecutableArchitectures, Is.Null, "No executable");
+			} finally {
+				Directory.Delete (path, true);
+			}
 		}
 
 		[Test]

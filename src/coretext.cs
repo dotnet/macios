@@ -74,11 +74,9 @@ namespace CoreText {
 		[Field ("kCTFontFeatureSelectorSettingKey")]
 		NSString Setting { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCTFontFeatureSampleTextKey")]
 		NSString SampleText { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCTFontFeatureTooltipTextKey")]
 		NSString TooltipText { get; }
 	}
@@ -120,7 +118,6 @@ namespace CoreText {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCTFontVariationAxisHiddenKey")]
 		NSString Hidden { get; }
 	}
@@ -146,7 +143,6 @@ namespace CoreText {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Field ("kCTTypesetterOptionAllowUnboundedLayout")]
 		NSString AllowUnboundedLayout { get; }
 	}
@@ -157,12 +153,10 @@ namespace CoreText {
 		NSString FontUrlsKey { get; }
 
 		[NoTV, NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCTFontManagerErrorFontDescriptorsKey")]
 		NSString FontDescriptorsKey { get; }
 
 		[NoTV, NoMac]
-		[MacCatalyst (13, 1)]
 		[Field ("kCTFontManagerErrorFontAssetNameKey")]
 		NSString FontAssetNameKey { get; }
 	}
@@ -338,7 +332,7 @@ namespace CoreText {
 		[Field ("kCTFontEnabledAttribute")]
 		NSString Enabled { get; }
 
-		[NoTV, MacCatalyst (13, 1), NoMac]
+		[NoTV, NoMac]
 		[Field ("kCTFontRegistrationUserInfoAttribute")]
 		NSString RegistrationUserInfo { get; }
 
@@ -479,22 +473,30 @@ namespace CoreText {
 
 	[StrongDictionary]
 	interface CTFontDescriptorMatchingProgress {
+		/// <summary>Gets or sets the source font descriptor for the current match in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingSourceDescriptor")]
-		CTFontDescriptor SourceDescriptor { get; }
+		CTFontDescriptor SourceDescriptor { get; set; }
+		/// <summary>Gets or sets the font descriptors to query in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingDescriptors")]
-		CTFontDescriptor [] Descriptors { get; }
+		CTFontDescriptor [] Descriptors { get; set; }
+		/// <summary>Gets or sets the matched font descriptors in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingResult")]
-		CTFontDescriptor [] Result { get; }
+		CTFontDescriptor [] Result { get; set; }
+		/// <summary>Gets or sets the download progress percentage, from 0 to 100, in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingPercentage")]
-		double Percentage { get; }
+		double Percentage { get; set; }
+		/// <summary>Gets or sets the byte size to download for the current font descriptor in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingCurrentAssetSize")]
-		long CurrentAssetSize { get; }
+		long CurrentAssetSize { get; set; }
+		/// <summary>Gets or sets the total number of downloaded bytes in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingTotalDownloadedSize")]
-		long TotalDownloadedSize { get; }
+		long TotalDownloadedSize { get; set; }
+		/// <summary>Gets or sets the total byte size of the font assets to download in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingTotalAssetSize")]
-		long TotalAssetSize { get; }
+		long TotalAssetSize { get; set; }
+		/// <summary>Gets or sets the font matching error in the progress dictionary.</summary>
 		[Field ("kCTFontDescriptorMatchingError")]
-		NSError Error { get; }
+		NSError Error { get; set; }
 	}
 
 	/// <summary>A class whose static properties can be used as keys for the <see cref="Foundation.NSDictionary" /> used by <see cref="CoreText.CTStringAttributes" />.</summary>
@@ -608,7 +610,6 @@ namespace CoreText {
 		[Field ("kCTAdaptiveImageProviderAttributeName")]
 		NSString AdaptiveImageProvider { get; }
 
-		[MacCatalyst (13, 1)]
 		[Field ("kCTTrackingAttributeName")]
 		NSString TrackingAttributeName { get; }
 	}

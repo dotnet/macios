@@ -58,6 +58,9 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		// (even non-trimmed assemblies) for the optimization. NativeAOT is not compatible with Hot Reload,
 		// so we don't have to worry about the post-NativeAOT native symbol collection here.
 		inlining_enabled = !(Configuration.HotReloadCompatibleBuild && Annotations.GetAction (assembly) != AssemblyAction.Link);
+		// The partial static registrar is prebuilt against the original platform assembly, so it must not be modified.
+		if (App.Registrar == RegistrarMode.PartialStatic && Configuration.Profile.IsProductAssembly (assembly))
+			inlining_enabled = false;
 
 #if ASSEMBLY_PREPARER
 		// If we're not inlining anything, this task's only other purpose is to collect some information about native symbols.
@@ -270,12 +273,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateGetNativeFieldMethod (MethodDefinition callingMethod, TypeReference fieldType, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Get__{symbolName}_{fieldType.Name}";
+		var methodName = $"Get__{symbolName}<{fieldType.Name}>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static FieldType Get__{symbolName}_{fieldType} ()
+		// static FieldType Get__{symbolName}<{fieldType}> ()
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)
@@ -420,12 +423,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateSetNativeFieldMethod (MethodDefinition callingMethod, TypeReference fieldType, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Set__{symbolName}_{fieldType.Name}";
+		var methodName = $"Set__{symbolName}<{fieldType.Name}>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static void Set__{symbolName}_{fieldType} ({FieldType} value)
+		// static void Set__{symbolName}<{fieldType}> ({FieldType} value)
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)
@@ -524,12 +527,12 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 	MethodDefinition GetOrCreateSetNativeStringMethod (MethodDefinition callingMethod, string symbolName)
 	{
 		var dlfcn = GetDlfcnType (callingMethod);
-		var methodName = $"Set__{symbolName}_String";
+		var methodName = $"Set__{symbolName}<String>";
 		var rv = dlfcn.Methods.FirstOrDefault (m => m.Name == methodName);
 		if (rv is not null)
 			return rv; // already exists, no need to create it again
 
-		// static FieldType Set__{symbolName}_String (string? value)
+		// static FieldType Set__{symbolName}<String> (string? value)
 		// {
 		//     var ptr = Get__{symbolName} ();
 		//     if (ptr == IntPtr.Zero)
@@ -827,6 +830,13 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 
 				if (CollectSymbolWithoutInlining (symbolName))
 					continue;
+
+				// Inlined setters for NSObject values call the internal Runtime.RetainNSObject method, which would have to be
+				// made public, thus modifying the platform assembly. The partial static registrar needs it unmodified.
+				if (App.Registrar == RegistrarMode.PartialStatic && mr.Parameters.Count == 3 && IsNSObjectSubclass (mr.Parameters [2].ParameterType)) {
+					DerivedLinkContext.RequiredSymbols.AddField (symbolName);
+					continue;
+				}
 
 				switch (mr.Name) {
 				// primitive types

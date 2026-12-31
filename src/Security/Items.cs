@@ -481,14 +481,21 @@ namespace Security {
 			IntPtr* passwordData,
 			IntPtr itemRef);
 
-		// The SecKeychain*InternetPassword functions take FourCharCode values (SecProtocolType and SecAuthenticationType),
-		// and the corresponding kSecAttr* constants contain the same four characters (for instance kSecAttrProtocolFTP is "ftp ").
-		static int ToFourCharCode (IntPtr key)
+		// SecKeychain*InternetPassword take a SecProtocolType, a FourCharCode with the same four characters
+		// as the corresponding kSecAttrProtocol* constant (for instance kSecAttrProtocolFTP is "ftp ").
+		static int ToSecProtocolType (SecProtocol protocol)
 		{
-			var str = CFString.FromHandle (key);
+			var str = CFString.FromHandle (SecProtocolKeys.FromSecProtocol (protocol));
 			if (str is null || str.Length != 4)
-				throw new ArgumentException (nameof (key));
+				throw new ArgumentException (nameof (protocol));
 			return (str [0] << 24) | (str [1] << 16) | (str [2] << 8) | str [3];
+		}
+
+		// The values of SecAuthenticationType are the native values, but not every value is supported.
+		static int ToNativeAuthenticationType (SecAuthenticationType type)
+		{
+			KeysAuthenticationType.FromSecAuthenticationType (type); // throws for unsupported values
+			return (int) type;
 		}
 
 		[SupportedOSPlatform ("macos")]
@@ -599,8 +606,8 @@ namespace Security {
 				pathBytes?.Length ?? 0,
 				pathBytes,
 				port,
-				ToFourCharCode (SecProtocolKeys.FromSecProtocol (protocolType)),
-				ToFourCharCode (KeysAuthenticationType.FromSecAuthenticationType (authenticationType)),
+				ToSecProtocolType (protocolType),
+				ToNativeAuthenticationType (authenticationType),
 				password?.Length ?? 0,
 				password!,
 				IntPtr.Zero);
@@ -674,8 +681,8 @@ namespace Security {
 										pathBytes?.Length ?? 0,
 										pathBytesPtr,
 										port,
-										ToFourCharCode (SecProtocolKeys.FromSecProtocol (protocolType)),
-										ToFourCharCode (KeysAuthenticationType.FromSecAuthenticationType (authenticationType)),
+										ToSecProtocolType (protocolType),
+										ToNativeAuthenticationType (authenticationType),
 										&passwordLength,
 										&passwordPtr,
 										IntPtr.Zero);

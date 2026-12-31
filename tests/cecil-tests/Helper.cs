@@ -11,8 +11,7 @@ using NUnit.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
-using Xamarin.Tests;
-using Xamarin.Utils;
+using Configuration = Xamarin.Tests.Configuration;
 
 #nullable enable
 

@@ -106,12 +106,13 @@ class EnumEmitter : ICodeEmitter {
 		classBlock.WriteLine ();
 
 		// get value from a handle, this is a helper method used in the BindAs bindings.
+		// Runtime.GetNSObject can return a wrapper that another caller still holds, so don't dispose it.
 		classBlock.WriteDocumentation (Documentation.SmartEnum.GetValueHandle (symbolName));
 		using (var getValueFromHandle =
 			   classBlock.CreateBlock ($"public static {binding.Name} GetValue ({NativeHandle} handle)",
 				   true)) {
 			getValueFromHandle.WriteRaw (
-@"using var str = Runtime.GetNSObject<NSString> (handle)!;
+@"var str = Runtime.GetNSObject<NSString> (handle)!;
 return GetValue (str);
 ");
 		}
@@ -124,7 +125,7 @@ return GetValue (str);
 			   classBlock.CreateBlock ($"public static {binding.Name}? GetNullableValue ({NativeHandle} handle)",
 				   true)) {
 			getValueFromHandle.WriteRaw (
-@"using var str = Runtime.GetNSObject<NSString> (handle);
+@"var str = Runtime.GetNSObject<NSString> (handle);
 if (str is null)
 	return null;
 return GetValue (str);

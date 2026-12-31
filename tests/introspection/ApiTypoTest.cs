@@ -946,8 +946,9 @@ namespace Introspection {
 			TestRuntime.AssertSimulatorOrDesktop ("Typos only detected on simulator/desktop");
 
 #if MONOMAC
-			// Don't dispose the shared spell checker: macOS 27.2 can leave a stale preference observer.
-			var checker = SpellChecker.SharedSpellChecker;
+			// On macOS 27.2, disposing a fresh spell checker can leave a stale preference observer.
+			using var ownedChecker = Mac.CheckSystemVersion (27, 3) ? new SpellChecker () : null;
+			var checker = ownedChecker ?? SpellChecker.SharedSpellChecker;
 #else
 			using var checker = new SpellChecker ();
 #endif

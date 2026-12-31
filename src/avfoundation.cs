@@ -3883,15 +3883,6 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionOrientationRight")]
 		NSString OrientationRight { get; }
 
-		[Internal, Field ("AVAudioSessionPolarPatternOmnidirectional")]
-		NSString PolarPatternOmnidirectional_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternCardioid")]
-		NSString PolarPatternCardioid_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternSubcardioid")]
-		NSString PolarPatternSubcardioid_ { get; }
-
 		[NoTV, NoMac, iOS (14, 0)]
 		[Field ("AVAudioSessionPolarPatternStereo")]
 		NSString PolarPatternStereo { get; }
@@ -4254,6 +4245,32 @@ namespace AVFoundation {
 		[MacCatalyst (26, 2), NoTV, NoMac, iOS (26, 2)]
 		[Field ("AVAudioSessionModeDualRoute")]
 		DualRoute,
+	}
+
+	/// <summary>Enumerates microphone directivity values.</summary>
+	[MacCatalyst (13, 1)]
+	enum AVAudioDataSourcePolarPattern {
+		/// <summary>The polar pattern is unavailable or unrecognized.</summary>
+		[DefaultEnumValue]
+		[Field (null)]
+		Unknown = 0,
+
+		/// <summary>The microphone picks up sound equally from all directions.</summary>
+		[Field ("AVAudioSessionPolarPatternOmnidirectional")]
+		Omnidirectional = 1,
+
+		/// <summary>The microphone is most sensitive to sound from the front and rejects sound from the rear.</summary>
+		[Field ("AVAudioSessionPolarPatternCardioid")]
+		Cardioid = 2,
+
+		/// <summary>The microphone favors sound from the front but picks up more sound from the sides and rear than a cardioid pattern.</summary>
+		[Field ("AVAudioSessionPolarPatternSubcardioid")]
+		Subcardioid = 3,
+
+		/// <summary>Captures stereo audio using the audio session's preferred input orientation.</summary>
+		[NoTV, NoMac, iOS (14, 0), MacCatalyst (14, 0)]
+		[Field ("AVAudioSessionPolarPatternStereo")]
+		Stereo = 4,
 	}
 
 	[NoMac]

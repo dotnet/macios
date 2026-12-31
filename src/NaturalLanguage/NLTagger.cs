@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace NaturalLanguage {
 
@@ -12,6 +13,7 @@ namespace NaturalLanguage {
 		/// <exception cref="NotSupportedException">This overload always throws.</exception>
 		/// <seealso cref="GetTokenRange(nuint, NLTokenUnit)" />
 		[Obsolete ("Use the overload that takes an 'NLTokenUnit' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public virtual NSRange GetTokenRange (nuint characterIndex, NSString unit)
 		{
 			throw new NotSupportedException ("Use the overload that takes an 'NLTokenUnit' instead.");

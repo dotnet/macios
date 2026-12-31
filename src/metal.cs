@@ -4279,10 +4279,12 @@ namespace Metal {
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear color for the rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassColorAttachmentDescriptor {
+		/// <summary>Gets or sets the color used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear color.</value>
+		/// <remarks>The color is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearColor")]
 		MTLClearColor ClearColor { get; set; }
 	}

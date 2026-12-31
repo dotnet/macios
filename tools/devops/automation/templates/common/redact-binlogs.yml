@@ -22,7 +22,21 @@ parameters:
   type: object
   default: {}
 
+# Install .NET 10 for binlogtool, for jobs without a recent enough .NET.
+- name: installDotNet
+  type: boolean
+  default: false
+
 steps:
+- ${{ if parameters.installDotNet }}:
+  - task: UseDotNet@2
+    displayName: Install .NET for binlog redaction
+    condition: ${{ parameters.condition }}
+    continueOnError: true
+    inputs:
+      version: 10.0.x
+      installationPath: $(Agent.TempDirectory)/binlog-redaction-dotnet
+
 - pwsh: |
     $ErrorActionPreference = 'Stop'
     $script = $env:REDACT_SCRIPT

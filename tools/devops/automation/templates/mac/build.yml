@@ -193,6 +193,7 @@ steps:
   parameters:
     path: $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/jenkins-results
     macBuild: true
+    installDotNet: true
 
 - bash: |
     echo "##vso[task.setvariable variable=JOB_STATUS_BEFORE_VSDROPS]$AGENT_JOBSTATUS"

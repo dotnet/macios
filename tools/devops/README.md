@@ -470,12 +470,14 @@ the Windows job's paired-Mac log archive. The redactor detects common secret
 formats and replaces known CI secret values passed to it as `BINLOG_SECRET_*`
 environment variables. Add new build credentials to the redaction step when
 they may appear in binlogs. If redaction fails, CI does not publish the affected
-logs. Test packages exclude binlogs. The shared signing job replaces its
-built-in binlog upload with a post-signing step that redacts them first.
+logs, or the HTML reports and VSDrops uploads that would contain them. Test
+packages exclude binlogs. The shared signing job replaces its built-in binlog
+upload with a post-signing step that redacts them first.
 
-Redaction uses the .NET SDK already installed for the job. The Arcade wrapper
-in `eng/common` is not used here because it can report success when redaction
-fails.
+Redaction uses the .NET SDK already installed for the job. Jobs without .NET 10
+or later (the macOS test jobs and the signing and MSI jobs) install it first.
+The Arcade wrapper in `eng/common` is not used here because it can report
+success when redaction fails.
 
 ### Test Artifacts
 

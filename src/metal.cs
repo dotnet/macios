@@ -4359,8 +4359,8 @@ namespace Metal {
 		[NullAllowed]
 		MTLRenderPassStencilAttachmentDescriptor StencilAttachment { get; set; }
 
-		/// <summary>Gets or sets the buffer in which the GPU counts the samples that pass the depth and stencil tests.</summary>
-		/// <value>The visibility result buffer, or <see langword="null" /> if the rendering pass doesn't count visible samples. The default is <see langword="null" />.</value>
+		/// <summary>Gets or sets the buffer in which the GPU stores the results of the visibility tests, which track the samples that pass the depth and stencil tests.</summary>
+		/// <value>The visibility result buffer, or <see langword="null" /> if the rendering pass doesn't store visibility results. The default is <see langword="null" />.</value>
 		[NullAllowed] // by default this property is null
 		[Export ("visibilityResultBuffer", ArgumentSemantic.Retain)]
 		IMTLBuffer VisibilityResultBuffer { get; set; }
@@ -4378,7 +4378,7 @@ namespace Metal {
 		nuint RenderTargetArrayLength { get; set; }
 
 		/// <summary>Sets the custom sample positions to use when rendering with multisample antialiasing.</summary>
-		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values, or <see cref="IntPtr.Zero" />.</param>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values, or <see cref="IntPtr.Zero" /> when <paramref name="count" /> is 0.</param>
 		/// <param name="count">The number of sample positions in <paramref name="positions" />. This must be a valid sample count, or 0 to disable custom sample positions.</param>
 		/// <remarks>Consider using the <see cref="SetSamplePositions(MTLSamplePosition[])" /> overload instead.</remarks>
 		[Export ("setSamplePositions:count:")]

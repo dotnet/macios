@@ -179,6 +179,19 @@ namespace Xamarin.Tests {
 			return result;
 		}
 
+		internal static bool TryGetVariable (string variable, [NotNullWhen (true)] out string? value)
+		{
+			// A non-empty environment variable overrides the configuration files, but an empty one doesn't.
+			value = Environment.GetEnvironmentVariable (variable);
+			if (!string.IsNullOrEmpty (value))
+				return true;
+			if (make_config.TryGetValue (variable, out var configured)) {
+				value = configured;
+				return true;
+			}
+			return value is not null;
+		}
+
 		public static IList<string> GetVariableArray (string variable, string @default = "")
 		{
 			// variables with more than one value are wrapped in ', get the var remove the '' and split
@@ -837,8 +850,8 @@ namespace Xamarin.Tests {
 
 		public static bool IsStableRelease {
 			get {
-				var prereleaseIdentifier = GetVariable ("NUGET_PRERELEASE_IDENTIFIER", null);
-				if (prereleaseIdentifier is null)
+				// An empty identifier is how the build marks a stable release.
+				if (!TryGetVariable ("NUGET_PRERELEASE_IDENTIFIER", out var prereleaseIdentifier))
 					throw new InvalidOperationException ($"The 'NUGET_PRERELEASE_IDENTIFIER' variable isn't set.");
 				return prereleaseIdentifier == string.Empty;
 			}

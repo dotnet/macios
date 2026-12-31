@@ -18,6 +18,7 @@ using Xamarin.Tests;
 namespace Cecil.Tests {
 
 	[TestFixture]
+	[Parallelizable]
 	public class SignListTest {
 		const int MaxZipDepth = 8;
 

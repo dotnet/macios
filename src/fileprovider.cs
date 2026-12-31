@@ -9,6 +9,7 @@
 // Copyright 2019 Microsoft Corporation
 //
 
+using System.ComponentModel;
 using CoreGraphics;
 using UniformTypeIdentifiers;
 
@@ -163,17 +164,23 @@ namespace FileProvider {
 		ServerUnreachable = -1004,
 		/// <summary>The requested item doesn't exist.</summary>
 		NoSuchItem = -1005,
-		/// <summary>The provider rejected the deletion of the item. In Apple's headers this value is named <c>NSFileProviderErrorDeletionRejected</c>.</summary>
-		VersionOutOfDate = -1006,
+		/// <summary>The file provider rejected the deletion of the item.</summary>
+		DeletionRejected = -1006,
+#if !XAMCORE_5_0
+		/// <summary>An obsolete alias for <see cref="FileProvider.NSFileProviderError.DeletionRejected" />.</summary>
+		[Obsolete ("Use 'DeletionRejected' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		VersionOutOfDate = DeletionRejected,
+#endif
 		/// <summary>The directory couldn't be deleted because it isn't empty.</summary>
 		DirectoryNotEmpty = -1007,
 		/// <summary>No file provider could be found in the app.</summary>
 		ProviderNotFound = -2001,
-		/// <summary>The app's file provider was disabled because of app translocation.</summary>
+		/// <summary>On macOS, the app's file provider was disabled because of app translocation.</summary>
 		ProviderTranslocated = -2002,
-		/// <summary>The file provider registered in the system is an older version than the one in this app.</summary>
+		/// <summary>On macOS, the registered file provider is older than the one in this app.</summary>
 		OlderExtensionVersionRunning = -2003,
-		/// <summary>The file provider registered in the system is a newer version than the one in this app.</summary>
+		/// <summary>On macOS, the registered file provider is newer than the one in this app.</summary>
 		NewerExtensionVersionFound = -2004,
 		/// <summary>Synchronization can't happen. When a provider returns this error while creating or updating an item, the system doesn't retry syncing that item until the operating system or the extension is updated, or the item is modified on disk.</summary>
 		CannotSynchronize = -2005,
@@ -291,6 +298,7 @@ namespace FileProvider {
 		[NoiOS]
 		[NoTV]
 		[NoMacCatalyst]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'NSFileProviderContentPolicy' instead.")]
 		Evicting = 1 << 6,
 		/// <summary>The item can be excluded from sync.</summary>
 		[NoiOS]
@@ -1101,6 +1109,8 @@ namespace FileProvider {
 		[NullAllowed, Export ("domainVersion")]
 		NSFileProviderDomainVersion DomainVersion { get; }
 
+		/// <summary>Gets the refresh interval.</summary>
+		/// <value>The refresh interval, in seconds.</value>
 		[Abstract]
 		[Export ("refreshInterval")]
 		double RefreshInterval { get; }

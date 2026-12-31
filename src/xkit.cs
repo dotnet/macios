@@ -1102,15 +1102,23 @@ namespace UIKit {
 		[Export ("advancementForCGGlyph:")]
 		CGSize GetAdvancement (CGGlyph glyph);
 
+		/// <summary>Writes glyph bounding rectangles to a managed buffer.</summary>
+		/// <param name="bounds">The output buffer, with at least <paramref name="glyphCount" /> entries.</param>
+		/// <param name="glyphs">A pointer to at least <paramref name="glyphCount" /> glyph identifiers.</param>
+		/// <param name="glyphCount">The number of glyphs to measure.</param>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Internal]
 		[Export ("getBoundingRects:forCGGlyphs:count:")]
-		void _GetBoundingRects (IntPtr bounds, IntPtr glyphs, nuint glyphCount);
+		void _GetBoundingRects ([PointerAsArray (LengthFromParameter = nameof (glyphCount))] CGRect [] bounds, IntPtr glyphs, nuint glyphCount);
 
+		/// <summary>Writes glyph advancement sizes to a managed buffer.</summary>
+		/// <param name="advancements">The output buffer, with at least <paramref name="glyphCount" /> entries.</param>
+		/// <param name="glyphs">A pointer to at least <paramref name="glyphCount" /> glyph identifiers.</param>
+		/// <param name="glyphCount">The number of glyphs to measure.</param>
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Internal]
 		[Export ("getAdvancements:forCGGlyphs:count:")]
-		void _GetAdvancements (IntPtr advancements, IntPtr glyphs, nuint glyphCount);
+		void _GetAdvancements ([PointerAsArray (LengthFromParameter = nameof (glyphCount))] CGSize [] advancements, IntPtr glyphs, nuint glyphCount);
 
 		[NoiOS, NoTV, NoMacCatalyst]
 		[Internal]
@@ -1577,7 +1585,7 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSLayoutFormatOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are specified.</summary>
 		None = 0,
 
 		/// <summary>Aligns all elements using their <see cref="NSLayoutAttribute.Left" /> properties.</summary>
@@ -1717,9 +1725,9 @@ namespace UIKit {
 	[NoMacCatalyst]
 #endif
 	public enum NSTextLayoutOrientation : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines are rendered horizontally, and each new line is placed below the previous one.</summary>
 		Horizontal,
-		/// <summary>Lines are rendered vertically, extending from right to left.</summary>
+		/// <summary>Lines are rendered vertically, and each new line is placed to the left of the previous one.</summary>
 		Vertical,
 	}
 

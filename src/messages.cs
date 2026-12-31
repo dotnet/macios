@@ -14,13 +14,14 @@ using UIKit;
 #if !MONOMAC
 namespace Messages {
 
+	/// <summary>Describes how Messages presents an iMessage app's view.</summary>
 	[Native]
 	public enum MSMessagesAppPresentationStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app in the compact area at the bottom of the conversation.</summary>
 		Compact,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app in the larger view over the conversation.</summary>
 		Expanded,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the app inline for a live message in the conversation transcript or the message input field.</summary>
 		Transcript,
 	}
 
@@ -39,7 +40,7 @@ namespace Messages {
 	[Native]
 	[ErrorDomain ("MSMessagesErrorDomain")]
 	public enum MSMessageErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>An unspecified Messages error occurred.</summary>
 		Unknown = -1,
 		/// <summary>A resource file was not found.</summary>
 		FileNotFound = 1,
@@ -49,17 +50,17 @@ namespace Messages {
 		ImproperFileType,
 		/// <summary>An error in the format of the File URL for a resource file.</summary>
 		ImproperFileUrl,
-		/// <summary>To be added.</summary>
+		/// <summary>The sticker file has attributes that do not meet the sticker requirements.</summary>
 		StickerFileImproperFileAttributes,
 		/// <summary>A sticker file was not properly sized.</summary>
 		StickerFileImproperFileSize,
 		/// <summary>A sticker file had an improper format.</summary>
 		StickerFileImproperFileFormat,
-		/// <summary>To be added.</summary>
+		/// <summary>The message URL exceeds the maximum allowed size.</summary>
 		UrlExceedsMaxSize,
-		/// <summary>To be added.</summary>
+		/// <summary>The app tried to send a message without a recent user interaction.</summary>
 		SendWithoutRecentInteraction,
-		/// <summary>To be added.</summary>
+		/// <summary>The app tried to send a message while its view was not visible.</summary>
 		SendWhileNotVisible,
 		/// <summary>Indicates that an attempt was made to use an API that cannot be used in the current presentation context.</summary>
 		APIUnavailableInPresentationContext,
@@ -395,6 +396,8 @@ namespace Messages {
 		[NullAllowed, Export ("sticker", ArgumentSemantic.Strong)]
 		MSSticker Sticker { get; set; }
 
+		/// <summary>Gets the animation duration.</summary>
+		/// <value>The animation duration, in seconds.</value>
 		[Export ("animationDuration")]
 		double AnimationDuration { get; }
 

@@ -1643,14 +1643,35 @@ namespace CarPlay {
 	interface CPNavigationAlert : NSSecureCoding {
 
 
+		/// <summary>Creates a new <see cref="CPNavigationAlert" /> instance.</summary>
+		/// <param name="titleVariants">The alternative titles for the alert.</param>
+		/// <param name="subtitleVariants">The alternative subtitles for the alert.</param>
+		/// <param name="imageSet">The images for the alert.</param>
+		/// <param name="primaryAction">The primary action.</param>
+		/// <param name="secondaryAction">The secondary action.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Deprecated (PlatformName.iOS, 13, 0, message: "Use constructor that takes in 'UIImage' instead of 'CPImageSet'.")]
 		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use constructor that takes in 'UIImage' instead of 'CPImageSet'.")]
 		[Export ("initWithTitleVariants:subtitleVariants:imageSet:primaryAction:secondaryAction:duration:")]
 		NativeHandle Constructor (string [] titleVariants, [NullAllowed] string [] subtitleVariants, [NullAllowed] CPImageSet imageSet, CPAlertAction primaryAction, [NullAllowed] CPAlertAction secondaryAction, double duration);
 
+		/// <summary>Creates a new <see cref="CPNavigationAlert" /> instance.</summary>
+		/// <param name="titleVariants">The alternative titles for the alert.</param>
+		/// <param name="subtitleVariants">The alternative subtitles for the alert.</param>
+		/// <param name="image">The image.</param>
+		/// <param name="primaryAction">The primary action.</param>
+		/// <param name="secondaryAction">The secondary action.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("initWithTitleVariants:subtitleVariants:image:primaryAction:secondaryAction:duration:")]
 		NativeHandle Constructor (string [] titleVariants, [NullAllowed] string [] subtitleVariants, [NullAllowed] UIImage image, CPAlertAction primaryAction, [NullAllowed] CPAlertAction secondaryAction, double duration);
 
+		/// <summary>Creates a new <see cref="CPNavigationAlert" /> instance.</summary>
+		/// <param name="titleVariants">The alternative titles for the alert.</param>
+		/// <param name="subtitleVariants">The alternative subtitles for the alert.</param>
+		/// <param name="avatarImage">The avatar image.</param>
+		/// <param name="alertImage">The alert image.</param>
+		/// <param name="actions">The actions.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[NoMacCatalyst, iOS (27, 0)]
 		[Export ("initWithTitleVariants:subtitleVariants:avatarImage:alertImage:actions:duration:")]
 		NativeHandle Constructor (string [] titleVariants, string [] subtitleVariants, [NullAllowed] UIImage avatarImage, [NullAllowed] UIImage alertImage, CPAlertAction [] actions, double duration);
@@ -1658,6 +1679,13 @@ namespace CarPlay {
 		[Export ("updateTitleVariants:subtitleVariants:")]
 		void UpdateTitleVariants (string [] newTitleVariants, string [] newSubtitleVariants);
 
+		/// <summary>Updates the navigation alert's content and duration.</summary>
+		/// <param name="newTitleVariants">The updated alternative titles for the alert.</param>
+		/// <param name="newSubtitleVariants">The updated alternative subtitles for the alert.</param>
+		/// <param name="avatarImage">The avatar image.</param>
+		/// <param name="alertImage">The alert image.</param>
+		/// <param name="actions">The actions.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[NoMacCatalyst, iOS (27, 0)]
 		[Export ("updateTitleVariants:subtitleVariants:avatarImage:alertImage:actions:duration:")]
 		void UpdateTitleVariants (string [] newTitleVariants, string [] newSubtitleVariants, [NullAllowed] UIImage avatarImage, [NullAllowed] UIImage alertImage, CPAlertAction [] actions, double duration);
@@ -1688,6 +1716,8 @@ namespace CarPlay {
 		[NullAllowed, Export ("secondaryAction", ArgumentSemantic.Strong)]
 		CPAlertAction SecondaryAction { get; }
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -2179,15 +2209,27 @@ namespace CarPlay {
 	[DisableDefaultCtor]
 	interface CPTravelEstimates : NSSecureCoding {
 
+		/// <summary>Creates a new <see cref="CPTravelEstimates" /> instance.</summary>
+		/// <param name="distance">The distance.</param>
+		/// <param name="time">The time, in seconds.</param>
 		[Export ("initWithDistanceRemaining:timeRemaining:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (NSMeasurement<NSUnitLength> distance, double time);
 
+		/// <summary>Creates a new <see cref="CPTravelEstimates" /> instance.</summary>
+		/// <param name="distanceRemaining">The distance remaining.</param>
+		/// <param name="distanceRemainingToDisplay">The distance remaining to display.</param>
+		/// <param name="time">The time, in seconds.</param>
 		[iOS (17, 4), MacCatalyst (17, 4)]
 		[Export ("initWithDistanceRemaining:distanceRemainingToDisplay:timeRemaining:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (NSMeasurement<NSUnitLength> distanceRemaining, NSMeasurement<NSUnitLength> distanceRemainingToDisplay, double time);
 
+		/// <summary>Creates a new <see cref="CPTravelEstimates" /> instance.</summary>
+		/// <param name="distanceRemaining">The distance remaining.</param>
+		/// <param name="distanceRemainingToDisplay">The distance remaining to display.</param>
+		/// <param name="time">The time, in seconds.</param>
+		/// <param name="routeDetails">The route details.</param>
 		[NoMacCatalyst, iOS (27, 0)]
 		[Export ("initWithDistanceRemaining:distanceRemainingToDisplay:timeRemaining:routeDetails:")]
 		[DesignatedInitializer]
@@ -2200,6 +2242,8 @@ namespace CarPlay {
 		[Export ("distanceRemaining", ArgumentSemantic.Copy)]
 		NSMeasurement<NSUnitLength> DistanceRemaining { get; }
 
+		/// <summary>Gets the time remaining.</summary>
+		/// <value>The time remaining, in seconds.</value>
 		[Export ("timeRemaining")]
 		double TimeRemaining { get; }
 
@@ -3365,14 +3409,22 @@ namespace CarPlay {
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CPNowPlayingSportsClock : INSSecureCoding {
+		/// <summary>Initializes a clock with the specified elapsed time.</summary>
+		/// <param name="elapsedTime">The elapsed time, in seconds.</param>
+		/// <param name="paused">Whether the clock is paused.</param>
 		[Internal]
 		[Export ("initWithElapsedTime:paused:")]
 		NativeHandle _InitWithElapsedTime (double elapsedTime, bool paused);
 
+		/// <summary>Initializes a clock with the specified remaining time.</summary>
+		/// <param name="timeRemaining">The time remaining, in seconds.</param>
+		/// <param name="paused">Whether the clock is paused.</param>
 		[Internal]
 		[Export ("initWithTimeRemaining:paused:")]
 		NativeHandle _InitWithRemainingTime (double timeRemaining, bool paused);
 
+		/// <summary>Gets the time value.</summary>
+		/// <value>The time value, in seconds.</value>
 		[Export ("timeValue")]
 		double TimeValue { get; }
 
@@ -3576,29 +3628,63 @@ namespace CarPlay {
 		[NullAllowed, Export ("timeZone")]
 		NSTimeZone TimeZone { get; }
 
+		/// <summary>Initializes a waypoint with a name, address, and entry-point buffer.</summary>
+		/// <param name="centerPoint">The geographic center and altitude.</param>
+		/// <param name="locationThreshold">The optional distance threshold for reaching the waypoint.</param>
+		/// <param name="name">The optional display name.</param>
+		/// <param name="address">The optional address.</param>
+		/// <param name="entryPoints">The entry points, or <see langword="null" /> when <paramref name="entryPointsCount" /> is zero.</param>
+		/// <param name="entryPointsCount">The number of entry points to copy, at most the array length.</param>
+		/// <param name="timeZone">The optional time zone.</param>
+		/// <returns>The initialized native handle.</returns>
 		[Internal]
 		[Export ("initWithCenterPoint:locationThreshold:name:address:entryPoints:entryPointsCount:timeZone:")]
-		NativeHandle _InitWithCenterPoint (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, [NullAllowed] string name, [NullAllowed] string address, IntPtr entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
+		NativeHandle _InitWithCenterPoint (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, [NullAllowed] string name, [NullAllowed] string address, [NullAllowed, PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
 
+		/// <summary>Initializes a waypoint with name and address variants and an entry-point buffer.</summary>
+		/// <param name="centerPoint">The geographic center and altitude.</param>
+		/// <param name="locationThreshold">The optional distance threshold for reaching the waypoint.</param>
+		/// <param name="nameVariants">The display names, ordered from most to least preferred.</param>
+		/// <param name="addressVariants">The addresses, ordered from most to least preferred.</param>
+		/// <param name="entryPoints">The entry points, or an empty array when <paramref name="entryPointsCount" /> is zero.</param>
+		/// <param name="entryPointsCount">The number of entry points to copy, at most the array length.</param>
+		/// <param name="timeZone">The optional time zone.</param>
 		[NoMacCatalyst, iOS (27, 0)]
 		[Internal]
 		[Export ("initWithCenterPoint:locationThreshold:nameVariants:addressVariants:entryPoints:entryPointsCount:timeZone:")]
 		[DesignatedInitializer]
-		NativeHandle Constructor (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, string [] nameVariants, string [] addressVariants, IntPtr entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
+		NativeHandle Constructor (CPLocationCoordinate3D centerPoint, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, string [] nameVariants, string [] addressVariants, [PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount, [NullAllowed] NSTimeZone timeZone);
 
+		/// <summary>Initializes a waypoint from a map item and an entry-point buffer.</summary>
+		/// <param name="mapItem">The map item describing the waypoint.</param>
+		/// <param name="locationThreshold">The optional distance threshold for reaching the waypoint.</param>
+		/// <param name="entryPoints">The entry points, or an empty array when <paramref name="entryPointsCount" /> is zero.</param>
+		/// <param name="entryPointsCount">The number of entry points to copy, at most the array length.</param>
+		/// <returns>The initialized native handle.</returns>
 		[Internal]
 		[Export ("initWithMapItem:locationThreshold:entryPoints:entryPointsCount:")]
-		NativeHandle _InitWithMapItem (MKMapItem mapItem, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, IntPtr entryPoints, nuint entryPointsCount);
+		NativeHandle _InitWithMapItem (MKMapItem mapItem, [NullAllowed] NSMeasurement<NSUnitLength> locationThreshold, [PointerAsArray (LengthFromParameter = nameof (entryPointsCount))] CPLocationCoordinate3D [] entryPoints, nuint entryPointsCount);
 	}
 
 	[NoTV, NoMac, iOS (26, 4), MacCatalyst (26, 4)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CPRouteSegment : NSCopying {
+		/// <summary>Initializes a route segment with navigation instructions and a coordinate buffer.</summary>
+		/// <param name="origin">The starting waypoint.</param>
+		/// <param name="destination">The ending waypoint.</param>
+		/// <param name="maneuvers">The maneuvers along the segment.</param>
+		/// <param name="laneGuidances">The lane guidance instructions along the segment.</param>
+		/// <param name="currentManeuvers">The maneuvers currently presented to the driver.</param>
+		/// <param name="currentLaneGuidance">The lane guidance currently presented to the driver.</param>
+		/// <param name="tripTravelEstimates">The remaining travel estimates for the trip.</param>
+		/// <param name="maneuverTravelEstimates">The travel estimates for the current maneuver.</param>
+		/// <param name="coordinates">The ordered geographic coordinates and altitudes.</param>
+		/// <param name="coordinatesCount">The nonnegative number of coordinates to copy, at most the array length.</param>
 		[Internal]
 		[Export ("initWithOrigin:destination:maneuvers:laneGuidances:currentManeuvers:currentLaneGuidance:tripTravelEstimates:maneuverTravelEstimates:coordinates:coordinatesCount:")]
 		[DesignatedInitializer]
-		NativeHandle Constructor (CPNavigationWaypoint origin, CPNavigationWaypoint destination, CPManeuver [] maneuvers, CPLaneGuidance [] laneGuidances, CPManeuver [] currentManeuvers, CPLaneGuidance currentLaneGuidance, CPTravelEstimates tripTravelEstimates, CPTravelEstimates maneuverTravelEstimates, IntPtr coordinates, nint coordinatesCount);
+		NativeHandle Constructor (CPNavigationWaypoint origin, CPNavigationWaypoint destination, CPManeuver [] maneuvers, CPLaneGuidance [] laneGuidances, CPManeuver [] currentManeuvers, CPLaneGuidance currentLaneGuidance, CPTravelEstimates tripTravelEstimates, CPTravelEstimates maneuverTravelEstimates, [PointerAsArray (LengthFromParameter = nameof (coordinatesCount))] CPLocationCoordinate3D [] coordinates, nint coordinatesCount);
 
 		[Export ("identifier", ArgumentSemantic.Strong)]
 		NSUuid Identifier { get; }

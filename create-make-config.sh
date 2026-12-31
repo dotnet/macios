@@ -27,6 +27,9 @@ STABLE_TOTAL_DISTANCE=$((STABLE_COMMIT_DISTANCE+NUGET_VERSION_STABLE_COMMIT_DIST
 
 printf "NUGET_STABLE_COMMIT_DISTANCE:=$STABLE_TOTAL_DISTANCE\\n" >> "$OUTPUT_FILE"
 
+# Make.config regenerates this file when HEAD no longer matches this commit.
+printf "MAKE_CONFIG_INC_COMMIT:=%s\\n" "$(git rev-parse HEAD)" >> "$OUTPUT_FILE"
+
 # Detect ccache
 if which ccache > /dev/null 2>&1; then
 	printf "ENABLE_CCACHE=1\n" >> "$OUTPUT_FILE"

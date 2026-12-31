@@ -377,8 +377,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		[Test]
 		public void OwnedFilesSkipUnreadableParents ()
 		{
-			if (OperatingSystem.IsWindows ())
+			if (OperatingSystem.IsWindows ()) {
 				Assert.Ignore ("This fixture uses Unix permissions.");
+				return;
+			}
 
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var restricted = Path.Combine (tmpdir, "obj", "restricted");

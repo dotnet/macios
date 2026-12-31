@@ -240,6 +240,33 @@ namespace GeneratorTests {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		[TestCase (Profile.macOSMobile)]
+		public void TargetCallbackParameter (Profile profile)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = new BGenTool {
+				Profile = profile,
+			};
+			bgen.CreateTemporaryBinding ("""
+				using Foundation;
+
+				namespace TargetCallbacks {
+					delegate void Callback ([Target] NSObject value);
+
+					[BaseType (typeof (NSObject))]
+					interface Consumer {
+						[Export ("callback")]
+						Callback Callback { get; set; }
+					}
+				}
+				""");
+
+			bgen.AssertExecuteError ("target callback parameter");
+			bgen.AssertError (1031, "The [Target] attribute is not supported for the Unified API (found on the member 'TargetCallbacks.Callback.Invoke'). For Objective-C categories, create an api definition interface with the [Category] attribute instead.");
+		}
+
+		[Test]
+		[TestCase (Profile.iOS)]
 		public void BI1036 (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());

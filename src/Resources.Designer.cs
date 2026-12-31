@@ -1228,7 +1228,7 @@ namespace bgen {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &apos;{0}.{1}&apos; uses [AlwaysReturnNewInstance], which requires a concrete NSObject binding return type without [BindAs] and cannot be used with [Field] or [Wrap]..
+        ///   Looks up a localized string similar to &apos;{0}.{1}&apos; can&apos;t use [AlwaysReturnNewInstance]. It requires a concrete NSObject binding return type and can&apos;t be combined with [BindAs], [Field], or [Wrap]..
         /// </summary>
         internal static string BI1132 {
             get {

@@ -1792,9 +1792,10 @@ public partial class Generator : IMemberGatherer {
 				print (by_ref_init.ToString ());
 
 			use_temp_return = mi.ReturnType != TypeCache.System_Void;
-			ValidateAlwaysReturnNewInstance (mi, null);
-			if (use_temp_return)
+			if (use_temp_return) {
+				ValidateAlwaysReturnNewInstance (mi, null);
 				GetReturnsWrappers (mi, null, null, out cast_a, out cast_b);
+			}
 
 			if (convs.Length > 0)
 				print (convs.ToString ());
@@ -3073,8 +3074,7 @@ public partial class Generator : IMemberGatherer {
 	{
 		if (AlwaysReturnsNewInstance (mi, minfo) && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
 			|| AttributeManager.HasAttribute<AbstractAttribute> (mi.ReturnType)
-			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true
-			|| AttributeManager.HasAttribute<BindAsAttribute> (mi.ReturnParameter)))
+			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true))
 			throw new BindingException (1132, true, mi.DeclaringType, mi.Name);
 	}
 

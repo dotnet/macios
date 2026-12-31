@@ -10,9 +10,6 @@ using System.ComponentModel;
 #nullable enable
 
 namespace Metal {
-	[SupportedOSPlatform ("ios")]
-	[SupportedOSPlatform ("maccatalyst")]
-	[UnsupportedOSPlatform ("macos")]
 	public static partial class MTLResourceStateCommandEncoder_Extensions {
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]

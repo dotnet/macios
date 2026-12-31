@@ -1155,7 +1155,7 @@ namespace PassKit {
 	/// <summary>Enumerates fields for a contact.</summary>
 	[Flags]
 	enum PKContactFields {
-		/// <summary>Indicates a name field.</summary>
+		/// <summary>No contact fields.</summary>
 		None = 0,
 
 		/// <summary>Indicates a postal address field.</summary>
@@ -1170,7 +1170,7 @@ namespace PassKit {
 		[Field ("PKContactFieldPhoneNumber")]
 		PhoneNumber = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates a name field.</summary>
 		[Field ("PKContactFieldName")]
 		Name = 1 << 3,
 

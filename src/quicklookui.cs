@@ -6,11 +6,12 @@ using UniformTypeIdentifiers;
 
 namespace QuickLookUI {
 
+	/// <summary>Enumerates the styles of a <see cref="QLPreviewView" />.</summary>
 	[Native]
 	enum QLPreviewViewStyle : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The default style, for larger, full-size previews.</summary>
 		Normal = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A more compact style, for smaller previews or inspectors.</summary>
 		Compact = 1,
 	}
 

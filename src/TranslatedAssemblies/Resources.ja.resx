@@ -519,6 +519,9 @@
   <data name="BI1131" xml:space="preserve">
 		<value>'{0}' の [NSFastEnumeration] 属性は、静的バインドまたはカテゴリでは使用できません。</value>
 	</data>
+  <data name="BI1132" xml:space="preserve">
+		<value>The return value of '{0}.{1}' uses [AlwaysReturnNewInstance], but is not a concrete NSObject binding type.</value>
+	</data>
   <data name="BI1133" xml:space="preserve">
 		<value>メンバー '{0}.{1}' には ReadOnlySpan&lt;char&gt; パラメーターがあるため、Objective-C にエクスポートできません。マネージド専用の span オーバーロードには、[Export] ではなく [Bind] を使用します。</value>
 	</data>

@@ -37,10 +37,10 @@ namespace NaturalLanguage {
 		/// <param name="string">The text to classify.</param>
 		/// <param name="maximumCount">The maximum number of labels to return.</param>
 		/// <returns>A dictionary keyed by the model's original labels.</returns>
-		[SupportedOSPlatform ("tvos14.0")]
-		[SupportedOSPlatform ("macos11.0")]
-		[SupportedOSPlatform ("ios14.0")]
-		[SupportedOSPlatform ("maccatalyst14.0")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("macos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
 		public Dictionary<string, double> GetPredictedLabelProbabilities (string @string, nuint maximumCount)
 		{
 			using var hypotheses = GetNativePredictedLabelHypotheses (@string, maximumCount);
@@ -51,10 +51,10 @@ namespace NaturalLanguage {
 		/// <param name="tokens">The tokens to classify.</param>
 		/// <param name="maximumCount">The maximum number of labels to return per token.</param>
 		/// <returns>An array of dictionaries keyed by the model's original labels, in token order.</returns>
-		[SupportedOSPlatform ("tvos14.0")]
-		[SupportedOSPlatform ("macos11.0")]
-		[SupportedOSPlatform ("ios14.0")]
-		[SupportedOSPlatform ("maccatalyst14.0")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("macos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
 		public Dictionary<string, double> [] GetPredictedLabelProbabilities (string [] tokens, nuint maximumCount)
 		{
 			var hypotheses = GetNativePredictedLabelHypotheses (tokens, maximumCount);

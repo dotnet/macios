@@ -44,10 +44,10 @@ namespace NaturalLanguage {
 		/// <param name="maximumCount">The maximum number of tags to return.</param>
 		/// <returns>A dictionary keyed by the original tags from the scheme.</returns>
 		/// <exception cref="ArgumentOutOfRangeException"><paramref name="scheme" /> is not a valid tagging scheme.</exception>
-		[SupportedOSPlatform ("tvos14.0")]
-		[SupportedOSPlatform ("ios14.0")]
-		[SupportedOSPlatform ("maccatalyst14.0")]
-		[SupportedOSPlatform ("macos11.0")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("macos")]
 		public Dictionary<string, double> GetTagProbabilities (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, nuint maximumCount)
 		{
 			var constant = scheme.GetConstant ();
@@ -65,10 +65,10 @@ namespace NaturalLanguage {
 		/// <param name="tokenRange">The character range of the token at <paramref name="characterIndex" />.</param>
 		/// <returns>A dictionary keyed by the original tags from the scheme.</returns>
 		/// <exception cref="ArgumentOutOfRangeException"><paramref name="scheme" /> is not a valid tagging scheme.</exception>
-		[SupportedOSPlatform ("tvos14.0")]
-		[SupportedOSPlatform ("ios14.0")]
-		[SupportedOSPlatform ("maccatalyst14.0")]
-		[SupportedOSPlatform ("macos11.0")]
+		[SupportedOSPlatform ("tvos")]
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("macos")]
 		public Dictionary<string, double> GetTagProbabilities (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, nuint maximumCount, out NSRange tokenRange)
 		{
 			var constant = scheme.GetConstant ();

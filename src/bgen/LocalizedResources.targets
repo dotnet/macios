@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../TranslatedAssemblies/Resources.*.resx">
+      <Link>TranslatedAssemblies/%(Filename)%(Extension)</Link>
+      <ManifestResourceName>bgen.%(Filename)</ManifestResourceName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

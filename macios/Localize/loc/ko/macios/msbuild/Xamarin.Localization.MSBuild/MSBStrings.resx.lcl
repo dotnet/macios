@@ -3259,6 +3259,24 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7299" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[네이티브 라이브러리 매니페스트 '{0}'에는 이름이 '{1}'인 NativeReference가 정확히 하나 포함된 BindingAssembly 루트 요소가 있어야 합니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7300" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Building XcodeProject items requires a connection to a Mac.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[XcodeProject 항목을 빌드하려면 Mac에 연결되어 있어야 합니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -4218,10 +4236,13 @@
       </Item>
       <Item ItemId=";W7179" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[바인딩 리소스 패키지 '{2}'의 네이티브 참조 '{1}'에 대한 메타데이터 '{0}'은(는) 무시합니다. 이 메타데이터는 빌드에서 계산되며 바인딩 리소스 패키지 매니페스트에 설정할 수 없습니다.]]></Val>
+            <Val><![CDATA['{2}'의 네이티브 참조 '{1}'에 대한 메타데이터 '{0}' 무시: 이 메타데이터는 빌드에서 계산되며 네이티브 참조 매니페스트에서 설정할 수 없습니다.]]></Val>
           </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          </Prev>
         </Str>
         <Disp Icon="Str" />
       </Item>
@@ -4338,6 +4359,15 @@
           <Val><![CDATA[Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA['partial-static' 등록자를 사용할 때는 어셈블리 '{0}' 트리밍이 지원되지 않습니다. 이 어셈블리의 트리밍을 사용하지 않도록 설정했습니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7278" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[참조된 프로젝트 '{0}'이 실행 파일입니다. 실행 가능 프로젝트의 리소스는 앱 번들에 포함되지 않습니다. 대신 클래스 라이브러리를 참조하거나 'WarnOnExecutableProjectReferences'를 'false'로 설정하여 이 경고를 사용하지 않도록 설정하세요.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

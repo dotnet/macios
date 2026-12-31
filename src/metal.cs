@@ -267,6 +267,7 @@ namespace Metal {
 		nuint StepRate { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLBufferLayoutDescriptor" /> objects that describe the buffer layouts of a <see cref="MTLStageInputOutputDescriptor" />.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLBufferLayoutDescriptorArray {
 		[Internal]
@@ -2612,8 +2613,7 @@ namespace Metal {
 	}
 
 	/// <summary>An array of <see cref="Metal.MTLRenderPipelineColorAttachmentDescriptor" /> objects.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPipelineColorAttachmentDescriptorArray_Ref/index.html">Apple documentation for <c>MTLRenderPipelineColorAttachmentDescriptorArray</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPipelineColorAttachmentDescriptorArray_Ref/index.html">Apple documentation for <c>MTLRenderPipelineColorAttachmentDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPipelineColorAttachmentDescriptorArray {
 
@@ -2790,8 +2790,7 @@ namespace Metal {
 	}
 
 	/// <summary>Holds an array of <see cref="Metal.MTLVertexBufferLayoutDescriptor" /> objects.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexBufferLayoutDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexBufferLayoutDescriptorArray</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexBufferLayoutDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexBufferLayoutDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLVertexBufferLayoutDescriptorArray {
 		[Export ("objectAtIndexedSubscript:"), Internal]
@@ -2843,6 +2842,7 @@ namespace Metal {
 		nuint BufferIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLAttributeDescriptor" /> objects that describe the attributes of a <see cref="MTLStageInputOutputDescriptor" />.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLAttributeDescriptorArray {
 		[Internal]
@@ -2870,8 +2870,7 @@ namespace Metal {
 	}
 
 	/// <summary>Holds an array of <see cref="Metal.MTLVertexAttributeDescriptor" /> objects.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexAttributeDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexAttributeDescriptorArray</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexAttributeDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexAttributeDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLVertexAttributeDescriptorArray {
 		[Export ("objectAtIndexedSubscript:"), Internal]
@@ -4280,44 +4279,53 @@ namespace Metal {
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear color for the rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassColorAttachmentDescriptor {
+		/// <summary>Gets or sets the color used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear color.</value>
+		/// <remarks>The color is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearColor")]
 		MTLClearColor ClearColor { get; set; }
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear depth for a rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDepthAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDepthAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDepthAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDepthAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassDepthAttachmentDescriptor {
 
+		/// <summary>Gets or sets the depth value used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear depth value.</value>
+		/// <remarks>The value is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearDepth")]
 		double ClearDepth { get; set; }
 
+		/// <summary>Gets or sets the filter used to resolve the multisampled depth attachment.</summary>
+		/// <value>The depth resolve filter. The default is <see cref="MTLMultisampleDepthResolveFilter.Sample0" />.</value>
 		[Export ("depthResolveFilter")]
 		MTLMultisampleDepthResolveFilter DepthResolveFilter { get; set; }
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear stencil for a rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/help/MTLRenderPassStencilAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassStencilAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/help/MTLRenderPassStencilAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassStencilAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassStencilAttachmentDescriptor {
 
+		/// <summary>Gets or sets the stencil value used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear stencil value.</value>
+		/// <remarks>The value is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearStencil")]
 		uint ClearStencil { get; set; } /* uint32_t */
 
+		/// <summary>Gets or sets the filter used to resolve the multisampled stencil attachment.</summary>
+		/// <value>The stencil resolve filter. The default is <see cref="MTLMultisampleStencilResolveFilter.Sample0" />.</value>
 		[TV (14, 5)]
 		[Export ("stencilResolveFilter", ArgumentSemantic.Assign)]
 		MTLMultisampleStencilResolveFilter StencilResolveFilter { get; set; }
 	}
 
 	/// <summary>Holds an array of <see cref="Metal.MTLRenderPassColorAttachmentDescriptor" /> objects.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptorArray_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptorArray</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptorArray_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassColorAttachmentDescriptorArray {
 		[Export ("objectAtIndexedSubscript:"), Internal]
@@ -4328,64 +4336,100 @@ namespace Metal {
 	}
 
 	/// <summary>Defines the rendering target for pixels generated by a rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDescriptor</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassDescriptor : NSCopying {
 
+		/// <summary>Gets the color attachments of the rendering pass.</summary>
+		/// <value>The color attachments of the rendering pass.</value>
 		[Export ("colorAttachments")]
 		MTLRenderPassColorAttachmentDescriptorArray ColorAttachments { get; }
 
+		/// <summary>Gets or sets the depth attachment of the rendering pass.</summary>
+		/// <value>The depth attachment of the rendering pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the depth attachment to its default values.</remarks>
 		[Export ("depthAttachment", ArgumentSemantic.Copy)]
 		[NullAllowed]
 		MTLRenderPassDepthAttachmentDescriptor DepthAttachment { get; set; }
 
+		/// <summary>Gets or sets the stencil attachment of the rendering pass.</summary>
+		/// <value>The stencil attachment of the rendering pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the stencil attachment to its default values.</remarks>
 		[Export ("stencilAttachment", ArgumentSemantic.Copy)]
 		[NullAllowed]
 		MTLRenderPassStencilAttachmentDescriptor StencilAttachment { get; set; }
 
+		/// <summary>Gets or sets the buffer in which the GPU stores the results of the visibility tests, which track the samples that pass the depth and stencil tests.</summary>
+		/// <value>The visibility result buffer, or <see langword="null" /> if the rendering pass doesn't store visibility results. The default is <see langword="null" />.</value>
 		[NullAllowed] // by default this property is null
 		[Export ("visibilityResultBuffer", ArgumentSemantic.Retain)]
 		IMTLBuffer VisibilityResultBuffer { get; set; }
 
+		/// <summary>Creates a new render pass descriptor with default values.</summary>
+		/// <returns>A new render pass descriptor with default values.</returns>
 		[Static, Export ("renderPassDescriptor")]
 		[Autorelease]
 		MTLRenderPassDescriptor CreateRenderPassDescriptor ();
 
+		/// <summary>Gets or sets the number of active layers in the render targets.</summary>
+		/// <value>The number of active layers.</value>
 		[TV (14, 5)]
 		[Export ("renderTargetArrayLength")]
 		nuint RenderTargetArrayLength { get; set; }
 
+		/// <summary>Sets the custom sample positions to use when rendering with multisample antialiasing.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values, or <see cref="IntPtr.Zero" /> when <paramref name="count" /> is 0.</param>
+		/// <param name="count">The number of sample positions in <paramref name="positions" />. This must be a valid sample count, or 0 to disable custom sample positions.</param>
+		/// <remarks>Consider using the <see cref="SetSamplePositions(MTLSamplePosition[])" /> overload instead.</remarks>
 		[Export ("setSamplePositions:count:")]
 		unsafe void SetSamplePositions ([NullAllowed] IntPtr positions, nuint count);
 
+		/// <summary>Copies the custom sample positions that were previously set into the specified array.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values that receives the sample positions, or <see cref="IntPtr.Zero" />.</param>
+		/// <param name="count">The number of elements in <paramref name="positions" />.</param>
+		/// <returns>The number of custom sample positions that were previously set.</returns>
+		/// <remarks>The array is only modified if <paramref name="count" /> is large enough to hold all the custom sample positions. Consider using the <see cref="GetSamplePositions(MTLSamplePosition[])" /> overload instead.</remarks>
 		[Export ("getSamplePositions:count:")]
 		nuint GetSamplePositions ([NullAllowed] IntPtr positions, nuint count);
 
+		/// <summary>Gets or sets the size, in bytes, of each sample in the largest explicit imageblock layout in the rendering pass.</summary>
+		/// <value>The per-sample size, in bytes, of the largest explicit imageblock layout.</value>
 		[TV (14, 5)]
 		[Export ("imageblockSampleLength")]
 		nuint ImageblockSampleLength { get; set; }
 
+		/// <summary>Gets or sets the size, in bytes, of the persistent threadgroup memory allocated for each tile.</summary>
+		/// <value>The per-tile size, in bytes, of the persistent threadgroup memory.</value>
 		[TV (14, 5)]
 		[Export ("threadgroupMemoryLength")]
 		nuint ThreadgroupMemoryLength { get; set; }
 
+		/// <summary>Gets or sets the width of a tile, in pixels.</summary>
+		/// <value>The tile width, in pixels. The default is 0, which lets Metal choose a width that fits in local memory.</value>
 		[TV (14, 5)]
 		[Export ("tileWidth")]
 		nuint TileWidth { get; set; }
 
+		/// <summary>Gets or sets the height of a tile, in pixels.</summary>
+		/// <value>The tile height, in pixels. The default is 0, which lets Metal choose a height that fits in local memory.</value>
 		[TV (14, 5)]
 		[Export ("tileHeight")]
 		nuint TileHeight { get; set; }
 
+		/// <summary>Gets or sets the raster sample count to use when the rendering pass has no attachments.</summary>
+		/// <value>The default raster sample count.</value>
 		[TV (14, 5)]
 		[Export ("defaultRasterSampleCount")]
 		nuint DefaultRasterSampleCount { get; set; }
 
+		/// <summary>Gets or sets the width, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target width, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest width of all the attachments.</value>
 		[TV (14, 5)]
 		[Export ("renderTargetWidth")]
 		nuint RenderTargetWidth { get; set; }
 
+		/// <summary>Gets or sets the height, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target height, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest height of all the attachments.</value>
 		[TV (14, 5)]
 		[Export ("renderTargetHeight")]
 		nuint RenderTargetHeight { get; set; }
@@ -4397,18 +4441,26 @@ namespace Metal {
 				nuint MaxVertexAmplificationCount { get; set; }
 		*/
 
+		/// <summary>Gets or sets the variable rasterization rate map to use for the rendering pass.</summary>
+		/// <value>The rasterization rate map, or <see langword="null" /> to not use a variable rasterization rate. The default is <see langword="null" />.</value>
 		[TV (17, 0)]
 		[NullAllowed, Export ("rasterizationRateMap", ArgumentSemantic.Strong)]
 		IMTLRasterizationRateMap RasterizationRateMap { get; set; }
 
+		/// <summary>Gets the sample buffer attachments that describe where the rendering pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the rendering pass.</value>
 		[iOS (14, 0), TV (14, 0)]
 		[Export ("sampleBufferAttachments")]
 		MTLRenderPassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 
+		/// <summary>Gets or sets whether Metal accumulates visibility results between render command encoders or resets them.</summary>
+		/// <value>The visibility result type.</value>
 		[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 		[Export ("visibilityResultType", ArgumentSemantic.Assign)]
 		MTLVisibilityResultType VisibilityResultType { get; set; }
 
+		/// <summary>Gets or sets whether the rendering pass supports color attachment mapping.</summary>
+		/// <value><see langword="true" /> if the rendering pass supports color attachment mapping; otherwise, <see langword="false" />.</value>
 		[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 		[Export ("supportColorAttachmentMapping")]
 		bool SupportColorAttachmentMapping { get; set; }
@@ -4916,6 +4968,8 @@ namespace Metal {
 	/// <summary>Contains a mutability description for a buffer.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLPipelineBufferDescriptor : NSCopying {
+		/// <summary>Gets or sets whether the buffer can be modified between the time it's bound and the time the pipeline runs.</summary>
+		/// <value>The mutability of the buffer. The default is <see cref="MTLMutability.Default" />, which means mutable for standard buffers and immutable for argument buffers.</value>
 		[Export ("mutability", ArgumentSemantic.Assign)]
 		MTLMutability Mutability { get; set; }
 	}
@@ -5131,13 +5185,17 @@ namespace Metal {
 		void SetDepthStencilStates (IMTLDepthStencilState [] depthStencilStates, NSRange range);
 	}
 
+	/// <summary>Describes a color attachment of a tile render pipeline.</summary>
 	[TV (14, 5)]
 	[BaseType (typeof (NSObject))]
 	interface MTLTileRenderPipelineColorAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the pixel format of the color attachment.</summary>
+		/// <value>The pixel format of the color attachment. The default is <see cref="MTLPixelFormat.Invalid" />.</value>
 		[Export ("pixelFormat", ArgumentSemantic.Assign)]
 		MTLPixelFormat PixelFormat { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLTileRenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a tile render pipeline.</summary>
 	[TV (14, 5)]
 	[BaseType (typeof (NSObject))]
 	interface MTLTileRenderPipelineColorAttachmentDescriptorArray {
@@ -5622,14 +5680,21 @@ namespace Metal {
 		string Label { get; }
 	}
 
+	/// <summary>An array of rasterization rate sample values for one axis of a <see cref="MTLRasterizationRateLayerDescriptor" />.</summary>
 	[TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLRasterizationRateSampleArray {
+		/// <summary>Returns the sample value at the specified index.</summary>
+		/// <param name="index">The index of the sample value to return.</param>
+		/// <returns>The sample value at the specified index, or 0 if <paramref name="index" /> is out of range.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		NSNumber GetObject (nuint index);
 
+		/// <summary>Sets the sample value at the specified index.</summary>
+		/// <param name="value">The sample value to store. It's converted to a single-precision floating-point value.</param>
+		/// <param name="index">The index of the sample value to set.</param>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject (NSNumber value, nuint index);
 	}
@@ -5712,15 +5777,22 @@ namespace Metal {
 		MTLSize SampleCount { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLRasterizationRateLayerDescriptor" /> objects that describe the layers of a <see cref="MTLRasterizationRateMapDescriptor" />.</summary>
 	[TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLRasterizationRateLayerArray {
+		/// <summary>Returns the layer descriptor at the specified index.</summary>
+		/// <param name="layerIndex">The index of the layer descriptor to return.</param>
+		/// <returns>The layer descriptor at the specified index, or <see langword="null" /> if no layer descriptor has been set at that index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		[return: NullAllowed]
 		MTLRasterizationRateLayerDescriptor GetObject (nuint layerIndex);
 
+		/// <summary>Sets the layer descriptor at the specified index.</summary>
+		/// <param name="layer">The layer descriptor to store, replacing any layer descriptor previously stored at that index, or <see langword="null" /> to remove the layer at that index.</param>
+		/// <param name="layerIndex">The index of the layer descriptor to set.</param>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLRasterizationRateLayerDescriptor layer, nuint layerIndex);
 	}
@@ -6080,36 +6152,59 @@ namespace Metal {
 		NSUrl Url { get; set; }
 	}
 
+	/// <summary>Describes the configuration of a blit pass.</summary>
+	/// <remarks>Pass the descriptor to <see cref="IMTLCommandBuffer.CreateBlitCommandEncoder(MTLBlitPassDescriptor)" /> to create a blit command encoder.</remarks>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLBlitPassDescriptor : NSCopying {
+		/// <summary>Creates a new blit pass descriptor with default values.</summary>
+		/// <returns>A new blit pass descriptor with default values.</returns>
 		[Static]
 		[Export ("blitPassDescriptor")]
 		MTLBlitPassDescriptor Create ();
 
+		/// <summary>Gets the sample buffer attachments that describe where the blit pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the blit pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLBlitPassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}
 
+	/// <summary>Describes where a blit pass stores the GPU counter samples it takes.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLBlitPassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the blit pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder starts processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the blit pass fails.</remarks>
 		[Export ("startOfEncoderSampleIndex")]
 		nuint StartOfEncoderSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder finishes processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the blit pass fails.</remarks>
 		[Export ("endOfEncoderSampleIndex")]
 		nuint EndOfEncoderSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLBlitPassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLBlitPassDescriptor" />.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLBlitPassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLBlitPassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLBlitPassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 	}
@@ -6133,40 +6228,65 @@ namespace Metal {
 
 	}
 
+	/// <summary>Describes the configuration of a compute pass.</summary>
+	/// <remarks>Pass the descriptor to <see cref="IMTLCommandBuffer.CreateComputeCommandEncoder(MTLComputePassDescriptor)" /> to create a compute command encoder.</remarks>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLComputePassDescriptor : NSCopying {
+		/// <summary>Creates a new compute pass descriptor with default values.</summary>
+		/// <returns>A new compute pass descriptor with default values.</returns>
 		[Static]
 		[Export ("computePassDescriptor")]
 		MTLComputePassDescriptor Create ();
 
+		/// <summary>Gets or sets whether the compute dispatches in the pass run serially or can overlap.</summary>
+		/// <value>The dispatch type of the compute command encoder.</value>
 		[Export ("dispatchType", ArgumentSemantic.Assign)]
 		MTLDispatchType DispatchType { get; set; }
 
+		/// <summary>Gets the sample buffer attachments that describe where the compute pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the compute pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLComputePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}
 
+	/// <summary>Describes where a compute pass stores the GPU counter samples it takes.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLComputePassSampleBufferAttachmentDescriptor : NSCopying {
 
+		/// <summary>Gets or sets the counter sample buffer in which the compute pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder starts processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the compute pass fails.</remarks>
 		[Export ("startOfEncoderSampleIndex")]
 		nuint StartOfEncoderSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder finishes processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the compute pass fails.</remarks>
 		[Export ("endOfEncoderSampleIndex")]
 		nuint EndOfEncoderSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLComputePassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLComputePassDescriptor" />.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLComputePassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLComputePassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLComputePassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 	}
@@ -6344,73 +6464,118 @@ namespace Metal {
 		nuint MotionKeyframeCount { get; set; }
 	}
 
+	/// <summary>Describes where a render pass stores the GPU counter samples it takes.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the render pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the start of vertex processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("startOfVertexSampleIndex")]
 		nuint StartOfVertexSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the end of vertex processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("endOfVertexSampleIndex")]
 		nuint EndOfVertexSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the start of fragment processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("startOfFragmentSampleIndex")]
 		nuint StartOfFragmentSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken at the end of fragment processing.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the render pass fails.</remarks>
 		[Export ("endOfFragmentSampleIndex")]
 		nuint EndOfFragmentSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLRenderPassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLRenderPassDescriptor" />.</summary>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLRenderPassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLRenderPassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 
 	}
 
+	/// <summary>Describes the configuration of a resource state pass.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLResourceStatePassDescriptor : NSCopying {
+		/// <summary>Creates a new resource state pass descriptor with default values.</summary>
+		/// <returns>A new resource state pass descriptor with default values.</returns>
 		[Static]
 		[Export ("resourceStatePassDescriptor")]
 		MTLResourceStatePassDescriptor Create ();
 
+		/// <summary>Gets the sample buffer attachments that describe where the resource state pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the resource state pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLResourceStatePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}
 
+	/// <summary>Describes where a resource state pass stores the GPU counter samples it takes.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLResourceStatePassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the resource state pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder starts processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the resource state pass fails.</remarks>
 		[Export ("startOfEncoderSampleIndex")]
 		nuint StartOfEncoderSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder finishes processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the resource state pass fails.</remarks>
 		[Export ("endOfEncoderSampleIndex")]
 		nuint EndOfEncoderSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLResourceStatePassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLResourceStatePassDescriptor" />.</summary>
 	[iOS (14, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLResourceStatePassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLResourceStatePassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLResourceStatePassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 
@@ -7225,42 +7390,64 @@ namespace Metal {
 		MTLSize RequiredThreadsPerMeshThreadgroup { get; set; }
 	}
 
+	/// <summary>Describes where an acceleration structure pass stores the GPU counter samples it takes.</summary>
 	[iOS (16, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLAccelerationStructurePassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the acceleration structure pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder starts processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the acceleration structure pass fails.</remarks>
 		[Export ("startOfEncoderSampleIndex")]
 		nuint StartOfEncoderSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder finishes processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the acceleration structure pass fails.</remarks>
 		[Export ("endOfEncoderSampleIndex")]
 		nuint EndOfEncoderSampleIndex { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLAccelerationStructurePassSampleBufferAttachmentDescriptor" /> objects that describe the sample buffer attachments of a <see cref="MTLAccelerationStructurePassDescriptor" />.</summary>
 	[iOS (16, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Returns the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to return.</param>
+		/// <returns>The sample buffer attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTLAccelerationStructurePassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the sample buffer attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The sample buffer attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the sample buffer attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTLAccelerationStructurePassSampleBufferAttachmentDescriptor attachment, nuint attachmentIndex);
 	}
 
+	/// <summary>Describes the configuration of an acceleration structure pass.</summary>
 	[iOS (16, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLAccelerationStructurePassDescriptor : NSCopying {
+		/// <summary>Gets a new acceleration structure pass descriptor with default values.</summary>
+		/// <value>A new acceleration structure pass descriptor with default values.</value>
 		[Static]
 		[Export ("accelerationStructurePassDescriptor")]
 		MTLAccelerationStructurePassDescriptor AccelerationStructurePassDescriptor { get; }
 
+		/// <summary>Gets the sample buffer attachments that describe where the acceleration structure pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the acceleration structure pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}
@@ -9275,59 +9462,101 @@ namespace Metal {
 		nuint MotionKeyframeCount { get; set; }
 	}
 
+	/// <summary>Describes the attachments and other settings of a Metal 4 render pass.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTL4RenderPassDescriptor : NSCopying {
+		/// <summary>Gets the color attachments of the render pass.</summary>
+		/// <value>The color attachments of the render pass.</value>
 		[Export ("colorAttachments")]
 		MTLRenderPassColorAttachmentDescriptorArray ColorAttachments { get; }
 
+		/// <summary>Gets or sets the depth attachment of the render pass.</summary>
+		/// <value>The depth attachment of the render pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the depth attachment to its default values.</remarks>
 		[NullAllowed, Export ("depthAttachment", ArgumentSemantic.Copy)]
 		MTLRenderPassDepthAttachmentDescriptor DepthAttachment { get; set; }
 
+		/// <summary>Gets or sets the stencil attachment of the render pass.</summary>
+		/// <value>The stencil attachment of the render pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the stencil attachment to its default values.</remarks>
 		[NullAllowed, Export ("stencilAttachment", ArgumentSemantic.Copy)]
 		MTLRenderPassStencilAttachmentDescriptor StencilAttachment { get; set; }
 
+		/// <summary>Gets or sets the number of layers in all the attachments of the render pass.</summary>
+		/// <value>The number of layers.</value>
 		[Export ("renderTargetArrayLength")]
 		nuint RenderTargetArrayLength { get; set; }
 
+		/// <summary>Gets or sets the size, in bytes, of each sample in the largest explicit imageblock layout in the render pass.</summary>
+		/// <value>The per-sample size, in bytes, of the largest explicit imageblock layout.</value>
 		[Export ("imageblockSampleLength")]
 		nuint ImageblockSampleLength { get; set; }
 
+		/// <summary>Gets or sets the size, in bytes, of the persistent threadgroup memory allocated for each tile.</summary>
+		/// <value>The per-tile size, in bytes, of the persistent threadgroup memory.</value>
 		[Export ("threadgroupMemoryLength")]
 		nuint ThreadgroupMemoryLength { get; set; }
 
+		/// <summary>Gets or sets the width of a tile, in pixels.</summary>
+		/// <value>The tile width, in pixels. The default is 0, which lets Metal choose a width that fits in tile memory.</value>
 		[Export ("tileWidth")]
 		nuint TileWidth { get; set; }
 
+		/// <summary>Gets or sets the height of a tile, in pixels.</summary>
+		/// <value>The tile height, in pixels. The default is 0, which lets Metal choose a height that fits in tile memory.</value>
 		[Export ("tileHeight")]
 		nuint TileHeight { get; set; }
 
+		/// <summary>Gets or sets the raster sample count to use when the render pass has no attachments.</summary>
+		/// <value>The default raster sample count.</value>
 		[Export ("defaultRasterSampleCount")]
 		nuint DefaultRasterSampleCount { get; set; }
 
+		/// <summary>Gets or sets the width, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target width, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest width of all the attachments.</value>
 		[Export ("renderTargetWidth")]
 		nuint RenderTargetWidth { get; set; }
 
+		/// <summary>Gets or sets the height, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target height, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest height of all the attachments.</value>
 		[Export ("renderTargetHeight")]
 		nuint RenderTargetHeight { get; set; }
 
+		/// <summary>Gets or sets the variable rasterization rate map to use for the render pass.</summary>
+		/// <value>The rasterization rate map, or <see langword="null" /> to not use a variable rasterization rate. The default is <see langword="null" />.</value>
 		[NullAllowed, Export ("rasterizationRateMap", ArgumentSemantic.Strong)]
 		IMTLRasterizationRateMap RasterizationRateMap { get; set; }
 
+		/// <summary>Gets or sets the buffer in which the GPU stores the results of the visibility tests, which track the fragments that pass the depth and stencil tests.</summary>
+		/// <value>The visibility result buffer, or <see langword="null" /> if the render pass doesn't store visibility results.</value>
 		[NullAllowed, Export ("visibilityResultBuffer", ArgumentSemantic.Strong)]
 		IMTLBuffer VisibilityResultBuffer { get; set; }
 
+		/// <summary>Gets or sets whether Metal accumulates visibility results between render command encoders or resets them.</summary>
+		/// <value>The visibility result type.</value>
 		[Export ("visibilityResultType", ArgumentSemantic.Assign)]
 		MTLVisibilityResultType VisibilityResultType { get; set; }
 
+		/// <summary>Sets the custom sample positions to use when rendering with multisample antialiasing.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values, or <see cref="IntPtr.Zero" /> when <paramref name="count" /> is 0.</param>
+		/// <param name="count">The number of sample positions in <paramref name="positions" />. This must be a valid sample count, or 0 to disable custom sample positions.</param>
+		/// <remarks>Consider using the <see cref="SamplePositions" /> property instead.</remarks>
 		[Export ("setSamplePositions:count:")]
 		void SetSamplePositions (/* C Array: [NullAllowed] MTLSamplePosition [] */ IntPtr positions, nuint count);
 
+		/// <summary>Copies the custom sample positions that were previously set into the specified array.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values that receives the sample positions, or <see cref="IntPtr.Zero" />.</param>
+		/// <param name="count">The number of elements in <paramref name="positions" />.</param>
+		/// <returns>The number of custom sample positions that were previously set.</returns>
+		/// <remarks>The array is only modified if <paramref name="count" /> is large enough to hold all the custom sample positions. Consider using the <see cref="GetSamplePositions(MTLSamplePosition[])" /> overload instead.</remarks>
 		[Export ("getSamplePositions:count:")]
 		nuint GetSamplePositions (/* C Array: [NullAllowed] MTLSamplePosition [] */ IntPtr positions, nuint count);
 
+		/// <summary>Gets or sets whether the render pass supports color attachment mapping.</summary>
+		/// <value><see langword="true" /> if the render pass supports color attachment mapping; otherwise, <see langword="false" />.</value>
 		[Export ("supportColorAttachmentMapping")]
 		bool SupportColorAttachmentMapping { get; set; }
 	}
@@ -9392,17 +9621,26 @@ namespace Metal {
 		void Reset ();
 	}
 
+	/// <summary>An array of <see cref="MTL4RenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a render pipeline.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTL4RenderPipelineColorAttachmentDescriptorArray : NSCopying {
+		/// <summary>Returns the color attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the color attachment descriptor to return.</param>
+		/// <returns>The color attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTL4RenderPipelineColorAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the color attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The color attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the color attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTL4RenderPipelineColorAttachmentDescriptor attachment, nuint attachmentIndex);
 
+		/// <summary>Resets all the color attachment descriptors in the array.</summary>
 		[Export ("reset")]
 		void Reset ();
 	}

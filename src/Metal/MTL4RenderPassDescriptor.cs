@@ -8,7 +8,8 @@ using ObjCRuntime;
 
 namespace Metal {
 	public partial class MTL4RenderPassDescriptor {
-		/// <summary>Get or set the custom sample positions.</summary>
+		/// <summary>Gets or sets the custom sample positions.</summary>
+		/// <value>The custom sample positions, or <see langword="null" /> if no custom sample positions are set.</value>
 		/// <remarks>
 		///   The getter supports a maximum of 128 sample positions. If there are more sample positions,
 		///   use <see cref="GetSamplePositions(MTLSamplePosition[])" /> with a pre-allocated array instead.
@@ -37,9 +38,10 @@ namespace Metal {
 			}
 		}
 
-		/// <summary>Get the custom sample positions.</summary>
-		/// <param name="positions">A pre-allocated array of <see cref="MTLSamplePosition" />s where the returned sample positions will be stored.</param>
-		/// <returns>The number of sample positions stored in the array.</returns>
+		/// <summary>Copies the custom sample positions that were previously set into the specified array.</summary>
+		/// <param name="positions">A pre-allocated array that receives the sample positions, or <see langword="null" /> to only get the number of custom sample positions.</param>
+		/// <returns>The number of custom sample positions that were previously set.</returns>
+		/// <remarks>The array is only modified if it's large enough to hold all the custom sample positions.</remarks>
 		public nuint GetSamplePositions (MTLSamplePosition []? positions)
 		{
 			unsafe {

@@ -9621,9 +9621,9 @@ namespace Metal {
 		void Reset ();
 	}
 
+	/// <summary>An array of <see cref="MTL4RenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a render pipeline.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
-	/// <summary>An array of <see cref="MTL4RenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTL4RenderPipelineColorAttachmentDescriptorArray : NSCopying {

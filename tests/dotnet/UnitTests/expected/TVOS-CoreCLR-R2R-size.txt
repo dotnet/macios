@@ -1,4 +1,4 @@
-AppBundleSize: 10,910,993 bytes (10,655.3 KB = 10.4 MB)
+AppBundleSize: 11,130,194 bytes (10,869.3 KB = 10.6 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 _Microsoft.tvOS.TypeMap.dll:
     16,384 bytes (16.0 KB = 0.0 MB)
@@ -7,31 +7,31 @@ _Microsoft.tvOS.TypeMaps.dll:
 _SizeTestApp.TypeMap.dll:
     2,560 bytes (2.5 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/Info.plist:
-    821 bytes (0.8 KB = 0.0 MB)
+    812 bytes (0.8 KB = 0.0 MB)
 Frameworks/libcoreclr.framework/libcoreclr:
-    4,033,336 bytes (3,938.8 KB = 3.8 MB)
+    4,105,136 bytes (4,008.9 KB = 3.9 MB)
 Frameworks/libSystem.Globalization.Native.framework/Info.plist:
-    863 bytes (0.8 KB = 0.0 MB)
+    854 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Globalization.Native.framework/libSystem.Globalization.Native:
-    90,576 bytes (88.5 KB = 0.1 MB)
+    124,512 bytes (121.6 KB = 0.1 MB)
 Frameworks/libSystem.IO.Compression.Native.framework/Info.plist:
-    865 bytes (0.8 KB = 0.0 MB)
+    856 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.IO.Compression.Native.framework/libSystem.IO.Compression.Native:
-    1,410,016 bytes (1,377.0 KB = 1.3 MB)
+    1,454,448 bytes (1,420.4 KB = 1.4 MB)
 Frameworks/libSystem.Native.framework/Info.plist:
-    835 bytes (0.8 KB = 0.0 MB)
+    826 bytes (0.8 KB = 0.0 MB)
 Frameworks/libSystem.Native.framework/libSystem.Native:
-    126,880 bytes (123.9 KB = 0.1 MB)
+    161,072 bytes (157.3 KB = 0.2 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/Info.plist:
-    891 bytes (0.9 KB = 0.0 MB)
+    882 bytes (0.9 KB = 0.0 MB)
 Frameworks/libSystem.Security.Cryptography.Native.Apple.framework/libSystem.Security.Cryptography.Native.Apple:
-    183,512 bytes (179.2 KB = 0.2 MB)
+    218,416 bytes (213.3 KB = 0.2 MB)
 Frameworks/SizeTestApp.r2r.framework/Info.plist:
-    833 bytes (0.8 KB = 0.0 MB)
+    824 bytes (0.8 KB = 0.0 MB)
 Frameworks/SizeTestApp.r2r.framework/SizeTestApp.r2r:
     3,379,664 bytes (3,300.5 KB = 3.2 MB)
 Info.plist:
-    1,149 bytes (1.1 KB = 0.0 MB)
+    1,140 bytes (1.1 KB = 0.0 MB)
 Microsoft.tvOS.dll:
     64,000 bytes (62.5 KB = 0.1 MB)
 PkgInfo:

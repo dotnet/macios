@@ -1,8 +1,8 @@
-AppBundleSize: 2,164,012 bytes (2,113.3 KB = 2.1 MB)
+AppBundleSize: 2,131,243 bytes (2,081.3 KB = 2.0 MB)
 # The following list of files and their sizes is just informational / for review, and isn't used in the test:
 Info.plist:
-    1,172 bytes (1.1 KB = 0.0 MB)
+    1,163 bytes (1.1 KB = 0.0 MB)
 PkgInfo:
     8 bytes (0.0 KB = 0.0 MB)
 SizeTestApp:
-    2,162,832 bytes (2,112.1 KB = 2.1 MB)
+    2,130,072 bytes (2,080.1 KB = 2.0 MB)

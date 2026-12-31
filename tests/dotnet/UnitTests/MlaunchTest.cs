@@ -266,8 +266,10 @@ namespace Xamarin.Tests {
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchRunArguments", out var mlaunchRunArguments))
 				Assert.Fail ("Could not find the property 'MlaunchRunArguments' in the binlog.");
 
-			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath))
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath)) {
 				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
+				return;
+			}
 			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
 
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "RunCommand", out var runCommand))
@@ -293,7 +295,8 @@ namespace Xamarin.Tests {
 			if (isSim)
 				expectedScriptContents.Append ($" '--device' '{device}'");
 			expectedScriptContents.Append (" '--wait-for-exit:true'$");
-			Assert.That (scriptContents, Does.Match (expectedScriptContents.ToString ()), "Script contents");		}
+			Assert.That (scriptContents, Does.Match (expectedScriptContents.ToString ()), "Script contents");
+		}
 
 		[Test]
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64")]

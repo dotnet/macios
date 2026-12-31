@@ -9447,15 +9447,24 @@ namespace Metal {
 
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
+	/// <summary>An array of <see cref="MTL4RenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a render pipeline.</summary>
 	[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTL4RenderPipelineColorAttachmentDescriptorArray : NSCopying {
+		/// <summary>Returns the color attachment descriptor at the specified index.</summary>
+		/// <param name="attachmentIndex">The index of the color attachment descriptor to return.</param>
+		/// <returns>The color attachment descriptor at the specified index.</returns>
 		[Export ("objectAtIndexedSubscript:")]
 		MTL4RenderPipelineColorAttachmentDescriptor GetObject (nuint attachmentIndex);
 
+		/// <summary>Sets the color attachment descriptor at the specified index.</summary>
+		/// <param name="attachment">The color attachment descriptor to store, or <see langword="null" /> to reset the descriptor at the specified index to its default values.</param>
+		/// <param name="attachmentIndex">The index of the color attachment descriptor to set.</param>
+		/// <remarks>The array stores a copy of <paramref name="attachment" />.</remarks>
 		[Export ("setObject:atIndexedSubscript:")]
 		void SetObject ([NullAllowed] MTL4RenderPipelineColorAttachmentDescriptor attachment, nuint attachmentIndex);
 
+		/// <summary>Resets all the color attachment descriptors in the array.</summary>
 		[Export ("reset")]
 		void Reset ();
 	}

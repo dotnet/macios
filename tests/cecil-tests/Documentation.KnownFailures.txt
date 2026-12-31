@@ -13188,9 +13188,6 @@ M:Metal.MTL4RenderPassDescriptor.GetSamplePositions(System.IntPtr,System.UIntPtr
 M:Metal.MTL4RenderPassDescriptor.SetSamplePositions(System.IntPtr,System.UIntPtr)
 M:Metal.MTL4RenderPipelineBinaryFunctionsDescriptor.Reset
 M:Metal.MTL4RenderPipelineColorAttachmentDescriptor.Reset
-M:Metal.MTL4RenderPipelineColorAttachmentDescriptorArray.GetObject(System.UIntPtr)
-M:Metal.MTL4RenderPipelineColorAttachmentDescriptorArray.Reset
-M:Metal.MTL4RenderPipelineColorAttachmentDescriptorArray.SetObject(Metal.MTL4RenderPipelineColorAttachmentDescriptor,System.UIntPtr)
 M:Metal.MTL4RenderPipelineDescriptor.Reset
 M:Metal.MTL4TileRenderPipelineDescriptor.Reset
 M:Metal.MTLAccelerationStructureBoundingBoxGeometryDescriptor.Create
@@ -48034,7 +48031,6 @@ T:Metal.MTL4PrimitiveAccelerationStructureDescriptor
 T:Metal.MTL4RenderPassDescriptor
 T:Metal.MTL4RenderPipelineBinaryFunctionsDescriptor
 T:Metal.MTL4RenderPipelineColorAttachmentDescriptor
-T:Metal.MTL4RenderPipelineColorAttachmentDescriptorArray
 T:Metal.MTL4RenderPipelineDescriptor
 T:Metal.MTL4RenderPipelineDynamicLinkingDescriptor
 T:Metal.MTL4SpecializedFunctionDescriptor

@@ -4246,26 +4246,18 @@ namespace CoreImage {
 	}
 
 	/// <summary>Options used in various calls to <see cref="CoreImage.CIImage" /> involving <see cref="CoreImage.ICIImageProvider" /> objects.</summary>
-	[StrongDictionary ("CIImageProviderKeys")]
+	[StrongDictionary]
 	interface CIImageProviderOptions {
-		/// <summary>A <see cref="Foundation.NSNumber" /> that holds an int that is the length of a tile square.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSObject TileSize { get; set; }
-		/// <summary>User-supplied data.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSObject UserInfo { get; set; }
-	}
-
-	[Internal]
-	[Static]
-	interface CIImageProviderKeys {
+		/// <summary>Gets or sets the tile size requested from the image provider.</summary>
+		/// <remarks>
+		///   <para>Use an <see cref="Foundation.NSNumber" /> for square tiles, or an array or <see cref="CIVector" /> with two numbers for the width and height.</para>
+		///   <para>Use <see cref="Foundation.NSNull" /> to allow requests for any tile origin and size.</para>
+		/// </remarks>
 		[Field ("kCIImageProviderTileSize")]
-		NSString TileSizeKey { get; }
-
+		NSObject TileSize { get; set; }
+		/// <summary>Gets or sets user-supplied data passed to the image provider.</summary>
 		[Field ("kCIImageProviderUserInfo")]
-		NSString UserInfoKey { get; }
+		NSObject UserInfo { get; set; }
 	}
 
 	interface ICIImageProvider { }
@@ -8432,110 +8424,74 @@ namespace CoreImage {
 		CIRenderTask StartTaskToClear (CIRenderDestination destination, [NullAllowed] out NSError error);
 	}
 
-	[Static]
-	[Internal]
-	partial interface CIImageRepresentationKeys {
-
-		[Field ("kCGImageDestinationLossyCompressionQuality", "ImageIO")]
-		NSString LossyCompressionQualityKey { get; }
-
-		[Field ("kCIImageRepresentationAVDepthData")]
-		NSString AVDepthDataKey { get; }
-
-		[Field ("kCIImageRepresentationDepthImage")]
-		NSString DepthImageKey { get; }
-
-		[Field ("kCIImageRepresentationDisparityImage")]
-		NSString DisparityImageKey { get; }
-
-		[Field ("kCIImageRepresentationAVPortraitEffectsMatte")]
-		NSString AVPortraitEffectsMatteKey { get; }
-
-		[Field ("kCIImageRepresentationPortraitEffectsMatteImage")]
-		NSString PortraitEffectsMatteImageKey { get; }
-
-		[Field ("kCIImageRepresentationAVSemanticSegmentationMattes")]
-		NSString SemanticSegmentationMattesKey { get; }
-
-		[Field ("kCIImageRepresentationSemanticSegmentationSkinMatteImage")]
-		NSString SemanticSegmentationSkinMatteImageKey { get; }
-
-		[Field ("kCIImageRepresentationSemanticSegmentationHairMatteImage")]
-		NSString SemanticSegmentationHairMatteImageKey { get; }
-
-		[Field ("kCIImageRepresentationSemanticSegmentationTeethMatteImage")]
-		NSString SemanticSegmentationTeethMatteImageKey { get; }
-
-		[iOS (14, 1)]
-		[TV (14, 2)]
-		[Field ("kCIImageRepresentationSemanticSegmentationGlassesMatteImage")]
-		NSString SemanticSegmentationGlassesMatteImageKey { get; }
-
-		[iOS (14, 3), TV (14, 3)]
-		[Field ("kCIImageRepresentationSemanticSegmentationSkyMatteImage")]
-		NSString SemanticSegmentationSkyMatteImageKey { get; }
-
-		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		[Field ("kCIImageRepresentationHDRImage")]
-		NSString HdrImageKey { get; }
-
-		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
-		[Field ("kCIImageRepresentationHDRGainMapImage")]
-		NSString HdrGainMapImageKey { get; }
-
-		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
-		[Field ("kCIImageRepresentationHDRGainMapAsRGB")]
-		NSString RepresentationHdrGainMapAsRgbKey { get; }
-	}
-
-	[StrongDictionary ("CIImageRepresentationKeys")]
+	/// <summary>Options for encoding an image and its auxiliary data.</summary>
+	[StrongDictionary]
 	interface CIImageRepresentationOptions {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the lossy compression quality, from 0 to 1.</summary>
+		[Field ("kCGImageDestinationLossyCompressionQuality", "ImageIO")]
 		float LossyCompressionQuality { get; set; }
 
+		/// <summary>Gets or sets the depth data to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationAVDepthData")]
 		AVDepthData AVDepthData { get; set; }
 
+		/// <summary>Gets or sets the depth image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationDepthImage")]
 		CIImage DepthImage { get; set; }
 
+		/// <summary>Gets or sets the disparity image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationDisparityImage")]
 		CIImage DisparityImage { get; set; }
 
+		/// <summary>Gets or sets the portrait effects matte image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationPortraitEffectsMatteImage")]
 		CIImage PortraitEffectsMatteImage { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the portrait effects matte to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationAVPortraitEffectsMatte")]
 		AVPortraitEffectsMatte AVPortraitEffectsMatte { get; set; }
 
+		/// <summary>Gets or sets the semantic segmentation mattes to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationAVSemanticSegmentationMattes")]
 		AVSemanticSegmentationMatte [] SemanticSegmentationMattes { get; set; }
 
+		/// <summary>Gets or sets the skin semantic segmentation matte image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationSemanticSegmentationSkinMatteImage")]
 		CIImage SemanticSegmentationSkinMatteImage { get; set; }
 
+		/// <summary>Gets or sets the hair semantic segmentation matte image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationSemanticSegmentationHairMatteImage")]
 		CIImage SemanticSegmentationHairMatteImage { get; set; }
 
+		/// <summary>Gets or sets the teeth semantic segmentation matte image to include in the image representation.</summary>
+		[Field ("kCIImageRepresentationSemanticSegmentationTeethMatteImage")]
 		CIImage SemanticSegmentationTeethMatteImage { get; set; }
 
 		/// <summary>Gets or sets the glasses semantic segmentation matte image to include in the image representation.</summary>
 		[iOS (14, 1)]
 		[TV (14, 2)]
+		[Field ("kCIImageRepresentationSemanticSegmentationGlassesMatteImage")]
 		CIImage SemanticSegmentationGlassesMatteImage { get; set; }
 
 		/// <summary>Gets or sets the sky semantic segmentation matte image to include in the image representation.</summary>
 		[iOS (14, 3), TV (14, 3)]
+		[Field ("kCIImageRepresentationSemanticSegmentationSkyMatteImage")]
 		CIImage SemanticSegmentationSkyMatteImage { get; set; }
 
 		/// <summary>Gets or sets the HDR image used with the primary SDR image to calculate a gain map for the image representation.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
+		[Field ("kCIImageRepresentationHDRImage")]
 		CIImage HdrImage { get; set; }
 
 		/// <summary>Gets or sets the HDR gain map image to include as an auxiliary image in the image representation.</summary>
 		[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
+		[Field ("kCIImageRepresentationHDRGainMapImage")]
 		CIImage HdrGainMapImage { get; set; }
 
 		/// <summary>Gets or sets whether to calculate an RGB gain map instead of a monochrome gain map.</summary>
 		[TV (26, 0), Mac (26, 0), iOS (26, 0), MacCatalyst (26, 0)]
+		[Field ("kCIImageRepresentationHDRGainMapAsRGB")]
 		bool RepresentationHdrGainMapAsRgb { get; set; }
 	}
 

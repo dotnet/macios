@@ -421,6 +421,16 @@ instead. Arrays and other reference types used in `[BindAs]` do not need a
 nullable value type. String-backed smart enums are also excluded because enum
 constants can represent native null values.
 
+### <a name='BI1141'/>BI1141: The strong dictionary property '\*.\*' must specify a [Field] attribute or a key container in [StrongDictionary].
+
+Use `[Field ("NativeKey", "LibraryName")]` on the property, specify a key
+container with `[StrongDictionary ("KeyContainer")]`, or use an `[Export]`
+attribute with a fully qualified key container member.
+
+### <a name='BI1142'/>BI1142: The [Field] attribute on the strong dictionary property '\*.\*' must specify a non-empty symbol name and must not set SymbolAddress, because dictionary keys are NSString constants.
+
+### <a name='BI1143'/>BI1143: The strong dictionary property '\*.\*' cannot specify both [Field] and [Export]. Use [Field] for an inline key or [Export] for a key container member.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

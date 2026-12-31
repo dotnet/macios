@@ -496,20 +496,14 @@ namespace CoreML {
 		MLFeatureValue Create (CGImage image, CGImagePropertyOrientation orientation, MLImageConstraint constraint, [NullAllowed] MLFeatureValueImageOption imageOptions, [NullAllowed] out NSError error);
 	}
 
-	[Internal]
-	[Static]
-	interface MLFeatureValueImageOptionKeys {
-
-		[Field ("MLFeatureValueImageOptionCropRect")]
-		NSString CropRectKey { get; }
-
-		[Field ("MLFeatureValueImageOptionCropAndScale")]
-		NSString CropAndScaleKey { get; }
-	}
-
-	[StrongDictionary ("MLFeatureValueImageOptionKeys")]
+	/// <summary>Cropping and scaling options for creating an image feature value.</summary>
+	[StrongDictionary]
 	interface MLFeatureValueImageOption {
+		/// <summary>Gets or sets the image region to crop when creating the feature value.</summary>
+		[Field ("MLFeatureValueImageOptionCropRect")]
 		CGRect CropRect { get; set; }
+		/// <summary>Gets or sets the cropping and scaling method used to fit the image.</summary>
+		[Field ("MLFeatureValueImageOptionCropAndScale")]
 		VNImageCropAndScaleOption CropAndScale { get; set; }
 	}
 
@@ -700,38 +694,24 @@ namespace CoreML {
 		NSDictionary<NSString, MLFeatureDescription> StateDescriptionsByName { get; }
 	}
 
-	[Internal]
-	[Static]
-	interface MLModelMetadataKeys {
-
-		[Field ("MLModelDescriptionKey")]
-		NSString DescriptionKey { get; }
-
-		[Field ("MLModelVersionStringKey")]
-		NSString VersionStringKey { get; }
-
-		[Field ("MLModelAuthorKey")]
-		NSString AuthorKey { get; }
-
-		[Field ("MLModelLicenseKey")]
-		NSString LicenseKey { get; }
-
-		[Field ("MLModelCreatorDefinedKey")]
-		NSString CreatorDefinedKey { get; }
-	}
-
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> that holds metadata related to a <see cref="CoreML.MLModel" />.</summary>
-	[StrongDictionary ("MLModelMetadataKeys")]
+	[StrongDictionary]
 	interface MLModelMetadata {
-		/// <summary>Gets or sets a developer-meaningful description of the <see cref="CoreML.MLModel" />.</summary>
+		/// <summary>Gets or sets a description of the <see cref="CoreML.MLModel" /> for developers.</summary>
+		[Field ("MLModelDescriptionKey")]
 		string Description { get; set; }
-		/// <summary>Gets or sets a developer-meaningful version identifier for the <see cref="CoreML.MLModel" />.</summary>
+		/// <summary>Gets or sets the version identifier assigned to the <see cref="CoreML.MLModel" />.</summary>
+		[Field ("MLModelVersionStringKey")]
 		string VersionString { get; set; }
 		/// <summary>Gets or sets the author of the <see cref="CoreML.MLModel" />.</summary>
+		[Field ("MLModelAuthorKey")]
 		string Author { get; set; }
 		/// <summary>Gets or sets the name or short description of the model's license and a link to its complete definition.</summary>
+		[Field ("MLModelLicenseKey")]
 		string License { get; set; }
-		/// <summary>Gets or sets the additional metadata string defined by the model's creator.</summary>
+		/// <summary>Gets or sets the string stored under the creator-defined metadata key.</summary>
+		/// <remarks>The native value is a dictionary of strings. Use the underlying dictionary to access that value.</remarks>
+		[Field ("MLModelCreatorDefinedKey")]
 		string CreatorDefined { get; set; }
 	}
 

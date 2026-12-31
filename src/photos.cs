@@ -1805,17 +1805,11 @@ namespace Photos {
 		nfloat RenderScale { get; }
 	}
 
-	[Static]
-	[Internal]
-	interface PHLivePhotoEditingOptionKeys {
-		[Field ("PHLivePhotoShouldRenderAtPlaybackTime")]
-		NSString ShouldRenderAtPlaybackTimeKey { get; }
-	}
-
 	/// <summary>Contains a playback option for use when processing or editing a Live Photo.</summary>
-	[StrongDictionary ("PHLivePhotoEditingOptionKeys")]
+	[StrongDictionary]
 	interface PHLivePhotoEditingOption {
 		/// <summary>Gets or sets whether to defer rendering edits to the Live Photo until playback.</summary>
+		[Field ("PHLivePhotoShouldRenderAtPlaybackTime")]
 		bool ShouldRenderAtPlaybackTime { get; set; }
 	}
 

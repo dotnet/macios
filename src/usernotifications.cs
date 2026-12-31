@@ -388,60 +388,34 @@ namespace UserNotifications {
 		UNNotificationAttachment FromIdentifier (string identifier, NSUrl url, [NullAllowed] NSDictionary options, [NullAllowed] out NSError error);
 	}
 
+	/// <summary>Options for a notification attachment, such as its type and thumbnail.</summary>
 	[Unavailable (PlatformName.TvOS)]
-	[Static]
-	[Internal]
-	interface UNNotificationAttachmentOptionsKeys {
-
-		[Field ("UNNotificationAttachmentOptionsTypeHintKey")]
-		NSString TypeHint { get; }
-
-		[Field ("UNNotificationAttachmentOptionsThumbnailHiddenKey")]
-		NSString ThumbnailHidden { get; }
-
-		[Field ("UNNotificationAttachmentOptionsThumbnailClippingRectKey")]
-		NSString ThumbnailClippingRect { get; }
-
-		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
-		NSString ThumbnailTime { get; }
-	}
-
-	/// <summary>A dictionary of values that control aspects of notification behavior.</summary>
-	[Unavailable (PlatformName.TvOS)]
-	[StrongDictionary ("UNNotificationAttachmentOptionsKeys")]
+	[StrongDictionary]
 	interface UNNotificationAttachmentOptions {
 
 		/// <summary>Gets or sets a type hint for the attachment.</summary>
-		///         <value>The type hint for the attachment.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("TypeHint")]
+		/// <value>The type hint for the attachment.</value>
+		[Field ("UNNotificationAttachmentOptionsTypeHintKey")]
 		string TypeHint { get; set; }
 
 		/// <summary>Gets or sets a value that controls whether the thumbnail image is hidden.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("ThumbnailHidden")]
+		[Field ("UNNotificationAttachmentOptionsThumbnailHiddenKey")]
 		bool ThumbnailHidden { get; set; }
 
-		/// <summary>Gets or sets the clipping rectangle for displaying a thumbail image from a larger source image.</summary>
-		///         <value>The clipping rectangle for displaying a thumbail image from a larger source image.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("ThumbnailClippingRect")]
+		/// <summary>Gets or sets the normalized clipping rectangle used to create the attachment's thumbnail.</summary>
+		/// <value>A rectangle with coordinates from 0 to 1.</value>
+		[Field ("UNNotificationAttachmentOptionsThumbnailClippingRectKey")]
 		CGRect ThumbnailClippingRect { get; set; }
 		// According to apple docs UNNotificationAttachmentOptionsThumbnailTimeKey
 		// can be either a CMTime or a NSNumber (in seconds). Exposing both options
 		// in the strong dictionary because watchOS does not have CMTime or
 		// CoreMedia framework at all.
-		/// <summary>Gets or sets the number of a starting frame for an animated attachment image.</summary>
-		///         <value>The number of a starting frame for an animated image.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("ThumbnailTime")]
+		/// <summary>Gets or sets the time in the movie to use as its thumbnail.</summary>
+		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		CMTime ThumbnailTime { get; set; }
 
-		/// <summary>Gets or sets the time offset at which to begin playing an animated attachment image.</summary>
-		///         <value>The time offset at which to begin playing an animated attachment image.</value>
-		///         <remarks>To be added.</remarks>
-		[Export ("ThumbnailTime")]
+		/// <summary>Gets or sets the movie time, in seconds, or animated image frame number to use as the thumbnail.</summary>
+		[Field ("UNNotificationAttachmentOptionsThumbnailTimeKey")]
 		double ThumbnailTimeInSeconds { get; set; }
 	}
 

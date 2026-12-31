@@ -1302,62 +1302,30 @@ namespace CoreMedia {
 		NSDictionary PostDecodeProcessingMetadata { get; set; } // it is a CFDictionary, but that is a toll-free bridged
 	}
 
-	[Internal]
-	[Static]
-	interface CMHevcTemporalLevelInfoKeys {
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_TemporalLevel")]
-		NSString TemporalLevelKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileSpace")]
-		NSString ProfileSpaceKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_TierFlag")]
-		NSString TierFlagKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileIndex")]
-		NSString ProfileIndexKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags")]
-		NSString ProfileCompatibilityFlagsKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags")]
-		NSString ConstraintIndicatorFlagsKey { get; }
-
-		[Field ("kCMHEVCTemporalLevelInfoKey_LevelIndex")]
-		NSString LevelIndexKey { get; }
-	}
-
-	[StrongDictionary ("CMHevcTemporalLevelInfoKeys")]
+	/// <summary>Profile, tier, and level information for an HEVC temporal layer.</summary>
+	[StrongDictionary]
 	interface CMHevcTemporalLevelInfoSettings {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the temporal layer identifier.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_TemporalLevel")]
 		int TemporalLevel { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC profile space.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileSpace")]
 		int ProfileSpace { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC tier flag.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_TierFlag")]
 		int TierFlag { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC profile identifier.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileIndex")]
 		int ProfileIndex { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC profile compatibility flags.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags")]
 		NSData ProfileCompatibilityFlags { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC constraint indicator flags.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags")]
 		NSData ConstraintIndicatorFlags { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the HEVC level identifier.</summary>
+		[Field ("kCMHEVCTemporalLevelInfoKey_LevelIndex")]
 		int LevelIndex { get; set; }
 	}
 

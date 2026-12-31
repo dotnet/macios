@@ -1978,6 +1978,7 @@ public partial class Generator : IMemberGatherer {
 				indent++;
 				WriteDocumentation (dictType);
 				PrintPlatformAttributes (dictType);
+				PrintSimulatorAvailabilityAttributes (dictType);
 				PrintExperimentalAttribute (dictType);
 				print ("public partial class {0} : DictionaryContainer {{", typeName);
 				indent++;
@@ -1992,22 +1993,82 @@ public partial class Generator : IMemberGatherer {
 				}
 				print ("public {0} (NSDictionary? dictionary) : base (dictionary) {{}}\n", typeName);
 
-				foreach (var pi in dictType.GatherProperties (this)) {
-					if (pi.IsUnavailable (this))
-						continue;
+				var properties = dictType.GatherProperties (this).Where (pi => !pi.IsUnavailable (this)).ToArray ();
+				var inlineFields = properties.Where (pi => AttributeManager.HasAttribute<FieldAttribute> (pi)).ToArray ();
+				var keyMemberNames = new HashSet<string> (properties.Select (pi => pi.Name), StringComparer.Ordinal) { typeName };
+				if (!string.IsNullOrEmpty (keyContainerType))
+					keyMemberNames.Add (keyContainerType.Split ('.') [0].Trim ().TrimStart ('@'));
+				foreach (var pi in properties) {
+					foreach (var export in AttributeManager.GetCustomAttributes<ExportAttribute> (pi)) {
+						var selector = export.Selector;
+						if (selector?.IndexOf ('.') >= 0)
+							keyMemberNames.Add (selector.Split ('.') [0].Trim ().TrimStart ('@'));
+					}
+				}
+				var keysTypeName = "Keys";
+				while (!keyMemberNames.Add (keysTypeName))
+					keysTypeName = "_" + keysTypeName;
+				if (inlineFields.Length > 0) {
+					PrintPlatformAttributes (dictType);
+					PrintSimulatorAvailabilityAttributes (dictType);
+					print ("static class {0} {{", keysTypeName);
+					indent++;
+					foreach (var pi in inlineFields) {
+						var field = AttributeManager.GetCustomAttribute<FieldAttribute> (pi)!;
+						if (string.IsNullOrEmpty (field.SymbolName) || field.SymbolAddress)
+							throw ErrorHelper.CreateError (1142, dictType.FullName, pi.Name);
+						if (AttributeManager.HasAttribute<ExportAttribute> (pi))
+							throw ErrorHelper.CreateError (1143, dictType.FullName, pi.Name);
+						if (field.LibraryName == "" || !TryComputeLibraryName (field.LibraryName, dictType, out var libraryName, out var libraryPath))
+							throw ErrorHelper.CreateError (1042, dictType.FullName + "." + pi.Name);
 
+						var cacheName = "_" + pi.Name;
+						while (!keyMemberNames.Add (cacheName))
+							cacheName = "_" + cacheName;
+						print ("static NSString? {0};", cacheName);
+						print ("[Field (\"{0}\", \"{1}\")]", field.SymbolName, libraryPath ?? libraryName);
+						PrintPlatformAttributes (pi);
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod (), pi);
+						print ("internal static NSString {0} {{", pi.Name);
+						indent++;
+						PrintSimulatorAvailabilityAttributes (pi.GetGetMethod () ?? pi.GetSetMethod (), pi);
+						print ("get {");
+						indent++;
+						print ("if ({0} is null)", cacheName);
+						indent++;
+						print ("{0} = Dlfcn.GetStringConstant (Libraries.{1}.Handle, \"{2}\")!;", cacheName, libraryName, field.SymbolName);
+						indent--;
+						print ("return {0};", cacheName);
+						indent--;
+						print ("}");
+						indent--;
+						print ("}");
+					}
+					indent--;
+					print ("}\n");
+				}
+
+				foreach (var pi in properties) {
 					string keyname;
 					var attrs = AttributeManager.GetCustomAttributes<ExportAttribute> (pi);
-					if (attrs.Length == 0)
+					if (AttributeManager.HasAttribute<FieldAttribute> (pi))
+						keyname = keysTypeName + "." + pi.Name;
+					else if (attrs.Length == 0 || string.IsNullOrWhiteSpace (attrs [0].Selector)) {
+						if (string.IsNullOrEmpty (keyContainerType))
+							throw ErrorHelper.CreateError (1141, dictType.FullName, pi.Name);
 						keyname = keyContainerType + "." + pi.Name + suffix + "!";
-					else {
+					} else {
 						keyname = attrs [0].Selector!;
-						if (keyname.IndexOf ('.') == -1)
+						if (keyname.IndexOf ('.') == -1) {
+							if (string.IsNullOrEmpty (keyContainerType))
+								throw ErrorHelper.CreateError (1141, dictType.FullName, pi.Name);
 							keyname = keyContainerType + "." + keyname + "!";
+						}
 					}
 
 					WriteDocumentation (pi);
 					PrintPlatformAttributes (pi);
+					PrintSimulatorAvailabilityAttributes (pi);
 					string modifier = pi.IsInternal (this) ? "internal" : "public";
 
 					print ("{0} {1}? {2} {{",
@@ -2167,6 +2228,7 @@ public partial class Generator : IMemberGatherer {
 					setter = String.Format (setter, keyname, castToUnderlying);
 					if (pi.TryCanRead (out var getMethod)) {
 						indent++;
+						PrintSimulatorAvailabilityAttributes (getMethod);
 						print ("get {"); indent++;
 						Inject<PreSnippetAttribute> (getMethod);
 						print ("return {0};", getter);
@@ -2177,6 +2239,7 @@ public partial class Generator : IMemberGatherer {
 						if (setter is null)
 							throw new BindingException (1032, true, pi.PropertyType, dictType, pi.Name);
 						indent++;
+						PrintSimulatorAvailabilityAttributes (setMethod);
 						print ("set {"); indent++;
 						Inject<PreSnippetAttribute> (setMethod);
 						print ("{0};", setter);
@@ -6041,10 +6104,15 @@ public partial class Generator : IMemberGatherer {
 		print ($"[ObjectiveCFramework (\"{attrib.Framework}\")]");
 	}
 
-	public void PrintSimulatorAvailabilityAttributes (ICustomAttributeProvider? provider)
+	public void PrintSimulatorAvailabilityAttributes (ICustomAttributeProvider? provider, ICustomAttributeProvider? fallback = null)
 	{
 		if (!TryGetSimulatorAvailabilityPlatformName (out var platformName))
 			return;
+
+		if (fallback is not null &&
+			!AttributeManager.GetCustomAttributes<SupportedSimulatorAttribute> (provider).Any (v => v.PlatformName.StartsWith (platformName, StringComparison.OrdinalIgnoreCase)) &&
+			!AttributeManager.GetCustomAttributes<UnsupportedSimulatorAttribute> (provider).Any (v => v.PlatformName.StartsWith (platformName, StringComparison.OrdinalIgnoreCase)))
+			provider = fallback;
 
 		PrintSupportedSimulatorAttribute (provider, platformName);
 		PrintUnsupportedSimulatorAttribute (provider, platformName);

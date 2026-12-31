@@ -10658,39 +10658,28 @@ namespace Foundation {
 		void Cancel (Action<NSData> resumeCallback);
 	}
 
-	[Internal]
-	[Static]
-	interface ProxyConfigurationDictionaryKeys {
+	/// <summary>HTTP and HTTPS proxy settings.</summary>
+	[StrongDictionary]
+	interface ProxyConfigurationDictionary {
+		/// <summary>Gets or sets whether to use the HTTP proxy.</summary>
 		[Field ("kCFNetworkProxiesHTTPEnable")]
-		NSString HttpEnableKey { get; }
-
+		bool HttpEnable { get; set; }
+		/// <summary>Gets or sets the HTTP proxy's host name.</summary>
 		[Field ("kCFStreamPropertyHTTPProxyHost")]
-		NSString HttpProxyHostKey { get; }
-
+		string HttpProxyHost { get; set; }
+		/// <summary>Gets or sets the HTTP proxy's port number.</summary>
 		[Field ("kCFStreamPropertyHTTPProxyPort")]
-		NSString HttpProxyPortKey { get; }
-
+		int HttpProxyPort { get; set; }
+		/// <summary>Gets or sets whether to use the HTTPS proxy.</summary>
 		[NoiOS, NoTV]
 		[NoMacCatalyst]
 		[Field ("kCFNetworkProxiesHTTPSEnable")]
-		NSString HttpsEnableKey { get; }
-
-		[Field ("kCFStreamPropertyHTTPSProxyHost")]
-		NSString HttpsProxyHostKey { get; }
-
-		[Field ("kCFStreamPropertyHTTPSProxyPort")]
-		NSString HttpsProxyPortKey { get; }
-	}
-
-	[StrongDictionary ("ProxyConfigurationDictionaryKeys")]
-	interface ProxyConfigurationDictionary {
-		bool HttpEnable { get; set; }
-		string HttpProxyHost { get; set; }
-		int HttpProxyPort { get; set; }
-		[NoiOS, NoTV]
-		[NoMacCatalyst]
 		bool HttpsEnable { get; set; }
+		/// <summary>Gets or sets the HTTPS proxy's host name.</summary>
+		[Field ("kCFStreamPropertyHTTPSProxyHost")]
 		string HttpsProxyHost { get; set; }
+		/// <summary>Gets or sets the HTTPS proxy's port number.</summary>
+		[Field ("kCFStreamPropertyHTTPSProxyPort")]
 		int HttpsProxyPort { get; set; }
 	}
 

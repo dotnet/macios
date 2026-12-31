@@ -17262,62 +17262,34 @@ namespace AppKit {
 		void DidEncounterSyncMessage (NSSpeechSynthesizer sender, string message);
 	}
 
+	/// <summary>Options that provide context and replacement rules for text checking.</summary>
 	[NoMacCatalyst]
-	[StrongDictionary ("NSTextCheckingKey")]
+	[StrongDictionary]
 	interface NSTextCheckingOptions {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSOrthography Orthography { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string [] Quotes { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSDictionary Replacements { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSDate ReferenceDate { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSTimeZone ReferenceTimeZone { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSUrl DocumentUrl { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string DocumentTitle { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string DocumentAuthor { get; set; }
-	}
-
-	[NoMacCatalyst]
-	[Internal, Static]
-	interface NSTextCheckingKey {
+		/// <summary>Gets or sets the orthography used to identify the text's languages and scripts.</summary>
 		[Field ("NSTextCheckingOrthographyKey")]
-		NSString OrthographyKey { get; }
+		NSOrthography Orthography { get; set; }
+		/// <summary>Gets or sets the quotation marks used for quote substitution.</summary>
 		[Field ("NSTextCheckingQuotesKey")]
-		NSString QuotesKey { get; }
+		string [] Quotes { get; set; }
+		/// <summary>Gets or sets the text replacements used during substitution.</summary>
 		[Field ("NSTextCheckingReplacementsKey")]
-		NSString ReplacementsKey { get; }
+		NSDictionary Replacements { get; set; }
+		/// <summary>Gets or sets the reference date used to interpret relative dates.</summary>
 		[Field ("NSTextCheckingReferenceDateKey")]
-		NSString ReferenceDateKey { get; }
+		NSDate ReferenceDate { get; set; }
+		/// <summary>Gets or sets the time zone used to interpret dates and times.</summary>
 		[Field ("NSTextCheckingReferenceTimeZoneKey")]
-		NSString ReferenceTimeZoneKey { get; }
+		NSTimeZone ReferenceTimeZone { get; set; }
+		/// <summary>Gets or sets the URL of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentURLKey")]
-		NSString DocumentUrlKey { get; }
+		NSUrl DocumentUrl { get; set; }
+		/// <summary>Gets or sets the title of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentTitleKey")]
-		NSString DocumentTitleKey { get; }
+		string DocumentTitle { get; set; }
+		/// <summary>Gets or sets the author of the document being checked.</summary>
 		[Field ("NSTextCheckingDocumentAuthorKey")]
-		NSString DocumentAuthorKey { get; }
+		string DocumentAuthor { get; set; }
 	}
 
 	[NoMacCatalyst]

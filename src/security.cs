@@ -1527,27 +1527,16 @@ namespace Security {
 		Tls1ThreeDesFallback,
 	}
 
-	[Internal]
-	[Static]
-	interface SecKeyKeyExchangeParameterKey {
-		[Field ("kSecKeyKeyExchangeParameterRequestedSize")]
-		NSString RequestedSizeKey { get; }
-
-		[Field ("kSecKeyKeyExchangeParameterSharedInfo")]
-		NSString SharedInfoKey { get; }
-	}
-
-	[StrongDictionary ("SecKeyKeyExchangeParameterKey")]
+	/// <summary>Parameters for deriving shared key material during a key exchange.</summary>
+	[StrongDictionary]
 	interface SecKeyKeyExchangeParameter {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the requested size of the derived key material, in bytes.</summary>
+		[Field ("kSecKeyKeyExchangeParameterRequestedSize")]
 		int RequestedSize { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the shared information supplied to the key derivation function.</summary>
+		[Field ("kSecKeyKeyExchangeParameterSharedInfo")]
 		NSData SharedInfo { get; set; }
 	}
 

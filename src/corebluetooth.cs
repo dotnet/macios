@@ -75,21 +75,16 @@ namespace CoreBluetooth {
 		CBManagerAuthorization Authorization { get; }
 	}
 
+	/// <summary>Filters that select peripherals for Bluetooth connection events.</summary>
 	[NoMac]
-	[StrongDictionary ("CBConnectionEventMatchingOptionsKeys")]
+	[StrongDictionary]
 	interface CBConnectionEventMatchingOptions {
-		NSUuid [] PeripheralUuids { get; set; }
-		CBUUID [] ServiceUuids { get; set; }
-	}
-
-	[NoMac]
-	[Static]
-	[Internal]
-	interface CBConnectionEventMatchingOptionsKeys {
+		/// <summary>Gets or sets the peripheral identifiers used to filter connection events.</summary>
 		[Field ("CBConnectionEventMatchingOptionPeripheralUUIDs")]
-		NSString PeripheralUuidsKey { get; }
+		NSUuid [] PeripheralUuids { get; set; }
+		/// <summary>Gets or sets the service identifiers used to filter connection events.</summary>
 		[Field ("CBConnectionEventMatchingOptionServiceUUIDs")]
-		NSString ServiceUuidsKey { get; }
+		CBUUID [] ServiceUuids { get; set; }
 	}
 
 	[StrongDictionary ("CBConnectPeripheralOptionsKeys")]
@@ -317,99 +312,51 @@ namespace CoreBluetooth {
 		void RegisterForConnectionEvents ([NullAllowed] CBConnectionEventMatchingOptions options);
 	}
 
-	[StrongDictionary ("AdvertisementDataKeys")]
+	/// <summary>Data advertised by a Bluetooth peripheral.</summary>
+	[StrongDictionary]
 	interface AdvertisementData {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string LocalName { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSData ManufacturerData { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSDictionary<CBUUID, NSData> ServiceData { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		CBUUID [] ServiceUuids { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		CBUUID [] OverflowServiceUuids { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSNumber TxPowerLevel { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		bool IsConnectable { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		CBUUID [] SolicitedServiceUuids { get; set; }
-	}
-
-	[Static, Internal]
-	interface AdvertisementDataKeys {
+		/// <summary>Gets or sets the peripheral's advertised local name.</summary>
 		[Field ("CBAdvertisementDataLocalNameKey")]
-		NSString LocalNameKey { get; }
-
+		string LocalName { get; set; }
+		/// <summary>Gets or sets the manufacturer-specific advertisement data.</summary>
 		[Field ("CBAdvertisementDataManufacturerDataKey")]
-		NSString ManufacturerDataKey { get; }
-
+		NSData ManufacturerData { get; set; }
+		/// <summary>Gets or sets the advertised data associated with each service identifier.</summary>
 		[Field ("CBAdvertisementDataServiceDataKey")]
-		NSString ServiceDataKey { get; }
-
+		NSDictionary<CBUUID, NSData> ServiceData { get; set; }
+		/// <summary>Gets or sets the advertised service identifiers.</summary>
 		[Field ("CBAdvertisementDataServiceUUIDsKey")]
-		NSString ServiceUuidsKey { get; }
-
+		CBUUID [] ServiceUuids { get; set; }
+		/// <summary>Gets or sets the service identifiers in the advertisement's overflow area.</summary>
 		[Field ("CBAdvertisementDataOverflowServiceUUIDsKey")]
-		NSString OverflowServiceUuidsKey { get; }
-
+		CBUUID [] OverflowServiceUuids { get; set; }
+		/// <summary>Gets or sets the advertised transmit power, in dBm.</summary>
 		[Field ("CBAdvertisementDataTxPowerLevelKey")]
-		NSString TxPowerLevelKey { get; }
-
+		NSNumber TxPowerLevel { get; set; }
+		/// <summary>Gets or sets whether the peripheral's advertisement allows a connection.</summary>
 		[Field ("CBAdvertisementDataIsConnectable")]
-		NSString IsConnectableKey { get; }
-
+		bool IsConnectable { get; set; }
+		/// <summary>Gets or sets the service identifiers the peripheral is soliciting.</summary>
 		[Field ("CBAdvertisementDataSolicitedServiceUUIDsKey")]
-		NSString SolicitedServiceUuidsKey { get; }
+		CBUUID [] SolicitedServiceUuids { get; set; }
 	}
 
 	/// <summary>Possible values for the options parameter in calls to <see cref="CoreBluetooth.CBCentralManager.ScanForPeripherals(CoreBluetooth.CBUUID[],Foundation.NSDictionary)" />.</summary>
 	[StrongDictionary ("PeripheralScanningOptionsKeys")]
 	interface PeripheralScanningOptions { }
 
-	[StrongDictionary ("RestoredStateKeys")]
+	/// <summary>The central manager state restored by Core Bluetooth.</summary>
+	[StrongDictionary]
 	interface RestoredState {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		CBPeripheral [] Peripherals { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		CBPeripheral [] ScanServices { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		PeripheralScanningOptions ScanOptions { get; set; }
-	}
-
-	[Static, Internal]
-	interface RestoredStateKeys {
+		/// <summary>Gets or sets the peripherals that were connected or had pending connections.</summary>
 		[Field ("CBCentralManagerRestoredStatePeripheralsKey")]
-		NSString PeripheralsKey { get; }
-
+		CBPeripheral [] Peripherals { get; set; }
+		/// <summary>Gets or sets the services being scanned for when the state was saved.</summary>
 		[Field ("CBCentralManagerRestoredStateScanServicesKey")]
-		NSString ScanServicesKey { get; }
-
+		CBPeripheral [] ScanServices { get; set; }
+		/// <summary>Gets or sets the scan options in use when the state was saved.</summary>
 		[Field ("CBCentralManagerRestoredStateScanOptionsKey")]
-		NSString ScanOptionsKey { get; }
+		PeripheralScanningOptions ScanOptions { get; set; }
 	}
 
 	interface ICBCentralManagerDelegate { }

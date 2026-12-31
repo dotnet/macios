@@ -28,6 +28,11 @@ namespace MySimpleApp {
 			WidgetKit.WidgetCenter.ReloadTimelines ("com.xamarin.apitestapp.widget");
 			WidgetKit.WidgetCenter.ReloadAllTimelines ();
 #endif
+#if USE_PDF_DICTIONARY
+			var attributes = new PdfKit.PdfDocumentAttributes { Title = "Inline dictionary" };
+			if (attributes.Title != "Inline dictionary")
+				throw new InvalidOperationException ("The PDF dictionary title did not round-trip.");
+#endif
 
 			Console.WriteLine (Environment.GetEnvironmentVariable ("MAGIC_WORD"));
 #if HttpClientHandlerFeatureTrimmedAway

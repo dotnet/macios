@@ -111,38 +111,25 @@ namespace VideoSubscriberAccount {
 	}
 
 
+	/// <summary>Additional information associated with a video subscriber account error.</summary>
 	[NoMacCatalyst]
-	[Static]
-	[Internal]
-	interface VSErrorInfoKeys {
-
-		[Field ("VSErrorInfoKeySAMLResponse")]
-		NSString SamlResponseKey { get; }
-
-		[Field ("VSErrorInfoKeySAMLResponseStatus")]
-		NSString SamlResponseStatusKey { get; }
-
-		[Field ("VSErrorInfoKeyUnsupportedProviderIdentifier")]
-		NSString UnsupportedProviderIdentifierKey { get; }
-
-		[Field ("VSErrorInfoKeyAccountProviderResponse")]
-		NSString AccountProviderResponseKey { get; }
-	}
-
-	[NoMacCatalyst]
-	[StrongDictionary ("VSErrorInfoKeys")]
+	[StrongDictionary]
 	interface VSErrorInfo {
 
 		/// <summary>Gets or sets the SAML response associated with the error.</summary>
+		[Field ("VSErrorInfoKeySAMLResponse")]
 		string SamlResponse { get; set; }
 
 		/// <summary>Gets or sets the SAML response status associated with the error.</summary>
+		[Field ("VSErrorInfoKeySAMLResponseStatus")]
 		string SamlResponseStatus { get; set; }
 
 		/// <summary>Gets or sets the identifier of the unsupported account provider associated with the error.</summary>
+		[Field ("VSErrorInfoKeyUnsupportedProviderIdentifier")]
 		string UnsupportedProviderIdentifier { get; set; }
 
 		/// <summary>Gets or sets the account provider response associated with the error.</summary>
+		[Field ("VSErrorInfoKeyAccountProviderResponse")]
 		string AccountProviderResponse { get; set; }
 	}
 

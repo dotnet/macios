@@ -1271,5 +1271,32 @@ namespace bgen {
                 return ResourceManager.GetString("BI1136", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The strong dictionary property &apos;{0}.{1}&apos; must specify a [Field] attribute or a key container in [StrongDictionary]..
+        /// </summary>
+        internal static string BI1141 {
+            get {
+                return ResourceManager.GetString("BI1141", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The [Field] attribute on the strong dictionary property &apos;{0}.{1}&apos; must specify a non-empty symbol name and must not set SymbolAddress, because dictionary keys are NSString constants..
+        /// </summary>
+        internal static string BI1142 {
+            get {
+                return ResourceManager.GetString("BI1142", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The strong dictionary property &apos;{0}.{1}&apos; cannot specify both [Field] and [Export]. Use [Field] for an inline key or [Export] for a key container member..
+        /// </summary>
+        internal static string BI1143 {
+            get {
+                return ResourceManager.GetString("BI1143", resourceCulture);
+            }
+        }
     }
 }

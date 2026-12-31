@@ -668,4 +668,16 @@
 	<data name="BI1136" xml:space="preserve">
 		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
 	</data>
+
+	<data name="BI1141" xml:space="preserve">
+		<value>The strong dictionary property '{0}.{1}' must specify a [Field] attribute or a key container in [StrongDictionary].</value>
+	</data>
+
+	<data name="BI1142" xml:space="preserve">
+		<value>The [Field] attribute on the strong dictionary property '{0}.{1}' must specify a non-empty symbol name and must not set SymbolAddress, because dictionary keys are NSString constants.</value>
+	</data>
+
+	<data name="BI1143" xml:space="preserve">
+		<value>The strong dictionary property '{0}.{1}' cannot specify both [Field] and [Export]. Use [Field] for an inline key or [Export] for a key container member.</value>
+	</data>
 </root>

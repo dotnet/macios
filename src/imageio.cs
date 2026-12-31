@@ -4275,25 +4275,19 @@ namespace ImageIO {
 		CGColorSpace ColorSpace { get; set; }
 	}
 
-	[Static]
-	[Internal]
-	interface CGImageAnimationOptionsKeys {
-		[Field ("kCGImageAnimationDelayTime")]
-		NSString DelayTimeKey { get; }
-
-		[Field ("kCGImageAnimationLoopCount")]
-		NSString LoopCountKey { get; }
-
-		[Field ("kCGImageAnimationStartIndex")]
-		NSString StartIndexKey { get; }
-	}
-
-	[StrongDictionary ("CGImageAnimationOptionsKeys")]
+	/// <summary>Playback options for an animated image.</summary>
+	[StrongDictionary]
 	interface CGImageAnimationOptions {
+		/// <summary>Gets or sets the delay between frames, in seconds.</summary>
+		[Field ("kCGImageAnimationDelayTime")]
 		double DelayTime { get; set; }
 
+		/// <summary>Gets or sets the number of times to repeat the animation.</summary>
+		[Field ("kCGImageAnimationLoopCount")]
 		nuint LoopCount { get; set; }
 
+		/// <summary>Gets or sets the index of the first frame to play.</summary>
+		[Field ("kCGImageAnimationStartIndex")]
 		nuint StartIndex { get; set; }
 	}
 

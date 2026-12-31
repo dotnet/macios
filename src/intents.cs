@@ -950,6 +950,7 @@ namespace Intents {
 		/// <summary>Developers should use this code to indicate that the messaging service is not currently available.</summary>
 		FailureMessageServiceNotAvailable,
 		/// <summary>The message could not be sent because the user must authenticate in the app.</summary>
+		[iOS (17, 0), Mac (14, 0), MacCatalyst (17, 0)]
 		FailureRequiringInAppAuthentication,
 	}
 
@@ -2011,6 +2012,7 @@ namespace Intents {
 		/// <summary>The recipient has no handle matching the requested label.</summary>
 		NoHandleForLabel,
 		/// <summary>The app must authenticate the user before it can resolve the recipient.</summary>
+		[iOS (17, 0), Mac (14, 0), MacCatalyst (17, 0)]
 		RequiringInAppAuthentication,
 	}
 

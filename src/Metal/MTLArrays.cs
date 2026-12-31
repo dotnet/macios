@@ -44,6 +44,9 @@ namespace Metal {
 	}
 
 	public partial class MTLVertexAttributeDescriptorArray {
+		/// <summary>Gets or sets the vertex attribute descriptor at the specified index.</summary>
+		/// <value>The vertex attribute descriptor at the specified index.</value>
+		/// <param name="idx">The index of the vertex attribute descriptor to get or set.</param>
 		public MTLVertexAttributeDescriptor this [nint idx] {
 			get {
 				return ObjectAtIndexedSubscript ((nuint) idx);

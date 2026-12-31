@@ -36228,7 +36228,6 @@ P:Metal.MTLVertexAttribute.Name
 P:Metal.MTLVertexAttributeDescriptor.BufferIndex
 P:Metal.MTLVertexAttributeDescriptor.Format
 P:Metal.MTLVertexAttributeDescriptor.Offset
-P:Metal.MTLVertexAttributeDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLVertexBufferLayoutDescriptor.StepFunction
 P:Metal.MTLVertexBufferLayoutDescriptor.StepRate
 P:Metal.MTLVertexBufferLayoutDescriptor.Stride

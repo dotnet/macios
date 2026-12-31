@@ -2588,7 +2588,7 @@
 		<MacDevMessage
 			Error="true"
 			FormatArguments="$([MSBuild]::Escape($(AssemblyName)))"
-			ResourceName="AssemblyNameContainsSingleQuote"
+			ResourceName="E7312"
 		/>
 	</Target>
 

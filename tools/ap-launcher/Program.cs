@@ -43,6 +43,7 @@ class TestLogger : IToolLog {
 	public int Verbosity => 0;
 	public required ApplePlatform Platform { get; set; }
 	public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+	public MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
 
 	public void Log (string value)
 	{
@@ -61,6 +62,11 @@ class TestLogger : IToolLog {
 
 	public void LogException (Exception ex)
 	{
+		if (ex is AggregateException aggregate) {
+			foreach (var inner in aggregate.Flatten ().InnerExceptions)
+				LogException (inner);
+			return;
+		}
 		Console.Error.WriteLine (ex.ToString ());
 	}
 

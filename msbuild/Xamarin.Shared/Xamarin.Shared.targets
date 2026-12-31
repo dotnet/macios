@@ -18,6 +18,28 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
+	<PropertyGroup>
+		<_AppleMSBuildWarningsAsMessages>$(NoWarn.Replace(',', ';'))</_AppleMSBuildWarningsAsMessages>
+		<_AppleMSBuildWarningsAsErrors>$(WarningsAsErrors.Replace(',', ';'))</_AppleMSBuildWarningsAsErrors>
+		<_AppleMSBuildWarningsNotAsErrors>$(WarningsNotAsErrors.Replace(',', ';'))</_AppleMSBuildWarningsNotAsErrors>
+		<_AppleMSBuildTreatWarningsAsErrors>$(TreatWarningsAsErrors)</_AppleMSBuildTreatWarningsAsErrors>
+	</PropertyGroup>
+
+	<!-- Promote only Apple diagnostics; compiler and trimmer warnings have their own policies. -->
+	<Import Project="$(MSBuildThisFileDirectory)Xamarin.Shared.WarningCodes.props" />
+	<PropertyGroup>
+		<_AppleMSBuildWarningsToPromote>$(_AppleMSBuildWarningsAsErrors)</_AppleMSBuildWarningsToPromote>
+		<_AppleMSBuildWarningsToPromote Condition="'$(_AppleMSBuildTreatWarningsAsErrors)' == 'true'">$(_AppleMSBuildWarningsToPromote);$(_AppleMSBuildWarningCodes)</_AppleMSBuildWarningsToPromote>
+		<_AppleMSBuildWarningsToPromote>$([System.Text.RegularExpressions.Regex]::Replace('$(_AppleMSBuildWarningsToPromote)', '\s+', ''))</_AppleMSBuildWarningsToPromote>
+		<_AppleMSBuildWarningExemptionPattern>$([System.Text.RegularExpressions.Regex]::Replace('$(_AppleMSBuildWarningsNotAsErrors)', '\s+', ''))</_AppleMSBuildWarningExemptionPattern>
+		<_AppleMSBuildWarningExemptionPattern>$([System.Text.RegularExpressions.Regex]::Escape('$(_AppleMSBuildWarningExemptionPattern)').Replace(';', '|'))</_AppleMSBuildWarningExemptionPattern>
+		<_AppleMSBuildWarningsToPromote Condition="'$(_AppleMSBuildTreatWarningsAsErrors)' == 'true' And '$(_AppleMSBuildWarningExemptionPattern)' != ''">$([System.Text.RegularExpressions.Regex]::Replace(';$(_AppleMSBuildWarningsToPromote);', '(?i);(?:$(_AppleMSBuildWarningExemptionPattern))(?=;)', ''))</_AppleMSBuildWarningsToPromote>
+		<!-- MSBuild's logging engine requires these standard property names. -->
+		<MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);$(_AppleMSBuildWarningsAsMessages)</MSBuildWarningsAsMessages>
+		<MSBuildWarningsAsErrors Condition="'$(_AppleMSBuildWarningsToPromote)' != ''">$(MSBuildWarningsAsErrors);$(_AppleMSBuildWarningsToPromote)</MSBuildWarningsAsErrors>
+		<MSBuildWarningsNotAsErrors>$(MSBuildWarningsNotAsErrors);$(_AppleMSBuildWarningsNotAsErrors)</MSBuildWarningsNotAsErrors>
+	</PropertyGroup>
+
 	<!-- Tasks that override built-in tasks to support remoting from VS/Windows -->
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Microsoft.Build.Tasks.Copy" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Microsoft.Build.Tasks.Delete" AssemblyFile="$(_TaskAssemblyName)" />

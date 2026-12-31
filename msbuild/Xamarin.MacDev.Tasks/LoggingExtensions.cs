@@ -106,7 +106,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		public static void LogMessage (this TaskLoggingHelper log, MessageImportance importance, int errorCode, string? fileName, int lineNumber, string message, params object? [] args)
 		{
-			log.LogMessage (null, $"{ErrorPrefix}{errorCode}", null, fileName ?? "MSBuild", lineNumber, 0, 0, 0, importance, message, args);
+			log.LogMessage (null, $"{ErrorPrefix}{errorCode:0000}", null, fileName ?? "MSBuild", lineNumber, 0, 0, 0, importance, message, args);
 		}
 
 		public static bool LogErrorsFromException (this TaskLoggingHelper log, Exception exception, bool showStackTrace = true, bool showDetail = true)

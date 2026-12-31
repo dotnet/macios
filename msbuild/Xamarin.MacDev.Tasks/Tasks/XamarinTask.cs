@@ -462,6 +462,7 @@ namespace Xamarin.MacDev.Tasks {
 
 		#region Xamarin.Bundler.IToolLog
 		Dictionary<int, Xamarin.Bundler.ErrorHelper.WarningLevel>? IToolLog.WarningLevels { get; set; }
+		MSBuildWarningConfiguration? IToolLog.MSBuildWarnings { get; set; }
 
 		void IToolLog.Log (string message)
 		{
@@ -475,7 +476,10 @@ namespace Xamarin.MacDev.Tasks {
 
 		void IToolLog.LogException (Exception exception)
 		{
-			if (exception is ProductException pe) {
+			if (exception is AggregateException aggregate) {
+				foreach (var inner in aggregate.Flatten ().InnerExceptions)
+					((IToolLog) this).LogException (inner);
+			} else if (exception is ProductException pe) {
 				LogDiagnostic (pe);
 			} else {
 				((ICustomLogger) this).LogError ($"Unexpected exception '{GetType ().Name}': {exception.Message}", exception);
@@ -494,18 +498,22 @@ namespace Xamarin.MacDev.Tasks {
 
 		protected void LogDiagnostic (ProductException exception)
 		{
+			var prefix = ((IToolLog) this).MSBuildWarnings?.Prefix ?? LoggingExtensions.ErrorPrefix;
+			var code = $"{prefix}{exception.Code:0000}";
+#pragma warning disable RS0030 // Product diagnostics supply their configured MT or MM code.
 			switch (exception.GetWarningLevel (this)) {
 			case Xamarin.Bundler.ErrorHelper.WarningLevel.Warning:
-				Log.LogWarning (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
+				Log.LogWarning (null, code, null, exception.FileName ?? "MSBuild", exception.LineNumber, 0, 0, 0, exception.Message);
 				break;
 			case Xamarin.Bundler.ErrorHelper.WarningLevel.Error:
-				Log.LogError (exception.Code, exception.FileName, exception.LineNumber, exception.Message);
+				Log.LogError (null, code, null, exception.FileName ?? "MSBuild", exception.LineNumber, 0, 0, 0, exception.Message);
 				break;
 			case Xamarin.Bundler.ErrorHelper.WarningLevel.Disable:
 			default:
-				Log.LogMessage (MessageImportance.Low, exception.Code, exception.FileName, exception.LineNumber, exception.Message);
+				Log.LogMessage (null, code, null, exception.FileName ?? "MSBuild", exception.LineNumber, 0, 0, 0, MessageImportance.Low, exception.Message);
 				break;
 			}
+#pragma warning restore RS0030
 		}
 		#endregion
 	}

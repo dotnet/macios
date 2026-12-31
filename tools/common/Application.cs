@@ -64,6 +64,7 @@ namespace Xamarin.Bundler {
 
 	public partial class Application : IToolLog {
 		public Dictionary<int, ErrorHelper.WarningLevel>? WarningLevels { get; set; }
+		public MSBuildWarningConfiguration? MSBuildWarnings { get; set; }
 		public Cache? Cache;
 		public string AppDirectory = ".";
 		public bool DeadStrip = true;
@@ -579,7 +580,7 @@ namespace Xamarin.Bundler {
 			}
 
 			Optimizations.Initialize (this, out var messages);
-			ErrorHelper.Show (this, messages);
+			ErrorHelper.ThrowIfErrors (this, messages);
 			if (this.Verbosity > 3)
 				this.Log (4, $"Enabled optimizations: {Optimizations}");
 		}
@@ -1017,12 +1018,14 @@ namespace Xamarin.Bundler {
 			ErrorHelper.ParseWarningLevel (this, ErrorHelper.WarningLevel.Disable, "4190"); // The class '{0}' will not be registered because the {1} framework has been deprecated from the {2} SDK.
 		}
 
+		IToolLog? consoleLog;
+
 		IToolLog GetLog ()
 		{
 #if LEGACY_TOOLS
-			return ConsoleLog.Instance;
+			return consoleLog ??= new ConsoleLog (this);
 #else
-			return Configuration.Logger ?? ConsoleLog.Instance;
+			return Configuration.Logger ?? (consoleLog ??= new ConsoleLog (this));
 #endif
 		}
 
@@ -1048,6 +1051,11 @@ namespace Xamarin.Bundler {
 
 		public void LogException (Exception exception)
 		{
+			if (exception is AggregateException aggregate) {
+				foreach (var inner in aggregate.Flatten ().InnerExceptions)
+					LogException (inner);
+				return;
+			}
 			GetLog ().LogException (exception);
 		}
 

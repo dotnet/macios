@@ -76,6 +76,7 @@ namespace Xamarin.Linker {
 		public Application Application { get; private set; }
 
 		public IToolLog Logger { get; private set; }
+		public bool HasReportedErrors { get; private set; }
 
 		public IList<string> RegistrationMethods { get; set; } = new List<string> ();
 		public List<string> NativeCodeToCompileAndLink { get; private set; } = new List<string> ();
@@ -103,6 +104,11 @@ namespace Xamarin.Linker {
 
 		string? user_optimize_flags;
 		bool? trimRegisterAttributes;
+
+		string msbuildNoWarn = "";
+		bool msbuildTreatWarningsAsErrors;
+		string msbuildWarningsAsErrors = "";
+		string msbuildWarningsNotAsErrors = "";
 
 		Dictionary<string, List<MSBuildItem>> msbuild_items = new Dictionary<string, List<MSBuildItem>> ();
 
@@ -422,7 +428,23 @@ namespace Xamarin.Linker {
 					new LoadValue ((key, value) => MSBuildPostProcessOutputFile = value),
 					new SaveValue ((key, storage) => saveNonEmpty (key, MSBuildPostProcessOutputFile, storage))
 				)},
-				{ "NoWarn", ( // we should support '$(NoWarn)' at some point: https://github.com/dotnet/macios/issues/25645
+				{ "MSBuildNoWarn", (
+					new LoadValue ((key, value) => msbuildNoWarn = value),
+					new SaveValue ((key, storage) => saveNonEmpty (key, msbuildNoWarn, storage))
+				)},
+				{ "MSBuildTreatWarningsAsErrors", (
+					new LoadValue ((key, value) => loadBool (key, value, out msbuildTreatWarningsAsErrors)),
+					new SaveValue ((key, storage) => saveOptionalDefaultFalseBool (key, msbuildTreatWarningsAsErrors, storage))
+				)},
+				{ "MSBuildWarningsAsErrors", (
+					new LoadValue ((key, value) => msbuildWarningsAsErrors = value),
+					new SaveValue ((key, storage) => saveNonEmpty (key, msbuildWarningsAsErrors, storage))
+				)},
+				{ "MSBuildWarningsNotAsErrors", (
+					new LoadValue ((key, value) => msbuildWarningsNotAsErrors = value),
+					new SaveValue ((key, storage) => saveNonEmpty (key, msbuildWarningsNotAsErrors, storage))
+				)},
+				{ "NoWarn", (
 					new LoadValue ((key, value) => loadWarningLevel (key, value, ErrorHelper.WarningLevel.Disable)),
 					new SaveValue ((key, storage) => saveWarningLevel (key, storage, ErrorHelper.WarningLevel.Disable))
 				)},
@@ -684,6 +706,8 @@ namespace Xamarin.Linker {
 
 			Profile = new BaseProfile (this);
 			Application = new Application (this);
+			if (log is ConsoleLog)
+				Logger = new ConsoleLog (Application);
 
 			AssemblyResolver = new DotNetResolver (Application);
 			MetadataResolver = new MetadataResolver (AssemblyResolver);
@@ -721,11 +745,23 @@ namespace Xamarin.Linker {
 				}
 			}
 
+			var warningPrefix = ErrorHelper.GetPrefix (Application);
+			ErrorHelper.ConfigureMSBuildWarnings (Application, warningPrefix, msbuildNoWarn, msbuildTreatWarningsAsErrors, msbuildWarningsAsErrors, msbuildWarningsNotAsErrors);
+#if ASSEMBLY_PREPARER
+			ErrorHelper.ConfigureMSBuildWarnings (Logger, warningPrefix, msbuildNoWarn, msbuildTreatWarningsAsErrors, msbuildWarningsAsErrors, msbuildWarningsNotAsErrors);
+			ErrorHelper.GetWarningLevels (Logger)?.Clear ();
+			var warningLevels = ErrorHelper.GetWarningLevels (Application);
+			if (warningLevels is not null) {
+				foreach (var kvp in warningLevels)
+					ErrorHelper.SetWarningLevel (Logger, kvp.Value, kvp.Key);
+			}
+#endif
+
 			// Optimizations.Parse can only be called after setting ErrorHelper.Platform
 			if (!StringUtils.IsNullOrEmpty (user_optimize_flags)) {
 				var messages = new List<ProductException> ();
 				Application.Optimizations.Parse (Application.Platform, user_optimize_flags, messages);
-				ErrorHelper.Show (Application, messages);
+				ErrorHelper.ThrowIfErrors (Application, messages);
 			}
 
 			if (trimRegisterAttributes.HasValue)
@@ -956,11 +992,13 @@ namespace Xamarin.Linker {
 			foreach (var ex in list) {
 				if (ex is ProductException pe) {
 					if (pe.IsError (context.Configuration.Application)) {
+						context.Configuration.HasReportedErrors = true;
 						log.LogError (pe);
 					} else {
 						log.LogWarning (pe);
 					}
 				} else {
+					context.Configuration.HasReportedErrors = true;
 					log.LogException (ex);
 				}
 			}

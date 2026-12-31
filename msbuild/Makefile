@@ -56,7 +56,8 @@ IOS_WINDOWS_TASK_ASSEMBLIES = Xamarin.iOS.Tasks.Windows
 IOS_WINDOWS_DEPENDENCIES = System.Diagnostics.Tracer System.Formats.Asn1 System.Buffers System.Memory System.Numerics.Vectors System.Runtime.CompilerServices.Unsafe System.Security.Cryptography.ProtectedData System.Security.Cryptography.Pkcs Microsoft.Win32.Registry
 
 PROPS_AND_TARGETS = \
-	$(wildcard Xamarin.Shared/*.props)   \
+	Xamarin.Shared/Xamarin.Shared.WarningCodes.props \
+	$(filter-out Xamarin.Shared/Xamarin.Shared.WarningCodes.props,$(wildcard Xamarin.Shared/*.props)) \
 	$(wildcard Xamarin.Shared/*.targets) \
 
 MSBUILD_TASK_ASSEMBLIES += $(TASK_ASSEMBLIES)
@@ -168,6 +169,12 @@ Versions.g.cs: Makefile $(TOP)/Make.config.inc
 	$(Q) printf "\\tpublic const string Branch = \"$(CURRENT_BRANCH)\";\\n" >> $@.tmp
 	$(Q) printf "\\tpublic const string Commit = \"$(CURRENT_HASH)\";\\n" >> $@.tmp
 	$(Q) printf "}\\n" >> $@.tmp
+	$(Q) mv $@.tmp $@
+
+Xamarin.Shared/Xamarin.Shared.WarningCodes.props: Xamarin.Localization.MSBuild/MSBStrings.resx Makefile
+	$(Q) printf '<Project>\n\t<PropertyGroup>\n\t\t<_AppleMSBuildWarningCodes>' > $@.tmp
+	$(Q) sed -nE 's/.*<data name="[EW]([0-9]{4})[a-z]?" .*/MT\1;MM\1;/p' $< | LC_ALL=C sort -u | tr -d '\n' >> $@.tmp
+	$(Q) printf '</_AppleMSBuildWarningCodes>\n\t</PropertyGroup>\n</Project>\n' >> $@.tmp
 	$(Q) mv $@.tmp $@
 
 dotnet:: $(DOTNET_TARGETS)

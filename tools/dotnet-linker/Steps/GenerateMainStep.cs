@@ -193,7 +193,7 @@ namespace Xamarin {
 				throw ErrorHelper.CreateError (2326, Errors.MX2326, string.Join (", ", fileSystemClasses.Select (v => v.Type.FullName).OrderBy (v => v)));
 
 			var fileSystemClass = fileSystemClasses [0];
-			if (!ImplementsFileSystemOperations (fileSystemClass.Type))
+			if (!fileSystemClass.ImplementsOperations)
 				throw ErrorHelper.CreateError (2327, Errors.MX2327, fileSystemClass.Type.FullName);
 			var objcClassName = fileSystemClass.ObjCClassName;
 			var moduleName = "XamarinFSKitExtension";
@@ -249,9 +249,9 @@ namespace Xamarin {
 		}
 
 		// The static registrar has already found all the Objective-C classes in the app, so use those instead of looking through all the types again.
-		List<(TypeDefinition Type, string ObjCClassName)> FindFileSystemClassesFromRegistrar ()
+		List<(TypeDefinition Type, string ObjCClassName, bool ImplementsOperations)> FindFileSystemClassesFromRegistrar ()
 		{
-			var rv = new List<(TypeDefinition Type, string ObjCClassName)> ();
+			var rv = new List<(TypeDefinition Type, string ObjCClassName, bool ImplementsOperations)> ();
 			foreach (var objcType in Configuration.Application.StaticRegistrar.Types.Values) {
 				if (objcType.IsWrapper || objcType.IsProtocol || objcType.IsCategory || objcType.IsModel)
 					continue;
@@ -262,7 +262,9 @@ namespace Xamarin {
 				var baseType = objcType.BaseType;
 				while (baseType is not null) {
 					if (baseType.Type.Is ("FSKit", "FSUnaryFileSystem")) {
-						rv.Add ((type, objcType.ExportedName));
+						// The registrar's protocol list includes interfaces the trimmer removed.
+						var implementsOperations = objcType.AllProtocolsInHierarchy.Any (v => v.Type.Is ("FSKit", "IFSUnaryFileSystemOperations"));
+						rv.Add ((type, objcType.ExportedName, implementsOperations));
 						break;
 					}
 					if (baseType == baseType.BaseType)
@@ -273,10 +275,10 @@ namespace Xamarin {
 			return rv;
 		}
 
-		List<(TypeDefinition Type, string ObjCClassName)> FindFileSystemClassesFromAssemblies ()
+		List<(TypeDefinition Type, string ObjCClassName, bool ImplementsOperations)> FindFileSystemClassesFromAssemblies ()
 		{
 			var registrar = Configuration.Application.StaticRegistrar;
-			var rv = new List<(TypeDefinition Type, string ObjCClassName)> ();
+			var rv = new List<(TypeDefinition Type, string ObjCClassName, bool ImplementsOperations)> ();
 			foreach (var assembly in Configuration.Assemblies) {
 				// Only look in assemblies that reference the platform assembly.
 				if (Configuration.Profile.IsSdkAssembly (assembly))
@@ -294,7 +296,10 @@ namespace Xamarin {
 #endif
 					))
 						continue;
-					rv.Add ((type, registrar.GetExportedTypeName (type, registrar.GetRegisterAttribute (type))));
+					var registerAttribute = registrar.GetRegisterAttribute (type);
+					if (registerAttribute?.IsWrapper == true)
+						continue;
+					rv.Add ((type, registrar.GetExportedTypeName (type, registerAttribute), ImplementsFileSystemOperations (type)));
 				}
 			}
 			return rv;

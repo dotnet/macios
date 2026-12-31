@@ -11,4 +11,9 @@
     <!-- The bundle identifier (aka ApplicationId) for an app extension must be the main app's bundle identifier + ".<something>" -->
     <ApplicationId>com.companyname.macOSApp1.fskitextension</ApplicationId>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-macos") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.macOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

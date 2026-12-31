@@ -1721,7 +1721,7 @@
 				<BridgingHeader>$([MSBuild]::MakeRelative('$(MSBuildProjectDirectory)', $([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '%(_SwiftSource.BridgingHeader)'))))</BridgingHeader>
 			</_SwiftSource>
 			<!-- Generated Swift code (and its bridging header) is created on the Mac, so its paths are already valid there -->
-			<_SwiftSource Include="@(_GeneratedSwiftSource)" />
+			<_SwiftSource Include="@(_GeneratedSwiftSource)" IsGeneratedOnBuildServer="true" />
 			<_SwiftSource Condition="'%(_SwiftSource.ModuleName)' == ''">
 				<ModuleName>$(_SwiftDefaultModuleName)</ModuleName>
 			</_SwiftSource>

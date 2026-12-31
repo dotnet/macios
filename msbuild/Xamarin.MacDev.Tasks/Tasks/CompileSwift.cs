@@ -22,6 +22,8 @@ namespace Xamarin.MacDev.Tasks {
 	// must have the same 'BridgingHeader' and 'AdditionalArguments' metadata.
 	// For each module this also writes a '<OutputDirectory>/<ModuleName>.dependencies' file, which lists the files
 	// (such as headers included from the bridging header) the module depends on, one per line.
+	// Source files with the 'IsGeneratedOnBuildServer=true' metadata (and their bridging headers) are created on the Mac,
+	// so they're not copied to the Mac when building remotely.
 	public class CompileSwift : XamarinTask, ICancelableTask, ITaskCallback {
 		readonly CancellationTokenSource cancellationTokenSource = new ();
 
@@ -58,6 +60,13 @@ namespace Xamarin.MacDev.Tasks {
 		public override bool Execute ()
 		{
 			if (ShouldExecuteRemotely ()) {
+				foreach (var file in GetUserInputFiles ()) {
+					if (!File.Exists (file))
+						Log.LogError (158, file, MSBStrings.E0158, file);
+				}
+				if (Log.HasLoggedErrors)
+					return false;
+
 				// These paths aren't converted automatically when building remotely from Windows.
 				OutputDirectory = OutputDirectory.Replace ('\\', '/');
 				foreach (var source in Sources) {
@@ -233,23 +242,31 @@ namespace Xamarin.MacDev.Tasks {
 			return false;
 		}
 
-		public bool ShouldCopyToBuildServer (ITaskItem item)
+		static bool IsGeneratedOnBuildServer (ITaskItem item) => string.Equals (item.GetMetadata ("IsGeneratedOnBuildServer"), "true", StringComparison.OrdinalIgnoreCase);
+
+		// The user's source files and bridging headers, which must be copied to the Mac when building remotely.
+		IEnumerable<string> GetUserInputFiles ()
 		{
-			// Generated files (such as the Swift code for FSKit extensions) only exist on the Mac, and they
-			// might be empty placeholder files on Windows. Don't overwrite the Mac's version with those.
-			var finfo = new FileInfo (item.ItemSpec);
-			return finfo.Exists && finfo.Length > 0;
+			var userSources = Sources.Where (v => !IsGeneratedOnBuildServer (v)).ToArray ();
+			return userSources
+				.Select (v => v.ItemSpec)
+				.Concat (userSources.Select (v => v.GetMetadata ("BridgingHeader")).Where (v => !string.IsNullOrEmpty (v)).Distinct ());
 		}
+
+		// Generated files (such as the Swift code for FSKit extensions) only exist on the Mac, and they
+		// might be empty placeholder files on Windows. Don't overwrite the Mac's version with those.
+		public bool ShouldCopyToBuildServer (ITaskItem item) => !IsGeneratedOnBuildServer (item);
 
 		public bool ShouldCreateOutputFile (ITaskItem item) => true;
 
 		public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied ()
 		{
-			foreach (var header in Sources.Select (v => v.GetMetadata ("BridgingHeader")).Where (v => !string.IsNullOrEmpty (v)).Distinct ()) {
-				var item = new TaskItem (header);
-				if (ShouldCopyToBuildServer (item))
-					yield return item;
-			}
+			return Sources
+				.Where (v => !IsGeneratedOnBuildServer (v))
+				.Select (v => v.GetMetadata ("BridgingHeader"))
+				.Where (v => !string.IsNullOrEmpty (v))
+				.Distinct ()
+				.Select (v => new TaskItem (v));
 		}
 
 		public void Cancel ()

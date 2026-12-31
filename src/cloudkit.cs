@@ -1448,7 +1448,7 @@ namespace CloudKit {
 		[Export ("longLivedOperationWasPersistedBlock", ArgumentSemantic.Strong)]
 		Action LongLivedOperationWasPersistedCallback { get; set; }
 
-		[NullAllowed]
+		[AllowNull]
 		[Export ("configuration", ArgumentSemantic.Copy)]
 		CKOperationConfiguration Configuration { get; set; }
 
@@ -1463,7 +1463,7 @@ namespace CloudKit {
 		[Export ("operationGroupID")]
 		string OperationGroupId { get; }
 
-		[NullAllowed] // null_resettable
+		[AllowNull] // null_resettable
 		[Export ("defaultConfiguration", ArgumentSemantic.Copy)]
 		CKOperationConfiguration DefaultConfiguration { get; set; }
 

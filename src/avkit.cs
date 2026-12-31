@@ -314,7 +314,7 @@ namespace AVKit {
 		bool RequiresFullSubtitles { get; set; }
 		#endregion
 
-		[NullAllowed]
+		[AllowNull]
 		[NoiOS, NoMac]
 		[NoMacCatalyst]
 		[Export ("contentProposalViewController", ArgumentSemantic.Assign)]
@@ -382,7 +382,7 @@ namespace AVKit {
 
 		[TV (15, 0), NoMac, NoiOS, NoMacCatalyst]
 		[Export ("infoViewActions", ArgumentSemantic.Copy)]
-		[NullAllowed]
+		[AllowNull]
 		UIAction [] InfoViewActions { get; set; }
 
 		[TV (15, 0), NoMac, NoiOS, NoMacCatalyst]
@@ -962,7 +962,7 @@ namespace AVKit {
 		NSObject WeakDelegate { get; set; }
 
 		[NoMac]
-		[Export ("activeTintColor", ArgumentSemantic.Assign), NullAllowed]
+		[Export ("activeTintColor", ArgumentSemantic.Assign), AllowNull]
 		UIColor ActiveTintColor { get; set; }
 
 		[NoiOS, NoMac, NoMacCatalyst]

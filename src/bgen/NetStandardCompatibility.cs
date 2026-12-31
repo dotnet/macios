@@ -3,6 +3,10 @@
 
 #if !NET
 namespace System.Diagnostics.CodeAnalysis {
+	[AttributeUsage (AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.Property, Inherited = false)]
+	public sealed class AllowNullAttribute : Attribute {
+	}
+
 	[AttributeUsage (AttributeTargets.All, Inherited = false)]
 	public sealed class ExperimentalAttribute : Attribute {
 		public ExperimentalAttribute (string diagnosticId)

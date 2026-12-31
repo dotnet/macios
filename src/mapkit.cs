@@ -799,7 +799,7 @@ namespace MapKit {
 		void SetCameraZoomRange ([NullAllowed] MKMapCameraZoomRange cameraZoomRange, bool animated);
 
 		[Export ("cameraZoomRange", ArgumentSemantic.Copy)]
-		[NullAllowed]
+		[AllowNull]
 		MKMapCameraZoomRange CameraZoomRange { get; set; }
 
 		[NullAllowed, Export ("cameraBoundary", ArgumentSemantic.Copy)]
@@ -1162,7 +1162,7 @@ namespace MapKit {
 		/// <remarks>To be added.</remarks>
 		[Appearance]
 		[Export ("pinTintColor")]
-		[NullAllowed]
+		[AllowNull]
 		UIColor PinTintColor { get; set; }
 
 		[Static, Export ("redPinColor")]
@@ -1990,7 +1990,7 @@ namespace MapKit {
 		double DistanceFromString (string distance);
 
 		[Export ("locale", ArgumentSemantic.Copy)]
-		[NullAllowed]
+		[AllowNull]
 		NSLocale Locale { get; set; }
 
 		[Export ("units", ArgumentSemantic.Assign)]

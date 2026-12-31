@@ -2166,7 +2166,7 @@ namespace AudioToolbox {
 		public Span<AudioBuffer> AsSpan ()
 		{
 			var count = checked((int) Count);
-			return count == 0 ? Span<AudioBuffer>.Empty : new Span<AudioBuffer> (GetBuffer (0), count);
+			return count == 0 ? Span<AudioBuffer>.Empty : new Span<AudioBuffer> (GetBufferPointer (0), count);
 		}
 
 		/// <summary>Returns a read-only span over the audio buffer descriptors in this list.</summary>
@@ -2179,10 +2179,16 @@ namespace AudioToolbox {
 		/// </remarks>
 		public ReadOnlySpan<AudioBuffer> AsReadOnlySpan () => AsSpan ();
 
-		/// <summary>Return a pointer to the <see cref="AudioBuffer" /> at the specified index.</summary>
+#if !XAMCORE_5_0
+		/// <summary>Returns a pointer to the <see cref="AudioBuffer" /> at the specified index. Use <see cref="AsSpan" /> or <see cref="AsReadOnlySpan" /> instead.</summary>
 		/// <param name="index">The index of the <see cref="AudioBuffer" /> to retrieve.</param>
 		/// <returns>A pointer to the <see cref="AudioBuffer" /> at the specified index.</returns>
-		public AudioBuffer* GetBuffer (int index)
+		[Obsolete ("Use 'AsSpan' or 'AsReadOnlySpan' instead.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
+		public AudioBuffer* GetBuffer (int index) => GetBufferPointer (index);
+#endif
+
+		AudioBuffer* GetBufferPointer (int index)
 		{
 			if (index < 0 || index >= Count)
 				throw new ArgumentOutOfRangeException (nameof (index));

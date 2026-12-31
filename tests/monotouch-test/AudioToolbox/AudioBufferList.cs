@@ -31,9 +31,9 @@ namespace MonoTouchFixtures.AudioToolbox {
 					Assert.That (readOnly [i].DataByteSize, Is.EqualTo ((i + 1) * 100), $"Size #{i}");
 					Assert.That (readOnly [i].Data, Is.EqualTo ((IntPtr) ((i + 1) * 1000)), $"Data #{i}");
 					fixed (AudioBuffer* element = &writable [i])
-						Assert.That ((IntPtr) element, Is.EqualTo ((IntPtr) list->GetBuffer (i)), $"Address #{i}");
+						Assert.That ((IntPtr) element, Is.EqualTo (memory + IntPtr.Size + i * sizeof (AudioBuffer)), $"Address #{i}");
 				}
-				list->GetBuffer (1)->NumberChannels = 42;
+				((AudioBuffer*) ((byte*) memory + IntPtr.Size)) [1].NumberChannels = 42;
 				Assert.That (readOnly [1].NumberChannels, Is.EqualTo (42), "Native mutation");
 				Assert.Throws<IndexOutOfRangeException> (() => { _ = list->AsSpan () [-1]; }, "Negative writable index");
 				Assert.Throws<IndexOutOfRangeException> (() => { _ = list->AsSpan () [3]; }, "Writable upper bound");
@@ -48,6 +48,8 @@ namespace MonoTouchFixtures.AudioToolbox {
 			}
 		}
 
+#if !XAMCORE_5_0
+#pragma warning disable CS0618 // Test the legacy pointer API.
 		[Test]
 		public unsafe void Usage ()
 		{
@@ -87,5 +89,7 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (nptr [1 + 2 * 2 + 1], Is.EqualTo ((nint) 3000), "3000"); // Data
 			}
 		}
+#pragma warning restore CS0618
+#endif
 	}
 }

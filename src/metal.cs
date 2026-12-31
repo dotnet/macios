@@ -6093,13 +6093,19 @@ namespace Metal {
 		NSUrl Url { get; set; }
 	}
 
+	/// <summary>Describes the configuration of a blit pass.</summary>
+	/// <remarks>Pass the descriptor to <see cref="IMTLCommandBuffer.CreateBlitCommandEncoder(MTLBlitPassDescriptor)" /> to create a blit command encoder.</remarks>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLBlitPassDescriptor : NSCopying {
+		/// <summary>Creates a new blit pass descriptor with default values.</summary>
+		/// <returns>A new blit pass descriptor with default values.</returns>
 		[Static]
 		[Export ("blitPassDescriptor")]
 		MTLBlitPassDescriptor Create ();
 
+		/// <summary>Gets the sample buffer attachments that describe where the blit pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the blit pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLBlitPassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}

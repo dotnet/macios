@@ -13210,7 +13210,6 @@ M:Metal.MTLArrayType.ElementArrayType
 M:Metal.MTLArrayType.ElementStructType
 M:Metal.MTLBlitCommandEncoder_Extensions.GetTextureAccessCounters(Metal.IMTLBlitCommandEncoder,Metal.IMTLTexture,Metal.MTLRegion,System.UIntPtr,System.UIntPtr,System.Boolean,Metal.IMTLBuffer,System.UIntPtr)
 M:Metal.MTLBlitCommandEncoder_Extensions.ResetTextureAccessCounters(Metal.IMTLBlitCommandEncoder,Metal.IMTLTexture,Metal.MTLRegion,System.UIntPtr,System.UIntPtr)
-M:Metal.MTLBlitPassDescriptor.Create
 M:Metal.MTLBuffer_Extensions.GetGpuAddress(Metal.IMTLBuffer)
 M:Metal.MTLCaptureManager.CreateNewCaptureScope(Metal.IMTL4CommandQueue)
 M:Metal.MTLCaptureManager.CreateNewCaptureScope(Metal.IMTLCommandQueue)
@@ -35790,7 +35789,6 @@ P:Metal.MTLAttributeDescriptor.BufferIndex
 P:Metal.MTLAttributeDescriptor.Format
 P:Metal.MTLAttributeDescriptor.Offset
 P:Metal.MTLBinaryArchiveDescriptor.Url
-P:Metal.MTLBlitPassDescriptor.SampleBufferAttachments
 P:Metal.MTLBufferLayoutDescriptor.StepFunction
 P:Metal.MTLBufferLayoutDescriptor.StepRate
 P:Metal.MTLBufferLayoutDescriptor.Stride
@@ -48034,7 +48032,6 @@ T:Metal.MTLArchitecture
 T:Metal.MTLAttribute
 T:Metal.MTLAttributeDescriptor
 T:Metal.MTLBinaryArchiveDescriptor
-T:Metal.MTLBlitPassDescriptor
 T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor

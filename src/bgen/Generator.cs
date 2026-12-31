@@ -728,7 +728,7 @@ public partial class Generator : IMemberGatherer {
 					var refname = $"__xamarin_pref{pi.Position}";
 					var isNSObject = IsNSObject (nt) && !IsProtocolInterface (nt);
 					if (pi.IsOut)
-						convert.AppendLine ($"{TypeManager.RenderType (nt)} {refname};");
+						convert.AppendLine ($"{TypeManager.RenderType (nt)}{(AttributeManager.IsNullable (pi) ? "?" : "")} {refname};");
 					else if (isForced)
 						convert.AppendLine ($"var {refname} = Runtime.GetINativeObject<{TypeManager.RenderType (nt)}> ({safe_name} is not null ? *{safe_name} : NativeHandle.Zero, true, {(isForcedOwns ? "true" : "false")})!;");
 					else if (isNSObject)

@@ -630,6 +630,7 @@ namespace Test {
 		public void BlockObjectMarshalling (Profile profile)
 		{
 			var bgen = BuildFile (profile, "block-object-marshalling.cs");
+			Assert.That (bgen.Output.ToString (), Does.Not.Contain ("warning CS8600"), "Nullable out callback");
 			var trampolines = bgen.ApiAssembly.MainModule.GetType ("ObjCRuntime", "Trampolines");
 			foreach (var handler in new [] { "ErrorHandler", "OutErrorHandler", "BoundObjectHandler", "ForcedObjectHandler", "ForcedOwnedObjectHandler", "NativeObjectHandler", "ProtocolHandler" }) {
 				var trampoline = trampolines.NestedTypes.Single (v => v.Name == $"SD{handler}");

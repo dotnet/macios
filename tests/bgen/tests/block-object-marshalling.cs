@@ -7,7 +7,7 @@ using ObjCRuntime;
 
 namespace BlockObjectMarshalling {
 	delegate NSData ErrorHandler (NSObject reply, ref NSError error);
-	delegate NSData OutErrorHandler (out NSError error);
+	delegate NSData OutErrorHandler ([NullAllowed] out NSError error);
 	delegate Callbacks BoundObjectHandler (ref Callbacks value);
 	delegate NSError ForcedObjectHandler ([ForcedType] ref NSError value);
 	delegate Callbacks ForcedOwnedObjectHandler ([ForcedType (true)] ref Callbacks value);

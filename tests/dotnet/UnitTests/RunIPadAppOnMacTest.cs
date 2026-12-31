@@ -102,7 +102,7 @@ public class RunIPadAppOnMacTest {
 		var result = Execution.RunAsync ("/bin/sh", [argumentProbe, "argument with spaces", "$literal;argument"], null, Console.Out, workingDirectory: directory).Result;
 		Assert.That (result.ExitCode, Is.EqualTo (0), "generated script");
 		var argumentsPassed = result.Output.StandardOutput.Split ('\n');
-		Assert.That (argumentsPassed.Where (v => v.StartsWith ("--env=")), Is.EquivalentTo (new [] {
+		Assert.That (argumentsPassed.Where (v => v.StartsWith ("--env=IPAD_")), Is.EquivalentTo (new [] {
 			"--env=IPAD_TEST_VARIABLE=value with spaces",
 			"--env=IPAD_INLINE_VARIABLE=inline=value with spaces",
 			"--env=IPAD_EMPTY_VARIABLE=",

@@ -81,6 +81,37 @@ namespace MonoTouchFixtures.AudioUnit {
 		}
 
 		[Test]
+		public void GetOSWorkgroup ()
+		{
+			TestRuntime.AssertXcodeVersion (12, 0);
+			// The iOS/tvOS simulators don't provide a workgroup for I/O units.
+			TestRuntime.AssertNotSimulator ();
+			var cd = new AudioComponentDescription () {
+				ComponentType = AudioComponentType.Output,
+#if MONOMAC
+				ComponentSubType = AudioUnitSubType.HalOutput,
+#else
+				ComponentSubType = (AudioUnitSubType) AudioTypeOutput.Remote,
+#endif
+				ComponentManufacturer = AudioComponentManufacturerType.Apple,
+			};
+			using var au = new AUAudioUnit (cd, out var error);
+			Assert.That (error, Is.Null, "error");
+			Assert.That (au, Is.Not.Null, "au");
+
+			var wg = AUAudioUnit_AUAudioInputOutputUnit.GetOSWorkgroup (au);
+			Assert.That (wg, Is.Not.Null, "workgroup");
+			Assert.That (wg.IsCancelled, Is.False, "IsCancelled");
+			wg.Dispose ();
+
+			// disposing the wrapper must not invalidate the unit's own workgroup
+			var wg2 = AUAudioUnit_AUAudioInputOutputUnit.GetOSWorkgroup (au);
+			Assert.That (wg2, Is.Not.Null, "workgroup 2");
+			Assert.That (wg2.IsCancelled, Is.False, "IsCancelled 2");
+			wg2.Dispose ();
+		}
+
+		[Test]
 		public unsafe void TestSizeOf ()
 		{
 			Assert.That (Marshal.SizeOf<AudioFormat> (), Is.EqualTo (sizeof (AudioFormat)));

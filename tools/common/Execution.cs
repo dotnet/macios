@@ -168,13 +168,19 @@ namespace Xamarin.Utils {
 
 		public Task<Execution> RunAsync ()
 		{
+			return RunAsync (new ProcessStartInfo {
+				FileName = FileName,
+				Arguments = Arguments is not null ? StringUtils.FormatArguments (Arguments) : "",
+			});
+		}
+
+		public Task<Execution> RunAsync (ProcessStartInfo startInfo)
+		{
 			var tcs = new TaskCompletionSource<Execution> ();
 			var lockobj = new object ();
 
 			try {
-				var p = new Process ();
-				p.StartInfo.FileName = FileName;
-				p.StartInfo.Arguments = Arguments is not null ? StringUtils.FormatArguments (Arguments) : "";
+				var p = new Process { StartInfo = startInfo };
 				p.StartInfo.UseShellExecute = false;
 				p.StartInfo.RedirectStandardInput = CloseStandardInput;
 				p.StartInfo.RedirectStandardOutput = true;
@@ -218,7 +224,7 @@ namespace Xamarin.Utils {
 						var stdoutThread = StartOutputThread (tcs, lockobj, p.StandardOutput, StandardOutputLineCallback, $"StandardOutput reader for {p.StartInfo.FileName} (PID: {pid})");
 						var stderrThread = StartOutputThread (tcs, lockobj, p.StandardError, StandardErrorLineCallback, $"StandardError reader for {p.StartInfo.FileName} (PID: {pid})");
 
-						CancellationToken?.Register (() => {
+						using var cancellationRegistration = CancellationToken?.Register (() => {
 							// Don't call tcs.TrySetCanceled, that won't return an Execution result to the caller.
 							try {
 								Log?.WriteLine ($"Command '{p.StartInfo.FileName} {p.StartInfo.Arguments}' (pid: {pid}) was cancelled, and will be killed.");

@@ -120,6 +120,7 @@ namespace Xamarin.Utils {
 
 		// Quote input for a POSIX shell, using single quotes.
 		// An apostrophe can't be escaped inside single quotes, so end the quoted string, add a double-quoted apostrophe, and start a new quoted string.
+		// This doesn't add any backslashes (unlike Quote), because MSBuild may turn backslashes into slashes when it handles the result.
 		public static string QuoteForShell (string f)
 		{
 			return "'" + f.Replace ("'", "'\"'\"'") + "'";

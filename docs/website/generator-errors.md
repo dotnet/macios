@@ -421,6 +421,11 @@ instead. Arrays and other reference types used in `[BindAs]` do not need a
 nullable value type. String-backed smart enums are also excluded because enum
 constants can represent native null values.
 
+### <a name='BI1139'/>BI1139: The indexer '\*.\*' must be an instance member with [Wrap] on each accessor (or [NotImplemented] on the setter), and must not have [Export], [Field], or property-level [Wrap] attributes.
+
+Bind the underlying Objective-C methods separately and use accessor-level
+`[Wrap]` attributes to expose them through an instance indexer.
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

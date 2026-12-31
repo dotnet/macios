@@ -807,7 +807,7 @@ public class AttributeManager {
 	// depth-first traversal order:
 	//   0 = oblivious, 1 = not nullable, 2 = nullable
 	// For example, Action<NSObject?, NSError?> would have bytes [1, 2, 2].
-	public byte []? GetNullabilityBytes (ICustomAttributeProvider? provider)
+	public byte []? GetNullabilityBytes (ICustomAttributeProvider? provider, bool includeContext = false)
 	{
 		var attributes = GetAttributes (provider);
 		if (attributes is null) {
@@ -835,6 +835,17 @@ public class AttributeManager {
 							return result;
 						}
 					}
+				}
+			}
+		}
+
+		if (includeContext) {
+			var member = provider is ParameterInfo parameter ? parameter.Member : provider as MemberInfo;
+			for (; member is not null; member = member.DeclaringType) {
+				foreach (var attribute in GetAttributes (member)) {
+					if (attribute.GetAttributeType ().FullName == "System.Runtime.CompilerServices.NullableContextAttribute" &&
+						attribute.ConstructorArguments.Count == 1 && attribute.ConstructorArguments [0].Value is byte context)
+						return new [] { context };
 				}
 			}
 		}

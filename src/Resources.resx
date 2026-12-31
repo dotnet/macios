@@ -668,4 +668,8 @@
 	<data name="BI1136" xml:space="preserve">
 		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
 	</data>
+
+	<data name="BI1139" xml:space="preserve">
+		<value>The indexer '{0}.{1}' must be an instance member with [Wrap] on each accessor (or [NotImplemented] on the setter), and must not have [Export], [Field], or property-level [Wrap] attributes.</value>
+	</data>
 </root>

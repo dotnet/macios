@@ -35809,17 +35809,14 @@ P:Metal.MTLAttribute.Name
 P:Metal.MTLAttributeDescriptor.BufferIndex
 P:Metal.MTLAttributeDescriptor.Format
 P:Metal.MTLAttributeDescriptor.Offset
-P:Metal.MTLAttributeDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLBinaryArchiveDescriptor.Url
 P:Metal.MTLBlitPassDescriptor.SampleBufferAttachments
 P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
 P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.SampleBuffer
 P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
-P:Metal.MTLBlitPassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLBufferLayoutDescriptor.StepFunction
 P:Metal.MTLBufferLayoutDescriptor.StepRate
 P:Metal.MTLBufferLayoutDescriptor.Stride
-P:Metal.MTLBufferLayoutDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLCaptureDescriptor.CaptureObject
 P:Metal.MTLCaptureDescriptor.Destination
 P:Metal.MTLCaptureDescriptor.OutputUrl
@@ -35853,7 +35850,6 @@ P:Metal.MTLComputePassDescriptor.SampleBufferAttachments
 P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
 P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.SampleBuffer
 P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
-P:Metal.MTLComputePassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLComputePipelineDescriptor.BinaryArchives
 P:Metal.MTLComputePipelineDescriptor.Buffers
 P:Metal.MTLComputePipelineDescriptor.ComputeFunction
@@ -36031,7 +36027,6 @@ P:Metal.MTLRenderPassAttachmentDescriptor.StoreAction
 P:Metal.MTLRenderPassAttachmentDescriptor.StoreActionOptions
 P:Metal.MTLRenderPassAttachmentDescriptor.Texture
 P:Metal.MTLRenderPassColorAttachmentDescriptor.ClearColor
-P:Metal.MTLRenderPassColorAttachmentDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLRenderPassDepthAttachmentDescriptor.ClearDepth
 P:Metal.MTLRenderPassDepthAttachmentDescriptor.DepthResolveFilter
 P:Metal.MTLRenderPassDescriptor.ColorAttachments
@@ -36055,7 +36050,6 @@ P:Metal.MTLRenderPassSampleBufferAttachmentDescriptor.EndOfVertexSampleIndex
 P:Metal.MTLRenderPassSampleBufferAttachmentDescriptor.SampleBuffer
 P:Metal.MTLRenderPassSampleBufferAttachmentDescriptor.StartOfFragmentSampleIndex
 P:Metal.MTLRenderPassSampleBufferAttachmentDescriptor.StartOfVertexSampleIndex
-P:Metal.MTLRenderPassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLRenderPassStencilAttachmentDescriptor.ClearStencil
 P:Metal.MTLRenderPassStencilAttachmentDescriptor.StencilResolveFilter
 P:Metal.MTLRenderPipelineColorAttachmentDescriptor.AlphaBlendOperation
@@ -36066,7 +36060,6 @@ P:Metal.MTLRenderPipelineColorAttachmentDescriptor.RgbBlendOperation
 P:Metal.MTLRenderPipelineColorAttachmentDescriptor.SourceAlphaBlendFactor
 P:Metal.MTLRenderPipelineColorAttachmentDescriptor.SourceRgbBlendFactor
 P:Metal.MTLRenderPipelineColorAttachmentDescriptor.WriteMask
-P:Metal.MTLRenderPipelineColorAttachmentDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLRenderPipelineDescriptor.BinaryArchives
 P:Metal.MTLRenderPipelineDescriptor.ColorAttachments
 P:Metal.MTLRenderPipelineDescriptor.DepthAttachmentPixelFormat
@@ -36114,7 +36107,6 @@ P:Metal.MTLResourceStatePassDescriptor.SampleBufferAttachments
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.SampleBuffer
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
-P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLResourceViewPoolDescriptor.Label
 P:Metal.MTLResourceViewPoolDescriptor.ResourceViewCount
 P:Metal.MTLSamplerDescriptor.BorderColor
@@ -36210,7 +36202,6 @@ P:Metal.MTLTextureViewDescriptor.SliceRange
 P:Metal.MTLTextureViewDescriptor.Swizzle
 P:Metal.MTLTextureViewDescriptor.TextureType
 P:Metal.MTLTileRenderPipelineColorAttachmentDescriptor.PixelFormat
-P:Metal.MTLTileRenderPipelineColorAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLTileRenderPipelineDescriptor.BinaryArchives
 P:Metal.MTLTileRenderPipelineDescriptor.ColorAttachments
 P:Metal.MTLTileRenderPipelineDescriptor.Label
@@ -36232,11 +36223,9 @@ P:Metal.MTLVertexAttribute.Name
 P:Metal.MTLVertexAttributeDescriptor.BufferIndex
 P:Metal.MTLVertexAttributeDescriptor.Format
 P:Metal.MTLVertexAttributeDescriptor.Offset
-P:Metal.MTLVertexAttributeDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLVertexBufferLayoutDescriptor.StepFunction
 P:Metal.MTLVertexBufferLayoutDescriptor.StepRate
 P:Metal.MTLVertexBufferLayoutDescriptor.Stride
-P:Metal.MTLVertexBufferLayoutDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLVertexDescriptor.Attributes
 P:Metal.MTLVertexDescriptor.Layouts
 P:Metal.MTLVisibleFunctionTableDescriptor.FunctionCount

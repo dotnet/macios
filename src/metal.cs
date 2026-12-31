@@ -269,6 +269,16 @@ namespace Metal {
 
 	[BaseType (typeof (NSObject))]
 	interface MTLBufferLayoutDescriptorArray {
+		/// <summary>Gets or sets the buffer layout descriptor at the specified index.</summary>
+		/// <value>The buffer layout descriptor at the specified index.</value>
+		/// <param name="idx">The index of the buffer layout descriptor to get or set.</param>
+		MTLBufferLayoutDescriptor this [nuint idx] {
+			[Wrap ("ObjectAtIndexedSubscript (idx)")]
+			get;
+			[Wrap ("SetObject (value, idx)")]
+			set;
+		}
+
 		[Internal]
 		[Export ("objectAtIndexedSubscript:")]
 		MTLBufferLayoutDescriptor ObjectAtIndexedSubscript (nuint index);
@@ -2617,6 +2627,16 @@ namespace Metal {
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPipelineColorAttachmentDescriptorArray {
 
+		/// <summary>Gets or sets the render pipeline color attachment descriptor at the specified index.</summary>
+		/// <value>The render pipeline color attachment descriptor at the specified index.</value>
+		/// <param name="idx">The index of the color attachment descriptor to get or set.</param>
+		MTLRenderPipelineColorAttachmentDescriptor this [nint idx] {
+			[Wrap ("ObjectAtIndexedSubscript ((nuint) idx)")]
+			get;
+			[Wrap ("SetObject (value, (nuint) idx)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:"), Internal]
 		MTLRenderPipelineColorAttachmentDescriptor ObjectAtIndexedSubscript (nuint attachmentIndex);
 
@@ -2794,6 +2814,16 @@ namespace Metal {
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexBufferLayoutDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexBufferLayoutDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLVertexBufferLayoutDescriptorArray {
+		/// <summary>Gets or sets the vertex buffer layout descriptor at the specified index.</summary>
+		/// <value>The vertex buffer layout descriptor at the specified index.</value>
+		/// <param name="idx">The index of the vertex buffer layout descriptor to get or set.</param>
+		MTLVertexBufferLayoutDescriptor this [nint idx] {
+			[Wrap ("ObjectAtIndexedSubscript ((nuint) idx)")]
+			get;
+			[Wrap ("SetObject (value, (nuint) idx)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:"), Internal]
 		MTLVertexBufferLayoutDescriptor ObjectAtIndexedSubscript (nuint index);
 
@@ -2845,6 +2875,16 @@ namespace Metal {
 
 	[BaseType (typeof (NSObject))]
 	interface MTLAttributeDescriptorArray {
+		/// <summary>Gets or sets the attribute descriptor at the specified index.</summary>
+		/// <value>The attribute descriptor at the specified index.</value>
+		/// <param name="idx">The index of the attribute descriptor to get or set.</param>
+		MTLAttributeDescriptor this [nuint idx] {
+			[Wrap ("ObjectAtIndexedSubscript (idx)")]
+			get;
+			[Wrap ("SetObject (value, idx)")]
+			set;
+		}
+
 		[Internal]
 		[Export ("objectAtIndexedSubscript:")]
 		MTLAttributeDescriptor ObjectAtIndexedSubscript (nuint index);
@@ -2874,6 +2914,16 @@ namespace Metal {
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLVertexAttributeDescriptorArray_Ref/index.html">Apple documentation for <c>MTLVertexAttributeDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLVertexAttributeDescriptorArray {
+		/// <summary>Gets or sets the vertex attribute descriptor at the specified index.</summary>
+		/// <value>The vertex attribute descriptor at the specified index.</value>
+		/// <param name="idx">The index of the vertex attribute descriptor to get or set.</param>
+		MTLVertexAttributeDescriptor this [nint idx] {
+			[Wrap ("ObjectAtIndexedSubscript ((nuint) idx)")]
+			get;
+			[Wrap ("SetObject (value, (nuint) idx)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:"), Internal]
 		MTLVertexAttributeDescriptor ObjectAtIndexedSubscript (nuint index);
 
@@ -4320,6 +4370,16 @@ namespace Metal {
 	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassColorAttachmentDescriptorArray_Ref/index.html">Apple documentation for <c>MTLRenderPassColorAttachmentDescriptorArray</c></related>
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassColorAttachmentDescriptorArray {
+		/// <summary>Gets or sets the render pass color attachment descriptor at the specified index.</summary>
+		/// <value>The render pass color attachment descriptor at the specified index.</value>
+		/// <param name="idx">The index of the color attachment descriptor to get or set.</param>
+		MTLRenderPassColorAttachmentDescriptor this [nint idx] {
+			[Wrap ("ObjectAtIndexedSubscript ((nuint) idx)")]
+			get;
+			[Wrap ("SetObject (value, (nuint) idx)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:"), Internal]
 		MTLRenderPassColorAttachmentDescriptor ObjectAtIndexedSubscript (nuint attachmentIndex);
 
@@ -4923,6 +4983,16 @@ namespace Metal {
 	/// <summary>An array of buffer mutability descriptors.</summary>
 	[BaseType (typeof (NSObject))]
 	interface MTLPipelineBufferDescriptorArray {
+		/// <summary>Gets or sets the pipeline buffer descriptor at the specified index.</summary>
+		/// <value>The buffer descriptor at the specified index.</value>
+		/// <param name="index">The index of the buffer descriptor to get or set.</param>
+		MTLPipelineBufferDescriptor this [nuint index] {
+			[Wrap ("GetObject (index)")]
+			get;
+			[Wrap ("SetObject (value, index)")]
+			set;
+		}
+
 		[Internal]
 		[Export ("objectAtIndexedSubscript:")]
 		MTLPipelineBufferDescriptor GetObject (nuint bufferIndex);
@@ -5141,6 +5211,18 @@ namespace Metal {
 	[TV (14, 5)]
 	[BaseType (typeof (NSObject))]
 	interface MTLTileRenderPipelineColorAttachmentDescriptorArray {
+#if IOS
+		/// <summary>Gets or sets the tile render pipeline color attachment descriptor at the specified index.</summary>
+		/// <value>The tile render pipeline color attachment descriptor at the specified index.</value>
+		/// <param name="index">The index of the color attachment descriptor to get or set.</param>
+		MTLTileRenderPipelineColorAttachmentDescriptor this [nuint index] {
+			[Wrap ("GetObject (index)")]
+			get;
+			[Wrap ("SetObject (value, index)")]
+			set;
+		}
+#endif
+
 		[Internal]
 		[Export ("objectAtIndexedSubscript:")]
 		MTLTileRenderPipelineColorAttachmentDescriptor GetObject (nuint attachmentIndex);
@@ -6107,6 +6189,16 @@ namespace Metal {
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLBlitPassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Gets or sets the blit pass sample buffer attachment descriptor at the specified index.</summary>
+		/// <value>The blit pass sample buffer attachment descriptor at the specified index.</value>
+		/// <param name="i">The index of the sample buffer attachment descriptor to get or set.</param>
+		MTLBlitPassSampleBufferAttachmentDescriptor this [nuint i] {
+			[Wrap ("GetObject (i)")]
+			get;
+			[Wrap ("SetObject (value, i)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:")]
 		MTLBlitPassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
@@ -6164,6 +6256,16 @@ namespace Metal {
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLComputePassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Gets or sets the compute pass sample buffer attachment descriptor at the specified index.</summary>
+		/// <value>The compute pass sample buffer attachment descriptor at the specified index.</value>
+		/// <param name="i">The index of the sample buffer attachment descriptor to get or set.</param>
+		MTLComputePassSampleBufferAttachmentDescriptor this [nuint i] {
+			[Wrap ("GetObject (i)")]
+			get;
+			[Wrap ("SetObject (value, i)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:")]
 		MTLComputePassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
@@ -6366,6 +6468,16 @@ namespace Metal {
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLRenderPassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Gets or sets the render pass sample buffer attachment descriptor at the specified index.</summary>
+		/// <value>The render pass sample buffer attachment descriptor at the specified index.</value>
+		/// <param name="i">The index of the sample buffer attachment descriptor to get or set.</param>
+		MTLRenderPassSampleBufferAttachmentDescriptor this [nuint i] {
+			[Wrap ("GetObject (i)")]
+			get;
+			[Wrap ("SetObject (value, i)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:")]
 		MTLRenderPassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 
@@ -6408,6 +6520,16 @@ namespace Metal {
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLResourceStatePassSampleBufferAttachmentDescriptorArray {
+		/// <summary>Gets or sets the resource state pass sample buffer attachment descriptor at the specified index.</summary>
+		/// <value>The resource state pass sample buffer attachment descriptor at the specified index.</value>
+		/// <param name="i">The index of the sample buffer attachment descriptor to get or set.</param>
+		MTLResourceStatePassSampleBufferAttachmentDescriptor this [nuint i] {
+			[Wrap ("GetObject (i)")]
+			get;
+			[Wrap ("SetObject (value, i)")]
+			set;
+		}
+
 		[Export ("objectAtIndexedSubscript:")]
 		MTLResourceStatePassSampleBufferAttachmentDescriptor GetObject (nuint attachmentIndex);
 

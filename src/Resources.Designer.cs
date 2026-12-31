@@ -1271,5 +1271,14 @@ namespace bgen {
                 return ResourceManager.GetString("BI1136", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The indexer &apos;{0}.{1}&apos; must be an instance member with [Wrap] on each accessor (or [NotImplemented] on the setter), and must not have [Export], [Field], or property-level [Wrap] attributes..
+        /// </summary>
+        internal static string BI1139 {
+            get {
+                return ResourceManager.GetString("BI1139", resourceCulture);
+            }
+        }
     }
 }

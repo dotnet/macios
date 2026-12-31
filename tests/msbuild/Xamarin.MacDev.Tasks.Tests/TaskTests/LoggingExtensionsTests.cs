@@ -1,11 +1,29 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System;
+
 using NUnit.Framework;
+
+using Xamarin.Bundler;
 
 namespace Xamarin.MacDev.Tasks {
 	[TestFixture]
 	public class LoggingExtensionsTests : TestBase {
+		[Test]
+		public void AggregateDiagnostics ()
+		{
+			var task = CreateTask<GenerateBundleName> ();
+			((IToolLog) task).LogException (new AggregateException (
+				new ProductException (137, false, "Test warning"),
+				new AggregateException (new ProductException (7194, true, "Test error"))));
+
+			Assert.That (Engine.Logger.WarningsEvents, Has.Count.EqualTo (1), "Warnings");
+			Assert.That (Engine.Logger.WarningsEvents [0].Code, Is.EqualTo ("MT0137"), "Warning code");
+			Assert.That (Engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "Errors");
+			Assert.That (Engine.Logger.ErrorEvents [0].Code, Is.EqualTo ("MT7194"), "Error code");
+		}
+
 		[TestCase (137, "MT0137")]
 		[TestCase (7194, "MT7194")]
 		public void DiagnosticCodes (int code, string expectedCode)

@@ -1051,6 +1051,11 @@ namespace Xamarin.Bundler {
 
 		public void LogException (Exception exception)
 		{
+			if (exception is AggregateException aggregate) {
+				foreach (var inner in aggregate.Flatten ().InnerExceptions)
+					LogException (inner);
+				return;
+			}
 			GetLog ().LogException (exception);
 		}
 

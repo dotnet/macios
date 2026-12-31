@@ -231,6 +231,11 @@ class TestLogger : IToolLog {
 
 	public void LogException (Exception ex)
 	{
+		if (ex is AggregateException aggregate) {
+			foreach (var inner in aggregate.Flatten ().InnerExceptions)
+				LogException (inner);
+			return;
+		}
 		Console.WriteLine (ex.ToString ());
 	}
 

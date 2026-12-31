@@ -489,6 +489,11 @@ public class BindingTouch : IDisposable, IToolLog {
 
 	public void LogException (Exception exception)
 	{
+		if (exception is AggregateException aggregate) {
+			foreach (var inner in aggregate.Flatten ().InnerExceptions)
+				LogException (inner);
+			return;
+		}
 		log.LogException (exception);
 	}
 

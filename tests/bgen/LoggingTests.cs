@@ -27,6 +27,7 @@ namespace GeneratorTests {
 				log.LogError ("plain error");
 				log.LogError (new BindingException (86, true));
 				log.LogWarning (new BindingException (1027, false));
+				log.LogException (new AggregateException (new AggregateException (new InvalidOperationException ("nested"))));
 				ErrorHelper.Show (log, new InvalidOperationException ("unexpected"), false);
 			} finally {
 				Console.SetOut (previousOutput);
@@ -38,6 +39,8 @@ namespace GeneratorTests {
 			Assert.That (error.ToString (), Does.Contain ("plain error"));
 			Assert.That (error.ToString (), Does.Contain ("error BI0086:"));
 			Assert.That (error.ToString (), Does.Contain ("System.InvalidOperationException: unexpected"));
+			Assert.That (error.ToString (), Does.Contain ("System.InvalidOperationException: nested"));
+			Assert.That (error.ToString (), Does.Not.Contain ("AggregateException"));
 		}
 
 		[Test]
@@ -127,6 +130,11 @@ namespace GeneratorTests {
 
 			public void LogException (Exception exception)
 			{
+				if (exception is AggregateException aggregate) {
+					foreach (var inner in aggregate.Flatten ().InnerExceptions)
+						LogException (inner);
+					return;
+				}
 				Exceptions.Add (exception);
 			}
 		}

@@ -13,6 +13,9 @@ namespace MySimpleApp {
 #if NATIVE_ONLY_CONSTRUCTOR
 			NativeOnlyConstructor.Run ();
 #endif
+#if BIND_INIT_ONLY_PROPERTY
+			BindInitOnlyProperty.Run ();
+#endif
 
 #if USE_SWIFT_REVIEW
 #if __MACOS__

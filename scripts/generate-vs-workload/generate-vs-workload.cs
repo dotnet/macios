@@ -15,7 +15,8 @@ var tfm = string.Empty;
 var xcodeName = string.Empty;
 var xcodeVersion = string.Empty;
 var outputPath = string.Empty;
-var mlaunchVersion = "";
+var appleManifestPackage = "";
+var appleManifestMsiVersion = "";
 var commitDistances = new Dictionary<string, int> ();
 var queue = new Queue<string> (args);
 
@@ -40,8 +41,9 @@ while (queue.Any ()) {
 	case "--tfm":
 		tfm = queue.Dequeue ();
 		break;
-	case "--mlaunch-version":
-		mlaunchVersion = queue.Dequeue ();
+	case "--apple-manifest":
+		appleManifestPackage = queue.Dequeue ();
+		appleManifestMsiVersion = queue.Dequeue ();
 		break;
 	case "--xcode":
 		xcodeVersion = queue.Dequeue ();
@@ -141,8 +143,8 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"    <WorkloadPackages Include=\"$(NuGetPackagePath)\\Microsoft.NET.Sdk.{platform}.Manifest*.nupkg\" Version=\"{version}.0\" MsiVersion=\"{version}\" SupportsMachineArch=\"true\" />");
 		}
 	}
-	if (!string.IsNullOrEmpty (mlaunchVersion))
-		writer.WriteLine ($"    <WorkloadPackages Include=\"$(NuGetPackagePath)\\Microsoft.NET.Sdk.Apple.Manifest*.nupkg\" Version=\"{mlaunchVersion}.0\" MsiVersion=\"{mlaunchVersion}\" SupportsMachineArch=\"true\" />");
+	if (!string.IsNullOrEmpty (appleManifestPackage))
+		writer.WriteLine ($"    <WorkloadPackages Include=\"$(NuGetPackagePath)\\{appleManifestPackage}\" Version=\"{appleManifestMsiVersion}.0\" MsiVersion=\"{appleManifestMsiVersion}\" SupportsMachineArch=\"true\" />");
 	writer.WriteLine ("  </ItemGroup>");
 	writer.WriteLine ("</Project>");
 }

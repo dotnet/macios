@@ -7312,17 +7312,26 @@ namespace Metal {
 		MTLSize RequiredThreadsPerMeshThreadgroup { get; set; }
 	}
 
+	/// <summary>Describes where a acceleration-structure pass stores the GPU counter samples it takes.</summary>
 	[iOS (16, 0), TV (16, 0)]
 	[BaseType (typeof (NSObject))]
 	// Declared available on tvOS 16.0 but only present in the tvOS simulator from tvOS 16.1 onwards.
 	[SupportedSimulator ("tvos16.1")]
 	interface MTLAccelerationStructurePassSampleBufferAttachmentDescriptor : NSCopying {
+		/// <summary>Gets or sets the counter sample buffer in which the acceleration-structure pass stores its samples.</summary>
+		/// <value>The counter sample buffer, or <see langword="null" /> to take no samples.</value>
 		[NullAllowed, Export ("sampleBuffer", ArgumentSemantic.Retain)]
 		IMTLCounterSampleBuffer SampleBuffer { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder starts processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the acceleration-structure pass fails.</remarks>
 		[Export ("startOfEncoderSampleIndex")]
 		nuint StartOfEncoderSampleIndex { get; set; }
 
+		/// <summary>Gets or sets the index in <see cref="SampleBuffer" /> at which to store the sample taken when the command encoder finishes processing commands.</summary>
+		/// <value>The sample index, or <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>) to skip this sample.</value>
+		/// <remarks>If the device doesn't support sampling at <see cref="MTLCounterSamplingPoint.StageBoundary" />, set this to <c>MTLCounterDontSample</c> (<c>nuint.MaxValue</c>); otherwise creating the acceleration-structure pass fails.</remarks>
 		[Export ("endOfEncoderSampleIndex")]
 		nuint EndOfEncoderSampleIndex { get; set; }
 	}

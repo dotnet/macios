@@ -1414,14 +1414,31 @@ namespace Xamarin.Linker {
 					if (elementType.IsValueType) {
 						if (StaticRegistrar.HasNativeEnumConversion (elementType)) {
 							var value = il.Body.AddVariable (elementType);
+							var nullPointer = il.Create (OpCodes.Nop);
+							var converted = il.Create (OpCodes.Nop);
+							if (isOutParameter)
+								il.EmitLoadArgument (nativeParameterIndex);
+							il.Emit (OpCodes.Dup);
+							il.Emit (OpCodes.Brfalse, nullPointer);
 							if (!isOutParameter) {
 								il.Emit (OpCodes.Ldind_I8);
 								EmitNativeEnumConversion (method, il, elementType, true);
 								il.Emit (OpCodes.Stloc, value);
+							} else {
+								il.Emit (OpCodes.Pop);
 							}
 							il.Emit (OpCodes.Ldloca, value);
+							il.Emit (OpCodes.Br, converted);
+							il.Append (nullPointer);
+							var asRef = new GenericInstanceMethod (abr.CurrentAssembly.MainModule.ImportReference (abr.Unsafe_AsRef));
+							asRef.GenericArguments.Add (elementType);
+							il.Emit (OpCodes.Call, asRef);
+							il.Append (converted);
 							var conversion = abr.Runtime_ConvertNativeEnumValue;
 							EnsureVisible (method, conversion);
+							var skipCopyback = il.Create (OpCodes.Nop);
+							postProcessing.Add (il.CreateLoadArgument (nativeParameterIndex));
+							postProcessing.Add (il.Create (OpCodes.Brfalse, skipCopyback));
 							postProcessing.Add (il.CreateLoadArgument (nativeParameterIndex));
 							postProcessing.Add (il.Create (OpCodes.Ldtoken, elementType));
 							postProcessing.Add (il.Create (OpCodes.Call, abr.Type_GetTypeFromHandle));
@@ -1430,6 +1447,7 @@ namespace Xamarin.Linker {
 							postProcessing.Add (il.CreateLdc (false));
 							postProcessing.Add (il.Create (OpCodes.Call, conversion));
 							postProcessing.Add (il.Create (OpCodes.Stind_I8));
+							postProcessing.Add (skipCopyback);
 							nativeType = new PointerType (elementType);
 							return true;
 						}

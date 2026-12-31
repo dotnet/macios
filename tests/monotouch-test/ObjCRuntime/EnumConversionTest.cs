@@ -6,6 +6,7 @@
 #if !__TVOS__
 
 using System.Runtime.InteropServices;
+using System.Runtime.CompilerServices;
 using CoreGraphics;
 #if __MACOS__
 using AppKit;
@@ -25,6 +26,9 @@ namespace MonoTouchFixtures.ObjCRuntime {
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nuint ExchangeNativeValues (IntPtr handle, IntPtr selector, ref nuint value, out nuint output);
+
+		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+		static extern nuint ExchangeOptionalNativeValues (IntPtr handle, IntPtr selector, IntPtr value, IntPtr output);
 
 		[DllImport (Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
 		static extern nuint ExchangeCategoryValues (IntPtr handle, IntPtr selector, out nuint output, ref nuint value);
@@ -150,6 +154,31 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			Assert.That (result, Is.EqualTo ((nuint) nativeOutput), "Return value");
 		}
 
+		[TestCase (false, false)]
+		[TestCase (false, true)]
+		[TestCase (true, false)]
+		[TestCase (true, true)]
+		public unsafe void OptionalNativeEnumRefOut (bool omitValue, bool omitOutput)
+		{
+			var registrar = global::XamarinTests.ObjCRuntime.Registrar.CurrentRegistrar;
+			if (registrar == global::XamarinTests.ObjCRuntime.Registrars.Dynamic ||
+				(registrar == global::XamarinTests.ObjCRuntime.Registrars.Static && !RuntimeInformation.FrameworkDescription.StartsWith ("Mono")))
+				Assert.Ignore ("Null byrefs require direct managed callbacks or the Mono classic-static registrar.");
+
+			using var callbacks = new EnumCallbacks ();
+			nuint value = 4;
+			nuint output = 42;
+			var result = ExchangeOptionalNativeValues (callbacks.Handle, Selector.GetHandle ("optionalExchange:output:"),
+				omitValue ? IntPtr.Zero : (IntPtr) (&value), omitOutput ? IntPtr.Zero : (IntPtr) (&output));
+			Assert.That (callbacks.OmittedValue, Is.EqualTo (omitValue), "Null ref argument");
+			Assert.That (callbacks.OmittedOutput, Is.EqualTo (omitOutput), "Null out argument");
+			if (!omitValue)
+				Assert.That (callbacks.ReceivedValue, Is.EqualTo (NSImageInterpolation.Medium), "Ref input");
+			Assert.That (value, Is.EqualTo ((nuint) (omitValue ? 4 : 3)), "Ref writeback");
+			Assert.That (output, Is.EqualTo ((nuint) (omitOutput ? 42 : 2)), "Out writeback");
+			Assert.That (result, Is.EqualTo ((nuint) 3), "Return value");
+		}
+
 		[TestCase (4, 3)]
 		[TestCase (3, 2)]
 		[TestCase (42, 42)]
@@ -186,6 +215,8 @@ namespace MonoTouchFixtures.ObjCRuntime {
 			public NSImageInterpolation ReturnValue { get; set; }
 			public NSImageResizingMode ReceivedResizingMode { get; private set; }
 			public NSImageResizingMode ResizingMode { get; set; }
+			public bool OmittedValue { get; private set; }
+			public bool OmittedOutput { get; private set; }
 
 			public long Increment (long value)
 			{
@@ -199,6 +230,21 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				value = ReturnValue;
 				output = ReturnValue;
 				return ReturnValue;
+			}
+
+			[Export ("optionalExchange:output:")]
+			public NSImageInterpolation OptionalExchange (ref NSImageInterpolation value, out NSImageInterpolation output)
+			{
+				Unsafe.SkipInit (out output);
+				OmittedValue = Unsafe.IsNullRef (ref value);
+				OmittedOutput = Unsafe.IsNullRef (ref output);
+				if (!OmittedValue) {
+					ReceivedValue = value;
+					value = NSImageInterpolation.High;
+				}
+				if (!OmittedOutput)
+					output = NSImageInterpolation.Low;
+				return NSImageInterpolation.High;
 			}
 
 			[Export ("resize:")]

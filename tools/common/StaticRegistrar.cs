@@ -3724,14 +3724,21 @@ namespace Registrar {
 					body_setup.AppendLine ($"MonoType *enum_type{i} = NULL;");
 					cleanup.AppendLine ($"xamarin_mono_object_release (&enum_type{i});");
 					setup_call_stack.AppendLine ($"enum_type{i} = xamarin_get_parameter_type (managed_method, {i});");
+					if (isRef)
+						setup_call_stack.AppendLine ($"if (p{i}) {{");
 					if (!isOut) {
 						setup_call_stack.AppendLine ($"converted_enum{i} = xamarin_convert_native_enum_value (enum_type{i}, {(isRef ? $"*p{i}" : $"p{i}")}, true, &exception_gchandle);");
 						setup_call_stack.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE) goto exception_handling;");
 					}
 					setup_call_stack.AppendLine ($"arg_ptrs [{i}] = &converted_enum{i};");
 					if (isRef) {
+						setup_call_stack.AppendLine ("} else {");
+						setup_call_stack.AppendLine ($"arg_ptrs [{i}] = NULL;");
+						setup_call_stack.AppendLine ("}");
+						copyback.AppendLine ($"if (p{i}) {{");
 						copyback.AppendLine ($"*p{i} = ({ToObjCParameterType (GetElementType (type), descriptiveMethodName, exceptions, mthd)}) xamarin_convert_native_enum_value (enum_type{i}, converted_enum{i}, false, &exception_gchandle);");
 						copyback.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE) goto exception_handling;");
+						copyback.AppendLine ("}");
 					}
 					continue;
 				}

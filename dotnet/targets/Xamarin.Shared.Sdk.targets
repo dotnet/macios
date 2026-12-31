@@ -2583,6 +2583,15 @@
 		<Error Text="WinExe is not a valid output type for $(_PlatformName)" Condition="'$(OutputType)' == 'WinExe'"/>
 	</Target>
 
+	<Target Name="_ValidateAssemblyName"
+		Condition="$(AssemblyName.Contains(`'`))">
+		<MacDevMessage
+			Error="true"
+			FormatArguments="$([MSBuild]::Escape($(AssemblyName)))"
+			ResourceName="E7312"
+		/>
+	</Target>
+
 	<ItemGroup>
 		<!-- GetTargetFrameworks exports these values as per-framework XML in AdditionalPropertiesFromProject. -->
 		<AdditionalTargetFrameworkInfoProperty Include="OutputType;IsAppExtension;MSBuildProjectFullPath" />
@@ -2610,6 +2619,7 @@
 	<PropertyGroup>
 		<BuildDependsOn>
 			_ValidateRuntimeIdentifiers;
+			_ValidateAssemblyName;
 			_VerifyValidOutputType;
 			$(BuildDependsOn);
 		</BuildDependsOn>

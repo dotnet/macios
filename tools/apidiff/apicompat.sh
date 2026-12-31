@@ -9,7 +9,7 @@ OUTPUT_DIR=$6
 
 LEFT_VERSION_FILE=$7
 RIGHT_VERSION_FILE=$8
-NUGET_PRERELEASE_IDENTIFIER=$9
+APICOMPAT_STRICT_MODE=$9
 
 rm -f "$OUTPUT_DIR/diff/Microsoft.$PLATFORM.non-breaking.txt"
 rm -f "$OUTPUT_DIR/diff/Microsoft.$PLATFORM.breaking.txt"
@@ -23,10 +23,8 @@ if ! RIGHT_VERSION=$(cat "$RIGHT_VERSION_FILE"); then
 fi
 
 STRICT_MODE=
-if test -z "$NUGET_PRERELEASE_IDENTIFIER"; then
-	if [[ "$RIGHT_VERSION" == "$LEFT_VERSION" ]]; then
-		STRICT_MODE=--strict-mode
-	fi
+if [[ "$APICOMPAT_STRICT_MODE" == 1 && "$RIGHT_VERSION" == "$LEFT_VERSION" ]]; then
+	STRICT_MODE=--strict-mode
 fi
 
 if test -z "$DOTNET"; then

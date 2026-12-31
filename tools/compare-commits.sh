@@ -164,6 +164,8 @@ if test -z "$BASE_HASH"; then
 			echo "Computed pull request target branch: $BLUE$PULL_REQUEST_TARGET_BRANCH$CLEAR"
 		fi
 
+		export APICOMPAT_PR_TARGET_BRANCH="${PULL_REQUEST_TARGET_BRANCH#origin/}"
+
 		git fetch --no-tags --progress -- https://github.com/dotnet/macios +refs/pull/"$PULL_REQUEST_ID"/*:refs/remotes/origin/pr/"$PULL_REQUEST_ID"/*
 		# The current hash is either a merge commit from GH, or the commit just before the merge commit.
 		# However, we don't know if refs/pull/PULL_REQUEST_ID/merge or refs/pull/PULL_REQUEST_ID/head are pointing to the right place,

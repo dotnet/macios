@@ -17,25 +17,27 @@ using UIKit;
 
 namespace IntentsUI {
 
+	/// <summary>Identifies the context for an intent extension's hosted view.</summary>
 	[NoMac]
 	[Native]
 	public enum INUIHostedViewContext : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A Siri result snippet.</summary>
 		SiriSnippet,
-		/// <summary>To be added.</summary>
+		/// <summary>A place card in Maps.</summary>
 		MapsCard,
 	}
 
+	/// <summary>Describes the user interaction the hosted view should represent.</summary>
 	[NoMac]
 	[Native]
 	public enum INUIInteractiveBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The hosted view has no additional interaction.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers navigation to another view, for example with a chevron.</summary>
 		NextView,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers an action that leaves the current context, for example by launching an app.</summary>
 		Launch,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers a follow-on action within the current context.</summary>
 		GenericAction,
 	}
 

@@ -13,6 +13,7 @@ using System.Runtime.Serialization;
 using System.Security.Principal;
 using System.Threading;
 using System.Xml;
+using System.Xml.Serialization;
 using MonoTouch;
 #if HAS_ADDRESSBOOK
 using AddressBook;
@@ -547,6 +548,32 @@ namespace LinkSdk {
 
 			data.EnforceConstraints = false;
 			data.EnforceConstraints = true;
+		}
+
+		[Test]
+		// Trimmed apps don't support this by default in .NET, but we do.
+		public void SerializeDataSet ()
+		{
+			var data = new DataSet ();
+			data.Tables.Add ("MyTable").Columns.Add ("MyColumn");
+			data.Tables [0].Rows.Add ("MyValue");
+			using var writer = new StringWriter ();
+			new XmlSerializer (typeof (DataSet)).Serialize (writer, data);
+			Assert.That (writer.ToString (), Does.Contain ("<MyColumn>MyValue</MyColumn>"));
+		}
+
+		[Test]
+		// Trimmed apps don't support this by default in .NET, but we do.
+		public void DefaultValueFromString ()
+		{
+			Assert.That (new DefaultValueAttribute (typeof (decimal), "1.5").Value, Is.EqualTo (1.5m));
+		}
+
+		[Test]
+		// Trimmed apps don't support this by default in .NET, but we do.
+		public void DefaultToolboxItem ()
+		{
+			Assert.That (new ToolboxItemAttribute (true).ToolboxItemTypeName, Does.StartWith ("System.Drawing.Design.ToolboxItem"));
 		}
 
 		[Test]

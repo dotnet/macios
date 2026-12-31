@@ -177,6 +177,232 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (engine.Logger.WarningsEvents.Count, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 		}
 
+		[TestCase (false, "Test.framework", false)]
+		[TestCase (true, "Test.framework", false)]
+		[TestCase (false, "", false)]
+		[TestCase (false, "Test.framework", true)]
+		public void ExtractedFilesDoNotFollowSymlinks (bool absoluteLink, string resource, bool relativeExtractionPath)
+		{
+			if (OperatingSystem.IsWindows ())
+				Assert.Ignore ("Archive symlinks require unzip.");
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var external = Path.Combine (tmpdir, "external");
+			Directory.CreateDirectory (external);
+			var sentinel = Path.Combine (external, "sentinel");
+			File.WriteAllText (sentinel, "preserve");
+			var archive = Path.Combine (tmpdir, "framework.zip");
+			using (var zip = ZipFile.Open (archive, ZipArchiveMode.Create)) {
+				zip.CreateEntry ("Test.framework/");
+				using (var writer = new StreamWriter (zip.CreateEntry ("Test.framework/Versions/A/Test").Open ()))
+					writer.Write ("owned");
+				foreach (var link in new [] { "Versions/Current", "Test", "Cycle" }) {
+					var entry = zip.CreateEntry ("Test.framework/" + link);
+					entry.ExternalAttributes = unchecked((int) 0xa1ff0000);
+					using var writer = new StreamWriter (entry.Open ());
+					writer.Write (link switch {
+						"Versions/Current" => "A",
+						"Test" => "Versions/Current/Test",
+						_ => ".",
+					});
+				}
+			}
+
+			var task = CreateTask<Unzip> ();
+			task.ZipFilePath = new TaskItem (archive);
+			task.ExtractionPath = relativeExtractionPath ? Path.GetRelativePath (Environment.CurrentDirectory, Path.Combine (tmpdir, "obj")) : Path.Combine (tmpdir, "obj");
+			task.Resource = resource;
+			var framework = Path.Combine (task.ExtractionPath, "Test.framework");
+			Directory.CreateDirectory (framework);
+			Directory.CreateSymbolicLink (Path.Combine (framework, "External"), absoluteLink ? external : "../../external");
+			var stamp = resource.Length == 0 ? task.ExtractionPath + ".stamp" : Path.Combine (task.ExtractionPath, "Test.framework.stamp");
+			var binary = Path.Combine (task.ExtractionPath, "Test.framework/Versions/A/Test");
+			var binaryLink = Path.Combine (task.ExtractionPath, "Test.framework/Test");
+			for (var i = 0; i < 2; i++) {
+				ExecuteTask (task);
+				Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (new [] { stamp, binary, binaryLink }), $"Files from extraction {i}");
+				File.SetLastWriteTimeUtc (stamp, DateTime.UtcNow.AddMinutes (1));
+			}
+			foreach (var file in task.TouchedFiles)
+				File.Delete (file.ItemSpec);
+			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "External file survives per-file cleanup");
+		}
+
+		[TestCase ("Alias.framework")]
+		[TestCase ("Alias.framework/")]
+		[TestCase ("Alias.framework/Inner")]
+		[TestCase ("Alias.framework/Inner/")]
+		[TestCase ("")]
+		public void CachedExtractedResourceThroughSymlinkIsNotTracked (string resource)
+		{
+			if (OperatingSystem.IsWindows ())
+				Assert.Ignore ("Creating directory symlinks requires privileges on Windows.");
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var external = Path.Combine (tmpdir, "external");
+			Directory.CreateDirectory (Path.Combine (external, "Inner"));
+			var sentinel = Path.Combine (external, "Inner", "sentinel");
+			File.WriteAllText (sentinel, "preserve");
+			var archive = Path.Combine (tmpdir, "framework.zip");
+			using (ZipFile.Open (archive, ZipArchiveMode.Create)) { }
+			var extraction = Path.Combine (tmpdir, "obj");
+			if (resource.Length == 0) {
+				Directory.CreateSymbolicLink (extraction, external);
+			} else {
+				Directory.CreateDirectory (extraction);
+				Directory.CreateSymbolicLink (Path.Combine (extraction, "Alias.framework"), external);
+			}
+			var stamp = resource.Length == 0 ? extraction + ".stamp" : Path.Combine (extraction, resource.TrimEnd ('/') + ".stamp");
+			File.WriteAllText (stamp, "");
+			File.SetLastWriteTimeUtc (stamp, DateTime.UtcNow.AddMinutes (1));
+
+			var task = CreateTask<Unzip> ();
+			task.ZipFilePath = new TaskItem (archive);
+			task.ExtractionPath = extraction;
+			task.Resource = resource;
+			ExecuteTask (task);
+
+			string [] expected = resource.Length == 0 || resource.TrimEnd ('/') == "Alias.framework" ? new [] { stamp } : [];
+			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (expected), "No paths through the symlink are owned");
+			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "External resource remains intact");
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void PersistedCleanFilesDoNotFollowSymlinks (bool managedList)
+		{
+			if (OperatingSystem.IsWindows ())
+				Assert.Ignore ("Creating directory symlinks requires privileges on Windows.");
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var obj = Path.Combine (tmpdir, "obj") + Path.DirectorySeparatorChar;
+			var output = Path.Combine (tmpdir, "bin") + Path.DirectorySeparatorChar;
+			var outputPath = Path.Combine (tmpdir, "output") + Path.DirectorySeparatorChar;
+			var external = Path.Combine (tmpdir, "external");
+			Directory.CreateDirectory (obj);
+			Directory.CreateDirectory (output);
+			Directory.CreateDirectory (outputPath);
+			Directory.CreateDirectory (external);
+			var sentinel = Path.Combine (external, "sentinel");
+			File.WriteAllText (sentinel, "preserve");
+			Directory.CreateSymbolicLink (Path.Combine (obj, "Alias"), external);
+			var ownedFile = Path.Combine (managedList ? obj : outputPath, "owned");
+			File.WriteAllText (ownedFile, "owned");
+			var ownedLink = Path.Combine (obj, "sentinel-link");
+			File.CreateSymbolicLink (ownedLink, sentinel);
+			var cleanFile = managedList ? "Test.FileListAbsolute.txt" : "Test.proj.AppleFileListAbsolute.txt";
+			File.WriteAllLines (Path.Combine (obj, cleanFile), new [] { ownedFile, ownedLink, Path.Combine (obj, "Alias", "sentinel"), sentinel });
+
+			Engine.ProjectCollection.AddToolset (new Toolset ("Current", Configuration.EvaluateVariable ("DOTNET_SDK_DIR"), Engine.ProjectCollection, null));
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.FullPath = Path.Combine (tmpdir, "Test.proj");
+			var properties = root.AddPropertyGroup ();
+			properties.AddProperty ("_TaskAssemblyName", typeof (GetOwnedFiles).Assembly.Location);
+			properties.AddProperty ("IntermediateOutputPath", obj);
+			properties.AddProperty ("OutDir", output);
+			properties.AddProperty ("OutputPath", outputPath);
+			properties.AddProperty ("CleanFile", "Test.FileListAbsolute.txt");
+			root.AddImport ("$(MSBuildToolsPath)/Microsoft.Common.CurrentVersion.targets");
+			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));
+			var clean = root.AddTarget ("TestClean");
+			clean.DependsOnTargets = "CoreClean;_CleanAppleFileWrites";
+			var project = new Project (root, null, null, Engine.ProjectCollection);
+			var logger = new NativeReferenceLogger ();
+
+			Assert.That (project.Build ("TestClean", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
+			Assert.That (File.Exists (ownedFile), Is.False, "Owned output is cleaned");
+			Assert.That (new FileInfo (ownedLink).LinkTarget, Is.Null, "Cleanup removes the link, not its target");
+			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "Persisted entries cannot delete external files");
+			if (managedList)
+				Assert.That (File.ReadAllLines (Path.Combine (obj, cleanFile)), Is.EqualTo (new [] { sentinel }), "Other output directories retain their bookkeeping");
+		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void OwnedFilesRejectLinkedRoots (bool linkedAncestor)
+		{
+			if (OperatingSystem.IsWindows ())
+				Assert.Ignore ("Creating directory symlinks requires privileges on Windows.");
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var external = Path.Combine (tmpdir, "external");
+			Directory.CreateDirectory (Path.Combine (external, "nested"));
+			var alias = Path.Combine (tmpdir, "alias");
+			Directory.CreateSymbolicLink (alias, external);
+			var root = linkedAncestor ? Path.Combine (alias, "nested") : alias;
+			var file = Path.Combine (root, "sentinel");
+			File.WriteAllText (file, "preserve");
+			var task = CreateTask<GetOwnedFiles> ();
+			task.Directories = [new TaskItem (root)];
+			task.Files = [new TaskItem (file)];
+
+			ExecuteTask (task);
+
+			Assert.That (task.OwnedFiles, Is.Empty, "Output roots and their parents cannot redirect cleanup");
+			Assert.That (File.ReadAllText (file), Is.EqualTo ("preserve"), "External file remains intact");
+		}
+
+		[Test]
+		public void OwnedFilesUseProjectDirectoryAndPreserveEscaping ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var directory = Path.Combine (tmpdir, "obj", "%2e%2e");
+			Directory.CreateDirectory (directory);
+			var owned = Path.Combine (directory, "sentinel");
+			var sentinel = Path.Combine (tmpdir, "sentinel");
+			File.WriteAllText (owned, "owned");
+			File.WriteAllText (sentinel, "preserve");
+			var root = ProjectRootElement.Create (Engine.ProjectCollection);
+			root.FullPath = Path.Combine (tmpdir, "Test.proj");
+			root.AddUsingTask ("GetOwnedFiles", typeof (GetOwnedFiles).Assembly.Location, null);
+			root.AddUsingTask ("DeleteOwnedFiles", typeof (DeleteOwnedFiles).Assembly.Location, null);
+			root.AddItem ("Input", ProjectCollection.Escape (owned));
+			var target = root.AddTarget ("TestClean");
+			var filter = target.AddTask ("GetOwnedFiles");
+			filter.SetParameter ("Directories", "obj");
+			filter.SetParameter ("Files", "@(Input)");
+			filter.AddOutputItem ("OwnedFiles", "Owned");
+			var delete = target.AddTask ("DeleteOwnedFiles");
+			delete.SetParameter ("Directories", "obj");
+			delete.SetParameter ("Files", "@(Owned)");
+			var instance = new Project (root, null, null, Engine.ProjectCollection).CreateProjectInstance ();
+			var logger = new NativeReferenceLogger ();
+
+			Assert.That (instance.Build ("TestClean", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
+			Assert.That (instance.GetItems ("Owned").Select (v => v.EvaluatedInclude), Is.EqualTo (new [] { owned }), "Filtering preserves the literal item path");
+			Assert.That (File.Exists (owned), Is.False, "Output under the project-relative root is cleaned");
+			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "Percent escapes cannot redirect deletion");
+		}
+
+		[Test]
+		public void OwnedFilesSkipUnreadableParents ()
+		{
+			if (OperatingSystem.IsWindows ()) {
+				Assert.Ignore ("This fixture uses Unix permissions.");
+				return;
+			}
+
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var restricted = Path.Combine (tmpdir, "obj", "restricted");
+			var directory = Path.Combine (restricted, "nested");
+			Directory.CreateDirectory (directory);
+			var file = Path.Combine (directory, "sentinel");
+			File.WriteAllText (file, "preserve");
+			var mode = File.GetUnixFileMode (restricted);
+			try {
+				File.SetUnixFileMode (restricted, UnixFileMode.None);
+				var task = CreateTask<GetOwnedFiles> ();
+				task.Directories = [new TaskItem (Path.Combine (tmpdir, "obj"))];
+				task.Files = [new TaskItem (file)];
+				ExecuteTask (task);
+				Assert.That (task.OwnedFiles, Is.Empty, "Unverifiable paths are not owned");
+				Assert.That (Engine.Logger.MessageEvents.Select (v => v.Message), Has.Some.Contains ("Could not verify cleanup ownership"), "Inspection failure is reported");
+			} finally {
+				File.SetUnixFileMode (restricted, mode);
+			}
+			Assert.That (File.ReadAllText (file), Is.EqualTo ("preserve"), "Unreadable output remains intact");
+		}
+
 		// single arch request (subset are fine)
 		[TestCase (TargetFramework.DotNet_iOS_String, false, "arm64", "ios-arm64/Universal.framework/Universal")]
 		[TestCase (TargetFramework.DotNet_iOS_String, true, "arm64", "ios-arm64_x86_64-simulator/Universal.framework/Universal")]

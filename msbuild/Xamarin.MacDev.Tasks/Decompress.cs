@@ -106,9 +106,13 @@ namespace Xamarin.MacDev {
 
 			decompressedResource = Path.Combine (decompressionDir, resource);
 
+			var resourcePath = Path.GetFullPath (XamarinTask.GetFullPath (decompressedResource)).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+			var extractionPath = Path.GetFullPath (XamarinTask.GetFullPath (decompressionDir)).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 			var stampFile = decompressedResource.TrimEnd ('\\', '/') + ".stamp";
+			var stampPath = Path.GetFullPath (XamarinTask.GetFullPath (stampFile));
+			var stampDirectory = resourcePath == extractionPath ? (Path.GetDirectoryName (stampPath) ?? extractionPath) : extractionPath;
 
-			var upToDate = FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false);
+			var upToDate = FileCopier.IsUptodate (task, zip, stampPath, check_stamp: false);
 
 			// We use 'unzip' to extract on !Windows, and System.IO.Compression to extract on Windows.
 			// This is because System.IO.Compression doesn't handle symlinks correctly, so we can only use
@@ -129,22 +133,44 @@ namespace Xamarin.MacDev {
 			}
 
 			if (rv) {
-				if (!upToDate) {
-					Directory.CreateDirectory (Path.GetDirectoryName (stampFile)!);
-					using var touched = new FileStream (stampFile, FileMode.Create, FileAccess.Write);
+				if (GetOwnedFiles.IsOwnedPath (log, stampDirectory, stampPath)) {
+					if (!upToDate) {
+						Directory.CreateDirectory (Path.GetDirectoryName (stampPath)!);
+						using var touched = new FileStream (stampPath, FileMode.Create, FileAccess.Write);
+					}
+					createdFiles.Add (stampFile);
+				} else {
+					log.LogMessage (MessageImportance.Low, MSBStrings.SkippingUnownedFile, stampFile);
 				}
-				createdFiles.Add (stampFile);
 			}
 
-			if (File.Exists (decompressedResource)) {
+			if (!GetOwnedFiles.IsOwnedPath (log, Path.GetDirectoryName (extractionPath) ?? extractionPath, extractionPath) ||
+				(resourcePath != extractionPath && !GetOwnedFiles.IsOwnedPath (log, extractionPath, resourcePath, allowSymlink: true))) {
+				log.LogMessage (MessageImportance.Low, MSBStrings.SkippingUnownedFile, resourcePath);
+			} else if (File.Exists (resourcePath)) {
 				createdFiles.Add (decompressedResource);
-			} else if (Directory.Exists (decompressedResource)) {
-				createdFiles.AddRange (Directory.GetFiles (decompressedResource, "*", SearchOption.AllDirectories));
+			} else if (Directory.Exists (resourcePath)) {
+				if (!GetOwnedFiles.IsRedirectingLink (resourcePath, File.GetAttributes (resourcePath)))
+					CollectCreatedFiles (resourcePath, decompressedResource, createdFiles);
 			} else {
 				log.LogWarning (7279, null, MSBStrings.W7279 /* The extracted file or directory '{0}' could not be found. */, decompressedResource);
 			}
 
 			return rv;
+		}
+
+		static void CollectCreatedFiles (string directory, string recordedDirectory, List<string> createdFiles)
+		{
+			foreach (var entry in Directory.EnumerateFileSystemEntries (directory)) {
+				var attributes = File.GetAttributes (entry);
+				var recordedPath = Path.Combine (recordedDirectory, Path.GetFileName (entry));
+				if ((attributes & FileAttributes.Directory) != 0) {
+					if (!GetOwnedFiles.IsRedirectingLink (entry, attributes))
+						CollectCreatedFiles (entry, recordedPath, createdFiles);
+				} else {
+					createdFiles.Add (recordedPath);
+				}
+			}
 		}
 
 		// The dir separator character in zip files is always "/", even on Windows

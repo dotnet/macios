@@ -13233,7 +13233,6 @@ M:Metal.MTLComputeCommandEncoder_Extensions.SetIntersectionFunctionTable(Metal.I
 M:Metal.MTLComputeCommandEncoder_Extensions.SetIntersectionFunctionTables(Metal.IMTLComputeCommandEncoder,Metal.IMTLIntersectionFunctionTable[],Foundation.NSRange)
 M:Metal.MTLComputeCommandEncoder_Extensions.SetVisibleFunctionTable(Metal.IMTLComputeCommandEncoder,Metal.IMTLVisibleFunctionTable,System.UIntPtr)
 M:Metal.MTLComputeCommandEncoder_Extensions.SetVisibleFunctionTables(Metal.IMTLComputeCommandEncoder,Metal.IMTLVisibleFunctionTable[],Foundation.NSRange)
-M:Metal.MTLComputePassDescriptor.Create
 M:Metal.MTLComputePipelineDescriptor.Reset
 M:Metal.MTLComputePipelineState_Extensions.CreateComputePipelineState(Metal.IMTLComputePipelineState,Metal.IMTLFunction[],Foundation.NSError@)
 M:Metal.MTLComputePipelineState_Extensions.CreateFunctionHandle(Metal.IMTLComputePipelineState,Metal.IMTLFunction)
@@ -35820,8 +35819,6 @@ P:Metal.MTLCompileOptions.OptimizationLevel
 P:Metal.MTLCompileOptions.PreprocessorMacros
 P:Metal.MTLCompileOptions.PreserveInvariance
 P:Metal.MTLCompileOptions.RequiredThreadsPerThreadgroup
-P:Metal.MTLComputePassDescriptor.DispatchType
-P:Metal.MTLComputePassDescriptor.SampleBufferAttachments
 P:Metal.MTLComputePipelineDescriptor.BinaryArchives
 P:Metal.MTLComputePipelineDescriptor.Buffers
 P:Metal.MTLComputePipelineDescriptor.ComputeFunction
@@ -48036,7 +48033,6 @@ T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandQueueDescriptor
-T:Metal.MTLComputePassDescriptor
 T:Metal.MTLCoordinate2D
 T:Metal.MTLCounterSampleBufferDescriptor
 T:Metal.MTLCreateComputePipelineStateCompletionHandler

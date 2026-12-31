@@ -6169,16 +6169,24 @@ namespace Metal {
 
 	}
 
+	/// <summary>Describes the configuration of a compute pass.</summary>
+	/// <remarks>Pass the descriptor to <see cref="IMTLCommandBuffer.CreateComputeCommandEncoder(MTLComputePassDescriptor)" /> to create a compute command encoder.</remarks>
 	[iOS (14, 0), TV (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTLComputePassDescriptor : NSCopying {
+		/// <summary>Creates a new compute pass descriptor with default values.</summary>
+		/// <returns>A new compute pass descriptor with default values.</returns>
 		[Static]
 		[Export ("computePassDescriptor")]
 		MTLComputePassDescriptor Create ();
 
+		/// <summary>Gets or sets whether the compute dispatches in the pass run serially or can overlap.</summary>
+		/// <value>The dispatch type of the compute command encoder.</value>
 		[Export ("dispatchType", ArgumentSemantic.Assign)]
 		MTLDispatchType DispatchType { get; set; }
 
+		/// <summary>Gets the sample buffer attachments that describe where the compute pass stores its GPU counter samples.</summary>
+		/// <value>The sample buffer attachments of the compute pass.</value>
 		[Export ("sampleBufferAttachments")]
 		MTLComputePassSampleBufferAttachmentDescriptorArray SampleBufferAttachments { get; }
 	}

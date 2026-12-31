@@ -3677,6 +3677,7 @@ namespace ImageIO {
 		NSString IPTCExtension { get; }
 	}
 
+	[Partial]
 	interface CGImageMetadata : INativeObject {
 		[Field ("kCFErrorDomainCGImageMetadata")]
 		NSString ErrorDomain { get; }

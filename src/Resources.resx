@@ -668,4 +668,8 @@
 	<data name="BI1136" xml:space="preserve">
 		<value>The nullable binding '{0}' uses the non-nullable [BindAs] type '{1}'. Use a nullable type in [BindAs] to preserve null values.</value>
 	</data>
+
+	<data name="BI1140" xml:space="preserve">
+		<value>The interface '{0}' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.</value>
+	</data>
 </root>

@@ -421,6 +421,35 @@ instead. Arrays and other reference types used in `[BindAs]` do not need a
 nullable value type. String-backed smart enums are also excluded because enum
 constants can represent native null values.
 
+### <a name='BI1140'/>BI1140: The interface '\*' is being ignored because it does not have a [BaseType], [Protocol], [Static], [Partial] or [StrongDictionary] attribute.
+
+An interface in the API definition assembly does not have an attribute that tells
+the binding generator how to process it, so no binding code is generated for it.
+Attributes on base interfaces do not apply to derived interfaces.
+
+Protocol placeholders such as `IFoo`, paired with a `[Protocol] Foo` definition
+in the same namespace and assembly, are recognized and do not produce this warning.
+This also applies to global and nested protocol pairs. Empty interfaces do not
+produce this warning. Neither do interfaces that other interfaces inherit from,
+even if the derived interface is not generated. Interfaces referenced by
+`[Notification (typeof (...))]` are also exempt, even if the member with that
+attribute is not generated.
+
+To fix this warning, add the appropriate binding attribute to the interface. If
+the interface is managed code rather than a binding definition, move it to a
+source file compiled only into the final binding assembly.
+
+An intentional compilation placeholder or a managed interface in
+`ObjcBindingCoreSource` can remain in the API definition assembly. Suppress BI1140
+on that interface explicitly:
+
+```csharp
+[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage ("bgen", "BI1140", Justification = "Compiled into the binding as managed code.")]
+public interface IManagedHelper {
+	void Method ();
+}
+```
+
 <!-- 2xxx: reserved -->
 <!-- 3xxx: reserved -->
 <!-- 4xxx: reserved -->

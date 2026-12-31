@@ -89,7 +89,7 @@ namespace MonoTouchFixtures.AudioUnit {
 			var cd = new AudioComponentDescription () {
 				ComponentType = AudioComponentType.Output,
 #if MONOMAC
-				ComponentSubType = AudioUnitSubType.HalOutput,
+				ComponentSubType = AudioUnitSubType.DefaultOutput,
 #else
 				ComponentSubType = (AudioUnitSubType) AudioTypeOutput.Remote,
 #endif

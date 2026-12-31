@@ -9462,59 +9462,101 @@ namespace Metal {
 		nuint MotionKeyframeCount { get; set; }
 	}
 
+	/// <summary>Describes the attachments and other settings of a Metal 4 render pass.</summary>
 	[UnsupportedSimulator ("ios")]
 	[UnsupportedSimulator ("tvos")]
 	[Mac (26, 0), iOS (26, 0), TV (26, 0), MacCatalyst (26, 0)]
 	[BaseType (typeof (NSObject))]
 	interface MTL4RenderPassDescriptor : NSCopying {
+		/// <summary>Gets the color attachments of the render pass.</summary>
+		/// <value>The color attachments of the render pass.</value>
 		[Export ("colorAttachments")]
 		MTLRenderPassColorAttachmentDescriptorArray ColorAttachments { get; }
 
+		/// <summary>Gets or sets the depth attachment of the render pass.</summary>
+		/// <value>The depth attachment of the render pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the depth attachment to its default values.</remarks>
 		[NullAllowed, Export ("depthAttachment", ArgumentSemantic.Copy)]
 		MTLRenderPassDepthAttachmentDescriptor DepthAttachment { get; set; }
 
+		/// <summary>Gets or sets the stencil attachment of the render pass.</summary>
+		/// <value>The stencil attachment of the render pass.</value>
+		/// <remarks>Setting the property stores a copy of the descriptor. Setting it to <see langword="null" /> resets the stencil attachment to its default values.</remarks>
 		[NullAllowed, Export ("stencilAttachment", ArgumentSemantic.Copy)]
 		MTLRenderPassStencilAttachmentDescriptor StencilAttachment { get; set; }
 
+		/// <summary>Gets or sets the number of layers in all the attachments of the render pass.</summary>
+		/// <value>The number of layers.</value>
 		[Export ("renderTargetArrayLength")]
 		nuint RenderTargetArrayLength { get; set; }
 
+		/// <summary>Gets or sets the size, in bytes, of each sample in the largest explicit imageblock layout in the render pass.</summary>
+		/// <value>The per-sample size, in bytes, of the largest explicit imageblock layout.</value>
 		[Export ("imageblockSampleLength")]
 		nuint ImageblockSampleLength { get; set; }
 
+		/// <summary>Gets or sets the size, in bytes, of the persistent threadgroup memory allocated for each tile.</summary>
+		/// <value>The per-tile size, in bytes, of the persistent threadgroup memory.</value>
 		[Export ("threadgroupMemoryLength")]
 		nuint ThreadgroupMemoryLength { get; set; }
 
+		/// <summary>Gets or sets the width of a tile, in pixels.</summary>
+		/// <value>The tile width, in pixels. The default is 0, which lets Metal choose a width that fits in tile memory.</value>
 		[Export ("tileWidth")]
 		nuint TileWidth { get; set; }
 
+		/// <summary>Gets or sets the height of a tile, in pixels.</summary>
+		/// <value>The tile height, in pixels. The default is 0, which lets Metal choose a height that fits in tile memory.</value>
 		[Export ("tileHeight")]
 		nuint TileHeight { get; set; }
 
+		/// <summary>Gets or sets the raster sample count to use when the render pass has no attachments.</summary>
+		/// <value>The default raster sample count.</value>
 		[Export ("defaultRasterSampleCount")]
 		nuint DefaultRasterSampleCount { get; set; }
 
+		/// <summary>Gets or sets the width, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target width, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest width of all the attachments.</value>
 		[Export ("renderTargetWidth")]
 		nuint RenderTargetWidth { get; set; }
 
+		/// <summary>Gets or sets the height, in pixels, to constrain the render target to.</summary>
+		/// <value>The render target height, in pixels. The default is 0. A nonzero value must be less than or equal to the smallest height of all the attachments.</value>
 		[Export ("renderTargetHeight")]
 		nuint RenderTargetHeight { get; set; }
 
+		/// <summary>Gets or sets the variable rasterization rate map to use for the render pass.</summary>
+		/// <value>The rasterization rate map, or <see langword="null" /> to not use a variable rasterization rate. The default is <see langword="null" />.</value>
 		[NullAllowed, Export ("rasterizationRateMap", ArgumentSemantic.Strong)]
 		IMTLRasterizationRateMap RasterizationRateMap { get; set; }
 
+		/// <summary>Gets or sets the buffer in which the GPU counts the fragments that pass the depth and stencil tests.</summary>
+		/// <value>The visibility result buffer, or <see langword="null" /> if the render pass doesn't count visible fragments.</value>
 		[NullAllowed, Export ("visibilityResultBuffer", ArgumentSemantic.Strong)]
 		IMTLBuffer VisibilityResultBuffer { get; set; }
 
+		/// <summary>Gets or sets whether Metal accumulates visibility results between render command encoders or resets them.</summary>
+		/// <value>The visibility result type.</value>
 		[Export ("visibilityResultType", ArgumentSemantic.Assign)]
 		MTLVisibilityResultType VisibilityResultType { get; set; }
 
+		/// <summary>Sets the custom sample positions to use when rendering with multisample antialiasing.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values, or <see cref="IntPtr.Zero" />.</param>
+		/// <param name="count">The number of sample positions in <paramref name="positions" />. This must be a valid sample count, or 0 to disable custom sample positions.</param>
+		/// <remarks>Consider using the <see cref="SamplePositions" /> property instead.</remarks>
 		[Export ("setSamplePositions:count:")]
 		void SetSamplePositions (/* C Array: [NullAllowed] MTLSamplePosition [] */ IntPtr positions, nuint count);
 
+		/// <summary>Copies the custom sample positions that were previously set into the specified array.</summary>
+		/// <param name="positions">A pointer to an array of <see cref="MTLSamplePosition" /> values that receives the sample positions, or <see cref="IntPtr.Zero" />.</param>
+		/// <param name="count">The number of elements in <paramref name="positions" />.</param>
+		/// <returns>The number of custom sample positions that were previously set.</returns>
+		/// <remarks>The array is only modified if <paramref name="count" /> is large enough to hold all the custom sample positions. Consider using the <see cref="GetSamplePositions(MTLSamplePosition[])" /> overload instead.</remarks>
 		[Export ("getSamplePositions:count:")]
 		nuint GetSamplePositions (/* C Array: [NullAllowed] MTLSamplePosition [] */ IntPtr positions, nuint count);
 
+		/// <summary>Gets or sets whether the render pass supports color attachment mapping.</summary>
+		/// <value><see langword="true" /> if the render pass supports color attachment mapping; otherwise, <see langword="false" />.</value>
 		[Export ("supportColorAttachmentMapping")]
 		bool SupportColorAttachmentMapping { get; set; }
 	}

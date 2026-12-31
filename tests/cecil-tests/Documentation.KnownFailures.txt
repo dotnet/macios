@@ -35827,9 +35827,6 @@ P:Metal.MTLCompileOptions.PreserveInvariance
 P:Metal.MTLCompileOptions.RequiredThreadsPerThreadgroup
 P:Metal.MTLComputePassDescriptor.DispatchType
 P:Metal.MTLComputePassDescriptor.SampleBufferAttachments
-P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
-P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.SampleBuffer
-P:Metal.MTLComputePassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
 P:Metal.MTLComputePipelineDescriptor.BinaryArchives
 P:Metal.MTLComputePipelineDescriptor.Buffers
 P:Metal.MTLComputePipelineDescriptor.ComputeFunction
@@ -48055,7 +48052,6 @@ T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor
 T:Metal.MTLCommandQueueDescriptor
 T:Metal.MTLComputePassDescriptor
-T:Metal.MTLComputePassSampleBufferAttachmentDescriptor
 T:Metal.MTLCoordinate2D
 T:Metal.MTLCounterSampleBufferDescriptor
 T:Metal.MTLCreateComputePipelineStateCompletionHandler

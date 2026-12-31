@@ -1606,11 +1606,11 @@ namespace ARKit {
 		[Field ("ARBlendShapeLocationMouthLowerDownRight")]
 		float MouthLowerDownRight { get; set; }
 
-		/// <summary>Gets or sets the coefficient for compression of the left side of the lips.</summary>
+		/// <summary>Gets or sets how strongly the lower lip presses upward on the left side.</summary>
 		[Field ("ARBlendShapeLocationMouthPressLeft")]
 		float MouthPressLeft { get; set; }
 
-		/// <summary>Gets or sets the coefficient for compression of the right side of the lips.</summary>
+		/// <summary>Gets or sets how strongly the lower lip presses upward on the right side.</summary>
 		[Field ("ARBlendShapeLocationMouthPressRight")]
 		float MouthPressRight { get; set; }
 
@@ -1630,11 +1630,11 @@ namespace ARKit {
 		[Field ("ARBlendShapeLocationMouthRollUpper")]
 		float MouthRollUpper { get; set; }
 
-		/// <summary>Gets or sets the coefficient for upward movement of the lower lip.</summary>
+		/// <summary>Gets or sets the coefficient for outward movement of the lower lip.</summary>
 		[Field ("ARBlendShapeLocationMouthShrugLower")]
 		float MouthShrugLower { get; set; }
 
-		/// <summary>Gets or sets the coefficient for upward movement of the upper lip.</summary>
+		/// <summary>Gets or sets the coefficient for outward movement of the upper lip.</summary>
 		[Field ("ARBlendShapeLocationMouthShrugUpper")]
 		float MouthShrugUpper { get; set; }
 

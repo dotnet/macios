@@ -4248,7 +4248,11 @@ namespace CoreImage {
 	/// <summary>Options used in various calls to <see cref="CoreImage.CIImage" /> involving <see cref="CoreImage.ICIImageProvider" /> objects.</summary>
 	[StrongDictionary]
 	interface CIImageProviderOptions {
-		/// <summary>Gets or sets the tile size, as an integer stored in an <see cref="Foundation.NSNumber" />.</summary>
+		/// <summary>Gets or sets the tile size requested from the image provider.</summary>
+		/// <remarks>
+		///   <para>Use an <see cref="Foundation.NSNumber" /> for square tiles, or an array or <see cref="CIVector" /> with two numbers for the width and height.</para>
+		///   <para>Use <see cref="Foundation.NSNull" /> to allow requests for any tile origin and size.</para>
+		/// </remarks>
 		[Field ("kCIImageProviderTileSize")]
 		NSObject TileSize { get; set; }
 		/// <summary>Gets or sets user-supplied data passed to the image provider.</summary>

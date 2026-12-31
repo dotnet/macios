@@ -21190,9 +21190,11 @@ namespace AVFoundation {
 		[Field ("AVVideoCleanApertureHeightKey")]
 		NSNumber Height { get; set; }
 		/// <summary>Gets or sets the horizontal offset of the clean aperture.</summary>
+		/// <remarks>Positive values move the clean aperture to the right of the frame's center.</remarks>
 		[Field ("AVVideoCleanApertureHorizontalOffsetKey")]
 		NSNumber HorizontalOffset { get; set; }
 		/// <summary>Gets or sets the vertical offset of the clean aperture.</summary>
+		/// <remarks>Positive values move the clean aperture below the frame's center.</remarks>
 		[Field ("AVVideoCleanApertureVerticalOffsetKey")]
 		NSNumber VerticalOffset { get; set; }
 	}

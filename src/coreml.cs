@@ -709,7 +709,8 @@ namespace CoreML {
 		/// <summary>Gets or sets the name or short description of the model's license and a link to its complete definition.</summary>
 		[Field ("MLModelLicenseKey")]
 		string License { get; set; }
-		/// <summary>Gets or sets the additional metadata string defined by the model's creator.</summary>
+		/// <summary>Gets or sets the string stored under the creator-defined metadata key.</summary>
+		/// <remarks>The native value is a dictionary of strings. Use the underlying dictionary to access that value.</remarks>
 		[Field ("MLModelCreatorDefinedKey")]
 		string CreatorDefined { get; set; }
 	}

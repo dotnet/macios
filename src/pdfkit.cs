@@ -540,10 +540,11 @@ namespace PdfKit {
 	[StrongDictionary]
 	interface PdfDocumentWriteOptions {
 
-		/// <summary>Gets or sets the password that grants permission to change the document's security settings.</summary>
+		/// <summary>Gets or sets the owner password, which grants full access to the document.</summary>
+		/// <remarks>An owner password is required to encrypt the document.</remarks>
 		[Field ("PDFDocumentOwnerPasswordOption", "+PDFKit")]
 		string OwnerPassword { get; set; }
-		/// <summary>Gets or sets the password required to open the document.</summary>
+		/// <summary>Gets or sets the optional password used to open the document with user-level permissions.</summary>
 		[Field ("PDFDocumentUserPasswordOption", "+PDFKit")]
 		string UserPassword { get; set; }
 
@@ -552,12 +553,12 @@ namespace PdfKit {
 		[Field ("PDFDocumentAccessPermissionsOption", "+PDFKit")]
 		string AccessPermissions { get; set; }
 
-		/// <summary>Gets or sets whether to render annotations into the page content when saving.</summary>
+		/// <summary>Gets or sets whether to render annotations into the page content instead of saving them as annotations.</summary>
 		[iOS (16, 0)]
 		[Field ("PDFDocumentBurnInAnnotationsOption", "+PDFKit")]
 		bool BurnInAnnotations { get; set; }
 
-		/// <summary>Gets or sets whether to include text recognized by optical character recognition (OCR).</summary>
+		/// <summary>Gets or sets whether to run optical character recognition (OCR) and save the result as invisible, selectable text.</summary>
 		[iOS (16, 0)]
 		[Field ("PDFDocumentSaveTextFromOCROption", "+PDFKit")]
 		bool SaveTextFromOcr { get; set; }

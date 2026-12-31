@@ -14,7 +14,7 @@ using Xamarin.Utils;
 
 namespace Xamarin.MacDev.Tasks;
 
-public class GetAvailableDevices : XamarinTask, ICancelableTask {
+public class GetAvailableDevices : XamarinTask, ICancelableTask, ITaskCallback {
 	// The app manifest is optional, we won't compile it if it hasn't already been compiled,
 	// but we'll read it if it exist (in the app bundle).
 	public string AppBundleManifestPath { get; set; } = string.Empty;
@@ -65,7 +65,8 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		// filter to values we find in the app manifest, if it exists
 		if (File.Exists (AppBundleManifestPath)) {
-			var appManifest = PDictionary.OpenFile (AppBundleManifestPath);
+			if (!TryOpenPList (AppBundleManifestPath, out var appManifest))
+				return false;
 
 			var uiDeviceFamily = appManifest.GetUIDeviceFamily ();
 			// an iPhone app can run on an iPad, but an iPad app cannot run on an iPhone
@@ -119,7 +120,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		if (Verbose) {
 			foreach (var dd in DiscardedDevices)
-				Log.LogWarning ("Discarded '{0}' because: {1}", dd.ItemSpec, dd.GetMetadata ("DiscardedReason"));
+				Log.LogWarning (7256, null, MSBStrings.W7256, dd.ItemSpec, dd.GetMetadata ("DiscardedReason")); // Discarded '{0}' because: {1}
 		}
 
 		return true;
@@ -170,7 +171,7 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 		// The service only logs a failed discovery at info level, so report the failures that left us without a device list.
 		// Unusable output (InvalidOutput) isn't reported as an error.
 		if (result.Status is PhysicalDeviceDiscoveryStatus.ExecutionFailed or PhysicalDeviceDiscoveryStatus.ToolUnavailable or PhysicalDeviceDiscoveryStatus.TimedOut)
-			Log.LogError (MSBStrings.E7200, result.ErrorMessage);
+			Log.LogError (7283, null, MSBStrings.E7283, result.ErrorMessage); // Failed to list physical devices with devicectl: {0}
 
 		foreach (var device in result.Devices) {
 			var udid = device.Udid;
@@ -403,6 +404,13 @@ public class GetAvailableDevices : XamarinTask, ICancelableTask {
 
 		cancellationTokenSource?.Cancel ();
 	}
+
+	// The output items are devices (their item specs are UDIDs), not files, so don't create them locally when running remotely.
+	public IEnumerable<ITaskItem> GetAdditionalItemsToBeCopied () => Enumerable.Empty<ITaskItem> ();
+
+	public bool ShouldCopyToBuildServer (ITaskItem item) => false;
+
+	public bool ShouldCreateOutputFile (ITaskItem item) => false;
 
 	// Return true if the current machine can run ARM64 binaries.
 	static bool? canRunArm64;

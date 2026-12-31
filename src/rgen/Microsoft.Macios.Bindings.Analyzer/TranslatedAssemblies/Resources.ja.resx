@@ -16,158 +16,472 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <!-- RBI0000 -->
+  <data name="RBI0000Description" xml:space="preserve">
+        <value>コードの生成中に予期しないエラーが発生しました。コンパイルにコードは追加されません。</value>
+        <comment>An optional longer localizable description of the diagnostic.</comment>
+    </data>
+  <data name="RBI0000MessageFormat" xml:space="preserve">
+        <value>'{0}' の処理中に予期しないエラーが発生しました。バグ レポートを https://github.com/dotnet/macios/issues/new から提出してください。</value>
+        <comment>The format-able message the diagnostic displays.</comment>
+    </data>
+  <data name="RBI0000Title" xml:space="preserve">
+        <value>予期しないエラー</value>
+        <comment>The title of the diagnostic.</comment>
+    </data>
   <!-- RBI0001 -->
   <data name="RBI0001Description" xml:space="preserve">
-        <value>In order for the code to be generated all binding types have to be declared as partial classes.</value>
+        <value>コードを生成するには、すべてのバインディング型を partial クラスとして宣言する必要があります。</value>
     </data>
   <data name="RBI0001MessageFormat" xml:space="preserve">
-        <value>The binding type '{0}' must be declared partial</value>
+        <value>バインディング型 '{0}' は partial として定義する必要があります</value>
         <comment>'{0}' is the name of the class.</comment>
     </data>
   <data name="RBI0001Title" xml:space="preserve">
-        <value>Binding type declaration must be partial</value>
+        <value>バインディング型の宣言は partial である必要があります</value>
     </data>
   <!-- RBI0002 -->
   <data name="RBI0002Description" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only decorate partial classes.</value>
+        <value>BindingType&lt;Class&gt; は、partial クラスに対してのみ使用できます。</value>
     </data>
   <data name="RBI0002MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;Class&gt; はクラスにのみ適用できますが、クラスでない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0002Title" xml:space="preserve">
-        <value>BindingType&lt;Class&gt; must be on a class</value>
+        <value>BindingType&lt;Class&gt; はクラスに適用する必要があります</value>
     </data>
   <!-- RBI0003 -->
   <data name="RBI0003Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate partial classes.</value>
+        <value>BindingType&lt;Category&gt; は、partial クラスに対してのみ適用できます。</value>
     </data>
   <data name="RBI0003MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;Category&gt; はクラスにのみ適用できますが、クラスでない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0003Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a class</value>
+        <value>BindingType&lt;Category&gt; はクラスに適用する必要があります</value>
     </data>
   <!-- RBI0004 -->
   <data name="RBI0004Description" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only decorate static classes.</value>
+        <value>BindingType&lt;Category&gt; は、静的クラスに対してのみ適用できます。</value>
     </data>
   <data name="RBI0004MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; can only be used to decorate a static class but was found on '{0}' which is not static</value>
+        <value>BindingType&lt;Category&gt; は静的クラスにのみ適用できますが、静的ではない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0004Title" xml:space="preserve">
-        <value>BindingType&lt;Category&gt; must be on a static class</value>
+        <value>BindingType&lt;Category&gt; は静的クラスに適用する必要があります</value>
     </data>
   <!-- RBI0005 -->
   <data name="RBI0005Description" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only decorate interfaces.</value>
+        <value>BindingType&lt;Protocol&gt; はインターフェイスにのみ適用できます。</value>
     </data>
   <data name="RBI0005MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; can only be used to decorate an interface but was found on '{0}' which is not an interface</value>
+        <value>BindingType&lt;Protocol&gt; はインターフェイスにのみ適用できますが、インターフェイスではない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0005Title" xml:space="preserve">
-        <value>BindingType&lt;Protocol&gt; must be on an interface</value>
+        <value>BindingType&lt;Protocol&gt; はインターフェイスに適用する必要があります</value>
     </data>
   <!-- RBI0006 -->
   <data name="RBI0006Description" xml:space="preserve">
-        <value>BindingType can only decorate enumerators.</value>
+        <value>BindingType は列挙子にのみ適用できます。</value>
     </data>
   <data name="RBI0006MessageFormat" xml:space="preserve">
-        <value>BindingType can only be used to decorate an enumerator but was found on '{0}' which is not an enumerator</value>
+        <value>BindingType は列挙子にのみ適用できますが、列挙子でない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0006Title" xml:space="preserve">
-        <value>BindingType must be on an enumerator</value>
+        <value>BindingType は、列挙子に適用する必要があります</value>
     </data>
   <!-- RBI0007 -->
   <data name="RBI0007Description" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only decorate classes.</value>
+        <value>BindingType&lt;StrongDictionary&gt; はクラスにのみ適用できます。</value>
     </data>
   <data name="RBI0007MessageFormat" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; can only be used to decorate a class but was found on '{0}' which is not a class</value>
+        <value>BindingType&lt;StrongDictionary&gt; はクラスにのみ適用できますが、クラスでない '{0}' に適用されました</value>
         <comment>'{0}' is the name of type.</comment>
     </data>
   <data name="RBI0007Title" xml:space="preserve">
-        <value>BindingType&lt;StrongDictionary&gt; must be on a class</value>
+        <value>BindingType&lt;StrongDictionary&gt; はクラスに適用する必要があります</value>
     </data>
   <!-- RBI0008 -->
   <data name="RBI0008Description" xml:space="preserve">
-        <value>In order for the code to be generated a smart enum value has to have a backing field.</value>
+        <value>コードを生成するには、スマート列挙値にバッキング フィールドが必要です。</value>
     </data>
   <data name="RBI0008MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' must be tagged with a Field&lt;EnumValue&gt; attribute</value>
-        <comment>'{0}' is the name of the enumerator value.</comment>
+        <value>列挙型 '{0}' には、Field&lt;EnumValue&gt; 属性でタグ付けされたメンバーが少なくとも 1 つ必要です</value>
+        <comment>'{0}' is the name of the enumerator.</comment>
     </data>
   <data name="RBI0008Title" xml:space="preserve">
-        <value>Smart enum values must be tagged with an Field&lt;EnumValue&gt; attribute</value>
+        <value>スマート列挙値には、Field&lt;EnumValue&gt; 属性でタグ付けされた値が必要です</value>
     </data>
   <!-- RBI0009 -->
   <data name="RBI0009Description" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once.</value>
+        <value>スマート列挙型のバッキング フィールドは、複数回現れることはできません。</value>
     </data>
   <data name="RBI0009MessageFormat" xml:space="preserve">
-        <value>The backing field '{0}' for the enum value '{1}' is already in use for the enum value '{2}'</value>
+        <value>列挙値 '{1}' のバッキング フィールド '{0}' は、既に列挙値 '{2}' に使用されています</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field. '{2}' is the previous enum value</comment>
     </data>
   <data name="RBI0009Title" xml:space="preserve">
-        <value>Smart enum backing field cannot appear more than once</value>
+        <value>スマート列挙型のバッキング フィールドは、複数回現れることはできません</value>
     </data>
   <!-- RBI0010 -->
   <data name="RBI0010Description" xml:space="preserve">
-        <value>Smart enum backing field must be a valid identifier.</value>
+        <value>スマート列挙型のバッキング フィールドは有効な識別子である必要があります。</value>
     </data>
   <data name="RBI0010MessageFormat" xml:space="preserve">
-        <value>The enum value '{0}' backing field '{1}' is not a valid identifier</value>
+        <value>列挙値 '{0}' のバッキング フィールド '{1}' は有効な識別子ではありません</value>
         <comment>'{0}' is the name of the enum value. '{1}' is the name of a native field.</comment>
     </data>
   <data name="RBI0010Title" xml:space="preserve">
-        <value>Smart enum backing field must represent a valid C# identifier to be used</value>
+        <value>スマート列挙型のバッキング フィールドは、C# で有効な識別子である必要があります</value>
     </data>
   <!-- RBI0011 -->
   <data name="RBI0011Description" xml:space="preserve">
-        <value>Smart enum backing field for a non Apple framework must provide a library name.</value>
+        <value>Apple 以外のフレームワークのスマート列挙型のバッキング フィールドにはライブラリ名を指定する必要があります。</value>
     </data>
   <data name="RBI0011MessageFormat" xml:space="preserve">
-        <value>The field attribute for the enum value '{0}' must set the property 'LibraryName'</value>
+        <value>列挙値 '{0}' のフィールド属性には、'LibraryName' プロパティを設定する必要があります</value>
         <comment>'{0}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0011Title" xml:space="preserve">
-        <value>Non Apple framework bindings must provide a library name</value>
+        <value>Apple 以外のフレームワークのバインディングでは、ライブラリ名を指定する必要があります</value>
     </data>
   <!-- RBI0012 -->
   <data name="RBI0012Description" xml:space="preserve">
-        <value>Fields of known Apple frameworks should not provide a LibraryName.</value>
+        <value>既知の Apple フレームワークのフィールドには LibraryName を指定しないでください。</value>
     </data>
   <data name="RBI0012MessageFormat" xml:space="preserve">
-        <value>The Field attribute for the enum value '{0}' must not provide a value for 'LibraryName'</value>
+        <value>列挙型の値 '{0}' の Field 属性には 'LibraryName' の値を指定しないでください</value>
         <comment>'{0}' is the name of the native field.</comment>
     </data>
   <data name="RBI0012Title" xml:space="preserve">
-        <value>Do not provide the LibraryName for known Apple frameworks</value>
+        <value>既知の Apple フレームワークには LibraryName を指定しないでください</value>
     </data>
   <!-- RBI0013 -->
   <data name="RBI0013Description" xml:space="preserve">
-        <value>Wrong flags were used in the FieldAttribute when applying it on an enum value.</value>
+        <value>列挙値に FieldAttribute を適用する際に、間違ったフラグが使用されました。</value>
     </data>
   <data name="RBI0013MessageFormat" xml:space="preserve">
-        <value>Used attribute '{0}' on enum value '{1}' when 'ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;' was expected</value>
+        <value>'ObjCBindings.FieldAttribute&lt;ObjCBindings.EnumValue&gt;' が必要でしたが、列挙値 '{1}' で属性 '{0}' が使用されました</value>
         <comment>'{0}' is the name of an attribute. '{1}' is the name of the enumerator value.</comment>
     </data>
   <data name="RBI0013Title" xml:space="preserve">
-        <value>Enum values must be tagged with Field&lt;EnumValue&gt;</value>
+        <value>列挙値は Field&lt;EnumValue&gt; でタグ付けする必要があります</value>
     </data>
   <!-- RBI0014 -->
   <data name="RBI0014Description" xml:space="preserve">
-        <value>Native object accessed by handle must be kept alive, either implicitly by access or through GC.KeepAlive.</value>
+        <value>ハンドルでアクセスされたネイティブ オブジェクトは、アクセスによって暗黙的に、または GC.KeepAlive を使用して保持する必要があります。</value>
     </data>
   <data name="RBI0014MessageFormat" xml:space="preserve">
-        <value>Variable '{0}' has its Handle property accessed but is not kept alive later in the method</value>
+        <value>変数 '{0}' の Handle プロパティはアクセスされましたが、その後メソッド内で保持されていません</value>
         <comment>'{0}' is the name of the variable.</comment>
     </data>
   <data name="RBI0014Title" xml:space="preserve">
-        <value>INativeObject not kept alive after Handle access</value>
+        <value>Handle アクセス後に INativeObject が保持されていません</value>
+    </data>
+  <!-- RBI0015 -->
+  <data name="RBI0015Description" xml:space="preserve">
+        <value>エクスポート メソッドで指定されたバインド フラグでは、指定されたフィールドを null 値にすることはできません。</value>
+    </data>
+  <data name="RBI0015MessageFormat" xml:space="preserve">
+        <value>次のいずれかのフラグが設定されている場合は、フィールド '{0}' が必要です: '{1}'</value>
+        <comment>'{0}' is the name of the field and '{1}' is a comma separated list of flags</comment>
+    </data>
+  <data name="RBI0015Title" xml:space="preserve">
+        <value>フィールド値を null 値にすることはできません</value>
+    </data>
+  <!-- RBI0016 -->
+  <data name="RBI0016Description" xml:space="preserve">
+        <value>フィールドは相互に排他的であり、最大で 1 つを設定できます。</value>
+    </data>
+  <data name="RBI0016MessageFormat" xml:space="preserve">
+        <value>フィールド '{0}' は相互に排他的である必要があり、最大で 1 つのフィールドを設定できます</value>
+        <comment>'{0}' is the name of the fields.</comment>
+    </data>
+  <data name="RBI0016Title" xml:space="preserve">
+        <value>フィールドは相互に排他的です</value>
+    </data>
+  <!-- RBI0017 -->
+  <data name="RBI0017Description" xml:space="preserve">
+        <value>このフィールドは、特定のフラグが使用されている場合にのみ使用できます。</value>
+    </data>
+  <data name="RBI0017MessageFormat" xml:space="preserve">
+        <value>フィールド '{0}' はフラグ {2} のみが許可されていますが、フラグ {1} が設定されました</value>
+        <comment>'{0}' is the name of the field, {1} is the flag type found and {2} is the flag we should have</comment>
+    </data>
+  <data name="RBI0017Title" xml:space="preserve">
+        <value>間違ったフラグが使用されたフィールド</value>
+    </data>
+  <!-- RBI0018 -->
+  <data name="RBI0018Description" xml:space="preserve">
+        <value>エクスポート属性には null 値以外のセレクターが必要です。</value>
+    </data>
+  <data name="RBI0018MessageFormat" xml:space="preserve">
+        <value>エクスポート プロパティ セレクターに空白を含めることはできません</value>
+    </data>
+  <data name="RBI0018Title" xml:space="preserve">
+        <value>null 値セレクター</value>
+    </data>
+  <!-- RBI0019 -->
+  <data name="RBI0019Description" xml:space="preserve">
+        <value>セレクター文字列に空白文字を含めることはできません。</value>
+    </data>
+  <data name="RBI0019MessageFormat" xml:space="preserve">
+        <value>エクスポート プロパティ セレクターに空白を含めることはできません</value>
+    </data>
+  <data name="RBI0019Title" xml:space="preserve">
+        <value>セレクターの形式が不正です</value>
+    </data>
+  <!-- RBI0020 -->
+  <data name="RBI0020Description" xml:space="preserve">
+        <value>名前付きパラメーターは、特定のフラグでのみ使用できます。</value>
+    </data>
+  <data name="RBI0020MessageFormat" xml:space="preserve">
+        <value>名前付きパラメーター '{0}' は、'{1}' が設定されている場合にのみ使用できます</value>
+        <comment>'{0}' is the name of the field and {1} is the name of the flag.</comment>
+    </data>
+  <data name="RBI0020Title" xml:space="preserve">
+        <value>名前付きパラメーターが無効です</value>
+    </data>
+  <!-- RBI0021 -->
+  <data name="RBI0021Description" xml:space="preserve">
+        <value>フラグの組み合わせは許可されていません。</value>
+    </data>
+  <data name="RBI0021MessageFormat" xml:space="preserve">
+        <value>フラグ {0} の組み合わせは許可されていません</value>
+        <comment>'{0}' is the list of flags that cannot be combined.</comment>
+    </data>
+  <data name="RBI0021Title" xml:space="preserve">
+        <value>フラグが無効です</value>
+    </data>
+  <!-- RBI0022 -->
+  <data name="RBI0022Description" xml:space="preserve">
+        <value>エクスポート属性には null 値以外のセレクターが必要です。</value>
+    </data>
+  <data name="RBI0022MessageFormat" xml:space="preserve">
+        <value>エクスポート メソッド セレクターに空白を含めることはできません</value>
+    </data>
+  <data name="RBI0022Title" xml:space="preserve">
+        <value>null 値セレクター</value>
+    </data>
+  <!-- RBI0023 -->
+  <data name="RBI0023Description" xml:space="preserve">
+        <value>セレクター文字列に空白文字を含めることはできません。</value>
+    </data>
+  <data name="RBI0023MessageFormat" xml:space="preserve">
+        <value>エクスポート メソッド セレクターに空白を含めることはできません</value>
+    </data>
+  <data name="RBI0023Title" xml:space="preserve">
+        <value>セレクターの形式が不正です</value>
+    </data>
+  <!-- RBI0024 -->
+  <data name="RBI0024Description" xml:space="preserve">
+        <value>ネイティブ プレフィックス/サフィックスに空白を含めることはできません。</value>
+    </data>
+  <data name="RBI0024MessageFormat" xml:space="preserve">
+        <value>{0} 文字列に空白を含めることはできません</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0024Title" xml:space="preserve">
+        <value>ネイティブ プレフィックス/サフィックスが正しくありません</value>
+    </data>
+  <!-- RBI0025 -->
+  <data name="RBI0025Description" xml:space="preserve">
+        <value>生成される型の名前に空白を含めることはできません。</value>
+    </data>
+  <data name="RBI0025MessageFormat" xml:space="preserve">
+        <value>{0} 型名に空白を含めることはできません</value>
+        <comment>The {0} is the name of the field.</comment>
+    </data>
+  <data name="RBI0025Title" xml:space="preserve">
+        <value>型名が正しくありません</value>
+    </data>
+  <!-- RBI0026 -->
+  <data name="RBI0026Description" xml:space="preserve">
+        <value>非同期メソッド名に空白を含めることはできません。</value>
+    </data>
+  <data name="RBI0026MessageFormat" xml:space="preserve">
+        <value>非同期メソッド名に空白を含めることはできません</value>
+    </data>
+  <data name="RBI0026Title" xml:space="preserve">
+        <value>メソッド名</value>
+    </data>
+  <!-- RBI0027 -->
+  <data name="RBI0027Description" xml:space="preserve">
+        <value>このシンボルは、これがサポートされていないプラットフォーム上でアクセス可能になっています。</value>
+    </data>
+  <data name="RBI0027MessageFormat" xml:space="preserve">
+        <value>シンボル '{0}' は、プラットフォーム '{1}' 上でアクセス可能ですが、そうではないマークが付けられています</value>
+        <comment>The {0} is the name of the enum, property or method, {1} is the name of the platform.</comment>
+    </data>
+  <data name="RBI0027Title" xml:space="preserve">
+        <value>不適切なメソッド名</value>
+    </data>
+  <!-- RBI0028 -->
+  <data name="RBI0028Description" xml:space="preserve">
+        <value>サポートされていない属性にフラグ値が使用されたため、無視されます。</value>
+    </data>
+  <data name="RBI0028MessageFormat" xml:space="preserve">
+        <value>フラグ '{0}' は '{1}' ではサポートされていないため、無視されます</value>
+        <comment>The {0} is the name of the flag, {1} is the name of the attribute.</comment>
+    </data>
+  <data name="RBI0028Title" xml:space="preserve">
+        <value>無視されたフラグ</value>
+    </data>
+  <!-- RBI0029 -->
+  <data name="RBI0029Description" xml:space="preserve">
+        <value>メソッド/プロパティの引数とセレクターの ':' の数が一致しません。</value>
+    </data>
+  <data name="RBI0029MessageFormat" xml:space="preserve">
+        <value>'{0}' の引数 ({1}) とセレクター '{2}' の引数 ({3}) が一致しません</value>
+        <comment>The {0} is the name of the method or property, {1} is the argument count. {2} is the selector and {3} is its argument count</comment>
+    </data>
+  <data name="RBI0029Title" xml:space="preserve">
+        <value>セレクター引数が一致しません</value>
+    </data>
+  <!-- RBI0030 -->
+  <data name="RBI0030Description" xml:space="preserve">
+        <value>フィールドのプロパティは static として宣言する必要があります。</value>
+    </data>
+  <data name="RBI0030MessageFormat" xml:space="preserve">
+        <value>フィールドのプロパティは static として宣言する必要があります</value>
+    </data>
+  <data name="RBI0030Title" xml:space="preserve">
+        <value>フィールド宣言が正しくありません</value>
+    </data>
+  <!-- RBI0031 -->
+  <data name="RBI0031Description" xml:space="preserve">
+        <value>エクスポートされたプロパティは partial として宣言する必要があります。</value>
+    </data>
+  <data name="RBI0031MessageFormat" xml:space="preserve">
+        <value>エクスポートされたプロパティは partial として宣言する必要があります</value>
+    </data>
+  <data name="RBI0031Title" xml:space="preserve">
+        <value>プロパティ宣言が正しくありません</value>
+    </data>
+  <!-- RBI0032 -->
+  <data name="RBI0032Description" xml:space="preserve">
+        <value>弱いデリゲートは、名前の先頭が '弱い' でない場合は、強いデリゲート名を持つ必要があります。</value>
+    </data>
+  <data name="RBI0032MessageFormat" xml:space="preserve">
+        <value>弱いデリゲート '{0}' に強いデリゲート名がありません。強いデリゲート名を指定するか、'弱い' プレフィックスを使用してください</value>
+        <comment>{0} is the name of the property that does not start with 'Weak'.</comment>
+    </data>
+  <data name="RBI0032Title" xml:space="preserve">
+        <value>弱いデリゲートが正しくありません</value>
+    </data>
+  <!-- RBI0033 -->
+  <data name="RBI0033Description" xml:space="preserve">
+        <value>弱いデリゲートに、重複する強いデリゲート名があります。</value>
+    </data>
+  <data name="RBI0033MessageFormat" xml:space="preserve">
+        <value>弱いデリゲート '{0}' の強いデリゲート '{1}' は、すでに '{2}' で使用されています</value>
+        <comment>{0} is the name of the property {1} is the name of the strong delegate and {2} is the name of the other property.</comment>
+    </data>
+  <data name="RBI0033Title" xml:space="preserve">
+        <value>強いデリゲート名が正しくありません</value>
+    </data>
+  <!-- RBI0034 -->
+  <data name="RBI0034Description" xml:space="preserve">
+        <value>1 つのセレクターが複数のシンボルで使用されています。</value>
+    </data>
+  <data name="RBI0034MessageFormat" xml:space="preserve">
+        <value>セレクター '{0}' は '{1}' が使用していますが、既に '{2}' でも使用されています</value>
+        <comment>{0} is the selector {1} is the name of the duplicate symbol and {2} is the name of the first user of the selector.</comment>
+    </data>
+  <data name="RBI0034Title" xml:space="preserve">
+        <value>セレクターが重複しています</value>
+    </data>
+  <!-- RBI0035 -->
+  <data name="RBI0035Description" xml:space="preserve">
+        <value>非同期メソッドとしてマークされたメソッドは、戻り値の型が void でなければなりません。</value>
+    </data>
+  <data name="RBI0035MessageFormat" xml:space="preserve">
+        <value>メソッド '{0}' は async としてマークされていますが、戻り値の型が void ではありません</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0035Title" xml:space="preserve">
+        <value>async メソッドが void を返していません</value>
+    </data>
+  <!-- RBI0036 -->
+  <data name="RBI0036Description" xml:space="preserve">
+        <value>非同期メソッドとしてマークされたメソッドには、少なくとも 1 つのデリゲート型のパラメーターが必要です。</value>
+    </data>
+  <data name="RBI0036MessageFormat" xml:space="preserve">
+        <value>メソッド '{0}' は async としてマークされていますが、パラメーターが 0 であり、少なくとも 1 つのデリゲート パラメーターが必要です</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0036Title" xml:space="preserve">
+        <value>async メソッドにパラメーターがありません</value>
+    </data>
+  <!-- RBI0037 -->
+  <data name="RBI0037Description" xml:space="preserve">
+        <value>非同期メソッドとしてマークされたメソッドは、最後のパラメーターがデリゲートでなければなりません。</value>
+    </data>
+  <data name="RBI0037MessageFormat" xml:space="preserve">
+        <value>メソッド '{0}' は async としてマークされていますが、最後のパラメーターがデリゲートではありません</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0037Title" xml:space="preserve">
+        <value>最後のパラメーターがデリゲートではありません</value>
+    </data>
+  <!-- RBI0038 -->
+  <data name="RBI0038Description" xml:space="preserve">
+        <value>非同期にできるメソッドが、async としてマークされていません。</value>
+    </data>
+  <data name="RBI0038MessageFormat" xml:space="preserve">
+        <value>メソッド '{0}' は async としてマークされていませんが、async にすることができます</value>
+        <comment>{0} is the name of the method.</comment>
+    </data>
+  <data name="RBI0038Title" xml:space="preserve">
+        <value>非同期メソッドに async フラグが付いていない可能性があります</value>
+    </data>
+  <!-- RBI0039 -->
+  <data name="RBI0039Description" xml:space="preserve">
+        <value>2 つのメソッドを async としてマークすると、同じ async 名になります。</value>
+    </data>
+  <data name="RBI0039MessageFormat" xml:space="preserve">
+        <value>async 名 '{0}' は '{1}' によって使用されていますが、すでに '{2}' でも使用されています</value>
+        <comment>{0} is the name of the async method, {1} is the name of the sync method and {2} is the name of the first ocurrance.</comment>
+    </data>
+  <data name="RBI0039Title" xml:space="preserve">
+        <value>重複した async 名</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0040Description" xml:space="preserve">
+        <value>非同期メソッドに結果の型または結果の型名が指定されていません。</value>
+    </data>
+  <data name="RBI0040MessageFormat" xml:space="preserve">
+        <value>メソッド '{0}' は非同期としてマークされており、複数のパラメーターがありますが、戻り値の型名が指定されていません。そのため、非同期メソッドには名前のない組が生成されます</value>
+        <comment>{0} is the name of the async method.</comment>
+    </data>
+  <data name="RBI0040Title" xml:space="preserve">
+        <value>戻り値の型が指定されていません</value>
+    </data>
+  <!-- RBI0040 -->
+  <data name="RBI0041Description" xml:space="preserve">
+        <value>プロトコル インライン コンストラクターは非表示です。</value>
+    </data>
+  <data name="RBI0041MessageFormat" xml:space="preserve">
+        <value>クラス '{0}' には、プロトコル '{2}' からインライン コンストラクターを非表示にするセレクター '{1}' を持つコンストラクターが含まれています</value>
+        <comment>{0} is the name of the class, {1} is the selector, {2} is the name of the protocol</comment>
+    </data>
+  <data name="RBI0041Title" xml:space="preserve">
+        <value>プロトコル コンストラクターの重複:</value>
+    </data>
+  <!-- RBI0042 -->
+  <data name="RBI0042Description" xml:space="preserve">
+        <value>一時型 (TransientString、TransientCFString、TransientCFObject) はネイティブ メモリを割り当てるため、解放する必要があります。'using' キーワードを使用して適切にクリーンアップしてください。</value>
+    </data>
+  <data name="RBI0042MessageFormat" xml:space="preserve">
+        <value>型 '{1}' の変数 '{0}' を 'using' キーワードで宣言して、ネイティブ リソースが適切に解放されるようにする必要があります</value>
+        <comment>{0} is the name of the variable, {1} is the type name.</comment>
+    </data>
+  <data name="RBI0042Title" xml:space="preserve">
+        <value>一時的な破棄可能型が 'using' で宣言されていません</value>
     </data>
 </root>

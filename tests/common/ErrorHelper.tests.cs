@@ -32,11 +32,11 @@ namespace Xamarin.Bundler {
 			warningLevel = default;
 
 			if (warning_levels.TryGetValue (log, out var log_warning_levels)) {
-				// code -1: all codes
-				if (log_warning_levels.TryGetValue (-1, out warningLevel))
+				if (log_warning_levels.TryGetValue (code, out warningLevel))
 					return true;
 
-				if (log_warning_levels.TryGetValue (code, out warningLevel))
+				// code -1: all codes
+				if (log_warning_levels.TryGetValue (-1, out warningLevel))
 					return true;
 			}
 

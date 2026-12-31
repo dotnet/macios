@@ -56,6 +56,7 @@ namespace MonoMacFixtures.AppKit {
 		internal extern static IntPtr object_getInstanceVariable (IntPtr cls, string name, out IntPtr value);
 	}
 
+#pragma warning disable APL1002 // Intentionally test native copying without a managed override.
 	class CustomCell : NSCell {
 		public static NativeHandle expectedHandle;
 
@@ -68,6 +69,8 @@ namespace MonoMacFixtures.AppKit {
 			Assert.That (mySelf.Handle, Is.EqualTo (expectedHandle), "Handle");
 		}
 	}
+
+#pragma warning restore APL1002
 
 	class DerivedCell : CustomCell {
 		public DerivedCell (NativeHandle ptr) : base (ptr) { }

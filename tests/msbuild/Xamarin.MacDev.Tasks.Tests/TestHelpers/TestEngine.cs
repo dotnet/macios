@@ -58,18 +58,12 @@ namespace Xamarin.MacDev.Tasks {
 				Logger.WarningsEvents.Add (e);
 		}
 
-		public int ColumnNumberOfTaskNode {
-			get { return 0; }
-		}
+		public int ColumnNumberOfTaskNode { get; set; }
 		public bool ContinueOnError {
 			get { return true; }
 		}
-		public int LineNumberOfTaskNode {
-			get { return 0; }
-		}
-		public string ProjectFileOfTaskNode {
-			get { return ""; }
-		}
+		public int LineNumberOfTaskNode { get; set; }
+		public string ProjectFileOfTaskNode { get; set; } = "";
 
 		public ProjectCollection ProjectCollection { get; set; }
 

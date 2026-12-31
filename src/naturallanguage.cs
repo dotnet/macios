@@ -312,13 +312,12 @@ namespace NaturalLanguage {
 		[Wrap ("Array.ConvertAll (GetAvailableTagSchemes (unit, language.GetConstant()!), e => NLTagSchemeExtensions.GetValue (e))")]
 		NLTagScheme [] GetAvailableTagSchemes (NLTokenUnit unit, NLLanguage language);
 
-		/// <param name="characterIndex">A character index for the desired range.</param>
-		/// <param name="unit">The unit, which covers the <paramref name="characterIndex" />, whose range to get.</param>
-		/// <summary>Returns the lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</summary>
-		/// <returns>The lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</returns>
-		/// <remarks>This method doesn't work as expected, because the <paramref name="unit" /> parameter has the wrong type. Use <see cref="GetTokenRange(NSRange,NLTokenUnit)" /> with an empty range instead.</remarks>
+		/// <summary>Gets the range of the token that contains the specified character index.</summary>
+		/// <param name="characterIndex">The character index in the string being tagged.</param>
+		/// <param name="unit">The type of token to look for.</param>
+		/// <returns>The range of the token of the specified type that contains <paramref name="characterIndex" />.</returns>
 		[Export ("tokenRangeAtIndex:unit:")]
-		NSRange GetTokenRange (nuint characterIndex, NSString unit);
+		NSRange GetTokenRange (nuint characterIndex, NLTokenUnit unit);
 
 		[Internal]
 		[NullAllowed, Export ("dominantLanguage")]

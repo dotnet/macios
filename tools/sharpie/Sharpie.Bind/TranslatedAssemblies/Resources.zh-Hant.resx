@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>找不到程式碼 {0} 的錯誤訊息。請前往 https://github.com/dotnet/macios/issues/new，於 GitHub 回報這項遺失的訊息</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>發生未預期的錯誤: {0}。請前往 https://github.com/dotnet/macios/issues 提交 BUG 報告。</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>不支援的建構: {0}。產生的繫結可能不完整。請前往 https://github.com/dotnet/macios/issues 提交問題。</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>必須指定輸出目錄。</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>無法剖析編譯單位 (錯誤: {0})。</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>因未知原因，建立編譯單位失敗。請前往 https://github.com/dotnet/macios/issues 提交問題。</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>編譯失敗，錯誤為: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>無法計算平台 {0} 的平台組件位置: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>平台 {0} 的計算平台組件路徑不存在: {1}</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>無法計算平台 '{0}' 的工具鏈路徑: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>無法取得 SDK 路徑 ('xcrun --show-sdk-path' 失敗): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>需要 Clang 資源目錄的路徑。</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>指定的 Clang 資源目錄不存在: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>找不到 Clang 資源目錄，因為看起來我們並非從 NuGet 內部執行程式。</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>找不到 Clang 資源目錄，因為目錄 {0} 不存在。</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>架構 '{0}' 已指定於排除架構清單中，但在 SDK 中找不到。</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>未知的引數: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>無法同時指定來源架構和來源檔案。</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>架構 '{0}' 不存在。</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>架構 '{0}' 沒有傘狀標頭或模組對應。</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>內部錯誤: {0}。請前往 https://github.com/dotnet/macios/issues 提交問題。</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>編譯期間發生警告: {0}</value>
+	</data>
+</root>

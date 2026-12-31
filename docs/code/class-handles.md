@@ -74,6 +74,16 @@ So we do the following:
    from either path, generates the corresponding native Objective-C code, and
    adds it to the list of files to compile and link into the final executable.
 
+For NativeAOT builds with strict inlining and a trimmed platform assembly,
+post-processing uses the class lookups that survive ILC to decide which native
+Swift bridges to keep. ILC does not write trimmed managed assemblies, so the
+presence of a bridge type in the managed input does not mean the bridge is used.
+The bridges are internal: use the public managed bindings instead of calling
+the native bridges directly.
+
+Compatibility mode, disabled inlining, an untrimmed platform assembly, or
+missing information about surviving lookups all keep the bridge roots.
+
 If native linking fails with an undefined Objective-C class referenced from
 `inlined-class-gethandle.o`, `LinkNativeCode` reports an additional error naming
 the class and linking to the `InlineClassGetHandle` configuration documentation.

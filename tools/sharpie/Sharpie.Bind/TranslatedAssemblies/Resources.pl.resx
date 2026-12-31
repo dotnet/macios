@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorMessageNotFound" xml:space="preserve">
+		<value>Nie można odnaleźć komunikatu o błędzie dla kodu {0}. Zgłoś ten brakujący komunikat w usłudze GitHub pod adresem https://github.com/dotnet/macios/issues/new</value>
+		<comment>
+			This is the default message when an error code can not be found.
+		</comment>
+	</data>
+  <data name="SHARPIE0000" xml:space="preserve">
+		<value>Wystąpił nieoczekiwany błąd: {0}. Zgłoś usterkę na https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0001" xml:space="preserve">
+		<value>Nieobsługiwana konstrukcja: {0}. Wygenerowane powiązania mogą być niekompletne. Zgłoś problem w witrynie https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0002" xml:space="preserve">
+		<value>Należy podać katalog wyjściowy.</value>
+	</data>
+  <data name="SHARPIE0003" xml:space="preserve">
+		<value>Nie udało się przeanalizować jednostki translacji (błąd: {0}).</value>
+	</data>
+  <data name="SHARPIE0004" xml:space="preserve">
+		<value>Nie można utworzyć jednostki translacji z nieznanych powodów. Zgłoś problem w witrynie https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE0005" xml:space="preserve">
+		<value>Kompilowanie nie powiodło się. Błąd: {0}</value>
+	</data>
+  <data name="SHARPIE0006" xml:space="preserve">
+		<value>Nie można obliczyć lokalizacji zestawu platformy dla platformy {0}: {1}</value>
+	</data>
+  <data name="SHARPIE0007" xml:space="preserve">
+		<value>Ścieżka zestawu platformy obliczona dla platformy {0}: {1} nie istnieje</value>
+	</data>
+  <data name="SHARPIE0008" xml:space="preserve">
+		<value>Nie można obliczyć ścieżki łańcucha narzędzi dla platformy „{0}”: {1}</value>
+	</data>
+  <data name="SHARPIE0009" xml:space="preserve">
+		<value>Nie można uzyskać ścieżki SDK (polecenie „xcrun --show-sdk-path” nie powiodło się): {0}</value>
+	</data>
+  <data name="SHARPIE0010" xml:space="preserve">
+		<value>Wymagana jest ścieżka do katalogu zasobów Clang.</value>
+	</data>
+  <data name="SHARPIE0011" xml:space="preserve">
+		<value>Określony katalog zasobów Clang nie istnieje: {0}</value>
+	</data>
+  <data name="SHARPIE0012" xml:space="preserve">
+		<value>Nie można znaleźć katalogu zasobów Clang, ponieważ wygląda na to, że nie uruchamiamy się z poziomu menedżera NuGet.</value>
+	</data>
+  <data name="SHARPIE0013" xml:space="preserve">
+		<value>Nie można znaleźć katalogu zasobów Clang, ponieważ katalog {0} nie istnieje.</value>
+	</data>
+  <data name="SHARPIE0014" xml:space="preserve">
+		<value>Struktura „{0}” została wymieniona na liście wykluczonych struktur, ale nie znaleziono jej w zestawie SDK.</value>
+	</data>
+  <data name="SHARPIE0015" xml:space="preserve">
+		<value>Nieznany argument: {0}</value>
+	</data>
+  <data name="SHARPIE0016" xml:space="preserve">
+		<value>Nie można określić jednocześnie struktury źródłowej i pliku źródłowego.</value>
+	</data>
+  <data name="SHARPIE0017" xml:space="preserve">
+		<value>Struktura „{0}” nie istnieje.</value>
+	</data>
+  <data name="SHARPIE0018" xml:space="preserve">
+		<value>Struktura „{0}” nie ma nagłówka parasola ani mapy modułu.</value>
+	</data>
+  <data name="SHARPIE0099" xml:space="preserve">
+		<value>Błąd wewnętrzny: {0}. Zgłoś problem w witrynie https://github.com/dotnet/macios/issues.</value>
+	</data>
+  <data name="SHARPIE1000" xml:space="preserve">
+		<value>Podczas kompilacji wystąpiło ostrzeżenie: {0}</value>
+	</data>
+</root>

@@ -39,50 +39,49 @@ using AudioToolbox;
 
 namespace AudioUnit {
 	/// <summary>An enumeration whose values indicate various errors relating to <see cref="ExtAudioFile" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum ExtAudioFileError // Implictly cast to OSType
 	{
-		/// <summary>To be added.</summary>
+		/// <summary>The operation completed successfully.</summary>
 		OK = 0,
-		/// <summary>To be added.</summary>
+		/// <summary><see cref="ExtAudioFile.Write(System.UInt32,AudioToolbox.AudioBuffers)" /> was interrupted, but the input buffer was consumed (iOS only). Stop writing. If the audio converter can resume after an interruption, wait until the interruption ends and reactivate the audio session, then continue with the next buffer.</summary>
 		CodecUnavailableInputConsumed = -66559,
-		/// <summary>To be added.</summary>
+		/// <summary><see cref="ExtAudioFile.Write(System.UInt32,AudioToolbox.AudioBuffers)" /> was interrupted, and the input buffer wasn't consumed (iOS only). Stop writing. If the audio converter can resume after an interruption, wait until the interruption ends and reactivate the audio session, then write the same buffer again.</summary>
 		CodecUnavailableInputNotConsumed = -66560,
-		/// <summary>To be added.</summary>
+		/// <summary>The property is invalid.</summary>
 		InvalidProperty = -66561,
-		/// <summary>To be added.</summary>
+		/// <summary>The size of the property data is invalid.</summary>
 		InvalidPropertySize = -66562,
-		/// <summary>To be added.</summary>
+		/// <summary>The client data format isn't a linear PCM format.</summary>
 		NonPCMClientFormat = -66563,
-		/// <summary>To be added.</summary>
+		/// <summary>The number of channels in the channel map doesn't match the format.</summary>
 		InvalidChannelMap = -66564,
-		/// <summary>To be added.</summary>
+		/// <summary>The operations were performed in an invalid order.</summary>
 		InvalidOperationOrder = -66565,
-		/// <summary>To be added.</summary>
+		/// <summary>The data format is invalid.</summary>
 		InvalidDataFormat = -66566,
-		/// <summary>To be added.</summary>
+		/// <summary>The maximum packet size is unknown.</summary>
 		MaxPacketSizeUnknown = -66567,
-		/// <summary>To be added.</summary>
+		/// <summary>The seek is invalid, because the file is being written to, or because the offset is out of bounds.</summary>
 		InvalidSeek = -66568,
-		/// <summary>To be added.</summary>
+		/// <summary>The asynchronous write is too large.</summary>
 		AsyncWriteTooLarge = -66569,
-		/// <summary>To be added.</summary>
+		/// <summary>The asynchronous write couldn't be completed in time.</summary>
 		AsyncWriteBufferOverflow = -66570,
 
 		// Shared error codes
-		/// <summary>To be added.</summary>
+		/// <summary>The file isn't open.</summary>
 		NotOpenError = -38,
-		/// <summary>To be added.</summary>
+		/// <summary>The end of the file was reached.</summary>
 		EndOfFileError = -39,
-		/// <summary>To be added.</summary>
+		/// <summary>The file position is invalid.</summary>
 		PositionError = -40,
-		/// <summary>To be added.</summary>
+		/// <summary>The file wasn't found.</summary>
 		FileNotFoundError = -43,
-		/// <summary>To be added.</summary>
+		/// <summary>The file path is invalid.</summary>
 		BadFilePathError = 0x21707468, // '!pth'
-		/// <summary>To be added.</summary>
+		/// <summary>There isn't permission to access the file.</summary>
 		FilePermissionError = -54,
-		/// <summary>To be added.</summary>
+		/// <summary>Too many files are open.</summary>
 		TooManyFilesOpenError = -42,
 	}
 

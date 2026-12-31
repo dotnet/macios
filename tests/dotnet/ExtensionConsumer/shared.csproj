@@ -18,6 +18,7 @@
 		<ProjectReference Include="..\..\ExtensionProject\$(_PlatformName)\ExtensionProject.csproj">
 			<IsAppExtension>true</IsAppExtension>
 			<ReferenceOutputAssembly Condition="'$(TestReferenceOutputAssembly)' != ''">$(TestReferenceOutputAssembly)</ReferenceOutputAssembly>
+			<AdditionalProperties Condition="'$(TestExtensionRuntimeIdentifier)' != ''">RuntimeIdentifier=$(TestExtensionRuntimeIdentifier);RuntimeIdentifiers=</AdditionalProperties>
 		</ProjectReference>
 	</ItemGroup>
 </Project>

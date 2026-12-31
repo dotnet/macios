@@ -2618,8 +2618,8 @@
 
 	<PropertyGroup>
 		<BuildDependsOn>
-			_ValidateAssemblyName;
 			_ValidateRuntimeIdentifiers;
+			_ValidateAssemblyName;
 			_VerifyValidOutputType;
 			$(BuildDependsOn);
 		</BuildDependsOn>

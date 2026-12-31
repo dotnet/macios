@@ -112,6 +112,10 @@ namespace Metal {
 
 #if IOS
 	public partial class MTLTileRenderPipelineColorAttachmentDescriptorArray {
+		/// <summary>Gets or sets the tile color attachment descriptor at the specified index.</summary>
+		/// <value>The tile color attachment descriptor at the specified index.</value>
+		/// <param name="index">The index of the tile color attachment descriptor to get or set.</param>
+		/// <remarks>Setting a descriptor stores a copy of it in the array.</remarks>
 		public MTLTileRenderPipelineColorAttachmentDescriptor this [nuint index] {
 			get {
 				return GetObject (index);

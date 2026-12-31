@@ -5136,6 +5136,7 @@ namespace Metal {
 		MTLPixelFormat PixelFormat { get; set; }
 	}
 
+	/// <summary>An array of <see cref="MTLTileRenderPipelineColorAttachmentDescriptor" /> objects that describe the color attachments of a tile render pipeline.</summary>
 	[TV (14, 5)]
 	[BaseType (typeof (NSObject))]
 	interface MTLTileRenderPipelineColorAttachmentDescriptorArray {

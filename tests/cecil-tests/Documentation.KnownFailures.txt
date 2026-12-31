@@ -36231,7 +36231,6 @@ P:Metal.MTLVertexAttributeDescriptor.Offset
 P:Metal.MTLVertexBufferLayoutDescriptor.StepFunction
 P:Metal.MTLVertexBufferLayoutDescriptor.StepRate
 P:Metal.MTLVertexBufferLayoutDescriptor.Stride
-P:Metal.MTLVertexBufferLayoutDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLVertexDescriptor.Attributes
 P:Metal.MTLVertexDescriptor.Layouts
 P:Metal.MTLVisibleFunctionTableDescriptor.FunctionCount

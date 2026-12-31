@@ -57,6 +57,9 @@ namespace Metal {
 		}
 	}
 	public partial class MTLVertexBufferLayoutDescriptorArray {
+		/// <summary>Gets or sets the vertex buffer layout descriptor at the specified index.</summary>
+		/// <value>The vertex buffer layout descriptor at the specified index.</value>
+		/// <param name="idx">The index of the vertex buffer layout descriptor to get or set.</param>
 		public MTLVertexBufferLayoutDescriptor this [nint idx] {
 			get {
 				return ObjectAtIndexedSubscript ((nuint) idx);

@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-using System.Xml.Linq;
-
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class CleanTest : TestBaseClass {
@@ -17,34 +15,12 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
 
-			var projectPath = GenerateProject (platform, TestName, runtimeIdentifiers, out var appPath);
+			var projectPath = GetCleanProject (platform);
+			var appPath = GetAppPath (projectPath, platform, runtimeIdentifiers);
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
-			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
-			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
-				<Target Name="WriteLateCleanFile" AfterTargets="_CreateAppBundle;_CreateMergedAppBundle">
-					<WriteLinesToFile File="$(OutputPath)late-clean.cache" Lines="Native output" Overwrite="true" WriteOnlyWhenDifferent="true" />
-					<ItemGroup>
-						<FileWrites Include="$(OutputPath)late-clean.cache" />
-					</ItemGroup>
-				</Target>
-				<ItemGroup>
-					<CleanHookFile Include="$(CleanHookFiles)" />
-				</ItemGroup>
-				<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'$(CleanHookFiles)' != ''">
-					<Error Condition="!Exists('%(CleanHookFile.Identity)')" Text="Cleanup ran before BeforeClean: %(CleanHookFile.Identity)." />
-				</Target>
-				<Target Name="CheckAfterClean" AfterTargets="AfterClean" Condition="'$(CleanHookFiles)' != ''">
-					<Error Condition="Exists('%(CleanHookFile.Identity)')" Text="AfterClean ran before cleanup finished: %(CleanHookFile.Identity)." />
-				</Target>
-				<Target Name="FailNativeBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailNativeBuild)' == 'true'">
-					<Error Text="Intentional native build failure." />
-				</Target>
-				</Project>
-				""") + "\n");
 			var properties = GetDefaultProperties (runtimeIdentifiers);
 			properties ["Configuration"] = "Debug";
-			properties ["EnableCodeSigning"] = "false";
-			properties ["NoNFloatUsing"] = "true";
+			properties ["WriteLateCleanFile"] = "true";
 			if (platform == ApplePlatform.MacOSX) {
 				properties ["CreatePackage"] = "true";
 				properties ["EnablePackageSigning"] = "false";
@@ -121,6 +97,16 @@ namespace Xamarin.Tests {
 			AssertCleanDirectory (objDirectory);
 			DotNet.AssertBuild (projectPath, properties);
 			Assert.That (appPath, Does.Exist, "Build after clean");
+			if (runtimeIdentifiers.Contains (';')) {
+				var runtimes = runtimeIdentifiers.Split (';');
+				properties ["RuntimeIdentifiers"] = runtimes [0];
+				DotNet.Execute ("clean", projectPath, properties);
+				AssertCleanDirectory (GetBinDir (projectPath, platform, runtimes [0]));
+				AssertCleanDirectory (GetObjDir (projectPath, platform, runtimes [0]));
+				Assert.That (Path.Combine (GetBinDir (projectPath, platform, runtimes [1]), "NativeLink.cache"), Does.Exist, "Outer clean preserves unselected inner build outputs");
+				Assert.That (GetAppPath (projectPath, platform, runtimes [1]), Does.Exist, "Outer clean preserves unselected inner app");
+				properties ["RuntimeIdentifiers"] = runtimes [1];
+			}
 			if (runtimeIdentifiers == GetDefaultRuntimeIdentifier (platform))
 				properties.Remove ("RuntimeIdentifier");
 			DotNet.Execute ("clean", projectPath, properties);
@@ -169,7 +155,7 @@ namespace Xamarin.Tests {
 				runtimeIdentifier = runtimeIdentifier.Replace ("-x64", "-arm64");
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
 
-			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
+			var projectPath = GetCleanProject (platform);
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier);
@@ -225,20 +211,8 @@ namespace Xamarin.Tests {
 			var platform = ApplePlatform.iOS;
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			var runtimeIdentifier = GetDefaultRuntimeIdentifier (platform);
-			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
-			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
-			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
-			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
-				<Target Name="AddCleanRetryFile" BeforeTargets="_CleanAppleFileWrites">
-					<ItemGroup>
-						<FileWrites Include="$(CleanRetryFile)" />
-					</ItemGroup>
-				</Target>
-				</Project>
-				""") + "\n");
+			var projectPath = GetCleanProject (platform);
 			var properties = GetDefaultProperties (runtimeIdentifier);
-			properties ["EnableCodeSigning"] = "false";
-			properties ["NoNFloatUsing"] = "true";
 			DotNet.AssertBuild (projectPath, properties);
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier);
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier);
@@ -284,47 +258,10 @@ namespace Xamarin.Tests {
 			Configuration.IgnoreIfNotOnWindows ();
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, selectedRuntime);
-			var projectPath = GenerateProject (platform, TestName, selectedRuntime, out _);
+			var projectPath = GetCleanProject (platform);
 			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
-			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
-			File.WriteAllText (projectPath, File.ReadAllText (projectPath).Replace ("</Project>", """
-				<ItemGroup>
-					<OtherRuntimeDirectory Include="$(OtherRuntimeDirectories)" />
-				</ItemGroup>
-				<Target Name="SeedOtherRuntime" BeforeTargets="BeforeDisconnect">
-					<MakeDir SessionId="$(BuildSessionId)" Directories="@(OtherRuntimeDirectory)" />
-					<Touch SessionId="$(BuildSessionId)" AlwaysCreate="true" Files="@(OtherRuntimeDirectory -> '%(Identity)/preserve.cache')" />
-				</Target>
-				<Target Name="CheckRemoteClean" AfterTargets="_CleanMacBuild" Condition="'$(_CleaningRidSpecificBuild)' == 'true'">
-					<Error Condition="'$(IsMacEnabled)' != 'true'" Text="The internal RID clean did not connect to the Mac." />
-					<GetFileSystemEntries SessionId="$(BuildSessionId)"
-						DirectoryPath="$(OutputPath);$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="*" Recursive="true">
-						<Output TaskParameter="Entries" ItemName="RemainingRemoteOutput" />
-					</GetFileSystemEntries>
-					<Error Condition="'@(RemainingRemoteOutput)' != ''" Text="Selected RID outputs remain on the Mac: @(RemainingRemoteOutput)." />
-					<GetFileSystemEntries SessionId="$(BuildSessionId)"
-						DirectoryPath="@(OtherRuntimeDirectory)" IncludeDirectories="false" Pattern="preserve.cache" Recursive="false">
-						<Output TaskParameter="Entries" ItemName="PreservedRemoteOutput" />
-					</GetFileSystemEntries>
-					<Error Condition="'@(PreservedRemoteOutput -> Count())' != '2'" Text="The clean removed unselected RID outputs on the Mac." />
-				</Target>
-				<Target Name="CheckSharedRemoteClean" AfterTargets="_CleanMacBuild" Condition="'$(RuntimeIdentifiers)' != ''">
-					<GetFileSystemEntries SessionId="$(BuildSessionId)"
-						DirectoryPath="$(DeviceSpecificOutputPath)AppBundle" IncludeDirectories="false" Pattern="*" Recursive="true">
-						<Output TaskParameter="Entries" ItemName="RemainingSharedBundleOutput" />
-					</GetFileSystemEntries>
-					<GetFileSystemEntries SessionId="$(BuildSessionId)"
-						DirectoryPath="$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="$(LocalOutputReportFileName)" Recursive="false">
-						<Output TaskParameter="Entries" ItemName="RemainingSharedReport" />
-					</GetFileSystemEntries>
-					<Error Condition="'@(RemainingSharedBundleOutput)' != '' Or '@(RemainingSharedReport)' != ''" Text="Shared paired outputs remain on the Mac." />
-				</Target>
-				</Project>
-				""") + "\n");
 			var properties = GetDefaultProperties (selectedRuntime);
 			properties ["Configuration"] = "Debug";
-			properties ["EnableCodeSigning"] = "false";
-			properties ["NoNFloatUsing"] = "true";
 			properties ["CopyAppBundle"] = "true";
 			properties ["KeepLocalOutputUpToDate"] = "true";
 			if (outerBuild) {
@@ -342,6 +279,10 @@ namespace Xamarin.Tests {
 			var outputReport = Path.Combine (GetObjDir (projectPath, platform, outputRuntime), "OutputAssembliesReport.txt");
 			Assert.That (Directory.GetFiles (copiedBundle, "*", SearchOption.AllDirectories), Is.Not.Empty, "Copied app before clean");
 			Assert.That (outputReport, Does.Exist, "Output report before clean");
+			var copiedAssembly = Path.Combine (GetBinDir (projectPath, platform, outputRuntime), "CleanApp.dll");
+			var appleList = Path.Combine (GetObjDir (projectPath, platform, outputRuntime), Path.GetFileName (projectPath) + ".AppleFileListAbsolute.txt");
+			Assert.That (copiedAssembly, Does.Exist, "Assembly copied from the Mac");
+			Assert.That (File.ReadAllLines (appleList), Does.Contain (copiedAssembly), "Copy-back recorded after extraction");
 			foreach (var directory in otherDirectories)
 				Assert.That (Path.Combine (directory, "preserve.cache"), Does.Exist, "Unselected RID output before clean");
 			properties.Remove ("RuntimeIdentifier");
@@ -351,6 +292,7 @@ namespace Xamarin.Tests {
 			AssertTargetExecuted (BinLog.GetAllTargets (clean.BinLogPath), "CheckSharedRemoteClean", "Shared paired cleanup assertions");
 			Assert.That (copiedBundle, Does.Not.Exist, "Copied app after clean");
 			Assert.That (outputReport, Does.Not.Exist, "Output report after clean");
+			Assert.That (copiedAssembly, Does.Not.Exist, "Copied assembly after clean");
 			AssertCleanDirectory (GetBinDir (projectPath, platform, selectedRuntime));
 			AssertCleanDirectory (GetObjDir (projectPath, platform, selectedRuntime));
 			foreach (var directory in otherDirectories)
@@ -369,31 +311,14 @@ namespace Xamarin.Tests {
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
 			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
-			var projectPath = GenerateProject (platform, TestName, runtimeIdentifier, out _);
-			var projectDirectory = Path.GetDirectoryName (projectPath) ?? throw new InvalidOperationException (projectPath);
-			File.WriteAllText (Path.Combine (projectDirectory, "Main.cs"), "class MainClass { static int Main () => 0; }\n");
-			var project = XDocument.Load (projectPath);
-			var root = project.Root ?? throw new InvalidOperationException (projectPath);
-			root.Add (new XElement ("ItemGroup",
-				new XElement ("ProjectReference", new XAttribute ("Include", GetProjectPath ("LibraryWithResources", platform: platform))),
-				new XElement ("NativeReference",
-					new XAttribute ("Include", Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "XTest.xcframework.zip")),
-					new XAttribute ("Kind", "Framework"))));
-			if (platform == ApplePlatform.iOS) {
-				File.WriteAllText (Path.Combine (projectDirectory, "odr.txt"), "On-demand resource\n");
-				root.Add (new XElement ("ItemGroup",
-					new XElement ("BundleResource", new XAttribute ("Include", "odr.txt"), new XAttribute ("ResourceTags", "CleanTest"))));
-			}
-			project.Save (projectPath);
+			var projectPath = GetCleanProject (platform);
 			var properties = GetDefaultProperties (runtimeIdentifier);
 			properties ["Configuration"] = "Release";
-			properties ["EnableCodeSigning"] = "false";
-			properties ["NoNFloatUsing"] = "true";
+			properties ["CleanTestResources"] = "true";
+			properties ["CleanTestResourceLibrary"] = GetProjectPath ("LibraryWithResources", platform: platform);
+			properties ["CleanTestXCFramework"] = Path.Combine (Configuration.SourceRoot, "tests", "test-libraries", ".libs", "XTest.xcframework.zip");
 			if (runtimeIdentifier == "ios-arm64")
 				properties ["BuildIpa"] = "true";
-			var entitlements = Path.Combine (projectDirectory, "Entitlements.plist");
-			File.WriteAllText (entitlements, "<plist version=\"1.0\"><dict /></plist>\n");
-			properties ["CodesignEntitlements"] = entitlements;
 			var binDirectory = GetBinDir (projectPath, platform, runtimeIdentifier, "Release");
 			var objDirectory = GetObjDir (projectPath, platform, runtimeIdentifier, "Release");
 			DotNet.AssertBuild (projectPath, properties);
@@ -409,6 +334,13 @@ namespace Xamarin.Tests {
 			DotNet.Execute ("clean", projectPath, properties);
 			AssertCleanDirectory (binDirectory);
 			AssertCleanDirectory (objDirectory);
+		}
+
+		static string GetCleanProject (ApplePlatform platform)
+		{
+			var projectPath = GetProjectPath ("CleanApp", platform: platform);
+			Clean (projectPath);
+			return projectPath;
 		}
 
 		static void AssertRecordedFileWrites (string projectPath, string binDirectory, string objDirectory)

@@ -71,9 +71,15 @@ Copyright (C) 2011-2013 Xamarin. All rights reserved.
 		<Zip Condition="'@(FilesToCopyBack)' != ''" SessionId="$(BuildSessionId)" WorkingDirectory="$(AppBundleDir)" Sources="@(FilesToCopyBack)" OutputFile="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue"/>
 
 		<!-- Task that will run locally and unzip the changed files copied from the Mac to the local output path -->
-		<Unzip Condition="Exists('$(ChangedOutputFilesZipFile)')" ZipFilePath="$(ChangedOutputFilesZipFile)" ExtractionPath="$(OutputPath)" ContinueOnError="WarnAndContinue"/>
+		<Unzip Condition="Exists('$(ChangedOutputFilesZipFile)')" ExtractionPath="$(OutputPath)" ZipFilePath="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue">
+			<Output TaskParameter="TouchedFiles" ItemName="FileWrites" />
+		</Unzip>
 
 		<!-- Task that will run remotely and delete the zip file in both Mac and Windows -->
 		<Delete SessionId="$(BuildSessionId)" Condition="'$(CleanChangedOutputFilesZipFile)' == 'true' And Exists('$(ChangedOutputFilesZipFile)')" Files="$(ChangedOutputFilesZipFile)" ContinueOnError="WarnAndContinue"/>
+		<ItemGroup>
+			<FileWrites Include="$(ChangedOutputFilesZipFile)" Condition="Exists('$(ChangedOutputFilesZipFile)')" />
+		</ItemGroup>
+		<CallTarget Targets="_RecordAppleFileWrites" />
 	</Target>
 </Project>

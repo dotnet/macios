@@ -1,0 +1,69 @@
+<Project>
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<ApplicationTitle>CleanApp</ApplicationTitle>
+		<ApplicationId>com.xamarin.cleantest</ApplicationId>
+		<ValidateSceneManifest>false</ValidateSceneManifest>
+		<EnableCodeSigning>false</EnableCodeSigning>
+		<NoNFloatUsing>true</NoNFloatUsing>
+		<CodesignEntitlements Condition="'$(CleanTestResources)' == 'true'">../Entitlements.plist</CodesignEntitlements>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../Main.cs" />
+		<CleanHookFile Include="$(CleanHookFiles)" />
+		<OtherRuntimeDirectory Include="$(OtherRuntimeDirectories)" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(CleanTestResources)' == 'true'">
+		<ProjectReference Include="$(CleanTestResourceLibrary)" />
+		<NativeReference Include="$(CleanTestXCFramework)" Kind="Framework" />
+		<BundleResource Include="../odr.txt" ResourceTags="CleanTest" Condition="'$(_PlatformName)' == 'iOS'" />
+	</ItemGroup>
+	<Target Name="WriteLateCleanFile" AfterTargets="_CreateAppBundle;_CreateMergedAppBundle" Condition="'$(WriteLateCleanFile)' == 'true'">
+		<WriteLinesToFile File="$(OutputPath)late-clean.cache" Lines="Native output" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<FileWrites Include="$(OutputPath)late-clean.cache" />
+		</ItemGroup>
+	</Target>
+	<Target Name="CheckBeforeClean" BeforeTargets="BeforeClean" Condition="'@(CleanHookFile -> Count())' != '0'">
+		<Error Condition="!Exists('%(CleanHookFile.Identity)')" Text="Cleanup ran before BeforeClean: %(CleanHookFile.Identity)." />
+	</Target>
+	<Target Name="CheckAfterClean" AfterTargets="AfterClean" Condition="'@(CleanHookFile -> Count())' != '0'">
+		<Error Condition="Exists('%(CleanHookFile.Identity)')" Text="AfterClean ran before cleanup finished: %(CleanHookFile.Identity)." />
+	</Target>
+	<Target Name="FailNativeBuild" BeforeTargets="_CreateAppBundle" Condition="'$(FailNativeBuild)' == 'true'">
+		<Error Text="Intentional native build failure." />
+	</Target>
+	<Target Name="AddCleanRetryFile" BeforeTargets="_CleanAppleFileWrites" Condition="'$(CleanRetryFile)' != ''">
+		<ItemGroup>
+			<FileWrites Include="$(CleanRetryFile)" />
+		</ItemGroup>
+	</Target>
+	<Target Name="SeedOtherRuntime" BeforeTargets="BeforeDisconnect" Condition="'@(OtherRuntimeDirectory -> Count())' != '0'">
+		<MakeDir SessionId="$(BuildSessionId)" Directories="@(OtherRuntimeDirectory)" />
+		<Touch SessionId="$(BuildSessionId)" AlwaysCreate="true" Files="@(OtherRuntimeDirectory -> '%(Identity)/preserve.cache')" />
+	</Target>
+	<Target Name="CheckRemoteClean" AfterTargets="_CleanAppleFileWrites" Condition="'$(_CleaningRidSpecificBuild)' == 'true' And '@(OtherRuntimeDirectory -> Count())' != '0'">
+		<Error Condition="'$(IsMacEnabled)' != 'true'" Text="The internal RID clean did not connect to the Mac." />
+		<GetFileSystemEntries SessionId="$(BuildSessionId)"
+			DirectoryPath="$(OutputPath);$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="*" Recursive="true">
+			<Output TaskParameter="Entries" ItemName="RemainingRemoteOutput" />
+		</GetFileSystemEntries>
+		<Error Condition="@(RemainingRemoteOutput -> Count()) != 0" Text="Selected RID outputs remain on the Mac: @(RemainingRemoteOutput)." />
+		<GetFileSystemEntries SessionId="$(BuildSessionId)"
+			DirectoryPath="@(OtherRuntimeDirectory)" IncludeDirectories="false" Pattern="preserve.cache" Recursive="false">
+			<Output TaskParameter="Entries" ItemName="PreservedRemoteOutput" />
+		</GetFileSystemEntries>
+		<Error Condition="@(PreservedRemoteOutput -> Count()) != 2" Text="The clean removed unselected RID outputs on the Mac." />
+	</Target>
+	<Target Name="CheckSharedRemoteClean" AfterTargets="_CleanAppleFileWrites" Condition="'$(RuntimeIdentifiers)' != '' And '@(OtherRuntimeDirectory -> Count())' != '0'">
+		<GetFileSystemEntries SessionId="$(BuildSessionId)"
+			DirectoryPath="$(DeviceSpecificOutputPath)AppBundle" IncludeDirectories="false" Pattern="*" Recursive="true">
+			<Output TaskParameter="Entries" ItemName="RemainingSharedBundleOutput" />
+		</GetFileSystemEntries>
+		<GetFileSystemEntries SessionId="$(BuildSessionId)"
+			DirectoryPath="$(IntermediateOutputPath)" IncludeDirectories="false" Pattern="$(LocalOutputReportFileName)" Recursive="false">
+			<Output TaskParameter="Entries" ItemName="RemainingSharedReport" />
+		</GetFileSystemEntries>
+		<Error Condition="@(RemainingSharedBundleOutput -> Count()) != 0 Or @(RemainingSharedReport -> Count()) != 0" Text="Shared paired outputs remain on the Mac." />
+	</Target>
+</Project>

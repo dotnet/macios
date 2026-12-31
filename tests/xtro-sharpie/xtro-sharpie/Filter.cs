@@ -41,8 +41,6 @@ namespace Extrospection {
 			case "Ink":
 			case "InputMethodKit":
 			case "InstallerPlugins":
-			case "IOBluetooth":
-			case "IOBluetoothUI":
 			case "IOKit":
 			case "JavaFrameEmbedding":
 			case "JavaNativeFoundation":

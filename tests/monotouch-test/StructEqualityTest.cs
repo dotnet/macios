@@ -527,6 +527,10 @@ namespace MonoTouchFixtures {
 			yield return Case<PMPaperMargins> (new PMPaperMargins (1, 0, 0, 0));
 			yield return Case<global::Security.AuthorizationCallbacks> ();
 			yield return Case<global::Security.SecKeychainSettings> (new global::Security.SecKeychainSettings { LockOnSleep = true });
+			yield return Case<global::IOBluetooth.BluetoothDeviceAddress> ((a, b) => a.Equals (b), (a, b) => a == b, (a, b) => a != b, new global::IOBluetooth.BluetoothDeviceAddress ([1, 0, 0, 0, 0, 0]), new global::IOBluetooth.BluetoothDeviceAddress ([0, 0, 0, 0, 0, 1]));
+			yield return Case<global::IOBluetooth.BluetoothPinCode> ((a, b) => a.Equals (b), (a, b) => a == b, (a, b) => a != b, new global::IOBluetooth.BluetoothPinCode ([1]), new global::IOBluetooth.BluetoothPinCode ([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]));
+			yield return Case<global::IOBluetooth.BluetoothHciRssiInfo> (new global::IOBluetooth.BluetoothHciRssiInfo (1, 0), new global::IOBluetooth.BluetoothHciRssiInfo (0, 1));
+			yield return Case<global::IOBluetooth.BluetoothHciLinkQualityInfo> (new global::IOBluetooth.BluetoothHciLinkQualityInfo (1, 0), new global::IOBluetooth.BluetoothHciLinkQualityInfo (0, 1));
 			yield return Case<NSDirectionalEdgeInsets> ((a, b) => a.Equals (b), (a, b) => a == b, (a, b) => a != b,
 				new NSDirectionalEdgeInsets { Top = 1 }, new NSDirectionalEdgeInsets { Leading = 1 },
 				new NSDirectionalEdgeInsets { Bottom = 1 }, new NSDirectionalEdgeInsets { Trailing = 1 });

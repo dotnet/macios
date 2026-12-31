@@ -35991,8 +35991,6 @@ P:Metal.MTLRenderPassAttachmentDescriptor.Slice
 P:Metal.MTLRenderPassAttachmentDescriptor.StoreAction
 P:Metal.MTLRenderPassAttachmentDescriptor.StoreActionOptions
 P:Metal.MTLRenderPassAttachmentDescriptor.Texture
-P:Metal.MTLRenderPassDepthAttachmentDescriptor.ClearDepth
-P:Metal.MTLRenderPassDepthAttachmentDescriptor.DepthResolveFilter
 P:Metal.MTLRenderPassDescriptor.ColorAttachments
 P:Metal.MTLRenderPassDescriptor.DefaultRasterSampleCount
 P:Metal.MTLRenderPassDescriptor.DepthAttachment

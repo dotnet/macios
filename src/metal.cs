@@ -4290,14 +4290,18 @@ namespace Metal {
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear depth for a rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDepthAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDepthAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/documentation/Metal/Reference/MTLRenderPassDepthAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassDepthAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassDepthAttachmentDescriptor {
 
+		/// <summary>Gets or sets the depth value used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear depth value.</value>
+		/// <remarks>The value is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearDepth")]
 		double ClearDepth { get; set; }
 
+		/// <summary>Gets or sets the filter used to resolve the multisampled depth attachment.</summary>
+		/// <value>The depth resolve filter. The default is <see cref="MTLMultisampleDepthResolveFilter.Sample0" />.</value>
 		[Export ("depthResolveFilter")]
 		MTLMultisampleDepthResolveFilter DepthResolveFilter { get; set; }
 	}

@@ -19,6 +19,12 @@ MONO_API_HTML_EXEC = $(DOTNET) --roll-forward Major $(MONO_API_HTML)
 
 BREAKING_CHANGES_SENTINEL=BreakingChangesDetected
 
+ifeq ($(NUGET_PRERELEASE_IDENTIFIER),)
+APICOMPAT_STRICT_MODE=1
+else ifneq ($(filter $(NUGET_RELEASE_BRANCH),$(APICOMPAT_PR_TARGET_BRANCH)),)
+APICOMPAT_STRICT_MODE=1
+endif
+
 export HTML_BREAKING_CHANGES_MESSAGE=❗️Breaking changes❗️
 export HTML_NO_BREAKING_CHANGES_MESSAGE=No breaking changes
 export MARKDOWN_BREAKING_CHANGES_MESSAGE=:heavy_exclamation_mark: Breaking changes :heavy_exclamation_mark:
@@ -263,7 +269,7 @@ define VerifyNoBreakingChanges
 $$(OUTPUT_DIR)/diff/Microsoft.$(platform).txt: export DOTNET=$(DOTNET)
 $$(OUTPUT_DIR)/diff/Microsoft.$(platform).txt: $$(COMPARISON_DLL_$(1)) $$(UPDATED_DLL_$(1)) suppression-files/$(1).xml Makefile assembly-versions-$(1) install-apicompat.stamp
 	$$(Q) mkdir -p $$(dir $$@)
-	$$(QF_GEN) ./apicompat.sh verify "$(1)" "$$(COMPARISON_DLL_$(1))" "$$(UPDATED_DLL_$(1))" "$$(abspath $$@)" "$$(OUTPUT_DIR)" "$$(OUTPUT_DIR)/tmp/left-assembly-version-$(1).txt" "$$(OUTPUT_DIR)/tmp/right-assembly-version-$(1).txt" "$(NUGET_PRERELEASE_IDENTIFIER)"
+	$$(QF_GEN) ./apicompat.sh verify "$(1)" "$$(COMPARISON_DLL_$(1))" "$$(UPDATED_DLL_$(1))" "$$(abspath $$@)" "$$(OUTPUT_DIR)" "$$(OUTPUT_DIR)/tmp/left-assembly-version-$(1).txt" "$$(OUTPUT_DIR)/tmp/right-assembly-version-$(1).txt" "$(APICOMPAT_STRICT_MODE)"
 
 verify-no-breaking-changes:: $$(OUTPUT_DIR)/diff/Microsoft.$(platform).txt
 endef
@@ -272,7 +278,7 @@ $(foreach platform,$(DOTNET_PLATFORMS),$(eval $(call VerifyNoBreakingChanges,$(p
 define RegenerateSuppressionFiles
 regenerate-suppression-files-$(1): export DOTNET=$(DOTNET)
 regenerate-suppression-files-$(1): $$(COMPARISON_DLL_$(1)) $$(UPDATED_DLL_$(1)) Makefile assembly-versions-$(1) install-apicompat.stamp
-	$$(QF_GEN) ./apicompat.sh regenerate "$(1)" "$$(COMPARISON_DLL_$(1))" "$$(UPDATED_DLL_$(1))" "" "$$(OUTPUT_DIR)" "$$(OUTPUT_DIR)/tmp/left-assembly-version-$(1).txt" "$$(OUTPUT_DIR)/tmp/right-assembly-version-$(1).txt" "$(NUGET_PRERELEASE_IDENTIFIER)"
+	$$(QF_GEN) ./apicompat.sh regenerate "$(1)" "$$(COMPARISON_DLL_$(1))" "$$(UPDATED_DLL_$(1))" "" "$$(OUTPUT_DIR)" "$$(OUTPUT_DIR)/tmp/left-assembly-version-$(1).txt" "$$(OUTPUT_DIR)/tmp/right-assembly-version-$(1).txt" "$(APICOMPAT_STRICT_MODE)"
 
 regenerate-suppression-files:: regenerate-suppression-files-$(1)
 endef

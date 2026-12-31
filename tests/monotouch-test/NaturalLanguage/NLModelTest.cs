@@ -13,6 +13,8 @@ namespace MonoTouchFixtures.NaturalLanguage {
 	[Preserve (AllMembers = true)]
 	public class NLModelTest {
 		sealed class TestModel : NLModel {
+			public bool ReuseTokenHypotheses { get; init; }
+
 			public TestModel () : base (NSObjectFlag.Empty)
 			{
 			}
@@ -33,6 +35,10 @@ namespace MonoTouchFixtures.NaturalLanguage {
 
 			public override NSDictionary<NSString, NSNumber> [] GetNativePredictedLabelHypotheses (string [] tokens, nuint maximumCount)
 			{
+				if (ReuseTokenHypotheses) {
+					var hypotheses = CreateHypotheses (0.75, 0.25);
+					return [hypotheses, hypotheses];
+				}
 				return [CreateHypotheses (0.75, 0.25), CreateHypotheses (0.125, 0.875)];
 			}
 		}
@@ -57,6 +63,15 @@ namespace MonoTouchFixtures.NaturalLanguage {
 				new Dictionary<string, double> { { "positive", 0.75 }, { "negative", 0.25 } },
 				new Dictionary<string, double> { { "positive", 0.125 }, { "negative", 0.875 } },
 			}));
+		}
+
+		[Test]
+		public void GetPredictedLabelProbabilities_SharedTokenHypotheses ()
+		{
+			TestRuntime.AssertXcodeVersion (12, TestRuntime.MinorXcode12APIMismatch);
+			using var model = new TestModel { ReuseTokenHypotheses = true };
+			var expected = new Dictionary<string, double> { { "positive", 0.75 }, { "negative", 0.25 } };
+			Assert.That (model.GetPredictedLabelProbabilities (["good", "fine"], 2), Is.EqualTo (new [] { expected, expected }));
 		}
 	}
 }

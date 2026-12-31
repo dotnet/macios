@@ -59,10 +59,8 @@ namespace NaturalLanguage {
 		{
 			var hypotheses = GetNativePredictedLabelHypotheses (tokens, maximumCount);
 			var result = new Dictionary<string, double> [hypotheses.Length];
-			for (int i = 0; i < result.Length; i++) {
-				using var hypothesis = hypotheses [i];
-				result [i] = hypothesis.ToDictionary (static (key, value) => (key.ToString (), value.DoubleValue));
-			}
+			for (int i = 0; i < result.Length; i++)
+				result [i] = hypotheses [i].ToDictionary (static (key, value) => (key.ToString (), value.DoubleValue));
 			return result;
 		}
 	}

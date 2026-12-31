@@ -30,6 +30,7 @@ namespace MonoTouchFixtures.NaturalLanguage {
 			}
 		}
 
+#if !XAMCORE_5_0
 		[Test]
 		public void GetTokenRange_Obsolete ()
 		{
@@ -39,6 +40,7 @@ namespace MonoTouchFixtures.NaturalLanguage {
 				Assert.Throws<NotSupportedException> (() => tagger.GetTokenRange (1, unit));
 #pragma warning restore CS0618
 		}
+#endif
 
 		[Test]
 		public void GetTag ()

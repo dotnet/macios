@@ -7,6 +7,7 @@ namespace NaturalLanguage {
 
 	public partial class NLTagger {
 
+#if !XAMCORE_5_0
 		/// <summary>This overload is obsolete and cannot be used to get a token range.</summary>
 		/// <param name="characterIndex">The character index in the string being tagged.</param>
 		/// <param name="unit">This parameter has the wrong type. Use the overload that takes an <see cref="NLTokenUnit" />.</param>
@@ -18,6 +19,7 @@ namespace NaturalLanguage {
 		{
 			throw new NotSupportedException ("Use the overload that takes an 'NLTokenUnit' instead.");
 		}
+#endif
 
 		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
 		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>

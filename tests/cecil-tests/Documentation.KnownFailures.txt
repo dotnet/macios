@@ -13416,8 +13416,6 @@ M:Metal.MTLResourceStateCommandEncoder_Extensions.Update(Metal.IMTLResourceState
 M:Metal.MTLResourceStateCommandEncoder_Extensions.Update(Metal.IMTLResourceStateCommandEncoder,Metal.IMTLTexture,Metal.MTLSparseTextureMappingMode,System.IntPtr,System.IntPtr,System.IntPtr,System.UIntPtr)
 M:Metal.MTLResourceStateCommandEncoder_Extensions.Wait(Metal.IMTLResourceStateCommandEncoder,Metal.IMTLFence)
 M:Metal.MTLResourceStatePassDescriptor.Create
-M:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray.GetObject(System.UIntPtr)
-M:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray.SetObject(Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor,System.UIntPtr)
 M:Metal.MTLSamplerState_Extensions.GetGpuResourceId(Metal.IMTLSamplerState)
 M:Metal.MTLScissorRect.#ctor(System.UIntPtr,System.UIntPtr,System.UIntPtr,System.UIntPtr)
 M:Metal.MTLSharedEventListener.#ctor(CoreFoundation.DispatchQueue)
@@ -36101,7 +36099,6 @@ P:Metal.MTLResourceStatePassDescriptor.SampleBufferAttachments
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.SampleBuffer
 P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
-P:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray.Item(System.UIntPtr)
 P:Metal.MTLResourceViewPoolDescriptor.Label
 P:Metal.MTLResourceViewPoolDescriptor.ResourceViewCount
 P:Metal.MTLSamplerDescriptor.BorderColor
@@ -48117,7 +48114,6 @@ T:Metal.MTLResidencySetDescriptor
 T:Metal.MTLResourceId
 T:Metal.MTLResourceStatePassDescriptor
 T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor
-T:Metal.MTLResourceStatePassSampleBufferAttachmentDescriptorArray
 T:Metal.MTLResourceViewPoolDescriptor
 T:Metal.MTLSharedEventHandle
 T:Metal.MTLSharedEventListener

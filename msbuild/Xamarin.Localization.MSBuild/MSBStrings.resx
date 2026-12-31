@@ -2032,4 +2032,11 @@ CodesignKey and Team ID should not be translated.</comment>
         <value>Building XcodeProject items requires a connection to a Mac.</value>
         <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
+    <data name="M7310" xml:space="preserve">
+        <value>Removing the architecture(s) {1} from '{0}', keeping {2}.</value>
+        <comment>Shown when an embedded framework (or another Mach-O file copied into the app bundle) contains architectures the app isn't built for, and those are removed.
+{0} - The path to the Mach-O file.
+{1} - The architectures that are removed, for example 'x86_64'.
+{2} - The architectures that are kept, for example 'arm64'.</comment>
+    </data>
 </root>

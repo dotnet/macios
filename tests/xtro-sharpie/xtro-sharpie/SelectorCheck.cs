@@ -336,11 +336,7 @@ namespace Extrospection {
 				// a category could be inlined into the type it extend
 				var category = decl.DeclContext as ObjCCategoryDecl;
 				if (category is not null) {
-					var cname = category.Name;
-					if (cname is null)
-						name = GetCategoryBase (category) + name;
-					else
-						name = name.ReplaceFirstInstance (cname, GetCategoryBase (category));
+					name = (decl.IsClassMethod ? "+" : "") + GetCategoryBase (category) + "::" + selector;
 					found = qualified_selectors.Contains (name);
 				}
 			}
@@ -401,7 +397,7 @@ namespace Extrospection {
 				// we inlined this protocol in UIResponder but Apple has it on NSObject
 				return "UIResponder";
 			default:
-				return Helpers.GetManagedName (category.ClassInterface.Name);
+				return category.ClassInterface.Name;
 			}
 		}
 

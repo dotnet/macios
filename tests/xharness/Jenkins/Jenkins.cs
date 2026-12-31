@@ -85,7 +85,7 @@ namespace Xharness.Jenkins {
 			Harness = harness ?? throw new ArgumentNullException (nameof (harness));
 			Simulators = new SimulatorLoader (processManager, new SimulatorSelector (processManager.XcodeRoot));
 			Devices = new HardwareDeviceLoader (processManager);
-			testSelector = new TestSelector (this, new GitHub (harness, processManager));
+			testSelector = new TestSelector (this);
 			testVariationsFactory = new TestVariationsFactory (this, processManager);
 			DeviceLoader = new JenkinsDeviceLoader (Simulators, Devices, Logs);
 			resourceManager = new ResourceManager ();
@@ -446,9 +446,9 @@ namespace Xharness.Jenkins {
 					}
 
 					var dependentFileLocation = Path.GetDirectoryName (System.Reflection.Assembly.GetExecutingAssembly ().Location)!;
-					foreach (var file in new string [] { "xharness.js", "xharness.css" }) {
-						File.Copy (Path.Combine (dependentFileLocation, file), Path.Combine (LogDirectory, file), true);
-					}
+					File.Copy (Path.Combine (dependentFileLocation, "xharness.css"), Path.Combine (LogDirectory, "xharness.css"), true);
+					if (IsServerMode)
+						File.Copy (Path.Combine (dependentFileLocation, "xharness-server.js"), Path.Combine (LogDirectory, "xharness-server.js"), true);
 					File.Copy (Path.Combine (HarnessConfiguration.RootDirectory, "xharness", "favicon.ico"), Path.Combine (LogDirectory, "favicon.ico"), true);
 				}
 			} catch (Exception e) {

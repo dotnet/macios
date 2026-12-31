@@ -48,7 +48,7 @@ namespace Xamarin.Linker {
 		// Add [assembly: AssemblyMetadata ("IsTrimmable", "True")] to the given assembly.
 		//
 		// The type map assemblies are written to disk and then passed to ILLink as ordinary input assemblies
-		// (this happens when PrepareAssemblies=true, where we generate the type map assemblies before ILLink runs).
+		// (the assembly-preparer generates the type map assemblies before ILLink runs).
 		// ILLink only trims assemblies that are marked as trimmable when TrimMode is 'partial' (which is the
 		// default for our apps) - any other assembly is copied as-is, which also roots everything it references.
 		// The type map assemblies reference every Objective-C type in the app, so if they're not trimmed, nothing
@@ -77,15 +77,6 @@ namespace Xamarin.Linker {
 				Annotations.SetAction (rootTypeMapAssembly, AssemblyAction.Link);
 				addedAssemblies.Add ((createdRootTypeMapAssemblyPath, rootTypeMapAssembly, Configuration.PlatformAssembly + ".dll"));
 
-#if !ASSEMBLY_PREPARER
-				// We're running from inside the linker, but the TypeMapEntryAssembly property can only be set using a command-line
-				// argument, so we need to cheat a bit here and use reflection to set it. This will go away once we're not running
-				// as a custom linker step anymore.
-				var typeMapEntryAssemblyProperty = this.Context.GetType ().GetProperty ("TypeMapEntryAssembly");
-				if (typeMapEntryAssemblyProperty is null)
-					throw ErrorHelper.CreateError (99, "Could not find the 'TypeMapEntryAssembly' property on the linker context.");
-				typeMapEntryAssemblyProperty.SetValue (this.Context, App.TypeMapAssemblyName);
-#endif
 			}
 
 			abr.SetCurrentAssembly (rootTypeMapAssembly);
@@ -204,63 +195,6 @@ namespace Xamarin.Linker {
 			il.Append (il.Create (OpCodes.Ldstr, $"Cannot construct an instance of the type '{type.FullName}' from Objective-C because the type is generic."));
 			il.Append (il.Create (OpCodes.Call, abr.Runtime_CreateRuntimeException));
 			il.Append (il.Create (OpCodes.Throw));
-		}
-
-		// The types named by our type-map entries are only mentioned in the custom attribute blobs (as
-		// assembly-qualified names), which means the type map assembly ends up without a TypeRef row for them.
-		// That's valid metadata: ECMA-335 II.23.3 only requires the type to be stored as a SerString with its
-		// canonical name, and neither the CustomAttribute (II.22.10) nor the TypeRef (II.22.38) validity rules
-		// require a corresponding TypeRef row. The runtime agrees: it resolves these types by parsing the string,
-		// not by looking at the TypeRef table (and the type map design explicitly says the assembly name in
-		// TypeMapAssemblyTargetAttribute doesn't need a matching AssemblyRef row either).
-		//
-		// crossgen2 nonetheless assumes such a TypeRef row exists: it can't resolve the type back to a module
-		// token, and crashes with a NotImplementedException (in ModuleTokenResolver.GetModuleTokenForType) when it
-		// ReadyToRun-compiles the type map assembly. See https://github.com/dotnet/runtime/issues/131527.
-		//
-		// Work around that by emitting an unused method that loads the token of every externally defined type we
-		// name, which makes Cecil emit the corresponding TypeRef rows. The method is never called, so it's trimmed
-		// away again by ILLink.
-		void EmitTypeReferencesForTypeMaps (AssemblyDefinition typeMapAssembly)
-		{
-			// Only crossgen2 needs this, and the added metadata isn't free, so don't do it for the other runtimes.
-			// We don't narrow this down to ReadyToRun builds, because that would mean different behavior between
-			// .NET versions (ReadyToRun is a .NET 11+ feature), and the cost for the interpreted CoreCLR
-			// configurations is small (~64 KB per runtime identifier in the platform type map assembly).
-			if (App.XamarinRuntime != XamarinRuntime.CoreCLR)
-				return;
-
-			var module = typeMapAssembly.MainModule;
-			var externalTypes = new List<TypeReference> ();
-			var seen = new HashSet<string> (StringComparer.Ordinal);
-
-			foreach (var attribute in typeMapAssembly.CustomAttributes) {
-				foreach (var argument in attribute.ConstructorArguments) {
-					if (argument.Value is not TypeReference type)
-						continue;
-					// Types defined in the type map assembly itself already have a TypeDef row.
-					if (type.Scope == module)
-						continue;
-					// Deduplicate on the scope too: two different assemblies can have types with the same full name.
-					if (seen.Add (type.Scope?.Name + "!" + type.FullName))
-						externalTypes.Add (type);
-				}
-			}
-
-			if (externalTypes.Count == 0)
-				return;
-
-			var holderType = new TypeDefinition ("", "<TypeReferences>", TypeAttributes.NotPublic | TypeAttributes.Abstract | TypeAttributes.Sealed, abr.System_Object);
-			module.Types.Add (holderType);
-
-			var method = holderType.AddMethod ("KeepTypeReferences", MethodAttributes.Private | MethodAttributes.HideBySig | MethodAttributes.Static, abr.System_Void);
-			method.CreateBody (out var il);
-			foreach (var type in externalTypes) {
-				// 'ldtoken' works for open generic types too, unlike a field or parameter of that type.
-				il.Append (il.Create (OpCodes.Ldtoken, type));
-				il.Append (il.Create (OpCodes.Pop));
-			}
-			il.Append (il.Create (OpCodes.Ret));
 		}
 
 		protected override void TryEndProcess (out List<Exception>? exceptions)
@@ -740,8 +674,6 @@ namespace Xamarin.Linker {
 					}
 				}
 
-				EmitTypeReferencesForTypeMaps (typeMapAssembly);
-
 				abr.ClearCurrentAssembly ();
 
 				WriteDeterministically (typeMapAssembly, typeMapAssemblyPath);
@@ -757,31 +689,7 @@ namespace Xamarin.Linker {
 				abr.ClearCurrentAssembly ();
 			}
 
-#if ASSEMBLY_PREPARER
 			Configuration.AddedAssemblies.AddRange (addedAssemblies);
-#else
-			// Since we're running inside the trimmer, we need to make sure the trimmer knows about the assemblies we've created.
-			// This will go away once we're running outside of the trimmer.
-			var managedAssemblyToLinkItems = new List<MSBuildItem> ();
-			var resolver = abr.PlatformAssembly.MainModule.AssemblyResolver;
-			var getAssembly = resolver.GetType ().GetMethod ("GetAssembly", new Type [] { typeof (string) })!;
-			var cacheAssembly = resolver.GetType ().GetMethod ("CacheAssembly", new Type [] { typeof (AssemblyDefinition) })!;
-			foreach (var aa in addedAssemblies) {
-				var asm = aa.Assembly;
-				var fn = Path.Combine (App.TypeMapOutputDirectory, asm.Name.Name + ".dll");
-				var asmDef = (AssemblyDefinition) getAssembly.Invoke (resolver, [fn])!;
-				cacheAssembly.Invoke (resolver, [asmDef]);
-				var action = Annotations.GetAction (asm);
-				Annotations.SetAction (asmDef, action);
-
-				var linkedPath = Path.Combine (Configuration.IntermediateLinkDir, asm.Name.Name + ".dll");
-				managedAssemblyToLinkItems.Add (new MSBuildItem (linkedPath, new Dictionary<string, string> {
-					{ "TrimMode", "link" },
-				}));
-			}
-
-			Configuration.WriteOutputForMSBuild ("ManagedAssemblyToLink", managedAssemblyToLinkItems);
-#endif
 
 			// Report back any exceptions that occurred during the processing.
 			exceptions = this.exceptions;

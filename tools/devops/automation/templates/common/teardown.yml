@@ -21,14 +21,14 @@ steps:
   displayName: "Remove artifacts"
   condition: always()
 
-- template: uninstall-certificates/v1.yml@yaml-templates
+- template: uninstall-certificates.yml
   parameters:
-    HostedMacKeychainPassword: ${{ parameters.keyringPass }}
+    keyringPass: ${{ parameters.keyringPass }}
 
 # this will always be executed, is the default condition in the template
-- template: uninstall-certificates/v1.yml@yaml-templates
+- template: uninstall-certificates.yml
   parameters:
-    HostedMacKeychainPassword: ${{ parameters.keyringPass }}
+    keyringPass: ${{ parameters.keyringPass }}
 
 - template: mac-agent-logs.yml
   parameters:

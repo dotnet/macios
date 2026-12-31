@@ -22,6 +22,41 @@ namespace MonoTouchFixtures.CoreServices {
 		[DllImport ("/usr/lib/libSystem.dylib")]
 		static extern IntPtr realpath (string file_name, IntPtr resolved_name);
 
+		[DllImport ("/usr/lib/libSystem.dylib", SetLastError = true)]
+		static extern int chflags (string path, uint flags);
+
+		[DllImport (Constants.CoreServicesLibrary)]
+		static extern IntPtr FSEventsCopyUUIDForDevice (ulong device);
+
+		[DllImport (Constants.CoreFoundationLibrary)]
+		static extern IntPtr CFUUIDCreateString (IntPtr allocator, IntPtr uuid);
+
+		[TestCase (0ul)]
+		[TestCase (ulong.MaxValue)]
+		public void GetUuidForInvalidDevice (ulong device)
+		{
+			Assert.That (FSEvent.GetUuidForDevice (device), Is.EqualTo (Guid.Empty));
+		}
+
+		[Test]
+		public void GetUuidForDevice ()
+		{
+			var device = NSFileManager.DefaultManager.GetAttributes (NSFileManager.TemporaryDirectory)?.SystemNumber
+				?? throw new InvalidOperationException ("Could not get the temporary directory's device number.");
+			var uuidRef = FSEventsCopyUUIDForDevice ((ulong) device);
+			Assert.That (uuidRef, Is.Not.EqualTo (IntPtr.Zero), "Native UUID");
+			try {
+				var expected = CFString.FromHandle (CFUUIDCreateString (IntPtr.Zero, uuidRef), releaseHandle: true);
+				Assert.That (expected, Is.Not.Null, "Native UUID string");
+				var actual = FSEvent.GetUuidForDevice ((ulong) device);
+				Assert.That (actual, Is.Not.EqualTo (Guid.Empty), "Device UUID");
+				Assert.That (actual.ToString ("D"), Is.EqualTo (expected).IgnoreCase, "UUID byte order");
+				Assert.That (FSEvent.GetUuidForDevice ((ulong) device), Is.EqualTo (actual), "Repeated lookup");
+			} finally {
+				TestRuntime.CFRelease (uuidRef);
+			}
+		}
+
 		static string CreateTemporaryDirectory ()
 		{
 			var tmpDir = Path.Combine (NSFileManager.TemporaryDirectory, Path.GetRandomFileName ());
@@ -76,6 +111,52 @@ namespace MonoTouchFixtures.CoreServices {
 		[Test]
 		public void TestExtendedFileEvents ()
 			=> RunTest (FileEvents | UseExtendedData);
+
+		[Test]
+		public void TestDocumentId ()
+		{
+			TestRuntime.IgnoreInCI ("FSEventStream doesn't reliably deliver events on the bots.");
+			var directory = CreateTemporaryDirectory ();
+			var path = Path.Combine (directory, "document");
+			try {
+				File.WriteAllText (path, "original");
+				const uint UF_TRACKED = 0x00000040;
+				if (chflags (path, UF_TRACKED) != 0)
+					Assert.Ignore ($"Could not mark the file as tracked (errno {Marshal.GetLastPInvokeError ()}).");
+
+				using var url = NSUrl.CreateFileUrl (path, false);
+				Assert.That (url.TryGetResource (NSUrl.DocumentIdentifierKey, out var value, out var error), Is.True, error?.ToString ());
+				Assert.That (value, Is.InstanceOf<NSNumber> ());
+				using var documentNumber = (NSNumber) value;
+				var expectedId = documentNumber.UInt64Value;
+				Assert.That (expectedId, Is.GreaterThan (0));
+
+				using var queue = new DispatchQueue (nameof (TestDocumentId));
+				using var stream = new FSEventStream ([directory], TimeSpan.Zero, FileEvents | UseExtendedData | WithDocId);
+				var documentId = new TaskCompletionSource<ulong> (TaskCreationOptions.RunContinuationsAsynchronously);
+				stream.Events += (_, args) => {
+					foreach (var evnt in args.Events) {
+						if (evnt.Path == path && evnt.Flags.HasFlag (ItemModified))
+							documentId.TrySetResult (evnt.DocId);
+					}
+				};
+				stream.SetDispatchQueue (queue);
+				var started = stream.Start ();
+				try {
+					Assert.That (started, Is.True);
+					File.AppendAllText (path, "changed");
+					Assert.That (documentId.Task.Wait (TimeSpan.FromSeconds (10)), Is.True, "No modification event received.");
+					Assert.That (documentId.Task.Result, Is.EqualTo (expectedId));
+				} finally {
+					if (started)
+						stream.Stop ();
+					stream.Invalidate ();
+				}
+			} finally {
+				File.Delete (path);
+				Directory.Delete (directory);
+			}
+		}
 
 		static void RunTest (FSEventStreamCreateFlags createFlags)
 		{
@@ -282,6 +363,7 @@ namespace MonoTouchFixtures.CoreServices {
 
 					if (_createFlags.HasFlag (UseExtendedData))
 						Assert.That (evnt.FileId, Is.GreaterThan (0));
+					Assert.That (evnt.DocId, Is.EqualTo (0), "DocId without WithDocId");
 
 					if (evnt.Flags.HasFlag (ItemCreated)) {
 						if (evnt.Flags.HasFlag (ItemIsFile)) {

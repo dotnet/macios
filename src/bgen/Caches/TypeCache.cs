@@ -4,6 +4,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using ObjCRuntime;
 
+using Assembly = System.Reflection.Assembly;
+
 #nullable enable
 
 public class TypeCache {
@@ -20,6 +22,7 @@ public class TypeCache {
 	public Type System_Int64 { get; }
 	public Type System_IntPtr { get; }
 	public Type System_Object { get; }
+	public Type System_ReadOnlySpan_Char { get; }
 	public Type System_SByte { get; }
 	public Type System_String { get; }
 	public Type System_String_Array { get; }
@@ -164,7 +167,7 @@ public class TypeCache {
 	public TypeCache () { }
 #pragma warning restore CS8618
 
-	public TypeCache (MetadataLoadContext universe, Frameworks frameworks, PlatformName currentPlatform, Assembly apiAssembly, Assembly corlibAssembly, Assembly platformAssembly, bool bindThirdPartyLibrary)
+	public TypeCache (MetadataLoadContext universe, BGenFrameworks frameworks, PlatformName currentPlatform, Assembly apiAssembly, Assembly corlibAssembly, Assembly platformAssembly, bool bindThirdPartyLibrary)
 	{
 		if (frameworks is null)
 			throw ErrorHelper.CreateError (3, currentPlatform);
@@ -196,6 +199,8 @@ public class TypeCache {
 
 		System_nint = Lookup (corlibAssembly, "System", "IntPtr");
 		System_nuint = Lookup (corlibAssembly, "System", "UIntPtr");
+		var runtimeAssembly = Universe.LoadFromAssemblyName ("System.Runtime");
+		System_ReadOnlySpan_Char = Lookup (runtimeAssembly, "System", "ReadOnlySpan`1").MakeGenericType (System_Char);
 		var interopAssembly = Universe.LoadFromAssemblyName ("System.Runtime.InteropServices");
 		System_nfloat = Lookup (interopAssembly, "System.Runtime.InteropServices", "NFloat");
 
@@ -322,7 +327,7 @@ public class TypeCache {
 		NSValueCreateMap = BuildNSValueCreateMap (frameworks);
 	}
 
-	Dictionary<Type, string> BuildNSValueCreateMap (Frameworks frameworks)
+	Dictionary<Type, string> BuildNSValueCreateMap (BGenFrameworks frameworks)
 	{
 		var nsvalueCreateMap = new Dictionary<Type, string> {
 			[CGAffineTransform] = "CGAffineTransform",

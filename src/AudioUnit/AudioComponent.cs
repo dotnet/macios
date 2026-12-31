@@ -497,9 +497,8 @@ namespace AudioUnit {
 		[DllImport (Constants.AudioUnitLibrary)]
 		static extern double AudioComponentGetLastActiveTime (IntPtr comp);
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the time at which the application publishing the audio component was last active.</summary>
+		/// <value>The publishing application's last active time, in seconds since January 1, 2001 at 00:00:00 UTC, or zero if it has never been active.</value>
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("tvos")]
@@ -596,6 +595,7 @@ namespace AudioUnit {
 		[UnsupportedOSPlatform ("tvos")]
 		public AudioComponentValidationResult Validate (NSDictionary? validationParameters = null) => Validate (validationParameters, out var _);
 
+		[UserDelegateType (typeof (Action<AudioComponentValidationResult, NSDictionary>))]
 		[UnmanagedCallersOnly]
 		static void TrampolineAction (IntPtr blockPtr, AudioComponentValidationResult result, IntPtr dictionary)
 		{

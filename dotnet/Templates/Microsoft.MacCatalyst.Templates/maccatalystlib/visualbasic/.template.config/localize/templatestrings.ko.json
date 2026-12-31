@@ -2,7 +2,7 @@
   "author": "Microsoft",
   "name": "Mac Catalyst 클래스 라이브러리",
   "description": ".NET Mac Catalyst 클래스 라이브러리를 만들기 위한 프로젝트",
-  "symbols/Framework/description": "The target framework for the project.",
-  "symbols/Framework/choices/net12.0-maccatalyst/description": "Target net12.0-maccatalyst",
-  "symbols/Framework/choices/net11.0-maccatalyst/description": "Target net11.0-maccatalyst"
+  "symbols/Framework/description": "프로젝트에 대한 대상 프레임워크입니다.",
+  "symbols/Framework/choices/net12.0-maccatalyst/description": "net12.0-maccatalyst 대상",
+  "symbols/Framework/choices/net11.0-maccatalyst/description": "대상 net11.0-maccatalyst"
 }

@@ -121,20 +121,20 @@ namespace CoreData {
 		NSString ModelVersionChecksumKey { get; }
 	}
 
-	/// <summary>Enumerates valid keys for the user information dictionary used in <see cref="CoreData.NSPersistentStoreCoordinator.StoresWillChangeNotification" /> and <see cref="CoreData.NSPersistentStoreCoordinator.StoresDidChangeNotification" />.</summary>
+	/// <summary>Enumerates the iCloud transition types reported in the user information dictionary of <see cref="CoreData.NSPersistentStoreCoordinator.StoresWillChangeNotification" /> and <see cref="CoreData.NSPersistentStoreCoordinator.StoresDidChangeNotification" />.</summary>
 	[NoTV]
 	[Native] // NUInteger -> NSPersistentStoreCoordinator.h
 	[Deprecated (PlatformName.iOS, 10, 0, message: "Please see the release notes and Core Data documentation.")]
 	[Deprecated (PlatformName.MacOSX, 10, 12, message: "Please see the release notes and Core Data documentation.")]
 	[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Please see the release notes and Core Data documentation.")]
 	public enum NSPersistentStoreUbiquitousTransitionType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A new iCloud account is available, and the persistent store transitions to the new account. This is only reported if the account changes while the app is running or in the background.</summary>
 		AccountAdded = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>No iCloud account is available, and the persistent store transitions to the local store. This is only reported if the account is removed while the app is running or in the background.</summary>
 		AccountRemoved,
-		/// <summary>To be added.</summary>
+		/// <summary>The user deleted the contents of the iCloud account, and the persistent store transitions to an empty store file.</summary>
 		ContentRemoved,
-		/// <summary>To be added.</summary>
+		/// <summary>Core Data finished building a store file that matches the contents of the iCloud account, and is ready to replace the fallback store with it.</summary>
 		InitialImportCompleted,
 	}
 
@@ -2081,8 +2081,7 @@ namespace CoreData {
 		bool RetainsRegisteredObjects { get; set; }
 
 		/// <summary>Gets or sets the maximum elapsed time after fetching which causes fault fulfillment to fetch new data.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The staleness interval, in seconds.</value>
 		[Export ("stalenessInterval")]
 		double StalenessInterval { get; set; }
 
@@ -3509,8 +3508,7 @@ namespace CoreData {
 		bool IsReadOnly { [Bind ("isReadOnly")] get; set; }
 
 		/// <summary>Gets or sets the connection timeout interval.</summary>
-		///         <value>The connection timeout interval.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The connection timeout interval. This value is expressed in seconds.</value>
 		[Export ("timeout")]
 		double Timeout { get; set; }
 

@@ -284,6 +284,13 @@ Only applicable to iOS and tvOS projects.
 An item group that contains image assets, including files inside asset catalogs
 (\*.xcassets) and Icon Composer directories (\*.icon).
 
+The `XSAppIconAssets` and `XSLaunchImageAssets` keys in `Info.plist` select
+assets by name; the directory part of each value is ignored. This also applies
+to asset catalogs outside the project directory or linked into the project.
+On iOS, a name that does not match an included asset causes an `actool` error,
+even if the directory part does not match any catalog. Remove stale keys from
+`Info.plist` if those assets are no longer used.
+
 If `XSAppIconAssets` or `XSLaunchImageAssets` in Info.plist refers to a missing
 directory, the build emits warning MT7239, including on incremental builds.
 These paths are relative to the project directory.
@@ -591,10 +598,34 @@ Example:
 
 Applicable to all platforms.
 
+## UnmanagedEntryPointsAssembly
+
+For NativeAOT builds, `UnmanagedEntryPointsAssembly` specifies assemblies whose
+methods with `[UnmanagedCallersOnly (EntryPoint = "...")]` are exported to native
+code. Use assembly names without a file extension:
+
+```xml
+<ItemGroup>
+    <UnmanagedEntryPointsAssembly Include="MyLibrary" />
+</ItemGroup>
+```
+
+User assemblies, the platform assembly, and assemblies containing generated
+registrar callbacks are included automatically. Unrelated SDK/framework assemblies
+are not scanned automatically; add them explicitly if their named entry points
+are needed. Methods without an `EntryPoint` name do not require this item.
+
 ## XcodeProject
 
 `<XcodeProject>` can be used to build and consume the outputs
 of Xcode framework projects created in Xcode or elsewehere.
+
+Building these items from Windows requires a connection to a Mac. For iOS binding
+projects built using Pair to Mac, the Xcode project sources are copied to the
+Mac and built there. The Mac zips the resulting XCFrameworks, and the
+`.xcframework.zip` files are copied back to Windows to create the binding
+resource packages. Apps use the XCFrameworks on the Mac directly, so nothing
+is zipped or copied back to Windows.
 
 The `Include` metadata should point to the path of the XCODEPROJ file to be built.
 
@@ -612,6 +643,7 @@ The following MSBuild metadata are supported:
     The default value is `Release`.
 
 - `%(CreateNativeReference)`: Output XCFRAMEWORK files will be added as a `@(NativeReference)` to the project.
+    This includes frameworks installed in the Xcode archive as dependencies of the selected scheme.
     Metadata supported by `@(NativeReference)` like `%(Kind)`, `%(Frameworks)`, or `%(SmartLink)` will be forwarded if set.
     The default value is `true`.
 

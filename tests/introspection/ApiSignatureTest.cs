@@ -580,7 +580,7 @@ namespace Introspection {
 				case 'r':
 					if (type.FullName == "System.IntPtr")
 						return true;
-					return Check (encodedType.Substring (1), type.IsByRef ? type.GetElementType ()! : type);
+					return Check (encodedType.Substring (1), type.IsByRef || type.IsArray ? type.GetElementType ()! : type);
 				case '@':
 					return Check ('@', type.IsByRef ? type.GetElementType ()! : type);
 				case '^':

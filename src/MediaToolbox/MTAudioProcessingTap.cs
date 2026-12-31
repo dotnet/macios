@@ -323,34 +323,32 @@ namespace MediaToolbox {
 
 	// uint32_t -> MTAudioProcessingTap.h
 	/// <summary>An enumeration that specifies the flags to be used with calls to the <see cref="MediaToolbox.MTAudioProcessingTap.MTAudioProcessingTap(MediaToolbox.MTAudioProcessingTapCallbacks,MediaToolbox.MTAudioProcessingTapCreationFlags)" /> constructor.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <remarks>Either <see cref="PreEffects" /> or <see cref="PostEffects" /> must be set, but not both.</remarks>
 	[Flags]
 	public enum MTAudioProcessingTapCreationFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The processing tap is inserted before any effects.</summary>
 		PreEffects = (1 << 0),
-		/// <summary>To be added.</summary>
+		/// <summary>The processing tap is inserted after any effects.</summary>
 		PostEffects = (1 << 1),
 	}
 
 	// uint32_t -> MTAudioProcessingTap.h
 	/// <summary>An enumeration that specifies flags to be used with the <see cref="MediaToolbox.MTAudioProcessingTap.GetSourceAudio(System.IntPtr,AudioToolbox.AudioBuffers,out MediaToolbox.MTAudioProcessingTapFlags,out CoreMedia.CMTimeRange,out System.IntPtr)" /> method, and the <see cref="MediaToolbox.MTAudioProcessingTapProcessDelegate" /> constructor.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum MTAudioProcessingTapFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The source audio is the beginning of a continuous stream, for example after playback starts or resumes.</summary>
 		StartOfStream = (1 << 8),
-		/// <summary>To be added.</summary>
+		/// <summary>The source audio is past the end of the stream. A processing tap should propagate this flag from its process callback once its processing reaches this point.</summary>
 		EndOfStream = (1 << 9),
 	}
 
 	// used as OSStatus (4 bytes)
 	// Not documented error codes
 	/// <summary>An enumeration whose values indicate whether there was an argument error when calling the <see cref="MediaToolbox.MTAudioProcessingTap.GetSourceAudio(System.IntPtr,AudioToolbox.AudioBuffers,out MediaToolbox.MTAudioProcessingTapFlags,out CoreMedia.CMTimeRange,out System.IntPtr)" /> method.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum MTAudioProcessingTapError {
-		/// <summary>To be added.</summary>
+		/// <summary>No error occurred.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>An argument was invalid.</summary>
 		InvalidArgument = -12780,
 	}
 

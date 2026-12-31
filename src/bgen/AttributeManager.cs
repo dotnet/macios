@@ -101,6 +101,8 @@ public class AttributeManager {
 			return typeof (FactoryMethodAttribute);
 		case "ForcedTypeAttribute":
 			return typeof (ForcedTypeAttribute);
+		case "AlwaysReturnNewInstanceAttribute":
+			return typeof (AlwaysReturnNewInstanceAttribute);
 		case "Foundation.AdviceAttribute":
 			return typeof (Foundation.AdviceAttribute);
 		case "Foundation.ExportAttribute":
@@ -179,6 +181,10 @@ public class AttributeManager {
 			return typeof (OverrideAttribute);
 		case "PostGetAttribute":
 			return typeof (PostGetAttribute);
+		case "PointerAsStructAttribute":
+			return typeof (PointerAsStructAttribute);
+		case "PointerAsArrayAttribute":
+			return typeof (PointerAsArrayAttribute);
 		case "PrologueSnippetAttribute":
 			return typeof (PrologueSnippetAttribute);
 		case "PostSnippetAttribute":

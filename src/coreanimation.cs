@@ -72,16 +72,14 @@ namespace CoreAnimation {
 	[Model]
 	[Protocol]
 	interface CAMediaTiming {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the begin time.</summary>
+		/// <value>The begin time, in seconds.</value>
 		[Abstract]
 		[Export ("beginTime")]
 		double BeginTime { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Abstract]
 		[Export ("duration")]
 		double Duration { get; set; }
@@ -93,9 +91,8 @@ namespace CoreAnimation {
 		[Export ("speed")]
 		float Speed { get; set; } /* float, not CGFloat */
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the time offset.</summary>
+		/// <value>The time offset, in seconds.</value>
 		[Abstract]
 		[Export ("timeOffset")]
 		double TimeOffset { get; set; }
@@ -107,9 +104,8 @@ namespace CoreAnimation {
 		[Export ("repeatCount")]
 		float RepeatCount { get; set; } /* float, not CGFloat */
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the repeat duration.</summary>
+		/// <value>The repeat duration, in seconds.</value>
 		[Abstract]
 		[Export ("repeatDuration")]
 		double RepeatDuration { get; set; }
@@ -287,11 +283,10 @@ namespace CoreAnimation {
 		void Invalidate ();
 
 		/// <summary>Timestamp for the last frame displayed.</summary>
-		///         <value>
-		///         </value>
-		///         <remarks>
-		///           <para>Developers can this value to compute which date should be displayed next.</para>
-		///         </remarks>
+		/// <value>The timestamp, in seconds.</value>
+		/// <remarks>
+		///   <para>Use this value to compute the content to display in the next frame.</para>
+		/// </remarks>
 		[Export ("timestamp")]
 		double Timestamp { get; }
 
@@ -326,14 +321,12 @@ namespace CoreAnimation {
 		nint FrameInterval { get; set; }
 
 		/// <summary>The time between screen refreshes.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
 		/// <summary>Gets the time stamp for the desired time to start displaying the target of the display link.</summary>
-		///         <value>The time stamp for the desired time to start displaying the target of the display link.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The time stamp for the desired time to start displaying the target of the display link. This value is expressed in seconds.</value>
 		[Export ("targetTimestamp")]
 		double TargetTimestamp { get; }
 
@@ -616,25 +609,17 @@ namespace CoreAnimation {
 		[Export ("convertRect:toLayer:")]
 		CGRect ConvertRectToLayer (CGRect rect, [NullAllowed] CALayer layer);
 
-		/// <param name="timeInterval">To be added.</param>
-		///         <param name="layer">
-		///           <para>They layer that will be used to convert the time from.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a time from the specified layer's time space to this layer's time space.</summary>
+		/// <param name="timeInterval">The time to convert, in seconds, in the specified layer's time space.</param>
+		/// <param name="layer">The layer whose time space contains <paramref name="timeInterval" />. Can be <see langword="null" />.</param>
+		/// <returns>The converted time, in seconds.</returns>
 		[Export ("convertTime:fromLayer:")]
 		double ConvertTimeFromLayer (double timeInterval, [NullAllowed] CALayer layer);
 
-		/// <param name="timeInterval">To be added.</param>
-		///         <param name="layer">
-		///           <para>The layer that will be used to convert the time to.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a time from this layer's time space to the specified layer's time space.</summary>
+		/// <param name="timeInterval">The time to convert, in seconds, in this layer's time space.</param>
+		/// <param name="layer">The layer whose time space receives the converted time. Can be <see langword="null" />.</param>
+		/// <returns>The converted time, in seconds.</returns>
 		[Export ("convertTime:toLayer:")]
 		double ConvertTimeToLayer (double timeInterval, [NullAllowed] CALayer layer);
 
@@ -1463,9 +1448,8 @@ namespace CoreAnimation {
 		[Export ("layer"), New, Static]
 		CALayer Create ();
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the fade duration.</summary>
+		/// <value>The fade duration, in seconds.</value>
 		[Static]
 		[Export ("fadeDuration")]
 		double FadeDuration { get; }
@@ -1525,9 +1509,8 @@ namespace CoreAnimation {
 		[Export ("instanceCount")]
 		nint InstanceCount { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the instance delay.</summary>
+		/// <value>The instance delay, in seconds.</value>
 		[Export ("instanceDelay")]
 		double InstanceDelay { get; set; }
 
@@ -1866,42 +1849,46 @@ namespace CoreAnimation {
 		CALayer HitTest (CGPoint thePoint);
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> truncates text that doesn't fit within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextTruncationMode" /> property.</remarks>
 	enum CATextLayerTruncationMode {
-		/// <summary>To be added.</summary>
+		/// <summary>The text isn't truncated. This is the default.</summary>
 		[Field ("kCATruncationNone")]
 		None,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the start.</summary>
 		[Field ("kCATruncationStart")]
 		Start,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated in the middle.</summary>
 		[Field ("kCATruncationMiddle")]
 		Middle,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The text is truncated at the end.</summary>
 		[Field ("kCATruncationEnd")]
 		End,
 	}
 
+	/// <summary>Enumerates how a <see cref="CoreAnimation.CATextLayer" /> aligns lines of text within its bounds.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CATextLayer.TextAlignmentMode" /> property.</remarks>
 	enum CATextLayerAlignmentMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the left edge.</summary>
 		[Field ("kCAAlignmentLeft")]
 		Left,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are aligned to the right edge.</summary>
 		[Field ("kCAAlignmentRight")]
 		Right,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are centered.</summary>
 		[Field ("kCAAlignmentCenter")]
 		Center,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text are justified, so that they fill the full width.</summary>
 		[Field ("kCAAlignmentJustified")]
 		Justified,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Lines of text use the natural alignment of the script. This is the default.</summary>
 		[Field ("kCAAlignmentNatural")]
 		Natural,
 	}
@@ -2532,8 +2519,7 @@ namespace CoreAnimation {
 		nfloat InitialVelocity { get; set; }
 
 		/// <summary>Gets the settling time for the animation.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The settling duration, in seconds.</value>
 		[Export ("settlingDuration")]
 		double /* CFTimeInterval */ SettlingDuration { get; }
 
@@ -2541,10 +2527,15 @@ namespace CoreAnimation {
 		[Export ("allowsOverdamping")]
 		bool AllowsOverdamping { get; set; }
 
+		/// <summary>Creates a new <see cref="CASpringAnimation" /> instance.</summary>
+		/// <param name="perceptualDuration">The perceptual duration, in seconds.</param>
+		/// <param name="bounce">The amount of bounce.</param>
 		[iOS (17, 0), TV (17, 0)]
 		[Export ("initWithPerceptualDuration:bounce:")]
 		NativeHandle Constructor (double /* CFTimeInterval */ perceptualDuration, nfloat bounce);
 
+		/// <summary>Gets the perceptual duration.</summary>
+		/// <value>The perceptual duration, in seconds.</value>
 		[iOS (17, 0), TV (17, 0)]
 		[Export ("perceptualDuration")]
 		double /* CFTimeInterval */ PerceptualDuration { get; }
@@ -2789,9 +2780,8 @@ namespace CoreAnimation {
 		[Export ("unlock")]
 		void Unlock ();
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the animation duration.</summary>
+		/// <value>The animation duration, in seconds.</value>
 		[Static]
 		[Export ("animationDuration")]
 		double AnimationDuration { get; set; }
@@ -2962,16 +2952,18 @@ namespace CoreAnimation {
 		NSString WeakLayerType { get; set; }
 	}
 
+	/// <summary>Enumerates the kinds of gradient that a <see cref="CoreAnimation.CAGradientLayer" /> can draw.</summary>
+	/// <remarks>This is the type of the <see cref="CoreAnimation.CAGradientLayer.LayerType" /> property.</remarks>
 	enum CAGradientLayerType {
-		/// <summary>To be added.</summary>
+		/// <summary>An axial (linear) gradient that varies along the line from <see cref="CoreAnimation.CAGradientLayer.StartPoint" /> to <see cref="CoreAnimation.CAGradientLayer.EndPoint" />. This is the default.</summary>
 		[Field ("kCAGradientLayerAxial")]
 		Axial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A radial gradient, drawn as an ellipse centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose width and height are twice the distance to <see cref="CoreAnimation.CAGradientLayer.EndPoint" /> along each axis.</summary>
 		[Field ("kCAGradientLayerRadial")]
 		Radial,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A conic gradient, centered at <see cref="CoreAnimation.CAGradientLayer.StartPoint" />, whose 0-degree direction points toward <see cref="CoreAnimation.CAGradientLayer.EndPoint" />.</summary>
 		[Field ("kCAGradientLayerConic")]
 		Conic,
 	}
@@ -3168,7 +3160,7 @@ namespace CoreAnimation {
 		/// <summary>Determines whether the layer can draw a frame for the specified display time.</summary>
 		/// <param name="glContext">The OpenGL context for drawing.</param>
 		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
-		/// <param name="timeInterval">The time in the layer's local time space.</param>
+		/// <param name="timeInterval">The time in the layer's local time space, in seconds.</param>
 		/// <param name="timeStamp">The display timestamp for the frame. This value is not modified.</param>
 		/// <returns><see langword="true" /> if the layer can draw the frame; otherwise, <see langword="false" />.</returns>
 		[Export ("canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:")]
@@ -3181,7 +3173,7 @@ namespace CoreAnimation {
 		/// <summary>Draws the layer's content for the specified display time.</summary>
 		/// <param name="glContext">The OpenGL context in which to draw.</param>
 		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
-		/// <param name="timeInterval">The time in the layer's local time space.</param>
+		/// <param name="timeInterval">The time in the layer's local time space, in seconds.</param>
 		/// <param name="timeStamp">The display timestamp for the frame. This value is not modified.</param>
 		[Export ("drawInCGLContext:pixelFormat:forLayerTime:displayTime:")]
 #if XAMCORE_5_0
@@ -3765,21 +3757,22 @@ namespace CoreAnimation {
 		[Export ("bounds", ArgumentSemantic.Assign)]
 		CGRect Bounds { get; set; }
 
-		/// <param name="timeInSeconds">To be added.</param>
-		///         <param name="ts">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Begins rendering a frame at the specified time.</summary>
+		/// <param name="timeInSeconds">The time, in seconds.</param>
+		/// <param name="ts">The display timestamp.</param>
 		[Export ("beginFrameAtTime:timeStamp:")]
 		void BeginFrame (double timeInSeconds, ref CVTimeStamp ts);
 
+		/// <summary>Begins rendering a frame at the specified time.</summary>
+		/// <param name="timeInSeconds">The time, in seconds.</param>
+		/// <param name="ts">The display timestamp.</param>
 		[Sealed]
 		[Internal] // since the timestamp is nullable
 		[Export ("beginFrameAtTime:timeStamp:")]
 		void BeginFrame (double timeInSeconds, IntPtr ts);
 
-		/// <param name="timeInSeconds">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Begins rendering a frame at the specified time.</summary>
+		/// <param name="timeInSeconds">The time, in seconds.</param>
 		[Wrap ("BeginFrame (timeInSeconds, IntPtr.Zero)")]
 		void BeginFrame (double timeInSeconds);
 
@@ -3800,9 +3793,8 @@ namespace CoreAnimation {
 		[Export ("render")]
 		void Render ();
 
-		/// <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the time at which the next frame should be rendered.</summary>
+		/// <returns>The time interval, in seconds.</returns>
 		[Export ("nextFrameTime")]
 		double /* CFTimeInterval */ GetNextFrameTime ();
 
@@ -3853,9 +3845,13 @@ namespace CoreAnimation {
 		[Export ("drawable")]
 		ICAMetalDrawable Drawable { get; }
 
+		/// <summary>Gets the target timestamp.</summary>
+		/// <value>The target timestamp, in seconds.</value>
 		[Export ("targetTimestamp")]
 		double /* CFTimeInterval */ TargetTimestamp { get; }
 
+		/// <summary>Gets the target presentation timestamp.</summary>
+		/// <value>The target presentation timestamp, in seconds.</value>
 		[Export ("targetPresentationTimestamp")]
 		double /* CFTimeInterval */ TargetPresentationTimestamp { get; }
 	}

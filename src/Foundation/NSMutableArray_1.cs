@@ -248,10 +248,9 @@ namespace Foundation {
 		}
 		#endregion
 
-#if false // https://github.com/dotnet/macios/issues/15577
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
+		/// <summary>Applies insertion and removal changes to this array.</summary>
+		/// <param name="difference">The changes to apply.</param>
 		public void ApplyDifference (NSOrderedCollectionDifference<TValue> difference)
 			=> ApplyDifference ((NSOrderedCollectionDifference) difference);
-#endif
 	}
 }

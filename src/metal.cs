@@ -397,17 +397,16 @@ namespace Metal {
 		[Export ("presentDrawable:")]
 		void PresentDrawable (IMTLDrawable drawable);
 
-		/// <param name="drawable">To be added.</param>
-		/// <param name="presentationTime">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Presents the drawable or renderbuffer at the specified time.</summary>
+		/// <param name="drawable">The drawable.</param>
+		/// <param name="presentationTime">The presentation time, in seconds.</param>
 		[Abstract]
 		[Export ("presentDrawable:atTime:")]
 		void PresentDrawable (IMTLDrawable drawable, double presentationTime);
 
 		/// <summary>Presents the specified <paramref name="drawable" /> after the previous drawable has been displayed for <paramref name="duration" /> seconds.</summary>
 		/// <param name="drawable">The drawable to present immediately after the command buffer is scheduled to run.</param>
-		/// <param name="duration">The minimum display time of the previous drawable.</param>
+		/// <param name="duration">The minimum display time of the previous drawable. This value is expressed in seconds.</param>
 		[Abstract]
 		[Export ("presentDrawable:afterMinimumDuration:")]
 		void PresentDrawableAfter (IMTLDrawable drawable, double duration);
@@ -1068,6 +1067,10 @@ namespace Metal {
 		[Abstract (GenerateExtensionMethod = true)]
 #endif
 		[TV (16, 0)]
+		[Deprecated (PlatformName.MacOSX, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.iOS, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.TvOS, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.MacCatalyst, 26, 4, message: "Access counters are no longer supported in Metal.")]
 		[Export ("getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:")]
 		void GetTextureAccessCounters (IMTLTexture texture, MTLRegion region, nuint mipLevel, nuint slice, bool resetCounters, IMTLBuffer countersBuffer, nuint countersBufferOffset);
 
@@ -1076,6 +1079,10 @@ namespace Metal {
 		[Abstract (GenerateExtensionMethod = true)]
 #endif
 		[TV (16, 0)]
+		[Deprecated (PlatformName.MacOSX, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.iOS, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.TvOS, 26, 4, message: "Access counters are no longer supported in Metal.")]
+		[Deprecated (PlatformName.MacCatalyst, 26, 4, message: "Access counters are no longer supported in Metal.")]
 		[Export ("resetTextureAccessCounters:region:mipLevel:slice:")]
 		void ResetTextureAccessCounters (IMTLTexture texture, MTLRegion region, nuint mipLevel, nuint slice);
 
@@ -1283,6 +1290,10 @@ namespace Metal {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'CreateLibrary (NSUrl, out NSError)' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use 'CreateLibrary (NSUrl, out NSError)' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use 'CreateLibrary (NSUrl, out NSError)' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use 'CreateLibrary (NSUrl, out NSError)' instead.")]
 		[Abstract, Export ("newLibraryWithFile:error:")]
 		[return: Release]
 		IMTLLibrary CreateLibrary (string filepath, out NSError error);
@@ -1413,6 +1424,10 @@ namespace Metal {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'SupportsFamily' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use 'SupportsFamily' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use 'SupportsFamily' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use 'SupportsFamily' instead.")]
 		[Abstract, Export ("supportsFeatureSet:")]
 		bool SupportsFeatureSet (MTLFeatureSet featureSet);
 
@@ -1599,6 +1614,9 @@ namespace Metal {
 
 		[Abstract]
 		[iOS (14, 0), NoTV]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'SupportsShaderBarycentricCoordinates' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use 'SupportsShaderBarycentricCoordinates' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use 'SupportsShaderBarycentricCoordinates' instead.")]
 		[Export ("barycentricCoordsSupported")]
 		bool BarycentricCoordsSupported { [Bind ("areBarycentricCoordsSupported")] get; }
 
@@ -1998,14 +2016,13 @@ namespace Metal {
 		[Abstract, Export ("present")]
 		void Present ();
 
-		/// <param name="presentationTime">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Presents the drawable or renderbuffer at the specified time.</summary>
+		/// <param name="presentationTime">The presentation time, in seconds.</param>
 		[Abstract, Export ("presentAtTime:")]
 		void Present (double presentationTime);
 
 		/// <summary>Causes the drawable to be presented at least <paramref name="duration" /> seconds after the previous drawable has been presented.</summary>
-		/// <param name="duration">The minimum time after which to display the drawable.</param>
+		/// <param name="duration">The minimum time after which to display the drawable. This value is expressed in seconds.</param>
 		[Abstract]
 		[Export ("presentAfterMinimumDuration:")]
 		void PresentAfter (double duration);
@@ -3009,6 +3026,10 @@ namespace Metal {
 		/// <param name="bufferIndex">Index into a graphics function or compute function of the argument buffer.</param>
 		/// <param name="reflection">The resulting reflection data.</param>
 		[Abstract]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use 'IMTLDevice.CreateArgumentEncoder (IMTLBufferBinding)' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use 'IMTLDevice.CreateArgumentEncoder (IMTLBufferBinding)' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use 'IMTLDevice.CreateArgumentEncoder (IMTLBufferBinding)' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use 'IMTLDevice.CreateArgumentEncoder (IMTLBufferBinding)' instead.")]
 		[Export ("newArgumentEncoderWithBufferIndex:reflection:")]
 		[return: Release]
 		IMTLArgumentEncoder CreateArgumentEncoder (nuint bufferIndex, [NullAllowed] out MTLArgument reflection);
@@ -3739,6 +3760,10 @@ namespace Metal {
 		/// <param name="resource">The resource to use.</param>
 		/// <param name="usage">Whether to read, write, or sample the resource.</param>
 		[Abstract]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use the 'UseResource' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use the 'UseResource' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use the 'UseResource' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use the 'UseResource' overload with 'MTLRenderStages' instead.")]
 		[Export ("useResource:usage:")]
 		void UseResource (IMTLResource resource, MTLResourceUsage usage);
 
@@ -3747,12 +3772,20 @@ namespace Metal {
 		/// <param name="count">The number of resources.</param>
 		/// <param name="usage">Whether to read, write, or sample the resource.</param>
 		[Abstract]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use the 'UseResources' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use the 'UseResources' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use the 'UseResources' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use the 'UseResources' overload with 'MTLRenderStages' instead.")]
 		[Export ("useResources:count:usage:")]
 		void UseResources (IMTLResource [] resources, nuint count, MTLResourceUsage usage);
 
 		/// <summary>Marks the specified heap as usable by a render pass.</summary>
 		/// <param name="heap">The heap from which to read resources that are wrapped in an argument buffer.</param>
 		[Abstract]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use the 'UseHeap' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use the 'UseHeap' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use the 'UseHeap' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use the 'UseHeap' overload with 'MTLRenderStages' instead.")]
 		[Export ("useHeap:")]
 		void UseHeap (IMTLHeap heap);
 
@@ -3760,6 +3793,10 @@ namespace Metal {
 		/// <param name="heaps">The heaps from which to read resources that are wrapped in an argument buffer.</param>
 		/// <param name="count">The number of heaps.</param>
 		[Abstract]
+		[Deprecated (PlatformName.MacOSX, 13, 0, message: "Use the 'UseHeaps' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.iOS, 16, 0, message: "Use the 'UseHeaps' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.TvOS, 16, 0, message: "Use the 'UseHeaps' overload with 'MTLRenderStages' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 16, 0, message: "Use the 'UseHeaps' overload with 'MTLRenderStages' instead.")]
 		[Export ("useHeaps:count:")]
 		void UseHeaps (IMTLHeap [] heaps, nuint count);
 
@@ -7819,10 +7856,14 @@ namespace Metal {
 		[NullAllowed]
 		NSError Error { get; }
 
+		/// <summary>Gets the gpu start time.</summary>
+		/// <value>The gpu start time, in seconds.</value>
 		[Abstract]
 		[Export ("GPUStartTime")]
 		double GpuStartTime { get; }
 
+		/// <summary>Gets the gpu end time.</summary>
+		/// <value>The gpu end time, in seconds.</value>
 		[Abstract]
 		[Export ("GPUEndTime")]
 		double GpuEndTime { get; }

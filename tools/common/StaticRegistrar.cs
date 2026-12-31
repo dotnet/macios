@@ -3851,13 +3851,13 @@ namespace Registrar {
 						body_setup.AppendLine ("MonoString *a_copy{0} = NULL;", i);
 						cleanup.AppendLine ($"xamarin_mono_object_release (&a_copy{i});");
 						if (!isOut)
-							setup_call_stack.AppendLine ("a{0} = xamarin_nsstring_to_string (NULL, *p{0});", i);
+							setup_call_stack.AppendLine ("a{0} = xamarin_nsstring_to_string (*p{0});", i);
 						setup_call_stack.AppendLine ("a_copy{0} = a{0};", i);
 						setup_call_stack.AppendLine ("arg_ptrs [{0}] = &a_copy{0};", i);
 
 						copyback.AppendLine ("*p{0} = xamarin_string_to_nsstring (a_copy{0}, false);", i);
 					} else {
-						setup_call_stack.AppendLine ("a{0} = xamarin_nsstring_to_string (NULL, p{0});", i);
+						setup_call_stack.AppendLine ("a{0} = xamarin_nsstring_to_string (p{0});", i);
 						setup_call_stack.AppendLine ("arg_ptrs [{0}] = a{0};", i);
 					}
 					break;
@@ -4043,7 +4043,7 @@ namespace Registrar {
 							} else {
 								body_setup.AppendLine ("MonoReflectionType *reflectiontype{0} = NULL;", i);
 								cleanup.AppendLine ("xamarin_mono_object_release (&reflectiontype{0});", i);
-								setup_call_stack.AppendLine ("reflectiontype{0} = mono_type_get_object (mono_domain_get (), type{0});", i);
+								setup_call_stack.AppendLine ("reflectiontype{0} = mono_type_get_object (type{0});", i);
 								setup_call_stack.AppendLine ("inobj{0} = xamarin_get_inative_object_dynamic (*p{0}, false, reflectiontype{0}, &exception_gchandle);", i);
 								setup_call_stack.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE) goto exception_handling;");
 							}
@@ -4064,7 +4064,7 @@ namespace Registrar {
 							} else {
 								body_setup.AppendLine ("MonoReflectionType *reflectiontype{0} = NULL;", i);
 								cleanup.AppendLine ("xamarin_mono_object_release (&reflectiontype{0});", i);
-								setup_call_stack.AppendLine ("reflectiontype{0} = mono_type_get_object (mono_domain_get (), type{0});", i);
+								setup_call_stack.AppendLine ("reflectiontype{0} = mono_type_get_object (type{0});", i);
 								setup_call_stack.AppendLine ("inobj{0} = xamarin_get_inative_object_dynamic (p{0}, false, reflectiontype{0}, &exception_gchandle);", i);
 							}
 							setup_call_stack.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE) goto exception_handling;");
@@ -4298,9 +4298,6 @@ namespace Registrar {
 
 			SpecializePrepareReturnValue (sb, method, descriptiveMethodName, rettype, exceptions);
 
-			body.WriteLine ("MONO_THREAD_ATTACH;");
-			body.WriteLine ();
-
 			// Write out everything
 			if (merge_bodies) {
 				body_setup.WriteLine ("MonoMethod *managed_method = *managed_method_ptr;");
@@ -4385,8 +4382,6 @@ namespace Registrar {
 			body.StringBuilder.AppendLine ("exception_handling:");
 
 			body.AppendLine (cleanup);
-
-			body.WriteLine ("MONO_THREAD_DETACH;");
 
 			body.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE)");
 			body.Indent ().WriteLine ("xamarin_process_managed_exception_gchandle (exception_gchandle);").Unindent ();
@@ -5381,7 +5376,7 @@ namespace Registrar {
 					sb.AppendLine ($"{tmpName2} = {func} ({inputName}, &{tmpName}, {classVariableName}, GINT_TO_POINTER ({token}), &exception_gchandle);");
 					sb.AppendLine ("if (exception_gchandle != INVALID_GCHANDLE) goto exception_handling;");
 					body_setup.AppendLine ($"MonoObject *mobj_conversion_{parameter} = NULL;");
-					sb.AppendLine ($"mobj_conversion_{parameter} = mono_value_box (mono_domain_get (), {classVariableName}, {tmpName2});");
+					sb.AppendLine ($"mobj_conversion_{parameter} = mono_value_box ({classVariableName}, {tmpName2});");
 					sb.AppendLine ($"{outputName} = mobj_conversion_{parameter};");
 					cleanup.AppendLine ($"xamarin_mono_object_release (&mobj_conversion_{parameter});");
 				} else {

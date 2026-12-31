@@ -1939,11 +1939,11 @@ namespace MetalPerformanceShaders {
 		MPSNNNeuronDescriptor FusedNeuronDescriptor { get; set; }
 	}
 
-	/// <summary>Developers should not use this deprecated class.</summary>
+	/// <summary>Enumerates options for convolution kernels. Developers should not use this deprecated enumeration.</summary>
 	[Native]
 	[Flags]
 	public enum MPSCnnConvolutionFlags : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the default options.</summary>
 		None = 0,
 	}
 

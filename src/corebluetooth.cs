@@ -42,13 +42,13 @@ namespace CoreBluetooth {
 		string RestoreIdentifier { get; set; }
 	}
 
+	/// <summary>The base class for Core Bluetooth managers, such as <see cref="CBCentralManager" /> and <see cref="CBPeripheralManager" />.</summary>
 	/// <related type="externalDocumentation" href="https://developer.apple.com/reference/CoreBluetooth/CBManager">Apple documentation for <c>CBManager</c></related>
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface CBManager {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the current state of the manager.</summary>
+		/// <value>The current state of the manager, such as whether Bluetooth is powered on.</value>
 		[Export ("state", ArgumentSemantic.Assign)]
 		CBManagerState State { get; }
 
@@ -66,6 +66,8 @@ namespace CoreBluetooth {
 		[Export ("authorization", ArgumentSemantic.Assign)]
 		CBManagerAuthorization _SAuthorization { get; }
 
+		/// <summary>Gets the app's authorization to use Bluetooth.</summary>
+		/// <value>The app's authorization to use Bluetooth.</value>
 		[NoiOS]
 		[NoMacCatalyst]
 		[Static]
@@ -99,8 +101,9 @@ namespace CoreBluetooth {
 		bool EnableTransportBridging { get; set; }
 		[NoMac]
 		bool RequiresAncs { get; set; }
+		/// <summary>Gets or sets whether to reconnect automatically when the peripheral disconnects.</summary>
 		[iOS (17, 0), TV (17, 0)]
-		bool EnableAutoReconnect { get; }
+		bool EnableAutoReconnect { get; set; }
 	}
 
 	[Static]
@@ -495,7 +498,16 @@ namespace CoreBluetooth {
 		[Export ("centralManager:didUpdateANCSAuthorizationForPeripheral:"), EventArgs ("CBAncsAuthorizationUpdate")]
 		void DidUpdateAncsAuthorization (CBCentralManager central, CBPeripheral peripheral);
 
-		[iOS (17, 0), TV (17, 0), EventArgs ("CBPeripheralDiconnectionEvent")]
+		/// <summary>Notifies the delegate when a peripheral disconnects.</summary>
+		/// <param name="central">The central manager.</param>
+		/// <param name="peripheral">The peripheral.</param>
+		/// <param name="timestamp">The timestamp, in seconds.</param>
+		/// <param name="isReconnecting">Whether the central manager is reconnecting to the peripheral.</param>
+		/// <param name="error">The error, if the operation failed.</param>
+		[iOS (17, 0), TV (17, 0), EventArgs ("CBPeripheralDiconnectionEvent", XmlDocs = """
+			<summary>Occurs when a peripheral disconnects.</summary>
+			<remarks>The <c>Timestamp</c> value is expressed in seconds.</remarks>
+			""")]
 		[Export ("centralManager:didDisconnectPeripheral:timestamp:isReconnecting:error:")]
 		void DidDisconnectPeripheral (CBCentralManager central, CBPeripheral peripheral, double timestamp, bool isReconnecting, [NullAllowed] NSError error);
 	}

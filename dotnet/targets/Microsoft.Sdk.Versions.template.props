@@ -20,7 +20,7 @@
 	</ItemGroup>
 
 	<!-- Declare the XI/XM framework bundled with this version of the SDK. See Microsoft.NETCoreSdk.BundledVersions.props -->
-	<ItemGroup>
+	<ItemGroup Condition="'$(UsingApplePackageSdk)' != 'true'">
 		<KnownFrameworkReference
 			Include="Microsoft.@PLATFORM@"
 			TargetFramework="@DOTNET_TFM@"

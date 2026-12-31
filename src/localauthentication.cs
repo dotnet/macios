@@ -18,6 +18,7 @@ namespace LocalAuthentication {
 		TouchId,
 		/// <summary>Indicates that Face ID is supported.</summary>
 		FaceId,
+		/// <summary>The device uses Optic ID to authenticate by recognizing the user's irises.</summary>
 		[iOS (17, 0)]
 		OpticId = 1L << 2,
 	}
@@ -127,8 +128,7 @@ namespace LocalAuthentication {
 		string LocalizedCancelTitle { get; set; }
 
 		/// <summary>Represents the value that is associated with the LATouchIDAuthenticationMaximumAllowableReuseDuration constant.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The maximum allowable Touch ID authentication reuse duration, in seconds.</value>
 		[Field ("LATouchIDAuthenticationMaximumAllowableReuseDuration")]
 		double /* NSTimeInterval */ TouchIdAuthenticationMaximumAllowableReuseDuration { get; }
 

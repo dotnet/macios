@@ -159,7 +159,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaTypes {
 		/// <summary>Indicates video.</summary>
 		[Field ("AVMediaTypeVideo")]
@@ -202,10 +201,12 @@ namespace AVFoundation {
 		[Field ("AVMediaTypeDepthData")]
 		DepthData = 10,
 
+		/// <summary>Indicates an auxiliary picture track, which contains video samples that aren't meant to be displayed.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaTypeAuxiliaryPicture")]
 		AuxiliaryPicture = 11,
 
+		/// <summary>Indicates haptic content.</summary>
 		[Field ("AVMediaTypeHaptic")]
 		Haptic = 12,
 	}
@@ -290,7 +291,6 @@ namespace AVFoundation {
 
 	// values are manually given since not some are platform specific
 	/// <summary>Enumerates media characteristics.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVMediaCharacteristics {
 		/// <summary>Indicates visual media.</summary>
 		[Field ("AVMediaCharacteristicVisual")]
@@ -352,40 +352,50 @@ namespace AVFoundation {
 		[Field ("AVMediaCharacteristicVoiceOverTranslation")]
 		VoiceOverTranslation = 14,
 
+		/// <summary>Indicates content that the content author marked as original to the main production, as opposed to translated or other derived content.</summary>
 		[Field ("AVMediaCharacteristicIsOriginalContent")]
 		IsOriginalContent = 15,
 
+		/// <summary>Indicates a track that contains HDR video.</summary>
 		[TV (14, 0), iOS (14, 0)]
 		[Field ("AVMediaCharacteristicContainsHDRVideo")]
 		ContainsHdrVideo = 16,
 
+		/// <summary>Indicates a track that contains an alpha channel.</summary>
 		[Field ("AVMediaCharacteristicContainsAlphaChannel")]
 		ContainsAlphaChannel = 17,
 
+		/// <summary>Indicates a video track that carries extra stereoscopic metadata, which can affect how stereoscopic views are interpreted. This doesn't mean that the video itself contains stereoscopic views; for that, see <see cref="ContainsStereoMultiviewVideo" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicCarriesVideoStereoMetadata")]
 		CarriesVideoStereoMetadata = 18,
 
+		/// <summary>Indicates a track that contains stereoscopic video in a multiview compression format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicContainsStereoMultiviewVideo")]
 		ContainsStereoMultiviewVideo = 19,
 
+		/// <summary>Indicates audio that has been processed to make speech easier to understand.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicEnhancesSpeechIntelligibility")]
 		EnhancesSpeechIntelligibility = 20,
 
+		/// <summary>Indicates a video track that carries information about its horizontal field of view.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicIndicatesHorizontalFieldOfView")]
 		IndicatesHorizontalFieldOfView = 21,
 
+		/// <summary>Indicates haptic content that the content author marked as providing minimal tactile stimulation.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMediaCharacteristicTactileMinimal")]
 		TactileMinimal = 22,
 
+		/// <summary>Indicates a video track that should be displayed with a non-rectilinear projection, such as an equirectangular projection. The format description of the track specifies the exact kind of projection.</summary>
 		[MacCatalyst (26, 0), NoTV, Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicIndicatesNonRectilinearProjection")]
 		IndicatesNonRectilinearProjection = 23,
 
+		/// <summary>Indicates a track that was generated automatically by a machine, as opposed to content authored by a human.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMediaCharacteristicMachineGenerated")]
 		MachineGenerated = 24,
@@ -397,34 +407,34 @@ namespace AVFoundation {
 
 	}
 
+	/// <summary>Enumerates metadata formats.</summary>
 	enum AVMetadataFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>HTTP Live Streaming metadata.</summary>
 		[Field ("AVMetadataFormatHLSMetadata")]
 		FormatHlsMetadata = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>iTunes metadata.</summary>
 		[Field ("AVMetadataFormatiTunesMetadata")]
 		FormatiTunesMetadata = 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ID3 metadata.</summary>
 		[Field ("AVMetadataFormatID3Metadata")]
 		FormatID3Metadata = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>ISO user data.</summary>
 		[Field ("AVMetadataFormatISOUserData")]
 		FormatISOUserData = 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>QuickTime user data.</summary>
 		[Field ("AVMetadataFormatQuickTimeUserData")]
 		FormatQuickTimeUserData = 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Metadata of unknown origin, for example metadata provided by a generic interface such as the AudioToolbox audio file API.</summary>
 		[Field ("AVMetadataFormatUnknown")]
 		Unknown = 5,
 	}
 
 	/// <summary>Enumerates universal type information for AVFoundation file types.</summary>
-	/// <remarks>To be added.</remarks>
 	enum AVFileTypes {
 		/// <summary>Indicates the Apple QuickTime Movie format</summary>
 		[Field ("AVFileTypeQuickTimeMovie")]
@@ -438,7 +448,7 @@ namespace AVFoundation {
 		[Field ("AVFileTypeAppleM4V")]
 		AppleM4V = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates the 3GPP format.</summary>
 		[Field ("AVFileType3GPP")]
 		ThreeGpp = 3,
 
@@ -510,23 +520,28 @@ namespace AVFoundation {
 		[Field ("AVFileTypeTIFF")]
 		Tiff = 20,
 
+		/// <summary>Indicates the Apple iTunes Timed Text (iTT) caption format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeAppleiTT")]
 		AppleiTT = 21,
 
+		/// <summary>Indicates the Scenarist Closed Caption (SCC) format.</summary>
 		[NoTV, iOS (18, 0)]
 		[Field ("AVFileTypeSCC")]
 		Scc = 22,
 
+		/// <summary>Indicates the Apple Haptics Audio Pattern (AHAP) format.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVFileTypeAHAP")]
 		Ahap = 23,
 
 		// DICOM = Digital Imaging and Communications in Medicine
+		/// <summary>Indicates the Digital Imaging and Communications in Medicine (DICOM) format.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVFileTypeDICOM")]
 		Dicom = 24,
 
+		/// <summary>Indicates the QuickTime audio format.</summary>
 		[MacCatalyst (26, 1), TV (26, 1), Mac (26, 1), iOS (26, 1)]
 		[Field ("AVFileTypeQuickTimeAudio")]
 		QuickTimeAudio = 25,
@@ -1968,15 +1983,13 @@ namespace AVFoundation {
 		[Export ("AUAudioUnit")]
 		AUAudioUnit AUAudioUnit { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the latency.</summary>
+		/// <value>The latency, in seconds.</value>
 		[Export ("latency")]
 		double Latency { get; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the output presentation latency.</summary>
+		/// <value>The output presentation latency, in seconds.</value>
 		[Export ("outputPresentationLatency")]
 		double OutputPresentationLatency { get; }
 	}
@@ -1988,8 +2001,7 @@ namespace AVFoundation {
 	[DisableDefaultCtor] // documented as a base class - returned Handle is nil
 	interface AVAudioIONode {
 		/// <summary>The presentation, or hardware, latency.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The presentation latency, in seconds.</value>
 		[Export ("presentationLatency")]
 		double PresentationLatency { get; }
 
@@ -2180,6 +2192,8 @@ namespace AVFoundation {
 		[Export ("numberOfChannels")]
 		nuint NumberOfChannels { get; }
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -2205,13 +2219,14 @@ namespace AVFoundation {
 		[Export ("volume")]
 		float Volume { get; set; } // defined as 'float'
 
-		/// <param name="volume">To be added.</param>
-		///         <param name="duration">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Changes the volume over the specified duration.</summary>
+		/// <param name="volume">The volume.</param>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("setVolume:fadeDuration:")]
 		void SetVolume (float volume, double duration);
 
+		/// <summary>Gets or sets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; set; }
 
@@ -2243,8 +2258,7 @@ namespace AVFoundation {
 		float AveragePower (nuint channelNumber); // defined as 'float'
 
 		/// <summary>A value that increases while the <see cref="AVFoundation.AVAudioPlayer" /> is playing or paused. Used for synchronizing multiple audio players.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The device current time, in seconds.</value>
 		[Export ("deviceCurrentTime")]
 		double DeviceCurrentTime { get; }
 
@@ -2254,21 +2268,20 @@ namespace AVFoundation {
 		[Export ("pan")]
 		float Pan { get; set; } // defined as 'float'
 
-		/// <param name="time">To be added.</param>
-		///         <summary>Begins playback at a certain delay, relative to the current playback time.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>
-		///           <para>The value of <paramref name="time" /> must be greater than or equal to the <see cref="AVFoundation.AVAudioPlayer.DeviceCurrentTime" /> property (use <see cref="AVFoundation.AVAudioPlayer.CurrentTime" /> to move the playhead back in time, if necessary). </para>
-		///           <para>Multiple <see cref="AVFoundation.AVAudioPlayer" />s can be synchronized using this method:</para>
-		///           <example>
-		///             <code lang="csharp lang-csharp"><![CDATA[
+		/// <summary>Schedules playback at the specified device time.</summary>
+		/// <param name="time">The playback start time, in seconds, on the clock used by <see cref="DeviceCurrentTime" />. Must be greater than <see cref="DeviceCurrentTime" />.</param>
+		/// <returns><see langword="true" /> if playback starts successfully; otherwise, <see langword="false" />.</returns>
+		/// <remarks>
+		///   <para>Use a future device time to synchronize multiple players. To change the playback position, set <see cref="CurrentTime" /> instead.</para>
+		///   <example>
+		///     <code lang="csharp"><![CDATA[
 		/// var shortStartDelay = 0.01;
 		/// var now = player.DeviceCurrentTime;
 		/// player.PlayAtTime(now + shortStartDelay);
 		/// player2.PlayAtTime(now + shortStartDelay);
-		///           ]]></code>
-		///           </example>
-		///         </remarks>
+		///     ]]></code>
+		///   </example>
+		/// </remarks>
 		[Export ("playAtTime:")]
 		bool PlayAtTime (double time);
 
@@ -2737,6 +2750,8 @@ namespace AVFoundation {
 		double currentTime { get; }
 #endif
 
+		/// <summary>Gets the current time.</summary>
+		/// <value>The current time, in seconds.</value>
 		[Export ("currentTime")]
 		double CurrentTime { get; }
 
@@ -2799,8 +2814,7 @@ namespace AVFoundation {
 		bool RecordAt (double time, double duration);
 
 		/// <summary>A value that increases while the <see cref="AVFoundation.AVAudioRecorder" /> is recording or paused. May be used for synchronizing multiple recorders.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The device current time, in seconds.</value>
 		[Export ("deviceCurrentTime")]
 		double DeviceCurrentTime { get; }
 
@@ -3022,12 +3036,10 @@ namespace AVFoundation {
 		[Export ("setPreferredHardwareSampleRate:error:")]
 		bool SetPreferredHardwareSampleRate (double sampleRate, out NSError outError);
 
-		/// <param name="duration">To be added.</param>
-		///         <param name="outError">On failure, this contains the error details.</param>
-		///         <summary>Sets the preferred duration, in seconds, of the IO buffer.</summary>
-		///         <returns>
-		///           <see langword="true" /> if the request was successful, otherwise the outError parameter contains an instance of NSError describing the problem.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Sets the preferred duration, in seconds, of the IO buffer.</summary>
+		/// <param name="duration">The duration, in seconds.</param>
+		/// <param name="outError">On failure, this contains the error details.</param>
+		/// <returns><see langword="true" /> if the request succeeded; otherwise, <see langword="false" />, with details in <paramref name="outError" />.</returns>
 		[NoMac]
 		[Export ("setPreferredIOBufferDuration:error:")]
 		bool SetPreferredIOBufferDuration (double duration, out NSError outError);
@@ -3885,15 +3897,6 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionOrientationRight")]
 		NSString OrientationRight { get; }
 
-		[Internal, Field ("AVAudioSessionPolarPatternOmnidirectional")]
-		NSString PolarPatternOmnidirectional_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternCardioid")]
-		NSString PolarPatternCardioid_ { get; }
-
-		[Internal, Field ("AVAudioSessionPolarPatternSubcardioid")]
-		NSString PolarPatternSubcardioid_ { get; }
-
 		[NoTV, NoMac, iOS (14, 0)]
 		[Field ("AVAudioSessionPolarPatternStereo")]
 		NSString PolarPatternStereo { get; }
@@ -4203,7 +4206,7 @@ namespace AVFoundation {
 		[Field ("AVAudioSessionCategoryAudioProcessing")]
 		AudioProcessing,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Use this category to send separate audio streams to several outputs at the same time, for example a USB output and headphones. It can be used for playback, recording, or both. By default, recording uses the most recently connected eligible input.</summary>
 		[Field ("AVAudioSessionCategoryMultiRoute")]
 		MultiRoute,
 	}
@@ -4256,6 +4259,32 @@ namespace AVFoundation {
 		[MacCatalyst (26, 2), NoTV, NoMac, iOS (26, 2)]
 		[Field ("AVAudioSessionModeDualRoute")]
 		DualRoute,
+	}
+
+	/// <summary>Enumerates microphone directivity values.</summary>
+	[MacCatalyst (13, 1)]
+	enum AVAudioDataSourcePolarPattern {
+		/// <summary>The polar pattern is unavailable or unrecognized.</summary>
+		[DefaultEnumValue]
+		[Field (null)]
+		Unknown = 0,
+
+		/// <summary>The microphone picks up sound equally from all directions.</summary>
+		[Field ("AVAudioSessionPolarPatternOmnidirectional")]
+		Omnidirectional = 1,
+
+		/// <summary>The microphone is most sensitive to sound from the front and rejects sound from the rear.</summary>
+		[Field ("AVAudioSessionPolarPatternCardioid")]
+		Cardioid = 2,
+
+		/// <summary>The microphone favors sound from the front but picks up more sound from the sides and rear than a cardioid pattern.</summary>
+		[Field ("AVAudioSessionPolarPatternSubcardioid")]
+		Subcardioid = 3,
+
+		/// <summary>Captures stereo audio using the audio session's preferred input orientation.</summary>
+		[NoTV, NoMac, iOS (14, 0), MacCatalyst (14, 0)]
+		[Field ("AVAudioSessionPolarPatternStereo")]
+		Stereo = 4,
 	}
 
 	[NoMac]
@@ -5062,17 +5091,14 @@ namespace AVFoundation {
 		[Static, Export ("timeWithHostTime:sampleTime:atRate:")]
 		AVAudioTime FromHostTime (ulong hostTime, long sampleTime, double sampleRate);
 
-		/// <param name="seconds">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts seconds to host clock ticks.</summary>
+		/// <param name="seconds">The duration, in seconds.</param>
 		[Static, Export ("hostTimeForSeconds:")]
 		ulong HostTimeForSeconds (double seconds);
 
-		/// <param name="hostTime">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts host clock ticks to seconds.</summary>
+		/// <param name="hostTime">The host time, in host clock ticks.</param>
+		/// <returns>The corresponding time, in seconds.</returns>
 		[Static, Export ("secondsForHostTime:")]
 		double SecondsForHostTime (ulong hostTime);
 
@@ -5711,6 +5737,19 @@ namespace AVFoundation {
 		[Export ("loadTracksWithMediaType:completionHandler:")]
 		void LoadTracksWithMediaType (string mediaType, Action<NSArray<AVFragmentedAssetTrack>, NSError> completionHandler);
 
+		/// <summary>Loads the fragmented asset tracks of the specified media type.</summary>
+		/// <param name="mediaType">The media type to load.</param>
+		/// <param name="completionHandler">The callback receiving the tracks and any loading error.</param>
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads the fragmented asset tracks of the specified media type.</summary>
+			<param name="This">The fragmented asset whose tracks to load.</param>
+			<param name="mediaType">The media type to load.</param>
+			<returns>A task whose result contains the matching fragmented asset tracks.</returns>
+			""")]
+		[TV (15, 0), iOS (15, 0)]
+		[Wrap ("This.LoadTracksWithMediaType (mediaType.GetConstant ()!, completionHandler)")]
+		void LoadTracksWithMediaType (AVMediaTypes mediaType, Action<NSArray<AVFragmentedAssetTrack>, NSError> completionHandler);
+
 		[Async]
 		[TV (15, 0), iOS (15, 0)]
 		[Export ("loadTracksWithMediaCharacteristic:completionHandler:")]
@@ -5721,13 +5760,21 @@ namespace AVFoundation {
 	[BaseType (typeof (NSObject))]
 	interface AVFragmentedAssetMinder {
 
+		/// <summary>Creates a new <see cref="AVFragmentedAssetMinder" /> instance.</summary>
+		/// <param name="asset">The asset.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Static]
 		[Export ("fragmentedAssetMinderWithAsset:mindingInterval:")]
 		AVFragmentedAssetMinder FromAsset (AVAsset asset, double mindingInterval);
 
+		/// <summary>Creates a new <see cref="AVFragmentedAssetMinder" /> instance.</summary>
+		/// <param name="asset">The asset.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Export ("initWithAsset:mindingInterval:")]
 		NativeHandle Constructor (IAVFragmentMinding asset, double mindingInterval);
 
+		/// <summary>Gets or sets the minding interval.</summary>
+		/// <value>The minding interval, in seconds.</value>
 		[Export ("mindingInterval")]
 		double MindingInterval { get; set; }
 
@@ -6290,8 +6337,31 @@ namespace AVFoundation {
 	// Objective-C exception thrown.  Name: NSInvalidArgumentException Reason: *** initialization method -init cannot be sent to an abstract object of class AVAssetReaderOutput: Create a concrete instance!
 	[DisableDefaultCtor]
 	interface AVAssetReaderOutput {
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[return: NullAllowed, Release]
 		[Export ("copyNextSampleBuffer")]
@@ -6830,8 +6900,31 @@ namespace AVFoundation {
 		[Export ("assemblyTrackID")]
 		int AssemblyTrackId { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("segmentConfigurations", ArgumentSemantic.Copy)]
 		AVPlannedSegmentConfiguration [] SegmentConfigurations { get; }
@@ -6923,8 +7016,31 @@ namespace AVFoundation {
 		[Export ("outputURL", ArgumentSemantic.Copy)]
 		NSUrl OutputURL { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the output file type as a native string constant.</summary>
+		/// <remarks>Use <see cref="OutputFileType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the output file type as a native string constant.</summary>
+		/// <remarks>Use <see cref="OutputFileTypes" /> for the strongly typed value.</remarks>
+#endif
 		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakOutputFileType { get; }
+#else
 		string OutputFileType { get; }
+#endif
+
+		/// <summary>Gets the output file type as an <see cref="AVFileTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[BindAs (typeof (AVFileTypes))]
+		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		NSString OutputFileType { get; }
+#else
+		[Sealed]
+		NSString OutputFileTypes { get; }
+#endif
 
 		[Export ("status")]
 		AVAssetWriterStatus Status { get; }
@@ -6968,6 +7084,8 @@ namespace AVFoundation {
 		AVAssetWriterInput [] Inputs { get;  }
 #endif
 
+		/// <summary>Gets the available media types as native string constants.</summary>
+		/// <remarks>The returned identifiers are not limited to the constants represented by <see cref="AVMediaTypes" />.</remarks>
 		[Export ("availableMediaTypes")]
 		NSString [] AvailableMediaTypes { get; }
 
@@ -6985,6 +7103,16 @@ namespace AVFoundation {
 		[DesignatedInitializer]
 		[Export ("initWithURL:fileType:error:")]
 		NativeHandle Constructor (NSUrl outputUrl, string outputFileType, out NSError error);
+
+		/// <summary>Creates an asset writer for the specified URL and file type.</summary>
+		/// <param name="outputUrl">The URL of the file to create.</param>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <param name="error">The creation error, or <see langword="null" /> on success.</param>
+		/// <returns>The asset writer, or <see langword="null" /> if it could not be created.</returns>
+		[Static]
+		[return: NullAllowed]
+		[Export ("assetWriterWithURL:fileType:error:")]
+		AVAssetWriter Create (NSUrl outputUrl, [BindAs (typeof (AVFileTypes))] NSString outputFileType, [NullAllowed] out NSError error);
 
 		[TV (14, 0), iOS (14, 0)]
 		[Export ("initWithContentType:")]
@@ -7009,6 +7137,27 @@ namespace AVFoundation {
 		///         <remarks>To be added.</remarks>
 		[Wrap ("CanApplyOutputSettings (outputSettings.GetDictionary (), mediaType)")]
 		bool CanApplyOutputSettings (AVVideoSettingsCompressed outputSettings, string mediaType);
+
+		/// <summary>Determines whether the writer supports the settings for the specified media type.</summary>
+		/// <param name="outputSettings">The output settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="mediaType">The media type to check.</param>
+		/// <returns>Whether the settings are supported.</returns>
+		[Wrap ("CanApplyOutputSettings (outputSettings, mediaType.GetConstant ()!)")]
+		bool CanApplyOutputSettings ([NullAllowed] NSDictionary outputSettings, AVMediaTypes mediaType);
+
+		/// <summary>Determines whether the writer supports the audio settings for the specified media type.</summary>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="mediaType">The media type to check.</param>
+		/// <returns>Whether the settings are supported.</returns>
+		[Wrap ("CanApplyOutputSettings (outputSettings.GetDictionary (), mediaType.GetConstant ()!)")]
+		bool CanApplyOutputSettings ([NullAllowed] AudioSettings outputSettings, AVMediaTypes mediaType);
+
+		/// <summary>Determines whether the writer supports the video settings for the specified media type.</summary>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="mediaType">The media type to check.</param>
+		/// <returns>Whether the settings are supported.</returns>
+		[Wrap ("CanApplyOutputSettings (outputSettings.GetDictionary (), mediaType.GetConstant ()!)")]
+		bool CanApplyOutputSettings ([NullAllowed] AVVideoSettingsCompressed outputSettings, AVMediaTypes mediaType);
 
 		[Export ("canAddInput:")]
 		bool CanAddInput (AVAssetWriterInput input);
@@ -7128,6 +7277,28 @@ namespace AVFoundation {
 		[Wrap ("this (mediaType, outputSettings.GetDictionary (), sourceFormatHint)")]
 		NativeHandle Constructor (string mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
 
+		/// <summary>Creates a writer input for the specified media type, settings, and source format.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The output settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="sourceFormatHint">The source format, or <see langword="null" />.</param>
+		[Protected]
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings, sourceFormatHint)")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] NSDictionary outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
+
+		/// <summary>Creates an audio writer input for the specified media type, settings, and source format.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="sourceFormatHint">The source format, or <see langword="null" />.</param>
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings.GetDictionary (), sourceFormatHint)")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] AudioSettings outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
+
+		/// <summary>Creates a video writer input for the specified media type, settings, and source format.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="sourceFormatHint">The source format, or <see langword="null" />.</param>
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings.GetDictionary (), sourceFormatHint)")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
+
 		[Static, Internal]
 		[Export ("assetWriterInputWithMediaType:outputSettings:sourceFormatHint:")]
 		AVAssetWriterInput Create (string mediaType, [NullAllowed] NSDictionary outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
@@ -7152,8 +7323,49 @@ namespace AVFoundation {
 		[Wrap ("Create(mediaType, outputSettings.GetDictionary (), sourceFormatHint)")]
 		AVAssetWriterInput Create (string mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
 
+		/// <summary>Creates an audio writer input with the specified source format.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="sourceFormatHint">The source format, or <see langword="null" />.</param>
+		/// <returns>The writer input.</returns>
+		[Static]
+		[Wrap ("Create (mediaType.GetConstant ()!, outputSettings.GetDictionary (), sourceFormatHint)")]
+		AVAssetWriterInput Create (AVMediaTypes mediaType, [NullAllowed] AudioSettings outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
+
+		/// <summary>Creates a video writer input with the specified source format.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
+		/// <param name="sourceFormatHint">The source format, or <see langword="null" />.</param>
+		/// <returns>The writer input.</returns>
+		[Static]
+		[Wrap ("Create (mediaType.GetConstant ()!, outputSettings.GetDictionary (), sourceFormatHint)")]
+		AVAssetWriterInput Create (AVMediaTypes mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings, [NullAllowed] CMFormatDescription sourceFormatHint);
+
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("outputSettings"), NullAllowed]
 		NSDictionary OutputSettings { get; }
@@ -7198,6 +7410,20 @@ namespace AVFoundation {
 		[Static, Wrap ("FromType (mediaType, outputSettings.GetDictionary ())")]
 		AVAssetWriterInput Create (string mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings);
 
+		/// <summary>Creates an audio writer input for the specified media type.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
+		/// <returns>The writer input.</returns>
+		[Static, Wrap ("FromType (mediaType.GetConstant ()!, outputSettings.GetDictionary ())")]
+		AVAssetWriterInput Create (AVMediaTypes mediaType, [NullAllowed] AudioSettings outputSettings);
+
+		/// <summary>Creates a video writer input for the specified media type.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
+		/// <returns>The writer input.</returns>
+		[Static, Wrap ("FromType (mediaType.GetConstant ()!, outputSettings.GetDictionary ())")]
+		AVAssetWriterInput Create (AVMediaTypes mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings);
+
 		[Protected]
 		[Export ("initWithMediaType:outputSettings:")]
 		NativeHandle Constructor (string mediaType, [NullAllowed] NSDictionary outputSettings);
@@ -7215,6 +7441,25 @@ namespace AVFoundation {
 		/// <remarks>To be added.</remarks>
 		[Wrap ("this (mediaType, outputSettings.GetDictionary ())")]
 		NativeHandle Constructor (string mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings);
+
+		/// <summary>Creates a writer input for the specified media type and settings.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The output settings, or <see langword="null" /> for passthrough.</param>
+		[Protected]
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings)")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] NSDictionary outputSettings);
+
+		/// <summary>Creates an audio writer input for the specified media type and settings.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The audio settings, or <see langword="null" /> for passthrough.</param>
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings.GetDictionary ())")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] AudioSettings outputSettings);
+
+		/// <summary>Creates a video writer input for the specified media type and settings.</summary>
+		/// <param name="mediaType">The media type to write.</param>
+		/// <param name="outputSettings">The compressed video settings, or <see langword="null" /> for passthrough.</param>
+		[Wrap ("this (mediaType.GetConstant ()!, outputSettings.GetDictionary ())")]
+		NativeHandle Constructor (AVMediaTypes mediaType, [NullAllowed] AVVideoSettingsCompressed outputSettings);
 
 		[Export ("requestMediaDataWhenReadyOnQueue:usingBlock:")]
 		void RequestMediaData (DispatchQueue queue, Action action);
@@ -7471,6 +7716,8 @@ namespace AVFoundation {
 		[Static, Export ("audiovisualMIMETypes")]
 		string [] AudiovisualMimeTypes { get; }
 
+		/// <summary>Gets the uniform type identifiers of the audiovisual file types supported by URL assets.</summary>
+		/// <remarks>The returned identifiers can include types without a corresponding <see cref="AVFileTypes" /> constant.</remarks>
 		[Deprecated (PlatformName.MacCatalyst, 26, 0, "Use 'AudioVisualContentTypes' instead.")]
 		[Deprecated (PlatformName.iOS, 26, 0, "Use 'AudioVisualContentTypes' instead.")]
 		[Deprecated (PlatformName.TvOS, 26, 0, "Use 'AudioVisualContentTypes' instead.")]
@@ -7605,8 +7852,31 @@ namespace AVFoundation {
 		[NullAllowed, Export ("asset", ArgumentSemantic.Weak)]
 		AVAsset Asset { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -8034,8 +8304,31 @@ namespace AVFoundation {
 
 	[BaseType (typeof (NSObject))]
 	interface AVMediaSelectionOption : NSCopying {
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("mediaSubTypes")]
 		NSNumber [] MediaSubTypes { get; }
@@ -12305,124 +12598,137 @@ namespace AVFoundation {
 		AVTimedMetadataGroup TimedMetadataGroup { get; }
 	}
 
-	/// <summary>Enumerates barcode descriptions.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the types of metadata objects, such as faces, bodies and machine-readable codes, that can be detected during capture.</summary>
 	[Flags]
 	enum AVMetadataObjectType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No metadata object type.</summary>
 		[Field (null)]
 		None = 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a detected face.</summary>
 		[Field ("AVMetadataObjectTypeFace")]
 		Face = 1 << 0,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Aztec code.</summary>
 		[Field ("AVMetadataObjectTypeAztecCode")]
 		AztecCode = 1 << 1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 128 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode128Code")]
 		Code128Code = 1 << 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Code")]
 		Code39Code = 1 << 3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 39 mod 43 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode39Mod43Code")]
 		Code39Mod43Code = 1 << 4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Code 93 barcode.</summary>
 		[Field ("AVMetadataObjectTypeCode93Code")]
 		Code93Code = 1 << 5,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-13 barcode, including UPC-A.</summary>
 		[Field ("AVMetadataObjectTypeEAN13Code")]
 		EAN13Code = 1 << 6,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an EAN-8 barcode.</summary>
 		[Field ("AVMetadataObjectTypeEAN8Code")]
 		EAN8Code = 1 << 7,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a PDF417 code.</summary>
 		[Field ("AVMetadataObjectTypePDF417Code")]
 		PDF417Code = 1 << 8,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a QR code.</summary>
 		[Field ("AVMetadataObjectTypeQRCode")]
 		QRCode = 1 << 9,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a UPC-E barcode.</summary>
 		[Field ("AVMetadataObjectTypeUPCECode")]
 		UPCECode = 1 << 10,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an Interleaved 2 of 5 barcode.</summary>
 		[Field ("AVMetadataObjectTypeInterleaved2of5Code")]
 		Interleaved2of5Code = 1 << 11,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies an ITF-14 barcode.</summary>
 		[Field ("AVMetadataObjectTypeITF14Code")]
 		ITF14Code = 1 << 12,
 
-		/// <summary>To be added.</summary>
+		/// <summary>Identifies a Data Matrix code.</summary>
 		[Field ("AVMetadataObjectTypeDataMatrixCode")]
 		DataMatrixCode = 1 << 13,
 
+		/// <summary>Identifies a detected cat's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeCatBody")]
 		CatBody = 1 << 14,
 
+		/// <summary>Identifies a detected dog's body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeDogBody")]
 		DogBody = 1 << 15,
 
+		/// <summary>Identifies a detected human body.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanBody")]
 		HumanBody = 1 << 16,
 
+		/// <summary>Identifies a detected salient object, which is an object that is likely to draw attention.</summary>
 		[TV (17, 0)]
 		[Field ("AVMetadataObjectTypeSalientObject")]
 		SalientObject = 1 << 17,
 
+		/// <summary>Identifies a Codabar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeCodabarCode")]
 		CodabarCode = 1 << 18,
 
+		/// <summary>Identifies a GS1 DataBar barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarCode")]
 		GS1DataBarCode = 1 << 19,
 
+		/// <summary>Identifies a GS1 DataBar Expanded barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarExpandedCode")]
 		GS1DataBarExpandedCode = 1 << 20,
 
+		/// <summary>Identifies a GS1 DataBar Limited barcode.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeGS1DataBarLimitedCode")]
 		GS1DataBarLimitedCode = 1 << 21,
 
+		/// <summary>Identifies a Micro QR code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroQRCode")]
 		MicroQRCode = 1 << 22,
 
+		/// <summary>Identifies a MicroPDF417 code.</summary>
 		[TV (15, 4), iOS (15, 4)]
 		[Field ("AVMetadataObjectTypeMicroPDF417Code")]
 		MicroPdf417Code = 1 << 23,
 
+		/// <summary>Identifies a detected full human body.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVMetadataObjectTypeHumanFullBody")]
 		HumanFullBody = 1 << 24,
 
 #if !XAMCORE_5_0
+		/// <summary>Use <see cref="CatHead" /> instead.</summary>
 		[Obsolete ("Use 'CatHead' instead.")]
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		AVMetadataObjectTypeCatHead = 1 << 25,
 #endif
 
+		/// <summary>Identifies a detected cat's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeCatHead")]
 		CatHead = 1 << 25,
 
+		/// <summary>Identifies a detected dog's head.</summary>
 		[MacCatalyst (26, 0), TV (26, 0), Mac (26, 0), iOS (26, 0)]
 		[Field ("AVMetadataObjectTypeDogHead")]
 		DogHead = 1 << 26,
@@ -12499,6 +12805,8 @@ namespace AVFoundation {
 		[Export ("initWithData:soundBankURL:error:")]
 		NativeHandle Constructor (NSData data, [NullAllowed] NSUrl sounddBankUrl, out NSError outError);
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 
@@ -12553,9 +12861,30 @@ namespace AVFoundation {
 		[Field ("AVMovieShouldSupportAliasDataReferencesKey")]
 		NSString ShouldSupportAliasDataReferencesKey { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the supported movie file types as native string constants.</summary>
+		/// <remarks>Use <see cref="MovieTypes" /> for the strongly typed values.</remarks>
+#else
+		/// <summary>Gets the supported movie file types as native string constants.</summary>
+		/// <remarks>Use <see cref="MovieTypeValues" /> for the strongly typed values.</remarks>
+#endif
 		[Static]
 		[Export ("movieTypes")]
+#if XAMCORE_5_0
+		string [] WeakMovieTypes { get; }
+#else
 		string [] MovieTypes { get; }
+#endif
+
+		/// <summary>Gets the supported movie file types as <see cref="AVFileTypes" /> values.</summary>
+		/// <exception cref="NotSupportedException">A native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[Static, BindAs (typeof (AVFileTypes []))]
+		[Export ("movieTypes")]
+#if XAMCORE_5_0
+		NSString [] MovieTypes { get; }
+#else
+		NSString [] MovieTypeValues { get; }
+#endif
 
 		[Static]
 		[Export ("movieWithURL:options:")]
@@ -12605,6 +12934,14 @@ namespace AVFoundation {
 		[return: NullAllowed]
 		NSData GetMovieHeader (string fileType, [NullAllowed] out NSError outError);
 
+		/// <summary>Creates movie header data for the specified file type.</summary>
+		/// <param name="fileType">The file type for the header.</param>
+		/// <param name="outError">The error, or <see langword="null" /> on success.</param>
+		/// <returns>The header data, or <see langword="null" /> on failure.</returns>
+		[Wrap ("This.GetMovieHeader (fileType.GetConstant ()!, out outError)")]
+		[return: NullAllowed]
+		NSData GetMovieHeader (AVFileTypes fileType, [NullAllowed] out NSError outError);
+
 		/// <param name="URL">To be added.</param>
 		/// <param name="fileType">To be added.</param>
 		/// <param name="options">To be added.</param>
@@ -12615,12 +12952,27 @@ namespace AVFoundation {
 		[Export ("writeMovieHeaderToURL:fileType:options:error:")]
 		bool WriteMovieHeader (NSUrl URL, string fileType, AVMovieWritingOptions options, [NullAllowed] out NSError outError);
 
+		/// <summary>Writes a movie header using the specified file type.</summary>
+		/// <param name="url">The destination URL.</param>
+		/// <param name="fileType">The output file type.</param>
+		/// <param name="options">The movie writing options.</param>
+		/// <param name="outError">The error, or <see langword="null" /> on success.</param>
+		/// <returns>Whether the header was written successfully.</returns>
+		[Wrap ("This.WriteMovieHeader (url, fileType.GetConstant ()!, options, out outError)")]
+		bool WriteMovieHeader (NSUrl url, AVFileTypes fileType, AVMovieWritingOptions options, [NullAllowed] out NSError outError);
+
 		/// <param name="fileType">To be added.</param>
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
 		[Export ("isCompatibleWithFileType:")]
 		bool IsCompatibleWithFileType (string fileType);
+
+		/// <summary>Determines whether the movie is compatible with the specified file type.</summary>
+		/// <param name="fileType">The file type to check.</param>
+		/// <returns>Whether the movie is compatible.</returns>
+		[Wrap ("This.IsCompatibleWithFileType (fileType.GetConstant ()!)")]
+		bool IsCompatibleWithFileType (AVFileTypes fileType);
 	}
 
 	[NoTV]
@@ -12943,6 +13295,15 @@ namespace AVFoundation {
 		[return: NullAllowed]
 		AVMutableMovieTrack AddMutableTrack (string mediaType, [NullAllowed] AVAssetTrack track, [NullAllowed] NSDictionary<NSString, NSObject> options);
 
+		/// <summary>Adds a mutable movie track of the specified media type.</summary>
+		/// <param name="mediaType">The media type of the new track.</param>
+		/// <param name="track">The track whose settings to copy, or <see langword="null" />.</param>
+		/// <param name="options">Options for creating the track, or <see langword="null" />.</param>
+		/// <returns>The new mutable track, or <see langword="null" /> if the track could not be added.</returns>
+		[Wrap ("This.AddMutableTrack (mediaType.GetConstant ()!, track, options)")]
+		[return: NullAllowed]
+		AVMutableMovieTrack AddMutableTrack (AVMediaTypes mediaType, [NullAllowed] AVAssetTrack track, [NullAllowed] NSDictionary<NSString, NSObject> options);
+
 		/// <param name="existingTracks">To be added.</param>
 		/// <param name="options">To be added.</param>
 		/// <summary>To be added.</summary>
@@ -13151,14 +13512,22 @@ namespace AVFoundation {
 	[NoTV]
 	[BaseType (typeof (AVFragmentedAssetMinder))]
 	interface AVFragmentedMovieMinder {
+		/// <summary>Creates a new <see cref="AVFragmentedMovieMinder" /> instance.</summary>
+		/// <param name="movie">The movie.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Static]
 		[Export ("fragmentedMovieMinderWithMovie:mindingInterval:")]
 		AVFragmentedMovieMinder FromMovie (AVFragmentedMovie movie, double mindingInterval);
 
+		/// <summary>Creates a new <see cref="AVFragmentedMovieMinder" /> instance.</summary>
+		/// <param name="movie">The movie.</param>
+		/// <param name="mindingInterval">The minding interval, in seconds.</param>
 		[Export ("initWithMovie:mindingInterval:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (AVFragmentedMovie movie, double mindingInterval);
 
+		/// <summary>Gets or sets the minding interval.</summary>
+		/// <value>The minding interval, in seconds.</value>
 		[Export ("mindingInterval")]
 		double MindingInterval { get; set; }
 
@@ -13785,6 +14154,14 @@ namespace AVFoundation {
 		[return: NullAllowed]
 		AVMutableCompositionTrack AddMutableTrack (string mediaType, int /* CMPersistentTrackID = int32_t */ preferredTrackId);
 
+		/// <summary>Adds a mutable composition track of the specified media type.</summary>
+		/// <param name="mediaType">The media type of the new track.</param>
+		/// <param name="preferredTrackId">The preferred track identifier, or zero to choose one automatically.</param>
+		/// <returns>The new mutable track, or <see langword="null" /> if the track could not be added.</returns>
+		[Wrap ("AddMutableTrack (mediaType.GetConstant ()!, preferredTrackId)")]
+		[return: NullAllowed]
+		AVMutableCompositionTrack AddMutableTrack (AVMediaTypes mediaType, int preferredTrackId);
+
 		[Export ("removeTrack:")]
 		void RemoveTrack (AVCompositionTrack track);
 
@@ -13862,6 +14239,19 @@ namespace AVFoundation {
 		[Export ("loadTracksWithMediaType:completionHandler:")]
 		void LoadTracksWithMediaType (string mediaType, Action<NSArray<AVMutableCompositionTrack>, NSError> completionHandler);
 
+		/// <summary>Loads the mutable composition tracks of the specified media type.</summary>
+		/// <param name="mediaType">The media type to load.</param>
+		/// <param name="completionHandler">The callback receiving the tracks and any loading error.</param>
+		[Async (XmlDocs = """
+			<summary>Asynchronously loads the mutable composition tracks of the specified media type.</summary>
+			<param name="This">The mutable composition whose tracks to load.</param>
+			<param name="mediaType">The media type to load.</param>
+			<returns>A task whose result contains the matching mutable composition tracks.</returns>
+			""")]
+		[TV (15, 0), iOS (15, 0)]
+		[Wrap ("This.LoadTracksWithMediaType (mediaType.GetConstant ()!, completionHandler)")]
+		void LoadTracksWithMediaType (AVMediaTypes mediaType, Action<NSArray<AVMutableCompositionTrack>, NSError> completionHandler);
+
 		[Async]
 		[TV (15, 0), iOS (15, 0)]
 		[Export ("loadTracksWithMediaCharacteristic:completionHandler:")]
@@ -13926,12 +14316,39 @@ namespace AVFoundation {
 		[Export ("presetName")]
 		string PresetName { get; }
 
+		/// <summary>Gets the supported output file types as native string constants.</summary>
+		/// <remarks>The returned identifiers are not limited to the constants represented by <see cref="AVFileTypes" />.</remarks>
 		[Export ("supportedFileTypes")]
 		string [] SupportedFileTypes { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets or sets the output file type as a native string constant, or <see langword="null" /> if unset.</summary>
+		/// <remarks>Use <see cref="OutputFileType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets or sets the output file type as a native string constant, or <see langword="null" /> if unset.</summary>
+		/// <remarks>Use <see cref="OutputFileTypes" /> for the strongly typed value.</remarks>
+#endif
 		[NullAllowed]
 		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakOutputFileType { get; set; }
+#else
 		string OutputFileType { get; set; }
+#endif
+
+		/// <summary>Gets or sets the output file type as an <see cref="AVFileTypes" /> value, or <see langword="null" /> if unset.</summary>
+		/// <exception cref="NotSupportedException">Thrown by the getter when the native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		/// <remarks>The initial value is <see langword="null" />, but assigning <see langword="null" /> raises a native exception.</remarks>
+		[NullAllowed]
+		[BindAs (typeof (AVFileTypes?))]
+		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		NSString OutputFileType { get; set; }
+#else
+		[Sealed]
+		NSString OutputFileTypes { get; set; }
+#endif
 
 		[NullAllowed]
 		[Export ("outputURL", ArgumentSemantic.Copy)]
@@ -14156,15 +14573,14 @@ namespace AVFoundation {
 		[Wrap ("DetermineCompatibilityOfExportPreset (presetName, asset, outputFileType.GetConstant (), isCompatibleResult)")]
 		void DetermineCompatibilityOfExportPreset (string presetName, AVAsset asset, [NullAllowed] AVFileTypes outputFileType, Action<bool> isCompatibleResult);
 
+		/// <summary>Determines the compatible output file types as native string constants.</summary>
+		/// <param name="compatibleFileTypesHandler">The callback receiving the compatible file type identifiers.</param>
+		/// <remarks>The returned identifiers are not limited to the constants represented by <see cref="AVFileTypes" />.</remarks>
 		[Export ("determineCompatibleFileTypesWithCompletionHandler:")]
 		[Async (XmlDocs = """
-			<summary>Produces the list of compatible file types with this export session.</summary>
-			<returns>
-			          <para class="improve-task-t-return-type-description">A task that represents the asynchronous DetermineCompatibleFileTypes operation.  The value of the TResult parameter is of type System.Action&lt;System.String[]&gt;.</para>
-			        </returns>
-			<remarks>
-			          <para copied="true">The DetermineCompatibleFileTypesAsync method is suitable to be used with C# async by returning control to the caller with a Task representing the operation.</para>
-			        </remarks>
+			<summary>Asynchronously determines the compatible output file types as native string constants.</summary>
+			<returns>A task whose result contains the compatible file type identifiers.</returns>
+			<remarks>The returned identifiers are not limited to the constants represented by <see cref="AVFileTypes" />.</remarks>
 			""")]
 		void DetermineCompatibleFileTypes (Action<string []> compatibleFileTypesHandler);
 
@@ -15406,8 +15822,31 @@ namespace AVFoundation {
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface AVCaptureInputPort {
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[NullAllowed, Export ("formatDescription")]
 		CMFormatDescription FormatDescription { get; }
@@ -15633,11 +16072,43 @@ namespace AVFoundation {
 		[NullAllowed]
 		AudioSettings AudioSettings { get; set; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the available recording file types as native string constants.</summary>
+		/// <returns>The available recording file types.</returns>
+		/// <remarks>Use <see cref="AvailableOutputFileTypes" /> for the strongly typed values.</remarks>
+#else
+		/// <summary>Gets the available recording file types as native string constants.</summary>
+		/// <returns>The available recording file types.</returns>
+		/// <remarks>Use <see cref="GetAvailableOutputFileTypes" /> for the strongly typed values.</remarks>
+#endif
 		[Static, Export ("availableOutputFileTypes")]
+#if XAMCORE_5_0
+		NSString [] WeakAvailableOutputFileTypes ();
+#else
 		NSString [] AvailableOutputFileTypes ();
+#endif
+
+		/// <summary>Gets the available recording file types as <see cref="AVFileTypes" /> values.</summary>
+		/// <returns>The available recording file types.</returns>
+		/// <exception cref="NotSupportedException">A native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[Static]
+		[return: BindAs (typeof (AVFileTypes []))]
+		[Export ("availableOutputFileTypes")]
+#if XAMCORE_5_0
+		NSString [] AvailableOutputFileTypes ();
+#else
+		NSString [] GetAvailableOutputFileTypes ();
+#endif
 
 		[Export ("startRecordingToOutputFileURL:outputFileType:recordingDelegate:")]
 		void StartRecording (NSUrl outputFileUrl, string fileType, IAVCaptureFileOutputRecordingDelegate recordingDelegate);
+
+		/// <summary>Starts recording audio to a file of the specified type.</summary>
+		/// <param name="outputFileUrl">The destination URL.</param>
+		/// <param name="fileType">The output file type.</param>
+		/// <param name="recordingDelegate">The delegate receiving recording events.</param>
+		[Wrap ("StartRecording (outputFileUrl, fileType.GetConstant ()!, recordingDelegate)")]
+		void StartRecording (NSUrl outputFileUrl, AVFileTypes fileType, IAVCaptureFileOutputRecordingDelegate recordingDelegate);
 	}
 
 	[NoiOS, NoTV, NoMacCatalyst]
@@ -15734,6 +16205,13 @@ namespace AVFoundation {
 		[Export ("connectionWithMediaType:")]
 		[return: NullAllowed]
 		AVCaptureConnection ConnectionFromMediaType (NSString avMediaType);
+
+		/// <summary>Gets the capture connection for the specified media type.</summary>
+		/// <param name="mediaType">The media type of the connection.</param>
+		/// <returns>The connection, or <see langword="null" /> if none matches.</returns>
+		[Wrap ("ConnectionFromMediaType (mediaType.GetConstant ()!)")]
+		[return: NullAllowed]
+		AVCaptureConnection ConnectionFromMediaType (AVMediaTypes mediaType);
 
 		[Export ("metadataOutputRectOfInterestForRect:")]
 		CGRect GetMetadataOutputRectOfInterestForRect (CGRect rectInOutputCoordinates);
@@ -15949,18 +16427,18 @@ namespace AVFoundation {
 		NSString Rdd18UserItemsKey { get; }
 	}
 
-	/// <summary>Provides a read-only view of user-defined SMPTE RDD 18 ancillary metadata.</summary>
+	/// <summary>Provides dictionary access to user-defined SMPTE RDD 18 ancillary metadata.</summary>
 	[iOS (27, 0), TV (27, 0), Mac (27, 0), MacCatalyst (27, 0)]
 	[StrongDictionary ("AVCaptureAncillaryDataUserKeys")]
 	interface AVCaptureAncillaryDataUserData {
-		/// <summary>Gets the ancillary data instance identifier, or <see langword="null" /> if it is absent.</summary>
-		NSUuid Rdd18InstanceUid { get; }
+		/// <summary>Gets or sets the ancillary data instance identifier.</summary>
+		NSUuid Rdd18InstanceUid { get; set; }
 
-		/// <summary>Gets the User Defined Acquisition Metadata set version, or <see langword="null" /> if it is absent.</summary>
-		ushort Rdd18UdamSetVersion { get; }
+		/// <summary>Gets or sets the User Defined Acquisition Metadata set version.</summary>
+		ushort Rdd18UdamSetVersion { get; set; }
 
-		/// <summary>Gets the dictionary of user tags and their values, or <see langword="null" /> if it is absent.</summary>
-		NSDictionary Rdd18UserItems { get; }
+		/// <summary>Gets or sets the dictionary of user tags and their values.</summary>
+		NSDictionary Rdd18UserItems { get; set; }
 	}
 
 	/// <summary>Encodes ancillary metadata accompanying video from a broadcast capture output.</summary>
@@ -16064,8 +16542,23 @@ namespace AVFoundation {
 		[return: NullAllowed]
 		NSDictionary GetRecommendedVideoSettingsForAssetWriter (string outputFileType);
 
+		/// <summary>Gets recommended video settings for an asset writer with the specified file type.</summary>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <returns>The recommended settings, or <see langword="null" /> if unavailable.</returns>
+		[Wrap ("GetRecommendedVideoSettingsForAssetWriter (outputFileType.GetConstant ()!)")]
+		[return: NullAllowed]
+		NSDictionary GetRecommendedVideoSettingsForAssetWriter (AVFileTypes outputFileType);
+
 		[Export ("availableVideoCodecTypesForAssetWriterWithOutputFileType:")]
 		string [] GetAvailableVideoCodecTypes (string outputFileType);
+
+		/// <summary>Gets video codecs supported by an asset writer with the specified file type.</summary>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <returns>The supported video codecs.</returns>
+		[Sealed]
+		[return: BindAs (typeof (AVVideoCodecType []))]
+		[Export ("availableVideoCodecTypesForAssetWriterWithOutputFileType:")]
+		NSString [] GetAvailableVideoCodecTypes ([BindAs (typeof (AVFileTypes))] NSString outputFileType);
 
 		[Internal]
 		[Export ("recommendedVideoSettingsForVideoCodecType:assetWriterOutputFileType:")]
@@ -16080,6 +16573,14 @@ namespace AVFoundation {
 		[Wrap ("new AVPlayerItemVideoOutputSettings (GetWeakRecommendedVideoSettings (videoCodecType, outputFileType)!)")]
 		[return: NullAllowed]
 		AVPlayerItemVideoOutputSettings GetRecommendedVideoSettings (string videoCodecType, string outputFileType);
+
+		/// <summary>Gets recommended video settings for the specified codec and file type.</summary>
+		/// <param name="videoCodecType">The video codec.</param>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <returns>The recommended settings, or <see langword="null" /> if unavailable.</returns>
+		[Wrap ("GetWeakRecommendedVideoSettings (videoCodecType.GetConstant ()!, outputFileType.GetConstant ()!) is { } settings ? new AVPlayerItemVideoOutputSettings (settings) : null")]
+		[return: NullAllowed]
+		AVPlayerItemVideoOutputSettings GetRecommendedVideoSettings (AVVideoCodecType videoCodecType, AVFileTypes outputFileType);
 
 		[NoMac]
 		[Export ("automaticallyConfiguresOutputBufferDimensions")]
@@ -16098,6 +16599,15 @@ namespace AVFoundation {
 		[Export ("recommendedMovieMetadataForVideoCodecType:assetWriterOutputFileType:")]
 		[return: NullAllowed]
 		AVMetadataItem [] RecommendedMovieMetadata (string videoCodecType, string outputFileType);
+
+		/// <summary>Gets recommended movie metadata for the specified codec and file type.</summary>
+		/// <param name="videoCodecType">The video codec.</param>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <returns>The recommended metadata, or <see langword="null" /> if unavailable.</returns>
+		[TV (26, 0), MacCatalyst (26, 0), Mac (26, 0), iOS (26, 0)]
+		[Wrap ("RecommendedMovieMetadata (videoCodecType.GetConstant ()!, outputFileType.GetConstant ()!)")]
+		[return: NullAllowed]
+		AVMetadataItem [] RecommendedMovieMetadata (AVVideoCodecType videoCodecType, AVFileTypes outputFileType);
 
 		[TV (17, 0), iOS (17, 0)]
 		[Wrap ("new AVPlayerItemVideoOutputSettings (GetRecommendedVideoSettings ((string) videoCodecType.GetConstant ()!, (string) outputFileType.GetConstant ()!, outputFileUrl)!)")]
@@ -16174,6 +16684,13 @@ namespace AVFoundation {
 		[Export ("recommendedAudioSettingsForAssetWriterWithOutputFileType:")]
 		[return: NullAllowed]
 		NSDictionary GetRecommendedAudioSettingsForAssetWriter (string outputFileType);
+
+		/// <summary>Gets recommended audio settings for an asset writer with the specified file type.</summary>
+		/// <param name="outputFileType">The output file type.</param>
+		/// <returns>The recommended settings, or <see langword="null" /> if unavailable.</returns>
+		[Wrap ("GetRecommendedAudioSettingsForAssetWriter (outputFileType.GetConstant ()!)")]
+		[return: NullAllowed]
+		NSDictionary GetRecommendedAudioSettingsForAssetWriter (AVFileTypes outputFileType);
 
 		[NoiOS]
 		[Export ("audioSettings", ArgumentSemantic.Copy)]
@@ -16494,6 +17011,17 @@ namespace AVFoundation {
 		[Export ("photoSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:")]
 		AVCapturePhotoSettings FromRawPixelFormatType (uint rawPixelFormatType, [NullAllowed] string rawFileType, [NullAllowed] NSDictionary<NSString, NSObject> processedFormat, [NullAllowed] string processedFileType);
 
+		/// <summary>Creates photo settings with the specified raw and processed file types.</summary>
+		/// <param name="rawPixelFormatType">The raw pixel format, or zero to disable raw capture.</param>
+		/// <param name="rawFileType">The raw file type, or <see langword="null" /> to use the default.</param>
+		/// <param name="processedFormat">The processed photo format, or <see langword="null" /> to disable processed capture.</param>
+		/// <param name="processedFileType">The processed file type, or <see langword="null" /> to use the default.</param>
+		/// <returns>The photo settings.</returns>
+		[NoMac]
+		[Static]
+		[Export ("photoSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:")]
+		AVCapturePhotoSettings Create (uint rawPixelFormatType, [NullAllowed, BindAs (typeof (AVFileTypes?))] NSString rawFileType, [NullAllowed] NSDictionary<NSString, NSObject> processedFormat, [NullAllowed, BindAs (typeof (AVFileTypes?))] NSString processedFileType);
+
 		[Export ("uniqueID")]
 		long UniqueID { get; }
 
@@ -16546,11 +17074,60 @@ namespace AVFoundation {
 		[Export ("autoDualCameraFusionEnabled")]
 		bool AutoDualCameraFusionEnabled { [Bind ("isAutoDualCameraFusionEnabled")] get; set; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the processed photo file type as a native string constant, or <see langword="null" /> if unspecified.</summary>
+		/// <remarks>Use <see cref="ProcessedFileType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the processed photo file type as a native string constant, or <see langword="null" /> if unspecified.</summary>
+		/// <remarks>Use <see cref="ProcessedFileTypes" /> for the strongly typed value.</remarks>
+#endif
 		[NullAllowed, Export ("processedFileType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakProcessedFileType { get; }
+#else
 		string ProcessedFileType { get; }
+#endif
 
+		/// <summary>Gets the processed photo file type as an <see cref="AVFileTypes" /> value, or <see langword="null" /> if unspecified.</summary>
+		/// <exception cref="NotSupportedException">The native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[NullAllowed, BindAs (typeof (AVFileTypes?))]
+		[Export ("processedFileType")]
+#if XAMCORE_5_0
+		NSString ProcessedFileType { get; }
+#else
+		[Sealed]
+		NSString ProcessedFileTypes { get; }
+#endif
+
+#if __MACOS__
+		/// <summary>Gets the raw photo file type as a native string constant, or <see langword="null" /> if unspecified.</summary>
+#elif XAMCORE_5_0
+		/// <summary>Gets the raw photo file type as a native string constant, or <see langword="null" /> if unspecified.</summary>
+		/// <remarks>Use <see cref="RawFileType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the raw photo file type as a native string constant, or <see langword="null" /> if unspecified.</summary>
+		/// <remarks>Use <see cref="RawFileTypes" /> for the strongly typed value.</remarks>
+#endif
 		[NullAllowed, Export ("rawFileType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakRawFileType { get; }
+#else
 		string RawFileType { get; }
+#endif
+
+		/// <summary>Gets the raw photo file type as an <see cref="AVFileTypes" /> value, or <see langword="null" /> if unspecified.</summary>
+		/// <exception cref="NotSupportedException">The native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[NoMac]
+		[NullAllowed, BindAs (typeof (AVFileTypes?))]
+		[Export ("rawFileType")]
+#if XAMCORE_5_0
+		NSString RawFileType { get; }
+#else
+		[Sealed]
+		NSString RawFileTypes { get; }
+#endif
 
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
@@ -16701,6 +17278,17 @@ namespace AVFoundation {
 		[Static]
 		[Export ("photoBracketSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:bracketedSettings:")]
 		AVCapturePhotoBracketSettings FromPhotoBracketSettings (uint rawPixelFormatType, [NullAllowed] string rawFileType, [NullAllowed] NSDictionary<NSString, NSObject> processedFormat, [NullAllowed] string processedFileType, AVCaptureBracketedStillImageSettings [] bracketedSettings);
+
+		/// <summary>Creates bracketed photo settings with the specified raw and processed file types.</summary>
+		/// <param name="rawPixelFormatType">The raw pixel format, or zero to disable raw capture.</param>
+		/// <param name="rawFileType">The raw file type, or <see langword="null" /> to use the default.</param>
+		/// <param name="processedFormat">The processed photo format, or <see langword="null" /> to disable processed capture.</param>
+		/// <param name="processedFileType">The processed file type, or <see langword="null" /> to use the default.</param>
+		/// <param name="bracketedSettings">The exposure settings for each photo in the bracket.</param>
+		/// <returns>The bracketed photo settings.</returns>
+		[Static]
+		[Export ("photoBracketSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:bracketedSettings:")]
+		AVCapturePhotoBracketSettings Create (uint rawPixelFormatType, [NullAllowed, BindAs (typeof (AVFileTypes?))] NSString rawFileType, [NullAllowed] NSDictionary<NSString, NSObject> processedFormat, [NullAllowed, BindAs (typeof (AVFileTypes?))] NSString processedFileType, AVCaptureBracketedStillImageSettings [] bracketedSettings);
 
 		[Static]
 		[Export ("photoBracketSettingsWithRawPixelFormatType:processedFormat:bracketedSettings:")]
@@ -17124,6 +17712,12 @@ namespace AVFoundation {
 		[Export ("supportedPhotoPixelFormatTypesForFileType:")]
 		NSNumber [] GetSupportedPhotoPixelFormatTypesForFileType (string fileType);
 
+		/// <summary>Gets the photo pixel formats supported by the specified file type.</summary>
+		/// <param name="fileType">The photo file type.</param>
+		/// <returns>The supported pixel formats.</returns>
+		[Wrap ("GetSupportedPhotoPixelFormatTypesForFileType (fileType.GetConstant ()!)")]
+		NSNumber [] GetSupportedPhotoPixelFormatTypesForFileType (AVFileTypes fileType);
+
 		[Internal]
 		[Export ("supportedPhotoCodecTypesForFileType:")]
 		NSString [] _GetSupportedPhotoCodecTypesForFileType (string fileType);
@@ -17136,9 +17730,23 @@ namespace AVFoundation {
 		[Wrap ("Array.ConvertAll (_GetSupportedPhotoCodecTypesForFileType (fileType), s => AVVideoCodecTypeExtensions.GetValue (s))")]
 		AVVideoCodecType [] GetSupportedPhotoCodecTypesForFileType (string fileType);
 
+		/// <summary>Gets the photo codecs supported by the specified file type.</summary>
+		/// <param name="fileType">The photo file type.</param>
+		/// <returns>The supported photo codecs.</returns>
+		[NoMac]
+		[Wrap ("GetSupportedPhotoCodecTypesForFileType (fileType.GetConstant ()!)")]
+		AVVideoCodecType [] GetSupportedPhotoCodecTypesForFileType (AVFileTypes fileType);
+
 		[NoMac]
 		[Export ("supportedRawPhotoPixelFormatTypesForFileType:")]
 		NSNumber [] GetSupportedRawPhotoPixelFormatTypesForFileType (string fileType);
+
+		/// <summary>Gets the raw photo pixel formats supported by the specified file type.</summary>
+		/// <param name="fileType">The raw photo file type.</param>
+		/// <returns>The supported raw pixel formats.</returns>
+		[NoMac]
+		[Wrap ("GetSupportedRawPhotoPixelFormatTypesForFileType (fileType.GetConstant ()!)")]
+		NSNumber [] GetSupportedRawPhotoPixelFormatTypesForFileType (AVFileTypes fileType);
 
 		/// <summary>Gets a Boolean value that tells if delivery of two formats for each capture is supported.</summary>
 		///         <value>A Boolean value that tells if delivery of two formats for each capture is supported.</value>
@@ -17562,43 +18170,52 @@ namespace AVFoundation {
 		[Field ("AVCaptureDeviceTypeBuiltInDualCamera")]
 		BuiltInDualCamera,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A device that combines a color camera and an infrared camera, which provides depth data that is synchronized with the color camera's frames.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTrueDepthCamera")]
 		BuiltInTrueDepthCamera,
 
+		/// <summary>A camera whose focal length is shorter than <see cref="AVFoundation.AVCaptureDeviceType.BuiltInWideAngleCamera" />.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInUltraWideCamera")]
 		BuiltInUltraWideCamera,
 
+		/// <summary>A device that combines ultra-wide, wide-angle and telephoto cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInTripleCamera")]
 		BuiltInTripleCamera,
 
+		/// <summary>A device that combines ultra-wide and wide-angle cameras, and switches between them automatically.</summary>
 		[NoMac]
 		[Field ("AVCaptureDeviceTypeBuiltInDualWideCamera")]
 		BuiltInDualWideCamera,
 
+		/// <summary>A deprecated synonym for <see cref="External" />. Use that value instead.</summary>
 		[NoTV, NoiOS, NoMacCatalyst]
 		[Field ("AVCaptureDeviceTypeExternalUnknown")]
 		ExternalUnknown,
 
+		/// <summary>A device that combines a color camera and a LiDAR camera, which provides high-accuracy depth data that is synchronized with the color camera's frames.</summary>
 		[TV (17, 0), NoMac, iOS (15, 4)]
 		[Field ("AVCaptureDeviceTypeBuiltInLiDARDepthCamera")]
 		BuiltInLiDarDepthCamera,
 
+		/// <summary>An external device. On iPad, external devices are those that conform to the USB Video Class (UVC) specification. On Mac Catalyst, external cameras only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseExternalDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("AVCaptureDeviceTypeExternal")]
 		External,
 
+		/// <summary>A microphone. On iOS and tvOS, there's only one device of this type, and the system decides which physical microphone it uses, such as the built-in microphone or a headset.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeMicrophone")]
 		Microphone,
 
+		/// <summary>A Continuity Camera device, such as a nearby iPhone used as a camera. On macOS and Mac Catalyst, Continuity Camera devices only report this device type if the app's <c>Info.plist</c> sets <c>NSCameraUseContinuityCameraDeviceType</c> to <see langword="true" />. Otherwise they report <see cref="BuiltInWideAngleCamera" />.</summary>
 		[TV (17, 0), iOS (17, 0)]
 		[Field ("AVCaptureDeviceTypeContinuityCamera")]
 		ContinuityCamera,
 
+		/// <summary>A distortion-corrected view from an ultra-wide camera that approximates an overhead camera pointing at a desk.</summary>
 		[NoTV, NoMacCatalyst, NoiOS]
 		[Field ("AVCaptureDeviceTypeDeskViewCamera")]
 		DeskViewCamera,
@@ -17614,11 +18231,12 @@ namespace AVFoundation {
 		BuiltInInnerUltraWideCamera,
 	}
 
+	/// <summary>Enumerates the media types for which capture authorization can be checked or requested.</summary>
 	[TV (17, 0)] // matches API that uses it.
 	enum AVAuthorizationMediaType {
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture video.</summary>
 		Video,
-		/// <summary>To be added.</summary>
+		/// <summary>Authorization to capture audio.</summary>
 		Audio,
 	}
 
@@ -17668,6 +18286,17 @@ namespace AVFoundation {
 		[Static]
 		[Export ("devicesWithMediaType:")]
 		AVCaptureDevice [] DevicesWithMediaType (string mediaType);
+
+		/// <summary>Gets the capture devices that support the specified media type.</summary>
+		/// <param name="mediaType">The media type to capture.</param>
+		/// <returns>The capture devices for the media type.</returns>
+		[Deprecated (PlatformName.iOS, 10, 0, message: "Use 'AVCaptureDeviceDiscoverySession' instead.")]
+		[Deprecated (PlatformName.MacOSX, 10, 15, message: "Use 'AVCaptureDeviceDiscoverySession' instead.")]
+		[Deprecated (PlatformName.MacCatalyst, 13, 1, message: "Use 'AVCaptureDeviceDiscoverySession' instead.")]
+		[Deprecated (PlatformName.TvOS, 10, 0, message: "Use 'AVCaptureDeviceDiscoverySession' instead.")]
+		[Static]
+		[Wrap ("DevicesWithMediaType (mediaType.GetConstant ()!)")]
+		AVCaptureDevice [] DevicesWithMediaType (AVMediaTypes mediaType);
 
 		[Static]
 		[Export ("defaultDeviceWithMediaType:")]
@@ -18821,25 +19450,26 @@ namespace AVFoundation {
 		// any new fields must set a single new bit, since this is a [Flags] enum
 	}
 
+	/// <summary>Enumerates the levels of system pressure, such as thermal load, that can affect capture.</summary>
 	[TV (17, 0), NoMac]
 	enum AVCaptureSystemPressureLevel {
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is normal.</summary>
 		[Field ("AVCaptureSystemPressureLevelNominal")]
 		Nominal,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is slightly elevated.</summary>
 		[Field ("AVCaptureSystemPressureLevelFair")]
 		Fair,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is highly elevated. Capture performance may be affected, so reducing the frame rate is advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelSerious")]
 		Serious,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is critically elevated. Capture quality and performance are significantly affected, so reducing the frame rate is highly advised.</summary>
 		[Field ("AVCaptureSystemPressureLevelCritical")]
 		Critical,
 
-		/// <summary>To be added.</summary>
+		/// <summary>System pressure is beyond critical. The system has already stopped capture and interrupted the capture session.</summary>
 		[Field ("AVCaptureSystemPressureLevelShutdown")]
 		Shutdown,
 	}
@@ -18869,8 +19499,31 @@ namespace AVFoundation {
 	[DisableDefaultCtor] // crash -> immutable, it can be set but it should be selected from tha available formats (not a custom one)
 	[BaseType (typeof (NSObject))]
 	interface AVCaptureDeviceFormat {
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed <see cref="AVMediaTypes" /> value.</remarks>
+#endif
 		[Export ("mediaType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		[Sealed]
+		NSString WeakMediaType { get; }
+#else
 		NSString MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type as an <see cref="AVMediaTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("formatDescription", ArgumentSemantic.Copy)]
 		CMFormatDescription FormatDescription { get; }
@@ -19841,6 +20494,8 @@ namespace AVFoundation {
 		[Export ("canUseNetworkResourcesForLiveStreamingWhilePaused", ArgumentSemantic.Assign)]
 		bool CanUseNetworkResourcesForLiveStreamingWhilePaused { get; set; }
 
+		/// <summary>Gets or sets the preferred forward buffer duration.</summary>
+		/// <value>The preferred forward buffer duration, in seconds.</value>
 		[Export ("preferredForwardBufferDuration")]
 		double PreferredForwardBufferDuration { get; set; }
 
@@ -20264,10 +20919,9 @@ namespace AVFoundation {
 		[Export ("isContentAuthorizedForPlayback")]
 		bool IsContentAuthorizedForPlayback ();
 
-		/// <param name="timeoutInterval">To be added.</param>
-		/// <param name="handler">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Requests authorization to play protected content with the specified timeout.</summary>
+		/// <param name="timeoutInterval">The timeout interval, in seconds.</param>
+		/// <param name="handler">The callback to invoke.</param>
 		[NoMacCatalyst]
 		[Export ("requestContentAuthorizationAsynchronouslyWithTimeoutInterval:completionHandler:")]
 		void RequestContentAuthorizationAsynchronously (/* NSTimeInterval */ double timeoutInterval, Action handler);
@@ -20318,6 +20972,8 @@ namespace AVFoundation {
 	// Objective-C exception thrown.  Name: NSInvalidArgumentException Reason: *** initialization method -init cannot be sent to an abstract object of class AVPlayerItemOutput: Create a concrete instance!
 	[DisableDefaultCtor]
 	interface AVPlayerItemOutput {
+		/// <summary>Converts a host time to an item time.</summary>
+		/// <param name="hostTimeInSeconds">The time, in seconds.</param>
 		[Export ("itemTimeForHostTime:")]
 		CMTime GetItemTime (double hostTimeInSeconds);
 
@@ -20414,6 +21070,8 @@ namespace AVFoundation {
 		[Export ("delegateQueue"), NullAllowed]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -20565,10 +21223,8 @@ namespace AVFoundation {
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
 		NSString AVVideoTransferFunction { get; set; }
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSString AVVideoYCbCrMatrix { get; }
+		/// <summary>Gets or sets the YCbCr conversion matrix for the video color properties.</summary>
+		NSString AVVideoYCbCrMatrix { get; set; }
 	}
 
 	[Static]
@@ -20798,6 +21454,8 @@ namespace AVFoundation {
 		[Export ("setDelegate:queue:")]
 		void SetDelegate ([NullAllowed] IAVPlayerItemOutputPullDelegate delegateClass, [NullAllowed] DispatchQueue delegateQueue);
 
+		/// <summary>Requests notification before new media data becomes available.</summary>
+		/// <param name="advanceInterval">The advance interval, in seconds.</param>
 		[Export ("requestNotificationOfMediaDataChangeWithAdvanceInterval:")]
 		void RequestNotificationOfMediaDataChange (double advanceInterval);
 	}
@@ -20862,6 +21520,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("delegateQueue", ArgumentSemantic.Copy)]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -20935,12 +21595,18 @@ namespace AVFoundation {
 		[Export ("playbackSessionID"), NullAllowed]
 		string PlaybackSessionID { get; }
 
+		/// <summary>Gets the playback start offset.</summary>
+		/// <value>The playback start offset, in seconds.</value>
 		[Export ("playbackStartOffset")]
 		double PlaybackStartOffset { get; }
 
+		/// <summary>Gets the segments downloaded duration.</summary>
+		/// <value>The segments downloaded duration, in seconds.</value>
 		[Export ("segmentsDownloadedDuration")]
 		double SegmentsDownloadedDuration { get; }
 
+		/// <summary>Gets the duration watched.</summary>
+		/// <value>The duration watched, in seconds.</value>
 		[Export ("durationWatched")]
 		double DurationWatched { get; }
 
@@ -20971,6 +21637,8 @@ namespace AVFoundation {
 		[Export ("numberOfMediaRequests")]
 		nint NumberOfMediaRequests { get; }
 
+		/// <summary>Gets the startup time.</summary>
+		/// <value>The startup time, in seconds.</value>
 		[Export ("startupTime")]
 		double StartupTime { get; }
 
@@ -21003,6 +21671,8 @@ namespace AVFoundation {
 		[Export ("switchBitrate")]
 		double SwitchBitrate { get; }
 
+		/// <summary>Gets the transfer duration.</summary>
+		/// <value>The transfer duration, in seconds.</value>
 		[Export ("transferDuration")]
 		double TransferDuration { get; }
 
@@ -22616,8 +23286,31 @@ namespace AVFoundation {
 		[Wrap ("WeakVideoSettings")]
 		AVVideoSettingsUncompressed UnCompressedVideoSettings { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the output file type as a native string constant.</summary>
+		/// <remarks>Use <see cref="OutputFileType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the output file type as a native string constant.</summary>
+		/// <remarks>Use <see cref="OutputFileTypes" /> for the strongly typed value.</remarks>
+#endif
 		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakOutputFileType { get; }
+#else
 		string OutputFileType { get; }
+#endif
+
+		/// <summary>Gets the output file type as an <see cref="AVFileTypes" /> value.</summary>
+		/// <exception cref="NotSupportedException">The native file type has no corresponding <see cref="AVFileTypes" /> value.</exception>
+		[BindAs (typeof (AVFileTypes))]
+		[Export ("outputFileType", ArgumentSemantic.Copy)]
+#if XAMCORE_5_0
+		NSString OutputFileType { get; }
+#else
+		[Sealed]
+		NSString OutputFileTypes { get; }
+#endif
 
 		[Export ("sourceAudioFormat", ArgumentSemantic.Copy)]
 		[NullAllowed]
@@ -22731,17 +23424,14 @@ namespace AVFoundation {
 		[Export ("dataWithSMPTEResolution:error:")]
 		NSData GetData (nint smpteResolution, out NSError outError);
 
-		/// <param name="beats">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a position in the sequence from beats to seconds.</summary>
+		/// <param name="beats">The position in the sequence, in beats.</param>
+		/// <returns>The corresponding position in the sequence, in seconds.</returns>
 		[Export ("secondsForBeats:")]
 		double GetSeconds (double beats);
 
-		/// <param name="seconds">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Converts a position in the sequence from seconds to beats.</summary>
+		/// <param name="seconds">The position in the sequence, in seconds.</param>
 		[Export ("beatsForSeconds:")]
 		double GetBeats (double seconds);
 
@@ -22763,15 +23453,13 @@ namespace AVFoundation {
 		// AVAudioSequencer_Player Category
 		// Inlined due to properties
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the current position in seconds.</summary>
+		/// <value>The current position in seconds, in seconds.</value>
 		[Export ("currentPositionInSeconds")]
 		double CurrentPositionInSeconds { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the current position in beats.</summary>
+		/// <value>The current position, in beats.</value>
 		[Export ("currentPositionInBeats")]
 		double CurrentPositionInBeats { get; set; }
 
@@ -22907,9 +23595,8 @@ namespace AVFoundation {
 		[Export ("lengthInBeats")]
 		double LengthInBeats { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the length in seconds.</summary>
+		/// <value>The length in seconds, in seconds.</value>
 		[Export ("lengthInSeconds")]
 		double LengthInSeconds { get; set; }
 
@@ -23281,6 +23968,8 @@ namespace AVFoundation {
 		[Export ("contentTimeForTransition")]
 		CMTime ContentTimeForTransition { get; }
 
+		/// <summary>Gets or sets the automatic acceptance interval.</summary>
+		/// <value>The automatic acceptance interval, in seconds.</value>
 		[Export ("automaticAcceptanceInterval")]
 		double AutomaticAcceptanceInterval { get; set; }
 
@@ -23557,15 +24246,11 @@ namespace AVFoundation {
 	[StrongDictionary ("AVContentKeySessionServerPlaybackContextOptionKeys")]
 	[NoTV, NoMac]
 	interface AVContentKeySessionServerPlaybackContextOptions {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSNumber [] ProtocolVersions { get; }
+		/// <summary>Gets or sets the supported content protection protocol versions for creating a server playback context.</summary>
+		NSNumber [] ProtocolVersions { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		NSData ServerChallenge { get; }
+		/// <summary>Gets or sets the server challenge data used to create a server playback context.</summary>
+		NSData ServerChallenge { get; set; }
 	}
 
 	[Category]
@@ -25627,6 +26312,8 @@ namespace AVFoundation {
 		[Export ("numberOfFramesDisplayedUsingOptimizedCompositing")]
 		nint NumberOfFramesDisplayedUsingOptimizedCompositing { get; }
 
+		/// <summary>Gets the total accumulated frame delay.</summary>
+		/// <value>The total accumulated frame delay, in seconds.</value>
 		[Export ("totalAccumulatedFrameDelay")]
 		double TotalAccumulatedFrameDelay { get; }
 	}
@@ -26257,6 +26944,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("delegateQueue")]
 		DispatchQueue DelegateQueue { get; }
 
+		/// <summary>Gets or sets the advance interval for delegate invocation.</summary>
+		/// <value>The advance interval for delegate invocation, in seconds.</value>
 		[Export ("advanceIntervalForDelegateInvocation")]
 		double AdvanceIntervalForDelegateInvocation { get; set; }
 
@@ -26436,9 +27125,13 @@ namespace AVFoundation {
 		[Export ("mediaResourceRequestCount")]
 		nint MediaResourceRequestCount { get; }
 
+		/// <summary>Gets the time spent recovering from stall.</summary>
+		/// <value>The time spent recovering from stall, in seconds.</value>
 		[Export ("timeSpentRecoveringFromStall")]
 		double TimeSpentRecoveringFromStall { get; }
 
+		/// <summary>Gets the time spent in initial startup.</summary>
+		/// <value>The time spent in initial startup, in seconds.</value>
 		[Export ("timeSpentInInitialStartup")]
 		double TimeSpentInInitialStartup { get; }
 
@@ -26456,6 +27149,8 @@ namespace AVFoundation {
 		[NullAllowed, Export ("variant")]
 		AVAssetVariant Variant { get; }
 
+		/// <summary>Gets the time taken.</summary>
+		/// <value>The time taken, in seconds.</value>
 		[Export ("timeTaken")]
 		double TimeTaken { get; }
 
@@ -26523,8 +27218,31 @@ namespace AVFoundation {
 		[Export ("isMultivariantPlaylist")]
 		bool IsMultivariantPlaylist { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type, or <see cref="AVMediaTypes.Muxed" /> if it cannot be determined.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[NullAllowed, Export ("mediaResourceRequestEvent")]
 		AVMetricMediaResourceRequestEvent MediaResourceRequestEvent { get; }
@@ -26540,8 +27258,31 @@ namespace AVFoundation {
 		[Export ("isMapSegment")]
 		bool IsMapSegment { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type, or <see cref="AVMediaTypes.Muxed" /> if it cannot be determined.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("byteRange")]
 		NSRange ByteRange { get; }
@@ -26549,6 +27290,8 @@ namespace AVFoundation {
 		[Export ("indexFileURL")]
 		NSUrl IndexFileUrl { get; }
 
+		/// <summary>Gets the segment duration.</summary>
+		/// <value>The segment duration, in seconds.</value>
 		[MacCatalyst (26, 0), iOS (26, 0), Mac (26, 0), TV (26, 0)]
 		[Export ("segmentDuration")]
 		double SegmentDuration { get; }
@@ -26619,8 +27362,31 @@ namespace AVFoundation {
 		[Export ("contentKeySpecifier")]
 		AVContentKeySpecifier ContentKeySpecifier { get; }
 
+#if XAMCORE_5_0
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaType" /> for the strongly typed value.</remarks>
+#else
+		/// <summary>Gets the media type as a native string constant.</summary>
+		/// <remarks>Use <see cref="MediaTypes" /> for the strongly typed value.</remarks>
+#endif
 		[Export ("mediaType")]
+#if XAMCORE_5_0
+		[Sealed]
+		string WeakMediaType { get; }
+#else
 		string MediaType { get; }
+#endif
+
+		/// <summary>Gets the media type, or <see cref="AVMediaTypes.Muxed" /> if it cannot be determined.</summary>
+		/// <exception cref="NotSupportedException">The native media type has no corresponding <see cref="AVMediaTypes" /> value.</exception>
+		[BindAs (typeof (AVMediaTypes))]
+		[Export ("mediaType")]
+#if XAMCORE_5_0
+		NSString MediaType { get; }
+#else
+		[Sealed]
+		NSString MediaTypes { get; }
+#endif
 
 		[Export ("isClientInitiated")]
 		bool IsClientInitiated { get; }
@@ -26833,6 +27599,8 @@ namespace AVFoundation {
 		[Export ("bytesDownloadedCount")]
 		nint BytesDownloadedCount { get; }
 
+		/// <summary>Gets the download duration.</summary>
+		/// <value>The download duration, in seconds.</value>
 		[Export ("downloadDuration")]
 		double DownloadDuration { get; }
 
@@ -26990,9 +27758,13 @@ namespace AVFoundation {
 		[Export ("setDelegate:queue:")]
 		void SetDelegate ([NullAllowed] IAVCaptureTimecodeGeneratorDelegate @delegate, [NullAllowed] DispatchQueue callbackQueue);
 
+		/// <summary>Gets or sets the synchronization timeout.</summary>
+		/// <value>The synchronization timeout, in seconds.</value>
 		[Export ("synchronizationTimeout")]
 		double SynchronizationTimeout { get; set; }
 
+		/// <summary>Gets or sets the timecode alignment offset.</summary>
+		/// <value>The timecode alignment offset, in seconds.</value>
 		[Export ("timecodeAlignmentOffset")]
 		double TimecodeAlignmentOffset { get; set; }
 

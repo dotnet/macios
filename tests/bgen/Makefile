@@ -5,4 +5,4 @@ run-tests run-unit-tests:
 	$(Q) $(DOTNET) test $(TEST_FILTER) bgen-tests.csproj
 
 build:
-	$(Q) $(DOTNET) build bgen-tests.csproj
+	$(Q_BUILD) $(DOTNET) build bgen-tests.csproj /bl:$@.binlog $(DOTNET_BUILD_VERBOSITY)

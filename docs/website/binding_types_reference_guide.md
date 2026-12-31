@@ -1050,6 +1050,30 @@ as your thread did not return control to the main loop. Uf your thread was some
 sort of background downloader that is always alive and waiting for work, the
 images would never be released.
 
+### AlwaysReturnNewInstanceAttribute
+
+Apply `[return: AlwaysReturnNewInstance]` to a method return, or
+`[AlwaysReturnNewInstance]` to a read-only property, when each result must have
+an independently disposable managed wrapper. For example, native font factories
+cache font objects, but disposing one returned wrapper must not invalidate another.
+
+```csharp
+[Static]
+[Export ("systemFontOfSize:")]
+[return: AlwaysReturnNewInstance]
+NSFont CreateSystemFont (nfloat size);
+```
+
+The generator constructs the declared binding type directly instead of consulting
+the managed object cache. The return type must be a concrete Objective-C binding
+class with an accessible native-handle constructor. This also means that native
+subclasses are wrapped as the declared managed type.
+
+Use `[return: NullAllowed]` (or `[NullAllowed]` on a property) for failable results;
+a null native handle stays null. Retained returns annotated with `[return: Release]`
+are balanced after the wrapper takes its own reference. Do not apply this attribute
+to types that rely on a unique managed instance for native callbacks or managed state.
+
 ### ForcedTypeAttribute
 
 The `[ForcedTypeAttribute]` is used to enforce the creation of a managed type even
@@ -1538,9 +1562,25 @@ Properties flagged with the Field attribute can be of the following types:
 * `CGSize`
 * `System.IntPtr`
 * Enums
+* Delegates (read-only properties for Objective-C block constants)
 
 Setters are not supported for [enums backed by NSString constants](#enum-attributes), 
 but they can be manually bound if needed.
+
+Block constants can be exposed using a named delegate or a `System.Action` /
+`System.Func` delegate. The generated getter loads the block pointer, wraps it
+using the binding generator's block marshaling code, and caches the delegate.
+Use `[NullAllowed]` if the block constant can be null.
+
+```csharp
+delegate UIColor ColorTransformer (UIColor color);
+
+[Static]
+interface ColorTransformers {
+    [Field ("MyColorTransformer", "__Internal")]
+    ColorTransformer Default { get; }
+}
+```
 
 Example:
 
@@ -2153,6 +2193,37 @@ foo.LoadFiles (new NSUrl (url1), new NSUrl (url2), new NSUrl (url3));
 
 This has the added advantage that it does not require users
 to create an array purely for passing elements.
+
+### ReadOnlySpan&lt;char&gt; parameters
+
+An `NSString` input parameter can also be bound as `ReadOnlySpan<char>`. This lets
+callers pass a slice of a managed string, an array, or stack-allocated characters
+without allocating an intermediate managed string:
+
+```csharp
+[Bind ("initWithString:attributes:")]
+NativeHandle Constructor (ReadOnlySpan<char> str, [NullAllowed] NSDictionary attributes);
+```
+
+The generator copies the characters into a temporary native string and releases
+that string in a `finally` block, including when a native exception is marshalled
+to managed code. An empty or default span creates an empty
+native string, not `nil`. The span's backing storage is not retained by native
+code. Existing `string` overloads can be kept alongside span overloads.
+
+Use `[Bind]` rather than `[Export]` for span overloads. These are managed-only
+wrappers: exporting them would attempt to register an unsupported native callback
+signature, and overloads with the same selector would conflict during registration.
+
+For example, `NSAttributedString` and `NSMutableAttributedString` accept slices:
+
+```csharp
+using var text = new NSAttributedString ("prefix-text-suffix".AsSpan (7, 4));
+```
+
+This support applies to managed-to-native input parameters representing
+`NSString`, not native `char *` parameters, `ref`/`out` parameters, native
+callbacks, or span return values.
 
 <a name="plainstring"></a>
 

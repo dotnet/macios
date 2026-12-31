@@ -8,6 +8,80 @@ using Mono.Cecil;
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class DotNetProjectTest : TestBaseClass {
+		[TestCase (ApplePlatform.iOS)]
+		[TestCase (ApplePlatform.TVOS)]
+		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
+		public void ExecutableProjectReferenceWarning (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var directory = Cache.CreateTemporaryDirectory ();
+			var framework = platform.ToFramework ();
+			var references = new [] {
+				(Name: "App", OutputType: "Exe", IsAppExtension: false, ReferenceOutputAssembly: true, MultiTarget: false),
+				(Name: "Library", OutputType: "Library", IsAppExtension: false, ReferenceOutputAssembly: true, MultiTarget: false),
+				(Name: "Extension", OutputType: "Library", IsAppExtension: true, ReferenceOutputAssembly: true, MultiTarget: false),
+				(Name: "ExecutableExtension", OutputType: "Exe", IsAppExtension: true, ReferenceOutputAssembly: true, MultiTarget: false),
+				(Name: "BuildDependency", OutputType: "Exe", IsAppExtension: false, ReferenceOutputAssembly: false, MultiTarget: false),
+				(Name: "MultiTargetedApp", OutputType: "Exe", IsAppExtension: false, ReferenceOutputAssembly: true, MultiTarget: true),
+				(Name: "MultiTargetedLibrary", OutputType: "Library", IsAppExtension: false, ReferenceOutputAssembly: true, MultiTarget: true),
+			};
+			var projectReferences = new StringBuilder ();
+			foreach (var reference in references) {
+				var referenceDirectory = Path.Combine (directory, reference.Name);
+				Directory.CreateDirectory (referenceDirectory);
+				var frameworkProperty = reference.MultiTarget
+					? $"<TargetFrameworks>{Configuration.DotNetTfm};{framework}</TargetFrameworks>"
+					: $"<TargetFramework>{framework}</TargetFramework>";
+				File.WriteAllText (Path.Combine (referenceDirectory, reference.Name + ".csproj"), $"""
+					<Project Sdk="Microsoft.NET.Sdk">
+						<PropertyGroup>
+							{frameworkProperty}
+							<OutputType>{reference.OutputType}</OutputType>
+							<IsAppExtension>{reference.IsAppExtension}</IsAppExtension>
+						</PropertyGroup>
+						<PropertyGroup Condition="'$(TargetFramework)' == '{Configuration.DotNetTfm}'">
+							<OutputType>{(reference.OutputType == "Exe" ? "Library" : "Exe")}</OutputType>
+						</PropertyGroup>
+						<ItemGroup Condition="'$(TargetFramework)' == '{Configuration.DotNetTfm}'">
+							<AdditionalTargetFrameworkInfoProperty Include="OutputType;IsAppExtension;MSBuildProjectFullPath" />
+						</ItemGroup>
+					</Project>
+					""" + Environment.NewLine);
+				projectReferences.AppendLine ($"""<ProjectReference Include="{reference.Name}/{reference.Name}.csproj" ReferenceOutputAssembly="{reference.ReferenceOutputAssembly}" />""");
+			}
+			var projectPath = Path.Combine (directory, "Consumer.csproj");
+			File.WriteAllText (projectPath, $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<TargetFramework>{framework}</TargetFramework>
+					</PropertyGroup>
+					<ItemGroup>
+						{projectReferences}
+					</ItemGroup>
+				</Project>
+				""" + Environment.NewLine);
+
+			var properties = GetDefaultProperties ();
+			var expectedWarnings = new [] { "App", "MultiTargetedApp" }.Select (name =>
+				$"The referenced project '{Path.Combine (directory, name, name + ".csproj")}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.").ToArray ();
+			foreach (var useAttribute in new [] { "false", "true" }) {
+				properties ["_UseAttributeForTargetFrameworkInfoPropertyNames"] = useAttribute;
+				var result = DotNet.AssertBuild (projectPath, properties, target: "PrepareProjectReferences");
+				var warnings = BinLog.GetBuildLogWarnings (result.BinLogPath).FilterWarnings (platform).ToArray ();
+				AssertWarningMessages (warnings, expectedWarnings);
+			}
+
+			properties ["WarnOnExecutableProjectReferences"] = "false";
+			var disabledResult = DotNet.AssertBuild (projectPath, properties, target: "PrepareProjectReferences");
+			disabledResult.AssertNoWarnings ((evt) => !Extensions.IsFilteredWarning (evt, platform));
+
+			properties.Remove ("WarnOnExecutableProjectReferences");
+			properties ["DesignTimeBuild"] = "true";
+			var designTimeResult = DotNet.AssertBuild (projectPath, properties, target: "PrepareProjectReferences");
+			designTimeResult.AssertNoWarnings ((evt) => !Extensions.IsFilteredWarning (evt, platform));
+		}
+
 		[TestCase (ApplePlatform.iOS, "iossimulator-arm64", false)]
 		[TestCase (ApplePlatform.iOS, "ios-arm64", true)]
 		[TestCase (ApplePlatform.TVOS, "tvossimulator-arm64", false)]
@@ -83,13 +157,12 @@ namespace Xamarin.Tests {
 			if (supportedOSPlatformVersion is not null)
 				properties ["SupportedOSPlatformVersion"] = supportedOSPlatformVersion;
 
-			var runtimeIdentifier = DotNet.GetProperty (projectPath, "RuntimeIdentifier", properties);
-			var runtimeIdentifiers = DotNet.GetProperty (projectPath, "RuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (projectPath, ["RuntimeIdentifier", "RuntimeIdentifiers"], properties);
 			var expectedRuntimeIdentifier = expectUniversal ? "" : $"{runtimeIdentifierPrefix}-{(Configuration.CanRunArm64 ? "arm64" : "x64")}";
 			var expectedRuntimeIdentifiers = expectUniversal ? $"{runtimeIdentifierPrefix}-x64;{runtimeIdentifierPrefix}-arm64" : "";
 
-			Assert.That (runtimeIdentifier, Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
-			Assert.That (runtimeIdentifiers, Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
+			Assert.That (values ["RuntimeIdentifier"], Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
+			Assert.That (values ["RuntimeIdentifiers"], Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
 		}
 
 		[TestCase (ApplePlatform.MacOSX, false)]
@@ -111,11 +184,10 @@ namespace Xamarin.Tests {
 			else
 				properties ["RuntimeIdentifier"] = expectedRuntimeIdentifier;
 
-			var runtimeIdentifier = DotNet.GetProperty (projectPath, "RuntimeIdentifier", properties);
-			var runtimeIdentifiers = DotNet.GetProperty (projectPath, "RuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (projectPath, ["RuntimeIdentifier", "RuntimeIdentifiers"], properties);
 
-			Assert.That (runtimeIdentifier, Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
-			Assert.That (runtimeIdentifiers, Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
+			Assert.That (values ["RuntimeIdentifier"], Is.EqualTo (expectedRuntimeIdentifier), "RuntimeIdentifier");
+			Assert.That (values ["RuntimeIdentifiers"], Is.EqualTo (expectedRuntimeIdentifiers), "RuntimeIdentifiers");
 		}
 
 		[Test]
@@ -810,7 +882,12 @@ namespace Xamarin.Tests {
 				}
 			}
 			var result = DotNet.AssertBuild (project_path, properties);
-			AssertThatLinkerDidNotExecute (result);
+			if (configuration == "Release") {
+				// The trimmer also runs without a Mac, so that people get any trimmer warnings.
+				AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_RunILLink", "The trimmer should have executed.");
+			} else {
+				AssertThatLinkerDidNotExecute (result);
+			}
 			switch (platform) {
 			case ApplePlatform.iOS:
 				var appExecutable = Path.Combine (appPath, Path.GetFileName (project_path));
@@ -859,6 +936,36 @@ namespace Xamarin.Tests {
 			var errors = BinLog.GetBuildLogErrors (rv.BinLogPath).ToArray ();
 			Assert.That (errors [0].Message, Is.EqualTo ("Both RuntimeIdentifier and RuntimeIdentifiers were passed on the command line, but only one of them can be set at a time."));
 			Assert.That (errors.Length, Is.EqualTo (1), "Error count");
+		}
+
+		[Test]
+		[TestCase (ApplePlatform.MacCatalyst, "maccatalyst-arm64;maccatalyst-x64")]
+		[TestCase (ApplePlatform.MacOSX, "osx-arm64;osx-x64")]
+		public void RuntimeIdentifiersOverridesRuntimeIdentifierInProjectFile (ApplePlatform platform, string runtimeIdentifiers)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+			var projectPath = GetProjectPath (project, runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath);
+			Clean (projectPath);
+			var rids = runtimeIdentifiers.Split (';');
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["file:RuntimeIdentifier"] = rids [0];
+			DotNet.AssertBuild (projectPath, properties);
+
+			// The universal app must not end up in (and overwrite the app in) the output directory for the RuntimeIdentifier from the project file.
+			AssertArchitectures (appPath, rids);
+			foreach (var rid in rids)
+				AssertArchitectures (GetAppPath (projectPath, platform, rid), rid);
+
+			void AssertArchitectures (string path, params string [] expectedRuntimeIdentifiers)
+			{
+				var executable = GetNativeExecutable (platform, path);
+				Assert.That (executable, Does.Exist, "Executable");
+				var architectures = MachO.GetArchitectures (Xamarin.Bundler.ConsoleLog.Instance, executable).OrderBy (v => v);
+				var expectedArchitectures = expectedRuntimeIdentifiers.SelectMany (v => Configuration.GetArchitectures (v)).Select (v => Enum.Parse<Abi> (v, true)).OrderBy (v => v);
+				Assert.That (architectures, Is.EqualTo (expectedArchitectures), $"Architectures in {executable}");
+			}
 		}
 
 		[Test]
@@ -3159,6 +3266,7 @@ namespace Xamarin.Tests {
 		// Ported from the legacy mmp test suite.
 		[Test]
 		[TestCase (ApplePlatform.MacOSX)]
+		[TestCase (ApplePlatform.MacCatalyst)]
 		public void HardenedRuntimeCodesign (ApplePlatform platform)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (platform);
@@ -3178,6 +3286,16 @@ namespace Xamarin.Tests {
 			// Then build with the hardened runtime, and verify codesign is asked to use it.
 			Clean (project_path);
 			properties ["UseHardenedRuntime"] = "true";
+			result = DotNet.AssertBuildFailure (project_path, properties);
+			var errors = BinLog.GetBuildLogErrors (result.BinLogPath).ToArray ();
+			Assert.That (errors, Has.Length.EqualTo (1), "Hardened ad-hoc signing errors");
+			Assert.That (errors [0].Message, Does.Contain ("Set 'CodesignKey' to a valid Apple signing identity."), "Hardened ad-hoc signing diagnostic");
+
+			var entitlementsPath = Path.Combine (Cache.CreateTemporaryDirectory (), "Entitlements.plist");
+			new PDictionary {
+				{ "com.apple.security.cs.disable-library-validation", new PBoolean (true) },
+			}.Save (entitlementsPath);
+			properties ["CodesignEntitlements"] = entitlementsPath;
 			result = DotNet.AssertBuild (project_path, properties);
 			var hardenedCodesign = GetLastCodesignInvocation (result.BinLogPath);
 			Assert.That (hardenedCodesign, Does.Contain (" -o runtime"), "Hardened codesign hardened runtime");
@@ -4315,6 +4433,7 @@ namespace Xamarin.Tests {
 			"/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog",
 			"/System/Library/Frameworks/PassKit.framework/Versions/A/PassKit",
 			"/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+			"/System/Library/Frameworks/PDFKit.framework/Versions/A/PDFKit",
 			"/System/Library/Frameworks/PHASE.framework/Versions/A/PHASE",
 			"/System/Library/Frameworks/Photos.framework/Versions/A/Photos",
 			"/System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI",

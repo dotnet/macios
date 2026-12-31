@@ -94,7 +94,7 @@ namespace OSLog {
 		[NoTV, NoiOS, NoMacCatalyst]
 #endif
 #if !MONOMAC
-		[Obsolete ("Not available on the current platform.")]
+		[Obsolete (Constants.ApiUnavailableOnThisPlatform)]
 #endif
 		System = 0,
 		/// <summary>The log entries of the current process.</summary>
@@ -285,9 +285,13 @@ namespace OSLog {
 		[Export ("positionWithDate:")]
 		OSLogPosition GetPosition (NSDate date);
 
+		/// <summary>Gets the position with time interval since end.</summary>
+		/// <param name="seconds">The duration, in seconds.</param>
 		[Export ("positionWithTimeIntervalSinceEnd:")]
 		OSLogPosition GetPositionWithTimeIntervalSinceEnd (double seconds);
 
+		/// <summary>Gets the position with time interval since latest boot.</summary>
+		/// <param name="seconds">The duration, in seconds.</param>
 		[Export ("positionWithTimeIntervalSinceLatestBoot:")]
 		OSLogPosition GetPositionWithTimeIntervalSinceLatestBoot (double seconds);
 	}

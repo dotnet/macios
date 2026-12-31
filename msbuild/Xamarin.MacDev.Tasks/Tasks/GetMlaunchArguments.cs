@@ -478,7 +478,7 @@ namespace Xamarin.MacDev.Tasks {
 			return StringUtils.FormatArguments (sb);
 		}
 
-		static string GetTerminalName (int fd)
+		internal static string GetTerminalName (int fd)
 		{
 			if (isatty (fd) != 1)
 				return string.Empty;

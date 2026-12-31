@@ -3575,6 +3575,72 @@ if it is no longer needed. Paths are relative to the project directory.
 The prebuilt registrar needs the original platform assembly. Other assemblies
 can still be trimmed.
 
+<a name="MT7301"></a>
+
+### MT7301: RunProcess accepts either Arguments or ArgumentList, but not both.
+
+Set only one of the `Arguments` and `ArgumentList` inputs when calling the
+`RunProcess` MSBuild task.
+
+<a name="MT7302"></a>
+
+### MT7302: Running '*' was cancelled.
+
+The build was cancelled while `RunProcess` was launching or waiting for the app.
+
+<a name="MT7303"></a>
+
+### MT7303: Could not run '*': *
+
+`RunProcess` could not start or wait for the executable. Check the error details
+and verify that the executable exists and can be run.
+
+<a name="MT7304"></a>
+
+### MT7304: Could not cancel '*': *
+
+`RunProcess` could not stop the executable. Check the error details and stop the
+app manually if it is still running.
+
+<a name="MT7305"></a>
+
+### MT7305: RunIPadAppOnMac requires macOS on an Apple silicon Mac.
+
+Run this target on an Apple silicon Mac, not on Windows or Linux.
+
+<a name="MT7306"></a>
+
+### MT7306: RunIPadAppOnMac requires an Apple silicon Mac.
+
+This target cannot run iOS apps on an Intel Mac.
+
+<a name="MT7307"></a>
+
+### MT7307: RunIPadAppOnMac requires an iOS device build. Set RuntimeIdentifier to ios-arm64.
+
+Select the iOS target framework and set `RuntimeIdentifier` to `ios-arm64`.
+Simulator builds and other Apple platforms are not supported by this target.
+
+<a name="MT7308"></a>
+
+### MT7308: RunIPadAppOnMac requires an iOS application project.
+
+Run this target on an iOS app project, not a library or app extension.
+
+<a name="MT7309"></a>
+
+### MT7309: RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist.
+
+Add iPad support to the app's `UIDeviceFamily` array before using this target.
+Both iPad-only and universal iPhone/iPad apps are supported.
+
+<a name="MT7311"></a>
+
+### MT7311: Running an iPad app on a Mac requires the 'open' command. Remove RunWithOpen=false.
+
+macOS doesn't allow running an iPad app's executable directly. Remove the
+`RunWithOpen` property, or set it to `true`.
+
 ## MT8xxx: Runtime error messages
 
 <!--

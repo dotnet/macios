@@ -1721,9 +1721,15 @@ Starting with .NET 13, this property is permanently enabled and setting it to
 This property determines whether apps are launched using the `open` command on
 macOS, or if the app's executable is executed directly.
 
-This only applies to macOS and Mac Catalyst apps.
+This only applies to macOS and Mac Catalyst apps. Running an iPad app on a Mac
+always requires `open`, so setting this property to `false` is an error in that case.
 
 The default value is `true`. In this mode, the app will be launched by macOS as any other UI application, any stdout/stderr output will be swallowed by macOS, and the `dotnet run` command will finish as soon as the app has launched.
+
+Using `open` has a few limitations:
+
+* Pressing Ctrl+C in the terminal doesn't stop the app, even when waiting for the app to exit. Quit the app itself instead.
+* Environment variables with one-letter names (such as `A=1`) aren't passed to the app, because `open` ignores them.
 
 If set to `false`, any stdout/stderr output will be printed to the current terminal, and the `dotnet run` command won't finish until the app has exited.
 

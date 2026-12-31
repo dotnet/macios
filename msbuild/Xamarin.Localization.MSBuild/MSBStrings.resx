@@ -2032,4 +2032,38 @@ CodesignKey and Team ID should not be translated.</comment>
         <value>Building XcodeProject items requires a connection to a Mac.</value>
         <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
+    <data name="E7301" xml:space="preserve">
+        <value>RunProcess accepts either Arguments or ArgumentList, but not both.</value>
+    </data>
+    <data name="E7302" xml:space="preserve">
+        <value>Running '{0}' was cancelled.</value>
+        <comment>{0}: executable path.</comment>
+    </data>
+    <data name="E7303" xml:space="preserve">
+        <value>Could not run '{0}': {1}</value>
+        <comment>{0}: executable path. {1}: exception message.</comment>
+    </data>
+    <data name="E7304" xml:space="preserve">
+        <value>Could not cancel '{0}': {1}</value>
+        <comment>{0}: executable path. {1}: exception message.</comment>
+    </data>
+    <data name="E7305" xml:space="preserve">
+        <value>RunIPadAppOnMac requires macOS on an Apple silicon Mac.</value>
+    </data>
+    <data name="E7306" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an Apple silicon Mac.</value>
+    </data>
+    <data name="E7307" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an iOS device build. Set RuntimeIdentifier to ios-arm64.</value>
+    </data>
+    <data name="E7308" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an iOS application project.</value>
+    </data>
+    <data name="E7309" xml:space="preserve">
+        <value>RunIPadAppOnMac requires an app that supports iPad. Include 2 in the UIDeviceFamily array in Info.plist.</value>
+    </data>
+    <data name="E7311" xml:space="preserve">
+        <value>Running an iPad app on a Mac requires the 'open' command. Remove RunWithOpen=false.</value>
+        <comment>'open' is a macOS command and RunWithOpen is an MSBuild property. Neither should be translated.</comment>
+    </data>
 </root>

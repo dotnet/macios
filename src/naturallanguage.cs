@@ -26,13 +26,11 @@ using CoreML;
 namespace NaturalLanguage {
 
 	/// <summary>Determines the most likely language in which a text is written.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor] // designated
 	[BaseType (typeof (NSObject))]
 	interface NLLanguageRecognizer {
 
 		/// <summary>Creates a new <see cref="NaturalLanguage.NLLanguageRecognizer" /> with default values.</summary>
-		/// <remarks />
 		[DesignatedInitializer]
 		[Export ("init")]
 		NativeHandle Constructor ();
@@ -43,14 +41,13 @@ namespace NaturalLanguage {
 		[return: NullAllowed]
 		NSString _GetDominantLanguage (IntPtr @string);
 
+		/// <summary>Evaluates <paramref name="string" /> to determine the language it was most likely to have been written in.</summary>
 		/// <param name="string">The text to process.</param>
-		///         <summary>Evaluates <paramref name="string" /> to determine the language it was most likely to have been written in.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <remarks>Call this method once for each piece of text to analyze. Call <see cref="Reset" /> before analyzing unrelated text.</remarks>
 		[Export ("processString:")]
 		void Process (string @string);
 
 		/// <summary>Resets the recognizer, discarding recognition results and any text supplied to <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" />.</summary>
-		///         <remarks>To be added.</remarks>
 		[Export ("reset")]
 		void Reset ();
 
@@ -59,24 +56,21 @@ namespace NaturalLanguage {
 		NSString _DominantLanguage { get; }
 
 		/// <summary>Gets the language in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was most likely written.</summary>
-		///         <value>The the language in which the text was most likely written.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The language in which the text was most likely written, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
 		// left in case the user does not want to get a c# dict
-		/// <param name="maxHypotheses">The maximum number of hypotheses to return.</param>
 		/// <summary>Returns a dictionary of probabilities, keyed by language, that describes the most likely languages in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was written.</summary>
-		/// <returns>A dictionary of probabilities, keyed by language, that describes the most likely languages in which the text that was analyzed with <see cref="NaturalLanguage.NLLanguageRecognizer.Process(System.String)" /> was written.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <param name="maxHypotheses">The maximum number of hypotheses to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by language identifier.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("languageHypothesesWithMaximum:")]
 		NSDictionary<NSString, NSNumber> GetNativeLanguageHypotheses (nuint maxHypotheses);
 
 		// left in case the user does not want to get a c# dict
-		/// <summary>Gets or sets a list of language hints that use native types.</summary>
-		///         <value>A list of language hints that use native types.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets or sets the prior probabilities of the languages, keyed by language identifier.</summary>
+		/// <value>A dictionary of prior probabilities, keyed by language identifier.</value>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("languageHints", ArgumentSemantic.Copy)]
 		NSDictionary<NSString, NSNumber> NativeLanguageHints { get; set; }
@@ -86,8 +80,7 @@ namespace NaturalLanguage {
 		NSString [] _LanguageConstraints { get; set; }
 
 		/// <summary>Gets or sets the array of languages from which the recognizer must choose.</summary>
-		///         <value>The array of languages from which the recognizer must choose..</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The array of languages from which the recognizer must choose.</value>
 		NLLanguage [] LanguageConstraints {
 			[Wrap ("Array.ConvertAll (_LanguageConstraints, e => NLLanguageExtensions.GetValue (e))")]
 			get;
@@ -97,7 +90,6 @@ namespace NaturalLanguage {
 	}
 
 	/// <summary>Contains a configuration for a <see cref="NaturalLanguage.NLModel" />.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	interface NLModelConfiguration : NSCopying, NSSecureCoding {
 		/// <summary>Gets the model type.</summary>
@@ -139,61 +131,61 @@ namespace NaturalLanguage {
 	}
 
 	/// <summary>Imports custom classification and tagging models into the application.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NLModel {
-		/// <param name="url">The location of the custom tagging or language recognition model.</param>
-		///         <param name="error">A location in which to write any errors that occur.</param>
-		///         <summary>Creates and returns a new NLModel from the custom tagging or language recognition model at the specified <paramref name="url" />.</summary>
-		///         <returns>The new model.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NLModel" /> from the compiled custom model at the specified URL.</summary>
+		/// <param name="url">The location of the compiled custom text classification or word tagging model.</param>
+		/// <param name="error">If the model could not be loaded, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The new model, or <see langword="null" /> if the model could not be loaded.</returns>
 		[Static]
 		[Export ("modelWithContentsOfURL:error:")]
 		[return: NullAllowed]
 		NLModel Create (NSUrl url, [NullAllowed] out NSError error);
 
-		/// <param name="mlModel">The model to import.</param>
-		///         <param name="error">To be added.</param>
-		///         <summary>Creates and returns a new NLModel from the provided custom tagging or language recognition model.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NLModel" /> from the specified Core ML model.</summary>
+		/// <param name="mlModel">The Core ML text classification or word tagging model to import.</param>
+		/// <param name="error">If the model could not be created, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The new model, or <see langword="null" /> if the model could not be created.</returns>
 		[Static]
 		[Export ("modelWithMLModel:error:")]
 		[return: NullAllowed]
 		NLModel Create (MLModel mlModel, [NullAllowed] out NSError error);
 
 		/// <summary>Gets the configuration information, such as which language the model supports, or the current version of the model.</summary>
-		///         <value>The configuration information, such as which language the model supports, or the current version of the model.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The configuration information, such as which language the model supports, or the current version of the model.</value>
 		[Export ("configuration", ArgumentSemantic.Copy)]
 		NLModelConfiguration Configuration { get; }
 
+		/// <summary>Returns the label that the model predicts for the specified string.</summary>
 		/// <param name="string">The string for which to get a prediction.</param>
-		///         <summary>Returns the prediction for the string.</summary>
-		///         <returns>The prediction for the string.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <returns>The predicted label, or <see langword="null" /> if the model can't predict a label.</returns>
 		[Export ("predictedLabelForString:")]
 		[return: NullAllowed]
 		string GetPredictedLabel (string @string);
 
-		/// <param name="tokens">The strings for which to get a prediction.</param>
-		///         <summary>Returns the prediction for the strings.</summary>
-		///         <returns>The prediction for the strings.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the labels that the model predicts for the specified tokens.</summary>
+		/// <param name="tokens">The tokens for which to get predictions.</param>
+		/// <returns>An array with one predicted label for each token in <paramref name="tokens" />.</returns>
 		[Export ("predictedLabelsForTokens:")]
 		string [] GetPredictedLabels (string [] tokens);
 
+		/// <summary>Returns the most likely labels for the specified string, along with their probabilities.</summary>
+		/// <param name="string">The string for which to get predictions.</param>
+		/// <param name="maximumCount">The maximum number of labels to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by label.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("predictedLabelHypothesesForString:maximumCount:")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> GetNativePredictedLabelHypotheses (string @string, nuint maximumCount);
 
+		/// <summary>Returns the most likely labels for each of the specified tokens, along with their probabilities.</summary>
+		/// <param name="tokens">The tokens for which to get predictions.</param>
+		/// <param name="maximumCount">The maximum number of labels to return for each token.</param>
+		/// <returns>An array with one dictionary of probabilities, keyed by label, for each token in <paramref name="tokens" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("predictedLabelHypothesesForTokens:maximumCount:")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> [] GetNativePredictedLabelHypotheses (string [] tokens, nuint maximumCount);
@@ -207,7 +199,6 @@ namespace NaturalLanguage {
 	delegate void NLTokenizerEnumerateContinuationHandler (NSRange tokenRange, NLTokenizerAttributes flags, out bool stop);
 
 	/// <summary>Breaks a text up into semantic units.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NLTokenizer {
@@ -262,7 +253,6 @@ namespace NaturalLanguage {
 		void EnumerateTokens (NSRange range, NLTokenizerEnumerateContinuationHandler handler);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("tokenRangeForRange:")]
 		NSRange GetTokenRange (NSRange range);
 	}
@@ -275,21 +265,18 @@ namespace NaturalLanguage {
 	delegate void NLTaggerEnumerateTagsContinuationHandler (NSString tag, NSRange tokenRange, out bool stop);
 
 	/// <summary>Analyzes text and produces an enumerable list of tags drawn from a specified set of tag schemas.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
 	interface NLTagger {
-		/// <param name="tagSchemes">The taggging schemes that detail the classifications to return.</param>
-		/// <summary>Initializes a tagger that classifies tokens according the the identified tagging schemes.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a tagger that classifies tokens according to the specified tag schemes.</summary>
+		/// <param name="tagSchemes">The tag schemes that the tagger supports.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("initWithTagSchemes:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor ([Params] NSString [] tagSchemes);
 
-		/// <param name="tagSchemes">The taggging schemes that detail the classifications to return.</param>
-		/// <summary>Initializes a tagger that classifies tokens according the the provided tagging schemes.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a tagger that classifies tokens according to the specified tag schemes.</summary>
+		/// <param name="tagSchemes">The tag schemes that the tagger supports.</param>
 		[Wrap ("this (Array.ConvertAll (tagSchemes, e => e.GetConstant ()!))")]
 		NativeHandle Constructor ([Params] NLTagScheme [] tagSchemes);
 
@@ -299,13 +286,12 @@ namespace NaturalLanguage {
 
 		/// <summary>Gets the tagging schemes that are supported by this tagger.</summary>
 		///         <value>The tagging schemes that are supported by this tagger.</value>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("Array.ConvertAll (_TagSchemes, e => NLTagSchemeExtensions.GetValue (e))")]
 		NLTagScheme [] TagSchemes { get; }
 
 		/// <summary>Gets or sets the string to tag.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The string to tag, or <see langword="null" /> if no string has been set.</value>
+		/// <remarks>Setting a new string resets any language or orthography that was set with <see cref="SetLanguage(NLLanguage,NSRange)" /> or <see cref="SetOrthography(NSOrthography,NSRange)" />.</remarks>
 		[NullAllowed, Export ("string", ArgumentSemantic.Retain)]
 		string String { get; set; }
 
@@ -313,7 +299,6 @@ namespace NaturalLanguage {
 		///         <param name="language">The language that constrains the tags available for the <paramref name="unit" />.</param>
 		///         <summary>Returns the available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</summary>
 		///         <returns>The available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</returns>
-		///         <remarks>To be added.</remarks>
 		[Static]
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("availableTagSchemesForUnit:language:")]
@@ -323,7 +308,6 @@ namespace NaturalLanguage {
 		///         <param name="language">The language that constrains the tags available for the <paramref name="unit" />.</param>
 		///         <summary>Returns the available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</summary>
 		///         <returns>The available tag schemes for <paramref name="unit" /> and <paramref name="language" />.</returns>
-		///         <remarks>To be added.</remarks>
 		[Static]
 		[Wrap ("Array.ConvertAll (GetAvailableTagSchemes (unit, language.GetConstant()!), e => NLTagSchemeExtensions.GetValue (e))")]
 		NLTagScheme [] GetAvailableTagSchemes (NLTokenUnit unit, NLLanguage language);
@@ -332,7 +316,7 @@ namespace NaturalLanguage {
 		/// <param name="unit">The unit, which covers the <paramref name="characterIndex" />, whose range to get.</param>
 		/// <summary>Returns the lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</summary>
 		/// <returns>The lexical range of the <paramref name="unit" /> that contains the specified <paramref name="characterIndex" />.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <remarks>This method doesn't work as expected, because the <paramref name="unit" /> parameter has the wrong type. Use <see cref="GetTokenRange(NSRange,NLTokenUnit)" /> with an empty range instead.</remarks>
 		[Export ("tokenRangeAtIndex:unit:")]
 		NSRange GetTokenRange (nuint characterIndex, NSString unit);
 
@@ -341,82 +325,74 @@ namespace NaturalLanguage {
 		NSString _DominantLanguage { get; }
 
 		/// <summary>Gets the dominant language for the tagged text.</summary>
-		///         <value>The dominant language for the tagged text.</value>
-		///         <remarks>To be added.</remarks>
+		/// <value>The dominant language for the tagged text, or <see cref="NLLanguage.Unevaluated" /> if no language was identified.</value>
 		[Wrap ("NLLanguageExtensions.GetValue (_DominantLanguage)")]
 		NLLanguage DominantLanguage { get; }
 
-		/// <param name="range">The range of the tag.</param>
-		///         <param name="unit">The lexical unit of the tag.</param>
-		///         <param name="scheme">The schemes for which to enumerate the corresponding tags.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="handler">A handler to run on enumerated tags.</param>
-		///         <summary>Enumerates over a filtered list of tags and applies a handler.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the tokens of the specified unit that intersect a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="handler">The callback to call for each token. The tag is <see langword="null" /> if the token has no tag in <paramref name="scheme" />.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("enumerateTagsInRange:unit:scheme:options:usingBlock:")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
-		/// <param name="range">The range of the tag.</param>
-		///         <param name="unit">The lexical unit of the tag.</param>
-		///         <param name="scheme">The schemes for which to enumerate the corresponding tags.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="handler">A handler to run on enumerated tags.</param>
-		///         <summary>Enumerates over a filtered list of tags and applies a handler.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Finds the tokens of the specified unit that intersect a range of <see cref="String" />, and calls a handler with the tag and range of each token.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="handler">The callback to call for each token. The tag is <see langword="null" /> if the token has no tag in <paramref name="scheme" />.</param>
 		[Wrap ("EnumerateTags (range, unit, scheme.GetConstant ()!, options, handler)")]
 		void EnumerateTags (NSRange range, NLTokenUnit unit, NLTagScheme scheme, NLTaggerOptions options, NLTaggerEnumerateTagsContinuationHandler handler);
 
-		/// <param name="characterIndex">To be added.</param>
-		/// <param name="unit">To be added.</param>
-		/// <param name="scheme">To be added.</param>
-		/// <param name="tokenRange">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Returns the tag for the token that contains the specified character index.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>The tag for the token, or <see langword="null" /> if the token doesn't have a tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("tagAtIndex:unit:scheme:tokenRange:")]
 		[return: NullAllowed]
 		NSString GetTag (nuint characterIndex, NLTokenUnit unit, NSString scheme, out NSRange tokenRange);
 
-		/// <param name="characterIndex">To be added.</param>
-		/// <param name="unit">To be added.</param>
-		/// <param name="scheme">To be added.</param>
-		/// <param name="tokenRange">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <returns>To be added.</returns>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Returns the tag for the token that contains the specified character index.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>The tag for the token, or <see langword="null" /> if the token doesn't have a tag.</returns>
 		[return: NullAllowed]
 		[Wrap ("GetTag (characterIndex, unit, scheme.GetConstant ()!, out tokenRange)")]
 		NSString GetTag (nuint characterIndex, NLTokenUnit unit, NLTagScheme scheme, out NSRange tokenRange);
 
-		/// <param name="range">The index range of the characters from which to get tags.</param>
-		///         <param name="unit">The token unit for the tags to retrieve.</param>
-		///         <param name="scheme">The tag scheme for the tags to retrieve.</param>
-		///         <param name="options">Options that control preprocessing done to tags.</param>
-		///         <param name="tokenRanges">Location to store the ranges of the tokens for the returned tags.</param>
-		///         <summary>Returns the tags and ranges for a string range and unit.</summary>
-		///         <returns>The tags and ranges for the string range and unit.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the tags for the tokens of the specified unit that intersect a range of <see cref="String" />.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="tokenRanges">When this method returns, the ranges of the tokens, in the same order as the returned tags.</param>
+		/// <returns>The tags for the tokens.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("tagsInRange:unit:scheme:options:tokenRanges:")]
 		NSString [] GetTags (NSRange range, NLTokenUnit unit, NSString scheme, NLTaggerOptions options, [NullAllowed] out NSValue [] tokenRanges);
 
-		/// <param name="range">To be added.</param>
-		///         <param name="unit">To be added.</param>
-		///         <param name="scheme">To be added.</param>
-		///         <param name="options">To be added.</param>
-		///         <param name="tokenRanges">To be added.</param>
-		///         <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Returns the tags for the tokens of the specified unit that intersect a range of <see cref="String" />.</summary>
+		/// <param name="range">The range of <see cref="String" /> to tag. It must not extend beyond the end of the string.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="options">Options that control which tokens are tagged.</param>
+		/// <param name="tokenRanges">When this method returns, the ranges of the tokens, in the same order as the returned tags.</param>
+		/// <returns>The tags for the tokens.</returns>
 		[Wrap ("GetTags (range, unit, scheme.GetConstant ()!, options, out tokenRanges)")]
 		NSString [] GetTags (NSRange range, NLTokenUnit unit, NLTagScheme scheme, NLTaggerOptions options, [NullAllowed] out NSValue [] tokenRanges);
 
 		/// <param name="language">The new language value.</param>
 		///         <param name="range">The range to which to apply the change.</param>
 		///         <summary>Sets the language for the specified range.</summary>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setLanguage:range:")]
 		void SetLanguage (NSString language, NSRange range);
@@ -424,21 +400,18 @@ namespace NaturalLanguage {
 		/// <param name="language">The new language value.</param>
 		///         <param name="range">The range to which to apply the change.</param>
 		///         <summary>Sets the language for the specified range.</summary>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("SetLanguage (language.GetConstant ()!, range)")]
 		void SetLanguage (NLLanguage language, NSRange range);
 
 		/// <param name="orthography">The orthography to set for the range.</param>
 		///         <param name="range">The range for which to assign an orthography.</param>
 		///         <summary>Assigns an orthography to a range.</summary>
-		///         <remarks>To be added.</remarks>
 		[Export ("setOrthography:range:")]
 		void SetOrthography (NSOrthography orthography, NSRange range);
 
 		/// <param name="models">The models to assign to the tag schemes.</param>
 		///         <param name="tagScheme">The tag scheme for which to assign the models.</param>
 		///         <summary>Assigns models to a tag scheme.</summary>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setModels:forTagScheme:")]
 		void SetModels (NLModel [] models, NSString tagScheme);
@@ -446,14 +419,12 @@ namespace NaturalLanguage {
 		/// <param name="models">The models to assign to the tag schemes.</param>
 		///         <param name="tagScheme">The tag scheme for which to assign the models.</param>
 		///         <summary>Assigns models to a tag scheme.</summary>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("SetModels (models, tagScheme.GetConstant ()!)")]
 		void SetModels (NLModel [] models, NLTagScheme tagScheme);
 
 		/// <param name="tagScheme">The tag scheme for which to get corresponding models.</param>
 		///         <summary>Returns the models that generate tags from the specified scheme.</summary>
 		///         <returns>The models that generate tags from the specified scheme.</returns>
-		///         <remarks>To be added.</remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("modelsForTagScheme:")]
 		NLModel [] GetModels (NSString tagScheme);
@@ -461,70 +432,105 @@ namespace NaturalLanguage {
 		/// <param name="tagScheme">The tag scheme for which to get corresponding models.</param>
 		///         <summary>Returns the models that generate tags from the specified scheme.</summary>
 		///         <returns>The models that generate tags from the specified scheme.</returns>
-		///         <remarks>To be added.</remarks>
 		[Wrap ("GetModels (tagScheme.GetConstant ()!)")]
 		NLModel [] GetModels (NLTagScheme tagScheme);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Sets the gazetteers to use for the specified tag scheme.</summary>
+		/// <param name="gazetteers">The gazetteers to use. Their tags override the tags from the model for the terms they contain. If there's more than one gazetteer, the tagger chooses a gazetteer based on the language of the text.</param>
+		/// <param name="tagScheme">The tag scheme.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("setGazetteers:forTagScheme:")]
 		void SetGazetteers (NLGazetteer [] gazetteers, NSString tagScheme);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Sets the gazetteers to use for the specified tag scheme.</summary>
+		/// <param name="gazetteers">The gazetteers to use. Their tags override the tags from the model for the terms they contain. If there's more than one gazetteer, the tagger chooses a gazetteer based on the language of the text.</param>
+		/// <param name="tagScheme">The tag scheme.</param>
 		[Wrap ("SetGazetteers (gazetteers, tagScheme.GetConstant ()!)")]
 		void SetGazetteers (NLGazetteer [] gazetteers, NLTagScheme tagScheme);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Returns the gazetteers for the specified tag scheme.</summary>
+		/// <param name="tagScheme">The tag scheme whose gazetteers to get.</param>
+		/// <returns>The gazetteers for <paramref name="tagScheme" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Export ("gazetteersForTagScheme:")]
 		NLGazetteer [] GetGazetteers (NSString tagScheme);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Returns the gazetteers for the specified tag scheme.</summary>
+		/// <param name="tagScheme">The tag scheme whose gazetteers to get.</param>
+		/// <returns>The gazetteers for <paramref name="tagScheme" />.</returns>
 		[Wrap ("GetGazetteers (tagScheme.GetConstant ()!)")]
 		NLGazetteer [] GetGazetteers (NLTagScheme tagScheme);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+		/// <param name="language">The language whose assets to request.</param>
+		/// <param name="tagScheme">The tag scheme whose assets to request.</param>
+		/// <param name="completionHandler">The callback to call, on an arbitrary thread, with the result of the request and any error that occurred.</param>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
-		[Async]
+		[Async (XmlDocs = """
+			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+			<param name="language">The language whose assets to request.</param>
+			<param name="tagScheme">The tag scheme whose assets to request.</param>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If the native callback reports an error, the task fails with an <see cref="NSErrorException" />.</returns>
+			""")]
 		[Export ("requestAssetsForLanguage:tagScheme:completionHandler:")]
 		void RequestAssets (NSString language, NSString tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
 
-		[MacCatalyst (13, 1)]
+		/// <summary>Requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+		/// <param name="language">The language whose assets to request.</param>
+		/// <param name="tagScheme">The tag scheme whose assets to request.</param>
+		/// <param name="completionHandler">The callback to call, on an arbitrary thread, with the result of the request and any error that occurred.</param>
 		[Static]
-		[Async]
+		[Async (XmlDocs = """
+			<summary>Asynchronously requests that the assets for the specified language and tag scheme are loaded onto the device.</summary>
+			<param name="language">The language whose assets to request.</param>
+			<param name="tagScheme">The tag scheme whose assets to request.</param>
+			<returns>A task that represents the asynchronous operation. Its result tells whether the assets are available. If the native callback reports an error, the task fails with an <see cref="NSErrorException" />.</returns>
+			""")]
 		[Wrap ("RequestAssets (language.GetConstant ()!, tagScheme.GetConstant ()!, completionHandler)")]
 		void RequestAssets (NLLanguage language, NLTagScheme tagScheme, Action<NLTaggerAssetsResult, NSError> completionHandler);
 
+		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="maximumCount">The maximum number of tags to return.</param>
+		/// <param name="tokenRange">When this method returns, the range of the token that contains <paramref name="characterIndex" />.</param>
+		/// <returns>A dictionary of probabilities, keyed by tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> GetNativeTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount, out NSRange tokenRange);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Internal]
 		[Sealed]
 		[Export ("tagHypothesesAtIndex:unit:scheme:maximumCount:tokenRange:")]
 		NSDictionary<NSString, NSNumber> GetTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount, IntPtr tokenRange);
 
+		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
+		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <param name="scheme">The tag scheme to use.</param>
+		/// <param name="maximumCount">The maximum number of tags to return.</param>
+		/// <returns>A dictionary of probabilities, keyed by tag.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("GetTagHypotheses (characterIndex, unit, scheme, maximumCount, IntPtr.Zero)")]
 		// `Native` added (like existing API) because we provide a better API with manual bindings (to avoid NSNumber)
 		NSDictionary<NSString, NSNumber> GetNativeTagHypotheses (nuint characterIndex, NLTokenUnit unit, NSString scheme, nuint maximumCount);
 
+		/// <summary>Returns the smallest range that covers all the tokens of the specified unit that intersect the specified range.</summary>
+		/// <param name="range">The range of <see cref="String" />.</param>
+		/// <param name="unit">The token unit.</param>
+		/// <returns>The smallest range that covers all the tokens that intersect <paramref name="range" />. If <paramref name="range" /> is empty, the range of the token at its location.</returns>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("tokenRangeForRange:unit:")]
 		NSRange GetTokenRange (NSRange range, NLTokenUnit unit);
 	}
 
 	/// <summary>Enumerates token types.</summary>
-	[MacCatalyst (13, 1)]
 	[Static] // only used to compare with NSString not as input/output
 	interface NLTag {
 		/// <summary>To be added.</summary>
@@ -684,75 +690,133 @@ namespace NaturalLanguage {
 		NSString OrganizationName { get; }
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the types of distance between two embedding vectors.</summary>
 	[Native]
 	enum NLDistanceType : long {
+		/// <summary>The cosine distance.</summary>
 		Cosine,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the results of a request for the assets of a tagger.</summary>
 	[Native]
 	enum NLTaggerAssetsResult : long {
+		/// <summary>The assets are available.</summary>
 		Available,
+		/// <summary>The assets aren't available.</summary>
 		NotAvailable,
+		/// <summary>An error occurred.</summary>
 		Error,
 	}
 
-	[MacCatalyst (13, 1)]
 	delegate void NLEnumerateNeighborsHandler (string neighbor, /* NLDistance */ double distance, ref bool stop);
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Maps strings to vectors, so that similar strings can be found by their distance from each other in the vector space.</summary>
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NLEmbedding {
 
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("wordEmbeddingForLanguage:")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language);
 
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[Static]
 		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NLLanguage language);
 
+		/// <summary>Returns the specified revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("wordEmbeddingForLanguage:revision:")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NSString language, nuint revision);
 
+		/// <summary>Returns the built-in word embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">This parameter is ignored.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if no word embedding is available for the specified language.</returns>
 		[Static]
 		[Wrap ("GetWordEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetWordEmbedding (NLLanguage language, nuint revision);
 
+		/// <summary>Loads a custom word embedding from the specified file.</summary>
+		/// <param name="url">The location of the <c>.mlmodel</c> file that contains the word embedding.</param>
+		/// <param name="error">If the embedding could not be loaded, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns>The word embedding, or <see langword="null" /> if the embedding could not be loaded.</returns>
 		[Static]
 		[Export ("embeddingWithContentsOfURL:error:")]
 		[return: NullAllowed]
 		NLEmbedding GetEmbedding (NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Checks whether the vocabulary of the embedding contains the specified string.</summary>
+		/// <param name="string">The string to look for.</param>
+		/// <returns><see langword="true" /> if the vocabulary contains <paramref name="string" />; otherwise, <see langword="false" />.</returns>
 		[Export ("containsString:")]
 		bool Contains (string @string);
 
+		/// <summary>Returns the distance between two strings in the vector space of the embedding.</summary>
+		/// <param name="firstString">The first string. For a word embedding, it must be in the vocabulary; use <see cref="Contains(System.String)" /> to check. A sentence embedding accepts any sentence.</param>
+		/// <param name="secondString">The second string. For a word embedding, it must be in the vocabulary. A sentence embedding accepts any sentence.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The distance between <paramref name="firstString" /> and <paramref name="secondString" />. A cosine distance is in the range from 0 to 2.</returns>
 		[Export ("distanceBetweenString:andString:distanceType:")]
 		double GetDistance (string firstString, string secondString, NLDistanceType distanceType);
 
+		/// <summary>Finds the nearest neighbors of the specified string, and calls a handler for each of them.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Finds the nearest neighbors of the specified string within a maximum distance, and calls a handler for each of them.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Returns the nearest neighbors of the specified string.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForString:maximumCount:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, NLDistanceType distanceType);
 
+		/// <summary>Returns the nearest neighbors of the specified string within a maximum distance.</summary>
+		/// <param name="string">The string whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="string" /> for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance, or <see langword="null" /> if <paramref name="string" /> isn't in the vocabulary.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForString:maximumCount:maximumDistance:distanceType:")]
 		[return: NullAllowed]
 		string [] GetNeighbors (string @string, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 
+		/// <summary>Returns the vector for the specified string.</summary>
+		/// <param name="string">The string whose vector to get.</param>
+		/// <returns>The vector for <paramref name="string" />, or <see langword="null" /> if no vector is available, for example because this is a word embedding and <paramref name="string" /> isn't in its vocabulary. A sentence embedding accepts any sentence.</returns>
 		[Export ("vectorForString:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (float []))]
@@ -763,116 +827,193 @@ namespace NaturalLanguage {
 		[Export ("getVector:forString:")]
 		bool GetVector (IntPtr /* float[] */ vector, string @string);
 
+		/// <summary>Finds the nearest neighbors of the specified vector, and calls a handler for each of them.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Finds the nearest neighbors of the specified vector within a maximum distance, and calls a handler for each of them.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <param name="handler">The callback to call for each neighbor, in order of increasing distance. Set its <c>stop</c> argument to <see langword="true" /> to stop the enumeration.</param>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:")]
 		void EnumerateNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType, NLEnumerateNeighborsHandler handler);
 
+		/// <summary>Returns the nearest neighbors of the specified vector.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForVector:maximumCount:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, NLDistanceType distanceType);
 
+		/// <summary>Returns the nearest neighbors of the specified vector within a maximum distance.</summary>
+		/// <param name="vector">The vector whose neighbors to find.</param>
+		/// <param name="maxCount">The maximum number of neighbors to find.</param>
+		/// <param name="maxDistance">The maximum distance from <paramref name="vector" /> for a neighbor to be included.</param>
+		/// <param name="distanceType">The method to use to measure the distance.</param>
+		/// <returns>The neighbors, in order of increasing distance.</returns>
+		/// <remarks>Only word embeddings support nearest-neighbor search; sentence embeddings don't.</remarks>
 		[Export ("neighborsForVector:maximumCount:maximumDistance:distanceType:")]
 		string [] GetNeighbors ([BindAs (typeof (float []))] NSNumber [] vector, nuint maxCount, double maxDistance, NLDistanceType distanceType);
 
+		/// <summary>Gets the number of dimensions of the vectors in the embedding.</summary>
+		/// <value>The number of dimensions of the vectors in the embedding.</value>
 		[Export ("dimension")]
 		nuint Dimension { get; }
 
+		/// <summary>Gets the number of words in the vocabulary of the embedding.</summary>
+		/// <value>The number of words in the vocabulary of the embedding.</value>
 		[Export ("vocabularySize")]
 		nuint VocabularySize { get; }
 
+		/// <summary>Gets the language of the embedding.</summary>
+		/// <value>The language of the embedding, or <see langword="null" /> if the embedding doesn't have a language.</value>
 		[NullAllowed, Export ("language")]
 		[BindAs (typeof (NLLanguage?))]
 		NSString Language { get; }
 
+		/// <summary>Gets the revision of the embedding.</summary>
+		/// <value>The revision of the embedding.</value>
 		[Export ("revision")]
 		nuint Revision { get; }
 
+		/// <summary>Returns the revisions of the built-in word embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("supportedRevisionsForLanguage:")]
 		NSIndexSet GetSupportedRevisions (NSString language);
 
+		/// <summary>Returns the revisions of the built-in word embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[Static]
 		[Wrap ("GetSupportedRevisions (language.GetConstant ()!)")]
 		NSIndexSet GetSupportedRevisions (NLLanguage language);
 
+		/// <summary>Returns the current revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("currentRevisionForLanguage:")]
 		nuint GetCurrentRevision (NSString language);
 
+		/// <summary>Returns the current revision of the built-in word embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[Static]
 		[Wrap ("GetCurrentRevision (language.GetConstant ()!)")]
 		nuint GetCurrentRevision (NLLanguage language);
 
+		/// <summary>Creates a custom word embedding from the specified words and vectors, and writes it to a file.</summary>
+		/// <param name="dictionary">A dictionary that maps each word to its vector.</param>
+		/// <param name="language">The language of the embedding, or <see langword="null" /> if it doesn't have a language.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <param name="url">The location of the file to write.</param>
+		/// <param name="error">If the embedding could not be written, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns><see langword="true" /> if the embedding was written successfully; otherwise, <see langword="false" />.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[Static]
 		[Export ("writeEmbeddingForDictionary:language:revision:toURL:error:")]
 		bool Write (NSDictionary dictionary, [NullAllowed] NSString language, nuint revision, NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Creates a custom word embedding from the specified words and vectors, and writes it to a file.</summary>
+		/// <param name="dictionary">A dictionary that maps each word to its vector.</param>
+		/// <param name="language">The language of the embedding, or <see langword="null" /> if it doesn't have a language.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <param name="url">The location of the file to write.</param>
+		/// <param name="error">If the embedding could not be written, an object that describes the problem; otherwise, <see langword="null" />.</param>
+		/// <returns><see langword="true" /> if the embedding was written successfully; otherwise, <see langword="false" />.</returns>
 		[Static]
 		[Wrap ("Write (dictionary.GetDictionary ()!, language.HasValue ? language.Value.GetConstant () : null, revision, url, out error)")]
 		bool Write (NLVectorDictionary dictionary, NLLanguage? language, nuint revision, NSUrl url, [NullAllowed] out NSError error);
 
+		/// <summary>Returns the current revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Export ("currentSentenceEmbeddingRevisionForLanguage:")]
 		nuint GetCurrentSentenceEmbeddingRevision (NSString language);
 
+		/// <summary>Returns the current revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The current revision.</returns>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Wrap ("GetCurrentSentenceEmbeddingRevision (language.GetConstant ()!)")]
 		nuint GetCurrentSentenceEmbeddingRevision (NLLanguage language);
 
+		/// <summary>Returns the built-in sentence embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Export ("sentenceEmbeddingForLanguage:")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NSString language);
 
+		/// <summary>Returns the built-in sentence embedding for the specified language, using its current revision.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if no sentence embedding is available for the specified language.</returns>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Wrap ("GetSentenceEmbedding (language.GetConstant ()!)")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NLLanguage language);
 
+		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Export ("sentenceEmbeddingForLanguage:revision:")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NSString language, nuint revision);
 
+		/// <summary>Returns the specified revision of the built-in sentence embedding for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <param name="revision">The revision of the embedding.</param>
+		/// <returns>The sentence embedding, or <see langword="null" /> if the specified revision isn't available for the specified language.</returns>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Wrap ("GetSentenceEmbedding (language.GetConstant ()!, revision)")]
 		[return: NullAllowed]
 		NLEmbedding GetSentenceEmbedding (NLLanguage language, nuint revision);
 
+		/// <summary>Returns the revisions of the built-in sentence embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Export ("supportedSentenceEmbeddingRevisionsForLanguage:")]
 		NSIndexSet GetSupportedSentenceEmbeddingRevisions (NSString language);
 
+		/// <summary>Returns the revisions of the built-in sentence embedding that are supported for the specified language.</summary>
+		/// <param name="language">The language of the embedding.</param>
+		/// <returns>The supported revisions.</returns>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Static]
 		[Wrap ("GetSupportedSentenceEmbeddingRevisions (language.GetConstant ()!)")]
 		NSIndexSet GetSupportedSentenceEmbeddingRevisions (NLLanguage language);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NLGazetteer {
@@ -921,7 +1062,7 @@ namespace NaturalLanguage {
 		bool Write (NLStrongDictionary dictionary, NLLanguage? language, NSUrl url, [NullAllowed] out NSError error);
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NLContextualEmbedding {
@@ -982,7 +1123,7 @@ namespace NaturalLanguage {
 
 	delegate void TokenVectorEnumeratorHandler (NSArray<NSNumber> tokenVector, NSRange tokenRange, out bool stop);
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface NLContextualEmbeddingResult {

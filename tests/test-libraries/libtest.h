@@ -24,6 +24,8 @@ typedef void (^x_block_callback)();
 void x_call_block (x_block_callback block);
 void* x_call_func_3 (void* (*fptr)(void*, void*, void*), void* p1, void* p2, void* p3);
 int x_get_nsobject_data_with_association_lock (id object, void **data);
+int x_test_format_diagnostic (const char *text, char *buffer, size_t capacity);
+int x_test_error_description (int error, char *buffer, size_t size);
 
 // Helper for the issue #25861 design work: a C callback invoked from
 // InitSurfacesSelfToManaged's 'init' with the 'self' pointer, used to verify that
@@ -65,6 +67,14 @@ SCNMatrix4 x_SCNMatrix4Translate (SCNMatrix4 m, pfloat tx, pfloat ty, pfloat tz)
 #include "libtest.structs.h"
 
 typedef unsigned int (^RegistrarTestBlock) (unsigned int magic);
+
+@interface StructArrayTest : NSObject
+@property (readonly) NSInteger callCount;
+@property (readonly) NSInteger lastCount;
+@property (readonly) BOOL lastBufferWasNull;
+-(void) recordPoints: (CGPoint *) points count: (NSInteger) count;
+-(void) recordNullablePoints: (CGPoint *) points count: (NSInteger) count;
+@end
 
 /*
  * ObjC test class used for registrar tests.
@@ -440,6 +450,23 @@ typedef void (^outerBlock) (innerBlock callback);
 @interface InitReturnsNilClass : NSObject {
 }
 -(instancetype) init;
+@end
+
+// Classes for testing that optimized message sends pass every argument correctly.
+// Most methods return a string with all their arguments, so the test can compare every value.
+struct FixedFrameTiny { unsigned char a, b, c; };
+struct FixedFrameHfa { float a, b, c; };
+// Larger than 16 bytes, so it's returned in memory through x8 on arm64.
+struct FixedFrameLarge { long a, b, c; };
+
+@interface FixedFrameMessageSendBase : NSObject
+-(NSString *) tinyAfterRegisters:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 tiny:(struct FixedFrameTiny)tiny b:(unsigned char)b s:(short)s i:(int)i c:(unsigned char)c;
+-(NSString *) floatsAndLargeFrame:(double)d0 d1:(double)d1 d2:(double)d2 d3:(double)d3 d4:(double)d4 d5:(double)d5 d6:(double)d6 d7:(double)d7 a0:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 hfa:(struct FixedFrameHfa)hfa f:(float)f l0:(long)l0 l1:(long)l1 l2:(long)l2 l3:(long)l3 l4:(long)l4 l5:(long)l5 l6:(long)l6 l7:(long)l7 l8:(long)l8 l9:(long)l9 d:(double)d;
+-(struct FixedFrameLarge) largeReturn:(long)a0 a1:(long)a1 a2:(long)a2 a3:(long)a3 a4:(long)a4 a5:(long)a5 a6:(long)a6 a7:(long)a7;
+@end
+
+// Overrides all methods, so a super send must reach the base class' implementation.
+@interface FixedFrameMessageSendDerived : FixedFrameMessageSendBase
 @end
 
 @interface ThreadExitObject : NSObject

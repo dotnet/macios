@@ -16,11 +16,15 @@ using UIKit;
 #endif
 
 namespace VideoSubscriberAccount {
+	/// <summary>Enumerates the states of the user's consent to automatic sign in.</summary>
 	[TV (26, 0), NoMacCatalyst, Mac (26, 0), iOS (26, 0)]
 	[Native]
 	public enum VSAutoSignInAuthorization : long {
+		/// <summary>The user has neither granted nor denied consent to automatic sign in.</summary>
 		NotDetermined = 0,
+		/// <summary>The app can store and use automatic sign in tokens.</summary>
 		Granted,
+		/// <summary>The user has denied consent to automatic sign in.</summary>
 		Denied,
 	}
 
@@ -37,11 +41,13 @@ namespace VideoSubscriberAccount {
 		UserCancelled = 2,
 		/// <summary>A transient error has occurred.</summary>
 		ServiceTemporarilyUnavailable = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The user's subscription provider didn't allow the request. For example, the subscription tier doesn't include the requested resource, or the user must sign in again but the request doesn't allow interruption.</summary>
 		ProviderRejected = 4,
 		/// <summary>The provider does not recognize the verification token provided by the app.</summary>
 		InvalidVerificationToken = 5,
+		/// <summary>The system rejected the request.</summary>
 		Rejected = 6,
+		/// <summary>The TV provider feature isn't supported in the device's current region.</summary>
 		Unsupported = 7,
 	}
 
@@ -60,35 +66,47 @@ namespace VideoSubscriberAccount {
 	}
 
 #if !XAMCORE_5_0
+	/// <summary>Enumerates options for querying user accounts. Use <see cref="VSUserAccountQueryOptions" /> instead.</summary>
 	[EditorBrowsable (EditorBrowsableState.Never)]
 	[Obsolete ("Use 'VSUserAccountQueryOptions' instead.")]
 	[TV (16, 0), iOS (16, 0), NoMacCatalyst]
 	[Native]
 	enum VSUserAccountQueryOption : ulong {
+		/// <summary>Return only the user accounts registered on the current device.</summary>
 		None = 0,
+		/// <summary>Also return the user accounts registered on other devices signed in to the user's iCloud account.</summary>
 		AllDevices,
 	}
 #endif // !XAMCORE_5_0
 
+	/// <summary>Enumerates the options for querying user accounts.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Flags]
 	[Native]
 	public enum VSUserAccountQueryOptions : long {
+		/// <summary>Return only the accounts registered on this device.</summary>
 		None = 0x0,
+		/// <summary>Also return the accounts registered on other devices in the user's iCloud account.</summary>
 		AllDevices,
 	}
 
+	/// <summary>Enumerates the kinds of content access a user account has.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSUserAccountType : long {
+		/// <summary>The user has access to free content only. This is the default.</summary>
 		Free,
+		/// <summary>The user has access to content offered to paid subscriptions.</summary>
 		Paid,
 	}
 
+	/// <summary>Enumerates the categories of the device that registered a user account.</summary>
 	[TV (16, 0), NoMacCatalyst, iOS (16, 0)]
 	[Native]
 	public enum VSOriginatingDeviceCategory : long {
+		/// <summary>The account was registered on a mobile device.</summary>
 		Mobile,
+		/// <summary>The account was registered on another kind of device.</summary>
 		Other,
 	}
 
@@ -115,25 +133,17 @@ namespace VideoSubscriberAccount {
 	[StrongDictionary ("VSErrorInfoKeys")]
 	interface VSErrorInfo {
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string SamlResponse { get; }
+		/// <summary>Gets or sets the SAML response associated with the error.</summary>
+		string SamlResponse { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string SamlResponseStatus { get; }
+		/// <summary>Gets or sets the SAML response status associated with the error.</summary>
+		string SamlResponseStatus { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string UnsupportedProviderIdentifier { get; }
+		/// <summary>Gets or sets the identifier of the unsupported account provider associated with the error.</summary>
+		string UnsupportedProviderIdentifier { get; set; }
 
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
-		string AccountProviderResponse { get; }
+		/// <summary>Gets or sets the account provider response associated with the error.</summary>
+		string AccountProviderResponse { get; set; }
 	}
 
 	interface IVSAccountManagerDelegate { }
@@ -451,27 +461,30 @@ namespace VideoSubscriberAccount {
 		string Body { get; }
 	}
 
+	/// <summary>Enumerates the protocols an account provider can use to authenticate a user.</summary>
 	[NoMacCatalyst]
 	enum VSAccountProviderAuthenticationScheme {
-		/// <summary>To be added.</summary>
+		/// <summary>The SAML protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeSAML")]
 		Saml,
 
+		/// <summary>Any authentication protocol.</summary>
 		[Field ("VSAccountProviderAuthenticationSchemeAPI")]
 		Api,
 	}
 
+	/// <summary>Enumerates the levels of access a subscriber has to content.</summary>
 	[Deprecated (PlatformName.iOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.TvOS, 18, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use the 'VSUserAccount' and 'VSUserAccountType' types instead.")]
 	[NoMacCatalyst]
 	[Native]
 	public enum VSSubscriptionAccessLevel : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The default access level. Setting a subscription with this access level raises an exception.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber has access to content that is offered for free to users with a valid account.</summary>
 		FreeWithAccount,
-		/// <summary>To be added.</summary>
+		/// <summary>The subscriber also has access to content that is offered as part of a paid subscription.</summary>
 		Paid,
 	}
 

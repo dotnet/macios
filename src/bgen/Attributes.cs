@@ -51,6 +51,62 @@ public class ForcedTypeAttribute : Attribute {
 	public bool Owns;
 }
 
+/// <summary>Identifies a parameter that passes a pointer to a single blittable struct.</summary>
+/// <remarks>
+///   <para>Apply this attribute to a raw struct pointer or a <c>ref</c> or <c>out</c> struct parameter. It does not change the existing pointer or by-reference marshalling.</para>
+///   <para>The struct must have sequential or explicit layout and contain only blittable fields. Parameters declared with <c>in</c> are not supported.</para>
+/// </remarks>
+[AttributeUsage (AttributeTargets.Parameter)]
+public sealed class PointerAsStructAttribute : Attribute {
+	/// <summary>Initializes an attribute that identifies a pointer to a single struct.</summary>
+	public PointerAsStructAttribute ()
+	{
+	}
+}
+
+/// <summary>Marshals a one-dimensional array of blittable structs as a native buffer instead of an Objective-C array.</summary>
+/// <remarks>
+///   <para>Specify exactly one of <see cref="LengthFromParameter" />, <see cref="LengthFromMember" />, or <see cref="Length" /> to determine the number of elements the native method may access.</para>
+///   <para>The generated wrapper pins the array for the synchronous call and checks that the specified length is nonnegative and does not exceed the array length. A prefix of the array is permitted. Native writes are visible in the managed array, and native code must not retain the pointer after returning.</para>
+///   <para>Empty arrays are passed as null pointers. An array marked with <see cref="NullAllowedAttribute" /> may be null only when the specified length is zero.</para>
+///   <para>This attribute supports outgoing methods and constructors, not protocols, models, synthetic types, callbacks, appearance methods, property accessors, asynchronous methods, or overridable methods. The element type must be a non-generic struct with sequential or explicit layout and blittable fields.</para>
+/// </remarks>
+[AttributeUsage (AttributeTargets.Parameter)]
+public sealed class PointerAsArrayAttribute : Attribute {
+	int length = -1;
+
+	/// <summary>Initializes an attribute that marshals a struct array as a native buffer.</summary>
+	public PointerAsArrayAttribute ()
+	{
+	}
+
+	/// <summary>Gets or sets the name of the parameter that supplies the native buffer length.</summary>
+	/// <value>The name of an integral parameter passed by value, or <see langword="null" /> when another length source is used.</value>
+	public string? LengthFromParameter { get; set; }
+	/// <summary>Gets or sets the name of the member that supplies the native buffer length.</summary>
+	/// <value>The name of a readable integral property or field, or <see langword="null" /> when another length source is used.</value>
+	/// <remarks>
+	///   <para>The member is evaluated once per call. Static methods, constructors, and methods with an Objective-C initializer selector require a static member. A property's getter must be available wherever the binding method is available. Fields declared in the API definition must be constants. Member-derived lengths are not supported on categories.</para>
+	/// </remarks>
+	public string? LengthFromMember { get; set; }
+	/// <summary>Gets or sets a constant native buffer length.</summary>
+	/// <value>A nonnegative number of elements to pass, or the default value of <c>-1</c> when no constant length has been set.</value>
+	/// <remarks>Explicitly setting a negative value is invalid. Use a named length source instead of setting this property when the length is not constant.</remarks>
+	public int Length {
+		get => length;
+		set {
+			length = value;
+			HasLength = true;
+		}
+	}
+	internal bool HasLength { get; private set; }
+}
+
+// Bypass the managed object cache for independently disposable return values.
+[AttributeUsage (AttributeTargets.ReturnValue | AttributeTargets.Property)]
+public class AlwaysReturnNewInstanceAttribute : Attribute {
+}
+
 #if !XAMCORE_5_0
 // Used to flag a type as needing to be turned into a protocol on output for Unified
 // For example:
@@ -144,6 +200,41 @@ public class BaseTypeAttribute : Attribute {
 	public string? KeepRefUntil { get; set; }
 
 	public bool IsStubClass { get; set; }
+}
+
+/// <summary>Generates enumerable support for an Objective-C type that implements NSFastEnumeration.</summary>
+/// <remarks>
+///   <para>Apply this attribute to a class or protocol binding definition to generate typed and non-generic enumeration.</para>
+///   <para>The native type must already implement NSFastEnumeration; this attribute does not add native protocol support.</para>
+/// </remarks>
+[AttributeUsage (AttributeTargets.Interface)]
+public class NSFastEnumerationAttribute : Attribute {
+	/// <summary>Uses <c>Foundation.NSObject</c> as the element type.</summary>
+	public NSFastEnumerationAttribute ()
+	{
+	}
+
+	/// <summary>Uses the specified native object or protocol type as the element type.</summary>
+	/// <param name="elementType">The managed type of each enumerated object.</param>
+	public NSFastEnumerationAttribute (Type elementType)
+	{
+		ElementType = elementType;
+	}
+
+	/// <summary>Uses a generic parameter of the binding as the element type.</summary>
+	/// <param name="genericParameterName">The name of the generic element type parameter.</param>
+	public NSFastEnumerationAttribute (string genericParameterName)
+	{
+		GenericParameterName = genericParameterName;
+	}
+
+	/// <summary>Gets the managed element type, or <see langword="null"/> when not specified.</summary>
+	/// <value>The explicitly specified element type. When neither an element type nor a generic parameter name is specified, enumeration uses <c>Foundation.NSObject</c>.</value>
+	public Type? ElementType { get; }
+
+	/// <summary>Gets the generic element parameter name, or <see langword="null"/> when not specified.</summary>
+	/// <value>The name of the binding's generic type parameter used for enumerated elements.</value>
+	public string? GenericParameterName { get; }
 }
 
 //
@@ -596,6 +687,14 @@ public class PrologueSnippetAttribute : SnippetAttribute {
 // 
 public class PostSnippetAttribute : SnippetAttribute {
 	public PostSnippetAttribute (string s) : base (s) { }
+}
+
+/// <summary>Inserts code at the start of every generated instance constructor, after the base constructor returns.</summary>
+[AttributeUsage (AttributeTargets.Interface, AllowMultiple = true)]
+public class ConstructorSnippetAttribute : SnippetAttribute {
+	/// <summary>Creates a constructor snippet.</summary>
+	/// <param name="code">The code to insert. It must tolerate constructor chaining on the same instance.</param>
+	public ConstructorSnippetAttribute (string code) : base (code) { }
 }
 
 //

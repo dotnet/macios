@@ -114,7 +114,7 @@ APPKIT_SOURCES = \
 	AppKit/NSDocument.cs \
 	AppKit/NSEnumsExtensions.cs \
 	AppKit/NSEvent.cs \
-	AppKit/NSFont.cs \
+	XKit/XFont.cs \
 	AppKit/NSGestureRecognizer.cs \
 	AppKit/NSGradient.cs \
 	AppKit/NSGraphics.cs \
@@ -635,6 +635,9 @@ COREMIDI_CORE_SOURCES = \
 
 COREMIDI_SOURCES = \
 	CoreMidi/MidiBluetoothDriver.cs \
+	CoreMidi/MidiEventList.cs \
+	CoreMidi/MidiEventPacket.cs \
+	CoreMidi/MidiUniversalMessage.cs \
 
 # CoreML
 
@@ -958,7 +961,6 @@ GAMECONTROLLER_SOURCES = \
 	GameController/GCInput.cs \
 	GameController/GCMicroGamepadSnapshot.cs \
 	GameController/GCMouse.cs \
-	GameController/GCPhysicalInputElementCollection.cs \
 
 # GameKit
 
@@ -1759,7 +1761,7 @@ UIKIT_SOURCES = \
 	UIKit/UICollectionViewLayout.cs \
 	UIKit/UICollectionViewLayoutAttributes.cs \
 	UIKit/UIColor.cs \
-	UIKit/UIConfigurationColorTransformer.cs \
+	UIKit/UIContentConfiguration.cs \
 	UIKit/UIContentSizeCategory.cs \
 	UIKit/UIControl.cs \
 	UIKit/UIDevice.cs \
@@ -1769,7 +1771,7 @@ UIKIT_SOURCES = \
 	UIKit/UIEnumsExtensions.cs \
 	UIKit/UIEvent.cs \
 	UIKit/UIEventButtonMaskExtensions.cs \
-	UIKit/UIFont.cs \
+	XKit/XFont.cs \
 	UIKit/UIFontFeature.cs \
 	UIKit/UIGestureRecognizer.cs \
 	UIKit/UIGraphics.cs \
@@ -1887,6 +1889,8 @@ WEBKIT_SOURCES = \
 	WebKit/WKContentRuleListStore.cs \
 	WebKit/WKNavigationResponse.cs \
 	WebKit/WKPreferences.cs \
+	WebKit/WKWebView.cs \
+	WebKit/WKMediaPlaybackStateExtensions.cs \
 	WebKit/WKWindowFeatures.cs \
 
 #
@@ -1932,6 +1936,7 @@ SHARED_CORE_SOURCES = \
 	ObjCRuntime/TransientCFString.cs \
 	ObjCRuntime/TransientString.cs \
 	ObjCRuntime/NFloat.cs \
+	ObjCRuntime/ObjCMessageSendArguments.cs \
 	ObjCRuntime/ObjCSuper.cs \
 	ObjCRuntime/ObjectiveCFrameworkAttribute.cs \
 	ObjCRuntime/ObsoleteConstants.cs \

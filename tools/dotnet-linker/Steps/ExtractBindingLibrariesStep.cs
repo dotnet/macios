@@ -53,7 +53,7 @@ namespace Xamarin.Linker {
 					var item = new MSBuildItem (
 						fw,
 						new Dictionary<string, string> {
-							{ "IsWeak", "true " },
+							{ "IsWeak", "true" },
 							{ "Assembly", asm.Identity },
 						}
 					);

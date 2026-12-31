@@ -3540,7 +3540,8 @@ namespace Metal {
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
 		[Abstract, Export ("setDepthStencilState:")]
-		void SetDepthStencilState ([NullAllowed] IMTLDepthStencilState depthStencilState);
+		// Keep null rejected: macOS 15 Metal drivers crash despite the nullable native contract.
+		void SetDepthStencilState (IMTLDepthStencilState depthStencilState);
 
 		/// <param name="referenceValue">To be added.</param>
 		/// <summary>To be added.</summary>

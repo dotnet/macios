@@ -43,9 +43,7 @@ namespace MonoTouchFixtures.Metal {
 				Assert.DoesNotThrow (() => encoder.SetVertexSamplerState (null, 0), "Vertex sampler");
 				Assert.DoesNotThrow (() => encoder.SetFragmentSamplerState (null, 0, float.MaxValue, 0), "Fragment sampler with LOD clamps");
 				Assert.DoesNotThrow (() => encoder.SetVertexSamplerState (null, 0, float.MaxValue, 0), "Vertex sampler with LOD clamps");
-				// macOS 15 Metal drivers crash on nil despite the nullable native contract.
-				if (!(OperatingSystem.IsMacOS () || OperatingSystem.IsMacCatalyst ()) || NSProcessInfo.ProcessInfo.OperatingSystemVersion.Major != 15)
-					Assert.DoesNotThrow (() => encoder.SetDepthStencilState (null), "Depth stencil state");
+				Assert.Throws<ArgumentNullException> (() => encoder.SetDepthStencilState (null), "Depth stencil state is required");
 				Assert.Throws<ArgumentNullException> (() => encoder.SetRenderPipelineState (null), "Render pipeline state is required");
 			} finally {
 				encoder.EndEncoding ();

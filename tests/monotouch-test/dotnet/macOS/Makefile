@@ -18,6 +18,7 @@ include ../shared.mk
 TARGETS=prepare
 
 LOGFILENAME:=$(TMPDIR)/monotouch-test/$(shell date +%Y-%m-%d--%H:%M:%S).log
+UNIVERSAL_BUILD_ARGUMENTS="/p:RuntimeIdentifiers=osx-x64;osx-arm64"
 
 run: export RUNTIMEIDENTIFIER=
 run: export RUNTIMEIDENTIFIERS=
@@ -33,14 +34,14 @@ build: $(TARGETS)
 build-specific:
 	$(Q) rm -rf $(TOP)/tests/monotouch-test/dotnet/macOS/bin $(TOP)/tests/monotouch-test/dotnet/macOS/obj
 	$(Q) echo "BUILD    monotouch-test.csproj (binlog: $(abspath $@.binlog))"
-	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(BUILD_PARAMETERS) /p:UseMonoRuntime=false "/p:RuntimeIdentifiers=osx-x64;osx-arm64" $(DOTNET_BUILD_VERBOSITY)
+	$(Q) $(DOTNET) build $(TOP)/tests/monotouch-test/dotnet/macOS/monotouch-test.csproj "/bl:$(abspath $@.binlog)" $(BUILD_PARAMETERS) $(BUILD_ARGUMENTS) /p:UseMonoRuntime=false $(if $(BUILD_ARGUMENTS),,$(UNIVERSAL_BUILD_ARGUMENTS)) $(DOTNET_BUILD_VERBOSITY)
 
 exec: $(TARGETS)
-	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/Debug/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"
+	$(Q) echo "Running monotouch-test: $(COLOR_GRAY)$(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/*/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS)$(COLOR_CLEAR)"
 	$(Q) echo "Writing output to: $(COLOR_GRAY)$(LOGFILENAME)$(COLOR_CLEAR)"
 	$(Q) mkdir -p "$(dir $(LOGFILENAME))"
 	$(Q) echo "VM: CoreCLR" > "$(LOGFILENAME)"
-	$(Q) if ! $(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/Debug/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS) >> "$(LOGFILENAME)" 2>&1 ; then \
+	$(Q) if ! $(abspath $(TOP)/tests/monotouch-test/dotnet/macOS/bin/*/$(DOTNET_TFM)-macos/monotouchtest.app/Contents/MacOS/monotouchtest) $(ARGUMENTS) >> "$(LOGFILENAME)" 2>&1 ; then \
 		echo "❌ Test run failed"; \
 		grep "[[]FAIL[]]" "$(LOGFILENAME)"; \
 		grep "Tests run:" "$(LOGFILENAME)"; \

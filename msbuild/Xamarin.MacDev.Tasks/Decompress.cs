@@ -108,7 +108,7 @@ namespace Xamarin.MacDev {
 
 			var resourcePath = Path.GetFullPath (decompressedResource).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 			var extractionPath = Path.GetFullPath (decompressionDir).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-			var stampFile = resourcePath + ".stamp";
+			var stampFile = Path.GetFullPath (decompressedResource.TrimEnd ('\\', '/') + ".stamp");
 			var stampDirectory = resourcePath == extractionPath ? (Path.GetDirectoryName (stampFile) ?? decompressionDir) : decompressionDir;
 
 			var upToDate = FileCopier.IsUptodate (task, zip, stampFile, check_stamp: false);
@@ -143,12 +143,13 @@ namespace Xamarin.MacDev {
 				}
 			}
 
-			if (resourcePath != extractionPath && !GetOwnedFiles.IsOwnedPath (decompressionDir, resourcePath)) {
+			if (resourcePath != extractionPath && !GetOwnedFiles.IsOwnedPath (decompressionDir, resourcePath, allowSymlink: true)) {
 				log.LogMessage (MessageImportance.Low, MSBStrings.SkippingUnownedFile, resourcePath);
 			} else if (File.Exists (resourcePath)) {
 				createdFiles.Add (resourcePath);
 			} else if (Directory.Exists (resourcePath)) {
-				CollectCreatedFiles (resourcePath, createdFiles);
+				if ((File.GetAttributes (resourcePath) & FileAttributes.ReparsePoint) == 0)
+					CollectCreatedFiles (resourcePath, createdFiles);
 			} else {
 				log.LogWarning (7279, null, MSBStrings.W7279 /* The extracted file or directory '{0}' could not be found. */, decompressedResource);
 			}
@@ -160,12 +161,12 @@ namespace Xamarin.MacDev {
 		{
 			foreach (var entry in Directory.EnumerateFileSystemEntries (directory)) {
 				var attributes = File.GetAttributes (entry);
-				if ((attributes & FileAttributes.ReparsePoint) != 0)
-					continue;
-				if ((attributes & FileAttributes.Directory) != 0)
-					CollectCreatedFiles (entry, createdFiles);
-				else
+				if ((attributes & FileAttributes.Directory) != 0) {
+					if ((attributes & FileAttributes.ReparsePoint) == 0)
+						CollectCreatedFiles (entry, createdFiles);
+				} else {
 					createdFiles.Add (entry);
+				}
 			}
 		}
 

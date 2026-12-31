@@ -177,9 +177,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (engine.Logger.WarningsEvents.Count, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 		}
 
-		[TestCase (false)]
-		[TestCase (true)]
-		public void ExtractedFilesDoNotFollowSymlinks (bool absoluteLink)
+		[TestCase (false, "Test.framework")]
+		[TestCase (true, "Test.framework")]
+		[TestCase (false, "")]
+		public void ExtractedFilesDoNotFollowSymlinks (bool absoluteLink, string resource)
 		{
 			if (OperatingSystem.IsWindows ())
 				Assert.Ignore ("Archive symlinks require unzip.");
@@ -210,12 +211,13 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var task = CreateTask<Unzip> ();
 			task.ZipFilePath = new TaskItem (archive);
 			task.ExtractionPath = Path.Combine (tmpdir, "obj");
-			task.Resource = "Test.framework";
-			var stamp = Path.Combine (task.ExtractionPath, "Test.framework.stamp");
+			task.Resource = resource;
+			var stamp = resource.Length == 0 ? task.ExtractionPath + ".stamp" : Path.Combine (task.ExtractionPath, "Test.framework.stamp");
 			var binary = Path.Combine (task.ExtractionPath, "Test.framework/Versions/A/Test");
+			var binaryLink = Path.Combine (task.ExtractionPath, "Test.framework/Test");
 			for (var i = 0; i < 2; i++) {
 				ExecuteTask (task);
-				Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (new [] { stamp, binary }), $"Files from extraction {i}");
+				Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (new [] { stamp, binary, binaryLink }), $"Files from extraction {i}");
 				File.SetLastWriteTimeUtc (stamp, DateTime.UtcNow.AddMinutes (1));
 			}
 			foreach (var file in task.TouchedFiles)
@@ -252,7 +254,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			task.Resource = resource;
 			ExecuteTask (task);
 
-			var expected = resource.TrimEnd ('/') == "Alias.framework" ? new [] { stamp } : Array.Empty<string> ();
+			string [] expected = resource.TrimEnd ('/') == "Alias.framework" ? new [] { stamp } : [];
 			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Is.EquivalentTo (expected), "No paths through the symlink are owned");
 			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "External resource remains intact");
 		}
@@ -276,8 +278,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Directory.CreateSymbolicLink (Path.Combine (obj, "Alias"), external);
 			var ownedFile = Path.Combine (obj, "owned");
 			File.WriteAllText (ownedFile, "owned");
+			var ownedLink = Path.Combine (obj, "sentinel-link");
+			File.CreateSymbolicLink (ownedLink, sentinel);
 			var cleanFile = managedList ? "Test.FileListAbsolute.txt" : "Test.proj.AppleFileListAbsolute.txt";
-			File.WriteAllLines (Path.Combine (obj, cleanFile), new [] { ownedFile, Path.Combine (obj, "Alias", "sentinel"), sentinel });
+			File.WriteAllLines (Path.Combine (obj, cleanFile), new [] { ownedFile, ownedLink, Path.Combine (obj, "Alias", "sentinel"), sentinel });
 
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			root.FullPath = Path.Combine (tmpdir, "Test.proj");
@@ -295,7 +299,10 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Assert.That (project.Build ("TestClean", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
 			Assert.That (File.Exists (ownedFile), Is.False, "Owned output is cleaned");
+			Assert.That (new FileInfo (ownedLink).LinkTarget, Is.Null, "Cleanup removes the link, not its target");
 			Assert.That (File.ReadAllText (sentinel), Is.EqualTo ("preserve"), "Persisted entries cannot delete external files");
+			if (managedList)
+				Assert.That (File.ReadAllLines (Path.Combine (obj, cleanFile)), Is.EqualTo (new [] { sentinel }), "Other output directories retain their bookkeeping");
 		}
 
 		// single arch request (subset are fine)

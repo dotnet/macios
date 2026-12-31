@@ -16,24 +16,20 @@ using Xamarin.Messaging.Build.Client;
 
 namespace Xamarin.MacDev.Tasks {
 	public class GetOwnedFiles : XamarinTask, ITaskCallback {
-		[Required]
-		public ITaskItem [] Files { get; set; } = [];
+		public ITaskItem []? Files { get; set; }
 
 		[Required]
 		public ITaskItem [] Directories { get; set; } = [];
 
 		[Output]
-		public ITaskItem [] OwnedFiles { get; set; } = [];
+		public ITaskItem []? OwnedFiles { get; set; }
 
 		public override bool Execute ()
 		{
-			if (ShouldExecuteRemotely ())
-				return ExecuteRemotely ();
-
 			var ownedFiles = new List<ITaskItem> ();
-			foreach (var file in Files) {
+			foreach (var file in Files ?? []) {
 				var path = Path.GetFullPath (file.ItemSpec);
-				if (Directories.Any (directory => IsOwnedPath (directory.ItemSpec, path))) {
+				if (Directories.Any (directory => IsOwnedPath (directory.ItemSpec, path, allowSymlink: true))) {
 					var item = new TaskItem (file);
 					item.ItemSpec = path;
 					ownedFiles.Add (item);
@@ -42,10 +38,17 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 			OwnedFiles = ownedFiles.ToArray ();
+			if (ShouldExecuteRemotely ()) {
+				var client = BuildConnection.GetAsync (BuildEngine4).Result.GetClient (SessionId);
+				if (client.IsConnected) {
+					Files = OwnedFiles;
+					return ExecuteRemotely ();
+				}
+			}
 			return !Log.HasLoggedErrors;
 		}
 
-		internal static bool IsOwnedPath (string directory, string path)
+		internal static bool IsOwnedPath (string directory, string path, bool allowSymlink = false)
 		{
 			var root = Path.GetFullPath (directory).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 			path = Path.GetFullPath (path).TrimEnd (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -56,6 +59,8 @@ namespace Xamarin.MacDev.Tasks {
 			var current = root;
 			foreach (var component in path.Substring (root.Length).Split (Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)) {
 				current = Path.Combine (current, component);
+				if (allowSymlink && string.Equals (current, path, comparison))
+					return true;
 				try {
 					if ((File.GetAttributes (current) & FileAttributes.ReparsePoint) != 0)
 						return false;

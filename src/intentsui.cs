@@ -17,32 +17,32 @@ using UIKit;
 
 namespace IntentsUI {
 
+	/// <summary>Identifies the context for an intent extension's hosted view.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INUIHostedViewContext : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>A Siri result snippet.</summary>
 		SiriSnippet,
-		/// <summary>To be added.</summary>
+		/// <summary>A place card in Maps.</summary>
 		MapsCard,
 	}
 
+	/// <summary>Describes the user interaction the hosted view should represent.</summary>
 	[NoMac]
 	[Native]
 	public enum INUIInteractiveBehavior : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The hosted view has no additional interaction.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers navigation to another view, for example with a chevron.</summary>
 		NextView,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers an action that leaves the current context, for example by launching an app.</summary>
 		Launch,
-		/// <summary>To be added.</summary>
+		/// <summary>Offers a follow-on action within the current context.</summary>
 		GenericAction,
 	}
 
 	/// <summary>Enumerates the visual styles of an add-to-Siri button.</summary>
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum INUIAddVoiceShortcutButtonStyle : ulong {
 		/// <summary>A white button.</summary>
@@ -54,19 +54,15 @@ namespace IntentsUI {
 		/// <summary>A black button with an outline.</summary>
 		BlackOutline,
 		/// <summary>A button whose color matches the current appearance (light or dark).</summary>
-		[MacCatalyst (13, 1)]
 		Automatic,
 		/// <summary>A button with an outline whose color matches the current appearance (light or dark).</summary>
-		[MacCatalyst (13, 1)]
 		AutomaticOutLine,
 	}
 
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	delegate void INUIHostedViewControllingConfigureViewHandler (bool success, NSSet<INParameter> configuredParameters, CGSize desiredSize);
 
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface INUIHostedViewControlling {
 		/// <param name="interaction">To be added.</param>
@@ -84,14 +80,12 @@ namespace IntentsUI {
 		/// <param name="completionHandler">To be added.</param>
 		/// <summary>To be added.</summary>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("configureViewForParameters:ofInteraction:interactiveBehavior:context:completion:")]
 		void ConfigureView (NSSet<INParameter> parameters, INInteraction interaction, INUIInteractiveBehavior interactiveBehavior, INUIHostedViewContext context, INUIHostedViewControllingConfigureViewHandler completionHandler);
 	}
 
 	/// <summary>Interface for presenting custom map and Siri content.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Category]
 	[BaseType (typeof (NSExtensionContext))]
 	interface NSExtensionContext_INUIHostedViewControlling {
@@ -111,13 +105,11 @@ namespace IntentsUI {
 		/// <summary>To be added.</summary>
 		/// <returns>To be added.</returns>
 		/// <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Export ("interfaceParametersDescription")]
 		string GetInterfaceParametersDescription ();
 	}
 
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface INUIHostedViewSiriProviding {
 
@@ -131,7 +123,6 @@ namespace IntentsUI {
 		bool DisplaysPaymentTransaction { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 #if MONOMAC
 	[BaseType (typeof (NSViewController))]
 #else
@@ -154,14 +145,12 @@ namespace IntentsUI {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
-		[MacCatalyst (13, 4)]
 		[Export ("initWithShortcut:")]
 		NativeHandle Constructor (INShortcut shortcut);
 	}
 
 	interface IINUIAddVoiceShortcutViewControllerDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface INUIAddVoiceShortcutViewControllerDelegate {
@@ -183,7 +172,6 @@ namespace IntentsUI {
 		void DidCancel (INUIAddVoiceShortcutViewController controller);
 	}
 
-	[MacCatalyst (13, 1)]
 #if MONOMAC
 	[BaseType (typeof (NSViewController))]
 #else
@@ -206,14 +194,12 @@ namespace IntentsUI {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
 
-		[MacCatalyst (13, 4)]
 		[Export ("initWithVoiceShortcut:")]
 		NativeHandle Constructor (INVoiceShortcut voiceShortcut);
 	}
 
 	interface IINUIEditVoiceShortcutViewControllerDelegate { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface INUIEditVoiceShortcutViewControllerDelegate {
@@ -245,7 +231,6 @@ namespace IntentsUI {
 
 	/// <summary>A button that is used to add a Siri shortcut.</summary>
 	[NoTV]
-	[MacCatalyst (13, 1)]
 #if MONOMAC
 	[BaseType (typeof (NSButton))]
 #else
@@ -254,7 +239,6 @@ namespace IntentsUI {
 	[DisableDefaultCtor]
 	interface INUIAddVoiceShortcutButton {
 
-		[MacCatalyst (13, 4)]
 		[Export ("initWithStyle:")]
 		[DesignatedInitializer]
 		NativeHandle Constructor (INUIAddVoiceShortcutButtonStyle style);
@@ -275,11 +259,9 @@ namespace IntentsUI {
 		[NullAllowed, Export ("shortcut", ArgumentSemantic.Strong)]
 		INShortcut Shortcut { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("cornerRadius", ArgumentSemantic.Assign)]
 		nfloat CornerRadius { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("setStyle:")]
 		void SetStyle (INUIAddVoiceShortcutButtonStyle style);
 	}
@@ -287,7 +269,6 @@ namespace IntentsUI {
 	interface IINUIAddVoiceShortcutButtonDelegate { }
 
 	[NoTV]
-	[MacCatalyst (13, 1)]
 	[Protocol, Model]
 	[BaseType (typeof (NSObject))]
 	interface INUIAddVoiceShortcutButtonDelegate {

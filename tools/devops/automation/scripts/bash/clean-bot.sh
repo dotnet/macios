@@ -139,9 +139,10 @@ oldXcodes=(
 	"/Applications/Xcode_13.0.0-beta3.app"
 )
 
-# remove wrongly added .xip files under /Applications, confuses provisionator and 
+# remove wrongly added .xip and .aea files under /Applications, confuses provisionator and
 # are not needed and wrong
 sudo rm -Rf /Applications/*.xip
+sudo rm -Rf /Applications/*.aea
 
 # pick the current selected xcode to make sure we do not remove it.
 XCODE_SELECT=$(xcode-select -p)
@@ -163,7 +164,6 @@ DIR="$(dirname "${BASH_SOURCE[0]}")"
 # Remove legacy Xamarin/MonoTouch stuff
 sudo rm -Rf /Developer/MonoTouch
 sudo rm -Rf /Library/Frameworks/Xamarin.iOS.framework
-sudo rm -Rf /Library/Frameworks/Xamarin.Mac.framework
 ls -R /Library/Frameworks
 
 echo "Clearing xcrun cache..."
@@ -171,3 +171,6 @@ xcrun -k
 
 # Print disk status after cleaning
 df -h
+
+# make sure the system clock is up-to-date with Apple's servers, otherwise we can get signing failures
+sudo sntp -sS time.apple.com || true

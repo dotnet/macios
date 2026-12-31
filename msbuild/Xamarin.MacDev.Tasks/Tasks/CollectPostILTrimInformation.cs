@@ -80,11 +80,11 @@ namespace Xamarin.MacDev.Tasks {
 				}
 			}
 
-			WriteSymbolsToFile (this, SurvivingNativeSymbolsFile, FilterToSurvivingNativeSymbols (survivingSymbols));
-			WriteSymbolsToFile (this, SurvivingClassesFile, FilterToClassSymbols (survivingSymbols));
+			WriteSymbolsToFile (this, GetFullPath (SurvivingNativeSymbolsFile), FilterToSurvivingNativeSymbols (survivingSymbols));
+			WriteSymbolsToFile (this, GetFullPath (SurvivingClassesFile), FilterToClassSymbols (survivingSymbols));
 		}
 
-		public static void WriteSymbolsToFile (XamarinTask task, string file, IEnumerable<string> unsortedSymbols)
+		internal static void WriteSymbolsToFile (XamarinTask task, AbsolutePath file, IEnumerable<string> unsortedSymbols)
 		{
 			// Write the combined results only if contents changed (sorted for stability).
 			var sorted = unsortedSymbols.OrderBy (s => s).ToArray ();

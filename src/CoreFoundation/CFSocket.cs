@@ -38,54 +38,51 @@ using CoreFoundation;
 namespace CoreFoundation {
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.DisableCallBacks(CoreFoundation.CFSocketCallBackType)" /> and <see cref="CoreFoundation.CFSocket.EnableCallBacks(CoreFoundation.CFSocketCallBackType)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	[Native]
 	// defined as CFOptionFlags (unsigned long [long] = nuint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketCallBackType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No callback.</summary>
 		NoCallBack = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when data is available to read or a new connection is waiting to be accepted. The data isn't read and the connection isn't accepted automatically.</summary>
 		ReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Accept new connections automatically and call back with the native handle of the new child socket. Only valid for listening sockets.</summary>
 		AcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Read incoming data in the background and call back with the data that was read.</summary>
 		DataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when a connection attempt made in the background completes, with an error code if it failed.</summary>
 		ConnectCallBack = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>Call back when the socket can accept more data to write.</summary>
 		WriteCallBack = 8,
 	}
 
 	// defined as CFIndex (long [long] = nint) - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	/// <summary>An enumeration whose values specify errors relating to <see cref="CoreFoundation.CFSocket" />s.</summary>
-	///     <remarks>To be added.</remarks>
 	[Native]
 	public enum CFSocketError : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The operation succeeded.</summary>
 		Success = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed.</summary>
 		Error = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation timed out.</summary>
 		Timeout = -2,
 	}
 
 	/// <summary>An enumeration whose values can be used with the <see cref="CoreFoundation.CFSocket.GetSocketFlags" /> and <see cref="CoreFoundation.CFSocket.SetSocketFlags(CoreFoundation.CFSocketFlags)" /> methods.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	// anonymous and typeless native enum - System/Library/Frameworks/CoreFoundation.framework/Headers/CFSocket.h
 	public enum CFSocketFlags {
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the read callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableReadCallBack = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the accept callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableAcceptCallBack = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the data callback automatically after it's called. Set by default.</summary>
 		AutomaticallyReenableDataCallBack = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>Re-enable the write callback automatically after it's called. Not set by default.</summary>
 		AutomaticallyReenableWriteCallBack = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>Don't read and clear the socket's pending error before calling the connect or write callbacks.</summary>
 		LeaveErrors = 64,
-		/// <summary>To be added.</summary>
+		/// <summary>Close the native socket when the socket object is invalidated. Set by default.</summary>
 		CloseOnInvalidate = 128,
 	}
 
@@ -472,14 +469,13 @@ namespace CoreFoundation {
 																	   delegate* unmanaged<IntPtr, nuint, IntPtr, IntPtr, IntPtr, void> callout,
 																	   CFSocketContext* context, double timeout);
 
-		/// <param name="family">To be added.</param>
-		///         <param name="type">To be added.</param>
-		///         <param name="proto">To be added.</param>
-		///         <param name="endpoint">To be added.</param>
-		///         <param name="timeout">Time to wait for the operation to complete.   If the value is negative, no wait takes place, and instead the operation takes place in the background.</param>
-		///         <summary>Creates a connected socket by specifying an address family, socket type, protocol type as well as the endpoint to connect to.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Creates a connected socket by specifying an address family, socket type, protocol type as well as the endpoint to connect to.</summary>
+		/// <param name="family">The address family.</param>
+		/// <param name="type">The socket type.</param>
+		/// <param name="proto">The protocol type.</param>
+		/// <param name="endpoint">The endpoint to connect to.</param>
+		/// <param name="timeout">The time, in seconds, to wait for the operation to complete. If the value is negative, no wait takes place, and instead the operation takes place in the background.</param>
+		/// <returns>The connected socket.</returns>
 		public static CFSocket CreateConnectedToSocketSignature (AddressFamily family, SocketType type,
 																 ProtocolType proto, IPEndPoint endpoint,
 																 double timeout)
@@ -594,10 +590,10 @@ namespace CoreFoundation {
 		[DllImport (Constants.CoreFoundationLibrary)]
 		extern static nint CFSocketSendData (IntPtr handle, IntPtr address, IntPtr data, double timeout);
 
-		/// <param name="data">To be added.</param>
-		///         <param name="timeout">Time to wait for the operation to complete.  </param>
-		///         <summary>Sends data over the socket.</summary>
-		///         <remarks>This method raises an exception <see cref="CoreFoundation.CFSocketException" /> if the sending buffer is full, or the timeout expires before the data is sent.</remarks>
+		/// <summary>Sends data over the socket.</summary>
+		/// <param name="data">The data to send.</param>
+		/// <param name="timeout">The time, in seconds, to wait for the operation to complete.</param>
+		/// <remarks>This method raises an exception <see cref="CoreFoundation.CFSocketException" /> if the sending buffer is full, or the timeout expires before the data is sent.</remarks>
 		public void SendData (byte [] data, double timeout)
 		{
 			using (var buffer = new CFDataBuffer (data)) {
@@ -805,20 +801,20 @@ namespace CoreFoundation {
 		[DllImport (Constants.CoreFoundationLibrary)]
 		extern static nint CFSocketConnectToAddress (IntPtr handle, IntPtr address, double timeout);
 
-		/// <param name="address">To be added.</param>
-		///         <param name="port">To be added.</param>
-		///         <param name="timeout">Time to wait for the operation to complete.   If the value is negative, no wait takes place, and instead the operation takes place in the background.</param>
-		///         <summary>Connects the socket to the specified IP address and port.</summary>
-		///         <remarks>This method throws a <see cref="CoreFoundation.CFSocketException" /> if the timeout expires before being able to complete the operation.</remarks>
+		/// <summary>Connects the socket to the specified IP address and port.</summary>
+		/// <param name="address">The IP address to connect to.</param>
+		/// <param name="port">The port to connect to.</param>
+		/// <param name="timeout">The time, in seconds, to wait for the operation to complete. If the value is negative, the operation takes place in the background without waiting.</param>
+		/// <remarks>This method throws a <see cref="CoreFoundation.CFSocketException" /> if the timeout expires before being able to complete the operation.</remarks>
 		public void Connect (IPAddress address, int port, double timeout)
 		{
 			Connect (new IPEndPoint (address, port), timeout);
 		}
 
-		/// <param name="endpoint">To be added.</param>
-		///         <param name="timeout">Time to wait for the operation to complete.   If the value is negative, no wait takes place, and instead the operation takes place in the background.</param>
-		///         <summary>Connects the socket to the specified endpoint.</summary>
-		///         <remarks>This method throws a <see cref="CoreFoundation.CFSocketException" /> if the timeout expires before being able to complete the operation.</remarks>
+		/// <summary>Connects the socket to the specified endpoint.</summary>
+		/// <param name="endpoint">The endpoint to connect to.</param>
+		/// <param name="timeout">The time, in seconds, to wait for the operation to complete. If the value is negative, the operation takes place in the background without waiting.</param>
+		/// <remarks>This method throws a <see cref="CoreFoundation.CFSocketException" /> if the timeout expires before being able to complete the operation.</remarks>
 		public void Connect (IPEndPoint endpoint, double timeout)
 		{
 			using (var address = new CFSocketAddress (endpoint)) {

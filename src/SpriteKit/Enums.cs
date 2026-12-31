@@ -87,11 +87,11 @@ namespace SpriteKit {
 		Multiply = 3,
 		/// <summary>The colors are multiplied and then doubled.</summary>
 		MultiplyX2 = 4,
-		/// <summary>The inverted source color is multiplied by the destination color, and the source color is added to the result..</summary>
+		/// <summary>The inverted source color is multiplied by the destination color, and the source color is added to the result.</summary>
 		Screen = 5,
 		/// <summary>The source color is used.</summary>
 		Replace = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The colors are multiplied, taking the source alpha value into account.</summary>
 		MultiplyAlpha = 7,
 	}
 
@@ -168,136 +168,131 @@ namespace SpriteKit {
 	}
 
 	/// <summary>Enumeration of valid types for <see cref="SpriteKit.SKAttribute" /> values.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKAttributeType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>No type.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A single 32-bit floating-point value.</summary>
 		Float = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of two 32-bit floating-point values.</summary>
 		VectorFloat2 = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of three 32-bit floating-point values.</summary>
 		VectorFloat3 = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of four 32-bit floating-point values.</summary>
 		VectorFloat4 = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>A single 16-bit (half-precision) floating-point value.</summary>
 		HalfFloat = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of two 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat2 = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of three 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat3 = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector of four 16-bit (half-precision) floating-point values.</summary>
 		VectorHalfFloat4 = 8,
 	}
 
 	/// <summary>Enumerates how a <see cref="SpriteKit.SKTileDefinition" /> kind may be rotated.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKTileDefinitionRotation : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image isn't rotated.</summary>
 		Angle0 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 90 degrees.</summary>
 		Angle90,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 180 degrees.</summary>
 		Angle180,
-		/// <summary>To be added.</summary>
+		/// <summary>The tile image is rotated by 270 degrees.</summary>
 		Angle270,
 	}
 
 	/// <summary>Enumerates supported tiling schemes.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKTileSetType : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Axis-aligned rectangular tiles placed in rows and columns at right angles to each other. This is the default.</summary>
 		Grid,
-		/// <summary>To be added.</summary>
+		/// <summary>Rectangular tiles that are rotated and scaled to give the appearance of a three-quarter perspective.</summary>
 		Isometric,
-		/// <summary>To be added.</summary>
+		/// <summary>Hexagonal tiles with a flat bottom.</summary>
 		HexagonalFlat,
-		/// <summary>To be added.</summary>
+		/// <summary>Hexagonal tiles with a pointed bottom.</summary>
 		HexagonalPointy,
 	}
 
 	/// <summary>Enumerates how neighboring tiles may be automatically placed.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKTileAdjacencyMask : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile above.</summary>
 		Up = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the upper right.</summary>
 		UpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the right.</summary>
 		Right = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the lower right.</summary>
 		LowerRight = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile below.</summary>
 		Down = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the lower left.</summary>
 		LowerLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the left.</summary>
 		Left = 1 << 6,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighboring tile to the upper left.</summary>
 		UpperLeft = 1 << 7,
-		/// <summary>To be added.</summary>
+		/// <summary>All eight neighboring tiles in a grid or isometric tile set.</summary>
 		All = Up | UpperRight | Right | LowerRight | Down | LowerLeft | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile above.</summary>
 		HexFlatUp = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the upper right.</summary>
 		HexFlatUpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the lower right.</summary>
 		HexFlatLowerRight = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile below.</summary>
 		HexFlatDown = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the lower left.</summary>
 		HexFlatLowerLeft = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, the neighboring tile to the upper left.</summary>
 		HexFlatUpperLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>In a flat hexagonal tile set, all six neighboring tiles.</summary>
 		HexFlatAll = HexFlatUp | HexFlatUpperRight | HexFlatLowerRight | HexFlatDown | HexFlatLowerLeft | HexFlatUpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the upper left.</summary>
 		HexPointyUpperLeft = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the upper right.</summary>
 		HexPointyUpperRight = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the right.</summary>
 		HexPointyRight = 1 << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the lower right.</summary>
 		HexPointyLowerRight = 1 << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the lower left.</summary>
 		HexPointyLowerLeft = 1 << 4,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, the neighboring tile to the left.</summary>
 		HexPointyLeft = 1 << 5,
-		/// <summary>To be added.</summary>
+		/// <summary>In a pointy hexagonal tile set, all six neighboring tiles.</summary>
 		HexPointyAll = HexPointyUpperLeft | HexPointyUpperRight | HexPointyRight | HexPointyLowerRight | HexPointyLowerLeft | HexPointyLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces up.</summary>
 		UpEdge = Right | LowerRight | Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the upper right.</summary>
 		UpperRightEdge = Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces right.</summary>
 		RightEdge = Down | LowerLeft | Left | UpperLeft | Up,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the lower right.</summary>
 		LowerRightEdge = Left | UpperLeft | Up,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces down.</summary>
 		DownEdge = Up | UpperRight | Right | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the lower left.</summary>
 		LowerLeftEdge = Up | UpperRight | Right,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces left.</summary>
 		LeftEdge = Up | UpperRight | Right | LowerRight | Down,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for an edge tile that faces the upper left.</summary>
 		UpperLeftEdge = Right | LowerRight | Down,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the upper right.</summary>
 		UpperRightCorner = Up | UpperRight | Right | LowerRight | Down | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the lower right.</summary>
 		LowerRightCorner = Up | UpperRight | Right | LowerRight | Down | LowerLeft | Left,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the lower left.</summary>
 		LowerLeftCorner = Up | Right | LowerRight | Down | LowerLeft | Left | UpperLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The neighbors required for a corner tile that faces the upper left.</summary>
 		UpperLeftCorner = Up | UpperRight | Right | Down | LowerLeft | Left | UpperLeft,
 	}
 
 	/// <summary>Enumerates the various ways a <see cref="SpriteKit.SKNode" /> may be focusable.</summary>
 	[NoMac]
-	[MacCatalyst (13, 1)]
 	[Native]
 	public enum SKNodeFocusBehavior : long {
 		/// <summary>The <see cref="SpriteKit.SKNode" /> is not focusable.</summary>

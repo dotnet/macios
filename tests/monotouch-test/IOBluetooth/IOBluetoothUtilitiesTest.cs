@@ -16,8 +16,8 @@ namespace MonoTouchFixtures.IOBluetooth {
 		[Test]
 		public void StructSizes ()
 		{
-			Assert.That (System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothDeviceAddress> (), Is.EqualTo (6), "BluetoothDeviceAddress");
-			Assert.That (System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothPinCode> (), Is.EqualTo (16), "BluetoothPinCode");
+			Assert.That (global::System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothDeviceAddress> (), Is.EqualTo (6), "BluetoothDeviceAddress");
+			Assert.That (global::System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothPinCode> (), Is.EqualTo (16), "BluetoothPinCode");
 		}
 
 		[Test]

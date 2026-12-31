@@ -29,7 +29,6 @@
 
   <PropertyGroup>
     <PackageOutputPath>$(NupkgPath)</PackageOutputPath>
-    <PackageVersion Condition="'$(PackageKind)' == 'ToolsManifest'">$(MlaunchNuGetVersion)</PackageVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(PackageKind)' == 'Platform'">
     <TargetFramework>$(_ApplePackageFramework)</TargetFramework>

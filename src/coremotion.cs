@@ -51,9 +51,8 @@ namespace CoreMotion {
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // will crash, see Extra.cs for compatibility stubs
 	interface CMLogItem : NSSecureCoding, NSCopying {
-		/// <summary>To be added.</summary>
-		///         <value>To be added.</value>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Gets the timestamp.</summary>
+		/// <value>The timestamp, in seconds.</value>
 		[Export ("timestamp")]
 		double Timestamp { get; }
 	}
@@ -924,15 +923,16 @@ namespace CoreMotion {
 		void StopAbsoluteAltitudeUpdates ();
 	}
 
+	/// <summary>Enumerates the authorization states for accessing motion data.</summary>
 	[Native]
 	public enum CMAuthorizationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user hasn't been asked for authorization yet.</summary>
 		NotDetermined = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Access is denied because of system-wide restrictions.</summary>
 		Restricted,
-		/// <summary>To be added.</summary>
+		/// <summary>The user denied access.</summary>
 		Denied,
-		/// <summary>To be added.</summary>
+		/// <summary>The user authorized access.</summary>
 		Authorized,
 	}
 
@@ -989,9 +989,8 @@ namespace CoreMotion {
 		[return: NullAllowed]
 		CMSensorDataList GetAccelerometerData (NSDate fromDate, NSDate toDate);
 
-		/// <param name="duration">To be added.</param>
-		///         <summary>Begins recording sensor data for <paramref name="duration" /> seconds.</summary>
-		///         <remarks>To be added.</remarks>
+		/// <summary>Begins recording sensor data for <paramref name="duration" /> seconds.</summary>
+		/// <param name="duration">The duration, in seconds.</param>
 		[Export ("recordAccelerometerForDuration:")]
 		void RecordAccelerometer (double duration);
 
@@ -1003,12 +1002,13 @@ namespace CoreMotion {
 		CMAuthorizationStatus AuthorizationStatus { get; }
 	}
 
+	/// <summary>Enumerates the transitions in the user's walking or running activity that a pedometer reports.</summary>
 	[NoTV]
 	[Native]
 	public enum CMPedometerEventType : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The user paused their activity.</summary>
 		Pause,
-		/// <summary>To be added.</summary>
+		/// <summary>The user resumed their activity.</summary>
 		Resume,
 	}
 
@@ -1135,6 +1135,8 @@ namespace CoreMotion {
 		[Export ("authorizationStatus")]
 		CMAuthorizationStatus AuthorizationStatus { get; }
 
+		/// <summary>Monitors movement symptoms for the specified duration.</summary>
+		/// <param name="durationInSeconds">The duration, in seconds.</param>
 		[Export ("monitorKinesiasForDuration:")]
 		void MonitorKinesias (double durationInSeconds);
 
@@ -1185,7 +1187,9 @@ namespace CoreMotion {
 		NotEntitled,
 		/// <summary>The app is not currently authorized to access motion data.</summary>
 		NotAuthorized,
+		/// <summary>The data was <see langword="null" />.</summary>
 		NilData,
+		/// <summary>The size was invalid.</summary>
 		Size,
 	}
 

@@ -137,7 +137,7 @@ namespace UIKit {
 	///
 	/// // Create new descriptor
 	/// var removedSnowmanDescriptor = originalDescriptor.CreateWithAttributes (new UIFontAttributes () {
-	///	    CharacterSet =  originalCharSet
+	///	    CharacterSet =  charSetCopy
 	/// });
 	///
 	/// // Create the font and set it on our label

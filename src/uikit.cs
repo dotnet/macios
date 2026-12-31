@@ -34287,7 +34287,7 @@ namespace UIKit {
 	}
 
 	/// <summary>System font widths used when creating a font.</summary>
-	[TV (16, 0), iOS (16, 0)]
+	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
 	[BackingFieldType (typeof (nfloat))]
 	public enum UIFontWidth {
 		/// <summary>A condensed font width.</summary>

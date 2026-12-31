@@ -266,8 +266,10 @@ namespace Xamarin.Tests {
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchRunArguments", out var mlaunchRunArguments))
 				Assert.Fail ("Could not find the property 'MlaunchRunArguments' in the binlog.");
 
-			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath))
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "MlaunchPath", out var mlaunchPath)) {
 				Assert.Fail ("Could not find the property 'MlaunchPath' in the binlog.");
+				return;
+			}
 			Assert.That (mlaunchPath, Does.Exist, "mlaunch existence");
 
 			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "RunCommand", out var runCommand))
@@ -286,8 +288,14 @@ namespace Xamarin.Tests {
 			Assert.That (mlaunchRunArguments, Does.Match (expectedArguments.ToString ()), "arguments");
 
 			var scriptContents = File.ReadAllText (outputPath).Trim ('\n');
-			var expectedScriptContents = $"'{mlaunchPath}' " + expectedArguments.ToString ();
-			Assert.That (scriptContents, Does.Match (expectedScriptContents), "Script contents");
+			var expectedScriptContents = new StringBuilder ();
+			expectedScriptContents.Append ($"^{Regex.Escape (StringUtils.QuoteForShell (mlaunchPath))} ");
+			expectedScriptContents.Append (isSim ? "'--launchsim' " : "'--launchdev' ");
+			expectedScriptContents.Append (Regex.Escape (StringUtils.QuoteForShell (appPath + "/")));
+			if (isSim)
+				expectedScriptContents.Append ($" '--device' '{device}'");
+			expectedScriptContents.Append (" '--wait-for-exit:true'$");
+			Assert.That (scriptContents, Does.Match (expectedScriptContents.ToString ()), "Script contents");
 		}
 
 		[Test]

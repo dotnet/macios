@@ -32,6 +32,7 @@ namespace Xamarin.MacDev.Tasks {
 		public ITaskItem [] EnvironmentVariables { get; set; } = Array.Empty<ITaskItem> ();
 		public string Help { get; set; } = string.Empty;
 		public string LaunchApp { get; set; } = string.Empty;
+		public string RunScriptPath { get; set; } = string.Empty;
 		public string InstallApp { get; set; } = string.Empty;
 		public bool CaptureOutput { get; set; } // Set to true to capture output. If StandardOutput|ErrorPath is not set, write to the current terminal's stdout/stderr (requires WaitForExit)
 		public string StandardOutputPath { get; set; } = string.Empty; // Set to a path to capture output there
@@ -47,6 +48,9 @@ namespace Xamarin.MacDev.Tasks {
 
 		[Output]
 		public string MlaunchArguments { get; set; } = string.Empty;
+
+		[Output]
+		public string? MlaunchShellCommand { get; set; }
 
 		public IPhoneDeviceType DeviceType {
 			get {
@@ -390,7 +394,7 @@ namespace Xamarin.MacDev.Tasks {
 			Log.LogError (7258, null, MSBStrings.E7258, sb.ToString ().TrimEnd ()); // No applicable and available devices found.{0}
 		}
 
-		protected string GenerateCommandLineCommands ()
+		List<string> GetArguments ()
 		{
 			var sb = new List<string> ();
 			string? selectedSimulator = null;
@@ -475,8 +479,9 @@ namespace Xamarin.MacDev.Tasks {
 			foreach (var arg in AdditionalArguments)
 				sb.Add (arg.ItemSpec);
 
-			return StringUtils.FormatArguments (sb);
+			return sb;
 		}
+
 
 		static string GetTerminalName (int fd)
 		{
@@ -552,8 +557,27 @@ namespace Xamarin.MacDev.Tasks {
 				return false;
 			}
 
-			MlaunchArguments = GenerateCommandLineCommands ();
+			var arguments = GetArguments ();
+			MlaunchArguments = StringUtils.FormatArguments (arguments);
+			if (!string.IsNullOrEmpty (LaunchApp)) {
+				MlaunchShellCommand = StringUtils.FormatArgumentsForShell (new [] { MlaunchPath }.Concat (arguments).ToArray ());
+				if (!string.IsNullOrEmpty (RunScriptPath))
+					WriteRunScript (MlaunchShellCommand);
+			}
 			return !Log.HasLoggedErrors;
+		}
+
+		// Write the script here instead of with WriteLinesToFile, because MSBuild would turn backslashes in the command into slashes.
+		void WriteRunScript (string command)
+		{
+			var path = GetFullPath (RunScriptPath);
+			var contents = command + "\n";
+			if (File.Exists (path) && File.ReadAllText (path) == contents)
+				return;
+			var directory = Path.GetDirectoryName (path);
+			if (!string.IsNullOrEmpty (directory))
+				Directory.CreateDirectory (directory);
+			File.WriteAllText (path, contents);
 		}
 
 		public void Cancel ()

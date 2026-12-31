@@ -169,6 +169,7 @@
 			EnvironmentVariables="@(MlaunchEnvironmentVariables)"
 			LaunchApp="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_AppBundlePath)'))"
 			MlaunchPath="$(MlaunchPath)"
+			RunScriptPath="$(MlaunchRunScript)"
 			SdkIsSimulator="$(_SdkIsSimulator)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkVersion="$(_SdkVersion)"
@@ -178,25 +179,25 @@
 			WaitForExit="$(_MlaunchWaitForExit)"
 		>
 			<Output TaskParameter="MlaunchArguments" PropertyName="MlaunchRunArguments" />
+			<Output TaskParameter="MlaunchShellCommand" PropertyName="_MlaunchRunShellCommand" />
 		</GetMlaunchArguments>
 
-		<WriteLinesToFile
-			File="$(MlaunchRunScript)"
-			Lines="'$(MlaunchPath)' $(MlaunchRunArguments)"
-			Overwrite="true"
-			WriteOnlyWhenDifferent="true"
-			Condition="'$(MlaunchRunScript)' != ''"
-			 />
-
 		<PropertyGroup>
-			<RunCommand>$(MlaunchPath)</RunCommand>
-			<RunArguments>$(MlaunchRunArguments) -- </RunArguments>
+			<_MlaunchRunCommand>$(MlaunchPath)</_MlaunchRunCommand>
+			<_MlaunchRunArguments>$(MlaunchRunArguments) -- </_MlaunchRunArguments>
+			<RunCommand>$(_MlaunchRunCommand)</RunCommand>
+			<RunArguments>$(_MlaunchRunArguments)</RunArguments>
 		</PropertyGroup>
 	</Target>
 
 	<!-- The .NET SDK invokes DeployToDevice and ComputeRunArguments separately, but direct Run target invocations need both. -->
 	<Target Name="Run" DependsOnTargets="DeployToDevice;ComputeRunArguments">
-		<Exec Command="$(RunCommand) $(RunArguments)" WorkingDirectory="$(RunWorkingDirectory)" />
+		<PropertyGroup>
+			<!-- Keep explicit RunCommand or RunArguments overrides and the command set by ShowRunHelp. -->
+			<_RunShellCommand>$(RunCommand) $(RunArguments)</_RunShellCommand>
+			<_RunShellCommand Condition="'$(_MlaunchRunShellCommand)' != '' And $([System.String]::Equals('$(RunCommand)', '$(_MlaunchRunCommand)')) And $([System.String]::Equals('$(RunArguments)', '$(_MlaunchRunArguments)'))">$(_MlaunchRunShellCommand) --</_RunShellCommand>
+		</PropertyGroup>
+		<Exec Command="$(_RunShellCommand)" WorkingDirectory="$(RunWorkingDirectory)" />
 	</Target>
 
 	<!-- This is only needed for mobile platforms, RunCommand and RunArguments are defined for macOS in Microsoft.macOS.Sdk.targets. -->

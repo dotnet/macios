@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.IO.Enumeration;
 using System.Xml.Linq;
 
 namespace Xamarin.Tests {
@@ -425,8 +426,17 @@ namespace Xamarin.Tests {
 			var cleanedDirectories = new [] { "actool", "ibtool", "ibtool-link", "ibtool-manifests", "coremlc", "metal", "optimized", "scntool", "TextureAtlas" };
 			var cleanedFiles = new [] { "codesign.items", "codesign-bundle.items", "postprocessing.items" };
 			var unrecorded = new List<string> ();
+			var enumerationOptions = new EnumerationOptions {
+				AttributesToSkip = 0,
+				IgnoreInaccessible = false,
+				RecurseSubdirectories = true,
+			};
 			foreach (var directory in new [] { binDirectory, objDirectory }) {
-				foreach (var file in Directory.GetFiles (directory, "*", SearchOption.AllDirectories)) {
+				var files = new FileSystemEnumerable<string> (directory, (ref FileSystemEntry entry) => entry.ToFullPath (), enumerationOptions) {
+					ShouldIncludePredicate = (ref FileSystemEntry entry) => !entry.IsDirectory,
+					ShouldRecursePredicate = (ref FileSystemEntry entry) => (entry.Attributes & FileAttributes.ReparsePoint) == 0,
+				};
+				foreach (var file in files) {
 					var relativePath = Path.GetRelativePath (directory, file);
 					var parts = relativePath.Split (Path.DirectorySeparatorChar);
 					if (directory == binDirectory && parts.Any (v => v.EndsWith (".app", StringComparison.Ordinal)))

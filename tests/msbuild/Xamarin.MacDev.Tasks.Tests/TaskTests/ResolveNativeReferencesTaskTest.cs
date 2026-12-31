@@ -195,12 +195,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 				zip.CreateEntry ("Test.framework/");
 				using (var writer = new StreamWriter (zip.CreateEntry ("Test.framework/Versions/A/Test").Open ()))
 					writer.Write ("owned");
-				foreach (var link in new [] { "External", "Versions/Current", "Test", "Cycle" }) {
+				foreach (var link in new [] { "Versions/Current", "Test", "Cycle" }) {
 					var entry = zip.CreateEntry ("Test.framework/" + link);
 					entry.ExternalAttributes = unchecked ((int) 0xa1ff0000);
 					using var writer = new StreamWriter (entry.Open ());
 					writer.Write (link switch {
-						"External" => absoluteLink ? external : "../../external",
 						"Versions/Current" => "A",
 						"Test" => "Versions/Current/Test",
 						_ => ".",
@@ -212,6 +211,9 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			task.ZipFilePath = new TaskItem (archive);
 			task.ExtractionPath = Path.Combine (tmpdir, "obj");
 			task.Resource = resource;
+			var framework = Path.Combine (task.ExtractionPath, "Test.framework");
+			Directory.CreateDirectory (framework);
+			Directory.CreateSymbolicLink (Path.Combine (framework, "External"), absoluteLink ? external : "../../external");
 			var stamp = resource.Length == 0 ? task.ExtractionPath + ".stamp" : Path.Combine (task.ExtractionPath, "Test.framework.stamp");
 			var binary = Path.Combine (task.ExtractionPath, "Test.framework/Versions/A/Test");
 			var binaryLink = Path.Combine (task.ExtractionPath, "Test.framework/Test");
@@ -283,6 +285,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var cleanFile = managedList ? "Test.FileListAbsolute.txt" : "Test.proj.AppleFileListAbsolute.txt";
 			File.WriteAllLines (Path.Combine (obj, cleanFile), new [] { ownedFile, ownedLink, Path.Combine (obj, "Alias", "sentinel"), sentinel });
 
+			Engine.ProjectCollection.AddToolset (new Toolset ("Current", Configuration.EvaluateVariable ("DOTNET_SDK_DIR"), Engine.ProjectCollection, null));
 			var root = ProjectRootElement.Create (Engine.ProjectCollection);
 			root.FullPath = Path.Combine (tmpdir, "Test.proj");
 			var properties = root.AddPropertyGroup ();

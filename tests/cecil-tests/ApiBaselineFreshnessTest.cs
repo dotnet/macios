@@ -31,8 +31,7 @@ namespace Cecil.Tests {
 			"https://packagefeedproxy.microsoft.io/nuget/v3/index.json",
 		];
 
-		record Baseline (string Text, Version DotNet, Version Sdk, Version Package)
-		{
+		record Baseline (string Text, Version DotNet, Version Sdk, Version Package) {
 			public (Version, Version, Version) Key => (DotNet, Sdk, Package);
 		}
 

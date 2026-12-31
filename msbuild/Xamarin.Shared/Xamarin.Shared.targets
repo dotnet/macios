@@ -3779,6 +3779,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 			<Output TaskParameter="CompiledProductDefinition" PropertyName="_CompiledProductDefinition" />
 		</CompileProductDefinition>
+		<ItemGroup>
+			<FileWrites Include="$(_CompiledProductDefinition)" />
+		</ItemGroup>
 	</Target>
 
 	<PropertyGroup>
@@ -3791,10 +3794,70 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</_CreateInstallerDependsOn>
 	</PropertyGroup>
 
-	<Target Name="_CreateInstaller" Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'" DependsOnTargets="$(_CreateInstallerDependsOn)">
+	<Target Name="_PrepareInstaller" Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'" DependsOnTargets="$(_CreateInstallerDependsOn)">
+		<ReadAppManifest
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true' And '$(PkgPackagePath)' == ''"
+			AppManifest="$(_AppBundleManifestPath)"
+			DisableMinimumOSVersion="true"
+			SdkDevPath="$(_SdkDevPath)"
+			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+		>
+			<Output TaskParameter="CFBundleShortVersionString" PropertyName="_InstallerPackageVersion" />
+		</ReadAppManifest>
 		<PropertyGroup>
 			<PkgPackageDir Condition="'$(PkgPackageDir)' == ''">$(TargetDir)</PkgPackageDir>
+			<_InstallerPackageVersionSuffix Condition="'$(_InstallerPackageVersion)' != ''">-$(_InstallerPackageVersion)</_InstallerPackageVersionSuffix>
+			<PkgPackagePath Condition="'$(PkgPackagePath)' == ''">$([MSBuild]::EnsureTrailingSlash('$(PkgPackageDir)'))$(AssemblyName)$(_InstallerPackageVersionSuffix).pkg</PkgPackagePath>
+			<_InstallerInputsFile>$(PkgPackagePath).inputs</_InstallerInputsFile>
+			<_InstallerSuccessFile>$(PkgPackagePath).stamp</_InstallerSuccessFile>
+			<_InstallerIsIncremental>false</_InstallerIsIncremental>
+			<_InstallerIsIncremental Condition="'$(EnablePackageSigning)' == 'false' And '$(PackagingExtraArgs)' == ''">true</_InstallerIsIncremental>
 		</PropertyGroup>
+		<GetFileSystemEntries
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			DirectoryPath="$(AppBundleDir)"
+			DoNotFollowDirectorySymlinks="true"
+			IncludeDirectories="true"
+			IncludeLastWriteTime="true"
+			IncludeRootDirectory="true"
+			IncludeUnixFileMode="true"
+			Pattern="*"
+			Recursive="true"
+		>
+			<Output TaskParameter="Entries" ItemName="_InstallerBundleInventory" />
+		</GetFileSystemEntries>
+		<WriteLinesToFile
+			File="$(_InstallerInputsFile)"
+			Lines="AppBundleDir=$(AppBundleDir);PkgPackagePath=$(PkgPackagePath);EnablePackageSigning=$(EnablePackageSigning);PackageSigningKey=$(PackageSigningKey);PackagingExtraArgs=$(PackagingExtraArgs);ProductBuildPath=$(ProductBuildPath);ProductDefinition=$(_CompiledProductDefinition);@(_InstallerBundleInventory->'%(Identity)|%(UnixFileMode)|%(SymlinkTarget)|%(LastWriteTimeUtc)')"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true"
+		/>
+		<ItemGroup>
+			<FileWrites Include="$(_InstallerInputsFile);$(_InstallerSuccessFile);$(PkgPackagePath)" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="_CreateInstaller"
+		Condition="'$(CreatePackage)' == 'true' And '$(_CanOutputAppBundle)' == 'true' And '$(SdkIsDesktop)' == 'true'"
+		DependsOnTargets="_PrepareInstaller;_CreateInstallerIncrementally;_CreateInstallerUnconditionally"
+	/>
+
+	<Target Name="_CreateInstallerIncrementally"
+		Condition="'$(_InstallerIsIncremental)' == 'true'"
+		Inputs="$(_CompiledProductDefinition);$(_InstallerInputsFile)"
+		Outputs="$(PkgPackagePath);$(_InstallerSuccessFile)"
+	>
+		<CallTarget Targets="_CreateInstallerCore" />
+	</Target>
+
+	<Target Name="_CreateInstallerUnconditionally" Condition="'$(_InstallerIsIncremental)' != 'true'">
+		<CallTarget Targets="_CreateInstallerCore" />
+	</Target>
+
+	<Target Name="_CreateInstallerCore">
+		<Delete SessionId="$(BuildSessionId)" Condition="'$(IsMacEnabled)' == 'true'" Files="$(_InstallerSuccessFile)" />
 		<CreateInstallerPackage
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
@@ -3813,6 +3876,12 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		>
 			<Output TaskParameter="PkgPackagePath" PropertyName="PkgPackagePath" />
 		</CreateInstallerPackage>
+		<Touch
+			SessionId="$(BuildSessionId)"
+			Condition="'$(IsMacEnabled)' == 'true'"
+			AlwaysCreate="true"
+			Files="$(_InstallerSuccessFile)"
+		/>
 	</Target>
 
 	<Target Name="_CollectApplePkgOutput"

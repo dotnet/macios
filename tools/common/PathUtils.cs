@@ -402,12 +402,17 @@ namespace Xamarin.Utils {
 				var attr = File.GetAttributes (file);
 				return attr.HasFlag (FileAttributes.ReparsePoint);
 			}
+			const int S_IFLNK = 40960;
+			return (GetFileMode (file) & S_IFLNK) == S_IFLNK;
+		}
+
+		public static ushort GetFileMode (string file)
+		{
 			Stat buf;
 			var rv = lstat (file, out buf);
 			if (rv != 0)
 				throw new Exception (string.Format ("Could not lstat '{0}': {1}", file, Marshal.GetLastWin32Error ()));
-			const int S_IFLNK = 40960;
-			return (buf.st_mode & S_IFLNK) == S_IFLNK;
+			return buf.st_mode;
 		}
 
 		public static bool IsSymlinkOrContainsSymlinks (string directoryOrFile)

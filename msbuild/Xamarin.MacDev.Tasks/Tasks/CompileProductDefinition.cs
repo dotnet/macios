@@ -83,7 +83,9 @@ namespace Xamarin.MacDev.Tasks {
 				plist [ProductDefinitionKeys.MinimumSystemVersion] = osVersionArray;
 
 			CompiledProductDefinition = new TaskItem (Path.Combine (OutputDirectory, "Product.plist"));
-			plist.Save (GetFullPath (CompiledProductDefinition.ItemSpec), true, false);
+			if (!File.Exists (GetFullPath (CompiledProductDefinition.ItemSpec)) ||
+				!File.ReadAllBytes (GetFullPath (CompiledProductDefinition.ItemSpec)).SequenceEqual (plist.ToByteArray (false)))
+				plist.Save (GetFullPath (CompiledProductDefinition.ItemSpec), true, false);
 
 			return !Log.HasLoggedErrors;
 		}

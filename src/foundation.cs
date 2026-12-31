@@ -14794,6 +14794,7 @@ namespace Foundation {
 	}
 
 	/// <summary>Type identifiers for dates, addresses, phone numbers, and transit information.</summary>
+	[NoTV]
 	[Static]
 	interface NSTypeIdentifier {
 		[Field ("NSTypeIdentifierDateText")]

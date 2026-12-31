@@ -21,8 +21,7 @@ using UIKit;
 
 namespace UserNotifications {
 
-	/// <summary>Enumerates attached file errors that can occur when making a notification request.</summary>
-	/// <remarks>To be added.</remarks>
+	/// <summary>Enumerates the errors that can occur when making a notification request.</summary>
 	[ErrorDomain ("UNErrorDomain")]
 	[Native]
 	public enum UNErrorCode : long {
@@ -40,12 +39,15 @@ namespace UserNotifications {
 		AttachmentMoveIntoDataStoreFailed,
 		/// <summary>The attached file is corrupt.</summary>
 		AttachmentCorrupt,
-		/// <summary>To be added.</summary>
+		/// <summary>The notification doesn't have a date.</summary>
 		NotificationInvalidNoDate = 1400,
-		/// <summary>To be added.</summary>
+		/// <summary>The notification doesn't have any user-facing content, but should.</summary>
 		NotificationInvalidNoContent,
+		/// <summary>The content-providing object isn't allowed.</summary>
 		ContentProvidingObjectNotAllowed = 1500,
+		/// <summary>The content-providing object isn't valid.</summary>
 		ContentProvidingInvalid = 1501,
+		/// <summary>The badge count isn't valid.</summary>
 		BadgeInputInvalid = 1600,
 	}
 
@@ -80,12 +82,12 @@ namespace UserNotifications {
 		HiddenPreviewsShowTitle = (1 << 2),
 		/// <summary>Display subtitles for notification previews, even when hidden.</summary>
 		HiddenPreviewsShowSubtitle = (1 << 3),
+		/// <summary>Whether to allow Siri to announce notifications in this category. The system ignores this option starting with iOS 15.</summary>
 		[NoMac]
 		AllowAnnouncement = (1 << 4),
 	}
 
 	/// <summary>Enumerates ways in which the user can respond to a request for permission to post notifications.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UNAuthorizationStatus : long {
 		/// <summary>The user has not yet allowed or denied the app permission to post notifications.</summary>
@@ -96,13 +98,13 @@ namespace UserNotifications {
 		Authorized,
 		/// <summary>The user has allowed provisional noncritical notifications.</summary>
 		Provisional,
+		/// <summary>The app is temporarily allowed to post notifications. This status is only available to App Clips.</summary>
 		[iOS (14, 0)]
 		[NoMac, NoTV]
 		Ephemeral,
 	}
 
 	/// <summary>Enumerates notification states.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	public enum UNNotificationSetting : long {
 		/// <summary>The notification type is not supported by the target application.</summary>
@@ -126,7 +128,6 @@ namespace UserNotifications {
 	}
 
 	/// <summary>Enumerates user interaction authorization requests.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UNAuthorizationOptions : ulong {
@@ -146,17 +147,18 @@ namespace UserNotifications {
 		ProvidesAppNotificationSettings = (1 << 5),
 		/// <summary>Indicates authorization to make provisional noncritical notifications.</summary>
 		Provisional = (1 << 6),
+		/// <summary>Indicates authorization for Siri to announce notifications. Starting with iOS 15, this authorization is always included.</summary>
 		[Deprecated (PlatformName.iOS, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.TvOS, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Announcement is always included.")]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0, message: "Announcement is always included.")]
 		Announcement = (1 << 7),
+		/// <summary>Indicates authorization to send time-sensitive notifications. Use the time-sensitive notifications entitlement instead.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		TimeSensitive = (1 << 8),
 	}
 
 	/// <summary>Enumerates flags that control the presentation of notifications in foreground apps.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UNNotificationPresentationOptions : ulong {
@@ -172,9 +174,11 @@ namespace UserNotifications {
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "Use 'List | Banner' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "Use 'List | Banner' instead.")]
 		Alert = (1 << 2),
+		/// <summary>Show the notification in Notification Center.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		List = (1 << 3),
+		/// <summary>Present the notification as a banner.</summary>
 		[iOS (14, 0)]
 		[TV (14, 0)]
 		Banner = (1 << 4),

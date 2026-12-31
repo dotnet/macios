@@ -62,7 +62,6 @@ using System.Runtime.CompilerServices;
 namespace UIKit {
 
 	/// <summary>A flagging enumeration for specifying the direction in which focus is moving.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native]
 	[Flags]
 	public enum UIFocusHeading : ulong {
@@ -74,20 +73,21 @@ namespace UIKit {
 		Down = 1 << 1,
 		/// <summary>The focus is moving towards the user's left.</summary>
 		Left = 1 << 2,
-		/// <summary>The focus is moving to  the user's right.</summary>
+		/// <summary>The focus is moving to the user's right.</summary>
 		Right = 1 << 3,
 		/// <summary>The focus is moving forward through the collection.</summary>
 		Next = 1 << 4,
 		/// <summary>The focus is moving backwards through the collection.</summary>
 		Previous = 1 << 5,
+		/// <summary>The focus is moving to the first item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		First = 1uL << 8,
+		/// <summary>The focus is moving to the last item.</summary>
 		[iOS (15, 0), TV (15, 0)]
 		Last = 1uL << 9,
 	}
 
 	/// <summary>An enumeration whose values reflect the status of a background refresh. Available from <see cref="UIKit.UIApplication.BackgroundRefreshStatus" />.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSInteger -> UIApplication.h
 	public enum UIBackgroundRefreshStatus : long {
 		/// <summary>Indicates that backgrounding is implicitly restricted and cannot be enabled (e.g., due to parental restrictions).</summary>
@@ -99,7 +99,6 @@ namespace UIKit {
 	}
 
 	/// <summary>An enumeration whose values specify the results of a <see cref="UIKit.UIApplicationDelegate.DidReceiveRemoteNotification(UIKit.UIApplication,Foundation.NSDictionary,System.Action{UIKit.UIBackgroundFetchResult})" /> completion handler.</summary>
-	/// <remarks>To be added.</remarks>
 	[Native] // NSUInteger -> UIApplication.h
 	public enum UIBackgroundFetchResult : ulong {
 		/// <summary>New data was downloaded successfully.</summary>
@@ -185,7 +184,9 @@ namespace UIKit {
 		Medium,
 		/// <summary>A strong impact.</summary>
 		Heavy,
+		/// <summary>A soft, flexible impact.</summary>
 		Soft,
+		/// <summary>A hard, rigid impact.</summary>
 		Rigid,
 	}
 
@@ -201,28 +202,30 @@ namespace UIKit {
 		Error,
 	}
 
+	/// <summary>Enumerates the errors returned by Guided Access functions.</summary>
 	[Native]
 	[ErrorDomain ("UIGuidedAccessErrorDomain")]
 	[NoTV]
 	public enum UIGuidedAccessErrorCode : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The app isn't authorized to perform the requested action. For example, the app requested a configuration change but isn't locked into Single App Mode by a configuration profile.</summary>
 		PermissionDenied,
-		/// <summary>To be added.</summary>
+		/// <summary>The operation failed for an unspecified reason.</summary>
 		Failed = long.MaxValue,
 	}
 
+	/// <summary>Enumerates the accessibility features that an app locked into Single App Mode can turn on or off.</summary>
 	[Flags, NoTV]
 	[Native]
 	public enum UIGuidedAccessAccessibilityFeature : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The VoiceOver screen reader.</summary>
 		VoiceOver = 1uL << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The Zoom screen magnifier.</summary>
 		Zoom = 1uL << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The AssistiveTouch feature, which provides an on-screen menu for device controls and gestures.</summary>
 		AssistiveTouch = 1uL << 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The color inversion display filter.</summary>
 		InvertColors = 1uL << 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The grayscale display filter.</summary>
 		GrayscaleDisplay = 1uL << 4,
 	}
 
@@ -3828,7 +3831,7 @@ namespace UIKit {
 	/// <include file="../docs/api/UIKit/UIContentSizeCategory.xml" path="/Documentation/Docs[@DocId='T:UIKit.UIContentSizeCategory']/*" />
 	[Static]
 	public enum UIContentSizeCategory {
-		/// <summary>To be added.</summary>
+		/// <summary>The content size category isn't specified.</summary>
 		[Field ("UIContentSizeCategoryUnspecified")]
 		Unspecified,
 
@@ -3860,23 +3863,23 @@ namespace UIKit {
 		[Field ("UIContentSizeCategoryExtraExtraExtraLarge")]
 		ExtraExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A medium accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityMedium")]
 		AccessibilityMedium,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>A large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityLarge")]
 		AccessibilityLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An extra-large accessibility font size.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraLarge")]
 		AccessibilityExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>An accessibility font size that's larger than <see cref="AccessibilityExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraLarge")]
 		AccessibilityExtraExtraLarge,
 
-		/// <summary>A medium font reflecting the current accessibility settings.</summary>
+		/// <summary>The largest accessibility font size, larger than <see cref="AccessibilityExtraExtraLarge" />.</summary>
 		[Field ("UIContentSizeCategoryAccessibilityExtraExtraExtraLarge")]
 		AccessibilityExtraExtraExtraLarge,
 	}
@@ -7880,9 +7883,8 @@ namespace UIKit {
 
 
 	/// <summary>Enumerates font styles for parts of a document.</summary>
-	/// <remarks>To be added.</remarks>
 	public enum UIFontTextStyle {
-		/// <summary>Indicated headline text.</summary>
+		/// <summary>Indicates headline text.</summary>
 		[Field ("UIFontTextStyleHeadline")]
 		Headline,
 
@@ -7927,10 +7929,12 @@ namespace UIKit {
 		[Field ("UIFontTextStyleLargeTitle")]
 		LargeTitle,
 
+		/// <summary>Indicates an extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle")]
 		ExtraLargeTitle,
 
+		/// <summary>Indicates an extra-extra-large title.</summary>
 		[iOS (17, 0), TV (17, 0)]
 		[Field ("UIFontTextStyleExtraLargeTitle2")]
 		ExtraLargeTitle2,

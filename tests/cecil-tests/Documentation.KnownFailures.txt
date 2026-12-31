@@ -36029,7 +36029,6 @@ P:Metal.MTLRenderPassAttachmentDescriptor.StoreAction
 P:Metal.MTLRenderPassAttachmentDescriptor.StoreActionOptions
 P:Metal.MTLRenderPassAttachmentDescriptor.Texture
 P:Metal.MTLRenderPassColorAttachmentDescriptor.ClearColor
-P:Metal.MTLRenderPassColorAttachmentDescriptorArray.Item(System.IntPtr)
 P:Metal.MTLRenderPassDepthAttachmentDescriptor.ClearDepth
 P:Metal.MTLRenderPassDepthAttachmentDescriptor.DepthResolveFilter
 P:Metal.MTLRenderPassDescriptor.ColorAttachments

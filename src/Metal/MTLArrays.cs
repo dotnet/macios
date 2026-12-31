@@ -29,6 +29,10 @@ namespace Metal {
 	}
 
 	public partial class MTLRenderPassColorAttachmentDescriptorArray {
+		/// <summary>Gets or sets the color attachment descriptor at the specified index.</summary>
+		/// <value>The color attachment descriptor at the specified index.</value>
+		/// <param name="idx">The index of the color attachment descriptor to get or set.</param>
+		/// <remarks>Setting a descriptor stores a copy of it in the array.</remarks>
 		public MTLRenderPassColorAttachmentDescriptor this [nint idx] {
 			get {
 				return ObjectAtIndexedSubscript ((nuint) idx);

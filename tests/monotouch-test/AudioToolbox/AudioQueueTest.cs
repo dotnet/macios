@@ -7,13 +7,114 @@
 // Copyright 2012 Xamarin Inc. All rights reserved.
 //
 
+using System.Runtime.InteropServices;
 using AudioToolbox;
+using CoreFoundation;
 
 namespace MonoTouchFixtures.AudioToolbox {
 
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class AudioQueueTest {
+		[Test]
+		public void OutputFormatInputs ([Values (0, 1, 2)] int overload, [Values] bool useReadonly)
+		{
+			var format = AudioStreamBasicDescription.CreateLinearPCM ();
+			var expected = format;
+			using var mode = new CFString ("kCFRunLoopDefaultMode");
+			using var queue = useReadonly ? overload switch {
+				0 => new OutputAudioQueue (in format),
+				1 => new OutputAudioQueue (in format, CFRunLoop.Current, "kCFRunLoopDefaultMode"),
+				_ => new OutputAudioQueue (in format, CFRunLoop.Current, mode),
+			} : overload switch {
+				0 => new OutputAudioQueue (format),
+				1 => new OutputAudioQueue (format, CFRunLoop.Current, "kCFRunLoopDefaultMode"),
+				_ => new OutputAudioQueue (format, CFRunLoop.Current, mode),
+			};
+			var status = useReadonly ? queue.SetOfflineRenderFormat (in format, null) : queue.SetOfflineRenderFormat (format, null);
+			Assert.That (queue.GetProperty<AudioStreamBasicDescription> (AudioQueueProperty.StreamDescription), Is.EqualTo (expected), "Format");
+			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "Offline format");
+			Assert.That (queue.DisableOfflineRender (), Is.EqualTo (AudioQueueStatus.Ok), "Disable offline render");
+			Assert.That (format, Is.EqualTo (expected), "Input");
+		}
+
+		[Test]
+		public void InputFormatInputs ([Values] bool runLoop, [Values] bool useReadonly)
+		{
+			TestRuntime.RequestMicrophonePermission ();
+			var format = AudioStreamBasicDescription.CreateLinearPCM ();
+			var expected = format;
+			using var queue = useReadonly
+				? (runLoop ? new InputAudioQueue (in format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (in format))
+				: (runLoop ? new InputAudioQueue (format, CFRunLoop.Current, "kCFRunLoopDefaultMode") : new InputAudioQueue (format));
+			Assert.That (queue.GetProperty<AudioStreamBasicDescription> (AudioQueueProperty.StreamDescription), Is.EqualTo (expected), "Format");
+			Assert.That (format, Is.EqualTo (expected), "Input");
+		}
+
+		[DllImport (Constants.AudioToolboxLibrary)]
+		static extern unsafe AudioQueueStatus AudioQueueDeviceTranslateTime (IntPtr queue, AudioTimeStamp* input, AudioTimeStamp* output);
+
+		[Test]
+		public unsafe void TranslateTimeStoppedQueue ([Values] bool useReadonly)
+		{
+			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
+			var time = new AudioTimeStamp {
+				SampleTime = 1234,
+				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
+			};
+			var expected = time;
+			var nativeTime = time;
+			var nativeResult = new AudioTimeStamp {
+				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid | AudioTimeStamp.AtsFlags.HostTimeValid,
+			};
+			var status = AudioQueueDeviceTranslateTime (queue.Handle, &nativeTime, &nativeResult);
+			if (status == AudioQueueStatus.Ok) {
+				var translated = useReadonly ? queue.TranslateTime (in time) : queue.TranslateTime (time);
+				Assert.That (translated.Flags, Is.EqualTo (nativeResult.Flags), "Translated flags");
+			} else {
+				var exception = Assert.Throws<AudioQueueException> (() => {
+					if (useReadonly)
+						queue.TranslateTime (in time);
+					else
+						queue.TranslateTime (time);
+				}, "Native translation failure");
+				Assert.That (exception.ErrorCode, Is.EqualTo (status), "Native error");
+			}
+			Assert.That (time, Is.EqualTo (expected), "Translate input");
+		}
+
+		[Test]
+		public unsafe void TimestampInputs ([Values] bool useReadonly)
+		{
+			TestRuntime.AssertNotVirtualMachine ();
+			TestRuntime.IgnoreIfLockedScreen ();
+			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
+			Assert.That (queue.AllocateBuffer (4096, out AudioQueueBuffer* buffer), Is.EqualTo (AudioQueueStatus.Ok), "Allocate");
+			buffer->AsSpan ().Clear ();
+			buffer->AudioDataByteSize = 4096;
+			Assert.That (queue.EnqueueBuffer (buffer, []), Is.EqualTo (AudioQueueStatus.Ok), "Enqueue");
+			var startTime = new AudioTimeStamp ();
+			var expectedStart = startTime;
+			var status = useReadonly ? queue.Start (in startTime) : queue.Start (startTime);
+			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "Start with timestamp");
+			try {
+				var time = queue.CurrentTime;
+				var expectedTime = time;
+				var translated = useReadonly ? queue.TranslateTime (in time) : queue.TranslateTime (time);
+				var translatedFlags = AudioTimeStamp.AtsFlags.SampleTimeValid | AudioTimeStamp.AtsFlags.HostTimeValid;
+				Assert.That (translated.Flags & translatedFlags, Is.EqualTo (translatedFlags), "Translated flags");
+				Assert.That (translated.SampleTime, Is.EqualTo (time.SampleTime).Within (1), "Translated sample time");
+				Assert.That (time, Is.EqualTo (expectedTime), "Translate input");
+			} finally {
+				queue.Stop (true);
+			}
+			Assert.That (startTime, Is.EqualTo (expectedStart), "Start input");
+			Assert.That (queue.Reset (), Is.EqualTo (AudioQueueStatus.Ok), "Reset");
+			Assert.That (queue.EnqueueBuffer (buffer, []), Is.EqualTo (AudioQueueStatus.Ok), "Re-enqueue");
+			Assert.That (queue.Start (), Is.EqualTo (AudioQueueStatus.Ok), "Start without timestamp");
+			Assert.That (queue.Stop (true), Is.EqualTo (AudioQueueStatus.Ok), "Stop");
+		}
+
 #if !MONOMAC && !__MACCATALYST__ // HardwareCodecPolicy and SetChannelAssignments are iOS only
 		[Test]
 		public void Properties ()
@@ -104,6 +205,41 @@ namespace MonoTouchFixtures.AudioToolbox {
 				Assert.That (buffer->AsSpanOfValidData ().Length, Is.EqualTo (0), "AsSpanOfValidData ().Length");
 			});
 			Assert.That (aq.FreeBuffer (buffer), Is.EqualTo (AudioQueueStatus.Ok), "FreeBuffer");
+		}
+
+		[Test]
+		public unsafe void EnqueueBufferPreservesStartTime ([Values] bool usePointer, [Values] bool aliasStartTime)
+		{
+			using var queue = new OutputAudioQueue (AudioStreamBasicDescription.CreateLinearPCM ());
+			Assert.That (queue.AllocateBuffer (4096, out AudioQueueBuffer* buffer), Is.EqualTo (AudioQueueStatus.Ok), "AllocateBuffer");
+			buffer->AsSpan ().Clear ();
+			buffer->AudioDataByteSize = 4096;
+			var startTime = new AudioTimeStamp {
+				SampleTime = 1234,
+				Flags = AudioTimeStamp.AtsFlags.SampleTimeValid,
+			};
+			var expected = startTime;
+			AudioTimeStamp separateOutput = default;
+			ref var actualStartTime = ref (aliasStartTime ? ref startTime : ref separateOutput);
+			AudioQueueStatus status;
+			if (usePointer) {
+#if XAMCORE_5_0
+				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], in startTime, out actualStartTime);
+#else
+				status = queue.EnqueueBuffer (buffer, 4096, [], 0, 0, [], ref startTime, out actualStartTime);
+#endif
+			} else {
+#if XAMCORE_5_0
+				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], in startTime, out actualStartTime);
+#else
+				status = queue.EnqueueBuffer ((IntPtr) buffer, 4096, [], 0, 0, [], ref startTime, out actualStartTime);
+#endif
+			}
+			Assert.That (status, Is.EqualTo (AudioQueueStatus.Ok), "EnqueueBuffer");
+			if (!aliasStartTime)
+				Assert.That (startTime, Is.EqualTo (expected), "StartTime");
+			Assert.That (actualStartTime.Flags & AudioTimeStamp.AtsFlags.SampleTimeValid, Is.EqualTo (AudioTimeStamp.AtsFlags.SampleTimeValid), "ActualStartTime flags");
+			Assert.That (actualStartTime.SampleTime, Is.EqualTo (expected.SampleTime), "ActualStartTime");
 		}
 
 		[Test]

@@ -7,6 +7,7 @@
 // Copyright 2014 Xamarin Inc. All rights reserved.
 //
 
+using System.IO;
 using CoreGraphics;
 
 namespace MonoTouchFixtures.CoreGraphics {
@@ -14,6 +15,81 @@ namespace MonoTouchFixtures.CoreGraphics {
 	[TestFixture]
 	[Preserve (AllMembers = true)]
 	public class PDFContextTest {
+
+		[Test]
+		public void MediaBoxInputs ([Values] bool useUrl, [Values] bool withInfo, [Values] bool useReadonly)
+		{
+			var mediaBox = new CGRect (10, 20, 200, 300);
+			var saved = mediaBox;
+			var path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
+			using var url = NSUrl.FromFilename (path);
+			using var data = new NSMutableData ();
+			using var consumer = new CGDataConsumer (data);
+			var info = new CGPDFInfo { Title = "Media box input" };
+			try {
+				using var context = (useReadonly, useUrl, withInfo) switch {
+					(true, true, true) => new CGContextPDF (url, in mediaBox, info),
+					(true, true, false) => new CGContextPDF (url, in mediaBox),
+					(true, false, true) => new CGContextPDF (consumer, in mediaBox, info),
+					(true, false, false) => new CGContextPDF (consumer, in mediaBox),
+					(false, true, true) => new CGContextPDF (url, mediaBox, info),
+					(false, true, false) => new CGContextPDF (url, mediaBox),
+					(false, false, true) => new CGContextPDF (consumer, mediaBox, info),
+					(false, false, false) => new CGContextPDF (consumer, mediaBox),
+				};
+				context.BeginPage ((CGPDFPageInfo) null);
+				context.FillRect (new CGRect (20, 30, 40, 50));
+				context.EndPage ();
+				context.Close ();
+				using var provider = useUrl ? new CGDataProvider (path) : new CGDataProvider (data);
+				using var document = new CGPDFDocument (provider);
+				Assert.That (document.Pages, Is.EqualTo ((nint) 1), "Page count");
+				using var page = document.GetPage (1);
+				Assert.That (page.GetBoxRect (CGPDFBox.Media), Is.EqualTo (saved), "Page media box");
+				if (withInfo) {
+					Assert.That (document.GetInfo ().GetString ("Title", out var title), Is.True, "Title exists");
+					Assert.That (title, Is.EqualTo (info.Title), "Title");
+				}
+				Assert.That (mediaBox, Is.EqualTo (saved), "Input unchanged");
+			} finally {
+				if (File.Exists (path))
+					File.Delete (path);
+			}
+		}
+
+		[TestCase (false, false)]
+		[TestCase (false, true)]
+		[TestCase (true, false)]
+		[TestCase (true, true)]
+		public void DefaultMediaBox (bool useUrl, bool withInfo)
+		{
+			var path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.CommonDocuments), Guid.NewGuid () + ".pdf");
+			using var url = NSUrl.FromFilename (path);
+			using var data = new NSMutableData ();
+			using var consumer = new CGDataConsumer (data);
+			var info = new CGPDFInfo { Title = "Default media box" };
+			try {
+				using var context = useUrl
+					? (withInfo ? new CGContextPDF (url, info) : new CGContextPDF (url))
+					: (withInfo ? new CGContextPDF (consumer, info) : new CGContextPDF (consumer));
+				context.BeginPage ((CGPDFPageInfo) null);
+				context.FillRect (new CGRect (20, 30, 40, 50));
+				context.EndPage ();
+				context.Close ();
+				using var provider = useUrl ? new CGDataProvider (path) : new CGDataProvider (data);
+				using var document = new CGPDFDocument (provider);
+				Assert.That (document.Pages, Is.EqualTo ((nint) 1), "Page count");
+				using var page = document.GetPage (1);
+				Assert.That (page.GetBoxRect (CGPDFBox.Media), Is.EqualTo (new CGRect (0, 0, 612, 792)), "Default page media box");
+				if (withInfo) {
+					Assert.That (document.GetInfo ().GetString ("Title", out var title), Is.True, "Title exists");
+					Assert.That (title, Is.EqualTo (info.Title), "Title");
+				}
+			} finally {
+				if (File.Exists (path))
+					File.Delete (path);
+			}
+		}
 
 		static string filename;
 

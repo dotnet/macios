@@ -1055,7 +1055,14 @@ namespace Registrar {
 
 		protected override bool IsByRef (TypeReference type)
 		{
-			return type.IsByReference;
+			return GetUnmodifiedType (type).IsByReference;
+		}
+
+		public static TypeReference GetUnmodifiedType (TypeReference type)
+		{
+			while (type is IModifierType modifier)
+				type = modifier.ElementType;
+			return type;
 		}
 
 		protected override TypeReference MakeByRef (TypeReference type)
@@ -1084,12 +1091,13 @@ namespace Registrar {
 
 		public override TypeReference GetElementType (TypeReference type)
 		{
+			type = GetUnmodifiedType (type);
 			var ts = type as TypeSpecification;
 			if (ts is not null) {
 				// TypeSpecification.GetElementType calls GetElementType on the element type, thus unwinding multiple element types (which we don't want).
 				// By fetching the ElementType property we only unwind one level.
 				// This matches what the dynamic registrar (System.Reflection) does.
-				return ts.ElementType;
+				return GetUnmodifiedType (ts.ElementType);
 			}
 
 			if (type is ByReferenceType brt) {
@@ -1417,7 +1425,7 @@ namespace Registrar {
 
 			var types = new TypeReference [method.Parameters.Count];
 			for (int i = 0; i < types.Length; i++)
-				types [i] = method.Parameters [i].ParameterType;
+				types [i] = GetUnmodifiedType (method.Parameters [i].ParameterType);
 			return types;
 		}
 
@@ -2605,6 +2613,7 @@ namespace Registrar {
 		// since the generated code, except the function signature, is identical anyway
 		string ToSimpleObjCParameterType (TypeReference type, string descriptiveMethodName, List<Exception> exceptions, MemberReference? inMethod)
 		{
+			type = GetUnmodifiedType (type);
 			var byref = type.IsByReference;
 			var t = byref ? type.GetElementType () : type;
 			if (t.Inherits ("Foundation", "NSObject") || t.Is ("System", "String"))
@@ -2615,6 +2624,7 @@ namespace Registrar {
 
 		string ToObjCParameterType (TypeReference type, string descriptiveMethodName, List<Exception> exceptions, MemberReference? inMethod, bool delegateToBlockType = false, bool cSyntaxForBlocks = false)
 		{
+			type = GetUnmodifiedType (type);
 			var gp = type as GenericParameter;
 			if (gp is not null)
 				return "id";
@@ -3696,8 +3706,8 @@ namespace Registrar {
 			for (int i = 0; i < num_arg; i++) {
 				var param = mthd.Parameters [i];
 				var paramBase = baseMethod.Parameters [i];
-				var type = method.Parameters! [i];
-				var nativetype = method.NativeParameters! [i];
+				var type = GetUnmodifiedType (method.Parameters! [i]);
+				var nativetype = GetUnmodifiedType (method.NativeParameters! [i]);
 				var objctype = ToObjCParameterType (nativetype, descriptiveMethodName, exceptions, mthd);
 				var original_objctype = objctype;
 				var isRef = type.IsByReference;
@@ -4170,7 +4180,7 @@ namespace Registrar {
 				var args = new StringBuilder ();
 				nslog_start.AppendFormat ("NSLog (@\"{0} (this: %@, sel: %@", name);
 				for (int i = 0; i < num_arg; i++) {
-					var type = method.Method.Parameters [i].ParameterType;
+					var type = GetUnmodifiedType (method.Method.Parameters [i].ParameterType);
 					bool isRef = type.IsByReference;
 					if (isRef)
 						type = type.GetElementType ();

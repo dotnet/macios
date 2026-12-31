@@ -317,7 +317,15 @@ namespace CoreGraphics {
 			return 0;
 		}
 
+		/// <summary>Allocates the rendering buffer for an adaptive bitmap context.</summary>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The resolved bitmap dimensions and format to allocate.</param>
+		/// <returns>A provider for the allocated rendering buffer, or <see langword="null" /> if allocation fails.</returns>
+#if XAMCORE_5_0
+		public delegate CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ OnAllocateCallback (ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
+#else
 		public delegate CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ OnAllocateCallback (ref CGContentInfo contentInfo, ref CGBitmapParameters bitmapParameters);
+#endif
 
 		[UserDelegateType (typeof (OnAllocateCallback))]
 		[UnmanagedCallersOnly]
@@ -329,13 +337,25 @@ namespace CoreGraphics {
 		{
 			var del = BlockLiteral.GetTarget<OnAllocateCallback> (block);
 			if (del is not null) {
+#if XAMCORE_5_0
+				var rv = del (ref Unsafe.AsRef<CGContentInfo> (contentInfo), in Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#else
 				var rv = del (ref Unsafe.AsRef<CGContentInfo> (contentInfo), ref Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#endif
 				return Runtime.RetainAndAutoreleaseHandle (rv);
 			}
 			return IntPtr.Zero;
 		}
 
+		/// <summary>Releases memory allocated for an adaptive bitmap context.</summary>
+		/// <param name="renderingBufferProvider">The provider for the rendering buffer to release.</param>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The dimensions and format of the allocated bitmap.</param>
+#if XAMCORE_5_0
+		public delegate void OnFreeCallback (CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ renderingBufferProvider, ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
+#else
 		public delegate void OnFreeCallback (CGRenderingBufferProvider /* CGRenderingBufferProviderRef */ renderingBufferProvider, ref CGContentInfo contentInfo, ref CGBitmapParameters bitmapParameters);
+#endif
 
 		[UserDelegateType (typeof (OnFreeCallback))]
 		[UnmanagedCallersOnly]
@@ -348,11 +368,23 @@ namespace CoreGraphics {
 			var del = BlockLiteral.GetTarget<OnFreeCallback> (block);
 			if (del is not null) {
 				using var renderingBufferProvider = new CGRenderingBufferProvider (bufferingProviderRef, false);
+#if XAMCORE_5_0
+				del (renderingBufferProvider, ref Unsafe.AsRef<CGContentInfo> (contentInfo), in Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#else
 				del (renderingBufferProvider, ref Unsafe.AsRef<CGContentInfo> (contentInfo), ref Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#endif
 			}
 		}
 
+		/// <summary>Reports a failure to create a bitmap for an adaptive bitmap context.</summary>
+		/// <param name="error">The error describing the failure.</param>
+		/// <param name="contentInfo">Information about the content drawn to the context.</param>
+		/// <param name="bitmapParameters">The bitmap dimensions and format associated with the failure.</param>
+#if XAMCORE_5_0
+		public delegate void OnErrorCallback (NSError error, ref CGContentInfo contentInfo, in CGBitmapParameters bitmapParameters);
+#else
 		public delegate void OnErrorCallback (NSError error, ref CGContentInfo contentInfo, ref CGBitmapParameters bitmapParameters);
+#endif
 
 		[UserDelegateType (typeof (OnErrorCallback))]
 		[UnmanagedCallersOnly]
@@ -365,7 +397,11 @@ namespace CoreGraphics {
 			var del = BlockLiteral.GetTarget<OnErrorCallback> (block);
 			if (del is not null) {
 				var error = Runtime.GetNSObject<NSError> (errorHandle, false)!;
+#if XAMCORE_5_0
+				del (error, ref Unsafe.AsRef<CGContentInfo> (contentInfo), in Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#else
 				del (error, ref Unsafe.AsRef<CGContentInfo> (contentInfo), ref Unsafe.AsRef<CGBitmapParameters> (bitmapParameters));
+#endif
 			}
 		}
 

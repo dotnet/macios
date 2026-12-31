@@ -3157,21 +3157,30 @@ namespace CoreAnimation {
 		[Export ("asynchronous")]
 		bool Asynchronous { [Bind ("isAsynchronous")] get; set; }
 
-		/// <summary>Determines whether the layer can draw at the specified time.</summary>
-		/// <param name="glContext">The gl context.</param>
-		/// <param name="pixelFormat">The pixel format.</param>
-		/// <param name="timeInterval">The time interval, in seconds.</param>
-		/// <param name="timeStamp">The display timestamp.</param>
+		/// <summary>Determines whether the layer can draw a frame for the specified display time.</summary>
+		/// <param name="glContext">The OpenGL context for drawing.</param>
+		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
+		/// <param name="timeInterval">The time in the layer's local time space, in seconds.</param>
+		/// <param name="timeStamp">The display timestamp for the frame. This value is not modified.</param>
+		/// <returns><see langword="true" /> if the layer can draw the frame; otherwise, <see langword="false" />.</returns>
 		[Export ("canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:")]
+#if XAMCORE_5_0
+		bool CanDrawInCGLContext (CGLContext glContext, CGLPixelFormat pixelFormat, double timeInterval, in CVTimeStamp timeStamp);
+#else
 		bool CanDrawInCGLContext (CGLContext glContext, CGLPixelFormat pixelFormat, double timeInterval, ref CVTimeStamp timeStamp);
+#endif
 
-		/// <summary>Draws the layer at the specified time.</summary>
-		/// <param name="glContext">The gl context.</param>
-		/// <param name="pixelFormat">The pixel format.</param>
-		/// <param name="timeInterval">The time interval, in seconds.</param>
-		/// <param name="timeStamp">The display timestamp.</param>
+		/// <summary>Draws the layer's content for the specified display time.</summary>
+		/// <param name="glContext">The OpenGL context in which to draw.</param>
+		/// <param name="pixelFormat">The pixel format of the OpenGL context.</param>
+		/// <param name="timeInterval">The time in the layer's local time space, in seconds.</param>
+		/// <param name="timeStamp">The display timestamp for the frame. This value is not modified.</param>
 		[Export ("drawInCGLContext:pixelFormat:forLayerTime:displayTime:")]
+#if XAMCORE_5_0
+		void DrawInCGLContext (CGLContext glContext, CGLPixelFormat pixelFormat, double timeInterval, in CVTimeStamp timeStamp);
+#else
 		void DrawInCGLContext (CGLContext glContext, CGLPixelFormat pixelFormat, double timeInterval, ref CVTimeStamp timeStamp);
+#endif
 
 		/// <param name="mask">To be added.</param>
 		///         <summary>To be added.</summary>

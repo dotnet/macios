@@ -380,15 +380,19 @@ namespace CoreVideo {
 			return ret;
 		}
 
-		/// <param name="displayLink">To be added.</param>
-		///     <param name="inNow">To be added.</param>
-		///     <param name="inOutputTime">To be added.</param>
-		///     <param name="flagsIn">To be added.</param>
-		///     <param name="flagsOut">To be added.</param>
-		///     <summary>To be added.</summary>
-		///     <returns>To be added.</returns>
-		///     <remarks>To be added.</remarks>
+		/// <summary>Provides a callback for preparing a frame for display.</summary>
+		/// <param name="displayLink">The display link requesting the frame.</param>
+		/// <param name="inNow">The current time when the callback is invoked.</param>
+		/// <param name="inOutputTime">The time at which the frame will be displayed.</param>
+		/// <param name="flagsIn">Input flags from the display link. Currently unused.</param>
+		/// <param name="flagsOut">Output flags returned to the display link. Currently unused.</param>
+		/// <returns><see cref="CVReturn.Success" /> on success, or an error code.</returns>
+		/// <remarks>The callback runs on the display link's high-priority thread. Treat both timestamps as read-only.</remarks>
+#if XAMCORE_5_0
+		public delegate CVReturn DisplayLinkOutputCallback (CVDisplayLink displayLink, in CVTimeStamp inNow, in CVTimeStamp inOutputTime, CVOptionFlags flagsIn, ref CVOptionFlags flagsOut);
+#else
 		public delegate CVReturn DisplayLinkOutputCallback (CVDisplayLink displayLink, ref CVTimeStamp inNow, ref CVTimeStamp inOutputTime, CVOptionFlags flagsIn, ref CVOptionFlags flagsOut);
+#endif
 		delegate CVReturn CVDisplayLinkOutputCallback (IntPtr displayLink, ref CVTimeStamp inNow, ref CVTimeStamp inOutputTime, CVOptionFlags flagsIn, ref CVOptionFlags flagsOut, IntPtr displayLinkContext);
 
 		[UnmanagedCallersOnly]
@@ -397,10 +401,17 @@ namespace CoreVideo {
 			GCHandle callbackHandle = GCHandle.FromIntPtr (displayLinkContext);
 			DisplayLinkOutputCallback func = (DisplayLinkOutputCallback) callbackHandle.Target!;
 			CVDisplayLink delegateDisplayLink = new CVDisplayLink (displayLink, false);
+#if XAMCORE_5_0
+			return func (delegateDisplayLink,
+				in System.Runtime.CompilerServices.Unsafe.AsRef<CVTimeStamp> (inNow),
+				in System.Runtime.CompilerServices.Unsafe.AsRef<CVTimeStamp> (inOutputTime),
+				flagsIn, ref System.Runtime.CompilerServices.Unsafe.AsRef<CVOptionFlags> (flagsOut));
+#else
 			return func (delegateDisplayLink,
 				ref System.Runtime.CompilerServices.Unsafe.AsRef<CVTimeStamp> (inNow),
 				ref System.Runtime.CompilerServices.Unsafe.AsRef<CVTimeStamp> (inOutputTime),
 				flagsIn, ref System.Runtime.CompilerServices.Unsafe.AsRef<CVOptionFlags> (flagsOut));
+#endif
 		}
 
 		[ObsoletedOSPlatform ("macos15.0", "Use 'NSView.GetDisplayLink', 'NSWindow.GetDisplayLink' or 'NSScreen.GetDisplayLink' instead.")]

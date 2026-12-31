@@ -15,6 +15,7 @@ namespace IOBluetoothUI {
 
 	[NoMacCatalyst]
 	[BaseType (typeof (NSWindowController))]
+	[DisableDefaultCtor]
 	interface IOBluetoothDeviceSelectorController {
 		[Static]
 		[NullAllowed, Export ("deviceSelector")]
@@ -26,71 +27,50 @@ namespace IOBluetoothUI {
 		[Export ("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:")]
 		int BeginSheetModal (NSWindow sheetWindow, [NullAllowed] NSObject modalDelegate, [NullAllowed] Selector didEndSelector, IntPtr contextInfo);
 
-		[return: NullAllowed]
-		[Export ("getResults")]
-		IOBluetoothDevice [] GetResults ();
-
-		[Export ("setOptions:")]
-		void SetOptions (IOBluetoothServiceBrowserControllerOptions options);
+		[NullAllowed, Export ("getResults")]
+		IOBluetoothDevice [] Results { get; }
 
 		[Export ("getOptions")]
-		IOBluetoothServiceBrowserControllerOptions GetOptions ();
+		IOBluetoothServiceBrowserControllerOptions Options { get; [Bind ("setOptions:")] set; }
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("setSearchAttributes:")]
-		void SetSearchAttributes (IntPtr searchAttributes);
+		void _SetSearchAttributes (IntPtr searchAttributes);
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("getSearchAttributes")]
-		IntPtr GetSearchAttributes ();
+		IntPtr _GetSearchAttributes ();
 
 		[Export ("addAllowedUUID:")]
-		void AddAllowedUuid (IOBluetoothSDPUUID allowedUuid);
+		void AddAllowedUuid (IOBluetoothSdpUuid allowedUuid);
 
 		[Export ("addAllowedUUIDArray:")]
-		void AddAllowedUuids (IOBluetoothSDPUUID [] allowedUuids);
+		void AddAllowedUuids (IOBluetoothSdpUuid [] allowedUuids);
 
 		[Export ("clearAllowedUUIDs")]
 		void ClearAllowedUuids ();
 
-		[Export ("setTitle:")]
-		void SetTitle (string windowTitle);
+		[NullAllowed, Export ("getTitle")]
+		string Title { get; [Bind ("setTitle:")] set; }
 
-		[return: NullAllowed]
-		[Export ("getTitle")]
-		string GetTitle ();
+		[NullAllowed, Export ("getHeader")]
+		string Header { get; [Bind ("setHeader:")] set; }
 
-		[Export ("setHeader:")]
-		void SetHeader (string headerText);
+		[NullAllowed, Export ("getDescriptionText")]
+		string DescriptionText { get; [Bind ("setDescriptionText:")] set; }
 
-		[return: NullAllowed]
-		[Export ("getHeader")]
-		string GetHeader ();
+		[NullAllowed, Export ("getPrompt")]
+		string Prompt { get; [Bind ("setPrompt:")] set; }
 
-		[Export ("setDescriptionText:")]
-		void SetDescriptionText (string descriptionText);
-
-		[return: NullAllowed]
-		[Export ("getDescriptionText")]
-		string GetDescriptionText ();
-
-		[Export ("setPrompt:")]
-		void SetPrompt (string prompt);
-
-		[return: NullAllowed]
-		[Export ("getPrompt")]
-		string GetPrompt ();
-
-		[Export ("setCancel:")]
-		void SetCancel (string prompt);
-
-		[return: NullAllowed]
-		[Export ("getCancel")]
-		string GetCancel ();
+		[NullAllowed, Export ("getCancel")]
+		string Cancel { get; [Bind ("setCancel:")] set; }
 	}
 
 	[NoMacCatalyst]
 	[BaseType (typeof (NSWindowController))]
+	[DisableDefaultCtor]
 	interface IOBluetoothObjectPushUIController {
 		[Export ("initObjectPushWithBluetoothDevice:withFiles:delegate:")]
 		NativeHandle Constructor (IOBluetoothDevice device, string [] files, NSObject delegateObject);
@@ -107,19 +87,14 @@ namespace IOBluetoothUI {
 		[Export ("stop")]
 		void Stop ();
 
-		[Export ("setTitle:")]
-		void SetTitle (string windowTitle);
-
-		[return: NullAllowed]
-		[Export ("getTitle")]
-		string GetTitle ();
+		[NullAllowed, Export ("getTitle")]
+		string Title { get; [Bind ("setTitle:")] set; }
 
 		[Export ("setIconImage:")]
 		void SetIconImage (NSImage image);
 
-		[return: NullAllowed]
-		[Export ("getDevice")]
-		IOBluetoothDevice GetDevice ();
+		[NullAllowed, Export ("getDevice")]
+		IOBluetoothDevice Device { get; }
 
 		[Export ("isTransferInProgress")]
 		bool IsTransferInProgress { get; }
@@ -127,6 +102,7 @@ namespace IOBluetoothUI {
 
 	[NoMacCatalyst]
 	[BaseType (typeof (NSWindowController))]
+	[DisableDefaultCtor]
 	interface IOBluetoothPairingController {
 		[Static]
 		[NullAllowed, Export ("pairingController")]
@@ -135,65 +111,49 @@ namespace IOBluetoothUI {
 		[Export ("runModal")]
 		int RunModal ();
 
-		[return: NullAllowed]
-		[Export ("getResults")]
-		IOBluetoothDevice [] GetResults ();
-
-		[Export ("setOptions:")]
-		void SetOptions (IOBluetoothServiceBrowserControllerOptions options);
+		[NullAllowed, Export ("getResults")]
+		IOBluetoothDevice [] Results { get; }
 
 		[Export ("getOptions")]
-		IOBluetoothServiceBrowserControllerOptions GetOptions ();
+		IOBluetoothServiceBrowserControllerOptions Options { get; [Bind ("setOptions:")] set; }
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("setSearchAttributes:")]
-		void SetSearchAttributes (IntPtr searchAttributes);
+		void _SetSearchAttributes (IntPtr searchAttributes);
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("getSearchAttributes")]
-		IntPtr GetSearchAttributes ();
+		IntPtr _GetSearchAttributes ();
 
 		[Export ("addAllowedUUID:")]
-		void AddAllowedUuid (IOBluetoothSDPUUID allowedUuid);
+		void AddAllowedUuid (IOBluetoothSdpUuid allowedUuid);
 
 		[Export ("addAllowedUUIDArray:")]
-		void AddAllowedUuids (IOBluetoothSDPUUID [] allowedUuids);
+		void AddAllowedUuids (IOBluetoothSdpUuid [] allowedUuids);
 
 		[Export ("clearAllowedUUIDs")]
 		void ClearAllowedUuids ();
 
-		[Export ("setTitle:")]
-		void SetTitle (string windowTitle);
+		[NullAllowed, Export ("getTitle")]
+		string Title { get; [Bind ("setTitle:")] set; }
 
-		[return: NullAllowed]
-		[Export ("getTitle")]
-		string GetTitle ();
+		[NullAllowed, Export ("getDescriptionText")]
+		string DescriptionText { get; [Bind ("setDescriptionText:")] set; }
 
-		[Export ("setDescriptionText:")]
-		void SetDescriptionText (string descriptionText);
-
-		[return: NullAllowed]
-		[Export ("getDescriptionText")]
-		string GetDescriptionText ();
-
-		[Export ("setPrompt:")]
-		void SetPrompt (string prompt);
-
-		[return: NullAllowed]
-		[Export ("getPrompt")]
-		string GetPrompt ();
+		[NullAllowed, Export ("getPrompt")]
+		string Prompt { get; [Bind ("setPrompt:")] set; }
 	}
 
 	[NoMacCatalyst]
 	[BaseType (typeof (NSWindowController))]
+	[DisableDefaultCtor]
 	interface IOBluetoothServiceBrowserController {
 		[Static]
 		[Export ("serviceBrowserController:")]
 		[return: NullAllowed]
 		IOBluetoothServiceBrowserController Create (IOBluetoothServiceBrowserControllerOptions options);
-
-		[Export ("setOptions:")]
-		void SetOptions (IOBluetoothServiceBrowserControllerOptions options);
 
 		[Export ("runModal")]
 		int RunModal ();
@@ -201,50 +161,39 @@ namespace IOBluetoothUI {
 		[Export ("beginSheetModalForWindow:modalDelegate:didEndSelector:contextInfo:")]
 		int BeginSheetModal (NSWindow sheetWindow, [NullAllowed] NSObject modalDelegate, [NullAllowed] Selector didEndSelector, IntPtr contextInfo);
 
-		[return: NullAllowed]
-		[Export ("getResults")]
-		IOBluetoothSDPServiceRecord [] GetResults ();
+		[NullAllowed, Export ("getResults")]
+		IOBluetoothSdpServiceRecord [] Results { get; }
 
 		[Export ("getOptions")]
-		IOBluetoothServiceBrowserControllerOptions GetOptions ();
+		IOBluetoothServiceBrowserControllerOptions Options { get; [Bind ("setOptions:")] set; }
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("setSearchAttributes:")]
-		void SetSearchAttributes (IntPtr searchAttributes);
+		void _SetSearchAttributes (IntPtr searchAttributes);
 
 		// const IOBluetoothDeviceSearchAttributes *
+		[Internal]
 		[Export ("getSearchAttributes")]
-		IntPtr GetSearchAttributes ();
+		IntPtr _GetSearchAttributes ();
 
 		[Export ("addAllowedUUID:")]
-		void AddAllowedUuid (IOBluetoothSDPUUID allowedUuid);
+		void AddAllowedUuid (IOBluetoothSdpUuid allowedUuid);
 
 		[Export ("addAllowedUUIDArray:")]
-		void AddAllowedUuids (IOBluetoothSDPUUID [] allowedUuids);
+		void AddAllowedUuids (IOBluetoothSdpUuid [] allowedUuids);
 
 		[Export ("clearAllowedUUIDs")]
 		void ClearAllowedUuids ();
 
-		[Export ("setTitle:")]
-		void SetTitle (string windowTitle);
+		[NullAllowed, Export ("getTitle")]
+		string Title { get; [Bind ("setTitle:")] set; }
 
-		[return: NullAllowed]
-		[Export ("getTitle")]
-		string GetTitle ();
+		[NullAllowed, Export ("getDescriptionText")]
+		string DescriptionText { get; [Bind ("setDescriptionText:")] set; }
 
-		[Export ("setDescriptionText:")]
-		void SetDescriptionText (string descriptionText);
-
-		[return: NullAllowed]
-		[Export ("getDescriptionText")]
-		string GetDescriptionText ();
-
-		[Export ("setPrompt:")]
-		void SetPrompt (string prompt);
-
-		[return: NullAllowed]
-		[Export ("getPrompt")]
-		string GetPrompt ();
+		[NullAllowed, Export ("getPrompt")]
+		string Prompt { get; [Bind ("setPrompt:")] set; }
 	}
 
 	[NoMacCatalyst]

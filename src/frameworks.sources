@@ -1087,14 +1087,22 @@ IOBLUETOOTH_CORE_SOURCES = \
 	IOBluetooth/Structs.cs \
 
 IOBLUETOOTH_SOURCES = \
-	IOBluetooth/IOBluetoothChannels.cs \
 	IOBluetooth/IOBluetoothDevice.cs \
+	IOBluetooth/IOBluetoothHandsFree.cs \
+	IOBluetooth/IOBluetoothDeviceSearchAttributes.cs \
+	IOBluetooth/IOBluetoothL2capChannel.cs \
+	IOBluetooth/IOBluetoothRfcommChannel.cs \
+	IOBluetooth/IOBluetoothUserNotification.cs \
 	IOBluetooth/IOBluetoothUtilities.cs \
 
 # IOBluetoothUI
 
 IOBLUETOOTHUI_API_SOURCES = \
 	IOBluetoothUI/Enums.cs \
+
+IOBLUETOOTHUI_SOURCES = \
+	IOBluetoothUI/IOBluetoothUIControllers.cs \
+	IOBluetoothUI/IOBluetoothUIUtilities.cs \
 
 # IOSurface
 IOSURFACE_CORE_SOURCES = \

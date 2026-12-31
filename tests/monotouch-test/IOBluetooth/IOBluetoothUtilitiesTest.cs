@@ -63,11 +63,11 @@ namespace MonoTouchFixtures.IOBluetooth {
 		}
 
 		// The argument checks run before any native call, so a wrapper without a native object is enough.
-		class L2CapChannel : IOBluetoothL2CAPChannel {
+		class L2CapChannel : IOBluetoothL2capChannel {
 			public L2CapChannel () : base (NativeHandle.Zero) { }
 		}
 
-		class RfcommChannel : IOBluetoothRFCOMMChannel {
+		class RfcommChannel : IOBluetoothRfcommChannel {
 			public RfcommChannel () : base (NativeHandle.Zero) { }
 		}
 

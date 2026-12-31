@@ -9,7 +9,8 @@ namespace IOBluetooth {
 
 	/// <summary>The power state of a Bluetooth host controller.</summary>
 	[NoMacCatalyst]
-	public enum BluetoothHCIPowerState : uint {
+	[NativeName ("BluetoothHCIPowerState")]
+	public enum BluetoothHciPowerState : uint {
 		/// <summary>The controller is powered off.</summary>
 		Off = 0x00,
 		/// <summary>The controller is powered on.</summary>
@@ -20,7 +21,8 @@ namespace IOBluetooth {
 
 	/// <summary>The parity used for an RFCOMM serial connection.</summary>
 	[NoMacCatalyst]
-	public enum BluetoothRFCOMMParityType : uint {
+	[NativeName ("BluetoothRFCOMMParityType")]
+	public enum BluetoothRfcommParityType : uint {
 		/// <summary>No parity.</summary>
 		NoParity = 0,
 		/// <summary>Odd parity.</summary>
@@ -33,7 +35,8 @@ namespace IOBluetooth {
 
 	/// <summary>The line status values that can be sent over an RFCOMM channel.</summary>
 	[NoMacCatalyst]
-	public enum BluetoothRFCOMMLineStatus : uint {
+	[NativeName ("BluetoothRFCOMMLineStatus")]
+	public enum BluetoothRfcommLineStatus : uint {
 		/// <summary>There is no error.</summary>
 		NoError = 0,
 		/// <summary>An overrun error occurred.</summary>
@@ -55,9 +58,23 @@ namespace IOBluetooth {
 		Outgoing = 2,
 	}
 
+	/// <summary>Options that control how a device search is performed.</summary>
+	[NoMacCatalyst]
+	[Flags]
+	[NativeName ("IOBluetoothDeviceSearchOptionsBits")]
+	public enum IOBluetoothDeviceSearchOptions : uint {
+		/// <summary>No options.</summary>
+		None = 0,
+		/// <summary>Always start an inquiry, even if there are cached results.</summary>
+		AlwaysStartInquiry = 1 << 0,
+		/// <summary>Discard any cached results.</summary>
+		DiscardCachedResults = 1 << 1,
+	}
+
 	/// <summary>The kinds of devices to search for.</summary>
 	[NoMacCatalyst]
 	[Flags]
+	[NativeName ("IOBluetoothDeviceSearchTypesBits")]
 	public enum IOBluetoothDeviceSearchTypes : uint {
 		/// <summary>Search for classic Bluetooth devices.</summary>
 		Classic = 1,
@@ -67,7 +84,8 @@ namespace IOBluetooth {
 
 	/// <summary>The data type of an SDP data element.</summary>
 	[NoMacCatalyst]
-	public enum BluetoothSDPDataElementType : byte {
+	[NativeName ("BluetoothSDPDataElementType")]
+	public enum BluetoothSdpDataElementType : byte {
 		/// <summary>The nil type.</summary>
 		Nil = 0,
 		/// <summary>An unsigned integer.</summary>
@@ -75,7 +93,7 @@ namespace IOBluetooth {
 		/// <summary>A signed integer.</summary>
 		SignedInt = 2,
 		/// <summary>A UUID.</summary>
-		UUID = 3,
+		Uuid = 3,
 		/// <summary>A string.</summary>
 		String = 4,
 		/// <summary>A boolean.</summary>
@@ -85,7 +103,7 @@ namespace IOBluetooth {
 		/// <summary>An alternative of data elements.</summary>
 		DataElementAlternative = 7,
 		/// <summary>A URL.</summary>
-		URL = 8,
+		Url = 8,
 	}
 
 	/// <summary>Features supported by a hands-free device.</summary>
@@ -163,11 +181,12 @@ namespace IOBluetooth {
 
 	/// <summary>The audio codecs a hands-free connection can use.</summary>
 	[NoMacCatalyst]
-	public enum IOBluetoothHandsFreeCodecID : byte {
+	[NativeName ("IOBluetoothHandsFreeCodecID")]
+	public enum IOBluetoothHandsFreeCodecId : byte {
 		/// <summary>The CVSD codec.</summary>
-		CVSD = 0x01,
+		Cvsd = 0x01,
 		/// <summary>The mSBC codec.</summary>
-		MSBC = 0x02,
+		Msbc = 0x02,
 		/// <summary>The AAC-ELD codec.</summary>
 		AacEld = 0x80,
 	}
@@ -175,9 +194,10 @@ namespace IOBluetooth {
 	/// <summary>The SMS modes of a hands-free connection.</summary>
 	[NoMacCatalyst]
 	[Native]
-	public enum IOBluetoothSMSMode : ulong {
+	[NativeName ("IOBluetoothSMSMode")]
+	public enum IOBluetoothSmsMode : ulong {
 		/// <summary>PDU mode.</summary>
-		PDU = 0,
+		Pdu = 0,
 		/// <summary>Text mode.</summary>
 		Text = 1,
 	}
@@ -186,7 +206,8 @@ namespace IOBluetooth {
 	[NoMacCatalyst]
 	[Flags]
 	[Native]
-	public enum IOBluetoothHandsFreeSMSSupport : ulong {
+	[NativeName ("IOBluetoothHandsFreeSMSSupport")]
+	public enum IOBluetoothHandsFreeSmsSupport : ulong {
 		/// <summary>GSM 07.05 phase 2 SMS support.</summary>
 		Phase2 = 1 << 0,
 		/// <summary>GSM 07.05 phase 2+ SMS support.</summary>
@@ -198,7 +219,8 @@ namespace IOBluetooth {
 	/// <summary>The status of an SMS message in PDU mode.</summary>
 	[NoMacCatalyst]
 	[Native]
-	public enum IOBluetoothHandsFreePDUMessageStatus : ulong {
+	[NativeName ("IOBluetoothHandsFreePDUMessageStatus")]
+	public enum IOBluetoothHandsFreePduMessageStatus : ulong {
 		/// <summary>Received, unread.</summary>
 		ReceivedUnread = 0,
 		/// <summary>Received, read.</summary>
@@ -213,7 +235,8 @@ namespace IOBluetooth {
 
 	/// <summary>The type of an item in a file transfer listing.</summary>
 	[NoMacCatalyst]
-	public enum FTSFileType {
+	[NativeName ("FTSFileType")]
+	public enum FtsFileType {
 		/// <summary>A folder.</summary>
 		Folder = 1,
 		/// <summary>A file.</summary>

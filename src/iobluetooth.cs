@@ -22,8 +22,9 @@ namespace IOBluetooth {
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface IOBluetoothUserNotification {
+		[Internal]
 		[Export ("unregister")]
-		void Unregister ();
+		void _Unregister ();
 	}
 
 	[NoMacCatalyst]
@@ -59,31 +60,32 @@ namespace IOBluetooth {
 		[Static]
 		[Export ("deviceWithAddress:")]
 		[return: NullAllowed]
-		IOBluetoothDevice FromAddress (ref BluetoothDeviceAddress address);
+		IOBluetoothDevice Create (ref BluetoothDeviceAddress address);
 
 		[Static]
 		[Export ("deviceWithAddressString:")]
 		[return: NullAllowed]
-		IOBluetoothDevice FromAddressString (string address);
+		IOBluetoothDevice Create (string addressString);
 
 		[Internal]
 		[Export ("openL2CAPChannelSync:withPSM:delegate:")]
-		int _OpenL2CapChannelSync (out IntPtr newChannel, ushort psm, [NullAllowed] NSObject channelDelegate);
+		int _OpenL2capChannelSync (out IntPtr newChannel, ushort psm, [NullAllowed] NSObject channelDelegate);
 
 		[Internal]
 		[Export ("openL2CAPChannelAsync:withPSM:delegate:")]
-		int _OpenL2CapChannelAsync (out IntPtr newChannel, ushort psm, [NullAllowed] NSObject channelDelegate);
+		int _OpenL2capChannelAsync (out IntPtr newChannel, ushort psm, [NullAllowed] NSObject channelDelegate);
 
 		[Internal]
 		[Export ("openL2CAPChannelSync:withPSM:withConfiguration:delegate:")]
-		int _OpenL2CapChannelSyncWithConfiguration (out IntPtr newChannel, ushort psm, [NullAllowed] NSDictionary channelConfiguration, [NullAllowed] NSObject channelDelegate);
+		int _OpenL2capChannelSyncWithConfiguration (out IntPtr newChannel, ushort psm, [NullAllowed] NSDictionary channelConfiguration, [NullAllowed] NSObject channelDelegate);
 
 		[Internal]
 		[Export ("openL2CAPChannelAsync:withPSM:withConfiguration:delegate:")]
-		int _OpenL2CapChannelAsyncWithConfiguration (out IntPtr newChannel, ushort psm, [NullAllowed] NSDictionary channelConfiguration, [NullAllowed] NSObject channelDelegate);
+		int _OpenL2capChannelAsyncWithConfiguration (out IntPtr newChannel, ushort psm, [NullAllowed] NSDictionary channelConfiguration, [NullAllowed] NSObject channelDelegate);
 
+		[Internal]
 		[Export ("sendL2CAPEchoRequest:length:")]
-		int SendL2CapEchoRequest (IntPtr data, ushort length);
+		int _SendL2capEchoRequest (IntPtr data, ushort length);
 
 		[Internal]
 		[Export ("openRFCOMMChannelSync:withChannelID:delegate:")]
@@ -115,33 +117,33 @@ namespace IOBluetooth {
 		NSDate LastNameUpdate { get; }
 
 		// const BluetoothDeviceAddress *
+		[Internal]
 		[Export ("getAddress")]
-		IntPtr GetAddress ();
+		IntPtr _GetAddress ();
 
 		[NullAllowed, Export ("addressString")]
 		string AddressString { get; }
 
 		[Export ("getPageScanRepetitionMode")]
-		byte GetPageScanRepetitionMode ();
+		byte PageScanRepetitionMode { get; }
 
 		[Export ("getPageScanPeriodMode")]
-		byte GetPageScanPeriodMode ();
+		byte PageScanPeriodMode { get; }
 
 		[Export ("getPageScanMode")]
-		byte GetPageScanMode ();
+		byte PageScanMode { get; }
 
 		[Export ("getClockOffset")]
-		ushort GetClockOffset ();
+		ushort ClockOffset { get; }
 
-		[return: NullAllowed]
-		[Export ("getLastInquiryUpdate")]
-		NSDate GetLastInquiryUpdate ();
+		[NullAllowed, Export ("getLastInquiryUpdate")]
+		NSDate LastInquiryUpdate { get; }
 
 		[Export ("RSSI")]
-		sbyte Rssi ();
+		sbyte Rssi { get; }
 
 		[Export ("rawRSSI")]
-		sbyte RawRssi ();
+		sbyte RawRssi { get; }
 
 		[Export ("isConnected")]
 		bool IsConnected { get; }
@@ -153,16 +155,16 @@ namespace IOBluetooth {
 		int OpenConnection ([NullAllowed] NSObject target);
 
 		[Export ("openConnection:withPageTimeout:authenticationRequired:")]
-		int OpenConnection ([NullAllowed] NSObject target, ushort pageTimeoutValue, bool authenticationRequired);
+		int OpenConnection ([NullAllowed] NSObject target, ushort pageTimeout, bool authenticationRequired);
 
 		[Export ("closeConnection")]
 		int CloseConnection ();
 
 		[Export ("remoteNameRequest:")]
-		int RemoteNameRequest ([NullAllowed] NSObject target);
+		int RequestRemoteName ([NullAllowed] NSObject target);
 
 		[Export ("remoteNameRequest:withPageTimeout:")]
-		int RemoteNameRequest ([NullAllowed] NSObject target, ushort pageTimeoutValue);
+		int RequestRemoteName ([NullAllowed] NSObject target, ushort pageTimeout);
 
 		[Export ("requestAuthentication")]
 		int RequestAuthentication ();
@@ -174,27 +176,26 @@ namespace IOBluetooth {
 		bool IsIncoming { get; }
 
 		[Export ("getLinkType")]
-		byte GetLinkType ();
+		byte LinkType { get; }
 
 		[Export ("getEncryptionMode")]
-		byte GetEncryptionMode ();
+		byte EncryptionMode { get; }
 
 		[Export ("performSDPQuery:")]
 		int PerformSdpQuery ([NullAllowed] NSObject target);
 
 		[Export ("performSDPQuery:uuids:")]
-		int PerformSdpQuery ([NullAllowed] NSObject target, [NullAllowed] IOBluetoothSDPUUID [] uuids);
+		int PerformSdpQuery ([NullAllowed] NSObject target, [NullAllowed] IOBluetoothSdpUuid [] uuids);
 
 		[NullAllowed, Export ("services")]
-		IOBluetoothSDPServiceRecord [] Services { get; }
+		IOBluetoothSdpServiceRecord [] Services { get; }
 
-		[return: NullAllowed]
-		[Export ("getLastServicesUpdate")]
-		NSDate GetLastServicesUpdate ();
+		[NullAllowed, Export ("getLastServicesUpdate")]
+		NSDate LastServicesUpdate { get; }
 
 		[return: NullAllowed]
 		[Export ("getServiceRecordForUUID:")]
-		IOBluetoothSDPServiceRecord GetServiceRecord (IOBluetoothSDPUUID sdpUuid);
+		IOBluetoothSdpServiceRecord GetServiceRecord (IOBluetoothSdpUuid sdpUuid);
 
 		[Static]
 		[NullAllowed, Export ("favoriteDevices")]
@@ -214,9 +215,8 @@ namespace IOBluetooth {
 		[return: NullAllowed]
 		IOBluetoothDevice [] GetRecentDevices (nuint numDevices);
 
-		[return: NullAllowed]
-		[Export ("recentAccessDate")]
-		NSDate GetRecentAccessDate ();
+		[NullAllowed, Export ("recentAccessDate")]
+		NSDate RecentAccessDate { get; }
 
 		[Static]
 		[NullAllowed, Export ("pairedDevices")]
@@ -229,13 +229,13 @@ namespace IOBluetooth {
 		int SetSupervisionTimeout (ushort timeout);
 
 		[NullAllowed, Export ("handsFreeAudioGatewayServiceRecord")]
-		IOBluetoothSDPServiceRecord HandsFreeAudioGatewayServiceRecord { get; }
+		IOBluetoothSdpServiceRecord HandsFreeAudioGatewayServiceRecord { get; }
 
 		[Export ("handsFreeAudioGateway")]
 		bool IsHandsFreeAudioGateway { [Bind ("isHandsFreeAudioGateway")] get; }
 
 		[NullAllowed, Export ("handsFreeDeviceServiceRecord")]
-		IOBluetoothSDPServiceRecord HandsFreeDeviceServiceRecord { get; }
+		IOBluetoothSdpServiceRecord HandsFreeDeviceServiceRecord { get; }
 
 		[Export ("handsFreeDevice")]
 		bool IsHandsFreeDevice { [Bind ("isHandsFreeDevice")] get; }
@@ -360,7 +360,7 @@ namespace IOBluetooth {
 		IOBluetoothDevice Device { get; set; }
 
 		[Export ("replyPINCode:PINCode:")]
-		void ReplyPinCode (nuint pinCodeSize, ref BluetoothPINCode pinCode);
+		void ReplyPinCode (nuint pinCodeSize, ref BluetoothPinCode pinCode);
 
 		[Export ("replyUserConfirmation:")]
 		void ReplyUserConfirmation (bool reply);
@@ -369,13 +369,11 @@ namespace IOBluetooth {
 	[NoMacCatalyst]
 	[Protocol (IsInformal = true, BackwardsCompatibleCodeGeneration = false)]
 	interface IOBluetoothHostControllerDelegate {
-		// BluetoothHCIRSSIInfo *
 		[Export ("readRSSIForDeviceComplete:device:info:error:")]
-		void ReadRssiForDeviceComplete (NSObject controller, IOBluetoothDevice device, IntPtr info, int error);
+		void ReadRssiForDeviceComplete (NSObject controller, IOBluetoothDevice device, ref BluetoothHciRssiInfo info, int error);
 
-		// BluetoothHCILinkQualityInfo *
 		[Export ("readLinkQualityForDeviceComplete:device:info:error:")]
-		void ReadLinkQualityForDeviceComplete (NSObject controller, IOBluetoothDevice device, IntPtr info, int error);
+		void ReadLinkQualityForDeviceComplete (NSObject controller, IOBluetoothDevice device, ref BluetoothHciLinkQualityInfo info, int error);
 	}
 
 	[NoMacCatalyst]
@@ -390,7 +388,7 @@ namespace IOBluetooth {
 		IOBluetoothHostController DefaultController { get; }
 
 		[Export ("powerState")]
-		BluetoothHCIPowerState PowerState { get; }
+		BluetoothHciPowerState PowerState { get; }
 
 		[Export ("classOfDevice")]
 		uint ClassOfDevice { get; }
@@ -414,28 +412,23 @@ namespace IOBluetooth {
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSData))]
+	[BaseType (typeof (NSData), Name = "IOBluetoothSDPUUID")]
 	[DisableDefaultCtor]
-	interface IOBluetoothSDPUUID {
-		[Static]
-		[Export ("uuidWithBytes:length:")]
-		[return: NullAllowed]
-		IOBluetoothSDPUUID FromBytes (IntPtr bytes, uint length);
-
+	interface IOBluetoothSdpUuid {
 		[Static]
 		[Export ("uuidWithData:")]
 		[return: NullAllowed]
-		IOBluetoothSDPUUID FromData (NSData data);
+		IOBluetoothSdpUuid Create (NSData data);
 
 		[Static]
 		[Export ("uuid16:")]
 		[return: NullAllowed]
-		IOBluetoothSDPUUID FromUuid16 (ushort uuid16);
+		IOBluetoothSdpUuid Create (ushort uuid16);
 
 		[Static]
 		[Export ("uuid32:")]
 		[return: NullAllowed]
-		IOBluetoothSDPUUID FromUuid32 (uint uuid32);
+		IOBluetoothSdpUuid Create (uint uuid32);
 
 		[Export ("initWithUUID16:")]
 		NativeHandle Constructor (ushort uuid16);
@@ -445,110 +438,104 @@ namespace IOBluetooth {
 
 		[Export ("getUUIDWithLength:")]
 		[return: NullAllowed]
-		IOBluetoothSDPUUID GetUuid (uint newLength);
+		IOBluetoothSdpUuid GetUuid (uint newLength);
 
 		[Export ("isEqualToUUID:")]
-		bool IsEqualTo (IOBluetoothSDPUUID otherUuid);
+		bool IsEqualTo (IOBluetoothSdpUuid otherUuid);
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSObject))]
+	[BaseType (typeof (NSObject), Name = "IOBluetoothSDPServiceAttribute")]
 	[DisableDefaultCtor]
-	interface IOBluetoothSDPServiceAttribute : NSCoding, NSSecureCoding {
+	interface IOBluetoothSdpServiceAttribute : NSCoding, NSSecureCoding {
 		[Static]
 		[Export ("withID:attributeElementValue:")]
 		[return: NullAllowed]
-		IOBluetoothSDPServiceAttribute Create (ushort attributeId, NSObject attributeElementValue);
+		IOBluetoothSdpServiceAttribute Create (ushort attributeId, NSObject attributeElementValue);
 
 		[Static]
 		[Export ("withID:attributeElement:")]
 		[return: NullAllowed]
-		IOBluetoothSDPServiceAttribute Create (ushort attributeId, IOBluetoothSDPDataElement attributeElement);
+		IOBluetoothSdpServiceAttribute Create (ushort attributeId, IOBluetoothSdpDataElement attributeElement);
 
 		[Export ("initWithID:attributeElementValue:")]
 		NativeHandle Constructor (ushort attributeId, NSObject attributeElementValue);
 
 		[Export ("initWithID:attributeElement:")]
-		NativeHandle Constructor (ushort attributeId, IOBluetoothSDPDataElement attributeElement);
+		NativeHandle Constructor (ushort attributeId, IOBluetoothSdpDataElement attributeElement);
 
 		[Export ("getAttributeID")]
-		ushort GetAttributeId ();
+		ushort AttributeId { get; }
 
 		[Export ("getDataElement")]
-		IOBluetoothSDPDataElement GetDataElement ();
+		IOBluetoothSdpDataElement DataElement { get; }
 
 		[Export ("getIDDataElement")]
-		IOBluetoothSDPDataElement GetIdDataElement ();
+		IOBluetoothSdpDataElement IdDataElement { get; }
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSObject))]
+	[BaseType (typeof (NSObject), Name = "IOBluetoothSDPDataElement")]
 	[DisableDefaultCtor]
-	interface IOBluetoothSDPDataElement : NSCoding, NSSecureCoding {
+	interface IOBluetoothSdpDataElement : NSCoding, NSSecureCoding {
 		[Static]
 		[Export ("withElementValue:")]
 		[return: NullAllowed]
-		IOBluetoothSDPDataElement Create (NSObject element);
+		IOBluetoothSdpDataElement Create (NSObject element);
 
 		[Static]
 		[Export ("withType:sizeDescriptor:size:value:")]
 		[return: NullAllowed]
-		IOBluetoothSDPDataElement Create (BluetoothSDPDataElementType type, byte sizeDescriptor, uint size, NSObject value);
+		IOBluetoothSdpDataElement Create (BluetoothSdpDataElementType type, byte sizeDescriptor, uint size, NSObject value);
 
 		[Export ("initWithElementValue:")]
 		NativeHandle Constructor (NSObject element);
 
 		[Export ("initWithType:sizeDescriptor:size:value:")]
-		NativeHandle Constructor (BluetoothSDPDataElementType type, byte sizeDescriptor, uint size, NSObject value);
+		NativeHandle Constructor (BluetoothSdpDataElementType type, byte sizeDescriptor, uint size, NSObject value);
 
 		[Export ("getTypeDescriptor")]
-		BluetoothSDPDataElementType GetTypeDescriptor ();
+		BluetoothSdpDataElementType TypeDescriptor { get; }
 
 		[Export ("getSizeDescriptor")]
-		byte GetSizeDescriptor ();
+		byte SizeDescriptor { get; }
 
 		[Export ("getSize")]
-		uint GetSize ();
+		uint Size { get; }
 
-		[return: NullAllowed]
-		[Export ("getNumberValue")]
-		NSNumber GetNumberValue ();
+		[NullAllowed, Export ("getNumberValue")]
+		NSNumber NumberValue { get; }
 
-		[return: NullAllowed]
-		[Export ("getDataValue")]
-		NSData GetDataValue ();
+		[NullAllowed, Export ("getDataValue")]
+		NSData DataValue { get; }
 
-		[return: NullAllowed]
-		[Export ("getStringValue")]
-		string GetStringValue ();
+		[NullAllowed, Export ("getStringValue")]
+		string StringValue { get; }
 
-		[return: NullAllowed]
-		[Export ("getArrayValue")]
-		NSArray GetArrayValue ();
+		[NullAllowed, Export ("getArrayValue")]
+		IOBluetoothSdpDataElement [] ArrayValue { get; }
 
-		[return: NullAllowed]
-		[Export ("getUUIDValue")]
-		IOBluetoothSDPUUID GetUuidValue ();
+		[NullAllowed, Export ("getUUIDValue")]
+		IOBluetoothSdpUuid UuidValue { get; }
 
-		[return: NullAllowed]
-		[Export ("getValue")]
-		NSObject GetValue ();
+		[NullAllowed, Export ("getValue")]
+		NSObject Value { get; }
 
 		[Export ("containsDataElement:")]
-		bool ContainsDataElement (IOBluetoothSDPDataElement dataElement);
+		bool ContainsDataElement (IOBluetoothSdpDataElement dataElement);
 
 		[Export ("containsValue:")]
 		bool ContainsValue (NSObject value);
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSObject))]
+	[BaseType (typeof (NSObject), Name = "IOBluetoothSDPServiceRecord")]
 	[DisableDefaultCtor]
-	interface IOBluetoothSDPServiceRecord : NSCoding, NSSecureCoding {
+	interface IOBluetoothSdpServiceRecord : NSCoding, NSSecureCoding {
 		[Static]
 		[Export ("publishedServiceRecordWithDictionary:")]
 		[return: NullAllowed]
-		IOBluetoothSDPServiceRecord PublishedServiceRecord (NSDictionary serviceDict);
+		IOBluetoothSdpServiceRecord CreatePublished (NSDictionary serviceDict);
 
 		[Export ("removeServiceRecord")]
 		int RemoveServiceRecord ();
@@ -556,7 +543,7 @@ namespace IOBluetooth {
 		[Static]
 		[Export ("withServiceDictionary:device:")]
 		[return: NullAllowed]
-		IOBluetoothSDPServiceRecord Create (NSDictionary serviceDict, [NullAllowed] IOBluetoothDevice device);
+		IOBluetoothSdpServiceRecord Create (NSDictionary serviceDict, [NullAllowed] IOBluetoothDevice device);
 
 		[Export ("initWithServiceDictionary:device:")]
 		NativeHandle Constructor (NSDictionary serviceDict, [NullAllowed] IOBluetoothDevice device);
@@ -565,21 +552,20 @@ namespace IOBluetooth {
 		IOBluetoothDevice Device { get; }
 
 		[NullAllowed, Export ("attributes", ArgumentSemantic.Copy)]
-		NSDictionary Attributes { get; }
+		NSDictionary<NSNumber, IOBluetoothSdpServiceAttribute> Attributes { get; }
 
 		[return: NullAllowed]
 		[Export ("getAttributeDataElement:")]
-		IOBluetoothSDPDataElement GetAttributeDataElement (ushort attributeId);
+		IOBluetoothSdpDataElement GetAttributeDataElement (ushort attributeId);
 
-		[return: NullAllowed]
-		[Export ("getServiceName")]
-		string GetServiceName ();
+		[NullAllowed, Export ("getServiceName")]
+		string ServiceName { get; }
 
 		[Export ("getRFCOMMChannelID:")]
 		int GetRfcommChannelId (out byte rfcommChannelId);
 
 		[Export ("getL2CAPPSM:")]
-		int GetL2CapPsm (out ushort psm);
+		int GetL2capPsm (out ushort psm);
 
 		[Export ("getServiceRecordHandle:")]
 		int GetServiceRecordHandle (out uint serviceRecordHandle);
@@ -588,25 +574,25 @@ namespace IOBluetooth {
 		bool MatchesUuid16 (ushort uuid16);
 
 		[Export ("matchesUUIDArray:")]
-		bool MatchesUuidArray (IOBluetoothSDPUUID [] uuidArray);
+		bool MatchesUuidArray (IOBluetoothSdpUuid [] uuidArray);
 
 		[Export ("matchesSearchArray:")]
-		bool MatchesSearchArray (NSArray searchArray);
+		bool MatchesSearchArray (IOBluetoothSdpUuid [] searchArray);
 
 		[Export ("hasServiceFromArray:")]
-		bool HasServiceFromArray (IOBluetoothSDPUUID [] array);
+		bool HasServiceFromArray (IOBluetoothSdpUuid [] array);
 
 		[Export ("handsFreeSupportedFeatures")]
 		ushort HandsFreeSupportedFeatures { get; }
 
 		[NullAllowed, Export ("sortedAttributes", ArgumentSemantic.Copy)]
-		IOBluetoothSDPServiceAttribute [] SortedAttributes { get; }
+		IOBluetoothSdpServiceAttribute [] SortedAttributes { get; }
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (IOBluetoothObject))]
+	[BaseType (typeof (IOBluetoothObject), Name = "IOBluetoothL2CAPChannel")]
 	[DisableDefaultCtor]
-	interface IOBluetoothL2CAPChannel : NSPortDelegate {
+	interface IOBluetoothL2capChannel : NSPortDelegate {
 		[Static]
 		[Export ("registerForChannelOpenNotifications:selector:")]
 		[return: NullAllowed]
@@ -620,7 +606,7 @@ namespace IOBluetooth {
 		[Static]
 		[Export ("withObjectID:")]
 		[return: NullAllowed]
-		IOBluetoothL2CAPChannel FromObjectId (nuint objectId);
+		IOBluetoothL2capChannel Create (nuint objectId);
 
 		[Export ("closeChannel")]
 		int CloseChannel ();
@@ -634,14 +620,13 @@ namespace IOBluetooth {
 		[Export ("requestRemoteMTU:")]
 		int RequestRemoteMtu (ushort remoteMtu);
 
-		[Export ("writeAsyncTrap:length:refcon:")]
-		int WriteAsyncTrap (IntPtr data, ushort length, IntPtr refcon);
-
+		[Internal]
 		[Export ("writeAsync:length:refcon:")]
-		int WriteAsync (IntPtr data, ushort length, IntPtr refcon);
+		int _WriteAsync (IntPtr data, ushort length, IntPtr refcon);
 
+		[Internal]
 		[Export ("writeSync:length:")]
-		int WriteSync (IntPtr data, ushort length);
+		int _WriteSync (IntPtr data, ushort length);
 
 		[Export ("setDelegate:")]
 		int SetDelegate ([NullAllowed] NSObject channelDelegate);
@@ -683,35 +668,35 @@ namespace IOBluetooth {
 		NSString TerminatedNotification { get; }
 	}
 
-	interface IIOBluetoothL2CAPChannelDelegate { }
+	interface IIOBluetoothL2capChannelDelegate { }
 
 	[NoMacCatalyst]
-	[Protocol (BackwardsCompatibleCodeGeneration = false), Model]
+	[Protocol (BackwardsCompatibleCodeGeneration = false, Name = "IOBluetoothL2CAPChannelDelegate"), Model]
 	[BaseType (typeof (NSObject))]
-	interface IOBluetoothL2CAPChannelDelegate {
+	interface IOBluetoothL2capChannelDelegate {
 		[Export ("l2capChannelData:data:length:")]
-		void ChannelData (IOBluetoothL2CAPChannel l2capChannel, IntPtr dataPointer, nuint dataLength);
+		void ChannelData (IOBluetoothL2capChannel l2capChannel, IntPtr dataPointer, nuint dataLength);
 
 		[Export ("l2capChannelOpenComplete:status:")]
-		void ChannelOpenComplete (IOBluetoothL2CAPChannel l2capChannel, int error);
+		void ChannelOpenComplete (IOBluetoothL2capChannel l2capChannel, int error);
 
 		[Export ("l2capChannelClosed:")]
-		void ChannelClosed (IOBluetoothL2CAPChannel l2capChannel);
+		void ChannelClosed (IOBluetoothL2capChannel l2capChannel);
 
 		[Export ("l2capChannelReconfigured:")]
-		void ChannelReconfigured (IOBluetoothL2CAPChannel l2capChannel);
+		void ChannelReconfigured (IOBluetoothL2capChannel l2capChannel);
 
 		[Export ("l2capChannelWriteComplete:refcon:status:")]
-		void ChannelWriteComplete (IOBluetoothL2CAPChannel l2capChannel, IntPtr refcon, int error);
+		void ChannelWriteComplete (IOBluetoothL2capChannel l2capChannel, IntPtr refcon, int error);
 
 		[Export ("l2capChannelQueueSpaceAvailable:")]
-		void ChannelQueueSpaceAvailable (IOBluetoothL2CAPChannel l2capChannel);
+		void ChannelQueueSpaceAvailable (IOBluetoothL2capChannel l2capChannel);
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (IOBluetoothObject))]
+	[BaseType (typeof (IOBluetoothObject), Name = "IOBluetoothRFCOMMChannel")]
 	[DisableDefaultCtor]
-	interface IOBluetoothRFCOMMChannel : NSPortDelegate, NSStreamDelegate {
+	interface IOBluetoothRfcommChannel : NSPortDelegate, NSStreamDelegate {
 		[Static]
 		[Export ("registerForChannelOpenNotifications:selector:")]
 		[return: NullAllowed]
@@ -725,7 +710,7 @@ namespace IOBluetooth {
 		[Static]
 		[Export ("withObjectID:")]
 		[return: NullAllowed]
-		IOBluetoothRFCOMMChannel FromObjectId (nuint objectId);
+		IOBluetoothRfcommChannel Create (nuint objectId);
 
 		[Export ("closeChannel")]
 		int CloseChannel ();
@@ -734,22 +719,24 @@ namespace IOBluetooth {
 		bool IsOpen { get; }
 
 		[Export ("getMTU")]
-		ushort GetMtu ();
+		ushort Mtu { get; }
 
 		[Export ("isTransmissionPaused")]
 		bool IsTransmissionPaused { get; }
 
+		[Internal]
 		[Export ("writeAsync:length:refcon:")]
-		int WriteAsync (IntPtr data, ushort length, IntPtr refcon);
+		int _WriteAsync (IntPtr data, ushort length, IntPtr refcon);
 
+		[Internal]
 		[Export ("writeSync:length:")]
-		int WriteSync (IntPtr data, ushort length);
+		int _WriteSync (IntPtr data, ushort length);
 
 		[Export ("setSerialParameters:dataBits:parity:stopBits:")]
-		int SetSerialParameters (uint speed, byte dataBits, BluetoothRFCOMMParityType parity, byte stopBits);
+		int SetSerialParameters (uint speed, byte dataBits, BluetoothRfcommParityType parity, byte stopBits);
 
 		[Export ("sendRemoteLineStatus:")]
-		int SendRemoteLineStatus (BluetoothRFCOMMLineStatus lineStatus);
+		int SendRemoteLineStatus (BluetoothRfcommLineStatus lineStatus);
 
 		[Export ("setDelegate:")]
 		int SetDelegate ([NullAllowed] NSObject channelDelegate);
@@ -758,128 +745,136 @@ namespace IOBluetooth {
 		NSObject WeakDelegate { get; }
 
 		[Export ("getChannelID")]
-		byte GetChannelId ();
+		byte ChannelId { get; }
 
 		[Export ("isIncoming")]
 		bool IsIncoming { get; }
 
-		[return: NullAllowed]
-		[Export ("getDevice")]
-		IOBluetoothDevice GetDevice ();
+		[NullAllowed, Export ("getDevice")]
+		IOBluetoothDevice Device { get; }
 
 		[Export ("getObjectID")]
-		nuint GetObjectId ();
+		nuint ObjectId { get; }
 
 		[Export ("registerForChannelCloseNotification:selector:")]
 		[return: NullAllowed]
 		IOBluetoothUserNotification RegisterForChannelCloseNotification (NSObject observer, Selector selector);
 	}
 
-	interface IIOBluetoothRFCOMMChannelDelegate { }
+	interface IIOBluetoothRfcommChannelDelegate { }
 
 	[NoMacCatalyst]
-	[Protocol (BackwardsCompatibleCodeGeneration = false), Model]
+	[Protocol (BackwardsCompatibleCodeGeneration = false, Name = "IOBluetoothRFCOMMChannelDelegate"), Model]
 	[BaseType (typeof (NSObject))]
-	interface IOBluetoothRFCOMMChannelDelegate {
+	interface IOBluetoothRfcommChannelDelegate {
 		[Export ("rfcommChannelData:data:length:")]
-		void ChannelData (IOBluetoothRFCOMMChannel rfcommChannel, IntPtr dataPointer, nuint dataLength);
+		void ChannelData (IOBluetoothRfcommChannel rfcommChannel, IntPtr dataPointer, nuint dataLength);
 
 		[Export ("rfcommChannelOpenComplete:status:")]
-		void ChannelOpenComplete (IOBluetoothRFCOMMChannel rfcommChannel, int error);
+		void ChannelOpenComplete (IOBluetoothRfcommChannel rfcommChannel, int error);
 
 		[Export ("rfcommChannelClosed:")]
-		void ChannelClosed (IOBluetoothRFCOMMChannel rfcommChannel);
+		void ChannelClosed (IOBluetoothRfcommChannel rfcommChannel);
 
 		[Export ("rfcommChannelControlSignalsChanged:")]
-		void ChannelControlSignalsChanged (IOBluetoothRFCOMMChannel rfcommChannel);
+		void ChannelControlSignalsChanged (IOBluetoothRfcommChannel rfcommChannel);
 
 		[Export ("rfcommChannelFlowControlChanged:")]
-		void ChannelFlowControlChanged (IOBluetoothRFCOMMChannel rfcommChannel);
+		void ChannelFlowControlChanged (IOBluetoothRfcommChannel rfcommChannel);
 
 		[Export ("rfcommChannelWriteComplete:refcon:status:")]
-		void ChannelWriteComplete (IOBluetoothRFCOMMChannel rfcommChannel, IntPtr refcon, int error);
+		void ChannelWriteComplete (IOBluetoothRfcommChannel rfcommChannel, IntPtr refcon, int error);
 
 		[Export ("rfcommChannelWriteComplete:refcon:status:bytesWritten:")]
-		void ChannelWriteComplete (IOBluetoothRFCOMMChannel rfcommChannel, IntPtr refcon, int error, nuint length);
+		void ChannelWriteComplete (IOBluetoothRfcommChannel rfcommChannel, IntPtr refcon, int error, nuint length);
 
 		[Export ("rfcommChannelQueueSpaceAvailable:")]
-		void ChannelQueueSpaceAvailable (IOBluetoothRFCOMMChannel rfcommChannel);
+		void ChannelQueueSpaceAvailable (IOBluetoothRfcommChannel rfcommChannel);
 	}
 
 	[NoMacCatalyst]
-	[Static]
-	interface IOBluetoothHandsFreeKeys {
+	enum IOBluetoothHandsFreeIndicator {
 		[Field ("IOBluetoothHandsFreeIndicatorService", "IOBluetooth")]
-		NSString IndicatorService { get; }
+		Service,
 
 		[Field ("IOBluetoothHandsFreeIndicatorCall", "IOBluetooth")]
-		NSString IndicatorCall { get; }
+		Call,
 
 		[Field ("IOBluetoothHandsFreeIndicatorCallSetup", "IOBluetooth")]
-		NSString IndicatorCallSetup { get; }
+		CallSetup,
 
 		[Field ("IOBluetoothHandsFreeIndicatorCallHeld", "IOBluetooth")]
-		NSString IndicatorCallHeld { get; }
+		CallHeld,
 
 		[Field ("IOBluetoothHandsFreeIndicatorSignal", "IOBluetooth")]
-		NSString IndicatorSignal { get; }
+		Signal,
 
 		[Field ("IOBluetoothHandsFreeIndicatorRoam", "IOBluetooth")]
-		NSString IndicatorRoam { get; }
+		Roam,
 
 		[Field ("IOBluetoothHandsFreeIndicatorBattChg", "IOBluetooth")]
-		NSString IndicatorBattChg { get; }
+		BatteryCharge,
+	}
 
+	// The keys of the dictionary passed to IOBluetoothHandsFreeDeviceDelegate.CurrentCall.
+	[NoMacCatalyst]
+	[Static]
+	interface IOBluetoothHandsFreeCallKeys {
 		[Field ("IOBluetoothHandsFreeCallIndex", "IOBluetooth")]
-		NSString CallIndex { get; }
+		NSString Index { get; }
 
 		[Field ("IOBluetoothHandsFreeCallDirection", "IOBluetooth")]
-		NSString CallDirection { get; }
+		NSString Direction { get; }
 
 		[Field ("IOBluetoothHandsFreeCallStatus", "IOBluetooth")]
-		NSString CallStatus { get; }
+		NSString Status { get; }
 
 		[Field ("IOBluetoothHandsFreeCallMode", "IOBluetooth")]
-		NSString CallMode { get; }
+		NSString Mode { get; }
 
 		[Field ("IOBluetoothHandsFreeCallMultiparty", "IOBluetooth")]
-		NSString CallMultiparty { get; }
+		NSString Multiparty { get; }
 
 		[Field ("IOBluetoothHandsFreeCallNumber", "IOBluetooth")]
-		NSString CallNumber { get; }
+		NSString Number { get; }
 
 		[Field ("IOBluetoothHandsFreeCallType", "IOBluetooth")]
-		NSString CallType { get; }
+		NSString Type { get; }
 
 		[Field ("IOBluetoothHandsFreeCallName", "IOBluetooth")]
-		NSString CallName { get; }
+		NSString Name { get; }
+	}
 
+	// The keys of the dictionary passed to IOBluetoothHandsFreeDeviceDelegate.IncomingSms.
+	[NoMacCatalyst]
+	[Static]
+	interface IOBluetoothSmsPduKeys {
 		[Field ("IOBluetoothPDUServicCenterAddress", "IOBluetooth")]
-		NSString PduServiceCenterAddress { get; }
+		NSString ServiceCenterAddress { get; }
 
 		[Field ("IOBluetoothPDUServiceCenterAddressType", "IOBluetooth")]
-		NSString PduServiceCenterAddressType { get; }
+		NSString ServiceCenterAddressType { get; }
 
 		[Field ("IOBluetoothPDUType", "IOBluetooth")]
-		NSString PduType { get; }
+		NSString Type { get; }
 
 		[Field ("IOBluetoothPDUOriginatingAddress", "IOBluetooth")]
-		NSString PduOriginatingAddress { get; }
+		NSString OriginatingAddress { get; }
 
 		[Field ("IOBluetoothPDUOriginatingAddressType", "IOBluetooth")]
-		NSString PduOriginatingAddressType { get; }
+		NSString OriginatingAddressType { get; }
 
 		[Field ("IOBluetoothPDUProtocolID", "IOBluetooth")]
-		NSString PduProtocolId { get; }
+		NSString ProtocolId { get; }
 
 		[Field ("IOBluetoothPDUTimestamp", "IOBluetooth")]
-		NSString PduTimestamp { get; }
+		NSString Timestamp { get; }
 
 		[Field ("IOBluetoothPDUEncoding", "IOBluetooth")]
-		NSString PduEncoding { get; }
+		NSString Encoding { get; }
 
 		[Field ("IOBluetoothPDUUserData", "IOBluetooth")]
-		NSString PduUserData { get; }
+		NSString UserData { get; }
 	}
 
 	interface IIOBluetoothHandsFreeDelegate { }
@@ -889,16 +884,16 @@ namespace IOBluetooth {
 	[BaseType (typeof (NSObject))]
 	interface IOBluetoothHandsFreeDelegate {
 		[Export ("handsFree:connected:")]
-		void Connected (IOBluetoothHandsFree device, NSNumber status);
+		void Connected (IOBluetoothHandsFree device, [BindAs (typeof (int))] NSNumber status);
 
 		[Export ("handsFree:disconnected:")]
-		void Disconnected (IOBluetoothHandsFree device, NSNumber status);
+		void Disconnected (IOBluetoothHandsFree device, [BindAs (typeof (int))] NSNumber status);
 
 		[Export ("handsFree:scoConnectionOpened:")]
-		void ScoConnectionOpened (IOBluetoothHandsFree device, NSNumber status);
+		void ScoConnectionOpened (IOBluetoothHandsFree device, [BindAs (typeof (int))] NSNumber status);
 
 		[Export ("handsFree:scoConnectionClosed:")]
-		void ScoConnectionClosed (IOBluetoothHandsFree device, NSNumber status);
+		void ScoConnectionClosed (IOBluetoothHandsFree device, [BindAs (typeof (int))] NSNumber status);
 	}
 
 	[NoMacCatalyst]
@@ -933,7 +928,7 @@ namespace IOBluetooth {
 		uint DeviceCallHoldModes { get; }
 
 		[Export ("SMSMode")]
-		IOBluetoothSMSMode SmsMode { get; }
+		IOBluetoothSmsMode SmsMode { get; }
 
 		[Export ("SMSEnabled")]
 		bool SmsEnabled { [Bind ("isSMSEnabled")] get; }
@@ -944,11 +939,13 @@ namespace IOBluetooth {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Assign)]
 		NSObject WeakDelegate { get; set; }
 
+		[Internal]
 		[Export ("indicator:")]
-		int GetIndicator (string indicatorName);
+		int _GetIndicator (NSString indicatorName);
 
+		[Internal]
 		[Export ("setIndicator:value:")]
-		void SetIndicator (string indicatorName, int indicatorValue);
+		void _SetIndicator (NSString indicatorName, int value);
 
 		[Export ("initWithDevice:delegate:")]
 		NativeHandle Constructor (IOBluetoothDevice device, [NullAllowed] IIOBluetoothHandsFreeDelegate delegateObject);
@@ -979,10 +976,10 @@ namespace IOBluetooth {
 	[BaseType (typeof (NSObject))]
 	interface IOBluetoothHandsFreeAudioGatewayDelegate : IOBluetoothHandsFreeDelegate {
 		[Export ("handsFree:hangup:")]
-		void Hangup (IOBluetoothHandsFreeAudioGateway device, NSNumber hangup);
+		void Hangup (IOBluetoothHandsFreeAudioGateway device, [BindAs (typeof (int))] NSNumber hangup);
 
 		[Export ("handsFree:redial:")]
-		void Redial (IOBluetoothHandsFreeAudioGateway device, NSNumber redial);
+		void Redial (IOBluetoothHandsFreeAudioGateway device, [BindAs (typeof (int))] NSNumber redial);
 	}
 
 	[NoMacCatalyst]
@@ -1015,31 +1012,31 @@ namespace IOBluetooth {
 	[BaseType (typeof (NSObject))]
 	interface IOBluetoothHandsFreeDeviceDelegate : IOBluetoothHandsFreeDelegate {
 		[Export ("handsFree:isServiceAvailable:")]
-		void IsServiceAvailable (IOBluetoothHandsFreeDevice device, NSNumber isServiceAvailable);
+		void IsServiceAvailable (IOBluetoothHandsFreeDevice device, [BindAs (typeof (bool))] NSNumber isServiceAvailable);
 
 		[Export ("handsFree:isCallActive:")]
-		void IsCallActive (IOBluetoothHandsFreeDevice device, NSNumber isCallActive);
+		void IsCallActive (IOBluetoothHandsFreeDevice device, [BindAs (typeof (bool))] NSNumber isCallActive);
 
 		[Export ("handsFree:callSetupMode:")]
-		void CallSetupMode (IOBluetoothHandsFreeDevice device, NSNumber callSetupMode);
+		void CallSetupMode (IOBluetoothHandsFreeDevice device, [BindAs (typeof (int))] NSNumber callSetupMode);
 
 		[Export ("handsFree:callHoldState:")]
-		void CallHoldState (IOBluetoothHandsFreeDevice device, NSNumber callHoldState);
+		void CallHoldState (IOBluetoothHandsFreeDevice device, [BindAs (typeof (int))] NSNumber callHoldState);
 
 		[Export ("handsFree:signalStrength:")]
-		void SignalStrength (IOBluetoothHandsFreeDevice device, NSNumber signalStrength);
+		void SignalStrength (IOBluetoothHandsFreeDevice device, [BindAs (typeof (int))] NSNumber signalStrength);
 
 		[Export ("handsFree:isRoaming:")]
-		void IsRoaming (IOBluetoothHandsFreeDevice device, NSNumber isRoaming);
+		void IsRoaming (IOBluetoothHandsFreeDevice device, [BindAs (typeof (bool))] NSNumber isRoaming);
 
 		[Export ("handsFree:batteryCharge:")]
-		void BatteryCharge (IOBluetoothHandsFreeDevice device, NSNumber batteryCharge);
+		void BatteryCharge (IOBluetoothHandsFreeDevice device, [BindAs (typeof (int))] NSNumber batteryCharge);
 
 		[Export ("handsFree:incomingCallFrom:")]
 		void IncomingCallFrom (IOBluetoothHandsFreeDevice device, string number);
 
 		[Export ("handsFree:ringAttempt:")]
-		void RingAttempt (IOBluetoothHandsFreeDevice device, NSNumber ringAttempt);
+		void RingAttempt (IOBluetoothHandsFreeDevice device, [BindAs (typeof (int))] NSNumber ringAttempt);
 
 		[Export ("handsFree:currentCall:")]
 		void CurrentCall (IOBluetoothHandsFreeDevice device, NSDictionary currentCall);
@@ -1107,7 +1104,7 @@ namespace IOBluetooth {
 		void AddHeldCall ();
 
 		[Export ("callTransfer")]
-		void CallTransfer ();
+		void TransferCall ();
 
 		[Export ("transferAudioToComputer")]
 		void TransferAudioToComputer ();
@@ -1126,122 +1123,41 @@ namespace IOBluetooth {
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSObject))]
+	[BaseType (typeof (NSObject), Name = "OBEXSession")]
 	[DisableDefaultCtor]
-	interface OBEXSession {
-		[Export ("OBEXConnect:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexConnect (byte flags, ushort maxPacketLength, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXDisconnect:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexDisconnect (IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXPut:headersData:headersDataLength:bodyData:bodyDataLength:eventSelector:selectorTarget:refCon:")]
-		int ObexPut (bool isFinalChunk, IntPtr headersData, nuint headersDataLength, IntPtr bodyData, nuint bodyDataLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXGet:headers:headersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexGet (bool isFinalChunk, IntPtr headers, nuint headersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXAbort:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexAbort (IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXSetPath:constants:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexSetPath (byte flags, byte constants, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXConnectResponse:flags:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexConnectResponse (byte responseOpCode, byte flags, ushort maxPacketLength, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXDisconnectResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexDisconnectResponse (byte responseOpCode, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXPutResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexPutResponse (byte responseOpCode, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXGetResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexGetResponse (byte responseOpCode, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXAbortResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexAbortResponse (byte responseOpCode, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("OBEXSetPathResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:")]
-		int ObexSetPathResponse (byte responseOpCode, IntPtr optionalHeaders, nuint optionalHeadersLength, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
-
-		[Export ("getAvailableCommandPayloadLength:")]
-		ushort GetAvailableCommandPayloadLength (byte opCode);
-
-		[Export ("getAvailableCommandResponsePayloadLength:")]
-		ushort GetAvailableCommandResponsePayloadLength (byte opCode);
-
+	interface ObexSession {
 		[Export ("getMaxPacketLength")]
-		ushort GetMaxPacketLength ();
+		ushort MaxPacketLength { get; }
 
 		[Export ("hasOpenOBEXConnection")]
 		bool HasOpenObexConnection { get; }
-
-		[Export ("setEventSelector:target:refCon:")]
-		void SetEventSelector (Selector eventSelector, NSObject eventSelectorTarget, IntPtr userRefCon);
-
-		// OBEXTransportEvent *
-		[Export ("serverHandleIncomingData:")]
-		void ServerHandleIncomingData (IntPtr transportEvent);
-
-		// OBEXTransportEvent *
-		[Export ("clientHandleIncomingData:")]
-		void ClientHandleIncomingData (IntPtr transportEvent);
-
-		[Export ("sendDataToTransport:dataLength:")]
-		int SendDataToTransport (IntPtr dataToSend, nuint dataLength);
-
-		[Export ("openTransportConnection:selectorTarget:refCon:")]
-		int OpenTransportConnection (Selector selector, NSObject target, IntPtr userRefCon);
-
-		[Export ("hasOpenTransportConnection")]
-		bool HasOpenTransportConnection { get; }
-
-		[Export ("closeTransportConnection")]
-		int CloseTransportConnection ();
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (OBEXSession))]
+	[BaseType (typeof (ObexSession), Name = "IOBluetoothOBEXSession")]
 	[DisableDefaultCtor]
-	interface IOBluetoothOBEXSession : IOBluetoothRFCOMMChannelDelegate {
+	interface IOBluetoothObexSession : IOBluetoothRfcommChannelDelegate {
 		[Static]
 		[Export ("withSDPServiceRecord:")]
 		[return: NullAllowed]
-		IOBluetoothOBEXSession Create (IOBluetoothSDPServiceRecord serviceRecord);
+		IOBluetoothObexSession Create (IOBluetoothSdpServiceRecord serviceRecord);
 
 		[Static]
 		[Export ("withDevice:channelID:")]
 		[return: NullAllowed]
-		IOBluetoothOBEXSession Create (IOBluetoothDevice device, byte channelId);
-
-		[Static]
-		[Export ("withIncomingRFCOMMChannel:eventSelector:selectorTarget:refCon:")]
-		[return: NullAllowed]
-		IOBluetoothOBEXSession Create (IOBluetoothRFCOMMChannel channel, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
+		IOBluetoothObexSession Create (IOBluetoothDevice device, byte channelId);
 
 		[Export ("initWithSDPServiceRecord:")]
-		NativeHandle Constructor (IOBluetoothSDPServiceRecord serviceRecord);
+		NativeHandle Constructor (IOBluetoothSdpServiceRecord serviceRecord);
 
 		[Export ("initWithDevice:channelID:")]
 		NativeHandle Constructor (IOBluetoothDevice device, byte channelId);
 
-		[Export ("initWithIncomingRFCOMMChannel:eventSelector:selectorTarget:refCon:")]
-		NativeHandle Constructor (IOBluetoothRFCOMMChannel channel, Selector eventSelector, NSObject selectorTarget, IntPtr userRefCon);
+		[NullAllowed, Export ("getRFCOMMChannel")]
+		IOBluetoothRfcommChannel RfcommChannel { get; }
 
-		[return: NullAllowed]
-		[Export ("getRFCOMMChannel")]
-		IOBluetoothRFCOMMChannel GetRfcommChannel ();
-
-		[return: NullAllowed]
-		[Export ("getDevice")]
-		IOBluetoothDevice GetDevice ();
-
-		[Export ("sendBufferTroughChannel")]
-		int SendBufferThroughChannel ();
-
-		[Export ("restartTransmission")]
-		void RestartTransmission ();
+		[NullAllowed, Export ("getDevice")]
+		IOBluetoothDevice Device { get; }
 
 		[Export ("isSessionTargetAMac")]
 		bool IsSessionTargetAMac { get; }
@@ -1249,7 +1165,7 @@ namespace IOBluetooth {
 
 	[NoMacCatalyst]
 	[Static]
-	interface OBEXFileTransferServicesKeys {
+	interface ObexFileTransferServicesKeys {
 		[Field ("kFTSProgressBytesTransferredKey", "IOBluetooth")]
 		NSString ProgressBytesTransferred { get; }
 
@@ -1279,132 +1195,59 @@ namespace IOBluetooth {
 	}
 
 	[NoMacCatalyst]
-	[Static]
-	interface OBEXHeaderIdKeys {
-		[Field ("kOBEXHeaderIDKeyName", "IOBluetooth")]
-		NSString Name { get; }
-
-		[Field ("kOBEXHeaderIDKeyType", "IOBluetooth")]
-		NSString Type { get; }
-
-		[Field ("kOBEXHeaderIDKeyDescription", "IOBluetooth")]
-		NSString Description { get; }
-
-		[Field ("kOBEXHeaderIDKeyTimeISO", "IOBluetooth")]
-		NSString TimeIso { get; }
-
-		[Field ("kOBEXHeaderIDKeyTime4Byte", "IOBluetooth")]
-		NSString Time4Byte { get; }
-
-		[Field ("kOBEXHeaderIDKeyTarget", "IOBluetooth")]
-		NSString Target { get; }
-
-		[Field ("kOBEXHeaderIDKeyHTTP", "IOBluetooth")]
-		NSString Http { get; }
-
-		[Field ("kOBEXHeaderIDKeyBody", "IOBluetooth")]
-		NSString Body { get; }
-
-		[Field ("kOBEXHeaderIDKeyEndOfBody", "IOBluetooth")]
-		NSString EndOfBody { get; }
-
-		[Field ("kOBEXHeaderIDKeyWho", "IOBluetooth")]
-		NSString Who { get; }
-
-		[Field ("kOBEXHeaderIDKeyAppParameters", "IOBluetooth")]
-		NSString AppParameters { get; }
-
-		[Field ("kOBEXHeaderIDKeyAuthorizationChallenge", "IOBluetooth")]
-		NSString AuthorizationChallenge { get; }
-
-		[Field ("kOBEXHeaderIDKeyAuthorizationResponse", "IOBluetooth")]
-		NSString AuthorizationResponse { get; }
-
-		[Field ("kOBEXHeaderIDKeyObjectClass", "IOBluetooth")]
-		NSString ObjectClass { get; }
-
-		[Field ("kOBEXHeaderIDKeyCount", "IOBluetooth")]
-		NSString Count { get; }
-
-		[Field ("kOBEXHeaderIDKeyLength", "IOBluetooth")]
-		NSString Length { get; }
-
-		[Field ("kOBEXHeaderIDKeyConnectionID", "IOBluetooth")]
-		NSString ConnectionId { get; }
-
-		[Field ("kOBEXHeaderIDKeyByteSequence", "IOBluetooth")]
-		NSString ByteSequence { get; }
-
-		[Field ("kOBEXHeaderIDKeyUnknownUnicodeText", "IOBluetooth")]
-		NSString UnknownUnicodeText { get; }
-
-		[Field ("kOBEXHeaderIDKeyUnknownByteSequence", "IOBluetooth")]
-		NSString UnknownByteSequence { get; }
-
-		[Field ("kOBEXHeaderIDKeyUnknown1ByteQuantity", "IOBluetooth")]
-		NSString Unknown1ByteQuantity { get; }
-
-		[Field ("kOBEXHeaderIDKeyUnknown4ByteQuantity", "IOBluetooth")]
-		NSString Unknown4ByteQuantity { get; }
-
-		[Field ("kOBEXHeaderIDKeyUserDefined", "IOBluetooth")]
-		NSString UserDefined { get; }
-	}
-
-	[NoMacCatalyst]
-	[Protocol (IsInformal = true, BackwardsCompatibleCodeGeneration = false)]
-	interface OBEXFileTransferServicesDelegate {
+	[Protocol (IsInformal = true, BackwardsCompatibleCodeGeneration = false, Name = "OBEXFileTransferServicesDelegate")]
+	interface ObexFileTransferServicesDelegate {
 		[Export ("fileTransferServicesConnectionComplete:error:")]
-		void ConnectionComplete (OBEXFileTransferServices services, int error);
+		void ConnectionComplete (ObexFileTransferServices services, int error);
 
 		[Export ("fileTransferServicesDisconnectionComplete:error:")]
-		void DisconnectionComplete (OBEXFileTransferServices services, int error);
+		void DisconnectionComplete (ObexFileTransferServices services, int error);
 
 		[Export ("fileTransferServicesAbortComplete:error:")]
-		void AbortComplete (OBEXFileTransferServices services, int error);
+		void AbortComplete (ObexFileTransferServices services, int error);
 
 		[Export ("fileTransferServicesRemoveItemComplete:error:removedItem:")]
-		void RemoveItemComplete (OBEXFileTransferServices services, int error, [NullAllowed] string itemName);
+		void RemoveItemComplete (ObexFileTransferServices services, int error, [NullAllowed] string itemName);
 
 		[Export ("fileTransferServicesCreateFolderComplete:error:folder:")]
-		void CreateFolderComplete (OBEXFileTransferServices services, int error, [NullAllowed] string folderName);
+		void CreateFolderComplete (ObexFileTransferServices services, int error, [NullAllowed] string folderName);
 
 		[Export ("fileTransferServicesPathChangeComplete:error:finalPath:")]
-		void PathChangeComplete (OBEXFileTransferServices services, int error, [NullAllowed] string path);
+		void PathChangeComplete (ObexFileTransferServices services, int error, [NullAllowed] string path);
 
 		[Export ("fileTransferServicesRetrieveFolderListingComplete:error:listing:")]
-		void RetrieveFolderListingComplete (OBEXFileTransferServices services, int error, [NullAllowed] NSDictionary [] listing);
+		void RetrieveFolderListingComplete (ObexFileTransferServices services, int error, [NullAllowed] NSDictionary [] listing);
 
 		[Export ("fileTransferServicesFilePreparationComplete:error:")]
-		void FilePreparationComplete (OBEXFileTransferServices services, int error);
+		void FilePreparationComplete (ObexFileTransferServices services, int error);
 
 		[Export ("fileTransferServicesSendFileProgress:transferProgress:")]
-		void SendFileProgress (OBEXFileTransferServices services, NSDictionary progressDescription);
+		void SendFileProgress (ObexFileTransferServices services, NSDictionary progressDescription);
 
 		[Export ("fileTransferServicesSendFileComplete:error:")]
-		void SendFileComplete (OBEXFileTransferServices services, int error);
+		void SendFileComplete (ObexFileTransferServices services, int error);
 
 		[Export ("fileTransferServicesCopyRemoteFileProgress:transferProgress:")]
-		void CopyRemoteFileProgress (OBEXFileTransferServices services, NSDictionary progressDescription);
+		void CopyRemoteFileProgress (ObexFileTransferServices services, NSDictionary progressDescription);
 
 		[Export ("fileTransferServicesCopyRemoteFileComplete:error:")]
-		void CopyRemoteFileComplete (OBEXFileTransferServices services, int error);
+		void CopyRemoteFileComplete (ObexFileTransferServices services, int error);
 	}
 
 	[NoMacCatalyst]
-	[BaseType (typeof (NSObject))]
+	[BaseType (typeof (NSObject), Name = "OBEXFileTransferServices")]
 	[DisableDefaultCtor]
-	interface OBEXFileTransferServices {
+	interface ObexFileTransferServices {
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Assign)]
 		NSObject WeakDelegate { get; set; }
 
 		[Static]
 		[Export ("withOBEXSession:")]
 		[return: NullAllowed]
-		OBEXFileTransferServices Create (IOBluetoothOBEXSession session);
+		ObexFileTransferServices Create (IOBluetoothObexSession session);
 
 		[Export ("initWithOBEXSession:")]
-		NativeHandle Constructor (IOBluetoothOBEXSession session);
+		NativeHandle Constructor (IOBluetoothObexSession session);
 
 		[NullAllowed, Export ("currentPath")]
 		string CurrentPath { get; }
@@ -1456,73 +1299,5 @@ namespace IOBluetooth {
 
 		[Export ("abort")]
 		int Abort ();
-	}
-
-	[NoMacCatalyst]
-	[Category]
-	[BaseType (typeof (NSMutableDictionary))]
-	interface NSMutableDictionary_NSDictionaryOBEXExtensions {
-		[Export ("getHeaderBytes")]
-		NSMutableData GetObexHeaderBytes ();
-
-		[Export ("addTargetHeader:length:")]
-		int AddObexTargetHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addHTTPHeader:length:")]
-		int AddObexHttpHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addBodyHeader:length:endOfBody:")]
-		int AddObexBodyHeader (IntPtr headerData, uint headerDataLength, bool isEndOfBody);
-
-		[Export ("addWhoHeader:length:")]
-		int AddObexWhoHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addConnectionIDHeader:length:")]
-		int AddObexConnectionIdHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addApplicationParameterHeader:length:")]
-		int AddObexApplicationParameterHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addByteSequenceHeader:length:")]
-		int AddObexByteSequenceHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addObjectClassHeader:length:")]
-		int AddObexObjectClassHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addAuthorizationChallengeHeader:length:")]
-		int AddObexAuthorizationChallengeHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addAuthorizationResponseHeader:length:")]
-		int AddObexAuthorizationResponseHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addTimeISOHeader:length:")]
-		int AddObexTimeIsoHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addTypeHeader:")]
-		int AddObexTypeHeader (string type);
-
-		[Export ("addLengthHeader:")]
-		int AddObexLengthHeader (uint length);
-
-		[Export ("addTime4ByteHeader:")]
-		int AddObexTime4ByteHeader (uint time4Byte);
-
-		[Export ("addCountHeader:")]
-		int AddObexCountHeader (uint count);
-
-		[Export ("addDescriptionHeader:")]
-		int AddObexDescriptionHeader (string descriptionString);
-
-		[Export ("addNameHeader:")]
-		int AddObexNameHeader (string nameString);
-
-		[Export ("addUserDefinedHeader:length:")]
-		int AddObexUserDefinedHeader (IntPtr headerData, uint headerDataLength);
-
-		[Export ("addImageHandleHeader:")]
-		int AddObexImageHandleHeader (string type);
-
-		[Export ("addImageDescriptorHeader:length:")]
-		int AddObexImageDescriptorHeader (IntPtr headerData, uint headerDataLength);
 	}
 }

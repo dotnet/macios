@@ -3,6 +3,7 @@
 	#define theUltimateAnswer object_theUltimateAnswer
 	#define useZLib           object_useZLib
 	#define ObjCRegistrarTest object_ObjCRegistrarTest
+	#define StructArrayTest   object_StructArrayTest
 	#define ObjCBlockTester   object_ObjCBlockTester
 	#define FreedNotifier     object_FreedNotifier
 	#define EvilDeallocator   object_EvilDeallocator
@@ -128,6 +129,7 @@
 	#define theUltimateAnswer ar_theUltimateAnswer
 	#define useZLib           ar_useZLib
 	#define ObjCRegistrarTest ar_ObjCRegistrarTest
+	#define StructArrayTest   ar_StructArrayTest
 	#define ObjCBlockTester   ar_ObjCBlockTester
 	#define FreedNotifier     ar_FreedNotifier
 	#define EvilDeallocator   ar_EvilDeallocator

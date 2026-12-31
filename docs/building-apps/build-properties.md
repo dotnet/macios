@@ -1030,6 +1030,15 @@ If a project is an app extension.
 
 If a project is a binding project.
 
+## IsRemoteBuild
+
+Set `IsRemoteBuild` to `true` in an iOS library project to connect to a Mac
+when building on Windows, for example to run a custom build target on the Mac.
+
+By default, apps connect to the Mac. Libraries that bundle their original
+resources build locally unless they have [XcodeProject](build-items.md#xcodeproject)
+items. Libraries that don't bundle their original resources connect to the Mac.
+
 ## IsXPCService
 
 If a macOS extension is an xpc service.

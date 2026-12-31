@@ -39,7 +39,7 @@ namespace Metal {
 		}
 
 		/// <summary>Copies the custom sample positions that were previously set into the specified array.</summary>
-		/// <param name="positions">A pre-allocated array that receives the sample positions.</param>
+		/// <param name="positions">A pre-allocated array that receives the sample positions, or <see langword="null" /> to only get the number of custom sample positions.</param>
 		/// <returns>The number of custom sample positions that were previously set.</returns>
 		/// <remarks>The array is only modified if it's large enough to hold all the custom sample positions.</remarks>
 		public nuint GetSamplePositions (MTLSamplePosition []? positions)

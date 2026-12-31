@@ -31,12 +31,15 @@ namespace MonoTouchFixtures.UIKit {
 			var tableViews = new List<UITableView> ();
 			var nativelyAssigned = new List<WeakReference> ();
 			var managedAssigned = new List<WeakReference> ();
+			var nativelyReplaced = new List<WeakReference> ();
 
 			// Use a pool to make sure no source is kept alive by being autoreleased.
 			using (var pool = new NSAutoreleasePool ()) {
 				for (var i = 0; i < count; i++) {
 					nativelyAssigned.Add (AssignDataSource (tableViews, true));
 					managedAssigned.Add (AssignDataSource (tableViews, false));
+					nativelyReplaced.Add (AssignDataSource (tableViews, false));
+					AssignDataSourceNatively (tableViews [tableViews.Count - 1], new DataSource ());
 				}
 			}
 
@@ -49,6 +52,7 @@ namespace MonoTouchFixtures.UIKit {
 			// Something on the stack might keep an object alive, so don't require every object to be collected.
 			Assert.That (nativelyAssigned.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must not keep the value alive");
 			Assert.That (managedAssigned.Count (v => v.IsAlive), Is.EqualTo (count), "Setting the property must keep the value alive");
+			Assert.That (nativelyReplaced.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must release a value native code no longer uses");
 
 			foreach (var tableView in tableViews)
 				tableView.Dispose ();
@@ -60,14 +64,21 @@ namespace MonoTouchFixtures.UIKit {
 			var tableView = new UITableView ();
 			var source = new DataSource ();
 			if (natively) {
-				using var key = new NSString ("dataSource");
-				tableView.SetValueForKey (source, key);
+				AssignDataSourceNatively (tableView, source);
 			} else {
 				tableView.WeakDataSource = source;
+				Assert.That (tableView.WeakDataSource, Is.SameAs (source), "WeakDataSource");
 			}
-			Assert.That (tableView.WeakDataSource, Is.SameAs (source), "WeakDataSource");
 			tableViews.Add (tableView);
 			return new WeakReference (source);
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static void AssignDataSourceNatively (UITableView tableView, DataSource source)
+		{
+			using var key = new NSString ("dataSource");
+			tableView.SetValueForKey (source, key);
+			Assert.That (tableView.WeakDataSource, Is.SameAs (source), "WeakDataSource set natively");
 		}
 
 		class DataSource : UITableViewDataSource {

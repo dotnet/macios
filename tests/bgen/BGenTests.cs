@@ -1003,7 +1003,9 @@ namespace Test {
 				var storeMethod = owner.Methods.Single (v => v.Name == $"Store{name}InBackingField");
 				Assert.That (storeMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == $"__mt_{name}_var"), Is.True, $"{storeMethod.Name} must store the value");
 				bgen.AssertApiCallsMethod (storeMethod, "MarkDirty", $"{storeMethod.Name} must preserve the managed wrapper");
-				Assert.That (property.GetMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld), Is.False, $"{name} getter must not cache native values");
+				var getterStores = property.GetMethod.Body.Instructions.Where (v => v.OpCode == OpCodes.Stfld).ToArray ();
+				Assert.That (getterStores.Select (v => ((FieldReference) v.Operand).Name), Is.EqualTo (new [] { $"__mt_{name}_var" }), $"{name} getter must clear stale values");
+				Assert.That (getterStores [0].Previous.OpCode, Is.EqualTo (OpCodes.Ldnull), $"{name} getter must not cache native values");
 				AssertDoesNotStore (property.GetMethod, $"{name} getter must not cache native values");
 				bgen.AssertApiCallsMethod (property.SetMethod, storeMethod.Name, $"{name} setter must keep managed assignments alive");
 				bgen.AssertApiCallsMethod (constructor, storeMethod.Name, $"PostGet must keep constructor assignments to {name} alive");

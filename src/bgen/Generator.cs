@@ -3722,7 +3722,7 @@ public partial class Generator : IMemberGatherer {
 	// The NullAllowed can be applied on a property, to avoid the ugly syntax, we allow it on the property
 	// So we need to pass this as `null_allowed_override',   This should only be used by setters.
 	//
-	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, BodyOption body_options, PropertyInfo? propInfo = null)
+	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, string? var_name, BodyOption body_options, PropertyInfo? propInfo = null)
 	{
 		if (mi.ReturnType == TypeCache.System_Void || mi.Name == "Constructor")
 			AlwaysReturnsNewInstance (mi, minfo);
@@ -3892,6 +3892,13 @@ public partial class Generator : IMemberGatherer {
 			GenerateArgumentGCKeepAlives (mi, propInfo);
 		if (disposes.Length > 0)
 			print (sw, disposes.ToString ());
+		if (var_name is not null && !mi.ReturnType.IsArray && !minfo.is_bindAs) {
+			// Stop keeping the stored value alive if native code no longer uses it.
+			// Compare handles, because a native object can have more than one managed wrapper.
+			// Arrays are skipped, because the getter creates a new array every time.
+			print ("if (((INativeObject?) {0}).GetHandle () != ret.GetHandle ())", var_name);
+			print ("\t{0} = null;", var_name);
+		}
 		if ((postget is not null) && (postget.Length > 0)) {
 			for (int i = 0; i < postget.Length; i++) {
 				var storeMethod = GetPostGetStoreMethod (postget [i], type);
@@ -4444,7 +4451,7 @@ public partial class Generator : IMemberGatherer {
 						print ("using (var autorelease_pool = new NSAutoreleasePool ()) {");
 					}
 					var bodyOptions = is_interface_impl || minfo.is_protocol_member || !DoesPropertyNeedBackingField (pi) ? BodyOption.None : BodyOption.NeedsTempReturn;
-					GenerateMethodBody (minfo, getter!, sel, false, bodyOptions, pi);
+					GenerateMethodBody (minfo, getter!, sel, false, var_name, bodyOptions, pi);
 					if (minfo.is_autorelease) {
 						print ("}");
 						indent--;
@@ -4500,7 +4507,7 @@ public partial class Generator : IMemberGatherer {
 				else if (minfo.is_abstract && !minfo.is_protocol_member && !minfo.is_protocol_implementation_method)
 					print ("throw new You_Should_Not_Call_base_In_This_Method ();");
 				else {
-					GenerateMethodBody (minfo, setter!, sel, null_allowed, BodyOption.None, pi);
+					GenerateMethodBody (minfo, setter!, sel, null_allowed, null, BodyOption.None, pi);
 					if (!minfo.is_static && !is_interface_impl && !minfo.is_protocol_member && DoesPropertyNeedBackingField (pi)) {
 						if (!DoesPropertyNeedDirtyCheck (pi, export)) {
 							// Keep the assigned value alive. The getter must not do this, because that can create a reference cycle.
@@ -4943,7 +4950,7 @@ public partial class Generator : IMemberGatherer {
 					if (pinfo is not null)
 						null_allowed = AttributeManager.IsNullable (pinfo);
 				}
-				GenerateMethodBody (minfo, mi, minfo.selector, null_allowed, BodyOption.None, pinfo);
+				GenerateMethodBody (minfo, mi, minfo.selector, null_allowed, null, BodyOption.None, pinfo);
 				if (minfo.is_autorelease) {
 					print ("}");
 					indent--;

@@ -4572,9 +4572,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeAsyncMethodGenerationAttribute::<runtimeAsync>P
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::<WrapNonExceptionThrows>k__BackingField
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::WrapNonExceptionThrows()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::<IsDynamicCodeSupported>k__BackingField
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::IsDynamicCodeCompiled()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::IsDynamicCodeSupported()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.TypeHandle::IsTypeDesc()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.DependentHandle::IsAllocated()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Boolean System.Runtime.EH/RhEHClause::_isSameTry
@@ -13988,7 +13985,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.get_Location()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttribute(System.Reflection.Emit.CustomAttributeBuilder)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttributeCore(System.Reflection.ConstructorInfo, System.ReadOnlySpan`1<System.Byte>)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.ThrowDynamicCodeNotSupported()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope..ctor()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope.Dispose()
@@ -17467,10 +17463,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute..ctor()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute.set_WrapNonExceptionThrows(System.Boolean)
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature..cctor()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature.get_IsDynamicCodeCompiled()
-.xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature.get_IsDynamicCodeSupported()
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateTypeAssociatedMemory>g____PInvoke|40_0(System.Runtime.CompilerServices.QCallTypeHandle, System.UInt32, System.IntPtr*)
 .xamarin/osx-arm64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateUninitializedClone>g____PInvoke|23_0(System.Runtime.CompilerServices.ObjectHandleOnStack, System.IntPtr*)
@@ -31409,9 +31401,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeAsyncMethodGenerationAttribute::<runtimeAsync>P
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::<WrapNonExceptionThrows>k__BackingField
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeCompatibilityAttribute::WrapNonExceptionThrows()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::<IsDynamicCodeSupported>k__BackingField
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::IsDynamicCodeCompiled()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.RuntimeFeature::IsDynamicCodeSupported()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.CompilerServices.TypeHandle::IsTypeDesc()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.DependentHandle::IsAllocated()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Boolean System.Runtime.EH/RhEHClause::_isSameTry
@@ -40970,7 +40959,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.get_Location()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttribute(System.Reflection.Emit.CustomAttributeBuilder)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.SetCustomAttributeCore(System.Reflection.ConstructorInfo, System.ReadOnlySpan`1<System.Byte>)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder.ThrowDynamicCodeNotSupported()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope..ctor()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Reflection.Emit.AssemblyBuilder/ForceAllowDynamicCodeScope.Dispose()
@@ -44449,10 +44437,6 @@ _Microsoft.macOS.TypeMaps.dll:<Module>
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute..ctor()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeCompatibilityAttribute.set_WrapNonExceptionThrows(System.Boolean)
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature..cctor()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature.get_IsDynamicCodeCompiled()
-.xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeFeature.get_IsDynamicCodeSupported()
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateTypeAssociatedMemory>g____PInvoke|40_0(System.Runtime.CompilerServices.QCallTypeHandle, System.UInt32, System.IntPtr*)
 .xamarin/osx-x64/System.Private.CoreLib.dll:System.Runtime.CompilerServices.RuntimeHelpers.<AllocateUninitializedClone>g____PInvoke|23_0(System.Runtime.CompilerServices.ObjectHandleOnStack, System.IntPtr*)

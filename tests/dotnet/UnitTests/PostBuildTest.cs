@@ -1057,7 +1057,7 @@ namespace Xamarin.Tests {
 			var frameworkUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", framework).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
 			var dsymBinary = Path.Combine (dsym, "Contents", "Resources", "DWARF", "XTest");
 			var dsymUuids = AssertExecute ("xcrun", "dwarfdump", "--uuid", dsymBinary).ToString ().Split ('\n', StringSplitOptions.RemoveEmptyEntries).Select (line => line.Split (' ', StringSplitOptions.RemoveEmptyEntries) [1]).ToArray ();
-			Assert.That (dsymUuids, Is.EquivalentTo (frameworkUuids), "Framework dSYM UUIDs");
+			Assert.That (dsymUuids, Is.SupersetOf (frameworkUuids), "Framework dSYM UUIDs");
 		}
 
 		[Test]

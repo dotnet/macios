@@ -2085,20 +2085,26 @@
 			<_DynamicLibraryToReidentify Update="@(_DynamicLibraryToReidentify)" Condition="'%(SourceItemGroup)' == '_FileNativeReference'">
 				<UpdatedId Condition="'%(_DynamicLibraryToReidentify.DynamicLibraryId)' == ''">$([System.String]::Copy('$(_ExecutablePathPrefix)%(_DynamicLibraryToReidentify.ComputedRelativePath)').Replace('\', '/'))</UpdatedId>
 				<ReidentifiedPath Condition="'%(_DynamicLibraryToReidentify.ReidentifiedPath)' == ''">$(_IntermediateNativeLibraryDir)/%(_DynamicLibraryToReidentify.ComputedRelativePath)</ReidentifiedPath>
+				<NativeLibraryIdentity>%(Identity)</NativeLibraryIdentity>
 			</_DynamicLibraryToReidentify>
+			<!-- Remoting rewrites item identities, so normalize symbol paths separately from native-library inputs. -->
+			<_DynamicLibraryDSymSource Include="@(_DynamicLibraryToReidentify->'%(dSYMSourcePath)')" />
 		</ItemGroup>
 		<GetFullPaths
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '@(_DynamicLibraryToReidentify)' != ''"
-			Items="@(_DynamicLibraryToReidentify)"
-			Metadata="dSYMSourcePath"
+			Items="@(_DynamicLibraryDSymSource)"
 			>
-			<Output TaskParameter="Output" ItemName="_DynamicLibraryToReidentifyWithFullPaths" />
+			<Output TaskParameter="Output" ItemName="_DynamicLibraryDSymSourceWithFullPaths" />
 		</GetFullPaths>
 		<ItemGroup Condition="'$(IsMacEnabled)' == 'true'">
+			<_DynamicLibraryDSymSourceWithFullPaths>
+				<dSYMSourcePath>$([System.String]::Copy('%(Identity)').Replace('\', '/'))</dSYMSourcePath>
+			</_DynamicLibraryDSymSourceWithFullPaths>
 			<_DynamicLibraryToReidentify Remove="@(_DynamicLibraryToReidentify)" />
-			<_DynamicLibraryToReidentify Include="@(_DynamicLibraryToReidentifyWithFullPaths)" />
-			<_DynamicLibraryToReidentifyWithFullPaths Remove="@(_DynamicLibraryToReidentifyWithFullPaths)" />
+			<_DynamicLibraryToReidentify Include="@(_DynamicLibraryDSymSourceWithFullPaths->'%(NativeLibraryIdentity)')" RemoveMetadata="NativeLibraryIdentity" />
+			<_DynamicLibraryDSymSource Remove="@(_DynamicLibraryDSymSource)" />
+			<_DynamicLibraryDSymSourceWithFullPaths Remove="@(_DynamicLibraryDSymSourceWithFullPaths)" />
 		</ItemGroup>
 	</Target>
 

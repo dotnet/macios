@@ -3583,6 +3583,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</GetFileSystemEntries>
 
 		<ItemGroup>
+			<!-- Extracted zip files can contain AppleDouble metadata files named like dSYMs. -->
+			<_XCFrameworkDSymToCopy Remove="@(_XCFrameworkDSymToCopy)" Condition="$([System.String]::Copy('%(Filename)%(Extension)').StartsWith('._'))" />
 			<!-- Keep generation enabled if any contributing runtime lacks vendor symbols. -->
 			<_MultiRidNativeWithSymbols Include="@(_XCFrameworkDSymToCopy)" Condition="'$(RuntimeIdentifiers)' != '' And ('%(_XCFrameworkDSymToCopy.Kind)' == 'Dynamic' Or '%(_XCFrameworkDSymToCopy.Kind)' == 'Framework') And ('%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '$([System.IO.Path]::GetFileName(`%(_XCFrameworkDSymToCopy.dSYMSourcePath)`))' Or '%(_XCFrameworkDSymToCopy.Filename)%(_XCFrameworkDSymToCopy.Extension)' == '%(_XCFrameworkDSymToCopy.DSymName)')" />
 			<_MultiRidNativeWithoutSymbols Include="@(_MultiRidNativeDSymSource)" />

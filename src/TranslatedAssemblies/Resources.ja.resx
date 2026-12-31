@@ -525,6 +525,9 @@
   <data name="BI1133" xml:space="preserve">
 		<value>メンバー '{0}.{1}' には ReadOnlySpan&lt;char&gt; パラメーターがあるため、Objective-C にエクスポートできません。マネージド専用の span オーバーロードには、[Export] ではなく [Bind] を使用します。</value>
 	</data>
+  <data name="BI1134" xml:space="preserve">
+		<value>Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}</value>
+	</data>
   <data name="BI1135" xml:space="preserve">
 		<value>'{0}' の可用性属性は矛盾しています: '{1}' では導入され、使用できません。競合する属性の 1 つを削除してください。</value>
 	</data>

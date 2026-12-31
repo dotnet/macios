@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-tvos</TargetFramework>
+    <TargetFramework>TFM</TargetFramework>
     <RootNamespace Condition="'$(name)' != '$(name{-VALUE-FORMS-}safe_namespace)'">tvOSLib1</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
@@ -11,4 +11,9 @@
     -->
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-tvos") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.tvOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

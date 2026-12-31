@@ -31,7 +31,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ACTool" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ALToolUpload" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ALToolValidate" AssemblyFile="$(_TaskAssemblyName)" />
-	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.AOTCompile" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Archive" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.BGen" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.Codesign" AssemblyFile="$(_TaskAssemblyName)" />
@@ -77,6 +76,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFiles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFileSystemEntries" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFullPath" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFullPaths" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetMlaunchArguments" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetPropertyListValue" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.IBTool" AssemblyFile="$(_TaskAssemblyName)" />
@@ -89,7 +89,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ParseBundlerArguments" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ParseDeviceSpecificBuildInformation" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.PrepareAssemblies" AssemblyFile="$(_TaskAssemblyName)" />
-	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.PrepareNativeReferences" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.PrepareResourceRules" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.ProcessRuntimeLibraries" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.PropertyListEditor" AssemblyFile="$(_TaskAssemblyName)" />
@@ -123,7 +122,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_DetectBuildType">
 		<PropertyGroup>
-			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false'">False</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '$(BuildBindingProjectLocally)' != 'false' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 
@@ -186,9 +185,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</PropertyGroup>
 
 	<Target Name="_CreateBindingResourcePackage"
-		Condition="'$(_DisableBindingProjectBuild)' != 'true' And '$(NoBindingEmbedding)' == 'true'"
+		Condition="'$(_DisableBindingProjectBuild)' != 'true'"
 		DependsOnTargets="_ExpandNativeReferences"
-		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference)"
+		Inputs="$(MSBuildAllProjects);$(MSBuildProjectFullPath);@(ObjcBindingApiDefinition);@(ObjcBindingCoreSource);@(ReferencePath);@(ObjcBindingNativeLibrary);@(_FrameworkNativeReference);@(_FileNativeReference);@(_XcodeProjectBuildStamp)"
 		Outputs="$(BindingResourcePath).stamp">
 
 		<!-- CompressBindingResourcePackage specifies whether the package should be compressed (zipped) or not
@@ -238,6 +237,27 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<_BuildOutputInPackage Remove="@(_BuildOutputInPackage)" Condition="'%(Filename)%(Extension)' == '$(_DeploymentTargetApplicationManifestFileName)'" />
 		</ItemGroup>
+	</Target>
+
+	<!--
+		Creating a NuGet package from an app or app extension project isn't supported.
+
+		Run before NuGet's Build prerequisite, including inner builds when multi-targeting,
+		and in each target framework when packing without a build.
+
+		Ref: https://github.com/dotnet/macios/issues/27625
+	-->
+	<PropertyGroup>
+		<BuildDependsOn Condition="'$(_IsPacking)' == 'true'">_ValidateNotPackingApp;$(BuildDependsOn)</BuildDependsOn>
+		<TargetsForTfmSpecificContentInPackage>_ValidateNotPackingApp;$(TargetsForTfmSpecificContentInPackage)</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+	<Target Name="_ValidateNotPackingApp" BeforeTargets="_IntermediatePack">
+		<!-- MT7207: Creating a NuGet package (for instance with 'dotnet pack') is not supported for app or app extension projects. -->
+		<MacDevMessage
+			Condition="'$(IsPackable)' == 'true' And '$(_CanOutputAppBundle)' == 'true'"
+			Error="true"
+			ResourceName="E7207"
+			/>
 	</Target>
 
 	<!--
@@ -368,6 +388,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target Name="_CleanBindingResourcePackage">
 		<RemoveDir Directories="$(BindingResourcePath);" />  
+		<Delete Files="$(BindingResourcePath).zip" />
 	</Target>
 
 	<Target Name="_CleanDebugSymbols" Condition="'$(_CanOutputAppBundle)' == 'true'" DependsOnTargets="_GenerateBundleName">
@@ -685,6 +706,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_CompileAppManifestInputLine Include="TargetArchitectures=$(TargetArchitectures)" />
 			<_CompileAppManifestInputLine Include="TargetFrameworkMoniker=$(_ComputedTargetFrameworkMoniker)" />
 			<_CompileAppManifestInputLine Include="Validate=$(_CreateAppManifest)" />
+			<_CompileAppManifestInputLine Include="ValidateSceneManifest=$(ValidateSceneManifest)" />
 			<!-- @(_CompileAppManifestInputFile) contains additional files to use as Inputs -->
 			<_CompileAppManifestInputFile Include="$(_CompileAppManifestInputFile)" />
 			<_CompileAppManifestInputFile Include="@(_FontFilesToRegister)" />
@@ -738,6 +760,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetArchitectures="$(TargetArchitectures)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			Validate="$(_CreateAppManifest)"
+			ValidateSceneManifest="$(ValidateSceneManifest)"
 			>
 		</CompileAppManifest>
 	</Target>
@@ -1095,8 +1118,25 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			_DetectSigningIdentity;
 			_ComputeTargetFrameworkMoniker;
 			_SetResourceMetadata;
+			_ValidateAssetCatalogPaths;
 		</_CoreCompileImageAssetsDependsOn>
 	</PropertyGroup>
+
+	<Target Name="_ValidateAssetCatalogPaths"
+		DependsOnTargets="_ReadAppManifest">
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSAppIconAssets)' != '' And !Exists('$(_XSAppIconAssets)')"
+			FormatArguments="XSAppIconAssets;$(_XSAppIconAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+		<MacDevMessage
+			Condition="'$(IsMacEnabled)' == 'true' And '$(_XSLaunchImageAssets)' != '' And !Exists('$(_XSLaunchImageAssets)')"
+			FormatArguments="XSLaunchImageAssets;$(_XSLaunchImageAssets)"
+			ResourceName="W7239"
+			Warning="true"
+		/>
+	</Target>
 
 	<Target Name="_CoreCompileImageAssets"
 		Inputs="@(ImageAsset);$(_TemporaryAppManifest)"
@@ -1105,11 +1145,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ACTool
 			SessionId="$(BuildSessionId)"
-			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset)' != ''"
-			ToolPath="$(ACToolPath)"
+			Condition="'$(IsMacEnabled)' == 'true' And '@(ImageAsset->Count())' != '0'"
+			AccentColor="$(AccentColor)"
 			AdditionalArguments="$(ACToolExtraArgs)"
 			AdditionalArgumentsPropertyName="ACToolExtraArgs"
-			AccentColor="$(AccentColor)"
 			AlternateAppIcons="@(AlternateAppIcon)"
 			AppIcon="$(AppIcon)"
 			BundleIdentifier="$(_BundleIdentifier)"
@@ -1119,18 +1158,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			EnableOnDemandResources="$(EnableOnDemandResources)"
 			ImageAssets="@(ImageAsset)"
 			IncludeAllAppIcons="$(IncludeAllAppIcons)"
+			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
+			IsWatchApp="$(IsWatchApp)"
 			MinimumOSVersion="$(_MinimumOSVersion)"
 			NSExtensionPointIdentifier="$(_NSExtensionPointIdentifier)"
 			OptimizePNGs="$(OptimizePNGs)"
 			OutputPath="$(DeviceSpecificOutputPath)"
-			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
-			IsWatchApp="$(IsWatchApp)"
+			ProcessedImageAssets="@(_ProcessedImageAssets)"
 			ProjectDir="$(MSBuildProjectDirectory)"
 			ResourcePrefix="$(_ResourcePrefix)"
 			SdkDevPath="$(_SdkDevPath)"
 			SdkPlatform="$(_SdkPlatform)"
 			SdkVersion="$(_SdkVersion)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			ToolPath="$(ACToolPath)"
 			UIDeviceFamily="$(_UIDeviceFamily)"
 			WKWatchKitApp="$(_WKWatchKitApp)"
 			XSAppIconAssets="$(_XSAppIconAssets)"
@@ -1155,7 +1196,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PostCompileImageAssets">
 		<!-- Write out the list of assets we've processed, so that an inner build in a multi-rid build can skip processing them -->
 		<!-- We need to do this even for incremental builds, when we don't need to run the ACTool task, so this is not in the _CoreCompileImageAssets target -->
-		<WriteItemsToFile Items="@(ImageAsset)" Condition="'$(_SaveProcessedItems)' == 'true'" ItemName="ImageAsset" File="$(_ProcessedImageAssetsPath)" Overwrite="true" IncludeMetadata="false" />
+		<WriteItemsToFile Condition="'$(_SaveProcessedItems)' == 'true'" File="$(_ProcessedImageAssetsPath)" IncludeMetadata="true" ItemName="ImageAsset" Items="@(ImageAsset)" Overwrite="true" />
 		<ItemGroup>
 			<FileWrites Include="$(_ProcessedImageAssetsPath)" />
 		</ItemGroup>
@@ -1222,19 +1263,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<CompileSceneKitAssets
 			SessionId="$(BuildSessionId)"
-			AppBundleName="$(_AppBundleName)$(AppBundleExtension)"
 			Condition="'$(IsMacEnabled)' == 'true'"
+			AppBundleName="$(_AppBundleName)$(AppBundleExtension)"
 			CopySceneKitAssetsPath="$(CopySceneKitAssetsPath)"
-			SceneKitAssets="@(SceneKitAsset)"
 			IntermediateOutputPath="$(DeviceSpecificIntermediateOutputPath)"
-			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
+			IsWatchApp="$(IsWatchApp)"
+			MaxDegreeOfParallelism="$(SceneKitMaxDegreeOfParallelism)"
 			ProjectDir="$(MSBuildProjectDirectory)"
 			ResourcePrefix="$(_ResourcePrefix)"
-			IsWatchApp="$(IsWatchApp)"
-			SdkPlatform="$(_SdkPlatform)"
+			SceneKitAssets="@(SceneKitAsset)"
 			SdkDevPath="$(_SdkDevPath)"
+			SdkPlatform="$(_SdkPlatform)"
 			SdkRoot="$(_SdkRoot)"
-			SdkVersion="$(_SdkVersion)">
+			SdkVersion="$(_SdkVersion)"
+			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)">
 			<Output TaskParameter="BundleResources" ItemName="_BundleResourceWithLogicalName" />
 
 			<!-- Local items to be persisted to items files -->
@@ -1418,6 +1460,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_UnpackedColladaCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedColladaAssets.items</_UnpackedColladaCache>
 			<_UnpackedCoreMLModelCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedCoreMLModels.items</_UnpackedCoreMLModelCache>
 			<_UnpackedSceneKitAssetCache>$(DeviceSpecificIntermediateOutputPath)resourcestamps\_UnpackedSceneKitAssets.items</_UnpackedSceneKitAssetCache>
+			<_UnpackedResourcesCacheDirectory Condition="'$(_UnpackedResourcesCacheDirectory)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\cache\</_UnpackedResourcesCacheDirectory>
+			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(_UnpackedResourcesCacheDirectory)_UnpackedResourcesWithModuleIds.items</_UnpackedResourcesCache>
 
 			<!-- processed items -->
 			<_ProcessedBundleResourcesPath Condition="'$(_ProcessedBundleResourcesPath)' == ''">$(DeviceSpecificIntermediateOutputPath)\_ProcessedBundleResourcesPath.items</_ProcessedBundleResourcesPath>
@@ -1429,7 +1473,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_ProcessedTextureAtlasesPath Condition="'$(_ProcessedTextureAtlasesPath)' == ''">$(DeviceSpecificIntermediateOutputPath)atlas\_ProcessedTextureAtlasesPath.items</_ProcessedTextureAtlasesPath>
 			<_ProcessedCoreMLModelsPath Condition="'$(_ProcessedCoreMLModelsPath)' == ''">$(DeviceSpecificIntermediateOutputPath)coremlc\_ProcessedCoreMLModelsPath.items</_ProcessedCoreMLModelsPath>
 			<_CompiledEntitlementsPath Condition="'$(_CompiledEntitlementsPath)' == ''">$(DeviceSpecificIntermediateOutputPath)Entitlements.xcent</_CompiledEntitlementsPath>
-			<_SaveProcessedItems Condition="'$(RuntimeIdentifiers)' != ''">true</_SaveProcessedItems>
+			<_SaveProcessedItems Condition="'$(RuntimeIdentifiers)' != '' And '$(_CanOutputAppBundle)' == 'true'">true</_SaveProcessedItems>
 		</PropertyGroup>
 
 		<!-- Create an item group of all the paths that convey information from an outer (universal) build to its inner (rid-specific) builds (but not between (incremental) builds) -->
@@ -2100,10 +2144,15 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<MakeDir SessionId="$(BindingProjectBuildSessionId)" Directories="$(GeneratedSourcesDir)" />
 
 		<!-- Compute some variables on the mac: this task is only executed when building on Windows -->
+		<PropertyGroup>
+			<_RemoteGeneratorApplePackageVersion Condition="'$(UsingApplePackageSdk)' == 'true'">$(_ShortPackageVersion)</_RemoteGeneratorApplePackageVersion>
+		</PropertyGroup>
 		<ComputeRemoteGeneratorProperties
 			SessionId="$(BindingProjectBuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true' And '$(BindingProjectBuildSessionId)' != ''"
+			ApplePackageVersion="$(_RemoteGeneratorApplePackageVersion)"
 			IntermediateOutputPath="$(IntermediateOutputPath)"
+			NuGetPackageRoot="$(_NuGetPackageRootRemoteDirectory)"
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			UseFloatingTargetPlatformVersion="$(UseFloatingTargetPlatformVersion)"
 		>
@@ -2135,6 +2184,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			TargetFrameworkMoniker="$(_ComputedTargetFrameworkMoniker)"
 			BGenToolPath="$(BGenToolPath)"
 			BGenToolExe="$(BGenToolExe)"
+			UseExternalProcess="$(_BGenUseExternalProcess)"
 			>
 		</BGen>
 	</Target>
@@ -2273,6 +2323,8 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="_PrepareUnpackLibraryResources">
 		<PropertyGroup>
 			<_StampDirectory>$(DeviceSpecificIntermediateOutputPath)resourcestamps\</_StampDirectory>
+			<_UnpackedResourcesCacheDirectory Condition="'$(_UnpackedResourcesCacheDirectory)' == ''">$(DeviceSpecificIntermediateOutputPath)resourcestamps\cache\</_UnpackedResourcesCacheDirectory>
+			<_UnpackedResourcesCache Condition="'$(_UnpackedResourcesCache)' == ''">$(_UnpackedResourcesCacheDirectory)_UnpackedResourcesWithModuleIds.items</_UnpackedResourcesCache>
 		</PropertyGroup>
 		<ItemGroup>
 			<_UnpackLibraryResourceItems Include="@(ReferencePath)" Condition="'%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.NETCore.App' And '%(ReferencePath.FrameworkReferenceName)' != 'Microsoft.$(_PlatformName)'" />
@@ -2282,6 +2334,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<ItemsFile>$(_StampDirectory)%(FileName).items</ItemsFile>
 			</_UnpackLibraryResourceItems>
 		</ItemGroup>
+		<PropertyGroup>
+			<!-- Shared resource caches must be regenerated from all references, not a partially built input list. -->
+			<_UnpackLibraryResourcesOutputs>@(_UnpackLibraryResourceItems->'%(StampFile)');@(_UnpackLibraryResourceItems->'%(ItemsFile)');$(_UnpackedResourcesCache)</_UnpackLibraryResourcesOutputs>
+		</PropertyGroup>
 	</Target>
 
 	<Target Name="_BeforeUnpackLibraryResources"
@@ -2294,6 +2350,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<_UnpackLibraryResourceToDelete Include="@(_UnpackLibraryResourceItems->'%(StampFile)')" />
 			<_UnpackLibraryResourceToDelete Include="@(_UnpackLibraryResourceItems->'%(ItemsFile)')" />
+			<_UnpackLibraryResourceToDelete Include="$(_UnpackedResourcesCache)" />
 		</ItemGroup>
 
 		<Delete
@@ -2318,17 +2375,20 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<ItemGroup>
 			<FileWrites Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
-			<FileWrites Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName -> '%(ItemsFile)')" />
+			<FileWrites Include="@(_UnpackLibraryResourceItems -> '%(ItemsFile)')" />
+			<FileWrites Include="@(_UnpackLibraryResourceItems -> '%(StampFile)')" />
+			<FileWrites Include="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')" />
 
 			<_BundleResourceWithLogicalName Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
+			<_UnpackedBundleResourceWithLogicalName Include="@(_PreviouslyUnpackedBundleResourceWithLogicalName)" />
 		</ItemGroup>
 	</Target>
 
 	<Target Name="_UnpackLibraryResources" Condition="'$(_CanOutputAppBundle)' == 'true' And '$(_IsMultiRidBuild)' != 'true'" DependsOnTargets="$(_UnpackLibraryResourcesDependsOn)"
 		Inputs="@(_UnpackLibraryResourceItems)"
-		Outputs="@(_UnpackLibraryResourceItems->'%(StampFile)')">
+		Outputs="$(_UnpackLibraryResourcesOutputs)">
 
-		<MakeDir Directories="$(_StampDirectory)" />
+		<MakeDir Directories="$(_StampDirectory);$(_UnpackedResourcesCacheDirectory)" />
 
 		<!-- This task is executed locally on both macOS and Windows -->
 		<UnpackLibraryResources
@@ -2354,6 +2414,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="CoreMLModels" ItemName="_UnpackedCoreMLModel" />
 			<Output TaskParameter="PartialAppManifests" ItemName="_UnpackedPartialAppManifest" />
 			<Output TaskParameter="SceneKitAssets" ItemName="_UnpackedSceneKitAsset" />
+			<Output TaskParameter="UnpackedResources" ItemName="_UnpackedResourcesToCache" />
 		</UnpackLibraryResources>
 
 		<Touch
@@ -2372,6 +2433,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<WriteItemsToFile Items="@(_UnpackedCollada)" ItemName="_UnpackedCollada" File="$(_UnpackedColladaCache)" Overwrite="true" IncludeMetadata="true" />
 		<WriteItemsToFile Items="@(_UnpackedCoreMLModel)" ItemName="_UnpackedCoreMLModel" File="$(_UnpackedCoreMLModelCache)" Overwrite="true" IncludeMetadata="true" />
 		<WriteItemsToFile Items="@(_UnpackedSceneKitAsset)" ItemName="_UnpackedSceneKitAsset" File="$(_UnpackedSceneKitAssetCache)" Overwrite="true" IncludeMetadata="true" />
+		<WriteItemsToFile Items="@(_UnpackedResourcesToCache)" ItemName="_UnpackedResource" File="$(_UnpackedResourcesCache)" Overwrite="true" IncludeMetadata="true" />
 
 		<ItemGroup>
 			<FileWrites Include="$(_UnpackedPartialAppManifestCache)" />
@@ -2381,6 +2443,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="$(_UnpackedColladaCache)" />
 			<FileWrites Include="$(_UnpackedCoreMLModelCache)" />
 			<FileWrites Include="$(_UnpackedSceneKitAssetCache)" />
+			<FileWrites Include="$(_UnpackedResourcesCache)" />
 			<FileWrites Include="@(_UnpackedBundleResourceWithLogicalName)" />
 		</ItemGroup>
 	</Target>
@@ -2399,7 +2462,11 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	     '_UnpackLibraryResources' was skipped (incremental build), so that resources compiled/aggregated into a single
 	     output (e.g. image assets into Assets.car) aren't lost when the output is regenerated. See https://github.com/dotnet/macios/issues/5755. -->
 	<Target Name="_LoadUnpackedLibraryResources"
-		DependsOnTargets="_UnpackLibraryResources">
+		Condition="'$(_CanOutputAppBundle)' == 'true'"
+		DependsOnTargets="ResolveReferences;_PrepareUnpackLibraryResources;_UnpackLibraryResources">
+		<ReadItemsFromFile File="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')">
+			<Output TaskParameter="Items" ItemName="_CachedUnpackedResource" />
+		</ReadItemsFromFile>
 		<ReadItemsFromFile File="$(_UnpackedAtlasTextureCache)" Condition="Exists('$(_UnpackedAtlasTextureCache)')">
 			<Output TaskParameter="Items" ItemName="_CachedUnpackedAtlasTexture" />
 		</ReadItemsFromFile>
@@ -2427,6 +2494,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<_ReferencedLibraryAssemblies>;@(_UnpackLibraryResourceItems);</_ReferencedLibraryAssemblies>
 		</PropertyGroup>
 		<ItemGroup>
+			<_UnpackedResources Include="@(_CachedUnpackedResource)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedResource.BundledInAssembly);'))" />
 			<AtlasTexture Include="@(_CachedUnpackedAtlasTexture)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedAtlasTexture.BundledInAssembly);'))" />
 			<ImageAsset Include="@(_CachedUnpackedImageAsset)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedImageAsset.BundledInAssembly);'))" />
 			<InterfaceDefinition Include="@(_CachedUnpackedInterfaceDefinition)" Condition="$(_ReferencedLibraryAssemblies.Contains(';%(_CachedUnpackedInterfaceDefinition.BundledInAssembly);'))" />
@@ -2449,7 +2517,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ItemGroup>
 
 		<ParseBundlerArguments
-			Aot="@(_AotArguments)"
 			ExtraArgs="$(AppBundleExtraOptions)"
 			MarshalManagedExceptionMode="$(MarshalManagedExceptionMode)"
 			MarshalObjectiveCExceptionMode="$(MarshalObjectiveCExceptionMode)"
@@ -2459,7 +2526,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			Registrar="$(Registrar)"
 			BundlerVerbosity="$(_BundlerVerbosity)"
 			>
-			<Output TaskParameter="Aot" ItemName="_AotArguments" />
 			<Output TaskParameter="CustomBundleName" PropertyName="_CustomBundleName" />
 			<Output TaskParameter="CustomLinkFlags" ItemName="_CustomLinkFlags" />
 			<Output TaskParameter="DlSym" ItemName="_BundlerDlsym" />
@@ -2478,7 +2544,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="WarnAsError" PropertyName="_BundlerWarnAsError" />
 			<Output TaskParameter="Warn" PropertyName="_BundlerWarn" />
 			<Output TaskParameter="XmlDefinitions" ItemName="_BundlerXmlDefinitions" />
-			<Output TaskParameter="NoStrip" PropertyName="EnableAssemblyILStripping" />
 		</ParseBundlerArguments>
 
 		<PropertyGroup>
@@ -2645,7 +2710,9 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="Items" ItemName="_CodesignAppExtensionItem" />
 		</ReadItemsFromFile>
 		<ItemGroup>
-			<_CodesignItems Include="@(_CodesignAppExtensionItem->'$(_AppBundleName)$(AppBundleExtension)/%(BundleRelativePath)%(Identity)')" />
+			<_CodesignItems Include="@(_CodesignAppExtensionItem->'$(_AppBundleName)$(AppBundleExtension)/%(BundleRelativePath)%(Identity)')">
+				<CodesignItemAppBundle Condition="'%(_CodesignAppExtensionItem.CodesignItemAppBundle)' != ''">$(_AppBundleName)$(AppBundleExtension)/%(_CodesignAppExtensionItem.BundleRelativePath)%(_CodesignAppExtensionItem.CodesignItemAppBundle)</CodesignItemAppBundle>
+			</_CodesignItems>
 		</ItemGroup>
 
 		<!-- Get app bundles to sign from watch apps -->
@@ -2660,7 +2727,44 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="Items" ItemName="_CodesignWatchItem" />
 		</ReadItemsFromFile>
 		<ItemGroup>
-			<_CodesignItems Include="@(_CodesignWatchItem->'$(_AppBundleName)$(AppBundleExtension)/Watch/%(Identity)')" />
+			<_CodesignItems Include="@(_CodesignWatchItem->'$(_AppBundleName)$(AppBundleExtension)/Watch/%(Identity)')">
+				<CodesignItemAppBundle Condition="'%(_CodesignWatchItem.CodesignItemAppBundle)' != ''">$(_AppBundleName)$(AppBundleExtension)/Watch/%(_CodesignWatchItem.CodesignItemAppBundle)</CodesignItemAppBundle>
+			</_CodesignItems>
+		</ItemGroup>
+
+		<ItemGroup>
+			<_CustomCodesignItem Include="@(CodesignItem)">
+				<CodesignItemPath>%(CodesignItem.Identity)</CodesignItemPath>
+				<CodesignItemAppBundle>$(_AppBundleName)$(AppBundleExtension)</CodesignItemAppBundle>
+				<CodesignAllocate Condition="'%(CodesignItem.CodesignAllocate)' == ''">$(_CodesignAllocate)</CodesignAllocate>
+				<CodesignDisableTimestamp Condition="'%(CodesignItem.CodesignDisableTimestamp)' == ''">false</CodesignDisableTimestamp>
+				<CodesignDisableTimestamp Condition="'%(CodesignItem.CodesignDisableTimestamp)' == '' And ('$(_SdkIsSimulator)' == 'true' Or '$(_BundlerDebug)' == 'true')">true</CodesignDisableTimestamp>
+				<CodesignExtraArgs Condition="'%(CodesignItem.CodesignExtraArgs)' == ''">$(CodesignExtraArgs)</CodesignExtraArgs>
+				<CodesignKeychain Condition="'%(CodesignItem.CodesignKeychain)' == ''">$(CodesignKeychain)</CodesignKeychain>
+				<CodesignResourceRules Condition="'%(CodesignItem.CodesignResourceRules)' == ''">$(_PreparedResourceRules)</CodesignResourceRules>
+				<CodesignSigningKey Condition="'%(CodesignItem.CodesignSigningKey)' == ''">$(_CodeSigningKey)</CodesignSigningKey>
+				<CodesignUseHardenedRuntime Condition="'%(CodesignItem.CodesignUseHardenedRuntime)' == ''">$(UseHardenedRuntime)</CodesignUseHardenedRuntime>
+				<CodesignUseSecureTimestamp Condition="'%(CodesignItem.CodesignUseSecureTimestamp)' == ''">$(UseHardenedRuntime)</CodesignUseSecureTimestamp>
+				<SourceProjectPath>$(MSBuildProjectDirectory)</SourceProjectPath>
+				<BundleRelativePath Condition="'$(IsAppExtension)' == 'true' and '$(IsXPCService)' != 'true'">$(_AppPlugInsRelativePath)</BundleRelativePath>
+				<BundleRelativePath Condition="'$(IsAppExtension)' == 'true' and '$(IsXPCService)' == 'true'">$(_AppXpcServicesRelativePath)</BundleRelativePath>
+			</_CustomCodesignItem>
+			<_CustomCodesignItemWithEntitlements Include="@(_CustomCodesignItem)" Condition="'%(_CustomCodesignItem.CodesignEntitlements)' != ''" />
+			<_CodesignItems Include="@(_CustomCodesignItem->'$(_AppBundleName)$(AppBundleExtension)/%(Identity)')" Condition="'%(_CustomCodesignItem.CodesignEntitlements)' == ''" />
+		</ItemGroup>
+
+		<GetFullPaths
+			SessionId="$(BuildSessionId)"
+			Condition="'@(_CustomCodesignItemWithEntitlements)' != ''"
+			Items="@(_CustomCodesignItemWithEntitlements->'%(CodesignEntitlements)')"
+			>
+			<Output TaskParameter="Output" ItemName="_CustomCodesignEntitlements" />
+		</GetFullPaths>
+
+		<ItemGroup>
+			<_CodesignItems Include="@(_CustomCodesignEntitlements->'$(_AppBundleName)$(AppBundleExtension)/%(CodesignItemPath)')">
+				<CodesignEntitlements>%(_CustomCodesignEntitlements.Identity)</CodesignEntitlements>
+			</_CodesignItems>
 		</ItemGroup>
 
 		<!-- Add any user-specified bundles -->
@@ -2791,6 +2895,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<Output TaskParameter="OutputCodesignItems" ItemName="_ComputedCodesignItems" />
 		</ComputeCodesignItems>
 
+		<ItemGroup>
+			<FileWrites Include="@(_ComputedCodesignItems->'%(CodesignStampFile)')" />
+		</ItemGroup>
+
 		<Codesign
 			SessionId="$(BuildSessionId)"
 			Condition="'$(IsMacEnabled)' == 'true'"
@@ -2805,32 +2913,25 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	</Target>
 
 	<!-- LinkMode -->
-	<PropertyGroup>
-		<_ComputeLinkModeDependsOn>
-			$(_ComputeLinkModeDependsOn);
-		</_ComputeLinkModeDependsOn>
+	<PropertyGroup Condition="'$(PublishTrimmed)' == 'true'">
+		<!-- Determine if any assemblies are actually trimmed, or if we're in a "Don't link" scenario -->
+		<!-- We're in a "Don't link" scenario if all of the following are true:
+				1. The global TrimMode property is set to 'copy'
+				2. No assembly has the TrimMode metadata (unless it's set to 'copy')
+				3. We're not using NativeAOT
+			Unfortunately we can only determine the latter once the PrepareForILLink target has run, and we need to know this before that
+			target has executed, so we do a simpler estimation: we just look at the 'TrimMode' property, and assume we're not trimming anything
+			if its value is 'copy'.
+		-->
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(_UseNativeAot)' == 'true'">true</_AreAnyAssembliesTrimmed>
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'full'">true</_AreAnyAssembliesTrimmed>
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'partial'">true</_AreAnyAssembliesTrimmed>
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'copy'">false</_AreAnyAssembliesTrimmed>
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'link'">true</_AreAnyAssembliesTrimmed>
 	</PropertyGroup>
-	<Target Name="_ComputeLinkMode" DependsOnTargets="$(_ComputeLinkModeDependsOn)">
-		<PropertyGroup Condition="'$(PublishTrimmed)' == 'true'">
-			<!-- Determine if any assemblies are actually trimmed, or if we're in a "Don't link" scenario -->
-			<!-- We're in a "Don't link" scenario if all of the following are true:
-					1. The global TrimMode property is set to 'copy'
-					2. No assembly has the TrimMode metadata (unless it's set to 'copy')
-					3. We're not using NativeAOT
-				Unfortunately we can only determine the latter once the PrepareForILLink target has run, and we need to know this before that
-				target has executed, so we do a simpler estimation: we just look at the 'TrimMode' property, and assume we're not trimming anything
-				if its value is 'copy'.
-			-->
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(_UseNativeAot)' == 'true'">true</_AreAnyAssembliesTrimmed>
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'full'">true</_AreAnyAssembliesTrimmed>
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'partial'">true</_AreAnyAssembliesTrimmed>
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'copy'">false</_AreAnyAssembliesTrimmed>
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == '' And '$(TrimMode)' == 'link'">true</_AreAnyAssembliesTrimmed>
-		</PropertyGroup>
-		<PropertyGroup>
-			<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == ''">false</_AreAnyAssembliesTrimmed>
-		</PropertyGroup>
-	</Target>
+	<PropertyGroup>
+		<_AreAnyAssembliesTrimmed Condition="'$(_AreAnyAssembliesTrimmed)' == ''">false</_AreAnyAssembliesTrimmed>
+	</PropertyGroup>
 
 	<Target Name="_ExtendAppExtensionReferences" DependsOnTargets="_ResolveAppExtensionReferences;_DetectSigningIdentity" Condition=" '@(AdditionalAppExtensions)' != ''">
 		<PropertyGroup>
@@ -3117,6 +3218,22 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		<ItemGroup>
 			<_AppExtensionPostProcessingItemsPath Include="@(_ResolvedAppExtensionReferences -> '%(Identity)\..\postprocessing.items')" Condition="Exists('%(Identity)\..\postprocessing.items')" />
 			<_WatchAppPostProcessingItemPath Include="@(_ResolvedWatchAppReferences -> '%(Identity)\..\postprocessing.items')" Condition="Exists('%(Identity)\..\postprocessing.items')"/>
+			<_RuntimeIdentifierPostProcessingItemsFile Include="@(_RuntimeIdentifiersAsItems->'%(Identity)\postprocessing.items')" />
+		</ItemGroup>
+		<ItemGroup>
+			<!-- The inner builds of a multi-RID build return where they stored their post-processing items,
+			     so that we don't have to know how their output paths are computed. -->
+			<_AppPostProcessingItemsPathFromRuntimeIdentifiers Include="@(_AssemblyPublishDirectories->'%(PostProcessingItemsPath)')" Condition="'$(OutputType)' == 'Exe' And '%(_AssemblyPublishDirectories.PostProcessingItemsPath)' != '' And Exists('%(_AssemblyPublishDirectories.PostProcessingItemsPath)')" />
+		</ItemGroup>
+		<ReadItemsFromFile File="@(_AppPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="'@(_AppPostProcessingItemsPathFromRuntimeIdentifiers->Count())' != '0'">
+			<Output TaskParameter="Items" ItemName="_AppPostProcessingItemsFromRuntimeIdentifiers" />
+		</ReadItemsFromFile>
+		<CombinePath BasePath="%(_ResolvedAppExtensionReferences.Identity)\.." Paths="@(_RuntimeIdentifierPostProcessingItemsFile)" Condition="'@(_RuntimeIdentifiersAsItems->Count())' != '0'">
+			<Output TaskParameter="CombinedPaths" ItemName="_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers" />
+		</CombinePath>
+		<ItemGroup>
+			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionPostProcessingItemsPath)" />
+			<_AppExtensionR2RPostProcessingItemsPath Include="@(_AppExtensionR2RPostProcessingItemsPathFromRuntimeIdentifiers)" Condition="Exists('%(Identity)')" />
 		</ItemGroup>
 	</Target>
 
@@ -3162,6 +3279,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 		<PropertyGroup>
 			<_AppContentsRelativePathForPostProcessing Condition="'$(_AppContentsRelativePath)' != ''">$(_AppContentsRelativePath)/</_AppContentsRelativePathForPostProcessing>
+			<_AppFrameworksRelativePathForPostProcessing>$([System.String]::Copy('$(_AppFrameworksRelativePath)').Replace('\', '/'))</_AppFrameworksRelativePathForPostProcessing>
 		</PropertyGroup>
 
 		<ItemGroup>
@@ -3211,6 +3329,10 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<dSYMSourcePath>$(_AppContainerDir)%(_PostProcessingItem.Identity).dSYM</dSYMSourcePath>
 				<DSymName>%(Filename).dSYM</DSymName>
 			</_PostProcessingItem>
+			<!-- Inner multi-RID builds have the original framework items and their dSYM source paths.
+			     Reuse those entries in the outer build, where _FilteredFrameworkToPublish is empty. -->
+			<_MultiRidFrameworkPostProcessingItem Include="@(_AppPostProcessingItemsFromRuntimeIdentifiers)"
+				Condition="'$(RuntimeIdentifiers)' != '' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.Kind)' == 'Framework' And '%(_AppPostProcessingItemsFromRuntimeIdentifiers.ItemSourcePath)' != '' And $([System.String]::Copy('%(_AppPostProcessingItemsFromRuntimeIdentifiers.Identity)').Replace('\', '/').StartsWith('$(_AppBundleName)$(AppBundleExtension)/$(_AppFrameworksRelativePathForPostProcessing)'))" />
 			<_PostProcessingItem Include="$([System.IO.Path]::GetFileName('$(AppBundleDir)'))/$(_NativeExecutableRelativePath)" Condition="'$(IsWatchApp)' != 'true'">
 				<SymbolFile>$(_SymbolsListFullPath)</SymbolFile>
 				<SymbolFileLocalPath>$(_MtouchSymbolsList)</SymbolFileLocalPath>
@@ -3218,7 +3340,16 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 				<IsXPCService>$(IsXpcService)</IsXPCService>
 				<IsAppExtension>$(IsAppExtension)</IsAppExtension>
 			</_PostProcessingItem>
+		</ItemGroup>
 
+		<RemoveDuplicates Inputs="@(_MultiRidFrameworkPostProcessingItem)">
+			<Output TaskParameter="Filtered" ItemName="_UniqueMultiRidFrameworkPostProcessingItem" />
+		</RemoveDuplicates>
+		<ItemGroup>
+			<_PostProcessingItem Include="@(_UniqueMultiRidFrameworkPostProcessingItem)" />
+		</ItemGroup>
+
+		<ItemGroup>
 			<!-- Compute a few default values that are applicable to all _PostProcessingItem -->
 			<_PostProcessingItem>
 				<!-- This is the name of the dSYM that will be created (if that's the case) -->
@@ -3766,11 +3897,6 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<Target Name="GetApplicationArtifacts" DependsOnTargets="$(GetApplicationArtifactsDependsOn)" Returns="@(ApplicationArtifact)" />
 
 	<PropertyGroup>
-		<PrepareAssemblies Condition="'$(PrepareAssemblies)' == ''">false</PrepareAssemblies>
-		<PostProcessAssemblies Condition="'$(PostProcessAssemblies)' == ''">$(PrepareAssemblies)</PostProcessAssemblies>
-	</PropertyGroup>
-
-	<PropertyGroup>
 		<_PrepareAssembliesForPreparationDependsOn>
 			_ComputeAssembliesToPostprocessOnPublish;
 			_ComputeLinkerInputs;
@@ -3787,6 +3913,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			     needs to know about all assemblies (including the platform assembly) to do its work. This matches what the
 			     linker does internally (via CollectAssembliesStep which resolves all referenced assemblies). -->
 			<_AssembliesToPrepare Include="@(ResolvedFileToPublish)" Condition="('%(ResolvedFileToPublish.Extension)' == '.dll' Or '%(ResolvedFileToPublish.Extension)' == '.exe') And '%(ResolvedFileToPublish.Culture)' == '' And !$([System.String]::Copy ('%(Filename)').EndsWith ('.resources'))" />
+			<_UnpackedResourcesCacheInput Include="$(_UnpackedResourcesCache)" Condition="Exists('$(_UnpackedResourcesCache)')" />
 		</ItemGroup>
 		<PropertyGroup>
 			<PreparedAssembliesDirectory>$([MSBuild]::EnsureTrailingSlash('$(DeviceSpecificIntermediateOutputPath)prepared-assemblies'))</PreparedAssembliesDirectory>
@@ -3795,7 +3922,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</PropertyGroup>
 		<WriteLinesToFile
 			File="$(_AssemblyPreparerConfigurationStamp)"
-			Lines="DynamicRegistrationSupported=$(DynamicRegistrationSupported);LinkMode=$(_LinkMode);Optimize=$(_BundlerOptimize);PublishTrimmed=$(PublishTrimmed);TrimMode=$(TrimMode);TrimExportAttributes=$(_TrimExportAttributes);@(_AssembliesToPrepare -> 'Assembly=%(Identity)|IsTrimmable=%(IsTrimmable)|TrimMode=%(TrimMode)')"
+			Lines="DynamicRegistrationSupported=$(DynamicRegistrationSupported);LinkMode=$(_LinkMode);Optimize=$(_BundlerOptimize);PublishTrimmed=$(PublishTrimmed);Registrar=$(Registrar);TrimMode=$(TrimMode);TrimExportAttributes=$(_TrimExportAttributes);TrimRegisterAttributes=$(TrimRegisterAttributes);@(_AssembliesToPrepare -> 'Assembly=%(Identity)|IsTrimmable=%(IsTrimmable)|TrimMode=%(TrimMode)');@(_UnpackedResources -> 'UnpackedResource=%(BundledInAssembly)|%(BundledInModule)|%(EmbeddedResourceName)')"
 			Overwrite="true"
 			WriteOnlyWhenDifferent="true"
 		/>
@@ -3804,13 +3931,14 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!-- Persist the task outputs so _PrepareAssemblies can restore its item changes when this target is skipped. -->
 	<Target
 		Name="_ExecutePrepareAssemblies"
-		Condition="'$(IsMacEnabled)' == 'true' And '$(PrepareAssemblies)' == 'true'"
-		Inputs="@(_AssembliesToPrepare);$(_LinkerCachePath);$(_AssemblyPreparerConfigurationStamp)"
-		Outputs="$(_PreparedAssembliesItemsPath);$(_AssemblyPreparerMSBuildOutputFile)"
+		Condition="'$(IsMacEnabled)' == 'true'"
+		Inputs="@(_AssembliesToPrepare);@(_UnpackedResourcesCacheInput);$(_LinkerCachePath);$(_AssemblyPreparerConfigurationStamp)"
+		Outputs="$(_PreparedAssembliesItemsPath);$(_AssemblyPreparerMSBuildOutputFile);$(_NativeAOTResourceSubstitutions)"
 		DependsOnTargets="_PrepareAssembliesForPreparation;_ComputeAssembliesToPostprocessOnPublish;SelectRegistrar"
 		>
 		<PrepareAssemblies
 			InputAssemblies="@(_AssembliesToPrepare)"
+			UnpackedResources="@(_UnpackedResources)"
 			MakeReproPath="$(_PrepareAssembliesMakeReproPath)"
 			OptionsFile="$(_CustomLinkerOptionsFile)"
 			OutputDirectory="$(PreparedAssembliesDirectory)"
@@ -3830,7 +3958,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target
 		Name="_PrepareAssemblies"
-		Condition="'$(IsMacEnabled)' == 'true' And '$(PrepareAssemblies)' == 'true'"
+		Condition="'$(IsMacEnabled)' == 'true'"
 		DependsOnTargets="_ExecutePrepareAssemblies"
 		>
 		<ReadItemsFromFile File="$(_PreparedAssembliesItemsPath)">
@@ -3845,6 +3973,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 			<FileWrites Include="$(_AssemblyPreparerConfigurationStamp)" />
 			<FileWrites Include="$(_UnmanagedCallersOnlyMapPath)" />
 			<FileWrites Include="$(_AssemblyPreparerMSBuildOutputFile)" Condition="Exists('$(_AssemblyPreparerMSBuildOutputFile)')" />
+			<FileWrites Include="$(_NativeAOTResourceSubstitutions)" Condition="'$(_NativeAOTResourceSubstitutions)' != ''" />
 		</ItemGroup>
 	</Target>
 
@@ -3872,7 +4001,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<!-- Persist the task outputs so _PostprocessAssemblies can restore its item changes when this target is skipped. -->
 	<Target
 		Name="_ExecutePostprocessAssemblies"
-		Condition="'$(IsMacEnabled)' == 'true' And '$(PostProcessAssemblies)' == 'true' And '$(RuntimeIdentifiers)' == '' And '$(_PostprocessAssembliesAfterIlc)' != 'true'"
+		Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == '' And '$(_PostprocessAssembliesAfterIlc)' != 'true'"
 		Inputs="@(_AssembliesToPostProcess);$(_LinkerCachePath)"
 		Outputs="$(_PostprocessedAssembliesItemsPath);$(_AssemblyPostProcessorMSBuildOutputFile)"
 		DependsOnTargets="_PrepareAssembliesForPostProcessing;_ComputeLinkerInputs"
@@ -3901,7 +4030,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 
 	<Target
 		Name="_PostprocessAssemblies"
-		Condition="'$(IsMacEnabled)' == 'true' And '$(PostProcessAssemblies)' == 'true' And '$(RuntimeIdentifiers)' == '' And '$(_PostprocessAssembliesAfterIlc)' != 'true'"
+		Condition="'$(IsMacEnabled)' == 'true' And '$(RuntimeIdentifiers)' == '' And '$(_PostprocessAssembliesAfterIlc)' != 'true'"
 		AfterTargets="ILLink"
 		BeforeTargets="NativeCompile;CreateReadyToRunImages"
 		DependsOnTargets="_ExecutePostprocessAssemblies"

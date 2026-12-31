@@ -31,16 +31,15 @@ namespace CoreFoundation {
 	}
 
 	/// <summary>Enumerates process state transitions to monitor for <see cref="CoreFoundation.DispatchSource.ProcessMonitor" />.</summary>
-	///     <remarks>To be added.</remarks>
 	[Flags]
 	public enum ProcessMonitorFlags : uint {
-		/// <summary>To be added.</summary>
+		/// <summary>The process exited.</summary>
 		Exit = 0x80000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The process created one or more child processes.</summary>
 		Fork = 0x40000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The process became another executable image, for example with a call to <c>exec</c> or <c>posix_spawn</c>.</summary>
 		Exec = 0x20000000,
-		/// <summary>To be added.</summary>
+		/// <summary>The process received a Unix signal.</summary>
 		Signal = 0x08000000,
 	}
 

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-ios</TargetFramework>
+    <TargetFramework>TFM</TargetFramework>
     <RootNamespace Condition="'$(name)' != '$(name{-VALUE-FORMS-}safe_namespace)'">iOSApp1</RootNamespace>
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
@@ -13,4 +13,9 @@
     -->
     <TrimMode Condition="'$(Configuration)' == 'Release'">full</TrimMode>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-ios") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.iOS" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

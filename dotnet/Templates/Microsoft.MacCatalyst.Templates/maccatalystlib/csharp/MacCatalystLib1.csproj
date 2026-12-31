@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-maccatalyst</TargetFramework>
+    <TargetFramework>TFM</TargetFramework>
     <RootNamespace Condition="'$(name)' != '$(name{-VALUE-FORMS-}safe_namespace)'">MacCatalystLib1</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
@@ -11,4 +11,9 @@
     -->
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
+  <!--#if (Framework == "net12.0-maccatalyst") -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.MacCatalyst" Version="MICROSOFT_APPLE_PACKAGE_VERSION" />
+  </ItemGroup>
+  <!--#endif -->
 </Project>

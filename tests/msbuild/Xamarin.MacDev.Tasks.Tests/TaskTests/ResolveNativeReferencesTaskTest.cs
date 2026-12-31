@@ -60,7 +60,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			Assert.That (warnings.Length, Is.EqualTo (expectWarning ? 1 : 0), "Warning count");
 			if (expectWarning) {
 				Assert.That (warnings [0].Message, Does.Contain ("lowercase '.framework'"), "Warning message");
-				Assert.That (warnings [0].Code, Does.EndWith ("7199"), "Warning code");
+				Assert.That (warnings [0].Code, Does.EndWith ("7200"), "Warning code");
 			}
 			Assert.That (task.NativeFrameworks, Has.Length.EqualTo (1), "Reference is still processed");
 		}
@@ -107,7 +107,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 			Assert.That (project.Build ("CaptureNativeReferences", new [] { logger }), Is.True, string.Join ("\n", logger.Errors.Select (v => v.Message)));
 
-			var warnings = logger.Warnings.Where (v => v.Code == "MT7199").ToArray ();
+			var warnings = logger.Warnings.Where (v => v.Code == "MT7200").ToArray ();
 			Assert.That (warnings.Length, Is.EqualTo (expectWarning ? 1 : 0), "Framework extension warning count");
 			if (expectWarning)
 				Assert.That (warnings [0].Message, Does.Contain (isDirectory ? referencePath : Path.GetDirectoryName (referencePath)), "Warning identifies the framework");
@@ -171,9 +171,11 @@ namespace Xamarin.MacDev.Tasks.Tests {
 
 		// single arch request (subset are fine)
 		[TestCase (TargetFramework.DotNet_iOS_String, false, "arm64", "ios-arm64/Universal.framework/Universal")]
+		[TestCase (TargetFramework.DotNet_iOS_String, true, "arm64", "ios-arm64_x86_64-simulator/Universal.framework/Universal")]
 		[TestCase (TargetFramework.DotNet_iOS_String, true, "x86_64", "ios-arm64_x86_64-simulator/Universal.framework/Universal")] // subset
 		[TestCase (TargetFramework.DotNet_MacCatalyst_String, false, "x86_64", "ios-arm64_x86_64-maccatalyst/Universal.framework/Universal")] // subset
 		[TestCase (TargetFramework.DotNet_tvOS_String, false, "arm64", "tvos-arm64/Universal.framework/Universal")]
+		[TestCase (TargetFramework.DotNet_tvOS_String, true, "arm64", "tvos-arm64_x86_64-simulator/Universal.framework/Universal")]
 		[TestCase (TargetFramework.DotNet_tvOS_String, true, "x86_64", "tvos-arm64_x86_64-simulator/Universal.framework/Universal")] // subset
 		[TestCase (TargetFramework.DotNet_macOS_String, false, "x86_64", "macos-arm64_x86_64/Universal.framework/Universal")] // subset
 
@@ -196,6 +198,8 @@ namespace Xamarin.MacDev.Tasks.Tests {
 		}
 
 		[TestCase (TargetFramework.DotNet_iOS_String, false, "ARMv7", "ios-arm64_armv7_armv7s/XTest.framework/XTest")]
+		[TestCase (TargetFramework.DotNet_iOS_String, false, "arm64", "ios-arm64_armv7_armv7s/XTest.framework/XTest")]
+		[TestCase (TargetFramework.DotNet_iOS_String, true, "x86_64", "ios-i386_x86_64-simulator/XTest.framework/XTest")]
 		public void PreXcode12 (string targetFrameworkMoniker, bool isSimulator, string architecture, string expected)
 		{
 			var path = Path.Combine (Path.GetDirectoryName (GetType ().Assembly.Location)!, "Resources", "xcf-prexcode12.plist");
@@ -203,6 +207,64 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var result = ResolveNativeReferences.TryResolveXCFramework (log, plist, "N/A", targetFrameworkMoniker, isSimulator, architecture, null, out var frameworkPath);
 			Assert.That (!string.IsNullOrEmpty (expected), Is.EqualTo (result), "result");
 			Assert.That (frameworkPath, Is.EqualTo (expected), "frameworkPath");
+		}
+
+		[TestCase ("xcf-prexcode12.plist", TargetFramework.DotNet_iOS_String, true, "arm64", "ios", "simulator", "i386, x86_64")]
+		[TestCase ("xcf-prexcode12.plist", TargetFramework.DotNet_tvOS_String, true, "arm64", "tvos", "simulator", "x86_64")]
+		[TestCase ("xcf-prexcode12.plist", TargetFramework.DotNet_iOS_String, false, "x86_64", "ios", "", "arm64, armv7, armv7s")]
+		[TestCase ("xcf-prexcode12.plist", TargetFramework.DotNet_macOS_String, false, "arm64", "macos", "", "x86_64")]
+		[TestCase ("xcf-xcode12.2.plist", TargetFramework.DotNet_MacCatalyst_String, false, "i386", "ios", "maccatalyst", "arm64, x86_64")]
+		[TestCase ("xcf-prexcode12.plist", TargetFramework.DotNet_iOS_String, true, "x86_64, arm64", "ios", "simulator", "i386, x86_64")]
+		[SetUICulture ("en-US")]
+		public void UnsupportedArchitecture (string plistName, string targetFrameworkMoniker, bool isSimulator, string architectures, string platform, string variant, string supportedArchitectures)
+		{
+			var path = Path.Combine (AppContext.BaseDirectory, "Resources", plistName);
+			var plist = PDictionary.OpenFile (path);
+			var engine = new TestEngine ();
+			var testLog = new TaskLoggingHelper (engine, "ResolveNativeReferences");
+			var xcframeworkPath = "Vendor.xcframework";
+
+			var result = ResolveNativeReferences.TryResolveXCFramework (testLog, plist, xcframeworkPath, targetFrameworkMoniker, isSimulator, architectures, null, out var frameworkPath);
+
+			Assert.That (result, Is.False, "result");
+			Assert.That (frameworkPath, Is.Null, "frameworkPath");
+			Assert.That (engine.Logger.ErrorEvents, Has.Count.EqualTo (1), "errors");
+			Assert.That (engine.Logger.ErrorEvents [0].Message, Is.EqualTo ($"The xcframework '{xcframeworkPath}' does not support the requested architectures '{architectures}' for platform '{platform}' and platform variant '{variant}'. Supported architectures: '{supportedArchitectures}'. Contact the vendor of the xcframework to obtain a version that supports these architectures."), "error message");
+		}
+
+		[Test]
+		public void NestedCompressedXCFramework ()
+		{
+			var tmpdir = Cache.CreateTemporaryDirectory ();
+			var zipPath = Path.Combine (tmpdir, "Universal.xcframework.zip");
+			var plist = Path.Combine (Path.GetDirectoryName (GetType ().Assembly.Location)!, "Resources", "xcf-xcode12.2.plist");
+			var binaryPath = "macos-arm64_x86_64/Universal.framework/Universal";
+			using (var zip = ZipFile.Open (zipPath, ZipArchiveMode.Create)) {
+				zip.CreateEntryFromFile (plist, "Universal.xcframework/Info.plist");
+				zip.CreateEntry ("Universal.xcframework/macos-arm64_x86_64/Universal.framework/");
+				using var writer = new StreamWriter (zip.CreateEntry ("Universal.xcframework/" + binaryPath).Open ());
+				writer.Write ("native framework");
+			}
+			var package = CreateTask<CreateBindingResourcePackage> ();
+			package.BindingResourcePath = Path.Combine (tmpdir, "Binding.resources");
+			package.Compress = "true";
+			package.IntermediateOutputPath = Path.Combine (tmpdir, "package-obj");
+			var nativeReference = new TaskItem (zipPath);
+			nativeReference.SetMetadata ("Kind", "Framework");
+			package.NativeReferences = new ITaskItem [] { nativeReference };
+			ExecuteTask (package);
+
+			var task = CreateTask<ResolveNativeReferences> ();
+			task.TargetFrameworkMoniker = TargetFramework.DotNet_macOS_String;
+			task.Architectures = "arm64";
+			task.FrameworksDirectory = "Frameworks";
+			task.IntermediateOutputPath = Path.Combine (tmpdir, "obj");
+			task.References = new ITaskItem [] { new TaskItem (Path.Combine (tmpdir, "Binding.dll")) };
+			ExecuteTask (task);
+
+			var framework = task.NativeFrameworks?.Single () ?? throw new AssertionException ("No native framework was resolved.");
+			Assert.That (File.ReadAllText (framework.ItemSpec), Is.EqualTo ("native framework"), "Framework resolved from nested ZIP");
+			Assert.That (task.TouchedFiles.Select (v => v.ItemSpec), Does.Contain (framework.ItemSpec), "Extracted framework tracked for clean");
 		}
 
 		[Test]

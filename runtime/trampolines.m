@@ -335,7 +335,7 @@ count_until (const char *desc, char start, char end)
 		desc++;
 	}
 
-	fprintf (stderr, PRODUCT ": Unexpected type encoding, did not find end character '%c' in '%s'.", end, desc);
+	xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Unexpected type encoding, did not find end character '%c' in '%s'.", end, desc);
 
 	return i;
 }
@@ -464,9 +464,11 @@ skip_nested_brace (const char *type)
 		switch (*type) {
 		case '{':
 			type = skip_nested_brace (type);
+			if (type == NULL)
+				return NULL;
 			break;
 		case '}':
-			return type++;
+			return type;
 		default:
 			break;
 		}
@@ -521,9 +523,14 @@ xamarin_collapse_struct_name (const char *type, char struct_name[], int max_char
 			while (*type == _C_PTR)
 				type++;
 			// it might be a pointer to some nested stuff. skip that.
-			if (*type == '{')
+			if (*type == '{') {
 				type = skip_nested_brace (type);
-			else
+				if (type == NULL) {
+					struct_name [0] = 0;
+					*exception_gchandle = xamarin_create_mt_exception (xamarin_strdup_printf (PRODUCT ": Cannot marshal type %s (unbalanced braces)\n", input));
+					return false;
+				}
+			} else
 				type++;
 			continue;
 		case _C_ID:
@@ -602,7 +609,7 @@ xamarin_get_frame_length (id self, SEL sel)
 			length = [sig frameLength];
 		} @catch (NSException *ex) {
 			length = sizeof (void *) * 64; // some high-ish number.
-			fprintf (stderr, PRODUCT ": Failed to calculate the frame size for the method [%s %s] (%s). Using a value of %lu instead.\n", class_getName (cls), sel_getName (sel), [[ex description] UTF8String], length);
+			xamarin_write_formatted (STDERR_FILENO, PRODUCT ": Failed to calculate the frame size for the method [%s %s] (%s). Using a value of %lu instead.\n", class_getName (cls), sel_getName (sel), [[ex description] UTF8String], length);
 		}
 	} else {
 		// The format of the method type encoding is described here: http://stackoverflow.com/a/11492151/183422
@@ -627,7 +634,12 @@ xamarin_get_frame_length (id self, SEL sel)
 		// skip the return value.
 		desc += rvlength;
 		while (*desc) {
-			unsigned long tl = xamarin_objc_type_size (desc);
+			GCHandle exception_gchandle = INVALID_GCHANDLE;
+			unsigned long tl = xamarin_objc_type_size (desc, &exception_gchandle);
+			if (exception_gchandle != INVALID_GCHANDLE) {
+				xamarin_process_managed_exception_gchandle (exception_gchandle);
+				return 0;
+			}
 			// round up to pointer size
 			if (tl % sizeof (void *) != 0)
 				tl += sizeof (void *) - (tl % sizeof (void *));
@@ -755,7 +767,6 @@ void
 xamarin_release_trampoline (id self, SEL sel)
 {
 	unsigned long ref_count;
-	bool detach = false;
 
 	pthread_mutex_lock (&refcount_mutex);
 
@@ -773,7 +784,6 @@ xamarin_release_trampoline (id self, SEL sel)
 
 	if (ref_count == 2 && xamarin_has_managed_ref_safe (self)) {
 		xamarin_switch_gchandle (self, true /* weak */);
-		detach = true;
 	}
 
 	pthread_mutex_unlock (&refcount_mutex);
@@ -781,17 +791,12 @@ xamarin_release_trampoline (id self, SEL sel)
 	/* Invoke the real release method */
 	xamarin_invoke_objc_method_implementation (self, sel, (IMP) xamarin_release_trampoline);
 
-	if (detach)
-		mono_thread_detach_if_exiting ();
 }
 
 void
 xamarin_notify_dealloc (id self, GCHandle gchandle)
 {
 	GCHandle exception_gchandle = INVALID_GCHANDLE;
-
-	/* This is needed because we call into managed code below (xamarin_unregister_nsobject) */
-	MONO_THREAD_ATTACH;
 
 	/* Object is about to die. Unregister it and free any gchandles we may have */
 #if defined(DEBUG_REF_COUNTING)
@@ -809,11 +814,7 @@ xamarin_notify_dealloc (id self, GCHandle gchandle)
 	}
 #endif
 
-	MONO_THREAD_DETACH;
-
 	xamarin_process_managed_exception_gchandle (exception_gchandle);
-
-	mono_thread_detach_if_exiting ();
 }
 
 id
@@ -874,7 +875,7 @@ xamarin_retainWeakReference_trampoline (id self, SEL sel)
 #if defined(DEBUG_REF_COUNTING)
 	struct NSObjectData *data = xamarin_get_nsobject_data (self);
 	// Don't use PRINT/NSLog/os_log here, because the process can end up aborting due to recursive locks inside the ObjC runtime. Luckily fprintf works fine.
-	fprintf (stderr, "xamarin_retainWeakReference_trampoline (Handle=%p) flags: %x isInFinalizerQueue: %i data: %p data->flags: %x data->handle: %p\n",
+	xamarin_write_formatted (STDERR_FILENO, "xamarin_retainWeakReference_trampoline (Handle=%p) flags: %x isInFinalizerQueue: %i data: %p data->flags: %x data->handle: %p\n",
 		self, flags, isInFinalizerQueue, data, (unsigned int) (data ? data->flags : 0), data ? data->handle : NULL);
 #endif
 
@@ -1001,7 +1002,7 @@ xamarin_get_nsobject_data_trampoline (id self, SEL sel)
 	pthread_mutex_unlock (&gchandle_hash_lock);
 
 #if defined(DEBUG_REF_COUNTING)
-	fprintf (stderr, "xamarin_get_nsobject_data_trampoline (Handle=%p) data: %p data->flags: %x data->handle: %p\n",
+	xamarin_write_formatted (STDERR_FILENO, "xamarin_get_nsobject_data_trampoline (Handle=%p) data: %p data->flags: %x data->handle: %p\n",
 		self, data, (unsigned int) (data ? data->flags : 0), data ? data->handle : NULL);
 #endif
 
@@ -1156,7 +1157,7 @@ xamarin_generate_conversion_to_managed (id value, MonoType *inputType, MonoType 
 			*(SList **) free_list = s_list_prepend (*(SList **) free_list, convertedValue);
 
 			if (isManagedNullable) {
-				convertedValue = mono_value_box (mono_domain_get (), underlyingManagedType, convertedValue);
+				convertedValue = mono_value_box (underlyingManagedType, convertedValue);
 				SList* release_list = *(SList**) release_list_ptr;
 				if (release_list != NULL)
 					*release_list_ptr = s_list_prepend (release_list, convertedValue);
@@ -1298,7 +1299,6 @@ id xamarin_uioffset_to_nsvalue               (MonoObject *value, void *context, 
 #pragma clang diagnostic pop
 
 struct conversion_data {
-	MonoDomain *domain;
 	MonoType *element_type;
 	MonoClass *element_class;
 	MonoReflectionType *element_reflection_type;
@@ -1315,7 +1315,7 @@ xamarin_convert_string_to_nsstring (MonoObject *obj, void *context, GCHandle *ex
 void *
 xamarin_convert_nsstring_to_string (id value, void *ptr, MonoClass *managedType, void *context, GCHandle *exception_gchandle)
 {
-	return xamarin_nsstring_to_string (NULL, (NSString *) value);
+	return xamarin_nsstring_to_string ((NSString *) value);
 }
 
 id
@@ -1433,10 +1433,9 @@ xamarin_nsarray_to_managed_nsobject_array (NSArray *array, MonoType *array_type,
 	}
 
 	struct conversion_data data = { };
-	data.domain = mono_domain_get ();
 	data.element_class = element_class;
 	data.element_type = mono_class_get_type (data.element_class);
-	data.element_reflection_type = mono_type_get_object (data.domain, data.element_type);
+	data.element_reflection_type = mono_type_get_object (data.element_type);
 	MonoArray *rv = xamarin_convert_nsarray_to_managed_with_func (array, data.element_class, xamarin_nsobject_to_object, &data, exception_gchandle);
 
 	xamarin_mono_object_release (&data.element_type);
@@ -1459,10 +1458,9 @@ xamarin_nsarray_to_managed_inativeobject_array (NSArray *array, MonoType *array_
 	}
 
 	struct conversion_data data = { };
-	data.domain = mono_domain_get ();
 	data.element_class = element_class;
 	data.element_type = mono_class_get_type (data.element_class);
-	data.element_reflection_type = mono_type_get_object (data.domain, data.element_type);
+	data.element_reflection_type = mono_type_get_object (data.element_type);
 	MonoArray *rv = xamarin_convert_nsarray_to_managed_with_func (array, data.element_class, xamarin_nsobject_to_inativeobject, &data, exception_gchandle);
 
 	xamarin_mono_object_release (&data.element_type);
@@ -1744,7 +1742,7 @@ xamarin_nsstring_to_smart_enum (id value, void *ptr, MonoClass *managedType, voi
 	if (context_ref == INVALID_TOKEN_REF) {
 		// This requires the dynamic registrar to invoke the correct conversion function
 		MonoType *mType = mono_class_get_type (managedType);
-		MonoReflectionType *rManagedType = mono_type_get_object (mono_domain_get (), mType);
+		MonoReflectionType *rManagedType = mono_type_get_object (mType);
 		xamarin_mono_object_release (&mType);
 		obj = xamarin_convert_nsstring_to_smart_enum (value, rManagedType, exception_gchandle);
 		xamarin_mono_object_release (&rManagedType);
@@ -1810,10 +1808,6 @@ xamarin_convert_managed_to_nsarray_with_func (MonoArray *array, xamarin_managed_
 {
 	id *buf = NULL;
 	NSArray *rv = NULL;
-#if !defined (CORECLR_RUNTIME)
-	size_t element_size = 0;
-	char *ptr = NULL;
-#endif
 
 	if (array == NULL)
 		return NULL;
@@ -1824,29 +1818,9 @@ xamarin_convert_managed_to_nsarray_with_func (MonoArray *array, xamarin_managed_
 
 	buf = (id *) calloc (sizeof (id), length);
 
-#if !defined (CORECLR_RUNTIME)
-	MonoClass *object_class = mono_object_get_class ((MonoObject *) array);
-	MonoClass *element_class = mono_class_get_element_class (object_class);
-	xamarin_mono_object_release (&object_class);
-
-	bool is_value_type = mono_class_is_valuetype (element_class);
-	if (is_value_type) {
-		element_size = (size_t) mono_class_value_size (element_class, NULL);
-		ptr = (char *) mono_array_addr_with_size (array, (int) element_size, 0);
-	}
-#endif
-
 	for (unsigned long i = 0; i < length; i++) {
 		MonoObject *value = NULL;
-#if defined (CORECLR_RUNTIME)
 		value = mono_array_get (array, i, exception_gchandle);
-#else
-		if (is_value_type) {
-			value = mono_value_box (mono_domain_get (), element_class, ptr + element_size * i);
-		} else {
-			value = mono_array_get (array, MonoObject *, i);
-		}
-#endif
 		if (*exception_gchandle != INVALID_GCHANDLE) {
 			*exception_gchandle = xamarin_get_exception_for_element_conversion_failure (*exception_gchandle, i);
 			goto exception_handling;
@@ -1864,9 +1838,6 @@ xamarin_convert_managed_to_nsarray_with_func (MonoArray *array, xamarin_managed_
 
 exception_handling:
 	free (buf);
-#if !defined (CORECLR_RUNTIME)
-	xamarin_mono_object_release (&element_class);
-#endif
 
 	return rv;
 }
@@ -1878,7 +1849,7 @@ xamarin_convert_nsarray_to_managed_with_func (NSArray *array, MonoClass *managed
 		return NULL;
 
 	unsigned long length = [array count];
-	MonoArray *rv = mono_array_new (mono_domain_get (), managedElementType, length);
+	MonoArray *rv = mono_array_new (managedElementType, length);
 
 	if (length == 0)
 		return rv;
@@ -1886,27 +1857,11 @@ xamarin_convert_nsarray_to_managed_with_func (NSArray *array, MonoClass *managed
 	bool is_value_type = mono_class_is_valuetype (managedElementType);
 	MonoObject *mobj;
 	void *valueptr = NULL;
-#if !defined (CORECLR_RUNTIME)
-	size_t element_size = 0;
-	char *ptr = NULL;
-#endif
-
-#if !defined (CORECLR_RUNTIME)
-	if (is_value_type) {
-		element_size = (size_t) mono_class_value_size (managedElementType, NULL);
-		ptr = (char *) mono_array_addr_with_size (rv, (int) element_size, 0);
-	}
-#endif
 
 	for (unsigned long i = 0; i < length; i++) {
 		if (is_value_type) {
 			valueptr = convert ([array objectAtIndex: i], valueptr, managedElementType, context, exception_gchandle);
-#if defined (CORECLR_RUNTIME)
 			xamarin_bridge_set_array_struct_value (rv, i, managedElementType, valueptr, exception_gchandle);
-#else
-			memcpy (ptr, valueptr, element_size);
-			ptr += element_size;
-#endif
 		} else {
 			mobj = (MonoObject *) convert ([array objectAtIndex: i], NULL, managedElementType, context, exception_gchandle);
 			if (*exception_gchandle == INVALID_GCHANDLE) {

@@ -6,6 +6,17 @@ namespace NaturalLanguage {
 
 	public partial class NLTagger {
 
+		/// <summary>This overload is obsolete and cannot be used to get a token range.</summary>
+		/// <param name="characterIndex">The character index in the string being tagged.</param>
+		/// <param name="unit">This parameter has the wrong type. Use the overload that takes an <see cref="NLTokenUnit" />.</param>
+		/// <exception cref="NotSupportedException">This overload always throws.</exception>
+		/// <seealso cref="GetTokenRange(nuint, NLTokenUnit)" />
+		[Obsolete ("Use the overload that takes an 'NLTokenUnit' instead.")]
+		public virtual NSRange GetTokenRange (nuint characterIndex, NSString unit)
+		{
+			throw new NotSupportedException ("Use the overload that takes an 'NLTokenUnit' instead.");
+		}
+
 		/// <summary>Returns the most likely tags for the token that contains the specified character index, along with their probabilities.</summary>
 		/// <param name="characterIndex">The index of a character in <see cref="String" />.</param>
 		/// <param name="unit">The token unit.</param>

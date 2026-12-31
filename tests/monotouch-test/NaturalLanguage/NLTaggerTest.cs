@@ -21,6 +21,26 @@ namespace MonoTouchFixtures.NaturalLanguage {
 		}
 
 		[Test]
+		public void GetTokenRange ()
+		{
+			const string text = "Hello world.";
+			using (var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = text }) {
+				Assert.That (tagger.GetTokenRange (7, NLTokenUnit.Word), Is.EqualTo (new NSRange (6, 5)), "Word");
+				Assert.That (tagger.GetTokenRange (7, NLTokenUnit.Sentence), Is.EqualTo (new NSRange (0, text.Length)), "Sentence");
+			}
+		}
+
+		[Test]
+		public void GetTokenRange_Obsolete ()
+		{
+			using (var tagger = new NLTagger (NLTagScheme.LexicalClass) { String = Text })
+			using (var unit = new NSString ("Word"))
+#pragma warning disable CS0618
+				Assert.Throws<NotSupportedException> (() => tagger.GetTokenRange (1, unit));
+#pragma warning restore CS0618
+		}
+
+		[Test]
 		public void GetTag ()
 		{
 			using (var tagger = new NLTagger (NLTagScheme.Lemma) { String = Text })

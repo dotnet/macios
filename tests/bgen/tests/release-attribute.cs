@@ -63,5 +63,18 @@ namespace NS {
 		[Export ("getIntArray")]
 		[return: BindAs (typeof (int []))]
 		NSNumber [] GetIntArray ();
+
+		[Export ("newObjects")]
+		[return: Release]
+		NSObject [] GetObjects ();
+
+		[Export ("newObject")]
+		NSObject NewObject { [return: Release] get; }
+
+		[Export ("newWritableObject")]
+		NSObject NewWritableObject { [return: Release] get; set; }
+
+		[Export ("newObjectArray")]
+		NSObject [] NewObjectArray { [return: Release] get; }
 	}
 }

@@ -35,9 +35,9 @@ namespace Vision {
 
 	/// <summary>Enumerates errors associated with Vision requests.</summary>
 	[ErrorDomain ("VNErrorDomain")]
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNErrorCode : long {
+		/// <summary>Indicates that Create ML training failed because of an invalid transformation or image.</summary>
 		TuriCore = -1,
 		/// <summary>Indicates that no error occurred.</summary>
 		Ok = 0,
@@ -71,20 +71,27 @@ namespace Vision {
 		InvalidArgument,
 		/// <summary>Indicates that the underlying CoreML model is invalid or incompatible with the request.</summary>
 		InvalidModel,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the requested revision isn't supported.</summary>
 		UnsupportedRevision,
+		/// <summary>Indicates that the requested data isn't available.</summary>
 		DataUnavailable,
+		/// <summary>Indicates that a time stamp wasn't found.</summary>
 		TimeStampNotFound,
+		/// <summary>Indicates that the request isn't supported.</summary>
 		UnsupportedRequest,
+		/// <summary>Indicates that the request timed out.</summary>
 		Timeout,
+		/// <summary>Indicates that the requested compute stage isn't supported.</summary>
 		UnsupportedComputeStage,
+		/// <summary>Indicates that the requested compute device isn't supported.</summary>
 		UnsupportedComputeDevice,
+		/// <summary>Indicates that a resource required by the request isn't available.</summary>
 		ResourceUnavailable,
+		/// <summary>Indicates that a resource required by the request is corrupted.</summary>
 		ResourceCorrupted,
 	}
 
 	/// <summary>Enumerates the emphasis of the tracking algorithm.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNRequestTrackingLevel : ulong {
 		/// <summary>Tracking should emphasize accuracy.</summary>
@@ -94,7 +101,6 @@ namespace Vision {
 	}
 
 	/// <summary>Enumerates how an image should be cropped and scaled during processing.</summary>
-	[MacCatalyst (13, 1)]
 	[Native]
 	enum VNImageCropAndScaleOption : ulong {
 		/// <summary>If the image is not of the expected size, image processing should occur on the center portion.</summary>
@@ -103,14 +109,15 @@ namespace Vision {
 		ScaleFit = 1,
 		/// <summary>If the image is not of the expected size, the image is scaled to fill both dimensions, changing the aspect ratio as necessary.</summary>
 		ScaleFill = 2,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>Like <see cref="ScaleFit" />, but also rotates the image 90 degrees counterclockwise. Use this to fit portrait images into landscape buffers when the algorithm isn't affected by rotation.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		ScaleFitRotate90Ccw = 256 + ScaleFit,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>Like <see cref="ScaleFill" />, but also rotates the image 90 degrees counterclockwise. Use this to fill landscape buffers with portrait images when the algorithm isn't affected by rotation.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		ScaleFillRotate90Ccw = 256 + ScaleFill,
 	}
 
 	/// <summary>Enumerated supported barcode standards.</summary>
-	[MacCatalyst (13, 1)]
 	enum VNBarcodeSymbology {
 		/// <summary>Indicates the Aztec barcode format.</summary>
 		[Field ("VNBarcodeSymbologyAztec")]
@@ -136,7 +143,7 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyCode93")]
 		Code93,
 
-		/// <summary>Indicates the Code 93 barcode format.</summary>
+		/// <summary>Indicates the Code 93i barcode format, an extension of Code 93.</summary>
 		[Field ("VNBarcodeSymbologyCode93i")]
 		Code93i,
 
@@ -180,890 +187,1119 @@ namespace Vision {
 		[Field ("VNBarcodeSymbologyUPCE")]
 		Upce,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the Codabar barcode format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyCodabar")]
 		Codabar,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the GS1 DataBar barcode format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBar")]
 		GS1DataBar,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the GS1 DataBar Expanded barcode format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarExpanded")]
 		GS1DataBarExpanded,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the GS1 DataBar Limited barcode format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyGS1DataBarLimited")]
 		GS1DataBarLimited,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the MicroPDF417 barcode format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroPDF417")]
 		MicroPdf417,
 
-		[iOS (15, 0), TV (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Indicates the Micro QR code format.</summary>
+		[iOS (15, 0), TV (15, 0)]
 		[Field ("VNBarcodeSymbologyMicroQR")]
 		MicroQR,
 
-		[iOS (17, 0), TV (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Indicates the MSI Plessey barcode format.</summary>
+		[iOS (17, 0), TV (17, 0)]
 		[Field ("VNBarcodeSymbologyMSIPlessey")]
 		MsiPlessey,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the chirality (handedness) of a detected hand.</summary>
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum VNChirality : long {
+		/// <summary>The chirality couldn't be determined.</summary>
 		Unknown = 0,
+		/// <summary>A left hand.</summary>
 		Left = -1,
+		/// <summary>A right hand.</summary>
 		Right = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates request revisions, such as the revision of the request that produced an observation.</summary>
 	[Native]
 	enum VNRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNCoreMLRequest" />.</summary>
 	[Native]
 	enum VNCoreMLRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNCoreMLRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (15, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect barcodes.</summary>
 	[Native]
 	enum VNDetectBarcodesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectBarcodesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 14, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 17, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 17, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 17, 0, message: "Use 'Three' instead.")]
 		One = 1,
+		/// <summary>Revision 2 of the request. This revision is deprecated, use <see cref="VNDetectBarcodesRequestRevision.Three" /> instead.</summary>
 		[TV (15, 0), iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Three' instead.")]
 		Two = 2,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>Revision 3 of the request.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		Three = 3,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 4 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Four = 4,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect face landmarks.</summary>
 	[Native]
 	enum VNDetectFaceLandmarksRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceLandmarksRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
-		[MacCatalyst (13, 1)]
+		/// <summary>Revision 3 of the request.</summary>
 		Three = 3,
 	}
 
-	[MacCatalyst (15, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect face rectangles.</summary>
 	[Native]
 	enum VNDetectFaceRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
+		/// <summary>Revision 3 of the request.</summary>
 		[TV (15, 0), iOS (15, 0)]
-		[MacCatalyst (15, 0)]
 		Three = 3,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectHorizonRequest" />.</summary>
 	[Native]
 	enum VNDetectHorizonRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHorizonRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectRectanglesRequest" />.</summary>
 	[Native]
 	enum VNDetectRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNDetectTextRectanglesRequest" />.</summary>
 	[Native]
 	enum VNDetectTextRectanglesRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectTextRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNTranslationalImageRegistrationRequest" />.</summary>
 	[Native]
 	enum VNTranslationalImageRegistrationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTranslationalImageRegistrationRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNHomographicImageRegistrationRequest" />.</summary>
 	[Native]
 	enum VNHomographicImageRegistrationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNHomographicImageRegistrationRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to track objects.</summary>
 	[Native]
 	enum VNTrackObjectRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackObjectRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[MacCatalyst (13, 1)]
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used by <see cref="VNTrackRectangleRequest" />.</summary>
 	[Native]
 	enum VNTrackRectangleRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNTrackRectangleRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNDetectedObjectObservation" />.</summary>
 	[Native]
 	enum VNDetectedObjectObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNFaceObservation" />.</summary>
 	[Native]
 	enum VNFaceObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNRecognizedObjectObservation" />.</summary>
 	[Native]
 	enum VNRecognizedObjectObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNRectangleObservation" />.</summary>
 	[Native]
 	enum VNRectangleObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNTextObservation" />.</summary>
 	[Native]
 	enum VNTextObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the request that can be specified when creating a <see cref="VNBarcodeObservation" />.</summary>
 	[Native]
 	enum VNBarcodeObservationRequestRevision : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>The request revision is unknown, or the observation didn't come from a Vision request.</summary>
 		Unspecified = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Revision 2 of the request.</summary>
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to classify images.</summary>
 	[Native]
 	enum VNClassifyImageRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNClassifyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Two = 2,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect document segments.</summary>
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum VNDetectDocumentSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to estimate face capture quality.</summary>
 	[Native]
 	enum VNDetectFaceCaptureQualityRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectFaceCaptureQualityRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Two = 2,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 3 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Three = 3,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the sets of face landmark points that can be detected.</summary>
 	[Native]
 	enum VNRequestFaceLandmarksConstellation : ulong {
+		/// <summary>No constellation is defined.</summary>
 		NotDefined = 0,
+		/// <summary>A constellation of 65 landmark points.</summary>
 		SixtyFivePoints,
+		/// <summary>A constellation of 76 landmark points.</summary>
 		SeventySixPoints,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect human rectangles.</summary>
 	[Native]
 	enum VNDetectHumanRectanglesRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanRectanglesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (15, 0), iOS (15, 0)]
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to generate attention-based saliency images.</summary>
 	[Native]
 	enum VNGenerateAttentionBasedSaliencyImageRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateAttentionBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to generate foreground instance masks.</summary>
+	[Mac (14, 0), TV (17, 0), iOS (17, 0)]
+	[Native]
+	enum VNGenerateForegroundInstanceMaskRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
+		One = 1,
+	}
+
+	/// <summary>Enumerates the revisions of the algorithm used to generate image feature prints.</summary>
 	[Native]
 	enum VNGenerateImageFeaturePrintRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateImageFeaturePrintRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to generate objectness-based saliency images.</summary>
 	[Native]
 	enum VNGenerateObjectnessBasedSaliencyImageRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateObjectnessBasedSaliencyImageRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (17, 0), iOS (17, 0)]
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to recognize animals.</summary>
 	[Native]
 	enum VNRecognizeAnimalsRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeAnimalsRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		/// <summary>Revision 2 of the request.</summary>
+		[TV (15, 0), iOS (15, 0)]
 		Two = 2,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the trade-offs between speed and accuracy when recognizing text.</summary>
 	[Native]
 	enum VNRequestTextRecognitionLevel : long {
+		/// <summary>Favors accuracy over speed.</summary>
 		Accurate = 0,
+		/// <summary>Favors speed over accuracy.</summary>
 		Fast,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the revisions of the algorithm used to recognize text.</summary>
 	[Native]
 	enum VNRecognizeTextRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNRecognizeTextRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request. This revision is deprecated, use <see cref="VNRecognizeTextRequestRevision.Two" /> or <see cref="VNRecognizeTextRequestRevision.Three" /> instead.</summary>
 		[Deprecated (PlatformName.MacOSX, 15, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.iOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.TvOS, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		[Deprecated (PlatformName.MacCatalyst, 18, 0, message: "Use 'Two' or 'Three' instead.")]
 		One = 1,
+		/// <summary>Revision 2 of the request.</summary>
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		Two = 2,
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		/// <summary>Revision 3 of the request.</summary>
+		[TV (16, 0), iOS (16, 0)]
 		Three = 3,
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the element types of the values in a feature print.</summary>
 	[Native]
 	enum VNElementType : ulong {
+		/// <summary>The element type is unknown.</summary>
 		Unknown = 0,
+		/// <summary>The elements are single-precision floating-point numbers.</summary>
 		Float = 1,
+		/// <summary>The elements are double-precision floating-point numbers.</summary>
 		Double = 2,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect contours.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectContourRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectContoursRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect human body poses.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectHumanBodyPoseRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanBodyPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect human hand poses.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectHumanHandPoseRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectHumanHandPoseRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to detect trajectories.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNDetectTrajectoriesRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNDetectTrajectoriesRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the accuracy levels of an optical flow computation.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	public enum VNGenerateOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to generate optical flow.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNGenerateOpticalFlowRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNGenerateOpticalFlowRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to generate person segmentation masks.</summary>
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	enum VNGeneratePersonSegmentationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used by stateful requests.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[Native]
 	enum VNStatefulRequestRevision : ulong {
+		/// <summary>The request revision is unknown or doesn't apply. Use <see cref="VNStatefulRequest.DefaultRevision" /> to get the default revision.</summary>
 		Unspecified = 0,
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to detect 3D human body poses.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	enum VNDetectHumanBodyPose3DRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to track homographic image registration.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	enum VNTrackHomographicImageRegistrationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to track translational image registration.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	enum VNTrackTranslationalImageRegistrationRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the revisions of the algorithm used to track optical flow.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	enum VNTrackOpticalFlowRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the revisions of the algorithm used to calculate image aesthetics scores.</summary>
 	[Native]
 	[TV (18, 0), Mac (15, 0), iOS (18, 0), MacCatalyst (18, 0)]
 	enum VNCalculateImageAestheticsScoresRequestRevision : ulong {
+		/// <summary>Revision 1 of the request.</summary>
 		One = 1,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The left ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftEar")]
 		LeftEar,
 
+		/// <summary>The right ear.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightEar")]
 		RightEar,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightWrist")]
 		RightWrist,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPoseObservationJointNameRightAnkle")]
 		RightAnkle,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human body pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum VNHumanBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the face.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameFace")]
 		Face,
 
+		/// <summary>The joints of the torso.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameTorso")]
 		Torso,
 
+		/// <summary>The joints of the left arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftArm")]
 		LeftArm,
 
+		/// <summary>The joints of the right arm.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightArm")]
 		RightArm,
 
+		/// <summary>The joints of the left leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameLeftLeg")]
 		LeftLeg,
 
+		/// <summary>The joints of the right leg.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameRightLeg")]
 		RightLeg,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
+	/// <summary>Enumerates the joints that can be detected in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The wrist.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameWrist")]
 		Wrist,
 
+		/// <summary>The carpometacarpal joint of the thumb, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbCMC")]
 		ThumbCmc,
 
+		/// <summary>The metacarpophalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbMP")]
 		ThumbMP,
 
+		/// <summary>The interphalangeal joint of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbIP")]
 		ThumbIP,
 
+		/// <summary>The tip of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameThumbTip")]
 		ThumbTip,
 
+		/// <summary>The metacarpophalangeal joint of the index finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexMCP")]
 		IndexMcp,
 
+		/// <summary>The proximal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexPIP")]
 		IndexPip,
 
+		/// <summary>The distal interphalangeal joint of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexDIP")]
 		IndexDip,
 
+		/// <summary>The tip of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameIndexTip")]
 		IndexTip,
 
+		/// <summary>The metacarpophalangeal joint of the middle finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleMCP")]
 		MiddleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddlePIP")]
 		MiddlePip,
 
+		/// <summary>The distal interphalangeal joint of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleDIP")]
 		MiddleDip,
 
+		/// <summary>The tip of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameMiddleTip")]
 		MiddleTip,
 
+		/// <summary>The metacarpophalangeal joint of the ring finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingMCP")]
 		RingMcp,
 
+		/// <summary>The proximal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingPIP")]
 		RingPip,
 
+		/// <summary>The distal interphalangeal joint of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingDIP")]
 		RingDip,
 
+		/// <summary>The tip of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameRingTip")]
 		RingTip,
 
+		/// <summary>The metacarpophalangeal joint of the little finger, at its base.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleMCP")]
 		LittleMcp,
 
+		/// <summary>The proximal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittlePIP")]
 		LittlePip,
 
+		/// <summary>The distal interphalangeal joint of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleDIP")]
 		LittleDip,
 
+		/// <summary>The tip of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointNameLittleTip")]
 		LittleTip,
 	}
 
+	/// <summary>Enumerates the groups of joints in a human hand pose.</summary>
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	enum VNHumanHandPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the thumb.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameThumb")]
 		Thumb,
 
+		/// <summary>The joints of the index finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameIndexFinger")]
 		IndexFinger,
 
+		/// <summary>The joints of the middle finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameMiddleFinger")]
 		MiddleFinger,
 
+		/// <summary>The joints of the ring finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameRingFinger")]
 		RingFinger,
 
+		/// <summary>The joints of the little finger.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameLittleFinger")]
 		LittleFinger,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanHandPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	/// <summary>Enumerates the quality levels of a person segmentation request.</summary>
+	[TV (15, 0), iOS (15, 0)]
 	[Native]
 	public enum VNGeneratePersonSegmentationRequestQualityLevel : ulong {
+		/// <summary>The most accurate (and slowest) quality level.</summary>
 		Accurate = 0,
+		/// <summary>A balance between accuracy and speed.</summary>
 		Balanced,
+		/// <summary>The fastest (and least accurate) quality level.</summary>
 		Fast,
 	}
 
-	[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+	/// <summary>Enumerates how a set of points is connected.</summary>
+	[TV (16, 0), iOS (16, 0)]
 	[Native]
 	public enum VNPointsClassification : long {
+		/// <summary>The points aren't connected to each other.</summary>
 		Disconnected = 0,
+		/// <summary>The points form an open path.</summary>
 		OpenPath,
+		/// <summary>The points form a closed path.</summary>
 		ClosedPath,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the joints that can be detected in an animal body pose.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The top of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarTop")]
 		LeftEarTop,
 
+		/// <summary>The top of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarTop")]
 		RightEarTop,
 
+		/// <summary>The middle of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarMiddle")]
 		LeftEarMiddle,
 
+		/// <summary>The middle of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarMiddle")]
 		RightEarMiddle,
 
+		/// <summary>The bottom of the left ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEarBottom")]
 		LeftEarBottom,
 
+		/// <summary>The bottom of the right ear.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEarBottom")]
 		RightEarBottom,
 
+		/// <summary>The left eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftEye")]
 		LeftEye,
 
+		/// <summary>The right eye.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightEye")]
 		RightEye,
 
+		/// <summary>The nose.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNose")]
 		Nose,
 
+		/// <summary>The neck.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameNeck")]
 		Neck,
 
+		/// <summary>The left front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontElbow")]
 		LeftFrontElbow,
 
+		/// <summary>The right front elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontElbow")]
 		RightFrontElbow,
 
+		/// <summary>The left front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontKnee")]
 		LeftFrontKnee,
 
+		/// <summary>The right front knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontKnee")]
 		RightFrontKnee,
 
+		/// <summary>The left front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftFrontPaw")]
 		LeftFrontPaw,
 
+		/// <summary>The right front paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightFrontPaw")]
 		RightFrontPaw,
 
+		/// <summary>The left back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackElbow")]
 		LeftBackElbow,
 
+		/// <summary>The right back elbow.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackElbow")]
 		RightBackElbow,
 
+		/// <summary>The left back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackKnee")]
 		LeftBackKnee,
 
+		/// <summary>The right back knee.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackKnee")]
 		RightBackKnee,
 
+		/// <summary>The left back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameLeftBackPaw")]
 		LeftBackPaw,
 
+		/// <summary>The right back paw.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameRightBackPaw")]
 		RightBackPaw,
 
+		/// <summary>The top of the tail, near the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailTop")]
 		TailTop,
 
+		/// <summary>The middle of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailMiddle")]
 		TailMiddle,
 
+		/// <summary>The bottom of the tail, farthest from the body.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointNameTailBottom")]
 		TailBottom,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the groups of joints in an animal body pose.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	public enum VNAnimalBodyPoseObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the head.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHead")]
 		Head,
 
+		/// <summary>The joints of the trunk.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTrunk")]
 		Trunk,
 
+		/// <summary>The joints of the front legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameForelegs")]
 		Forelegs,
 
+		/// <summary>The joints of the back legs.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameHindlegs")]
 		Hindlegs,
 
+		/// <summary>The joints of the tail.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameTail")]
 		Tail,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNAnimalBodyPoseObservationJointsGroupNameAll")]
 		All,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the joints that can be detected in a 3D human body pose.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	public enum VNHumanBodyPose3DObservationJointName {
+		/// <summary>No joint.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The root joint, at the center of the hips.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRoot")]
 		Root,
 
+		/// <summary>The right hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightHip")]
 		RightHip,
 
+		/// <summary>The right knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightKnee")]
 		RightKnee,
 
+		/// <summary>The right ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightAnkle")]
 		RightAnkle,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightShoulder")]
 		RightShoulder,
 
+		/// <summary>The left hip.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftHip")]
 		LeftHip,
 
+		/// <summary>The left knee.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftKnee")]
 		LeftKnee,
 
+		/// <summary>The left ankle.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftAnkle")]
 		LeftAnkle,
 
+		/// <summary>The spine.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameSpine")]
 		Spine,
 
+		/// <summary>The point between the shoulders.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterShoulder")]
 		CenterShoulder,
 
+		/// <summary>The center of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameCenterHead")]
 		CenterHead,
 
+		/// <summary>The top of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameTopHead")]
 		TopHead,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The left elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftElbow")]
 		LeftElbow,
 
+		/// <summary>The left wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameLeftWrist")]
 		LeftWrist,
 
+		/// <summary>The right elbow.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightElbow")]
 		RightElbow,
 
+		/// <summary>The right wrist.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointNameRightWrist")]
 		RightWrist,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the groups of joints in a 3D human body pose.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	public enum VNHumanBodyPose3DObservationJointsGroupName {
+		/// <summary>No group.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The joints of the head.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameHead")]
 		Head,
 
+		/// <summary>The joints of the torso.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameTorso")]
 		Torso,
 
+		/// <summary>The joints of the left arm.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameLeftArm")]
 		LeftArm,
 
+		/// <summary>The joints of the right arm.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameRightArm")]
 		RightArm,
 
+		/// <summary>The joints of the left leg.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameLeftLeg")]
 		LeftLeg,
 
+		/// <summary>The joints of the right leg.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameRightLeg")]
 		RightLeg,
 
+		/// <summary>All the joints.</summary>
 		[Field ("VNHumanBodyPose3DObservationJointsGroupNameAll")]
 		All,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the stages of a request's computation.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	public enum VNComputeStage {
+		/// <summary>No stage.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		None,
 
+		/// <summary>The main stage of the computation.</summary>
 		[Field ("VNComputeStageMain")]
 		Main,
 
+		/// <summary>The post-processing stage of the computation.</summary>
 		[Field ("VNComputeStagePostProcessing")]
 		PostProcessing,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the composite types of a barcode.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum VNBarcodeCompositeType : long {
+		/// <summary>The barcode isn't a composite barcode.</summary>
 		None = 0,
+		/// <summary>A linked composite barcode.</summary>
 		Linked,
+		/// <summary>A GS1 composite barcode of type A.</summary>
 		Gs1TypeA,
+		/// <summary>A GS1 composite barcode of type B.</summary>
 		Gs1TypeB,
+		/// <summary>A GS1 composite barcode of type C.</summary>
 		Gs1TypeC,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates how the height of a detected 3D human body is estimated.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum VNHumanBodyPose3DObservationHeightEstimation : long {
+		/// <summary>The height is a reference value that doesn't depend on the measured person.</summary>
 		Reference = 0,
+		/// <summary>The height is measured from the depth data of the image.</summary>
 		Measured,
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	/// <summary>Enumerates the accuracy levels of an optical flow tracking request.</summary>
+	[TV (17, 0), iOS (17, 0)]
 	[Native]
 	public enum VNTrackOpticalFlowRequestComputationAccuracy : ulong {
+		/// <summary>Low accuracy; this is the fastest option.</summary>
 		Low = 0,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
+		/// <summary>Very high accuracy; this is the slowest option.</summary>
 		VeryHigh,
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (VNDetectedObjectObservation))]
 	[DisableDefaultCtor]
 	interface VNHumanObservation {
@@ -1073,7 +1309,6 @@ namespace Vision {
 	}
 
 	/// <summary>Wraps a CoreML model for use within the Vision namespace.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNCoreMLModel {
@@ -1083,11 +1318,9 @@ namespace Vision {
 		[return: NullAllowed]
 		VNCoreMLModel FromMLModel (MLModel model, out NSError error);
 
-		[MacCatalyst (13, 1)]
 		[Export ("inputImageFeatureName")]
 		string InputImageFeatureName { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("featureProvider", ArgumentSemantic.Strong)]
 		IMLFeatureProvider FeatureProvider { get; set; }
 	}
@@ -1115,11 +1348,9 @@ namespace Vision {
 	///     ]]></code>
 	///       </example>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	delegate void VNRequestCompletionHandler (VNRequest request, [NullAllowed] NSError error);
 
 	/// <summary>A subclass of <see cref="Vision.VNImageBasedRequest" /> that uses a Core ML model for processing.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNCoreMLRequest {
@@ -1145,11 +1376,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNCoreMLRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1157,24 +1386,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNCoreMLRequestRevision> (WeakSupportedRevisions)")]
 		VNCoreMLRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNCoreMLRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNCoreMLRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A subclass of <see cref="Vision.VNImageBasedRequest" /> that detects barcodes.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectBarcodesRequest {
@@ -1200,12 +1425,12 @@ namespace Vision {
 		VNBarcodeSymbology [] SupportedSymbologies { get; }
 
 		[Protected]
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("supportedSymbologiesAndReturnError:")]
 		[return: NullAllowed]
 		NSString [] GetWeakSupportedSymbologies ([NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Wrap ("VNBarcodeSymbologyExtensions.GetValues (GetWeakSupportedSymbologies (out error))")]
 		VNBarcodeSymbology [] GetSupportedSymbologies ([NullAllowed] out NSError error);
 
@@ -1213,7 +1438,7 @@ namespace Vision {
 		[Export ("symbologies", ArgumentSemantic.Copy)]
 		NSString [] WeakSymbologies { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNBarcodeObservation [] Results { get; }
 
@@ -1221,11 +1446,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectBarcodesRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1233,28 +1456,24 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectBarcodesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectBarcodesRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectBarcodesRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectBarcodesRequestRevision CurrentRevision { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("coalesceCompositeSymbologies")]
 		bool CoalesceCompositeSymbologies { get; set; }
 	}
 
 	/// <summary>A <see cref="Vision.VNImageBasedRequest" /> for recognizing face components.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectFaceLandmarksRequest : VNFaceObservationAccepting {
@@ -1263,16 +1482,14 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("revision:supportsConstellation:")]
 		bool SupportsConstellation (VNDetectFaceLandmarksRequestRevision revision, VNRequestFaceLandmarksConstellation constellation);
 
-		[MacCatalyst (13, 1)]
 		[Export ("constellation", ArgumentSemantic.Assign)]
 		VNRequestFaceLandmarksConstellation Constellation { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNFaceObservation [] Results { get; }
 
@@ -1280,11 +1497,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectFaceLandmarksRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1292,24 +1507,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectFaceLandmarksRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectFaceLandmarksRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectFaceLandmarksRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectFaceLandmarksRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNImageBasedRequest" /> to retrieve the bounding boxes of any faces detected in the source.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectFaceRectanglesRequest {
@@ -1318,7 +1529,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNFaceObservation [] Results { get; }
 
@@ -1326,11 +1537,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectFaceRectanglesRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1338,24 +1547,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectFaceRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectFaceRectanglesRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectFaceRectanglesRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectFaceRectanglesRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNImageBasedRequest" /> to retrieve the horizon in the source.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectHorizonRequest {
@@ -1364,7 +1569,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNHorizonObservation [] Results { get; }
 
@@ -1372,11 +1577,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectHorizonRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1384,24 +1587,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectHorizonRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectHorizonRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectHorizonRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectHorizonRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNImageBasedRequest" /> to retrieve rectangular regions detected in the source.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectRectanglesRequest {
@@ -1428,7 +1627,7 @@ namespace Vision {
 		[Export ("maximumObservations")]
 		nuint MaximumObservations { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRectangleObservation [] Results { get; }
 
@@ -1436,11 +1635,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectRectanglesRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1448,24 +1645,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectRectanglesRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectRectanglesRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectRectanglesRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNImageBasedRequest" /> to retrieve the bounding boxes of any text blocks detected in the source.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectTextRectanglesRequest {
@@ -1477,7 +1670,7 @@ namespace Vision {
 		[Export ("reportCharacterBoxes")]
 		bool ReportCharacterBoxes { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNTextObservation [] Results { get; }
 
@@ -1485,11 +1678,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNDetectTextRectanglesRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -1497,24 +1688,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNDetectTextRectanglesRequestRevision> (WeakSupportedRevisions)")]
 		VNDetectTextRectanglesRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNDetectTextRectanglesRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNDetectTextRectanglesRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>Abstract base class for classes holding information about facial landmarks.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
@@ -1525,7 +1712,6 @@ namespace Vision {
 	}
 
 	/// <summary>A <see cref="Vision.VNFaceLandmarkRegion" /> that holds two-dimensional information about a recognized facial landmark.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNFaceLandmarkRegion))]
 	interface VNFaceLandmarkRegion2D {
@@ -1538,18 +1724,16 @@ namespace Vision {
 		[Export ("pointsInImageOfSize:")]
 		IntPtr _GetPointsInImage (CGSize imageSize);
 
-		[MacCatalyst (13, 1)]
 		[BindAs (typeof (nfloat []))]
 		[NullAllowed, Export ("precisionEstimatesPerPoint")]
 		NSNumber [] PrecisionEstimatesPerPoint { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("pointsClassification")]
 		VNPointsClassification PointsClassification { get; }
 	}
 
 	/// <summary>Abstract base class for classes that hold information about recognized facial landmarks.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
@@ -1560,7 +1744,6 @@ namespace Vision {
 	}
 
 	/// <summary>A <see cref="Vision.VNFaceLandmarks" /> object that hold information about landmarks in 2D space.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNFaceLandmarks))]
 	interface VNFaceLandmarks2D {
@@ -1608,7 +1791,6 @@ namespace Vision {
 	interface IVNFaceObservationAccepting { }
 
 	/// <summary>Interface for <see cref="Vision.VNImageBasedRequest" /> objects that may detect faces (e.g., <see cref="Vision.VNDetectFaceLandmarksRequest" />).</summary>
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface VNFaceObservationAccepting {
 
@@ -1621,7 +1803,6 @@ namespace Vision {
 	}
 
 	/// <summary>Abstract subclass of <see cref="Vision.VNTargetedImageRequest" /> that attempts to align an image with a reference image.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNTargetedImageRequest))]
@@ -1850,12 +2031,11 @@ namespace Vision {
 	}
 
 	/// <summary>A <see cref="Vision.VNImageRegistrationRequest" /> that restricts the registration result to an affine transform.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageRegistrationRequest))]
 	interface VNTranslationalImageRegistrationRequest {
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNImageTranslationAlignmentObservation [] Results { get; }
 
@@ -2081,7 +2261,6 @@ namespace Vision {
 		NativeHandle Constructor (NSData imageData, CGImagePropertyOrientation orientation, VNImageOptions options, VNRequestCompletionHandler completionHandler);
 
 		// into subclasses so the correct class_ptr is used.
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -2089,29 +2268,25 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTranslationalImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNTranslationalImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTranslationalImageRegistrationRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNTranslationalImageRegistrationRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="VNImageRegistrationRequest" /> that attempts to use homography to align source images.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageRegistrationRequest))]
 	interface VNHomographicImageRegistrationRequest {
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNImageHomographicAlignmentObservation [] Results { get; }
 
@@ -2340,11 +2515,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNHomographicImageRegistrationRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -2352,24 +2525,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNHomographicImageRegistrationRequestRevision> (WeakSupportedRevisions)")]
 		VNHomographicImageRegistrationRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNHomographicImageRegistrationRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNHomographicImageRegistrationRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>Abstract base class for vision processing results.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
@@ -2382,13 +2551,11 @@ namespace Vision {
 		float Confidence { get; }
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("timeRange", ArgumentSemantic.Assign)]
 		CMTimeRange TimeRange { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNObservation" /> that includes the detection of a rectangular object.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
 	interface VNDetectedObjectObservation {
@@ -2397,7 +2564,6 @@ namespace Vision {
 		[Export ("observationWithBoundingBox:")]
 		VNDetectedObjectObservation FromBoundingBox (CGRect boundingBox);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("observationWithRequestRevision:boundingBox:")]
 		VNDetectedObjectObservation FromBoundingBox (VNDetectedObjectObservationRequestRevision requestRevision, CGRect boundingBox);
@@ -2405,13 +2571,12 @@ namespace Vision {
 		[Export ("boundingBox", ArgumentSemantic.Assign)]
 		CGRect BoundingBox { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("globalSegmentationMask")]
 		VNPixelBufferObservation GlobalSegmentationMask { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNDetectedObjectObservation" /> that includes a face.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNDetectedObjectObservation))]
 	interface VNFaceObservation {
@@ -2424,7 +2589,6 @@ namespace Vision {
 		[Export ("observationWithBoundingBox:")]
 		VNFaceObservation FromBoundingBox (CGRect boundingBox);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("observationWithRequestRevision:boundingBox:")]
 		VNFaceObservation FromBoundingBox (VNFaceObservationRequestRevision requestRevision, CGRect boundingBox);
@@ -2432,39 +2596,34 @@ namespace Vision {
 		[Deprecated (PlatformName.MacOSX, 12, 0)]
 		[Deprecated (PlatformName.iOS, 15, 0)]
 		[Deprecated (PlatformName.TvOS, 15, 0)]
-		[MacCatalyst (13, 1)]
 		[Deprecated (PlatformName.MacCatalyst, 15, 0)]
 		[Static]
 		[Export ("faceObservationWithRequestRevision:boundingBox:roll:yaw:")]
 		VNFaceObservation FromBoundingBox (VNFaceObservationRequestRevision requestRevision, CGRect boundingBox, [NullAllowed][BindAs (typeof (nfloat?))] NSNumber roll, [NullAllowed][BindAs (typeof (nfloat?))] NSNumber yaw);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Static]
 		[Export ("faceObservationWithRequestRevision:boundingBox:roll:yaw:pitch:")]
 		VNFaceObservation FromBoundingBox (VNFaceObservationRequestRevision requestRevision, CGRect boundingBox, [NullAllowed][BindAs (typeof (nfloat?))] NSNumber roll, [NullAllowed][BindAs (typeof (nfloat?))] NSNumber yaw, [NullAllowed][BindAs (typeof (nfloat?))] NSNumber pitch);
 
-		[MacCatalyst (13, 1)]
 		[BindAs (typeof (float?))]
 		[NullAllowed, Export ("faceCaptureQuality", ArgumentSemantic.Strong)]
 		NSNumber FaceCaptureQuality { get; }
 
-		[MacCatalyst (13, 1)]
 		[BindAs (typeof (nfloat?))]
 		[NullAllowed, Export ("roll", ArgumentSemantic.Strong)]
 		NSNumber Roll { get; }
 
-		[MacCatalyst (13, 1)]
 		[BindAs (typeof (nfloat?))]
 		[NullAllowed, Export ("yaw", ArgumentSemantic.Strong)]
 		NSNumber Yaw { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[BindAs (typeof (nfloat?))]
 		[NullAllowed, Export ("pitch", ArgumentSemantic.Strong)]
 		NSNumber Pitch { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNDetectedObjectObservation))]
 	[DisableDefaultCtor]
 	interface VNRecognizedObjectObservation {
@@ -2483,7 +2642,6 @@ namespace Vision {
 	}
 
 	/// <summary>Subclass of <see cref="Vision.VNObservation" /> for CoreML models that predict a single feature.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
 	interface VNClassificationObservation {
@@ -2493,21 +2651,17 @@ namespace Vision {
 
 		// From interface VNClassificationObservation
 
-		[MacCatalyst (13, 1)]
 		[Export ("hasPrecisionRecallCurve")]
 		bool HasPrecisionRecallCurve { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("hasMinimumRecall:forPrecision:")]
 		bool HasMinimumRecall (float minimumRecall, float precision);
 
-		[MacCatalyst (13, 1)]
 		[Export ("hasMinimumPrecision:forRecall:")]
 		bool HasMinimumPrecision (float minimumPrecision, float recall);
 	}
 
 	/// <summary>A <see cref="Vision.VNObservation" /> that contains a feature detected by a Core ML model.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
 	interface VNCoreMLFeatureValueObservation {
@@ -2515,13 +2669,11 @@ namespace Vision {
 		[Export ("featureValue", ArgumentSemantic.Copy)]
 		MLFeatureValue FeatureValue { get; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("featureName")]
 		string FeatureName { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNObservation" /> that works on <see cref="CoreVideo.CVPixelBuffer" /> object(s).</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
 	interface VNPixelBufferObservation {
@@ -2529,13 +2681,11 @@ namespace Vision {
 		[Export ("pixelBuffer")]
 		CVPixelBuffer PixelBuffer { get; }
 
-		[MacCatalyst (13, 1)]
 		[NullAllowed, Export ("featureName")]
 		string FeatureName { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNDetectedObjectObservation" /> of a rectangular region.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNDetectedObjectObservation))]
 	interface VNRectangleObservation {
@@ -2544,7 +2694,6 @@ namespace Vision {
 		[Deprecated (PlatformName.iOS, 17, 0)]
 		[Deprecated (PlatformName.MacCatalyst, 17, 0)]
 		[Deprecated (PlatformName.TvOS, 17, 0)]
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("rectangleObservationWithRequestRevision:topLeft:bottomLeft:bottomRight:topRight:")]
 		VNRectangleObservation GetRectangleObservation (VNRectangleObservationRequestRevision requestRevision, CGPoint topLeft, CGPoint bottomLeft, CGPoint bottomRight, CGPoint topRight);
@@ -2566,19 +2715,17 @@ namespace Vision {
 		[Export ("observationWithBoundingBox:")]
 		VNRectangleObservation FromBoundingBox (CGRect boundingBox);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("observationWithRequestRevision:boundingBox:")]
 		VNRectangleObservation FromBoundingBox (VNRectangleObservationRequestRevision requestRevision, CGRect boundingBox);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Static]
 		[Export ("rectangleObservationWithRequestRevision:topLeft:topRight:bottomRight:bottomLeft:")]
 		VNRectangleObservation FromRectangleObservation (VNRectangleObservationRequestRevision requestRevision, CGPoint topLeft, CGPoint topRight, CGPoint bottomRight, CGPoint bottomLeft);
 	}
 
 	/// <summary>A <see cref="Vision.VNDetectedObjectObservation" /> of a text block.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNRectangleObservation))]
 	interface VNTextObservation {
@@ -2591,14 +2738,12 @@ namespace Vision {
 		[Export ("observationWithBoundingBox:")]
 		VNTextObservation FromBoundingBox (CGRect boundingBox);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("observationWithRequestRevision:boundingBox:")]
 		VNTextObservation FromBoundingBox (VNTextObservationRequestRevision requestRevision, CGRect boundingBox);
 	}
 
 	/// <summary>A <see cref="Vision.VNRectangleObservation" /> in which a barcode was recognized.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNRectangleObservation))]
 	interface VNBarcodeObservation {
 
@@ -2620,7 +2765,6 @@ namespace Vision {
 		[Export ("observationWithBoundingBox:")]
 		VNBarcodeObservation FromBoundingBox (CGRect boundingBox);
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("observationWithRequestRevision:boundingBox:")]
 		VNBarcodeObservation FromBoundingBox (VNBarcodeObservationRequestRevision requestRevision, CGRect boundingBox);
@@ -2628,27 +2772,27 @@ namespace Vision {
 		[NullAllowed, Export ("payloadStringValue")]
 		string PayloadStringValue { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[NullAllowed, Export ("payloadData", ArgumentSemantic.Copy)]
 		NSData PayloadData { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("isGS1DataCarrier")]
 		bool IsGS1DataCarrier { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("isColorInverted")]
 		bool IsColorInverted { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supplementalCompositeType")]
 		VNBarcodeCompositeType SupplementalCompositeType { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[NullAllowed, Export ("supplementalPayloadString")]
 		string SupplementalPayloadString { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[NullAllowed, Export ("supplementalPayloadData", ArgumentSemantic.Copy)]
 		NSData SupplementalPayloadData { get; }
 	}
@@ -2678,7 +2822,6 @@ namespace Vision {
 	///     ]]></code>
 	///       </example>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
 	interface VNHorizonObservation {
@@ -2689,13 +2832,12 @@ namespace Vision {
 		[Export ("angle")]
 		nfloat Angle { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("transformForImageWidth:height:")]
 		CGAffineTransform CreateTransform (nuint width, nuint height);
 	}
 
 	/// <summary>Abstract base class of <see cref="Vision.VNObservation" /> that hold information about aligning images.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNObservation))]
@@ -2703,7 +2845,6 @@ namespace Vision {
 	}
 
 	/// <summary>A <see cref="Vision.VNImageAlignmentObservation" /> in which the alignment is restricted to an affine transform.</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageAlignmentObservation))]
 	interface VNImageTranslationAlignmentObservation {
@@ -2715,7 +2856,6 @@ namespace Vision {
 	}
 
 	/// <summary>An observation whose results are a 3D warp transform for aligning two images .</summary>
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNImageAlignmentObservation))]
 	interface VNImageHomographicAlignmentObservation {
@@ -2731,7 +2871,6 @@ namespace Vision {
 	///     <remarks>
 	///       <para>Currently, the only descendant of this class is <see cref="VNImageBasedRequest" />.</para>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (NSObject))]
@@ -2761,7 +2900,6 @@ namespace Vision {
 		[Export ("usesCPUOnly")]
 		bool UsesCpuOnly { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Export ("cancel")]
 		void Cancel ();
 
@@ -2788,23 +2926,22 @@ namespace Vision {
 		//[Export ("currentRevision")]
 		//VNRequestRevision CurrentRevision { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedComputeStageDevicesAndReturnError:")]
 		[return: NullAllowed]
 		NSDictionary<NSString, NSArray<IMLComputeDeviceProtocol>> GetSupportedComputeDevices ([NullAllowed] out NSError error);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("computeDeviceForComputeStage:")]
 		[return: NullAllowed]
 		IMLComputeDeviceProtocol GetComputeDevice (string computeStage);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("setComputeDevice:forComputeStage:")]
 		void SetComputeDevice ([NullAllowed] IMLComputeDeviceProtocol computeDevice, string computeStage);
 	}
 
 	/// <summary>Abstract base-class for <see cref="Vision.VNRequest" />s that operate on images.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNRequest))]
@@ -2818,7 +2955,6 @@ namespace Vision {
 		CGRect RegionOfInterest { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[Internal]
 	[Static]
 	interface VNImageOptionKeys {
@@ -2833,7 +2969,6 @@ namespace Vision {
 	}
 
 	/// <summary>A <see cref="Foundation.DictionaryContainer" /> holding options to be used in Vision queries.</summary>
-	[MacCatalyst (13, 1)]
 	[StrongDictionary ("VNImageOptionKeys")]
 	interface VNImageOptions {
 		/// <summary>To be added.</summary>
@@ -2859,7 +2994,6 @@ namespace Vision {
 	}
 
 	/// <include file="../docs/api/Vision/VNImageRequestHandler.xml" path="/Documentation/Docs[@DocId='T:Vision.VNImageRequestHandler']/*" />
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNImageRequestHandler {
@@ -2970,33 +3104,29 @@ namespace Vision {
 		NativeHandle Constructor (NSData imageData, CGImagePropertyOrientation orientation, VNImageOptions imageOptions);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithCMSampleBuffer:options:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, NSDictionary options);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, imageOptions.GetDictionary ()!)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, VNImageOptions imageOptions);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithCMSampleBuffer:orientation:options:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, NSDictionary options);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, orientation, imageOptions.GetDictionary ()!)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, VNImageOptions imageOptions);
 
 		[Export ("performRequests:error:")]
 		bool Perform (VNRequest [] requests, out NSError error);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("initWithCVPixelBuffer:depthData:orientation:options:")]
 		NativeHandle Constructor (CVPixelBuffer pixelBuffer, AVDepthData depthData, CGImagePropertyOrientation orientation, NSDictionary<NSString, NSObject> options);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("initWithCMSampleBuffer:depthData:orientation:options:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, AVDepthData depthData, CGImagePropertyOrientation orientation, NSDictionary<NSString, NSObject> options);
 	}
@@ -3006,7 +3136,6 @@ namespace Vision {
 	///       <para>The <see cref="Vision.VNSequenceRequestHandler" /> is the top-level object for multiple-image vision processing ( see <see cref="Vision.VNImageRequestHandler" /> for single). Developers instantiate a <see cref="Vision.VNSequenceRequestHandler" /> object with an image and image-processing options. Developers call <see cref="Vision.VNSequenceRequestHandler.Perform(Vision.VNRequest[],Foundation.NSUrl,ImageIO.CGImagePropertyOrientation,out Foundation.NSError)" /> with an array containing one or more <see cref="Vision.VNImageBasedRequest" /> objects (for instance, a <see cref="Vision.VNDetectFaceRectanglesRequest" />). The <see cref="Vision.VNRequestCompletionHandler" /> of the <see cref="Vision.VNImageBasedRequest" /> is called once for each detected object.  
 	///         </para>
 	///     </remarks>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // it's a designated initializer
 	interface VNSequenceRequestHandler {
@@ -3046,18 +3175,15 @@ namespace Vision {
 		bool Perform (VNRequest [] requests, NSData imageData, CGImagePropertyOrientation orientation, out NSError error);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("performRequests:onCMSampleBuffer:error:")]
 		bool Perform (VNRequest [] requests, CMSampleBuffer sampleBuffer, [NullAllowed] out NSError error);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("performRequests:onCMSampleBuffer:orientation:error:")]
 		bool Perform (VNRequest [] requests, CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, [NullAllowed] out NSError error);
 	}
 
 	/// <summary>Abstract <see cref="Vision.VNImageBasedRequest" /> for requests that operate on two images.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
@@ -3284,48 +3410,39 @@ namespace Vision {
 		NativeHandle Constructor (NSData imageData, CGImagePropertyOrientation orientation, VNImageOptions options, VNRequestCompletionHandler completionHandler);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithTargetedCMSampleBuffer:options:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, NSDictionary optionsDict);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, options.GetDictionary ()!)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, VNImageOptions options);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithTargetedCMSampleBuffer:options:completionHandler:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, NSDictionary optionsDict, [NullAllowed] VNRequestCompletionHandler completionHandler);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, options.GetDictionary ()!, completionHandler)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, VNImageOptions options, VNRequestCompletionHandler completionHandler);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithTargetedCMSampleBuffer:orientation:options:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, NSDictionary optionsDict);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, orientation, options.GetDictionary ()!)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, VNImageOptions options);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Export ("initWithTargetedCMSampleBuffer:orientation:options:completionHandler:")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, NSDictionary optionsDict, [NullAllowed] VNRequestCompletionHandler completionHandler);
 
 		[TV (14, 0), iOS (14, 0)]
-		[MacCatalyst (14, 0)]
 		[Wrap ("this (sampleBuffer, orientation, options.GetDictionary ()!, completionHandler)")]
 		NativeHandle Constructor (CMSampleBuffer sampleBuffer, CGImagePropertyOrientation orientation, VNImageOptions options, VNRequestCompletionHandler completionHandler);
 	}
 
 	/// <summary>A <see cref="Vision.VNTrackingRequest" /> that tracks a previously recognized object across multiple frames.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNTrackingRequest))]
 	[DisableDefaultCtor]
 	interface VNTrackObjectRequest {
@@ -3344,11 +3461,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNTrackObjectRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -3356,24 +3471,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackObjectRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackObjectRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackObjectRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNTrackObjectRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>A <see cref="Vision.VNTrackingRequest" /> that tracks a rectangular region over multiple frames.</summary>
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNTrackingRequest))]
 	[DisableDefaultCtor]
 	interface VNTrackRectangleRequest {
@@ -3393,11 +3504,9 @@ namespace Vision {
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
 		// into subclasses so the correct class_ptr is used for the static members and the right enum type is also used.
 
-		[MacCatalyst (13, 1)]
 		[Export ("revision")]
 		VNTrackRectangleRequestRevision Revision { get; set; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
 		NSIndexSet WeakSupportedRevisions { get; }
@@ -3405,24 +3514,20 @@ namespace Vision {
 		/// <summary>To be added.</summary>
 		///         <value>To be added.</value>
 		///         <remarks>To be added.</remarks>
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Wrap ("GetSupportedVersions<VNTrackRectangleRequestRevision> (WeakSupportedRevisions)")]
 		VNTrackRectangleRequestRevision [] SupportedRevisions { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("defaultRevision")]
 		VNTrackRectangleRequestRevision DefaultRevision { get; }
 
-		[MacCatalyst (13, 1)]
 		[Static]
 		[Export ("currentRevision")]
 		VNTrackRectangleRequestRevision CurrentRevision { get; }
 	}
 
 	/// <summary>Abstract <see cref="Vision.VNImageBasedRequest" /> that is the base class for requests that track an object between multiple images.</summary>
-	[MacCatalyst (13, 1)]
 	[Abstract]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
@@ -3444,12 +3549,11 @@ namespace Vision {
 		[Export ("lastFrame")]
 		bool LastFrame { [Bind ("isLastFrame")] get; set; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedNumberOfTrackersAndReturnError:")]
 		nuint GetSupportedNumberOfTrackers ([NullAllowed] out NSError error);
 	}
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface VNRequestRevisionProviding {
 
@@ -3461,7 +3565,6 @@ namespace Vision {
 		VNRequestRevision RequestRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNClassifyImageRequest {
@@ -3479,12 +3582,12 @@ namespace Vision {
 		[return: NullAllowed]
 		VNClassificationObservation [] GetKnownClassifications (VNClassifyImageRequestRevision revision, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("supportedIdentifiersAndReturnError:")]
 		[return: NullAllowed]
 		NSString [] GetSupportedIdentifiers ([NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNClassificationObservation [] Results { get; }
 
@@ -3512,7 +3615,6 @@ namespace Vision {
 		VNClassifyImageRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectFaceCaptureQualityRequest : VNFaceObservationAccepting {
@@ -3521,7 +3623,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNFaceObservation [] Results { get; }
 
@@ -3549,7 +3651,6 @@ namespace Vision {
 		VNDetectFaceCaptureQualityRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectHumanRectanglesRequest {
@@ -3558,11 +3659,11 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("upperBodyOnly")]
 		bool UpperBodyOnly { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNHumanObservation [] Results { get; }
 
@@ -3590,7 +3691,6 @@ namespace Vision {
 		VNDetectHumanRectanglesRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNGenerateAttentionBasedSaliencyImageRequest {
@@ -3599,9 +3699,38 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+#if XAMCORE_5_0
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed.</remarks>
+		[TV (15, 0), iOS (15, 0)]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] Results { get; }
+
+#if !XAMCORE_6_0
+		[Obsolete ("Use 'Results' instead.")]
+		[TV (15, 0), iOS (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
+#else
+		/// <summary>Gets the observations returned by the request, with the wrong element type.</summary>
+		/// <value>The observations are actually <see cref="VNSaliencyImageObservation" /> instances, not <see cref="VNRecognizedTextObservation" /> instances.</value>
+		/// <remarks>Use <see cref="SaliencyResults" /> instead. Calling this property can prevent <see cref="SaliencyResults" /> from returning the observations correctly.</remarks>
+		[Obsolete ("Use 'SaliencyResults' instead.")]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedTextObservation [] Results { get; }
+
+		/// <summary>Gets the observations that identify the parts of the image most likely to attract attention.</summary>
+		/// <value>The saliency observations, or <see langword="null" /> if the request failed.</value>
+		/// <remarks>Read this property after the request has been processed. Don't call the obsolete <see cref="Results" /> property, because it can prevent this property from working correctly.</remarks>
+		[TV (15, 0), iOS (15, 0)]
+		[Sealed]
+		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
+		VNSaliencyImageObservation [] SaliencyResults { get; }
+#endif
 
 		// We must inline the following 5 properties
 		// ('Revision', 'WeakSupportedRevisions', 'SupportedRevisions', 'DefaultRevision' and 'CurrentRevision')
@@ -3627,7 +3756,6 @@ namespace Vision {
 		VNGenerateAttentionBasedSaliencyImageRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNGenerateImageFeaturePrintRequest {
@@ -3639,7 +3767,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNFeaturePrintObservation [] Results { get; }
 
@@ -3667,7 +3795,6 @@ namespace Vision {
 		VNGenerateImageFeaturePrintRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNGenerateObjectnessBasedSaliencyImageRequest {
@@ -3676,7 +3803,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNSaliencyImageObservation [] Results { get; }
 
@@ -3704,7 +3831,6 @@ namespace Vision {
 		VNGenerateObjectnessBasedSaliencyImageRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNRecognizedText : NSCopying, NSSecureCoding, VNRequestRevisionProviding {
@@ -3720,7 +3846,6 @@ namespace Vision {
 		VNRectangleObservation GetBoundingBox (NSRange range, [NullAllowed] out NSError error);
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNRectangleObservation))]
 	[DisableDefaultCtor]
 	interface VNRecognizedTextObservation {
@@ -3733,7 +3858,6 @@ namespace Vision {
 		VNRecognizedTextObservation Create (CGRect boundingBox);
 	}
 
-	[MacCatalyst (13, 1)]
 	[DisableDefaultCtor]
 	[BaseType (typeof (VNPixelBufferObservation))]
 	interface VNSaliencyImageObservation {
@@ -3742,7 +3866,6 @@ namespace Vision {
 		VNRectangleObservation [] SalientObjects { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNFeaturePrintObservation {
@@ -3761,21 +3884,23 @@ namespace Vision {
 		bool _ComputeDistance (IntPtr outDistance, VNFeaturePrintObservation featurePrint, [NullAllowed] out NSError error);
 	}
 
-	[MacCatalyst (13, 1)]
+	/// <summary>Enumerates the kinds of animals that can be recognized.</summary>
 	enum VNAnimalIdentifier {
 
+		/// <summary>The animal isn't recognized.</summary>
 		[DefaultEnumValue]
 		[Field (null)]
 		Unknown = -1,
 
+		/// <summary>A dog.</summary>
 		[Field ("VNAnimalIdentifierDog")]
 		Dog,
 
+		/// <summary>A cat.</summary>
 		[Field ("VNAnimalIdentifierCat")]
 		Cat,
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNRecognizeAnimalsRequest {
@@ -3790,7 +3915,7 @@ namespace Vision {
 		[return: BindAs (typeof (VNAnimalIdentifier []))]
 		NSString [] GetKnownAnimalIdentifiers (VNRecognizeAnimalsRequestRevision revision, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("supportedIdentifiersAndReturnError:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (VNAnimalIdentifier []))]
@@ -3800,7 +3925,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedObjectObservation [] Results { get; }
 
@@ -3828,7 +3953,6 @@ namespace Vision {
 		VNRecognizeAnimalsRequestRevision CurrentRevision { get; }
 	}
 
-	[MacCatalyst (13, 1)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNRecognizeTextRequest : VNRequestProgressProviding {
@@ -3842,7 +3966,7 @@ namespace Vision {
 		[return: NullAllowed]
 		string [] GetSupportedRecognitionLanguages (VNRequestTextRecognitionLevel textRecognitionLevel, VNRecognizeTextRequestRevision revision, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("supportedRecognitionLanguagesAndReturnError:")]
 		[return: NullAllowed]
 		NSString [] GetSupportedRecognitionLanguages ([NullAllowed] out NSError error);
@@ -3866,7 +3990,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNRecognizedTextObservation [] Results { get; }
 
@@ -3893,16 +4017,14 @@ namespace Vision {
 		[Export ("currentRevision")]
 		VNRecognizeTextRequestRevision CurrentRevision { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("automaticallyDetectsLanguage")]
 		bool AutomaticallyDetectsLanguage { get; set; }
 	}
 
-	[MacCatalyst (13, 1)]
 	delegate void VNRequestProgressHandler (VNRequest request, double fractionCompleted, [NullAllowed] NSError error);
 	interface IVNRequestProgressProviding { }
 
-	[MacCatalyst (13, 1)]
 	[Protocol]
 	interface VNRequestProgressProviding {
 
@@ -3916,7 +4038,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectContoursRequest {
@@ -3924,7 +4045,7 @@ namespace Vision {
 		[Export ("contrastAdjustment")]
 		float ContrastAdjustment { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("contrastPivot", ArgumentSemantic.Assign)]
 		NSNumber ContrastPivot { get; set; }
 
@@ -3938,7 +4059,7 @@ namespace Vision {
 		[DesignatedInitializer]
 		NativeHandle Constructor ([NullAllowed] VNRequestCompletionHandler completionHandler);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNContoursObservation [] Results { get; }
 
@@ -3967,7 +4088,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNRecognizedPointsObservation))]
 	[DisableDefaultCtor]
 	interface VNHumanBodyPoseObservation {
@@ -3990,7 +4110,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectHumanBodyPoseRequest {
@@ -4045,13 +4164,13 @@ namespace Vision {
 		[Export ("currentRevision")]
 		VNDetectHumanBodyPoseRequestRevision CurrentRevision { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedJointsGroupNamesAndReturnError:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (VNHumanBodyPoseObservationJointsGroupName []))]
 		NSString [] GetSupportedJointsGroupNames ([NullAllowed] out NSError error);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedJointNamesAndReturnError:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (VNHumanBodyPoseObservationJointName []))]
@@ -4059,7 +4178,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNRecognizedPointsObservation))]
 	[DisableDefaultCtor]
 	interface VNHumanHandPoseObservation {
@@ -4080,13 +4198,12 @@ namespace Vision {
 		[return: NullAllowed]
 		NSDictionary<NSString, VNRecognizedPoint> GetRecognizedPoints ([BindAs (typeof (VNHumanHandPoseObservationJointsGroupName))] NSString jointsGroupName, [NullAllowed] out NSError error);
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("chirality")]
 		VNChirality Chirality { get; }
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectHumanHandPoseRequest {
@@ -4144,13 +4261,13 @@ namespace Vision {
 		[Export ("currentRevision")]
 		VNDetectHumanHandPoseRequestRevision CurrentRevision { get; }
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedJointNamesAndReturnError:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (VNHumanHandPoseObservationJointName []))]
 		NSString [] GetSupportedJointNames ([NullAllowed] out NSError error);
 
-		[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+		[TV (17, 0), iOS (17, 0)]
 		[Export ("supportedJointsGroupNamesAndReturnError:")]
 		[return: NullAllowed]
 		[return: BindAs (typeof (VNHumanHandPoseObservationJointsGroupName []))]
@@ -4158,7 +4275,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectTrajectoriesRequest {
@@ -4178,7 +4294,7 @@ namespace Vision {
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNTrajectoryObservation [] Results { get; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("targetFrameTime", ArgumentSemantic.Assign)]
 		CMTime TargetFrameTime { get; set; }
 
@@ -4207,7 +4323,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNPoint : NSCopying, NSSecureCoding {
@@ -4241,7 +4356,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNVector : NSCopying, NSSecureCoding {
@@ -4301,7 +4415,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNCircle : NSCopying, NSSecureCoding {
@@ -4335,7 +4448,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor] // Not meant to be created but obtained via VNContoursObservation
 	interface VNContour : NSCopying, VNRequestRevisionProviding {
@@ -4374,7 +4486,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNPoint))]
 	[DisableDefaultCtor]
 	interface VNDetectedPoint {
@@ -4384,7 +4495,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNDetectedPoint))]
 	[DisableDefaultCtor]
 	interface VNRecognizedPoint {
@@ -4395,7 +4505,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNGeometryUtils {
@@ -4426,7 +4535,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNTargetedImageRequest))]
 	interface VNGenerateOpticalFlowRequest {
 
@@ -4437,7 +4545,7 @@ namespace Vision {
 		[Export ("outputPixelFormat")]
 		CVPixelFormatType OutputPixelFormat { get; set; }
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNPixelBufferObservation [] Results { get; }
 
@@ -4585,12 +4693,12 @@ namespace Vision {
 		[Export ("currentRevision")]
 		VNGenerateOpticalFlowRequestRevision CurrentRevision { get; }
 
-		[TV (16, 0), iOS (16, 0), MacCatalyst (16, 0)]
+		[TV (16, 0), iOS (16, 0)]
 		[Export ("keepNetworkOutput")]
 		bool KeepNetworkOutput { get; set; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	interface VNGeneratePersonSegmentationRequest {
 		[Static]
@@ -4621,7 +4729,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNTrajectoryObservation {
@@ -4638,13 +4745,12 @@ namespace Vision {
 			get;
 		}
 
-		[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+		[TV (15, 0), iOS (15, 0)]
 		[Export ("movingAverageRadius")]
 		nfloat MovingAverageRadius { get; }
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNContoursObservation {
@@ -4674,7 +4780,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNRecognizedPointsObservation {
@@ -4717,7 +4822,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNStatefulRequest {
@@ -4756,7 +4860,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNVideoProcessor {
@@ -4778,7 +4881,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNVideoProcessorCadence : NSCopying {
@@ -4786,7 +4888,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNVideoProcessorCadence))]
 	[DisableDefaultCtor]
 	interface VNVideoProcessorFrameRateCadence {
@@ -4800,7 +4901,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (VNVideoProcessorCadence))]
 	[DisableDefaultCtor]
 	interface VNVideoProcessorTimeIntervalCadence {
@@ -4814,7 +4914,6 @@ namespace Vision {
 	}
 
 	[TV (14, 0), iOS (14, 0)]
-	[MacCatalyst (14, 0)]
 	[BaseType (typeof (NSObject))]
 	interface VNVideoProcessorRequestProcessingOptions : NSCopying {
 
@@ -4822,7 +4921,7 @@ namespace Vision {
 		VNVideoProcessorCadence Cadence { get; set; }
 	}
 
-	[TV (15, 0), iOS (15, 0), MacCatalyst (15, 0)]
+	[TV (15, 0), iOS (15, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	interface VNDetectDocumentSegmentationRequest {
 		[Export ("initWithCompletionHandler:")]
@@ -4833,7 +4932,7 @@ namespace Vision {
 		VNRectangleObservation [] Results { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNGenerateForegroundInstanceMaskRequest {
@@ -4842,9 +4941,33 @@ namespace Vision {
 
 		[NullAllowed, Export ("results", ArgumentSemantic.Copy)]
 		VNInstanceMaskObservation [] Results { get; }
+
+		/// <summary>Gets or sets the revision of the algorithm used to generate foreground instance masks.</summary>
+		[Export ("revision")]
+		VNGenerateForegroundInstanceMaskRequestRevision Revision { get; set; }
+
+		/// <summary>Gets the supported algorithm revisions as an index set.</summary>
+		[Static]
+		[Export ("supportedRevisions", ArgumentSemantic.Copy)]
+		NSIndexSet WeakSupportedRevisions { get; }
+
+		/// <summary>Gets the supported algorithm revisions.</summary>
+		[Static]
+		[Wrap ("GetSupportedVersions<VNGenerateForegroundInstanceMaskRequestRevision> (WeakSupportedRevisions)")]
+		VNGenerateForegroundInstanceMaskRequestRevision [] SupportedRevisions { get; }
+
+		/// <summary>Gets the revision used when no revision is specified.</summary>
+		[Static]
+		[Export ("defaultRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision DefaultRevision { get; }
+
+		/// <summary>Gets the latest revision supported by the operating system.</summary>
+		[Static]
+		[Export ("currentRevision")]
+		VNGenerateForegroundInstanceMaskRequestRevision CurrentRevision { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNGeneratePersonInstanceMaskRequest {
@@ -4855,7 +4978,7 @@ namespace Vision {
 		VNInstanceMaskObservation [] Results { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	interface VNTrackTranslationalImageRegistrationRequest {
 		[Export ("initWithCompletionHandler:")]
@@ -4884,7 +5007,7 @@ namespace Vision {
 		VNTrackTranslationalImageRegistrationRequestRevision CurrentRevision { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	interface VNTrackHomographicImageRegistrationRequest {
 		[Export ("initWithCompletionHandler:")]
@@ -4913,7 +5036,7 @@ namespace Vision {
 		VNTrackHomographicImageRegistrationRequestRevision CurrentRevision { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	interface VNTrackOpticalFlowRequest {
 		[Export ("initWithCompletionHandler:")]
@@ -4932,7 +5055,7 @@ namespace Vision {
 		VNPixelBufferObservation [] Results { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNImageBasedRequest))]
 	[DisableDefaultCtor]
 	interface VNDetectAnimalBodyPoseRequest {
@@ -4954,7 +5077,7 @@ namespace Vision {
 		VNAnimalBodyPoseObservation [] Results { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNStatefulRequest))]
 	interface VNDetectHumanBodyPose3DRequest {
 		[Export ("initWithCompletionHandler:")]
@@ -4993,7 +5116,7 @@ namespace Vision {
 		VNDetectHumanBodyPose3DRequestRevision CurrentRevision { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
 	interface VNPoint3D : NSCopying, NSSecureCoding {
@@ -5009,7 +5132,7 @@ namespace Vision {
 		}
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNPoint3D))]
 	[DisableDefaultCtor]
 	interface VNRecognizedPoint3D {
@@ -5025,7 +5148,7 @@ namespace Vision {
 		NSString GroupKeyAll { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNRecognizedPoints3DObservation {
@@ -5044,7 +5167,7 @@ namespace Vision {
 		NSDictionary<NSString, VNRecognizedPoint3D> GetRecognizedPoints (NSString groupKey, [NullAllowed] out NSError error);
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNRecognizedPoint3D))]
 	[DisableDefaultCtor]
 	interface VNHumanBodyRecognizedPoint3D {
@@ -5063,7 +5186,7 @@ namespace Vision {
 		VNHumanBodyPose3DObservationJointName ParentJoint { get; }
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNObservation))]
 	[DisableDefaultCtor]
 	interface VNInstanceMaskObservation {
@@ -5086,7 +5209,7 @@ namespace Vision {
 		CVPixelBuffer GenerateScaledMask (NSIndexSet instances, VNImageRequestHandler requestHandler, [NullAllowed] out NSError error);
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNRecognizedPoints3DObservation))]
 	[DisableDefaultCtor]
 	interface VNHumanBodyPose3DObservation {
@@ -5132,7 +5255,7 @@ namespace Vision {
 		bool GetCameraRelativePosition (out Matrix4 modelPositionOut, [BindAs (typeof (VNHumanBodyPose3DObservationJointName))] NSString jointName, [NullAllowed] out NSError error);
 	}
 
-	[TV (17, 0), iOS (17, 0), MacCatalyst (17, 0)]
+	[TV (17, 0), iOS (17, 0)]
 	[BaseType (typeof (VNRecognizedPointsObservation))]
 	[DisableDefaultCtor]
 	interface VNAnimalBodyPoseObservation {

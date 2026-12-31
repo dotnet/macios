@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="UIButtonConstructorTitle" xml:space="preserve">
+    <value>Při vytváření podtříd nepoužívejte konstruktor UIButton, který využívá objekt pro vytváření</value>
+  </data>
+  <data name="UIButtonConstructorMessage" xml:space="preserve">
+    <value>Konstruktor UIButton(UIButtonType) nemůže inicializovat podtřídu UIButton, protože obaluje objekt vrácený nativním objektem pro vytváření. Při vytváření podtříd použijte podporovaný konstruktor základní třídy.</value>
+  </data>
+  <data name="UIButtonConstructorDescription" xml:space="preserve">
+    <value>Konstruktor UIButton(UIButtonType) volá pro třídu UIButton nativní objekt pro vytváření buttonWithType: místo toho, aby inicializoval nativní instanci spravované podtřídy. Při vytváření podtříd použijte výchozí konstruktor nebo jiný podporovaný inicializátor. Přímé vytvoření instance pomocí new UIButton(type) je platné.</value>
+  </data>
+  <data name="NSCellConstructorTitle" xml:space="preserve">
+    <value>Deklarovat v podtřídách třídy NSCell konstruktor s parametrem typu NativeHandle</value>
+  </data>
+  <data name="NSCellConstructorMessage" xml:space="preserve">
+    <value>Podtřída {0} třídy NSCell nemá konstruktor, který přijímá jediný argument typu ObjCRuntime.NativeHandle. Přidejte tento konstruktor, aby bylo možné zkopírované nativní buňky zabalit do spravovaných instancí.</value>
+  </data>
+  <data name="NSCellConstructorDescription" xml:space="preserve">
+    <value>Při nativním kopírování objektu NSCell může vzniknout instance bez volání spravovaného konstruktoru. Každá konkrétní spravovaná podtřída potřebuje vlastní konstruktor s parametrem typu NativeHandle, protože konstruktory se nedědí.</value>
+  </data>
+  <data name="NSCellCopyTitle" xml:space="preserve">
+    <value>Implementovat spravované kopírování v podtřídách třídy NSCell</value>
+  </data>
+  <data name="NSCellCopyMessage" xml:space="preserve">
+    <value>Podtřída {0} třídy NSCell neimplementuje metodu Copy (NSZone). Přepište tuto metodu tak, aby se při kopírování nativní buňky zkopíroval i spravovaný stav.</value>
+  </data>
+  <data name="NSCellCopyDescription" xml:space="preserve">
+    <value>Při nativním kopírování objektu NSCell se spravovaná pole nekopírují. Pro metodu copyWithZone: vytvořte nebo zděďte spravovanou implementaci, která zkopíruje požadovaný spravovaný stav.</value>
+  </data>
+</root>

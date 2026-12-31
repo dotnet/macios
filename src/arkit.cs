@@ -73,29 +73,37 @@ namespace ARKit {
 		SensorFailed = 102,
 		/// <summary>Indicates that the user has not allowed access to the camera.</summary>
 		CameraUnauthorized = 103,
+		/// <summary>Indicates that the user has not allowed access to the microphone.</summary>
 		MicrophoneUnauthorized = 104,
+		/// <summary>Indicates that the user has not allowed access to the device's location.</summary>
 		LocationUnauthorized = 105,
+		/// <summary>A high-resolution frame was requested while another high-resolution frame was being captured.</summary>
 		HighResolutionFrameCaptureInProgress = 106,
+		/// <summary>The capture of a high-resolution frame failed.</summary>
 		HighResolutionFrameCaptureFailed = 107,
 		/// <summary>A failure relating to world tracking.</summary>
 		WorldTrackingFailed = 200,
+		/// <summary>Geotracking isn't available at the device's current location.</summary>
 		GeoTrackingNotAvailableAtLocation = 201,
+		/// <summary>Geotracking failed at runtime, because the localization imagery didn't match the images captured by the device's camera.</summary>
 		GeoTrackingFailed = 202,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference image is invalid.</summary>
 		InvalidReferenceImage = 300,
-		/// <summary>To be added.</summary>
+		/// <summary>A reference object is invalid.</summary>
 		InvalidReferenceObject = 301,
-		/// <summary>To be added.</summary>
+		/// <summary>A world map is invalid.</summary>
 		InvalidWorldMap = 302,
-		/// <summary>To be added.</summary>
+		/// <summary>The session's configuration is invalid.</summary>
 		InvalidConfiguration = 303,
+		/// <summary>The collaboration data is invalid.</summary>
 		InvalidCollaborationData = 304,
-		/// <summary>To be added.</summary>
+		/// <summary>There aren't enough features to complete the operation.</summary>
 		InsufficientFeatures = 400,
-		/// <summary>To be added.</summary>
+		/// <summary>Merging two reference objects failed.</summary>
 		ObjectMergeFailed = 401,
-		/// <summary>To be added.</summary>
+		/// <summary>Reading from or writing to a file failed.</summary>
 		FileIOFailed = 500,
+		/// <summary>A request failed for an unspecified reason.</summary>
 		RequestFailed = 501,
 	}
 
@@ -133,13 +141,15 @@ namespace ARKit {
 	[Flags]
 	[Native]
 	public enum ARSessionRunOptions : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>No options are set. If the new configuration has the same type as the current one, tracking resumes from the last known position and existing anchors are kept. Otherwise tracking is reset and existing anchors are removed.</summary>
 		None = 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should reset its world-tracking.</summary>
 		ResetTracking = 1 << 0,
 		/// <summary>The <see cref="ARKit.ARSession" /> should remove any existing <see cref="ARKit.ARAnchor" /> objects.</summary>
 		RemoveExistingAnchors = 1 << 1,
+		/// <summary>The <see cref="ARKit.ARSession" /> should stop any active tracked raycasts.</summary>
 		StopTrackedRaycasts = 1 << 2,
+		/// <summary>The <see cref="ARKit.ARSession" /> should reset its scene reconstruction.</summary>
 		[iOS (13, 4)]
 		ResetSceneReconstruction = (1 << 3),
 	}
@@ -195,147 +205,214 @@ namespace ARKit {
 		Mapped,
 	}
 
+	/// <summary>Enumerates the states of plane classification for an <see cref="ARKit.ARPlaneAnchor" />.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum ARPlaneClassificationStatus : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Plane classification isn't currently available.</summary>
 		NotAvailable = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit hasn't determined the plane's classification yet.</summary>
 		Undetermined,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit completed plane classification but couldn't determine the plane's classification with confidence. The plane might not belong to any of the supported classifications, or ARKit might not have recognized a supported one.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>ARKit has a classification for the plane that it is confident in.</summary>
 		Known,
 	}
 
+	/// <summary>Enumerates the classifications of a detected plane.</summary>
 	[NoTV, NoMac]
 	[Native]
 	public enum ARPlaneClassification : long {
-		/// <summary>To be added.</summary>
+		/// <summary>The plane isn't classified.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A wall.</summary>
 		Wall,
-		/// <summary>To be added.</summary>
+		/// <summary>A floor.</summary>
 		Floor,
-		/// <summary>To be added.</summary>
+		/// <summary>A ceiling.</summary>
 		Ceiling,
-		/// <summary>To be added.</summary>
+		/// <summary>A table.</summary>
 		Table,
-		/// <summary>To be added.</summary>
+		/// <summary>A seat.</summary>
 		Seat,
+		/// <summary>A window.</summary>
 		Window,
+		/// <summary>A door.</summary>
 		Door,
 	}
 
+	/// <summary>Enumerates the goals of the coaching overlay.</summary>
 	[Native]
 	public enum ARCoachingGoal : long {
+		/// <summary>Coach the user to achieve normal tracking.</summary>
 		Tracking,
+		/// <summary>Coach the user to find a horizontal plane.</summary>
 		HorizontalPlane,
+		/// <summary>Coach the user to find a vertical plane.</summary>
 		VerticalPlane,
+		/// <summary>Coach the user to find a horizontal or vertical plane.</summary>
 		AnyPlane,
+		/// <summary>Coach the user to achieve geographic tracking.</summary>
 		[iOS (15, 0)]
 		GeoTracking,
 	}
 
+	/// <summary>Enumerates the kinds of semantic information that can be provided with each frame.</summary>
 	[Flags]
 	[Native]
 	public enum ARFrameSemantics : long {
+		/// <summary>No semantic information.</summary>
 		None = 0x0,
+		/// <summary>Segments people in the camera image.</summary>
 		PersonSegmentation = 1 << 0,
+		/// <summary>Segments people in the camera image, and estimates their depth.</summary>
 		PersonSegmentationWithDepth = (1 << 1) | (1 << 0),
+		/// <summary>Detects a person's body, and provides a skeleton for it.</summary>
 		BodyDetection = 1 << 2,
+		/// <summary>Provides depth information for the scene.</summary>
 		[iOS (14, 0)]
 		SceneDepth = (1 << 3),
+		/// <summary>Provides depth information for the scene, smoothed over time.</summary>
 		[iOS (14, 0)]
 		SmoothedSceneDepth = (1 << 4),
 	}
 
+	/// <summary>Enumerates the resolutions of a matte.</summary>
 	[Native]
 	public enum ARMatteResolution : long {
+		/// <summary>The matte has the full resolution of the camera image.</summary>
 		Full = 0,
+		/// <summary>The matte has half the resolution of the camera image.</summary>
 		Half = 1,
 	}
 
+	/// <summary>Enumerates the kinds of surfaces a raycast can hit.</summary>
 	[Native]
 	public enum ARRaycastTarget : long {
+		/// <summary>The extent of a detected plane.</summary>
 		ExistingPlaneGeometry,
+		/// <summary>A detected plane, extended infinitely in all directions.</summary>
 		ExistingPlaneInfinite,
+		/// <summary>A surface estimated from the feature points around the ray, which can be a plane or a nonplanar surface (including a mesh), and isn't necessarily a detected plane.</summary>
 		EstimatedPlane,
 	}
 
+	/// <summary>Enumerates the alignments of the surfaces a raycast can hit.</summary>
 	[Native]
 	public enum ARRaycastTargetAlignment : long {
+		/// <summary>Horizontal surfaces.</summary>
 		Horizontal,
+		/// <summary>Vertical surfaces.</summary>
 		Vertical,
+		/// <summary>Surfaces with any alignment.</summary>
 		Any,
 	}
 
+	/// <summary>Enumerates the classes of a segmentation buffer.</summary>
 	public enum ARSegmentationClass : byte {
+		/// <summary>A pixel that doesn't belong to any class.</summary>
 		None = 0,
+		/// <summary>A pixel that belongs to a person.</summary>
 		Person = 255,
 	}
 
+	/// <summary>Enumerates the priorities of collaboration data.</summary>
 	[Native]
 	public enum ARCollaborationDataPriority : long {
+		/// <summary>The data is critical, and must be delivered reliably.</summary>
 		Critical,
+		/// <summary>The data is optional, and may be dropped if it can't be delivered in time.</summary>
 		Optional,
 	}
 
 
+	/// <summary>Enumerates how the altitude of a geographic anchor was determined.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARAltitudeSource : long {
+		/// <summary>The source of the altitude isn't known.</summary>
 		Unknown,
+		/// <summary>The altitude comes from a coarse digital elevation model. It's too imprecise at close range, but enough to anchor distant content.</summary>
 		Coarse,
+		/// <summary>The altitude comes from a high-resolution digital elevation model.</summary>
 		Precise,
+		/// <summary>The altitude was provided by the app.</summary>
 		UserDefined,
 	}
 
+	/// <summary>Enumerates the confidence levels of depth data.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARConfidenceLevel : long {
+		/// <summary>Low confidence.</summary>
 		Low,
+		/// <summary>Medium confidence.</summary>
 		Medium,
+		/// <summary>High confidence.</summary>
 		High,
 	}
 
+	/// <summary>Enumerates the accuracy levels of geographic tracking.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingAccuracy : long {
+		/// <summary>The accuracy hasn't been determined yet.</summary>
 		Undetermined,
+		/// <summary>Low accuracy.</summary>
 		Low,
+		/// <summary>Medium accuracy.</summary>
 		Medium,
+		/// <summary>High accuracy.</summary>
 		High,
 	}
 
+	/// <summary>Enumerates the states of geographic tracking.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingState : long {
+		/// <summary>Geographic tracking isn't available.</summary>
 		NotAvailable,
+		/// <summary>Geographic tracking is initializing.</summary>
 		Initializing,
+		/// <summary>Geographic tracking is determining the device's position in the world.</summary>
 		Localizing,
+		/// <summary>Geographic tracking has determined the device's position in the world.</summary>
 		Localized,
 	}
 
+	/// <summary>Enumerates the reasons geographic tracking is in its current state.</summary>
 	[iOS (14, 0)]
 	[Native]
 	public enum ARGeoTrackingStateReason : long {
+		/// <summary>There's no reason to report.</summary>
 		None,
+		/// <summary>Geographic tracking isn't available at the current location.</summary>
 		NotAvailableAtLocation,
+		/// <summary>The app needs permission to use the device's location.</summary>
 		NeedLocationPermissions,
+		/// <summary>World tracking isn't stable enough.</summary>
 		WorldTrackingUnstable,
+		/// <summary>Waiting for a location that is accurate enough to start geographic tracking.</summary>
 		WaitingForLocation,
+		/// <summary>Waiting for the availability check of the first location to finish.</summary>
 		WaitingForAvailabilityCheck,
+		/// <summary>The geographic data for the area isn't loaded yet.</summary>
 		GeoDataNotLoaded,
+		/// <summary>The device is pointed too low, and needs to be raised to see the surroundings.</summary>
 		DevicePointedTooLow,
+		/// <summary>Matching the camera image to the surroundings failed.</summary>
 		VisualLocalizationFailed,
 	}
 
+	/// <summary>Enumerates the states of decoding the URL of an App Clip Code.</summary>
 	[iOS (14, 3)]
 	[Native]
 	public enum ARAppClipCodeUrlDecodingState : long {
+		/// <summary>The URL is being decoded.</summary>
 		Decoding,
+		/// <summary>Decoding the URL failed.</summary>
 		Failed,
+		/// <summary>The URL was decoded.</summary>
 		Decoded,
 	}
 
@@ -2445,29 +2522,38 @@ namespace ARKit {
 		nuint GetJointIndex (ARSkeletonJointName jointName);
 	}
 
+	/// <summary>Enumerates the joints of a skeleton that can be tracked.</summary>
 	enum ARSkeletonJointName {
 
+		/// <summary>The root joint, at the base of the skeleton.</summary>
 		[Field ("ARSkeletonJointNameRoot")]
 		Root,
 
+		/// <summary>The head.</summary>
 		[Field ("ARSkeletonJointNameHead")]
 		Head,
 
+		/// <summary>The left hand.</summary>
 		[Field ("ARSkeletonJointNameLeftHand")]
 		LeftHand,
 
+		/// <summary>The right hand.</summary>
 		[Field ("ARSkeletonJointNameRightHand")]
 		RightHand,
 
+		/// <summary>The left foot.</summary>
 		[Field ("ARSkeletonJointNameLeftFoot")]
 		LeftFoot,
 
+		/// <summary>The right foot.</summary>
 		[Field ("ARSkeletonJointNameRightFoot")]
 		RightFoot,
 
+		/// <summary>The left shoulder.</summary>
 		[Field ("ARSkeletonJointNameLeftShoulder")]
 		LeftShoulder,
 
+		/// <summary>The right shoulder.</summary>
 		[Field ("ARSkeletonJointNameRightShoulder")]
 		RightShoulder,
 	}
@@ -2492,12 +2578,16 @@ namespace ARKit {
 		// [Export ("initWithName:")] marked as NS_UNAVAILABLE
 	}
 
+	/// <summary>Enumerates the kinds of scene reconstruction.</summary>
 	[iOS (13, 4)]
 	[Native]
 	[Flags]
 	enum ARSceneReconstruction : ulong {
+		/// <summary>No scene reconstruction.</summary>
 		None = 0,
+		/// <summary>Reconstructs the scene as a mesh.</summary>
 		Mesh = 1,
+		/// <summary>Reconstructs the scene as a mesh, and classifies each face of the mesh.</summary>
 		MeshWithClassification = (1 << 1) | (1 << 0),
 	}
 
@@ -2541,10 +2631,13 @@ namespace ARKit {
 		nint Stride { get; }
 	}
 
+	/// <summary>Enumerates the types of primitives that make up a geometry.</summary>
 	[iOS (13, 4)]
 	[Native]
 	enum ARGeometryPrimitiveType : long {
+		/// <summary>A line.</summary>
 		Line,
+		/// <summary>A triangle.</summary>
 		Triangle,
 	}
 
@@ -2569,16 +2662,25 @@ namespace ARKit {
 		ARGeometryPrimitiveType PrimitiveType { get; }
 	}
 
+	/// <summary>Enumerates the classifications of a mesh face.</summary>
 	[iOS (13, 4)]
 	[Native]
 	enum ARMeshClassification : long {
+		/// <summary>The face isn't classified.</summary>
 		None,
+		/// <summary>A wall.</summary>
 		Wall,
+		/// <summary>A floor.</summary>
 		Floor,
+		/// <summary>A ceiling.</summary>
 		Ceiling,
+		/// <summary>A table.</summary>
 		Table,
+		/// <summary>A seat.</summary>
 		Seat,
+		/// <summary>A window.</summary>
 		Window,
+		/// <summary>A door.</summary>
 		Door,
 	}
 

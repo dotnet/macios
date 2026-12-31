@@ -6,6 +6,8 @@ import Foundation
 import WidgetKit
 
 // Keep WidgetKit in a separate archive member so unused reload support can be stripped.
+// Use the managed WidgetCenter.ReloadTimelines or WidgetCenter.ReloadAllTimelines bindings.
+// Direct calls to this internal bridge are not supported, and the bridge may be stripped if neither binding is used.
 @objc(XamarinWidgetKitSwiftFunctions)
 public class XamarinWidgetKitSwiftFunctions : NSObject {
     @objc(reloadTimelinesOfKind:)

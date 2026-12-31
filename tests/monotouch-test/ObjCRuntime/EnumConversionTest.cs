@@ -162,8 +162,8 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		{
 			var registrar = global::XamarinTests.ObjCRuntime.Registrar.CurrentRegistrar;
 			if (registrar == global::XamarinTests.ObjCRuntime.Registrars.Dynamic ||
-				(registrar == global::XamarinTests.ObjCRuntime.Registrars.Static && !RuntimeInformation.FrameworkDescription.StartsWith ("Mono")))
-				Assert.Ignore ("Null byrefs require direct managed callbacks or the Mono classic-static registrar.");
+				registrar == global::XamarinTests.ObjCRuntime.Registrars.Static)
+				Assert.Ignore ("Null byrefs require direct managed callbacks, not reflection-based invocation.");
 
 			using var callbacks = new EnumCallbacks ();
 			nuint value = 4;

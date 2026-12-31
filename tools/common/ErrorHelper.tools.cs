@@ -68,7 +68,7 @@ namespace Xamarin.Bundler {
 			var log_warning_levels = log.WarningLevels;
 			if (log_warning_levels is not null) {
 				// code -1: all codes
-				hasWarningLevel = log_warning_levels.TryGetValue (-1, out warningLevel) || log_warning_levels.TryGetValue (code, out warningLevel);
+				hasWarningLevel = log_warning_levels.TryGetValue (code, out warningLevel) || log_warning_levels.TryGetValue (-1, out warningLevel);
 			}
 
 			var configuration = log.MSBuildWarnings;

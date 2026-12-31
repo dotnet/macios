@@ -68,11 +68,6 @@ stages:
           repositoryAlias: ${{ parameters.repositoryAlias }}
           commit: ${{ parameters.commit }}
 
-      - pwsh: |
-            Write-Host "##vso[task.setvariable variable=DYLD_INSERT_LIBRARIES]"
-        displayName: 'Disable CodeQL'
-        name: disableCodeQLOnArm64
-
   # Check - "xamarin-macios (Prepare Release Convert NuGet to MSI)"
   - template: nuget-msi-convert/job/v5.yml@yaml-templates
     parameters:
@@ -260,6 +255,7 @@ stages:
               '  </packageSources>',
               '</configuration>')
             & dotnet tool update microsoft.dotnet.darc --version "$darcVersion" --configfile "$darcNuGetConfig" --tool-path $(Agent.ToolsDirectory)\darc -v n
+            # Darc uses the job token to queue and monitor the Azure DevOps build promotion pipeline.
             & $(Agent.ToolsDirectory)\darc\darc add-build-to-channel --default-channels --id $(BARBuildId) --ci --publishing-infra-version 3 --azdev-pat $(System.AccessToken)
           # We can't use the global.json located in the root of our repo, because makes it required to use the exact .NET version we're referencing in our eng/Versions.Details.xml file.
           # So in order to not use it, we set the working directory to the parent directory of our repository.
@@ -303,10 +299,6 @@ stages:
         isPR: ${{ parameters.isPR }}
         repositoryAlias: ${{ parameters.repositoryAlias }}
         commit: ${{ parameters.commit }}
-
-    - pwsh: |
-        Write-Host "##vso[task.setvariable variable=DYLD_INSERT_LIBRARIES]"
-      displayName: 'Disable CodeQL'
 
     - task: DownloadPipelineArtifact@2
       displayName: 'Download signed NuGets'

@@ -148,8 +148,29 @@ namespace IndexerTests {
 		}
 	}
 
+	[Protocol]
+	interface OverlappingIndexedProtocol {
+		int this [nuint index] {
+			[Wrap ("(int) index")]
+			get;
+		}
+
+		int this [short index] {
+			[Wrap ("index")]
+			get;
+		}
+	}
+
 	[BaseType (typeof (NSObject))]
-	interface ProtocolIndexers : IndexedProtocol {
+	interface ProtocolIndexers : IndexedProtocol, OverlappingIndexedProtocol {
+		[Export ("classValueAtIndex:")]
+		int GetClassValue (int index);
+
+		int this [int index] {
+			[Wrap ("GetClassValue (index)")]
+			get;
+		}
+
 		int this [char index] {
 			[Wrap ("index")]
 			get;

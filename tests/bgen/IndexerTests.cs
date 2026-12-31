@@ -47,12 +47,16 @@ namespace GeneratorTests {
 			bgen.AssertNoMethod (derived.FullName, "set_Item", "System.Void", "System.Int32", "System.Int32");
 
 			var protocolClass = bgen.ApiAssembly.MainModule.GetType ("IndexerTests.ProtocolIndexers");
-			Assert.That (protocolClass.Properties.Count (p => p.Name == "Item"), Is.EqualTo (4), "Injected protocol indexers");
+			Assert.That (protocolClass.Properties.Count (p => p.Name == "Item"), Is.EqualTo (5), "Class and protocol indexers");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.Int32");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.UIntPtr");
+			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.Int16");
 			bgen.AssertMethod (protocolClass.FullName, "get_Item", attributes, "System.Int32", "System.Char");
 			bgen.AssertMethod (protocolClass.FullName, "set_Item", attributes, "System.Void", "System.Single", "System.Int32");
 			bgen.AssertNoMethod (protocolClass.FullName, "get_Item", "System.Int32", "System.Single");
+			var classIndexer = protocolClass.Properties.Single (p => p.Name == "Item" && p.Parameters [0].ParameterType.FullName == "System.Int32");
+			bgen.AssertApiCallsMethod (classIndexer.GetMethod, "GetClassValue", "Class declaration wins over protocol indexer");
+			Assert.That (protocolClass.Properties.Count (p => p.Name == "Item" && p.Parameters [0].ParameterType.FullName == "System.UIntPtr"), Is.EqualTo (1), "Shared protocol overload emitted once");
 			var protocolSetter = protocolClass.Properties.Single (p => p.Name == "Item" && p.Parameters [0].ParameterType.FullName == "System.Single").SetMethod;
 			Assert.That (protocolSetter.Body.Instructions.Any (i => i.Operand is MethodReference m && m.DeclaringType.FullName == "System.NotImplementedException" && m.Name == ".ctor"), Is.True, "Throwing protocol indexer");
 

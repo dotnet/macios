@@ -255,6 +255,7 @@ stages:
               '  </packageSources>',
               '</configuration>')
             & dotnet tool update microsoft.dotnet.darc --version "$darcVersion" --configfile "$darcNuGetConfig" --tool-path $(Agent.ToolsDirectory)\darc -v n
+            # Darc uses the job token to queue and monitor the Azure DevOps build promotion pipeline.
             & $(Agent.ToolsDirectory)\darc\darc add-build-to-channel --default-channels --id $(BARBuildId) --ci --publishing-infra-version 3 --azdev-pat $(System.AccessToken)
           # We can't use the global.json located in the root of our repo, because makes it required to use the exact .NET version we're referencing in our eng/Versions.Details.xml file.
           # So in order to not use it, we set the working directory to the parent directory of our repository.

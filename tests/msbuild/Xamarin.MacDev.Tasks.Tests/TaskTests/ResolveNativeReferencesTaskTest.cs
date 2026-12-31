@@ -271,14 +271,16 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			var tmpdir = Cache.CreateTemporaryDirectory ();
 			var obj = Path.Combine (tmpdir, "obj") + Path.DirectorySeparatorChar;
 			var output = Path.Combine (tmpdir, "bin") + Path.DirectorySeparatorChar;
+			var outputPath = Path.Combine (tmpdir, "output") + Path.DirectorySeparatorChar;
 			var external = Path.Combine (tmpdir, "external");
 			Directory.CreateDirectory (obj);
 			Directory.CreateDirectory (output);
+			Directory.CreateDirectory (outputPath);
 			Directory.CreateDirectory (external);
 			var sentinel = Path.Combine (external, "sentinel");
 			File.WriteAllText (sentinel, "preserve");
 			Directory.CreateSymbolicLink (Path.Combine (obj, "Alias"), external);
-			var ownedFile = Path.Combine (obj, "owned");
+			var ownedFile = Path.Combine (managedList ? obj : outputPath, "owned");
 			File.WriteAllText (ownedFile, "owned");
 			var ownedLink = Path.Combine (obj, "sentinel-link");
 			File.CreateSymbolicLink (ownedLink, sentinel);
@@ -292,6 +294,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 			properties.AddProperty ("_TaskAssemblyName", typeof (GetOwnedFiles).Assembly.Location);
 			properties.AddProperty ("IntermediateOutputPath", obj);
 			properties.AddProperty ("OutDir", output);
+			properties.AddProperty ("OutputPath", outputPath);
 			properties.AddProperty ("CleanFile", "Test.FileListAbsolute.txt");
 			root.AddImport ("$(MSBuildToolsPath)/Microsoft.Common.CurrentVersion.targets");
 			root.AddImport (Path.Combine (Configuration.RootPath, "msbuild", "Xamarin.Shared", "Xamarin.Shared.targets"));

@@ -69,8 +69,6 @@
 !missing-enum! BluetoothOOBDataPresenceValues not bound
 !missing-enum! BluetoothSimplePairingDebugModes not bound
 !missing-enum! BluetoothTransportTypes not bound
-!missing-enum! IOBluetoothDeviceSearchOptionsBits not bound
-!missing-enum! IOBluetoothDeviceSearchTypesBits not bound
 !missing-enum! IOBluetoothL2CAPChannelEventType not bound
 !missing-enum! OBEXConnectFlagValues not bound
 !missing-enum! OBEXErrorCodes not bound
@@ -106,7 +104,82 @@
 !missing-selector! NSObject::readLinkQualityForDeviceComplete:device:info:error: not bound
 !missing-selector! NSObject::readRSSIForDeviceComplete:device:info:error: not bound
 
-# Deprecated / *Ref-based / OBEX transport APIs
+# Low-level OBEX APIs (commands, responses, headers and transport subclassing): only the OBEX file transfer services are bound.
+!missing-field! kOBEXHeaderIDKeyAppParameters not bound
+!missing-field! kOBEXHeaderIDKeyAuthorizationChallenge not bound
+!missing-field! kOBEXHeaderIDKeyAuthorizationResponse not bound
+!missing-field! kOBEXHeaderIDKeyBody not bound
+!missing-field! kOBEXHeaderIDKeyByteSequence not bound
+!missing-field! kOBEXHeaderIDKeyConnectionID not bound
+!missing-field! kOBEXHeaderIDKeyCount not bound
+!missing-field! kOBEXHeaderIDKeyDescription not bound
+!missing-field! kOBEXHeaderIDKeyEndOfBody not bound
+!missing-field! kOBEXHeaderIDKeyHTTP not bound
+!missing-field! kOBEXHeaderIDKeyLength not bound
+!missing-field! kOBEXHeaderIDKeyName not bound
+!missing-field! kOBEXHeaderIDKeyObjectClass not bound
+!missing-field! kOBEXHeaderIDKeyTarget not bound
+!missing-field! kOBEXHeaderIDKeyTime4Byte not bound
+!missing-field! kOBEXHeaderIDKeyTimeISO not bound
+!missing-field! kOBEXHeaderIDKeyType not bound
+!missing-field! kOBEXHeaderIDKeyUnknown1ByteQuantity not bound
+!missing-field! kOBEXHeaderIDKeyUnknown4ByteQuantity not bound
+!missing-field! kOBEXHeaderIDKeyUnknownByteSequence not bound
+!missing-field! kOBEXHeaderIDKeyUnknownUnicodeText not bound
+!missing-field! kOBEXHeaderIDKeyUserDefined not bound
+!missing-field! kOBEXHeaderIDKeyWho not bound
+!missing-selector! +IOBluetoothOBEXSession::withIncomingRFCOMMChannel:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! IOBluetoothOBEXSession::initWithIncomingRFCOMMChannel:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! IOBluetoothOBEXSession::restartTransmission not bound
+!missing-selector! IOBluetoothOBEXSession::sendBufferTroughChannel not bound
+!missing-selector! NSMutableDictionary::addApplicationParameterHeader:length: not bound
+!missing-selector! NSMutableDictionary::addAuthorizationChallengeHeader:length: not bound
+!missing-selector! NSMutableDictionary::addAuthorizationResponseHeader:length: not bound
+!missing-selector! NSMutableDictionary::addBodyHeader:length:endOfBody: not bound
+!missing-selector! NSMutableDictionary::addByteSequenceHeader:length: not bound
+!missing-selector! NSMutableDictionary::addConnectionIDHeader:length: not bound
+!missing-selector! NSMutableDictionary::addCountHeader: not bound
+!missing-selector! NSMutableDictionary::addDescriptionHeader: not bound
+!missing-selector! NSMutableDictionary::addHTTPHeader:length: not bound
+!missing-selector! NSMutableDictionary::addImageDescriptorHeader:length: not bound
+!missing-selector! NSMutableDictionary::addImageHandleHeader: not bound
+!missing-selector! NSMutableDictionary::addLengthHeader: not bound
+!missing-selector! NSMutableDictionary::addNameHeader: not bound
+!missing-selector! NSMutableDictionary::addObjectClassHeader:length: not bound
+!missing-selector! NSMutableDictionary::addTargetHeader:length: not bound
+!missing-selector! NSMutableDictionary::addTime4ByteHeader: not bound
+!missing-selector! NSMutableDictionary::addTimeISOHeader:length: not bound
+!missing-selector! NSMutableDictionary::addTypeHeader: not bound
+!missing-selector! NSMutableDictionary::addUserDefinedHeader:length: not bound
+!missing-selector! NSMutableDictionary::addWhoHeader:length: not bound
+!missing-selector! NSMutableDictionary::getHeaderBytes not bound
+!missing-selector! OBEXSession::OBEXAbort:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXAbortResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXConnect:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXConnectResponse:flags:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXDisconnect:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXDisconnectResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXGet:headers:headersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXGetResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXPut:headersData:headersDataLength:bodyData:bodyDataLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXPutResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXSetPath:constants:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::OBEXSetPathResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::clientHandleIncomingData: not bound
+!missing-selector! OBEXSession::closeTransportConnection not bound
+!missing-selector! OBEXSession::getAvailableCommandPayloadLength: not bound
+!missing-selector! OBEXSession::getAvailableCommandResponsePayloadLength: not bound
+!missing-selector! OBEXSession::hasOpenTransportConnection not bound
+!missing-selector! OBEXSession::openTransportConnection:selectorTarget:refCon: not bound
+!missing-selector! OBEXSession::sendDataToTransport:dataLength: not bound
+!missing-selector! OBEXSession::serverHandleIncomingData: not bound
+!missing-selector! OBEXSession::setEventSelector:target:refCon: not bound
+
+# Other selectors that aren't bound: the kernel write trap, and the variant of an API that takes bytes (the NSData variant is bound).
+!missing-selector! +IOBluetoothSDPUUID::uuidWithBytes:length: not bound
+!missing-selector! IOBluetoothL2CAPChannel::writeAsyncTrap:length:refcon: not bound
+
+# CoreFoundation-style *Ref APIs (the Objective-C classes are bound instead), and overrides of NSObject/NSData methods
 !missing-selector! +IOBluetoothRFCOMMChannel::withRFCOMMChannelRef: not bound
 !missing-selector! +IOBluetoothSDPDataElement::withSDPDataElementRef: not bound
 !missing-selector! +IOBluetoothSDPServiceRecord::withSDPServiceRecordRef: not bound
@@ -128,7 +201,7 @@
 !missing-selector! OBEXSession::setEventCallback: not bound
 !missing-selector! OBEXSession::setEventRefCon: not bound
 
-# C functions: deprecated, variadic, or covered by the Objective-C API
+# C functions that aren't bound: they're variadic, CoreFoundation-style, or covered by the Objective-C API
 !missing-pinvoke! IOBluetoothFindNumberOfRegistryEntriesOfClassName is not bound
 !missing-pinvoke! IOBluetoothGetUniqueFileNameAndPath is not bound
 !missing-pinvoke! IOBluetoothIgnoreHIDDevice is not bound

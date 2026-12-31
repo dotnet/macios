@@ -36,6 +36,9 @@ namespace BI1064 {
 		[Export ("testNSObjectArray:a:b:")]
 		void TestNSObjectArray (int action, ref NSObject [] refValues, out NSObject [] outValues);
 
+		[Export ("replaceArray:original:replacement:originalRetainCount:replacementRetainCount:")]
+		void ReplaceArray (ref NSObject [] values, out IntPtr original, out IntPtr replacement, out nint originalRetainCount, out nint replacementRetainCount);
+
 		[Export ("testNSValueArray:a:b:")]
 		void TestNSValueArray (int action, ref NSValue [] refValues, out NSValue [] outValues);
 

@@ -35794,9 +35794,6 @@ P:Metal.MTLAttributeDescriptor.Format
 P:Metal.MTLAttributeDescriptor.Offset
 P:Metal.MTLBinaryArchiveDescriptor.Url
 P:Metal.MTLBlitPassDescriptor.SampleBufferAttachments
-P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.EndOfEncoderSampleIndex
-P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.SampleBuffer
-P:Metal.MTLBlitPassSampleBufferAttachmentDescriptor.StartOfEncoderSampleIndex
 P:Metal.MTLBufferLayoutDescriptor.StepFunction
 P:Metal.MTLBufferLayoutDescriptor.StepRate
 P:Metal.MTLBufferLayoutDescriptor.Stride
@@ -48053,7 +48050,6 @@ T:Metal.MTLAttribute
 T:Metal.MTLAttributeDescriptor
 T:Metal.MTLBinaryArchiveDescriptor
 T:Metal.MTLBlitPassDescriptor
-T:Metal.MTLBlitPassSampleBufferAttachmentDescriptor
 T:Metal.MTLBufferLayoutDescriptor
 T:Metal.MTLCaptureDescriptor
 T:Metal.MTLCommandBufferDescriptor

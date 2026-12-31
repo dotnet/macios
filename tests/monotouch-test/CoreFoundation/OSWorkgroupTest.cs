@@ -72,6 +72,9 @@ namespace MonoTouchFixtures.CoreFoundation {
 		[Test]
 		public void IntervalStartUpdateFinish ()
 		{
+			// Joining an audio work interval fails (EINVAL) in the iOS/tvOS simulators.
+			TestRuntime.AssertNotSimulator ();
+
 			using var wg = global::AudioToolbox.AudioWorkInterval.Create ("monotouch-test-interval");
 			Assert.That (wg, Is.Not.Null, "Create");
 			using var token = wg.Join ();

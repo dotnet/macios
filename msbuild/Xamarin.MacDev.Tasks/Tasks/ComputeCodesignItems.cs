@@ -501,11 +501,13 @@ namespace Xamarin.MacDev.Tasks {
 
 			dylibDirectory = PathUtils.EnsureTrailingSlash (dylibDirectory);
 			metallibDirectory = PathUtils.EnsureTrailingSlash (metallibDirectory);
+			var pluginsPrefix = "PlugIns" + Path.DirectorySeparatorChar;
+			var extensionsPrefix = "Extensions" + Path.DirectorySeparatorChar;
 
 			foreach (var entry in EnumerateAppBundleEntries (appPath)) {
 				var relativePath = entry.Substring (appPath.Length);
 				// Don't recurse into the PlugIns directory, that's already handled for any app bundle inside the PlugIns directory
-				if (relativePath.StartsWith ("PlugIns" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+				if (relativePath.StartsWith (pluginsPrefix, StringComparison.OrdinalIgnoreCase) || relativePath.StartsWith (extensionsPrefix, StringComparison.OrdinalIgnoreCase))
 					continue;
 				// Don't recurse into the Watch directory, for the same reason
 				if (relativePath.StartsWith ("Watch" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))

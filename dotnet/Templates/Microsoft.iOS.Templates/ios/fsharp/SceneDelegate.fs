@@ -26,18 +26,15 @@
             | window ->
                 // create a UIViewController with a single UILabel
                 let vc = new UIViewController()
-                match vc.View with
-                | null -> ()
-                | view ->
-                    view.AddSubview(
-                        new UILabel(
-                            window.Frame,
-                            BackgroundColor = UIColor.SystemBackground,
-                            TextAlignment = UITextAlignment.Center,
-                            Text = "Hello, iOS!",
-                            AutoresizingMask = UIViewAutoresizing.All
-                        )
+                vc.View.AddSubview(
+                    new UILabel(
+                        window.Frame,
+                        BackgroundColor = UIColor.SystemBackground,
+                        TextAlignment = UITextAlignment.Center,
+                        Text = "Hello, iOS!",
+                        AutoresizingMask = UIViewAutoresizing.All
                     )
+                )
                 window.RootViewController <- vc
 
                 // make the window visible

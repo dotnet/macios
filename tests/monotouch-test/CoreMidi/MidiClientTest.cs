@@ -79,7 +79,7 @@ namespace MonoTouchFixtures.CoreMidi {
 		[Test]
 		public void PacketFailedConstruction ()
 		{
-			Assert.Throws<NullReferenceException> (() => new MidiPacket (0, (byte []) null), "Null array");
+			Assert.Throws<ArgumentNullException> (() => new MidiPacket (0, (byte []) null), "Null array");
 			GC.Collect ();
 			GC.WaitForPendingFinalizers ();
 		}

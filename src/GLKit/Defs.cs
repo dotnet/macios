@@ -33,52 +33,48 @@ using ModelIO;
 namespace GLKit {
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffects.h
-	/// <summary>An enumeration whose values specify various components of a vertex.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Vertex attribute indices used to provide geometry and texture data to GLKit effects.</summary>
 	public enum GLKVertexAttrib {
-		/// <summary>To be added.</summary>
+		/// <summary>The vertex's position.</summary>
 		Position,
-		/// <summary>To be added.</summary>
+		/// <summary>The surface normal at the vertex, used in lighting calculations.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>The color supplied for the vertex.</summary>
 		Color,
-		/// <summary>To be added.</summary>
+		/// <summary>The first set of texture coordinates for the vertex.</summary>
 		TexCoord0,
-		/// <summary>To be added.</summary>
+		/// <summary>The second set of texture coordinates for the vertex.</summary>
 		TexCoord1,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffectPropertyLight.h
-	/// <summary>An enumeration whose values specify how lighting is calculated by an effect.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how often a GLKit effect calculates lighting.</summary>
 	public enum GLKLightingType {
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate lighting at each vertex and interpolate the results between vertices.</summary>
 		PerVertex,
-		/// <summary>To be added.</summary>
+		/// <summary>Calculate lighting per fragment using interpolated vertex data.</summary>
 		PerPixel,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKEffectPropertyTexture.h
-	/// <summary>An enumeration of ways in which texture can be combined with other color components.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies how a GLKit effect combines a sampled texture with its incoming color.</summary>
 	public enum GLKTextureEnvMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Use the texture color in place of the incoming color.</summary>
 		Replace,
-		/// <summary>To be added.</summary>
+		/// <summary>Multiply the incoming color by the texture color.</summary>
 		Modulate,
-		/// <summary>To be added.</summary>
+		/// <summary>Blend the texture color over the incoming color using the texture alpha.</summary>
 		Decal,
 	}
 
 	// GLenum (32 bits on 64 bit hardware) -> GLKEffectPropertyTexture.h
-	/// <summary>An enumeration whose values specify different kinds of texture.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Texture targets supported by GLKit effects.</summary>
 	public enum GLKTextureTarget {
-		/// <summary>To be added.</summary>
+		/// <summary>A two-dimensional texture.</summary>
 		Texture2D = 0x0DE1,    // GL_TEXTURE_2D
-		/// <summary>To be added.</summary>
+		/// <summary>A cube map texture with six faces.</summary>
 		CubeMap = 0x8513, // GL_TEXTURE_CUBE_MAP
-		/// <summary>To be added.</summary>
+		/// <summary>The number of supported texture targets. This is not a texture target.</summary>
 		TargetCt = 2,
 	}
 
@@ -95,116 +91,109 @@ namespace GLKit {
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the color renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Color buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableColorFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Eight bits each for red, green, blue, and alpha.</summary>
 		RGBA8888 = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Five bits for red, six for green, and five for blue, with no alpha channel.</summary>
 		RGB565,
-		/// <summary>To be added.</summary>
+		/// <summary>Eight bits each for red, green, blue, and alpha, with the color channels encoded as sRGB.</summary>
 		SRGBA8888,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the depth renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Depth buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableDepthFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Do not allocate a depth buffer.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate a depth buffer with 16 bits of precision.</summary>
 		Format16,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate a depth buffer with 24 bits of precision.</summary>
 		Format24,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the stencil renderbuffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Stencil buffer formats for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableStencilFormat {
-		/// <summary>To be added.</summary>
+		/// <summary>Do not allocate a stencil buffer.</summary>
 		FormatNone,
-		/// <summary>To be added.</summary>
+		/// <summary>Allocate an 8-bit stencil buffer.</summary>
 		Format8,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKView.h
-	/// <summary>An enumeration whose values specify the format of the multisampling buffer.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Multisampling options for a GLKit view's drawable.</summary>
 	public enum GLKViewDrawableMultisample {
-		/// <summary>To be added.</summary>
+		/// <summary>Render without multisample antialiasing.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>Render with four samples per pixel for antialiasing.</summary>
 		Sample4x,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify the manner in which the alpha information is stored in the source image.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Describes how a loaded texture stores alpha.</summary>
 	public enum GLKTextureInfoAlphaState {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture has no alpha channel.</summary>
 		None,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture stores color components independently of alpha.</summary>
 		NonPremultiplied,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture stores color components already multiplied by alpha.</summary>
 		Premultiplied,
 	}
 
 	// GLint (32 bits on 64 bit hardware) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify the origin in the original source image.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Describes the position of the origin in a loaded texture.</summary>
 	public enum GLKTextureInfoOrigin {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture's origin is not known.</summary>
 		Unknown = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin is at the top-left corner of the texture.</summary>
 		TopLeft,
-		/// <summary>To be added.</summary>
+		/// <summary>The origin is at the bottom-left corner of the texture.</summary>
 		BottomLeft,
 	}
 
 	// GLuint (we'll keep `int` for compatibility) -> GLKTextureLoader.h
-	/// <summary>An enumeration whose values specify errors relating to texture loading.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Error codes reported by the GLKit texture loader.</summary>
 	public enum GLKTextureLoaderError {
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not locate the specified file or URL.</summary>
 		FileOrURLNotFound = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>The supplied data object is not valid input for the texture loader.</summary>
 		InvalidNSData = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>The supplied Core Graphics image is not valid input for the texture loader.</summary>
 		InvalidCGImage = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not determine how to interpret the supplied path.</summary>
 		UnknownPathType = 3,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader did not recognize the file format.</summary>
 		UnknownFileType = 4,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the PVR texture atlas.</summary>
 		PVRAtlasUnsupported = 5,
-		/// <summary>To be added.</summary>
+		/// <summary>The file list for a cube map does not contain one file for each of its six faces.</summary>
 		CubeMapInvalidNumFiles = 6,
-		/// <summary>To be added.</summary>
+		/// <summary>Uploading the compressed texture to OpenGL failed.</summary>
 		CompressedTextureUpload = 7,
-		/// <summary>To be added.</summary>
+		/// <summary>Uploading the uncompressed texture to OpenGL failed.</summary>
 		UncompressedTextureUpload = 8,
-		/// <summary>To be added.</summary>
+		/// <summary>The dimensions supplied for the cube map are unsupported.</summary>
 		UnsupportedCubeMapDimensions = 9,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the source image's bit depth.</summary>
 		UnsupportedBitDepth = 10,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the format used in the PVR file.</summary>
 		UnsupportedPVRFormat = 11,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not prepare the source data for upload.</summary>
 		DataPreprocessingFailure = 12,
-		/// <summary>To be added.</summary>
+		/// <summary>Mipmaps are not supported for this texture.</summary>
 		MipmapUnsupported = 13,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader does not support the image orientation.</summary>
 		UnsupportedOrientation = 14,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not change the image orientation.</summary>
 		ReorientationFailure = 15,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture loader could not multiply the image's color components by alpha.</summary>
 		AlphaPremultiplicationFailure = 16,
-		/// <summary>To be added.</summary>
+		/// <summary>The OpenGL ES rendering context is invalid.</summary>
 		InvalidEAGLContext = 17,
-		/// <summary>To be added.</summary>
+		/// <summary>The texture format is incompatible with sRGB loading.</summary>
 		IncompatibleFormatSRGB = 18,
-		/// <summary>To be added.</summary>
+		/// <summary>The requested OpenGL texture target is unsupported.</summary>
 		UnsupportedTextureTarget = 19,
 	}
 

@@ -436,6 +436,11 @@ namespace Introspection {
 				return new DispatchQueue ("com.example.subsystem.taskXYZ");
 			case "DispatchGroup":
 				return DispatchGroup.Create ();
+			case "OSWorkgroup":
+			case "OSWorkgroupParallel":
+				return OSWorkgroupParallel.Create ("introspection");
+			case "OSWorkgroupInterval":
+				return AudioToolbox.AudioWorkInterval.Create ("introspection");
 			case "CGColorSpace":
 				return CGColorSpace.CreateDeviceCmyk ();
 			case "CGGradient":

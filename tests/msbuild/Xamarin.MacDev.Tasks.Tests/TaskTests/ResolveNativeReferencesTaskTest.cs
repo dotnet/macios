@@ -197,7 +197,7 @@ namespace Xamarin.MacDev.Tasks.Tests {
 					writer.Write ("owned");
 				foreach (var link in new [] { "Versions/Current", "Test", "Cycle" }) {
 					var entry = zip.CreateEntry ("Test.framework/" + link);
-					entry.ExternalAttributes = unchecked ((int) 0xa1ff0000);
+					entry.ExternalAttributes = unchecked((int) 0xa1ff0000);
 					using var writer = new StreamWriter (entry.Open ());
 					writer.Write (link switch {
 						"Versions/Current" => "A",

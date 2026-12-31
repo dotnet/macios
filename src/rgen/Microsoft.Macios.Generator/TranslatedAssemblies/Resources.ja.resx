@@ -17,15 +17,15 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="RBI0000Description" xml:space="preserve">
-        <value>An unexpected error happened while generating the code. No code will be added to the compilation.</value>
+        <value>コードの生成中に予期しないエラーが発生しました。コンパイルにコードは追加されません。</value>
         <comment>An optional longer localizable description of the diagnostic.</comment>
     </data>
   <data name="RBI0000MessageFormat" xml:space="preserve">
-        <value>An unexpected error ocurred while processing '{0}'. Please fill a bug report at https://github.com/dotnet/macios/issues/new.</value>
+        <value>'{0}' の処理中に予期しないエラーが発生しました。バグ レポートを https://github.com/dotnet/macios/issues/new から提出してください。</value>
         <comment>The format-able message the diagnostic displays.</comment>
     </data>
   <data name="RBI0000Title" xml:space="preserve">
-        <value>Unexpected error</value>
+        <value>予期しないエラー</value>
         <comment>The title of the diagnostic.</comment>
     </data>
 </root>

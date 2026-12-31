@@ -24,6 +24,8 @@ typedef void (^x_block_callback)();
 void x_call_block (x_block_callback block);
 void* x_call_func_3 (void* (*fptr)(void*, void*, void*), void* p1, void* p2, void* p3);
 int x_get_nsobject_data_with_association_lock (id object, void **data);
+int x_test_format_diagnostic (const char *text, char *buffer, size_t capacity);
+int x_test_error_description (int error, char *buffer, size_t size);
 
 // Helper for the issue #25861 design work: a C callback invoked from
 // InitSurfacesSelfToManaged's 'init' with the 'self' pointer, used to verify that
@@ -65,6 +67,14 @@ SCNMatrix4 x_SCNMatrix4Translate (SCNMatrix4 m, pfloat tx, pfloat ty, pfloat tz)
 #include "libtest.structs.h"
 
 typedef unsigned int (^RegistrarTestBlock) (unsigned int magic);
+
+@interface StructArrayTest : NSObject
+@property (readonly) NSInteger callCount;
+@property (readonly) NSInteger lastCount;
+@property (readonly) BOOL lastBufferWasNull;
+-(void) recordPoints: (CGPoint *) points count: (NSInteger) count;
+-(void) recordNullablePoints: (CGPoint *) points count: (NSInteger) count;
+@end
 
 /*
  * ObjC test class used for registrar tests.

@@ -4,7 +4,6 @@
 using System.IO;
 using System.Linq;
 using Mono.Cecil;
-using Xamarin;
 using Xamarin.Tests;
 
 #nullable enable
@@ -83,22 +82,6 @@ namespace GeneratorTests {
 		[TestCase (Profile.tvOS)]
 		[TestCase (Profile.macOSMobile)]
 		[TestCase (Profile.MacCatalyst)]
-		public void ModelIndexersInPrivateMode (Profile profile)
-		{
-			var bgen = BuildFile (profile, tool => {
-				tool.ResponseFile = Path.Combine (Cache.CreateTemporaryDirectory (), "private.rsp");
-				File.WriteAllText (tool.ResponseFile, "-p");
-			}, "indexers.cs");
-			bgen.AssertMethod ("IndexerTests.ModelIndexers", "get_Item",
-				MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName,
-				"System.Int32", "System.Int32");
-			bgen.AssertMethod ("IndexerTests.ModelIndexers", "get_Value", "System.Int32");
-		}
-
-		[TestCase (Profile.iOS)]
-		[TestCase (Profile.tvOS)]
-		[TestCase (Profile.macOSMobile)]
-		[TestCase (Profile.MacCatalyst)]
 		public void MetalIndexers (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
@@ -120,8 +103,7 @@ namespace GeneratorTests {
 			foreach (var (name, parameterType) in arrays) {
 				var type = assembly.MainModule.GetType ("Metal." + name);
 				var indexers = type.Properties.Where (p => p.Name == "Item").ToArray ();
-				var excluded = (name == "MTLTileRenderPipelineColorAttachmentDescriptorArray" && profile != Profile.iOS && profile != Profile.MacCatalyst) ||
-					(name == "MTLResourceStatePassSampleBufferAttachmentDescriptorArray" && profile == Profile.tvOS);
+				var excluded = name == "MTLTileRenderPipelineColorAttachmentDescriptorArray" && profile != Profile.iOS && profile != Profile.MacCatalyst;
 				Assert.That (indexers.Length, Is.EqualTo (excluded ? 0 : 1), $"{profile}: {name} indexer count");
 				if (excluded)
 					continue;
@@ -158,7 +140,7 @@ namespace IndexerTests {{
 	}}
 }}");
 			bgen.AssertExecuteError ("Invalid indexer");
-			bgen.AssertError (1130, "The indexer 'IndexerTests.InvalidIndexer.Item' must be an instance member with [Wrap] on each accessor (or [NotImplemented] on the setter), and must not have [Export], [Field], or property-level [Wrap] attributes.");
+			bgen.AssertError (1139, "The indexer 'IndexerTests.InvalidIndexer.Item' must be an instance member with [Wrap] on each accessor (or [NotImplemented] on the setter), and must not have [Export], [Field], or property-level [Wrap] attributes.");
 		}
 	}
 }

@@ -18,12 +18,18 @@
       <Item ItemId=";description" ItemType="0" PsrId="306" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[A project for creating a .NET Mac Catalyst binding library]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Проект для создания библиотеки привязок .NET Mac Catalyst]]></Val>
+          </Tgt>
         </Str>
         <Disp Icon="Str" />
       </Item>
       <Item ItemId=";name" ItemType="0" PsrId="306" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Mac Catalyst Binding Library]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Библиотека привязок Mac Catalyst]]></Val>
+          </Tgt>
         </Str>
         <Disp Icon="Str" />
       </Item>

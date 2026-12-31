@@ -46,7 +46,7 @@
     <LicenseFile>$(_RepositoryPath)/$(PackageLicenseFile)</LicenseFile>
   </PropertyGroup>
 
-  <ItemGroup Condition=" '$(PlatformPackageType)' == '' ">
+  <ItemGroup Condition=" '$(PlatformPackageType)' == '' and '$(IncludePackageContent)' != 'false' ">
     <None Include="$(_RepositoryPath)/LICENSE" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)Icon.png" Pack="true" PackagePath="/" />
     <Content Include="$(_packagePath)**" Pack="true" PackagePath="/" />
@@ -159,14 +159,14 @@
         PublishingVersion="3" />
 
     <MSBuild
-        Targets="Restore"
         Projects="$(PkgMicrosoft_DotNet_Arcade_Sdk)\toolset\PublishBuildAssets.proj"
-        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion)"
+        Properties="Configuration=$(Configuration);NuGetPackageRoot=$(NuGetPackageRoot);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion)"
+        Targets="Restore"
     />
 
     <MSBuild
         Projects="$(PkgMicrosoft_DotNet_Arcade_Sdk)\toolset\PublishBuildAssets.proj"
-        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion);ManifestsPath=$(ArtifactsLogDir)AssetManifest;MaestroApiEndpoint=https://maestro.dot.net"
+        Properties="Configuration=$(Configuration);RepoRoot=$(_RepositoryPath);VersionPrefix=$(_PackageVersion);ManifestsPath=$(ArtifactsLogDir)AssetManifest;MaestroApiEndpoint=https://maestro.dot.net;NuGetPackageRoot=$(NuGetPackageRoot)"
     />
   </Target>
 

@@ -32,13 +32,12 @@ using CoreFoundation;
 namespace AVFoundation {
 	// Convenience enum for native strings - AVAnimation.h
 	/// <summary>An enumeration whose values specify how a video should resize itself to display within a layer's <see cref="CoreAnimation.CALayer.Bounds" />.</summary>
-	///     <remarks>To be added.</remarks>
 	public enum AVLayerVideoGravity {
-		/// <summary>To be added.</summary>
+		/// <summary>Scales the video to fit within the layer without changing its aspect ratio.</summary>
 		ResizeAspect,
-		/// <summary>To be added.</summary>
+		/// <summary>Scales the video to fill the layer without changing its aspect ratio, cropping any part that extends beyond the layer.</summary>
 		ResizeAspectFill,
-		/// <summary>To be added.</summary>
+		/// <summary>Stretches the video to fill the layer, which may change its aspect ratio.</summary>
 		Resize,
 	}
 

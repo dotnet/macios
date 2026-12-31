@@ -348,7 +348,7 @@ namespace Xamarin.Tests {
 			File.WriteAllText (projectPath, GetTestProjectContent (platform, properties));
 
 			// Use dotnet build with getProperty to get _ResourcePrefix value
-			return DotNet.GetProperty (projectPath, "_ResourcePrefix", (Dictionary<string, string>?) null);
+			return DotNet.GetProperty (projectPath, "_ResourcePrefix");
 		}
 
 		private List<string> GetBundleResourceIdentities (string projectPath, string? target = null)

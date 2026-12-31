@@ -638,17 +638,6 @@ namespace Xamarin.Bundler {
 			return FileName;
 		}
 
-		public bool IsInterpreted {
-			get {
-				return App.IsInterpreted (Identity);
-			}
-		}
-
-		public bool IsAOTCompiled {
-			get {
-				return App.IsAOTCompiled (Identity);
-			}
-		}
 	}
 
 	public class AssemblyCollection : IEnumerable<Assembly> {

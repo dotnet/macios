@@ -4307,14 +4307,18 @@ namespace Metal {
 	}
 
 	/// <summary>A <see cref="Metal.MTLRenderPassAttachmentDescriptor" /> that holds the clear stencil for a rendering pass.</summary>
-	///     
-	///     <related type="externalDocumentation" href="https://developer.apple.com/library/ios/help/MTLRenderPassStencilAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassStencilAttachmentDescriptor</c></related>
+	/// <related type="externalDocumentation" href="https://developer.apple.com/library/ios/help/MTLRenderPassStencilAttachmentDescriptor_Ref/index.html">Apple documentation for <c>MTLRenderPassStencilAttachmentDescriptor</c></related>
 	[BaseType (typeof (MTLRenderPassAttachmentDescriptor))]
 	interface MTLRenderPassStencilAttachmentDescriptor {
 
+		/// <summary>Gets or sets the stencil value used to clear the attachment at the start of the rendering pass.</summary>
+		/// <value>The clear stencil value.</value>
+		/// <remarks>The value is used only if <see cref="MTLRenderPassAttachmentDescriptor.LoadAction" /> is <see cref="MTLLoadAction.Clear" />.</remarks>
 		[Export ("clearStencil")]
 		uint ClearStencil { get; set; } /* uint32_t */
 
+		/// <summary>Gets or sets the filter used to resolve the multisampled stencil attachment.</summary>
+		/// <value>The stencil resolve filter. The default is <see cref="MTLMultisampleStencilResolveFilter.Sample0" />.</value>
 		[TV (14, 5)]
 		[Export ("stencilResolveFilter", ArgumentSemantic.Assign)]
 		MTLMultisampleStencilResolveFilter StencilResolveFilter { get; set; }

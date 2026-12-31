@@ -76,6 +76,7 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFiles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFileSystemEntries" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFullPath" AssemblyFile="$(_TaskAssemblyName)" />
+	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetOwnedFiles" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetFullPaths" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetMlaunchArguments" AssemblyFile="$(_TaskAssemblyName)" />
 	<UsingTask Runtime="$(_TaskRuntime)" TaskName="Xamarin.MacDev.Tasks.GetPropertyListValue" AssemblyFile="$(_TaskAssemblyName)" />
@@ -360,6 +361,23 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</ReadLinesFromFile>
 	</Target>
 
+	<Target Name="_FilterAppleManagedFileWrites" BeforeTargets="CoreClean" Condition="Exists('$(IntermediateOutputPath)$(CleanFile)')">
+		<ReadLinesFromFile File="$(IntermediateOutputPath)$(CleanFile)">
+			<Output TaskParameter="Lines" ItemName="_AppleManagedFilesToFilter" />
+		</ReadLinesFromFile>
+		<GetOwnedFiles
+			SessionId="$(BuildSessionId)"
+			Directories="$(OutDir);$(IntermediateOutputPath)"
+			Files="@(_AppleManagedFilesToFilter)">
+			<Output TaskParameter="OwnedFiles" ItemName="_AppleOwnedManagedFiles" />
+		</GetOwnedFiles>
+		<WriteLinesToFile
+			File="$(IntermediateOutputPath)$(CleanFile)"
+			Lines="@(_AppleOwnedManagedFiles)"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+	</Target>
+
 	<Target Name="_CleanAppleFileWrites" DependsOnTargets="_ReadAppleFileWrites">
 		<ConvertToAbsolutePath Paths="@(FileWrites)">
 			<Output TaskParameter="AbsolutePaths" ItemName="_AppleFileWritesToClean" />
@@ -372,8 +390,14 @@ Copyright (C) 2018 Microsoft. All rights reserved.
 		</FindUnderPath>
 		<ItemGroup>
 			<_AppleCleanLists Include="$(IntermediateOutputPath)$(MSBuildProjectFile).AppleFileListAbsolute.txt;$(IntermediateOutputPath)$(CleanFile)" />
-			<_AppleFilesToClean Include="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
+			<_AppleCandidateFilesToClean Include="@(_AppleFileWritesInOutput);@(_AppleFileWritesInIntermediate)" Exclude="@(_AppleCleanLists -> '%(FullPath)')" />
 		</ItemGroup>
+		<GetOwnedFiles
+			SessionId="$(BuildSessionId)"
+			Directories="$(OutDir);$(IntermediateOutputPath)"
+			Files="@(_AppleCandidateFilesToClean)">
+			<Output TaskParameter="OwnedFiles" ItemName="_AppleFilesToClean" />
+		</GetOwnedFiles>
 		<Delete
 			SessionId="$(BuildSessionId)"
 			Files="@(_AppleFilesToClean)"

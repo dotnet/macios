@@ -289,14 +289,15 @@ namespace Foundation {
 			return copy;
 		}
 
-#if false // https://github.com/dotnet/macios/issues/15577
-		[SupportedOSPlatform ("ios"), SupportedOSPlatform ("tvos"), SupportedOSPlatform ("macos")]
+		/// <summary>Applies insertion and removal changes to this ordered set.</summary>
+		/// <param name="difference">The changes to apply.</param>
+		/// <exception cref="ArgumentNullException"><paramref name="difference" /> is <see langword="null" />.</exception>
 		public void ApplyDifference (NSOrderedCollectionDifference<TKey> difference)
 		{
 			if (difference is null)
 				throw new ArgumentNullException (nameof (difference));
 			_ApplyDifference (difference.Handle);
+			GC.KeepAlive (difference);
 		}
-#endif
 	}
 }

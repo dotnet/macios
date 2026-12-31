@@ -43,55 +43,51 @@ namespace CoreText {
 
 	#region CFAttributedStringRef AttributeKey Prototypes
 	// defined as int32_t - System/Library/Frameworks/CoreText.framework/Headers/CTStringAttributes.h
-	/// <summary>Specifies the style of an underline ornament.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the number and thickness of underline strokes.</summary>
 	public enum CTUnderlineStyle : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Draws no underline.</summary>
 		None = 0x00,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws one stroke of standard thickness.</summary>
 		Single = 0x01,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws one stroke thicker than the standard underline.</summary>
 		Thick = 0x02,
-		/// <summary>To be added.</summary>
+		/// <summary>Draws two parallel underline strokes.</summary>
 		Double = 0x09,
 	}
 
 	// defined as int32_t - System/Library/Frameworks/CoreText.framework/Headers/CTStringAttributes.h
-	/// <summary>An enumeration whose values specify options for <see cref="CoreText.CTUnderlineStyle" />s.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the stroke pattern to combine with a <see cref="CTUnderlineStyle" />.</summary>
 	public enum CTUnderlineStyleModifiers : int {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a continuous stroke.</summary>
 		PatternSolid = 0x0000,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a repeating row of dots.</summary>
 		PatternDot = 0x0100,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses a repeating row of dashes.</summary>
 		PatternDash = 0x0200,
-		/// <summary>To be added.</summary>
+		/// <summary>Alternates one dash and one dot.</summary>
 		PatternDashDot = 0x0300,
-		/// <summary>To be added.</summary>
+		/// <summary>Repeats one dash followed by two dots.</summary>
 		PatternDashDotDot = 0x0400,
 	}
 
-	/// <summary>An enumeration whose values specify the importance of ligatures in a <see cref="CoreText.CTStringAttributes" />.</summary>
-	///     <remarks>To be added.</remarks>
-	///     <altmember cref="CoreText.CTStringAttributes.LigatureFormation" />
+	/// <summary>Controls which ligatures may be used when displaying attributed text.</summary>
+	/// <altmember cref="CoreText.CTStringAttributes.LigatureFormation" />
 	public enum CTLigatureFormation {
-		/// <summary>To be added.</summary>
+		/// <summary>Uses only ligatures needed to render the script correctly.</summary>
 		Essential = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses essential ligatures and those normally used by the script and font. This is the default.</summary>
 		Standard = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses all available ligatures, including discretionary ones.</summary>
 		All = 2,
 	}
 
-	/// <summary>An enumeration whose values describe the style of super- and sub- -scripts.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies whether to use the font's superscript or subscript forms.</summary>
 	public enum CTSuperscriptStyle {
-		/// <summary>To be added.</summary>
+		/// <summary>Leaves text at its normal baseline.</summary>
 		None = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses superscript forms if the font supports them.</summary>
 		Superscript = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Uses subscript forms if the font supports them.</summary>
 		Subscript = -1,
 	}
 	#endregion

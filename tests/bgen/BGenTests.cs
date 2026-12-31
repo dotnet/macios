@@ -549,7 +549,10 @@ namespace Test {
 			var preserves = allSupportedAttributes.Count ();
 			var renderedAttributes = "\t" + string.Join ("\n\t", renderedSupportedAttributes.OrderBy (v => v)) + "\n";
 			string expectedAttributes =
-@"	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
+@"	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""ios"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""maccatalyst18.2"")]
+	Bug35176.FooInterface_Extensions: [SupportedOSPlatform(""macos26.2"")]
+	Bug35176.IFooInterface: [SupportedOSPlatform(""ios"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""maccatalyst18.2"")]
 	Bug35176.IFooInterface: [SupportedOSPlatform(""macos26.2"")]
 	UIKit.UIView Bug35176.BarObject::BarView(): [SupportedOSPlatform(""ios"")]
@@ -586,6 +589,26 @@ namespace Test {
 			}
 
 			Assert.That (renderedAttributes, Is.EqualTo (expectedAttributes), "Introduced attributes");
+		}
+
+		[Test]
+		public void ProtocolExtensionsAvailability ()
+		{
+			var bgen = BuildFile (Profile.iOS, "protocol-extensions-availability.cs");
+			var module = bgen.ApiAssembly.MainModule;
+			string GetAttributes (string type) => RenderSupportedOSPlatformAttributes (module.GetType ("ProtocolExtensionsAvailability", type));
+
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios18.0\")]"), "Deprecated");
+			Assert.That (GetAttributes ("DeprecatedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedProtocol")), "Deprecated: same as interface");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Does.Contain ("[SupportedOSPlatform(\"tvos17.0\")]"), "Introduced");
+			Assert.That (GetAttributes ("IntroducedProtocol_Extensions"), Is.EqualTo (GetAttributes ("IIntroducedProtocol")), "Introduced: same as interface");
+			Assert.That (GetAttributes ("PlainProtocol_Extensions"), Is.Empty, "Plain");
+			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Does.Contain ("[ObsoletedOSPlatform(\"ios15.0\")]"), "Deprecated at minimum");
+			Assert.That (GetAttributes ("DeprecatedAtMinimumProtocol_Extensions"), Is.EqualTo (GetAttributes ("IDeprecatedAtMinimumProtocol")), "Deprecated at minimum: same as interface");
+			Assert.That (GetAttributes ("IObsoletedBeforeMinimumProtocol"), Does.Contain ("[UnsupportedOSPlatform(\"tvos14.0\")]"), "Obsoleted before minimum");
+			Assert.That (GetAttributes ("ObsoletedBeforeMinimumProtocol_Extensions"), Is.EqualTo (GetAttributes ("IObsoletedBeforeMinimumProtocol")), "Obsoleted before minimum: same as interface");
+			Assert.That (GetAttributes ("IntroducedAtMinimumProtocol_Extensions"), Is.Empty, "Introduced at minimum");
+			Assert.That (GetAttributes ("UnavailableProtocol_Extensions"), Is.Empty, "Unavailable");
 		}
 
 		[Test]
@@ -771,6 +794,15 @@ namespace Test {
 			var bgen = BuildFile (profile, "bindastests.cs");
 			bgen.AssertNoWarnings ();
 			var type = bgen.ApiAssembly.MainModule.GetType ("BindAsTests", "MyFooClass");
+			foreach (var name in new [] { "GetScrollEnum", "set_ScrollFooEnum", "set_ScrollFooEnum2" }) {
+				var method = type.Methods.Single (v => v.Name == name);
+				var instructions = method.Body.Instructions;
+				var wrapperKeepAlives = instructions.Count (v => v.Previous?.OpCode != OpCodes.Ldarg_0 &&
+					v.Operand is MethodReference called && called.Name == "KeepAlive" && called.DeclaringType.FullName == "System.GC");
+				Assert.That (wrapperKeepAlives, Is.EqualTo (method.Parameters.Count), name + " must keep each shared NSString alive, not just the receiver");
+				Assert.That (instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name),
+					Does.Not.Contain ("Dispose"), name + " must not dispose shared NSString constants");
+			}
 			var conversions = new Dictionary<string, string> {
 				{ "BoolMethod", "ToNullableBool" },
 				{ "IntMethod", "ToNullableInt32" },
@@ -1105,6 +1137,23 @@ namespace Test {
 		}
 
 		[Test]
+		public void AlwaysReturnNewInstance ()
+		{
+			var bgen = BuildFile (Profile.iOS, false, "always-return-new-instance.cs");
+			var type = bgen.ApiAssembly.MainModule.GetType ("NewInstances.Font");
+			var instructions = bgen.ApiAssembly.MainModule.GetTypes ().Where (candidate => candidate == type || candidate.DeclaringType == type)
+				.SelectMany (candidate => candidate.Methods).Where (method => method.HasBody)
+				.SelectMany (method => method.Body.Instructions).ToArray ();
+			Assert.That (instructions.Count (instruction => instruction.OpCode.Code == Code.Newobj
+				&& instruction.Operand is MethodReference method && method.DeclaringType.FullName == type.FullName),
+				Is.EqualTo (9), "Static, direct, and super return paths construct fresh wrappers");
+			Assert.That (instructions.Any (instruction => instruction.Operand is MethodReference method
+				&& method.Name == "GetNSObject"), Is.False, "No managed object cache lookup");
+			Assert.That (instructions.Count (instruction => instruction.Operand is MethodReference method
+				&& method.Name == "DangerousRelease"), Is.EqualTo (4), "Owned methods and getters balance the constructor retain for direct and super returns");
+		}
+
+		[Test]
 		public void ForcedType ()
 		{
 			var bgen = BuildFile (Profile.iOS, false, "forcedtype.cs");
@@ -1229,9 +1278,38 @@ namespace Test {
 		}
 
 		[Test]
-		public void ReturnRelease ()
+		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
+		public void ReturnRelease (Profile profile)
 		{
-			BuildFile (Profile.iOS, "return-release.cs");
+			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
+			var bgen = BuildFile (profile, "return-release.cs");
+			bgen.AssertNoWarnings ();
+
+			var module = bgen.ApiAssembly.MainModule;
+			var protocol = module.GetType ("NS", "IProtocolWithReturnRelease");
+			var wrapper = module.GetType ("NS", "ProtocolWithReturnReleaseWrapper");
+			Assert.Multiple (() => {
+				foreach (var name in new [] { "RequiredProperty", "OptionalProperty" }) {
+					var getter = protocol.Properties.Single (property => property.Name == name).GetMethod;
+					Assert.That (getter.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), getter.FullName);
+					var helper = protocol.Methods.Single (method => method.Name == "_Get" + name);
+					bgen.AssertApiCallsMethod (getter, helper.Name, getter.FullName);
+					Assert.That (PassesOwnsEqualsTrue (helper), Is.True, helper.FullName);
+				}
+
+				var wrapperGetter = wrapper.Properties.Single (property => property.Name == "RequiredProperty").GetMethod;
+				Assert.That (wrapperGetter.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), wrapperGetter.FullName);
+				Assert.That (PassesOwnsEqualsTrue (wrapperGetter), Is.True, wrapperGetter.FullName);
+				foreach (var type in new [] { protocol, wrapper }) {
+					var setter = type.Properties.Single (property => property.Name == "RequiredProperty").SetMethod;
+					Assert.That (setter.MethodReturnType.CustomAttributes, Is.Empty, setter.FullName);
+				}
+				var setterHelper = protocol.Methods.Single (method => method.Name == "_SetRequiredProperty");
+				Assert.That (setterHelper.MethodReturnType.CustomAttributes, Is.Empty, setterHelper.FullName);
+			});
 		}
 
 		[Test]
@@ -2068,11 +2146,13 @@ namespace Test {
 
 			const string nintName = "System.IntPtr";
 			const string nuintName = "System.UIntPtr";
+			const string nfloatName = "System.Runtime.InteropServices.NFloat";
 
 			var testCases = new [] {
 				new { BackingFieldType = "NSNumber", NullableType = "Foundation.NSNumber", RenderedBackingFieldType = "Foundation.NSNumber", SimplifiedNullableType = "Foundation.NSNumber" },
 				new { BackingFieldType = "NSInteger", NullableType = $"System.Nullable`1<{nintName}>", RenderedBackingFieldType = nintName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "NSUInteger", NullableType = $"System.Nullable`1<{nuintName}>", RenderedBackingFieldType = nuintName, SimplifiedNullableType = "System.Nullable`1" },
+				new { BackingFieldType = "NFloat", NullableType = $"System.Nullable`1<{nfloatName}>", RenderedBackingFieldType = nfloatName, SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int32", NullableType = $"System.Nullable`1<System.Int32>", RenderedBackingFieldType = "System.Int32", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "Int64", NullableType = $"System.Nullable`1<System.Int64>", RenderedBackingFieldType = "System.Int64", SimplifiedNullableType = "System.Nullable`1" },
 				new { BackingFieldType = "UInt32", NullableType = $"System.Nullable`1<System.UInt32>", RenderedBackingFieldType = "System.UInt32", SimplifiedNullableType = "System.Nullable`1" },
@@ -2439,40 +2519,50 @@ namespace Test {
 
 		[Test]
 		[TestCase (Profile.iOS)]
+		[TestCase (Profile.tvOS)]
+		[TestCase (Profile.macOSMobile)]
+		[TestCase (Profile.MacCatalyst)]
 		public void ReleaseAttribute (Profile profile)
 		{
 			Configuration.IgnoreIfIgnoredPlatform (profile.AsPlatform ());
 			var bgen = BuildFile (profile, "release-attribute.cs");
 			bgen.AssertNoWarnings ();
 
-			var passesOwnsEqualsTrue = new Func<MethodDefinition, bool> ((method) => {
-				foreach (var ins in method.Body.Instructions) {
-					switch (ins.OpCode.Code) {
-					case Code.Call:
-					case Code.Calli:
-					case Code.Callvirt:
-						var mr = (MethodReference) ins.Operand;
-						switch (mr.Name) {
-						case "GetINativeObject":
-						case "GetNSObject":
-						case "FromHandle":
-							var prev = ins.Previous;
-							return prev.OpCode.Code == Code.Ldc_I4_1;
-						}
-						break;
-					}
-				}
-				return false;
-			});
-
 			// The last argument in the call to GetNSObject, GetINativeObject or FromHandle (or any other object-creating methods) must be 'true'.
 			var methods = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods
 								.Where ((v) => !v.IsConstructor)
+								.Where (v => !v.IsSetter)
 								.Where (v => v.Name != "get_ClassHandle");
 			Assert.Multiple (() => {
-				foreach (var method in methods)
-					Assert.That (passesOwnsEqualsTrue (method), Is.True, method.Name);
+				foreach (var method in methods) {
+					Assert.That (PassesOwnsEqualsTrue (method), Is.True, method.Name);
+					Assert.That (method.MethodReturnType.CustomAttributes.Count (attribute => attribute.AttributeType.Name == "ReleaseAttribute"), Is.EqualTo (1), method.Name);
+				}
+				var setter = bgen.ApiAssembly.MainModule.GetType ("NS", "ReleaseAttributeTest").Methods.Single (method => method.Name == "set_NewWritableObject");
+				Assert.That (setter.MethodReturnType.CustomAttributes, Is.Empty, setter.Name);
 			});
+		}
+
+		static bool PassesOwnsEqualsTrue (MethodDefinition method)
+		{
+			foreach (var ins in method.Body.Instructions) {
+				switch (ins.OpCode.Code) {
+				case Code.Call:
+				case Code.Calli:
+				case Code.Callvirt:
+					var mr = (MethodReference) ins.Operand;
+					switch (mr.Name) {
+					case "GetINativeObject":
+					case "GetNSObject":
+					case "FromHandle":
+					case "ArrayFromHandle":
+						var prev = ins.Previous;
+						return prev.OpCode.Code == Code.Ldc_I4_1;
+					}
+					break;
+				}
+			}
+			return false;
 		}
 
 		[Test]

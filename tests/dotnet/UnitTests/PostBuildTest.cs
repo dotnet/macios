@@ -646,13 +646,12 @@ namespace Xamarin.Tests {
 			var project_path = GetProjectPath (project, platform: platform);
 
 			var properties = GetDefaultProperties ();
-			var publishRuntimeIdentifier = DotNet.GetProperty (project_path, "PublishRuntimeIdentifier", properties);
-			var runtimeIdentifiers = DotNet.GetProperty (project_path, "RuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (project_path, ["PublishRuntimeIdentifier", "RuntimeIdentifiers"], properties);
 
-			Assert.That (publishRuntimeIdentifier, Is.EqualTo (expectedPublishRuntimeIdentifier), "PublishRuntimeIdentifier");
+			Assert.That (values ["PublishRuntimeIdentifier"], Is.EqualTo (expectedPublishRuntimeIdentifier), "PublishRuntimeIdentifier");
 			// We use RuntimeIdentifiers to mean "build for all these RIDs", so PublishRuntimeIdentifier must not be
 			// appended to RuntimeIdentifiers (this used to confuse our build): https://github.com/dotnet/macios/issues/24547
-			Assert.That (runtimeIdentifiers, Does.Not.Contain (expectedPublishRuntimeIdentifier), "RuntimeIdentifiers");
+			Assert.That (values ["RuntimeIdentifiers"], Does.Not.Contain (expectedPublishRuntimeIdentifier), "RuntimeIdentifiers");
 		}
 
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
@@ -673,11 +672,10 @@ namespace Xamarin.Tests {
 			// user specified a RuntimeIdentifier, otherwise the SDK might compute a default PublishRuntimeIdentifier
 			// (the host portable RID) and append it to RuntimeIdentifiers, which confuses our build:
 			// https://github.com/dotnet/macios/issues/24547
-			var useDefaultPublishRuntimeIdentifier = DotNet.GetProperty (project_path, "UseDefaultPublishRuntimeIdentifier", properties);
-			var appendPublishRuntimeIdentifierToRuntimeIdentifiers = DotNet.GetProperty (project_path, "AppendPublishRuntimeIdentifierToRuntimeIdentifiers", properties);
+			var values = DotNet.GetProperties (project_path, ["UseDefaultPublishRuntimeIdentifier", "AppendPublishRuntimeIdentifierToRuntimeIdentifiers"], properties);
 
-			Assert.That (useDefaultPublishRuntimeIdentifier, Is.EqualTo ("false"), "UseDefaultPublishRuntimeIdentifier");
-			Assert.That (appendPublishRuntimeIdentifierToRuntimeIdentifiers, Is.EqualTo ("false"), "AppendPublishRuntimeIdentifierToRuntimeIdentifiers");
+			Assert.That (values ["UseDefaultPublishRuntimeIdentifier"], Is.EqualTo ("false"), "UseDefaultPublishRuntimeIdentifier");
+			Assert.That (values ["AppendPublishRuntimeIdentifierToRuntimeIdentifiers"], Is.EqualTo ("false"), "AppendPublishRuntimeIdentifierToRuntimeIdentifiers");
 		}
 
 		[Test]

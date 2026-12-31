@@ -1,8 +1,69 @@
+using System.Xml;
+
 using Mono.Cecil;
 
 namespace Xamarin.Tests {
 	[TestFixture]
 	public class RegistrarTest : TestBaseClass {
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeAotEntryPointAssemblies (bool hasCallbacks)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (ApplePlatform.iOS);
+			var directory = Cache.CreateTemporaryDirectory ();
+			var linkedDirectory = Path.Combine (directory, "linked");
+			Directory.CreateDirectory (linkedDirectory);
+			var assemblies = new [] { "MyApp", "Microsoft.iOS", "CallbackLibrary", "_CallbackLibrary.TypeMap", "OrdinaryLibrary", "System.Runtime", "System.Private.CoreLib" };
+			foreach (var assembly in assemblies)
+				File.WriteAllBytes (Path.Combine (linkedDirectory, assembly + ".dll"), []);
+
+			var entryPointsFile = Path.Combine (directory, "entry-points.items");
+			File.WriteAllText (entryPointsFile, $@"
+<Project xmlns=""http://schemas.microsoft.com/developer/msbuild/2003"">
+	<ItemGroup>
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""MyApp.dll"" />
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""OrdinaryLibrary.dll"" />
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""TrimmedUserLibrary.dll"" />
+{(hasCallbacks ? @"
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""Microsoft.iOS.dll"" />
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""CallbackLibrary.dll"" />
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""_CallbackLibrary.TypeMap.dll"" />
+		<_RegistrarUnmanagedEntryPointsAssembly Include=""TrimmedCallbacks.dll"" />" : "")}
+	</ItemGroup>
+</Project>");
+			var projectPath = Path.Combine (directory, "EntryPoints.csproj");
+			var targetsPath = Path.Combine (Configuration.SourceRoot, "dotnet", "targets", "Xamarin.Shared.Sdk.targets");
+			var taskAssembly = Path.Combine (Configuration.GetSdkRoot (ApplePlatform.iOS), "msbuild", Configuration.DotNetTfm, "Xamarin.MacDev.Tasks.dll");
+			File.WriteAllText (projectPath, $@"
+<Project>
+	<PropertyGroup>
+		<TargetFrameworkVersion>v{Configuration.DotNetTfm.Replace ("net", "")}</TargetFrameworkVersion>
+		<_PlatformName>iOS</_PlatformName>
+		<_TaskAssemblyName>{taskAssembly}</_TaskAssemblyName>
+		<Registrar>trimmable-static</Registrar>
+		<IntermediateLinkDir>{linkedDirectory}/</IntermediateLinkDir>
+		<_RegistrarUnmanagedEntryPointsAssemblyFile>{entryPointsFile}</_RegistrarUnmanagedEntryPointsAssemblyFile>
+	</PropertyGroup>
+	<Import Project=""{targetsPath}"" />
+	<UsingTask TaskName=""Xamarin.MacDev.Tasks.ReadItemsFromFile"" AssemblyFile=""$(_TaskAssemblyName)"" />
+	<Target Name=""Restore"" />
+	<ItemGroup>
+		<ManagedAssemblyToLink Include=""{string.Join (";", assemblies.Select (v => Path.Combine (directory, "original", v + ".dll")))};original/TrimmedCallbacks.dll;original/TrimmedUserLibrary.dll"" />
+		<UnmanagedEntryPointsAssembly Include=""MyApp;ExplicitLibrary"" />
+	</ItemGroup>
+</Project>");
+
+			for (var i = 0; i < 2; i++) {
+				using var document = System.Text.Json.JsonDocument.Parse (DotNet.GetItems (projectPath, "UnmanagedEntryPointsAssembly", target: "_XamarinComputeIlcCompileInputs"));
+				var actual = document.RootElement.GetProperty ("Items").GetProperty ("UnmanagedEntryPointsAssembly")
+					.EnumerateArray ().Select (v => v.GetProperty ("Identity").GetString ()).ToArray ();
+				var expected = hasCallbacks
+					? new [] { "MyApp", "ExplicitLibrary", "CallbackLibrary", "Microsoft.iOS", "_CallbackLibrary.TypeMap", "OrdinaryLibrary" }
+					: new [] { "MyApp", "ExplicitLibrary", "Microsoft.iOS", "OrdinaryLibrary" };
+				Assert.That (actual, Is.EquivalentTo (expected), $"Entry-point assemblies, build {i + 1}");
+			}
+		}
+
 		// The 'Registrar' property is computed inside the 'SelectRegistrar' target (not at evaluation
 		// time), so its value is only recorded in the binlog when MSBuild's property tracking is
 		// enabled. This isn't the case by default (in particular not on CI), so explicitly enable it
@@ -11,6 +72,69 @@ namespace Xamarin.Tests {
 		static readonly Dictionary<string, string?> EnablePropertyTracking = new Dictionary<string, string?> {
 			{ "MSBuildLogPropertyTracking", "1" },
 		};
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void NativeOnlyConstructor (bool publishAot)
+		{
+			var platform = ApplePlatform.MacCatalyst;
+			var runtimeIdentifier = "maccatalyst-arm64";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifier);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifier, platform: platform, out var appPath);
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifier);
+			properties ["MtouchLink"] = "Full";
+			properties ["UseMonoRuntime"] = "false";
+			properties ["AdditionalDefineConstants"] = "NATIVE_ONLY_CONSTRUCTOR";
+			properties ["ExcludeNUnitLiteReference"] = "true";
+			properties ["ExcludeTouchUnitReference"] = "true";
+			properties ["HotReloadCompatibleBuild"] = "false";
+			properties ["AppBundleExtraOptions"] = "--skip-marking-nsobjects-in-user-assemblies";
+			properties ["Registrar"] = "trimmable-static";
+			if (publishAot) {
+				properties ["PublishAot"] = "true";
+				properties ["_IsPublishing"] = "true";
+				properties ["IlcGenerateDgmlFile"] = "true";
+			}
+			DotNet.AssertBuild (projectPath, properties);
+
+			if (Configuration.IsBuildingRemotely)
+				return;
+
+			if (publishAot) {
+				var dependencyGraph = Directory.GetFiles (GetObjDir (projectPath, platform, runtimeIdentifier),
+					"ApiTestApp.codegen.dgml.xml", SearchOption.AllDirectories).Single ();
+				var nativeConstructors = new List<string> ();
+				var unusedDependencies = new List<string> ();
+				using var reader = XmlReader.Create (dependencyGraph);
+				while (reader.ReadToFollowing ("Node", "http://schemas.microsoft.com/vs/2009/dgml")) {
+					var label = reader.GetAttribute ("Label");
+					if (label is null)
+						continue;
+					if (label == "ApiTestApp_MySimpleApp_NativeOnly___ctor")
+						nativeConstructors.Add (label);
+					if (label.Contains ("UnusedConstructorDependency", StringComparison.Ordinal))
+						unusedDependencies.Add (label);
+				}
+				Assert.That (nativeConstructors, Is.Not.Empty, "Native constructor in compiler dependency graph");
+				Assert.That (unusedDependencies, Is.Empty, "Unused constructor dependencies in compiler dependency graph");
+			} else {
+				var assemblyPath = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform), "ApiTestApp.dll");
+				using var module = ModuleDefinition.ReadModule (assemblyPath);
+				var type = module.GetType ("MySimpleApp.NativeOnly");
+				Assert.That (type.Methods.Where (v => v.IsConstructor && !v.IsStatic).Select (v => v.FullName),
+					Is.EquivalentTo (new [] {
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.Int32)",
+						"System.Void MySimpleApp.NativeOnly::.ctor(System.IntPtr,ObjCRuntime.IManagedRegistrar)",
+					}), "Preserved constructors");
+				Assert.That (module.GetType ("MySimpleApp.UnusedConstructorDependency"), Is.Null, "Unused constructor dependencies");
+			}
+
+			if (CanExecute (platform, runtimeIdentifier))
+				ExecuteProjectWithMagicWordAndAssert (projectPath, platform, runtimeIdentifier);
+		}
 
 		// https://github.com/dotnet/macios/issues/8782
 		[TestCase (ApplePlatform.MacCatalyst)]
@@ -221,10 +345,10 @@ namespace Xamarin.Tests {
 				properties [platform == ApplePlatform.MacOSX ? "MmpDebug" : "MtouchDebug"] = debug;
 			properties ["UseMonoRuntime"] = "false";
 
-			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "_ComputePublishTrimmed;SelectRegistrar", properties: properties);
+			var registrar = DotNet.GetProperty (projectPath, "Registrar", target: "SelectRegistrar", properties: properties);
 			Assert.That (registrar, Is.EqualTo (expectedRegistrar), "Registrar");
 
-			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", target: "_ComputePublishTrimmed", properties: properties);
+			var publishTrimmed = DotNet.GetProperty (projectPath, "PublishTrimmed", properties: properties);
 			Assert.That (publishTrimmed, Is.EqualTo (expectedRegistrar == "partial-static" ? "false" : "true"), "PublishTrimmed");
 		}
 

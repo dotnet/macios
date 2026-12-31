@@ -14,7 +14,7 @@
     </resheader>
     
     <data name="SkippingUnownedFile" xml:space="preserve">
-        <value>Not tracking '{0}' for cleanup because it is outside the output directories or passes through a symbolic link.</value>
+        <value>Not tracking '{0}' for cleanup because its path could not be verified as owned.</value>
         <comment>{0} is the path excluded from cleanup.</comment>
     </data>
     <data name="CleanupPathInspectionFailed" xml:space="preserve">

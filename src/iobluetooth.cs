@@ -6,7 +6,6 @@
 // APIs that were deprecated in macOS 10.9 or earlier (including all the
 // *Ref-based accessors) are not bound.
 
-using CoreBluetooth;
 using Foundation;
 using ObjCRuntime;
 
@@ -539,7 +538,7 @@ namespace IOBluetooth {
 	[NoMacCatalyst]
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]
-	interface IOBluetoothDevicePair : CBCentralManagerDelegate {
+	interface IOBluetoothDevicePair {
 		/// <summary>Gets or sets the object that receives events from the pairing.</summary>
 		/// <value>The delegate, or <see langword="null" /> if there is none.</value>
 		[NullAllowed, Wrap ("WeakDelegate")]

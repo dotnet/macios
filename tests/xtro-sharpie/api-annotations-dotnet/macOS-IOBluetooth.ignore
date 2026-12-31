@@ -88,6 +88,9 @@
 !missing-enum! SDPAttributeIdentifierCodes not bound
 !missing-enum! SDPServiceClasses not bound
 
+# IOBluetoothDevicePair uses CBCentralManagerDelegate internally, that's not useful to managed code.
+!missing-protocol-conformance! IOBluetoothDevicePair should conform to CBCentralManagerDelegate
+
 # Informal protocols are bound as informal protocols (xtro doesn't detect them)
 !missing-selector! NSObject::fileTransferServicesAbortComplete:error: not bound
 !missing-selector! NSObject::fileTransferServicesConnectionComplete:error: not bound

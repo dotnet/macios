@@ -17,6 +17,10 @@ namespace IOBluetooth {
 	[SupportedOSPlatform ("macos")]
 	[UnsupportedOSPlatform ("maccatalyst")]
 	public class IOBluetoothDeviceSearchDeviceAttributes {
+		/// <summary>Creates a new <see cref="IOBluetoothDeviceSearchDeviceAttributes" /> instance.</summary>
+		public IOBluetoothDeviceSearchDeviceAttributes ()
+		{
+		}
 		/// <summary>The address of the device.</summary>
 		public BluetoothDeviceAddress Address { get; set; }
 
@@ -37,6 +41,10 @@ namespace IOBluetooth {
 	[SupportedOSPlatform ("macos")]
 	[UnsupportedOSPlatform ("maccatalyst")]
 	public class IOBluetoothDeviceSearchAttributes {
+		/// <summary>Creates a new <see cref="IOBluetoothDeviceSearchAttributes" /> instance.</summary>
+		public IOBluetoothDeviceSearchAttributes ()
+		{
+		}
 		/// <summary>The options for the search.</summary>
 		public IOBluetoothDeviceSearchOptions Options { get; set; }
 

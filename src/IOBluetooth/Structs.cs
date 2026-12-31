@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
@@ -16,8 +17,13 @@ namespace IOBluetooth {
 	[UnsupportedOSPlatform ("maccatalyst")]
 	[NativeName ("BluetoothDeviceAddress")]
 	[StructLayout (LayoutKind.Sequential)]
-	public unsafe struct BluetoothDeviceAddress {
-		fixed byte data [6];
+	public struct BluetoothDeviceAddress {
+		[InlineArray (6)]
+		struct Bytes {
+			byte element;
+		}
+
+		Bytes data;
 
 		/// <summary>Creates a device address from the specified six bytes.</summary>
 		/// <param name="data">The six bytes of the address.</param>
@@ -41,6 +47,39 @@ namespace IOBluetooth {
 				rv [i] = data [i];
 			return rv;
 		}
+
+		/// <summary>Determines whether this address is equal to another address.</summary>
+		/// <param name="other">The address to compare with.</param>
+		/// <returns><see langword="true" /> if both addresses contain the same bytes, <see langword="false" /> otherwise.</returns>
+		public bool Equals (BluetoothDeviceAddress other)
+		{
+			ReadOnlySpan<byte> a = data;
+			ReadOnlySpan<byte> b = other.data;
+			return a.SequenceEqual (b);
+		}
+
+		/// <inheritdoc />
+		public override bool Equals (object? obj) => obj is BluetoothDeviceAddress other && Equals (other);
+
+		/// <inheritdoc />
+		public override int GetHashCode ()
+		{
+			var hash = new HashCode ();
+			hash.AddBytes (data);
+			return hash.ToHashCode ();
+		}
+
+		/// <summary>Determines whether two addresses are equal.</summary>
+		/// <param name="left">The first address.</param>
+		/// <param name="right">The second address.</param>
+		/// <returns><see langword="true" /> if both addresses contain the same bytes, <see langword="false" /> otherwise.</returns>
+		public static bool operator == (BluetoothDeviceAddress left, BluetoothDeviceAddress right) => left.Equals (right);
+
+		/// <summary>Determines whether two addresses are different.</summary>
+		/// <param name="left">The first address.</param>
+		/// <param name="right">The second address.</param>
+		/// <returns><see langword="true" /> if the addresses contain different bytes, <see langword="false" /> otherwise.</returns>
+		public static bool operator != (BluetoothDeviceAddress left, BluetoothDeviceAddress right) => !left.Equals (right);
 	}
 
 	/// <summary>A Bluetooth PIN code.</summary>
@@ -48,8 +87,13 @@ namespace IOBluetooth {
 	[UnsupportedOSPlatform ("maccatalyst")]
 	[NativeName ("BluetoothPINCode")]
 	[StructLayout (LayoutKind.Sequential)]
-	public unsafe struct BluetoothPinCode {
-		fixed byte data [16];
+	public struct BluetoothPinCode {
+		[InlineArray (16)]
+		struct Bytes {
+			byte element;
+		}
+
+		Bytes data;
 
 		/// <summary>Creates a PIN code from the specified bytes.</summary>
 		/// <param name="data">The bytes of the PIN code (at most 16 bytes).</param>
@@ -73,6 +117,39 @@ namespace IOBluetooth {
 				rv [i] = data [i];
 			return rv;
 		}
+
+		/// <summary>Determines whether this PIN code is equal to another PIN code.</summary>
+		/// <param name="other">The PIN code to compare with.</param>
+		/// <returns><see langword="true" /> if both PIN codes contain the same bytes, <see langword="false" /> otherwise.</returns>
+		public bool Equals (BluetoothPinCode other)
+		{
+			ReadOnlySpan<byte> a = data;
+			ReadOnlySpan<byte> b = other.data;
+			return a.SequenceEqual (b);
+		}
+
+		/// <inheritdoc />
+		public override bool Equals (object? obj) => obj is BluetoothPinCode other && Equals (other);
+
+		/// <inheritdoc />
+		public override int GetHashCode ()
+		{
+			var hash = new HashCode ();
+			hash.AddBytes (data);
+			return hash.ToHashCode ();
+		}
+
+		/// <summary>Determines whether two PIN codes are equal.</summary>
+		/// <param name="left">The first PIN code.</param>
+		/// <param name="right">The second PIN code.</param>
+		/// <returns><see langword="true" /> if both PIN codes contain the same bytes, <see langword="false" /> otherwise.</returns>
+		public static bool operator == (BluetoothPinCode left, BluetoothPinCode right) => left.Equals (right);
+
+		/// <summary>Determines whether two PIN codes are different.</summary>
+		/// <param name="left">The first PIN code.</param>
+		/// <param name="right">The second PIN code.</param>
+		/// <returns><see langword="true" /> if the PIN codes contain different bytes, <see langword="false" /> otherwise.</returns>
+		public static bool operator != (BluetoothPinCode left, BluetoothPinCode right) => !left.Equals (right);
 	}
 
 	/// <summary>The RSSI value for a connection.</summary>

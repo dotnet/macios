@@ -154,5 +154,31 @@ namespace Xamarin.Tests {
 				Select (v => v.AttributeType.FullName).
 				ToArray ();
 		}
+
+		[TestCase (false)]
+		[TestCase (true)]
+		public void UncaughtObjectiveCExceptionEvent (bool subscribe)
+		{
+			var platform = ApplePlatform.MacOSX;
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			var runtimeIdentifiers = GetDefaultRuntimeIdentifier (platform);
+			Configuration.AssertRuntimeIdentifiersAvailable (platform, runtimeIdentifiers);
+
+			var projectPath = GetProjectPath ("ApiTestApp", runtimeIdentifiers: runtimeIdentifiers, platform: platform, out var appPath, configuration: "Release");
+			Clean (projectPath);
+			var properties = GetDefaultProperties (runtimeIdentifiers);
+			properties ["Configuration"] = "Release";
+			properties ["TrimMode"] = "partial";
+			properties ["UseMonoRuntime"] = "false";
+			if (subscribe)
+				properties ["AdditionalDefineConstants"] = "USE_UNCAUGHT_OBJECTIVEC_EXCEPTION_EVENT";
+			DotNet.AssertBuild (projectPath, properties);
+
+			var assemblyDirectory = Path.Combine (appPath, GetRelativeAssemblyDirectory (platform));
+			var assemblyPath = Directory.GetFiles (assemblyDirectory, "Microsoft.macOS.dll", SearchOption.AllDirectories).Single ();
+			using var assembly = AssemblyDefinition.ReadAssembly (assemblyPath);
+			foreach (var name in new [] { "UncaughtObjectiveCExceptionHandler", "UncaughtObjectiveCExceptionEventArgs", "Runtime/UncaughtObjectiveCExceptionEvent" })
+				Assert.That (assembly.MainModule.GetType ($"ObjCRuntime.{name}") is not null, Is.EqualTo (subscribe), name);
+		}
 	}
 }

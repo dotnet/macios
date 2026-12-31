@@ -48,6 +48,7 @@
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
 #import <ApplicationServices/ApplicationServices.h>
+#import <IOBluetooth/IOBluetooth.h>
 #import <Security/Security.h>
 #import <Security/AuthorizationPlugin.h>
 #else

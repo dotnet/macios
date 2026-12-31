@@ -12,6 +12,14 @@ namespace MonoTouchFixtures.IOBluetooth {
 	public class IOBluetoothUtilitiesTest {
 		static readonly byte [] knownBytes = [0x00, 0x11, 0x22, 0x33, 0xaa, 0xff];
 
+		// These structs use an InlineArray, so they're not covered by the generated struct size tests in introspection.
+		[Test]
+		public void StructSizes ()
+		{
+			Assert.That (System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothDeviceAddress> (), Is.EqualTo (6), "BluetoothDeviceAddress");
+			Assert.That (System.Runtime.CompilerServices.Unsafe.SizeOf<BluetoothPinCode> (), Is.EqualTo (16), "BluetoothPinCode");
+		}
+
 		[Test]
 		public void DeviceAddress_RoundTrip ()
 		{

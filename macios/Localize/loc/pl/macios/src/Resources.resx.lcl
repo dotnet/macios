@@ -1183,11 +1183,29 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1132" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The return value of '{0}.{1}' uses [AlwaysReturnNewInstance]5D;, but is not a concrete NSObject binding type.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Wartość zwracana elementu "{0}.{1}" używa [AlwaysReturnNewInstance]5D;, ale nie jest konkretnym typem powiązania obiektu NSObject.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";BI1133" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind]5D; instead of [Export]5D; for managed-only span overloads.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Członek „{0}.{1}” ma parametr typu ReadOnlySpan<char> i nie można go eksportować do środowiska Objective-C. W przypadku przeciążeń typu span przeznaczonych wyłącznie dla kodu zarządzanego użyj elementu [Bind]5D; zamiast [Export]5D;.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1134" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Nieprawidłowe powiązanie wskaźnika dla parametru '{0}' w elemencie "{1}.{2}": {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

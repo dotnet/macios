@@ -3597,7 +3597,7 @@ namespace Xamarin.Bundler {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unknown IL sequence for method with call to Dlfcn.CachePointer: &apos;{0}&apos; in method &apos;{1}&apos;. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new.
+        ///   Looks up a localized string similar to Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: &apos;{0}&apos; in method &apos;{1}&apos;. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new.
         /// </summary>
         public static string MX2257 {
             get {

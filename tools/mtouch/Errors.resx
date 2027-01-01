@@ -1124,7 +1124,7 @@
 	</data>
 
 	<data name="MX2257" xml:space="preserve">
-		<value>Unknown IL sequence for method with call to Dlfcn.CachePointer: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new</value>
+		<value>Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new</value>
 	</data>
 
 	<data name="MX2258" xml:space="preserve">

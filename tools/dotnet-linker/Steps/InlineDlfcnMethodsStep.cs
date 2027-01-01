@@ -903,20 +903,10 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					// return *(IntPtr *) ptr;
 					//
 
-					if (!IsGeneratedCachePointerMethod (method, out var cachePointerSymbolName, out var failureMessage)) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
+					if (!IsGeneratedCacheMethod (method, symbolName))
 						continue;
-					}
 
-					if (cachePointerSymbolName != symbolName) {
-						Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, $"Could not determine symbol name", FormatMethod (method)));
-						continue;
-					}
-
-					ldstr.OpCode = OpCodes.Pop; // just pop the library handle/name, we don't need it
-					ldstr.Operand = null;
-
-					method.Body.Instructions.Clear ();
+					ClearMethodBody (method);
 					var il = method.Body.GetILProcessor ();
 					var ptrVariable = new VariableDefinition (abr.System_IntPtr);
 					method.Body.Variables.Add (ptrVariable);
@@ -935,6 +925,52 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 					il.Append (loadPointerInstructionStart); // il.Create (OpCodes.Ldloc, ptrVariable)
 					il.Append (il.Create (OpCodes.Ldind_I));
 					il.Append (il.Create (OpCodes.Ret));
+
+					// See the comment in CecilExtensions.FinalizeGeneratedBody for why this is needed.
+					method.Body.FinalizeGeneratedBody ();
+
+					modified = true;
+					return modified; // we replace the whole method body, so no need to continue processing the method
+				case "CacheStruct":
+					if (!(mr is GenericInstanceMethod cacheStructMethod && cacheStructMethod.GenericArguments.Count == 1 && !cacheStructMethod.GenericArguments [0].IsGenericInstance && !cacheStructMethod.GenericArguments [0].IsGenericParameter && mr.Parameters [2].ParameterType is PointerType cacheStructPointerType && cacheStructPointerType.ElementType.FullName == "System.IntPtr")) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
+
+					// Only generated [Field] getters are rewritten, other callers may use Dlfcn.CacheStruct in any way they want.
+					if (!IsFieldPropertyGetter (method, symbolName)) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
+
+					// The generated code for CacheStruct has the same IL sequence as for CachePointer.
+					if (!IsGeneratedCacheMethod (method, symbolName))
+						continue;
+
+					// The generated code stores the cache in a private static array in the same type. Don't remove the use of any other storage, someone else might use it.
+					// The generated cache array itself is only to be used by the generated getters, so we don't check whether other code uses it.
+					if (!IsPrivateCacheArray (method)) {
+						App.Log (3, $"Unknown or unsupported Dlfcn pattern: '{FormatMethod (mr)}' in method '{FormatMethod (method)}'. The call will not be inlined.");
+						continue;
+					}
+
+					//
+					// we're going to replace the entire method body (including the caching) with:
+					//
+					// _ = Libraries.{library}.Handle; // this loads the library, which may be needed to find the symbol
+					// return Get__{symbolName}_{T} ();
+					//
+
+					var libraryHandleLoad = ldstr.Previous;
+					while (libraryHandleLoad.OpCode == OpCodes.Nop)
+						libraryHandleLoad = libraryHandleLoad.Previous;
+					var libraryHandleField = (FieldReference) libraryHandleLoad.Operand;
+					ClearMethodBody (method);
+					var cacheStructIL = method.Body.GetILProcessor ();
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ldsfld, libraryHandleField));
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Pop));
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Call, GetOrCreateGetNativeFieldMethod (method, cacheStructMethod.GenericArguments [0], symbolName)));
+					cacheStructIL.Append (cacheStructIL.Create (OpCodes.Ret));
 
 					// See the comment in CecilExtensions.FinalizeGeneratedBody for why this is needed.
 					method.Body.FinalizeGeneratedBody ();
@@ -960,6 +996,18 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 		}
 
 		return modified;
+	}
+
+	// Reports MX2257 and returns false if the method doesn't match the generated Dlfcn.CachePointer/CacheStruct IL sequence for the given symbol.
+	bool IsGeneratedCacheMethod (MethodDefinition method, string symbolName)
+	{
+		if (IsGeneratedCachePointerMethod (method, out var cacheSymbolName, out var failureMessage)) {
+			if (cacheSymbolName == symbolName)
+				return true;
+			failureMessage = "Could not determine symbol name";
+		}
+		Report (ErrorHelper.CreateWarning (Configuration.Application, 2257 /* Unknown IL sequence for method with call to Dlfcn.CachePointer or Dlfcn.CacheStruct: '{0}' in method '{1}'. The call will not be inlined. Please file an issue at https://github.com/dotnet/macios/issues/new. */, method, Errors.MX2257, failureMessage, FormatMethod (method)));
+		return false;
 	}
 
 	static bool IsGeneratedCachePointerMethod (MethodDefinition method, [NotNullWhen (true)] out string? fieldName, [NotNullWhen (false)] out string? failureMessage)
@@ -1087,6 +1135,38 @@ public class InlineDlfcnMethodsStep : AssemblyModifierStep {
 
 		isLast = true;
 		return AssertOpCode (out failureMessage, OpCodes.Ret);
+	}
+
+	static void ClearMethodBody (MethodDefinition method)
+	{
+		method.Body.Instructions.Clear ();
+		method.Body.Variables.Clear ();
+		// The debug information refers to the old instructions and variables, so remove it too.
+		method.DebugInformation.SequencePoints.Clear ();
+		method.DebugInformation.Scope = null;
+	}
+
+	static bool IsFieldPropertyGetter (MethodDefinition method, string symbolName)
+	{
+		if (!method.IsGetter || !method.DeclaringType.HasProperties)
+			return false;
+		foreach (var property in method.DeclaringType.Properties) {
+			if (property.GetMethod == method)
+				return property.CustomAttributes.Any (v => v.AttributeType.Is ("Foundation", "FieldAttribute") && v.ConstructorArguments.Count > 0 && v.ConstructorArguments [0].Value is string fieldSymbol && fieldSymbol == symbolName);
+		}
+		return false;
+	}
+
+	// Checks that the first instruction loads a private static IntPtr[] field declared in the method's own type.
+	static bool IsPrivateCacheArray (MethodDefinition method)
+	{
+		var instr = method.Body.Instructions.First (v => v.OpCode != OpCodes.Nop);
+		if (instr.OpCode != OpCodes.Ldsfld || instr.Operand is not FieldReference fr)
+			return false;
+		var field = fr.Resolve ();
+		if (field is null || field.DeclaringType != method.DeclaringType || !field.IsStatic || !field.IsPrivate)
+			return false;
+		return field.FieldType is ArrayType at && at.Rank == 1 && at.ElementType.Is ("System", "IntPtr");
 	}
 
 	static string FormatMethod (MethodReference method)

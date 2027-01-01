@@ -855,6 +855,9 @@ namespace ObjCRuntime {
 		/// <param name="symbol">Name of the public symbol in the dynamic library to look up.</param>
 		/// <param name="storage">A pointer to a storage location used to cache the symbol lookup. It must be initialized to zero, and only be used for this library and symbol. The value stored there is opaque, and only valid while the library is loaded.</param>
 		/// <returns>The struct from the library, or an empty struct (<c>default(T)</c>) if the symbol couldn't be found.</returns>
+		/// <remarks>
+		///   <para>A failed lookup is cached too, so later calls with the same storage won't find the symbol even if it becomes available later. To look up the symbol again, reset the storage to zero when no other thread is calling this method with the same storage.</para>
+		/// </remarks>
 		[EditorBrowsable (EditorBrowsableState.Advanced)]
 		public static unsafe T CacheStruct<T> (IntPtr handle, string symbol, IntPtr* storage) where T : unmanaged
 		{

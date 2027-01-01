@@ -33,35 +33,38 @@ namespace MonoTouchFixtures.UIKit {
 			var managedAssigned = new List<WeakReference> ();
 			var nativelyReplaced = new List<WeakReference> ();
 
-			// Use a pool to make sure no source is kept alive by being autoreleased.
-			using (var pool = new NSAutoreleasePool ()) {
-				for (var i = 0; i < count; i++) {
-					nativelyAssigned.Add (AssignDataSource (tableViews, true));
-					managedAssigned.Add (AssignDataSource (tableViews, false));
-					nativelyReplaced.Add (AssignDataSource (tableViews, false));
-					AssignDataSourceNatively (tableViews [tableViews.Count - 1], new DataSource ());
+			try {
+				// Use a pool to make sure no source is kept alive by being autoreleased.
+				using (var pool = new NSAutoreleasePool ()) {
+					for (var i = 0; i < count; i++) {
+						nativelyAssigned.Add (AssignDataSource (tableViews, true));
+						managedAssigned.Add (AssignDataSource (tableViews, false));
+						nativelyReplaced.Add (AssignDataSource (tableViews, false));
+						AssignDataSourceNatively (tableViews [tableViews.Count - 1], new DataSource ());
+					}
 				}
+
+				for (var i = 0; i < 5; i++) {
+					GC.Collect ();
+					GC.WaitForPendingFinalizers ();
+					NSRunLoop.Main.RunUntil (NSDate.FromTimeIntervalSinceNow (0.05));
+				}
+
+				// Something on the stack might keep an object alive, so don't require every object to be collected.
+				Assert.That (nativelyAssigned.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must not keep the value alive");
+				Assert.That (managedAssigned.Count (v => v.IsAlive), Is.EqualTo (count), "Setting the property must keep the value alive");
+				Assert.That (nativelyReplaced.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must release a value native code no longer uses");
+			} finally {
+				foreach (var tableView in tableViews)
+					tableView.Dispose ();
 			}
-
-			for (var i = 0; i < 5; i++) {
-				GC.Collect ();
-				GC.WaitForPendingFinalizers ();
-				NSRunLoop.Main.RunUntil (NSDate.FromTimeIntervalSinceNow (0.05));
-			}
-
-			// Something on the stack might keep an object alive, so don't require every object to be collected.
-			Assert.That (nativelyAssigned.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must not keep the value alive");
-			Assert.That (managedAssigned.Count (v => v.IsAlive), Is.EqualTo (count), "Setting the property must keep the value alive");
-			Assert.That (nativelyReplaced.Count (v => v.IsAlive), Is.LessThan (count), "Reading the property must release a value native code no longer uses");
-
-			foreach (var tableView in tableViews)
-				tableView.Dispose ();
 		}
 
 		[MethodImpl (MethodImplOptions.NoInlining)]
 		static WeakReference AssignDataSource (List<UITableView> tableViews, bool natively)
 		{
 			var tableView = new UITableView ();
+			tableViews.Add (tableView);
 			var source = new DataSource ();
 			if (natively) {
 				AssignDataSourceNatively (tableView, source);
@@ -69,7 +72,6 @@ namespace MonoTouchFixtures.UIKit {
 				tableView.WeakDataSource = source;
 				Assert.That (tableView.WeakDataSource, Is.SameAs (source), "WeakDataSource");
 			}
-			tableViews.Add (tableView);
 			return new WeakReference (source);
 		}
 

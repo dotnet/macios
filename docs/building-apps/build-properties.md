@@ -1723,7 +1723,10 @@ macOS, or if the app's executable is executed directly.
 
 This only applies to macOS and Mac Catalyst apps.
 
-The default value is `true`. In this mode, the app will be launched by macOS as any other UI application, any stdout/stderr output will be swallowed by macOS, and the `dotnet run` command will finish as soon as the app has launched.
+The default value is `true`, except for Microsoft.Testing.Platform test projects
+(`IsTestingPlatformApplication` is `true`), where it's `false` so that `dotnet test` works.
+
+When `true`, the app will be launched by macOS as any other UI application, any stdout/stderr output will be swallowed by macOS, and the `dotnet run` command will finish as soon as the app has launched.
 
 If set to `false`, any stdout/stderr output will be printed to the current terminal, and the `dotnet run` command won't finish until the app has exited.
 

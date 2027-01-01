@@ -433,5 +433,37 @@ namespace Xamarin.Tests {
 
 			Assert.That (runArguments, Does.Not.Contain ("-W"), "WaitForExit=false should result in no -W in RunArguments");
 		}
+
+		[Test]
+		[TestCase (ApplePlatform.MacCatalyst, null, false)]
+		[TestCase (ApplePlatform.MacOSX, null, false)]
+		[TestCase (ApplePlatform.MacCatalyst, "true", true)]
+		[TestCase (ApplePlatform.MacOSX, "true", true)]
+		public void GetDesktopRunArguments_TestingPlatformApplication (ApplePlatform platform, string? runWithOpen, bool expectOpen)
+		{
+			var project = "MySimpleApp";
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+
+			var project_path = GetProjectPath (project, platform: platform);
+			var properties = GetDefaultProperties ();
+			properties ["EnableCodeSigning"] = "false";
+
+			// Build first so that _AppBundleName and other properties are available
+			DotNet.AssertBuild (project_path, properties);
+
+			// The test framework packages set this; setting it here avoids needing one of them.
+			properties ["IsTestingPlatformApplication"] = "true";
+			if (runWithOpen is not null)
+				properties ["RunWithOpen"] = runWithOpen;
+			var rv = DotNet.Execute ("build", project_path, properties, target: "_PrepareRunDesktop");
+
+			if (!BinLog.TryFindPropertyValue (rv.BinLogPath, "RunCommand", out var runCommand))
+				Assert.Fail ("Could not find the property 'RunCommand' in the binlog.");
+
+			if (expectOpen)
+				Assert.That (runCommand, Is.EqualTo ("open"), "RunCommand");
+			else
+				Assert.That (runCommand, Does.EndWith ($"{project}.app/Contents/MacOS/{project}"), "RunCommand");
+		}
 	}
 }

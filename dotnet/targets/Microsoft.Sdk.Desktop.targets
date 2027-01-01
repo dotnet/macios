@@ -15,6 +15,10 @@
 		<ItemGroup>
 			<_DotNetWatchVariable Include="@(RuntimeEnvironmentVariable)" Condition="'%(Identity)' == 'DOTNET_WATCH' And '%(Value)' == '1'" />
 		</ItemGroup>
+		<!-- 'open' returns before the test app has connected to 'dotnet test', which then reports that zero tests ran. -->
+		<PropertyGroup Condition="'$(IsTestingPlatformApplication)' == 'true'">
+			<RunWithOpen Condition="'$(RunWithOpen)' == ''">false</RunWithOpen>
+		</PropertyGroup>
 		<!-- The new WaitForExit property takes precedence over OpenWaitForExit -->
 		<PropertyGroup Condition="'$(WaitForExit)' != ''">
 			<OpenWaitForExit>$(WaitForExit)</OpenWaitForExit>

@@ -329,7 +329,8 @@
 		},
 
 		new XDelegate ("void", "void", "xamarin_bridge_set_pending_exception",
-			"MonoObject *", "MonoObject *", "exception_obj"
+			"MonoObject *", "MonoObject *", "exception_obj",
+			"int32_t", "int", "managed_pending"
 		) {
 			WrappedManagedFunction = "SetPendingException",
 			OnlyDynamicUsage = false,

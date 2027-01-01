@@ -542,22 +542,41 @@ Microsoft.tvOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Marsha
 Microsoft.tvOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime::objc_exception_mode
 Microsoft.tvOS.dll:ObjCRuntime.MarshalObjectiveCExceptionMode ObjCRuntime.Runtime/InitializationOptions::MarshalObjectiveCExceptionMode
 Microsoft.tvOS.dll:ObjCRuntime.Messaging
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_IntPtr(ObjCRuntime.ObjCSuper*, System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.bool_objc_msgSendSuper_NativeHandle(ObjCRuntime.ObjCSuper*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.CGRect_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_IntPtr(System.IntPtr, System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.IntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, CoreGraphics.CGRect)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_CGRect(System.IntPtr, System.IntPtr, CoreGraphics.CGRect)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.NativeHandle_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSend(System.IntPtr, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.UIntPtr_objc_msgSendSuper(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_NativeHandle_bool(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, ObjCRuntime.NativeHandle, System.Byte)
+Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr_Native(ObjCRuntime.ObjCMessageSendArguments*, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle_UIntPtr(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle, System.UIntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend_NativeHandle(System.IntPtr, System.IntPtr, ObjCRuntime.NativeHandle)
 Microsoft.tvOS.dll:ObjCRuntime.Messaging.void_objc_msgSend(System.IntPtr, System.IntPtr)
@@ -638,6 +657,9 @@ Microsoft.tvOS.dll:ObjCRuntime.ObjCException.get_Name()
 Microsoft.tvOS.dll:ObjCRuntime.ObjCException.get_NSException()
 Microsoft.tvOS.dll:ObjCRuntime.ObjCException.get_Reason()
 Microsoft.tvOS.dll:ObjCRuntime.ObjCException.ToString()
+Microsoft.tvOS.dll:ObjCRuntime.ObjCMessageSendArguments
+Microsoft.tvOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(ObjCRuntime.ObjCSuper*, System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.ObjCMessageSendArguments..ctor(System.IntPtr, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.ObjCSuper
 Microsoft.tvOS.dll:ObjCRuntime.ObjCSuper..ctor(Foundation.NSObject)
 Microsoft.tvOS.dll:ObjCRuntime.ProtocolProxyAttribute
@@ -697,7 +719,7 @@ Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_object_get_type(System.IntPtr, Sys
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_raise_appdomain_unhandled_exception_event(System.IntPtr, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_runtime_invoke_method(ObjCRuntime.Runtime/MonoObject*, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_set_array_struct_value(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr, System.IntPtr*)
-Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
+Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_set_pending_exception(ObjCRuntime.Runtime/MonoObject*, System.Int32, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_sizeof(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_string_to_utf8(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.bridge_type_to_class(ObjCRuntime.Runtime/MonoObject*, System.IntPtr*)
@@ -849,7 +871,7 @@ Microsoft.tvOS.dll:ObjCRuntime.Runtime.set_flags_for_nsobject(System.IntPtr, Sys
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SetArrayObjectValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SetArrayStructValue(ObjCRuntime.Runtime/MonoObject*, System.UInt64, ObjCRuntime.Runtime/MonoObject*, System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SetFlagsForNSObject(System.IntPtr, System.UInt32)
-Microsoft.tvOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*)
+Microsoft.tvOS.dll:ObjCRuntime.Runtime.SetPendingException(ObjCRuntime.Runtime/MonoObject*, System.Int32)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SizeOf(ObjCRuntime.Runtime/MonoObject*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SizeOf(System.Type)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.SlowIsUserType(System.IntPtr)
@@ -859,6 +881,7 @@ Microsoft.tvOS.dll:ObjCRuntime.Runtime.StructureToPtr(System.Object, System.IntP
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.throw_ns_exception(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.ThrowException(System.IntPtr)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.ThrowNSException(System.IntPtr)
+Microsoft.tvOS.dll:ObjCRuntime.Runtime.ThrowPendingException()
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.try_get_or_construct_nsobject(System.IntPtr, System.IntPtr*)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.TryGetIsUserType(System.IntPtr, out System.Boolean&, out System.String&)
 Microsoft.tvOS.dll:ObjCRuntime.Runtime.TryGetNSObject(System.IntPtr, System.Boolean)
@@ -1066,6 +1089,7 @@ Microsoft.tvOS.dll:System.Collections.Generic.List`1<ObjCRuntime.IReleaseOnMainT
 Microsoft.tvOS.dll:System.Collections.Generic.List`1<System.Object> ObjCRuntime.Runtime::delegates
 Microsoft.tvOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::<Exception>k__BackingField
 Microsoft.tvOS.dll:System.Exception ObjCRuntime.MarshalManagedExceptionEventArgs::Exception()
+Microsoft.tvOS.dll:System.Exception ObjCRuntime.Runtime::pendingMessageSendException
 Microsoft.tvOS.dll:System.Func`2<ObjCRuntime.NativeHandle,System.String> CoreFoundation.CFArray/<>O::<0>__FromHandle
 Microsoft.tvOS.dll:System.Func`2<ObjCRuntime.NativeHandle,T> CoreFoundation.CFArray/<ArrayFromHandle>O__23_0`1::<0>__DefaultConvert
 Microsoft.tvOS.dll:System.Func`3<System.Runtime.Loader.AssemblyLoadContext,System.Reflection.AssemblyName,System.Reflection.Assembly> ObjCRuntime.Runtime/<>O::<1>__ResolvingEventHandler
@@ -1106,6 +1130,9 @@ Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.BlockCollector::block
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.Libraries/CoreFoundation::Handle
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.NativeHandle::handle
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.NativeHandle::Handle()
+Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::classHandle
+Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::frameLength
+Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.ObjCMessageSendArguments::receiver
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.Runtime::NSObjectClass
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_get
 Microsoft.tvOS.dll:System.IntPtr ObjCRuntime.Runtime/Delegates::array_setref

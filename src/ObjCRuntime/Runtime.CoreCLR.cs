@@ -301,11 +301,26 @@ namespace ObjCRuntime {
 		}
 
 		[SupportedOSPlatform ("macos")]
-		static unsafe void SetPendingException (MonoObject* exception_obj)
+		static unsafe void SetPendingException (MonoObject* exception_obj, int managed_pending)
 		{
 			var exc = (Exception?) GetMonoObjectTarget (exception_obj);
-			log_coreclr ($"Runtime.SetPendingException ({exc})");
-			ObjectiveCMarshal.SetMessageSendPendingException (exc);
+			log_coreclr ($"Runtime.SetPendingException ({exc}, {managed_pending})");
+			if (managed_pending != 0)
+				pendingMessageSendException = exc;
+			else
+				ObjectiveCMarshal.SetMessageSendPendingException (exc);
+		}
+
+		[ThreadStatic]
+		static Exception? pendingMessageSendException;
+
+		static void ThrowPendingException ()
+		{
+			var exception = pendingMessageSendException;
+			if (exception is null)
+				return;
+			pendingMessageSendException = null;
+			ExceptionDispatchInfo.Throw (exception);
 		}
 
 		unsafe static sbyte IsClassOfType (MonoObject* typeobj, TypeLookup match)

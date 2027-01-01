@@ -525,6 +525,12 @@ namespace Xamarin.Linker {
 			}
 		}
 
+		public TypeReference ObjCRuntime_ObjCMessageSendArguments {
+			get {
+				return GetTypeReference (PlatformAssembly, "ObjCRuntime.ObjCMessageSendArguments", out var _);
+			}
+		}
+
 		public TypeReference ObjCRuntime_RegistrarHelper {
 			get {
 				return GetTypeReference (PlatformAssembly, "ObjCRuntime.RegistrarHelper", out var _);

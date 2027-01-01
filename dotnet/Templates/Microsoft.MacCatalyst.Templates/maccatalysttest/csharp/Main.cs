@@ -74,7 +74,8 @@ class SceneDelegate : UIResponder, IUIWindowSceneDelegate {
 				List<string> testArgs = [.. mtpArgs];
 				if (!testArgs.Contains ("--results-directory"))
 					testArgs.AddRange (["--results-directory", resultsPath]);
-				if (!testArgs.Contains ("--report-trx"))
+				// The test platform rejects '--report-trx' together with '--list-tests'.
+				if (!testArgs.Contains ("--report-trx") && !testArgs.Contains ("--list-tests"))
 					testArgs.Add ("--report-trx");
 				var builder = await TestApplication.CreateBuilderAsync ([.. testArgs]);
 				builder.AddMSTest (() => [typeof (Test1).Assembly]);

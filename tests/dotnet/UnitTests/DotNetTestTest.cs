@@ -80,6 +80,10 @@ public sealed class Test1 {{
 				Assert.That (testResult.Output.MergedOutput, Does.Contain ("total: 1"), "Exactly one test should run.");
 
 				if (isDesktop && !fail) {
+					var listResult = Execution.RunAsync (DotNet.Executable, [.. testArgs, "--list-tests"], env, Console.Out, workingDirectory: outputDir, timeout: TimeSpan.FromMinutes (10)).Result;
+					Assert.That (listResult.ExitCode, Is.EqualTo (0), $"'dotnet test --list-tests' failed:\n{listResult.Output.MergedOutput}");
+					Assert.That (listResult.Output.MergedOutput, Does.Contain ("TestMethod1"), "The test should be listed.");
+
 					var resultsPath = Path.Combine (outputDir, "Custom TestResults");
 					testArgs.AddRange (["--results-directory", resultsPath, "--report-trx"]);
 					for (var run = 0; run < 2; run++) {

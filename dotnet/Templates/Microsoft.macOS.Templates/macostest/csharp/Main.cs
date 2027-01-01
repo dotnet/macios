@@ -2,9 +2,16 @@ using Microsoft.Testing.Extensions;
 using Microsoft.Testing.Platform.Builder;
 using Microsoft.Testing.Platform.Extensions;
 using Microsoft.Testing.Platform.Extensions.Messages;
+using ObjCRuntime;
 using macOSTest1;
 
 [assembly: Parallelize (Scope = ExecutionScope.MethodLevel)]
+
+// AppKit swallows an unhandled exception from the main thread, so the test run would pass.
+Runtime.MarshalManagedException += (_, e) => {
+	if (e.ExceptionMode == MarshalManagedExceptionMode.Default)
+		e.ExceptionMode = MarshalManagedExceptionMode.Abort;
+};
 
 // NSApplication.Main() provides a proper AppKit run loop.
 NSApplication.Init ();

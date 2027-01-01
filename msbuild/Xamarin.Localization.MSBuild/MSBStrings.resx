@@ -1225,10 +1225,6 @@
         <value>Could not find the binding resource package: {0}</value>
     </data>
 
-    <data name="E7101" xml:space="preserve">
-        <value>Unknown property '{0}' with value '{1}'.</value>
-    </data>
-
     <data name="E7102" xml:space="preserve">
         <value>Invalid value '{0}' for the entitlement '{1}' of type '{2}' specified in the CustomEntitlements item group. Expected no value at all.</value>
         <comment>
@@ -1332,13 +1328,6 @@
     <data name="E7119" xml:space="preserve">
         <value>Task execution was cancelled.</value>
         <comment></comment>
-    </data>
-
-    <data name="E7120" xml:space="preserve">
-        <value>Unable to compute the remote generator properties. Please file an issue at https://github.com/dotnet/macios/issues/new and attach the following file: {0}</value>
-        <comment>
-            {0}: the path to a file
-        </comment>
     </data>
 
     <data name="W7121" xml:space="preserve">
@@ -1930,10 +1919,6 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     <data name="E7254" xml:space="preserve">
         <value>The Xcode project item: '{0}' could not be found. Please update the 'Include' value to a path containing a valid '.xcodeproj' file.</value>
         <comment>{0}: Xcode project path. Include is MSBuild metadata; do not translate it.</comment>
-    </data>
-    <data name="W7255" xml:space="preserve">
-        <value>Could not copy '{0}' to '{1}': {2}</value>
-        <comment>{0}: source path; {1}: destination path; {2}: exception message.</comment>
     </data>
     <data name="W7256" xml:space="preserve">
         <value>Discarded '{0}' because: {1}</value>

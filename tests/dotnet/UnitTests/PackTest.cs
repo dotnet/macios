@@ -188,18 +188,6 @@ namespace Xamarin.Tests {
 			BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, AddRemoteProperties ());
 		}
 
-		[Category ("RemoteWindows")]
-		[TestCase (ApplePlatform.iOS, true, true)]
-		[TestCase (ApplePlatform.iOS, true, false)]
-		[TestCase (ApplePlatform.iOS, false, true)]
-		public void BindingXcFrameworksProjectOnRemoteWindowsUsingFallback (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework)
-		{
-			Configuration.IgnoreIfNotOnWindows ();
-			var properties = AddRemoteProperties ();
-			properties ["BuildBindingProjectLocally"] = "false";
-			BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, properties);
-		}
-
 		void BindingXcFrameworksProjectImpl (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework, Dictionary<string, string>? properties = null)
 		{
 			var project = "bindings-xcframework-test";

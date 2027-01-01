@@ -964,13 +964,6 @@
 !missing-field! kCFURLVolumeTypeNameKey not bound
 !missing-field! kCFURLDirectoryEntryCountKey not bound
 
-# P/Invoke signature differences present when the check was enabled.
-!wrong-pinvoke-signature! CFAutorelease (System.Void CoreFoundation.CFObject::CFAutorelease(System.IntPtr)): return type: native CFTypeRef, managed System.Void
-!wrong-pinvoke-signature! CFMachPortGetPort (System.IntPtr CoreFoundation.CFMachPort::CFMachPortGetPort(System.IntPtr)): return type: native mach_port_t, managed System.IntPtr
-!wrong-pinvoke-signature! CFNotificationCenterPostNotificationWithOptions (System.Void CoreFoundation.CFNotificationCenter::CFNotificationCenterPostNotificationWithOptions(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.Int32)): parameter 5: native unsigned long, managed System.Int32
-!wrong-pinvoke-signature! CFSocketGetSocketFlags (CoreFoundation.CFSocketFlags CoreFoundation.CFSocket::CFSocketGetSocketFlags(System.IntPtr)): return type: native CFOptionFlags, managed CoreFoundation.CFSocketFlags
-!wrong-pinvoke-signature! CFStringGetCharacters (System.IntPtr CoreFoundation.CFString::CFStringGetCharacters(System.IntPtr,CoreFoundation.CFRange,System.Char*)): return type: native void, managed System.IntPtr
-
 # Dispatch return types: https://github.com/dotnet/macios/pull/27313
 !wrong-pinvoke-signature! dispatch_release (System.IntPtr CoreFoundation.DispatchObject::dispatch_release(System.IntPtr)): return type: native void, managed System.IntPtr
 !wrong-pinvoke-signature! dispatch_retain (System.IntPtr CoreFoundation.DispatchObject::dispatch_retain(System.IntPtr)): return type: native void, managed System.IntPtr

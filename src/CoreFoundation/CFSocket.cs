@@ -545,14 +545,14 @@ namespace CoreFoundation {
 		}
 
 		[DllImport (Constants.CoreFoundationLibrary)]
-		extern static CFSocketFlags CFSocketGetSocketFlags (IntPtr handle);
+		extern static nuint /* CFOptionFlags */ CFSocketGetSocketFlags (IntPtr handle);
 
 		/// <summary>Returns the set of CFSocket-specific flags.</summary>
 		///         <returns>To be added.</returns>
 		///         <remarks>To be added.</remarks>
 		public CFSocketFlags GetSocketFlags ()
 		{
-			return CFSocketGetSocketFlags (Handle);
+			return (CFSocketFlags) CFSocketGetSocketFlags (Handle);
 		}
 
 		[DllImport (Constants.CoreFoundationLibrary)]

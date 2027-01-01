@@ -492,7 +492,7 @@ namespace CoreGraphics {
 		}
 
 		[DllImport (Constants.CoreGraphicsLibrary)]
-		extern static IntPtr CGEventSetSource (IntPtr handle, IntPtr source);
+		extern static void CGEventSetSource (IntPtr handle, IntPtr source);
 
 		/// <param name="eventSource">To be added.</param>
 		///         <summary>To be added.</summary>

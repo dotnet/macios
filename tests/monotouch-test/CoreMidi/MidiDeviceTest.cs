@@ -24,6 +24,9 @@ namespace MonoTouchFixtures.CoreMidi {
 			MidiTestHelpers.AssertStatusOkOrInconclusive (status, "Status");
 			Assert.That (device, Is.Not.Null, "Device");
 			if (device is not null) {
+				var addEntityStatus = device.Add ("MonoTouchTestMidiTestEntity", false, 1, 1, out var entity);
+				Assert.That (addEntityStatus, Is.EqualTo (0), "Add Entity Status");
+				Assert.That (entity, Is.Not.Null, "Entity");
 				var rv = MidiSetup.AddExternalDevice (device);
 				Assert.That (rv, Is.EqualTo (MidiError.Ok), "Add Status");
 				rv = MidiSetup.RemoveExternalDevice (device);

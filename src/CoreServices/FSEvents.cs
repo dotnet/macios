@@ -11,6 +11,7 @@
 #if MONOMAC
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using CoreFoundation;
 
@@ -137,7 +138,7 @@ namespace CoreServices {
 		public const ulong SinceNowId = UInt64.MaxValue;
 
 		[DllImport (Constants.CoreServicesLibrary)]
-		static extern IntPtr FSEventsCopyUUIDForDevice (ulong device);
+		static extern IntPtr FSEventsCopyUUIDForDevice (int /* dev_t */ device);
 
 		[DllImport (Constants.CoreFoundationLibrary)]
 		static extern IntPtr CFUUIDCreateString (IntPtr allocator, IntPtr uuid);
@@ -151,7 +152,7 @@ namespace CoreServices {
 				return Guid.Empty;
 			}
 
-			var uuidRef = FSEventsCopyUUIDForDevice (device);
+			var uuidRef = FSEventsCopyUUIDForDevice ((int) device);
 			if (uuidRef == IntPtr.Zero) {
 				return Guid.Empty;
 			}
@@ -176,7 +177,7 @@ namespace CoreServices {
 
 		[DllImport (Constants.CoreServicesLibrary)]
 		static extern ulong FSEventsGetLastEventIdForDeviceBeforeTime (
-			ulong device, double timeInSecondsSinceEpoch);
+			int /* dev_t */ device, double timeInSecondsSinceEpoch);
 
 		/// <param name="device">To be added.</param>
 		///         <param name="timeInSecondsSinceEpoch">To be added.</param>
@@ -185,11 +186,11 @@ namespace CoreServices {
 		///         <remarks>To be added.</remarks>
 		public static ulong GetLastEventIdForDeviceBeforeTime (ulong device, double timeInSecondsSinceEpoch)
 		{
-			return FSEventsGetLastEventIdForDeviceBeforeTime (device, timeInSecondsSinceEpoch);
+			return FSEventsGetLastEventIdForDeviceBeforeTime ((int) device, timeInSecondsSinceEpoch);
 		}
 
 		[DllImport (Constants.CoreServicesLibrary)]
-		static extern byte FSEventsPurgeEventsForDeviceUpToEventId (ulong device, ulong eventId);
+		static extern byte FSEventsPurgeEventsForDeviceUpToEventId (int /* dev_t */ device, ulong eventId);
 
 		/// <param name="device">To be added.</param>
 		///         <param name="eventId">To be added.</param>
@@ -198,7 +199,7 @@ namespace CoreServices {
 		///         <remarks>To be added.</remarks>
 		public static bool PurgeEventsForDeviceUpToEventId (ulong device, ulong eventId)
 		{
-			return FSEventsPurgeEventsForDeviceUpToEventId (device, eventId) != 0;
+			return FSEventsPurgeEventsForDeviceUpToEventId ((int) device, eventId) != 0;
 		}
 	}
 
@@ -339,7 +340,7 @@ namespace CoreServices {
 		[DllImport (Constants.CoreServicesLibrary)]
 		unsafe static extern IntPtr FSEventStreamCreateRelativeToDevice (IntPtr allocator,
 			delegate* unmanaged<IntPtr, IntPtr, nint, IntPtr, IntPtr, IntPtr, void> callback,
-			FSEventStreamContext* context, ulong deviceToWatch, IntPtr pathsToWatchRelativeToDevice,
+			FSEventStreamContext* context, int /* dev_t */ deviceToWatch, IntPtr pathsToWatchRelativeToDevice,
 			ulong sinceWhen, double latency, FSEventStreamCreateFlags flags);
 
 		public FSEventStream (FSEventStreamCreateOptions options)
@@ -381,7 +382,7 @@ namespace CoreServices {
 						allocator,
 						&EventsCallback,
 						&context,
-						options.DeviceToWatch.Value,
+						(int) options.DeviceToWatch.Value,
 						pathsToWatch.Handle, sinceWhenId, latency, flags);
 					GC.KeepAlive (allocatorObject);
 					GC.KeepAlive (pathsToWatch);
@@ -652,9 +653,9 @@ namespace CoreServices {
 		}
 
 		[DllImport (Constants.CoreServicesLibrary)]
-		static extern ulong FSEventStreamGetDeviceBeingWatched (IntPtr handle);
+		static extern int /* dev_t */ FSEventStreamGetDeviceBeingWatched (IntPtr handle);
 
-		public ulong DeviceBeingWatched => FSEventStreamGetDeviceBeingWatched (GetCheckedHandle ());
+		public ulong DeviceBeingWatched => (uint) FSEventStreamGetDeviceBeingWatched (GetCheckedHandle ());
 
 		[DllImport (Constants.CoreServicesLibrary)]
 		static extern IntPtr FSEventStreamCopyPathsBeingWatched (IntPtr handle);
@@ -672,12 +673,22 @@ namespace CoreServices {
 		}
 
 		[DllImport (Constants.CoreServicesLibrary)]
-		static extern uint FSEventStreamFlushAsync (IntPtr handle);
+		static extern ulong FSEventStreamFlushAsync (IntPtr handle);
 
-		/// <summary>To be added.</summary>
-		///         <returns>To be added.</returns>
-		///         <remarks>To be added.</remarks>
+#if !XAMCORE_5_0
+		/// <summary>Asks the FSEvents service to flush any pending events for this stream, without waiting for them to be delivered.</summary>
+		/// <returns>The lower 32 bits of the largest event id queued for this stream.</returns>
+		[Obsolete ("Use 'FlushAsyncAndGetEventId' instead, this method truncates the event id.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public uint FlushAsync ()
+		{
+			return (uint) FlushAsyncAndGetEventId ();
+		}
+#endif
+
+		/// <summary>Asks the FSEvents service to flush any pending events for this stream, without waiting for them to be delivered.</summary>
+		/// <returns>The largest event id of any event ever queued for this stream.</returns>
+		public ulong FlushAsyncAndGetEventId ()
 		{
 			return FSEventStreamFlushAsync (GetCheckedHandle ());
 		}

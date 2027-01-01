@@ -541,7 +541,7 @@ namespace AudioUnit {
 
 			int err;
 			unsafe {
-				err = AudioObjectGetPropertyData (1, &theAddress, &inQualifierDataSize, &inQualifierData, &size, &inputDevice);
+				err = AudioObjectGetPropertyData (1, &theAddress, inQualifierDataSize, &inQualifierData, &size, &inputDevice);
 			}
 
 			if (err != 0)
@@ -1206,7 +1206,7 @@ namespace AudioUnit {
 		unsafe static extern int AudioObjectGetPropertyData (
 			uint inObjectID,
 			AudioObjectPropertyAddress* inAddress,
-			uint* inQualifierDataSize,
+			uint inQualifierDataSize,
 			IntPtr* inQualifierData,
 			uint* ioDataSize,
 			uint* outData

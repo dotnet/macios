@@ -186,7 +186,7 @@ namespace UIKit {
 		}
 
 		[DllImport (Constants.UIKitLibrary)]
-		extern static void UIGraphicsBeginPDFContextToFile (/* NSString* */ IntPtr path, CGRect bounds,
+		extern static byte UIGraphicsBeginPDFContextToFile (/* NSString* */ IntPtr path, CGRect bounds,
 			/* NSDictionary * __nullable */ IntPtr documentInfo);
 
 		/// <summary>Pushes a new PDF rendering context that writes to a file and makes it the current graphics context.</summary>

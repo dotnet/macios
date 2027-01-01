@@ -8154,7 +8154,6 @@ M:CoreMidi.MidiCIResponder.Start
 M:CoreMidi.MidiCIResponder.Stop
 M:CoreMidi.MidiCISession.#ctor(CoreMidi.MidiCIDiscoveredNode,System.Action,CoreMidi.MidiCISessionDisconnectHandler)
 M:CoreMidi.MidiCISession.SendProfile(CoreMidi.MidiCIProfile,System.Byte,Foundation.NSData)
-M:CoreMidi.MidiDevice.Add(System.String,System.Boolean,System.UIntPtr,System.UIntPtr,CoreMidi.MidiEntity)
 M:CoreMidi.MidiDevice.GetEntity(System.IntPtr)
 M:CoreMidi.MidiDeviceList.Get(System.UIntPtr)
 M:CoreMidi.MidiEndpoint.GetDestination(System.IntPtr)

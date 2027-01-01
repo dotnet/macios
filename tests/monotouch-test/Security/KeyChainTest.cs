@@ -206,6 +206,28 @@ namespace MonoTouchFixtures.Security {
 			return code;
 		}
 
+#if __MACOS__
+		[Test]
+		public void AddInternetPassword ()
+		{
+			var server = $"{Guid.NewGuid ()}.example.com";
+			var query = new SecRecord (SecKind.InternetPassword) {
+				Server = server,
+				Account = "account",
+				Protocol = SecProtocol.Https,
+				AuthenticationType = SecAuthenticationType.HttpBasic,
+			};
+			try {
+				var rc = SecKeyChain.AddInternetPassword (server, "account", new byte [] { 1, 2, 3 }, SecProtocol.Https, authenticationType: SecAuthenticationType.HttpBasic);
+				Assert.That (rc, Is.EqualTo (SecStatusCode.Success), "Add");
+				SecKeyChain.QueryAsRecord (query, out rc);
+				Assert.That (rc, Is.EqualTo (SecStatusCode.Success), "Query");
+			} finally {
+				SecKeyChain.Remove (new SecRecord (SecKind.InternetPassword) { Server = server, Account = "account" });
+			}
+		}
+#endif
+
 		[Test]
 #if __MACCATALYST__
 		[Ignore ("This test requires an app signed with the keychain-access-groups entitlement, and for Mac Catalyst that requires a custom provisioning profile.")]

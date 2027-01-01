@@ -123,7 +123,7 @@ namespace CoreFoundation {
 		internal extern static IntPtr CFRetain (IntPtr obj);
 
 		[DllImport (Constants.CoreFoundationLibrary)]
-		internal extern static void CFAutorelease (IntPtr obj);
+		internal extern static IntPtr CFAutorelease (IntPtr obj);
 
 		/// <summary>Does nothing if <paramref name="obj" /> is IntPtr.Zero, otherwise calls CFRelease.</summary>
 		internal static void SafeRelease (IntPtr obj)
@@ -170,7 +170,7 @@ namespace CoreFoundation {
 		extern static unsafe char* CFStringGetCharactersPtr (IntPtr handle);
 
 		[DllImport (Constants.CoreFoundationLibrary, CharSet = CharSet.Unicode)]
-		extern static unsafe IntPtr CFStringGetCharacters (IntPtr handle, CFRange range, char* buffer);
+		extern static unsafe void CFStringGetCharacters (IntPtr handle, CFRange range, char* buffer);
 
 		/// <summary>Creates a <see cref="CFString" /> from the C# string and returns a pointer to it.</summary>
 		/// <param name="value">C# String to wrap</param>

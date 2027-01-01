@@ -120,7 +120,7 @@ namespace CoreMidi {
 	public static partial class Midi {
 #if !COREBUILD
 		[DllImport (Constants.CoreMidiLibrary)]
-		extern static void MIDIRestart ();
+		extern static int /* OSStatus */ MIDIRestart ();
 
 		/// <summary>Restarts the MIDI Subsystem.</summary>
 		///         <remarks>This stops the MIDI subsystems and forces it to be reinitialized.</remarks>
@@ -2069,7 +2069,7 @@ namespace CoreMidi {
 		[ObsoletedOSPlatform ("ios14.0", "Call 'CreateEntity' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst14.0", "Call 'CreateEntity' instead.")]
 		[DllImport (Constants.CoreMidiLibrary)]
-		extern static int MIDIDeviceAddEntity (MidiDeviceRef device, /* CFString */ IntPtr name, byte embedded, nuint numSourceEndpoints, nuint numDestinationEndpoints, MidiEntityRef newEntity);
+		unsafe extern static int MIDIDeviceAddEntity (MidiDeviceRef device, /* CFString */ IntPtr name, byte embedded, nuint numSourceEndpoints, nuint numDestinationEndpoints, MidiEntityRef* newEntity);
 
 		public MidiEntity? GetEntity (nint entityIndex)
 		{
@@ -2079,19 +2079,44 @@ namespace CoreMidi {
 			return new MidiEntity (h);
 		}
 
+#if !XAMCORE_5_0
 		[SupportedOSPlatform ("ios")]
 		[SupportedOSPlatform ("maccatalyst")]
 		[SupportedOSPlatform ("macos")]
 		[ObsoletedOSPlatform ("macos11.0", "Call 'CreateEntity' instead.")]
 		[ObsoletedOSPlatform ("ios14.0", "Call 'CreateEntity' instead.")]
 		[ObsoletedOSPlatform ("maccatalyst14.0", "Call 'CreateEntity' instead.")]
+		[Obsolete ("Use the overload with an 'out MidiEntity' parameter instead, this overload doesn't return the new entity.")]
+		[EditorBrowsable (EditorBrowsableState.Never)]
 		public int Add (string name, bool embedded, nuint numSourceEndpoints, nuint numDestinationEndpoints, MidiEntity newEntity)
 		{
-			using (NSString nsName = new NSString (name)) {
-				var rv = MIDIDeviceAddEntity (GetCheckedHandle (), nsName.Handle, embedded ? (byte) 1 : (byte) 0, numSourceEndpoints, numDestinationEndpoints, newEntity.Handle);
-				GC.KeepAlive (newEntity);
-				return rv;
+			return Add (name, embedded, numSourceEndpoints, numDestinationEndpoints, out var _);
+		}
+#endif // !XAMCORE_5_0
+
+		/// <summary>Adds a new entity to this device.</summary>
+		/// <param name="name">The name of the new entity.</param>
+		/// <param name="embedded">Whether the entity is inside the device, as opposed to external connectors.</param>
+		/// <param name="numSourceEndpoints">The number of source endpoints of the new entity.</param>
+		/// <param name="numDestinationEndpoints">The number of destination endpoints of the new entity.</param>
+		/// <param name="newEntity">The new entity, or <see langword="null" /> if it couldn't be added.</param>
+		/// <returns>A status code, 0 on success.</returns>
+		[SupportedOSPlatform ("ios")]
+		[SupportedOSPlatform ("maccatalyst")]
+		[SupportedOSPlatform ("macos")]
+		[ObsoletedOSPlatform ("macos11.0", "Call 'CreateEntity' instead.")]
+		[ObsoletedOSPlatform ("ios14.0", "Call 'CreateEntity' instead.")]
+		[ObsoletedOSPlatform ("maccatalyst14.0", "Call 'CreateEntity' instead.")]
+		public int Add (string name, bool embedded, nuint numSourceEndpoints, nuint numDestinationEndpoints, out MidiEntity? newEntity)
+		{
+			using var nsName = new NSString (name);
+			var handle = default (MidiEntityRef);
+			int rv;
+			unsafe {
+				rv = MIDIDeviceAddEntity (GetCheckedHandle (), nsName.Handle, embedded ? (byte) 1 : (byte) 0, numSourceEndpoints, numDestinationEndpoints, &handle);
 			}
+			newEntity = rv == 0 && handle != MidiObject.InvalidRef ? new MidiEntity (handle) : null;
+			return rv;
 		}
 
 		[SupportedOSPlatform ("ios")]

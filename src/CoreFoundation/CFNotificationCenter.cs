@@ -258,7 +258,7 @@ namespace CoreFoundation {
 				name: strHandle,
 				obj: objectToObserve.GetHandle (),
 				userInfo: userInfo.GetHandle (),
-				options: (deliverImmediately ? 1 : 0) | (postOnAllSessions ? 2 : 0));
+				options: (nuint) ((deliverImmediately ? 1 : 0) | (postOnAllSessions ? 2 : 0)));
 			GC.KeepAlive (objectToObserve);
 			GC.KeepAlive (userInfo);
 			CFString.ReleaseNative (strHandle);
@@ -321,7 +321,7 @@ namespace CoreFoundation {
 									   /* CFNotificationSuspensionBehavior */ IntPtr suspensionBehavior);
 
 		[DllImport (Constants.CoreFoundationLibrary)]
-		static extern unsafe void CFNotificationCenterPostNotificationWithOptions (CFNotificationCenterRef center, IntPtr name, IntPtr obj, IntPtr userInfo, int options);
+		static extern unsafe void CFNotificationCenterPostNotificationWithOptions (CFNotificationCenterRef center, IntPtr name, IntPtr obj, IntPtr userInfo, nuint /* CFOptionFlags */ options);
 
 		[DllImport (Constants.CoreFoundationLibrary)]
 		static extern unsafe void CFNotificationCenterRemoveObserver (CFNotificationCenterRef center, IntPtr observer, IntPtr name, IntPtr obj);

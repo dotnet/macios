@@ -55,7 +55,7 @@ namespace OpenGL {
 		}
 
 		[DllImport (Constants.OpenGLLibrary)]
-		extern static void CGLRetainPixelFormat (IntPtr handle);
+		extern static IntPtr CGLRetainPixelFormat (IntPtr handle);
 
 		[DllImport (Constants.OpenGLLibrary)]
 		extern static void CGLReleasePixelFormat (IntPtr handle);

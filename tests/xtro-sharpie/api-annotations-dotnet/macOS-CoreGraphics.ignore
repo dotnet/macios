@@ -97,7 +97,3 @@
 
 # We're using CGEventCreateScrollWheelEvent2, which is identical, except not variadic.
 !missing-pinvoke! CGEventCreateScrollWheelEvent is not bound
-
-# P/Invoke signature differences present when the check was enabled.
-!wrong-pinvoke-signature! CGDisplayIsCaptured (System.Byte CoreGraphics.CGDisplay::CGDisplayIsCaptured(System.UInt32)): return type: native boolean_t, managed System.Byte
-!wrong-pinvoke-signature! CGEventSetSource (System.IntPtr CoreGraphics.CGEvent::CGEventSetSource(System.IntPtr,System.IntPtr)): return type: native void, managed System.IntPtr

@@ -123,7 +123,7 @@ namespace CoreVideo {
 		}
 
 		[DllImport (Constants.CoreVideoLibrary)]
-		unsafe extern static /* CVReturn */ CVReturn CVMetalBufferCacheFlush (
+		unsafe extern static void CVMetalBufferCacheFlush (
 			IntPtr /* CVMetalBufferCacheRef CV_NONNULL */ bufferCache,
 			CVOptionFlags options
 		);

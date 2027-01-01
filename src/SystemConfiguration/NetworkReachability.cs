@@ -427,7 +427,7 @@ namespace SystemConfiguration {
 		[ObsoletedOSPlatform ("tvos17.4", "Use 'NSUrlSession' or 'NWConnection' instead.")]
 		[ObsoletedOSPlatform ("macos14.4", "Use 'NSUrlSession' or 'NWConnection' instead.")]
 		[DllImport (Constants.SystemConfigurationLibrary)]
-		unsafe static extern int SCNetworkReachabilityGetFlags (/* SCNetworkReachabilityRef __nonnull */ IntPtr target,
+		unsafe static extern byte SCNetworkReachabilityGetFlags (/* SCNetworkReachabilityRef __nonnull */ IntPtr target,
 			/* SCNetworkReachabilityFlags* __nonnull */ NetworkReachabilityFlags* flags);
 
 		/// <summary>Method used to get the current reachability flags for this host.</summary>
@@ -612,7 +612,7 @@ namespace SystemConfiguration {
 		[ObsoletedOSPlatform ("tvos17.4", "Use 'NSUrlSession' or 'NWConnection' instead.")]
 		[ObsoletedOSPlatform ("macos14.4", "Use 'NSUrlSession' or 'NWConnection' instead.")]
 		[DllImport (Constants.SystemConfigurationLibrary)]
-		extern static int SCNetworkReachabilityUnscheduleFromRunLoop (/* SCNetworkReachabilityRef */ IntPtr target, /* CFRunLoopRef */ IntPtr runloop, /* CFStringRef */ IntPtr runLoopMode);
+		extern static byte SCNetworkReachabilityUnscheduleFromRunLoop (/* SCNetworkReachabilityRef */ IntPtr target, /* CFRunLoopRef */ IntPtr runloop, /* CFStringRef */ IntPtr runLoopMode);
 
 		/// <summary>Removes the NetworkRechability from the given run loop.</summary>
 		/// <param name="runLoop">The run loop where the object is currently scheduled.</param>

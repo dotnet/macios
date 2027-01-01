@@ -11,6 +11,3 @@
 ## *GetTypeID are generally not bound
 !missing-pinvoke! CVMetalTextureCacheGetTypeID is not bound
 !missing-pinvoke! CVMetalTextureGetTypeID is not bound
-
-# P/Invoke signature differences present when the check was enabled.
-!wrong-pinvoke-signature! CVMetalBufferCacheFlush (CoreVideo.CVReturn CoreVideo.CVMetalBufferCache::CVMetalBufferCacheFlush(System.IntPtr,CoreVideo.CVOptionFlags)): return type: native void, managed CoreVideo.CVReturn

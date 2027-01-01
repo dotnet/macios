@@ -481,6 +481,23 @@ namespace Security {
 			IntPtr* passwordData,
 			IntPtr itemRef);
 
+		// SecKeychain*InternetPassword take a SecProtocolType, a FourCharCode with the same four characters
+		// as the corresponding kSecAttrProtocol* constant (for instance kSecAttrProtocolFTP is "ftp ").
+		static int ToSecProtocolType (SecProtocol protocol)
+		{
+			var str = CFString.FromHandle (SecProtocolKeys.FromSecProtocol (protocol));
+			if (str is null || str.Length != 4)
+				throw new ArgumentException (nameof (protocol));
+			return (str [0] << 24) | (str [1] << 16) | (str [2] << 8) | str [3];
+		}
+
+		// The values of SecAuthenticationType are the native values, but not every value is supported.
+		static int ToNativeAuthenticationType (SecAuthenticationType type)
+		{
+			KeysAuthenticationType.FromSecAuthenticationType (type); // throws for unsupported values
+			return (int) type;
+		}
+
 		[SupportedOSPlatform ("macos")]
 		[ObsoletedOSPlatform ("macos")]
 		[UnsupportedOSPlatform ("ios")]
@@ -498,8 +515,8 @@ namespace Security {
 			int pathLength,
 			byte []? path,
 			short port,
-			IntPtr protocol,
-			IntPtr authenticationType,
+			int /* SecProtocolType */ protocol,
+			int /* SecAuthenticationType */ authenticationType,
 			int passwordLength,
 			byte [] passwordData,
 			IntPtr itemRef);
@@ -521,8 +538,8 @@ namespace Security {
 			int pathLength,
 			byte* path,
 			short port,
-			IntPtr protocol,
-			IntPtr authenticationType,
+			int /* SecProtocolType */ protocol,
+			int /* SecAuthenticationType */ authenticationType,
 			int* passwordLength,
 			IntPtr* passwordData,
 			IntPtr itemRef);
@@ -589,8 +606,8 @@ namespace Security {
 				pathBytes?.Length ?? 0,
 				pathBytes,
 				port,
-				SecProtocolKeys.FromSecProtocol (protocolType),
-				KeysAuthenticationType.FromSecAuthenticationType (authenticationType),
+				ToSecProtocolType (protocolType),
+				ToNativeAuthenticationType (authenticationType),
 				password?.Length ?? 0,
 				password!,
 				IntPtr.Zero);
@@ -664,8 +681,8 @@ namespace Security {
 										pathBytes?.Length ?? 0,
 										pathBytesPtr,
 										port,
-										SecProtocolKeys.FromSecProtocol (protocolType),
-										KeysAuthenticationType.FromSecAuthenticationType (authenticationType),
+										ToSecProtocolType (protocolType),
+										ToNativeAuthenticationType (authenticationType),
 										&passwordLength,
 										&passwordPtr,
 										IntPtr.Zero);

@@ -1183,11 +1183,29 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";BI1132" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The return value of '{0}.{1}' uses [AlwaysReturnNewInstance]5D;, but is not a concrete NSObject binding type.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{0}.{1}'의 반환 값이 [AlwaysReturnNewInstance]5D; 사용하지만 구체적인 NSObject 바인딩 형식이 아닙니다.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";BI1133" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[The member '{0}.{1}' has a ReadOnlySpan<char> parameter and cannot be exported to Objective-C. Use [Bind]5D; instead of [Export]5D; for managed-only span overloads.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA['{0}.{1}' 멤버에는 ReadOnlySpan<char> 매개 변수가 있으므로 Objective-C로 내보낼 수 없습니다. 관리 코드에서만 사용하는 스팬 오버로드에는 [Export]5D; 대신 [Bind]5D;를 사용하세요.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";BI1134" ItemType="0;.resx" PsrId="211" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Invalid pointer binding for parameter '{0}' in '{1}.{2}': {3}]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA['{1}.{2}'의 매개 변수 '{0}'에 대한 포인터 바인딩이 잘못되었습니다. {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

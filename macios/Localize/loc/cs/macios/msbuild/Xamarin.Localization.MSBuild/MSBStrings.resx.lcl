@@ -3259,6 +3259,24 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
+      <Item ItemId=";E7299" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Manifest nativní knihovny {0} musí mít kořenový element BindingAssembly, který obsahuje právě jeden element NativeReference s názvem {1}.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";E7300" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[Building XcodeProject items requires a connection to a Mac.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[K sestavení položek XcodeProject je potřeba připojení k Macu.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
       <Item ItemId=";InvalidFramework" ItemType="0;.resx" PsrId="211" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Invalid framework: {0}]]></Val>
@@ -4218,10 +4236,13 @@
       </Item>
       <Item ItemId=";W7179" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
         <Str Cat="Text">
-          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Metadata {0} pro nativní odkaz {1} v balíčku prostředků vazby {2} se ignorují: tato metadata se vypočítávají při sestavení a nelze je nastavit v manifestu balíčku prostředků vazby.]]></Val>
+            <Val><![CDATA[Metadata {0} pro nativní odkaz {1} v umístění {2} se ignorují: vypočítává je build a v manifestu nativního odkazu je nejde nastavit.]]></Val>
           </Tgt>
+          <Prev Cat="Text">
+            <Val><![CDATA[Ignoring the metadata '{0}' for the native reference '{1}' in the binding resource package '{2}': this metadata is computed by the build and can't be set in a binding resource package manifest.]]></Val>
+          </Prev>
         </Str>
         <Disp Icon="Str" />
       </Item>
@@ -4338,6 +4359,15 @@
           <Val><![CDATA[Trimming the assembly '{0}' isn't supported when using the 'partial-static' registrar. Trimming has been disabled for this assembly.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
             <Val><![CDATA[Oříznutí '{0}' sestavení se při použití registrátoru partial-static nepodporuje. Oříznutí bylo pro toto sestavení zakázáno.]]></Val>
+          </Tgt>
+        </Str>
+        <Disp Icon="Str" />
+      </Item>
+      <Item ItemId=";W7278" ItemType="0;.resx" PsrId="211" InstFlg="true" Leaf="true">
+        <Str Cat="Text">
+          <Val><![CDATA[The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.]]></Val>
+          <Tgt Cat="Text" Stat="Loc" Orig="New">
+            <Val><![CDATA[Odkazovaný projekt {0} je spustitelný. Do sady prostředků aplikace se nezahrnou prostředky ze spustitelných projektů. Místo toho odkažte na knihovnu tříd nebo toto upozornění zakažte nastavením vlastnosti WarnOnExecutableProjectReferences na hodnotu false.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

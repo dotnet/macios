@@ -3898,6 +3898,7 @@ public partial class Generator : IMemberGatherer {
 			// Arrays are skipped, because the getter creates a new array every time.
 			print ("if (((INativeObject?) {0}).GetHandle () != ret.GetHandle ())", var_name);
 			print ("\t{0} = null;", var_name);
+			print ("GC.KeepAlive ({0});", var_name);
 		}
 		if ((postget is not null) && (postget.Length > 0)) {
 			for (int i = 0; i < postget.Length; i++) {

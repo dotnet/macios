@@ -317,8 +317,13 @@ namespace ObjCRuntime {
 		static void ThrowPendingException ()
 		{
 			var exception = pendingMessageSendException;
-			if (exception is null)
-				return;
+			if (exception is not null)
+				ThrowPendingExceptionSlow (exception);
+		}
+
+		[MethodImpl (MethodImplOptions.NoInlining)]
+		static void ThrowPendingExceptionSlow (Exception exception)
+		{
 			pendingMessageSendException = null;
 			ExceptionDispatchInfo.Throw (exception);
 		}

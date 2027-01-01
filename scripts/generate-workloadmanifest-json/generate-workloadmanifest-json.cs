@@ -3,7 +3,7 @@
 using System.IO;
 using System.Xml;
 
-var expectedArgumentCount = 11;
+var expectedArgumentCount = 12;
 if (args.Length != expectedArgumentCount) {
 	Console.WriteLine ($"Need {expectedArgumentCount} arguments, got {args.Length}");
 	return 1;
@@ -22,6 +22,7 @@ var supportedApiVersions = args [argumentIndex++].Split (new char [] { ' ' }, St
 var versionsPropsPath = args [argumentIndex++];
 var ridNoArch = args [argumentIndex++];
 var appleManifestVersion = args [argumentIndex++];
+var runtimeWorkloadIdentifiers = args [argumentIndex++].Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
 var platformLowerCase = platform.ToLowerInvariant ();
 
@@ -48,7 +49,6 @@ var sortedAllApiVersions = allApiVersions.
 				Distinct ().
 				OrderBy (v => v).
 				ToArray ();
-var earliestDotNetVersion = sortedAllApiVersions.First ().Major;
 var latestDotNetVersion = sortedAllApiVersions.Last ().Major;
 var useLibraryPacks = latestDotNetVersion >= 12;
 var sdkApiVersions = allApiVersions.Where (v => Version.Parse (v.Split ('_') [0].Replace ("net", "")).Major < 12).ToArray ();
@@ -95,25 +95,28 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\",");
 		}
 	}
-	writer.WriteLine ($"				\"Microsoft.{platform}.Templates.net9\"");
-	writer.WriteLine ($"			],");
-	writer.WriteLine ($"			\"extends\": [");
-	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS"))
-		writer.WriteLine ($"				\"microsoft-net-sdk-apple-tools\",");
-	if (platform == "macOS") {
-		// Hopefully when https://github.com/dotnet/runtime/issues/122264 is done we can use the versioned workload for every version
-		writer.WriteLine ($"				\"microsoft-net-runtime-mono-tooling\",");
-		for (var i = earliestDotNetVersion; i < latestDotNetVersion; i++) {
-			writer.WriteLine ($"				\"microsoft-net-runtime-mono-tooling-net{i}\",");
+	foreach (var dotnetVersion in sortedAllApiVersions.Where (v => v.Major < 12)) {
+		writer.WriteLine ($"				\"Microsoft.NET.Runtime.MonoTargets.Sdk.net{dotnetVersion.Major}\",");
+		if (platform != "macOS") {
+			// Runtime targets import every compiler SDK on macOS, including for CoreCLR and arm64-only builds.
+			foreach (var rid in runtimeWorkloadIdentifiers) {
+				writer.WriteLine ($"				\"Microsoft.NETCore.App.Runtime.AOT.Cross.net{dotnetVersion.Major}.{rid}\",");
+			}
 		}
-	} else {
-		// Hopefully when https://github.com/dotnet/runtime/issues/122264 is done we can use the versioned workload for every version
-		writer.WriteLine ($"				\"microsoft-net-runtime-{platformLowerCase}\",");
-		for (var i = earliestDotNetVersion; i < latestDotNetVersion; i++) {
-			writer.WriteLine ($"				\"microsoft-net-runtime-{platformLowerCase}-net{i}\",");
+		if (platform != "macOS" && dotnetVersion.Major < 11) {
+			writer.WriteLine ($"				\"Microsoft.NET.Runtime.MonoAOTCompiler.Task.net{dotnetVersion.Major}\",");
+			foreach (var rid in runtimeWorkloadIdentifiers) {
+				writer.WriteLine ($"				\"Microsoft.NETCore.App.Runtime.Mono.net{dotnetVersion.Major}.{rid}\",");
+			}
 		}
 	}
-	writer.WriteLine ($"			]");
+	writer.WriteLine ($"				\"Microsoft.{platform}.Templates.net9\"");
+	if (useLibraryPacks && (platform == "iOS" || platform == "tvOS")) {
+		writer.WriteLine ($"			],");
+		writer.WriteLine ($"			\"extends\": [ \"microsoft-net-sdk-apple-tools\" ]");
+	} else {
+		writer.WriteLine ($"			]");
+	}
 	writer.WriteLine ($"		}},");
 	writer.WriteLine ($"	}},");
 	writer.WriteLine ($"	\"packs\": {{");

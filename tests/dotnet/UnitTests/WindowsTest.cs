@@ -324,6 +324,23 @@ namespace Xamarin.Tests {
 		}
 
 		[Category ("RemoteWindows")]
+		[TestCase (ApplePlatform.iOS)]
+		public void LibraryWithIsRemoteBuildConnectsWhenDetectingSdkLocations (ApplePlatform platform)
+		{
+			Configuration.IgnoreIfIgnoredPlatform (platform);
+			Configuration.IgnoreIfNotOnWindows ();
+
+			var projectPath = GetProjectPath ("MyClassLibrary", platform: platform);
+			Clean (projectPath);
+
+			var properties = GetDefaultProperties (includeRemoteProperties: true);
+			properties ["file:IsRemoteBuild"] = "true";
+			var result = DotNet.AssertBuild (projectPath, properties, target: "_DetectSdkLocations");
+			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_SayHello", "Mac connection");
+			Assert.That (BinLog.PrintToString (result.BinLogPath), Does.Contain ("Task \"DetectSdkLocations\""), "SDK detection");
+		}
+
+		[Category ("RemoteWindows")]
 		[TestCase (ApplePlatform.iOS, "ios-arm64")]
 		public void TrimmerKeepsParameterNamesWithRemoteMac (ApplePlatform platform, string runtimeIdentifiers)
 		{

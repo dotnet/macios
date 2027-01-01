@@ -153,16 +153,12 @@ steps:
     workingDirectory: "$(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)"
     timeoutInMinutes: 5
 
-  # Make sure we have the right maccore hash checked out before we try to add
-  # the provisioning profiles.
   - bash: |
       set -ex
       time make -C $(Build.SourcesDirectory)/$(BUILD_REPOSITORY_TITLE)/ reset
     name: resetDependencies
     displayName: 'Reset dependencies'
     timeoutInMinutes: 10
-    env:
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken) # needed to checkout AzDo repo dependencies
 
   # funny enough we need these profiles to build the mac tests
   - template: ../common/install-qa-provisioning-profiles.yml

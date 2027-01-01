@@ -3786,7 +3786,8 @@ public partial class Generator : IMemberGatherer {
 		// However we want them even if ImplementsAppearance is true (i.e. the original type needs them)
 		if (!is_appearance) {
 			postget = AttributeManager.GetCustomAttributes<PostGetAttribute> (mi);
-			if (postget.Length == 0 && propInfo is not null)
+			// Reading a property must not keep any values alive, so only apply [PostGet] on the property to the setter.
+			if (postget.Length == 0 && propInfo is not null && IsSetter (mi))
 				postget = AttributeManager.GetCustomAttributes<PostGetAttribute> (propInfo);
 
 			if (postget is not null && postget.Length == 0)
@@ -3891,21 +3892,19 @@ public partial class Generator : IMemberGatherer {
 			GenerateArgumentGCKeepAlives (mi, propInfo);
 		if (disposes.Length > 0)
 			print (sw, disposes.ToString ());
-		if ((body_options & BodyOption.StoreRet) == BodyOption.StoreRet) {
-			// nothing to do
-		} else if ((body_options & BodyOption.CondStoreRet) == BodyOption.CondStoreRet) {
-			// nothing to do
-		} else if ((body_options & BodyOption.MarkRetDirty) == BodyOption.MarkRetDirty) {
-			print ("MarkDirty ();");
-			print ("{0} = ret;", var_name);
+		if (var_name is not null && !mi.ReturnType.IsArray && !minfo.is_bindAs) {
+			// Stop keeping the stored value alive if native code no longer uses it.
+			// Compare handles, because a native object can have more than one managed wrapper.
+			// Arrays are skipped, because the getter creates a new array every time.
+			print ("if (((INativeObject?) {0}).GetHandle () != ret.GetHandle ())", var_name);
+			print ("\t{0} = null;", var_name);
+			print ("GC.KeepAlive ({0});", var_name);
 		}
-
 		if ((postget is not null) && (postget.Length > 0)) {
-			print ("#pragma warning disable 168");
 			for (int i = 0; i < postget.Length; i++) {
-				if (IsDisableForNewRefCount (postget [i], type))
+				var storeMethod = GetPostGetStoreMethod (postget [i], type);
+				if (storeMethod is null)
 					continue;
-
 
 				bool version_check = false;
 				if (CurrentPlatform != PlatformName.MacOSX) {
@@ -3917,8 +3916,8 @@ public partial class Generator : IMemberGatherer {
 						var caller_avail = GetIntroduced (mi, propInfo!) ?? iOSIntroducedDefault;
 						if (caller_avail.Version < postget_avail.Version) {
 							version_check = true;
-							print ("var postget{0} = {4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null;",
-								i,
+							print ("{0} ({4}.UIDevice.CurrentDevice.CheckSystemVersion ({1},{2}) ? {3} : null);",
+								storeMethod,
 								postget_avail.Version!.Major,
 								postget_avail.Version.Minor,
 								postget [i].MethodName,
@@ -3927,9 +3926,8 @@ public partial class Generator : IMemberGatherer {
 					}
 				}
 				if (!version_check)
-					print ("var postget{0} = {1};", i, postget [i].MethodName);
+					print ("{0} ({1});", storeMethod, postget [i].MethodName);
 			}
-			print ("#pragma warning restore 168");
 		}
 
 		if (AttributeManager.HasAttribute<FactoryAttribute> (mi))
@@ -3997,12 +3995,19 @@ public partial class Generator : IMemberGatherer {
 		return GetProperty (@this, ReflectionExtensions.GetBaseType (type, this));
 	}
 
-	bool IsDisableForNewRefCount (PostGetAttribute @this, Type type)
+	static string GetStoreInBackingFieldMethod (PropertyInfo pi)
 	{
-		var p = GetProperty (@this, type);
-		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p);
-		var sem = ea [0].ArgumentSemantic;
-		return (sem != ArgumentSemantic.Assign && sem != ArgumentSemantic.Weak); // also cover UnsafeUnretained
+		return $"Store{pi.Name}InBackingField";
+	}
+
+	// Returns the method that keeps the property's value alive, or null if the value doesn't need to be kept alive.
+	string? GetPostGetStoreMethod (PostGetAttribute @this, Type type)
+	{
+		var p = GetProperty (@this, type) ?? throw new InvalidOperationException ($"Could not find the property '{@this.MethodName}' specified by [PostGet] in '{type.FullName}'.");
+		var ea = AttributeManager.GetCustomAttributes<ExportAttribute> (p) [0];
+		if (!DoesPropertyNeedBackingField (p) || DoesPropertyNeedDirtyCheck (p, ea) || AttributeManager.HasAttribute<StaticAttribute> (p))
+			return null;
+		return GetStoreInBackingFieldMethod (p);
 	}
 
 	public IEnumerable<MethodInfo> GetTypeContractMethods (Type source)
@@ -4334,6 +4339,16 @@ public partial class Generator : IMemberGatherer {
 			if (!minfo.is_static && !is_interface_impl) {
 				instance_fields_to_clear_on_dispose?.Add (var_name);
 			}
+
+			// This is internal so that [PostGet] in subclasses can call it. A subclass may redeclare the property, and thus hide this method.
+			print ("#pragma warning disable 108");
+			print_generated_code ();
+			print ("internal void {0} (object? value)", GetStoreInBackingFieldMethod (pi));
+			print ("{");
+			print ("\tMarkDirty ();");
+			print ("\t{0} = value;", var_name);
+			print ("}");
+			print ("#pragma warning restore 108");
 		}
 
 		if (!WriteDocumentation (pi) && is_appearance)
@@ -4436,16 +4451,8 @@ public partial class Generator : IMemberGatherer {
 						indent++;
 						print ("using (var autorelease_pool = new NSAutoreleasePool ()) {");
 					}
-					if (is_interface_impl || minfo.is_protocol_member || !DoesPropertyNeedBackingField (pi)) {
-						GenerateMethodBody (minfo, getter!, sel, false, null, BodyOption.None, pi);
-					} else if (minfo.is_static) {
-						GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.StoreRet, pi);
-					} else {
-						if (DoesPropertyNeedDirtyCheck (pi, export))
-							GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.CondStoreRet, pi);
-						else
-							GenerateMethodBody (minfo, getter!, sel, false, var_name, BodyOption.MarkRetDirty, pi);
-					}
+					var bodyOptions = is_interface_impl || minfo.is_protocol_member || !DoesPropertyNeedBackingField (pi) ? BodyOption.None : BodyOption.NeedsTempReturn;
+					GenerateMethodBody (minfo, getter!, sel, false, var_name, bodyOptions, pi);
 					if (minfo.is_autorelease) {
 						print ("}");
 						indent--;
@@ -4504,8 +4511,8 @@ public partial class Generator : IMemberGatherer {
 					GenerateMethodBody (minfo, setter!, sel, null_allowed, null, BodyOption.None, pi);
 					if (!minfo.is_static && !is_interface_impl && !minfo.is_protocol_member && DoesPropertyNeedBackingField (pi)) {
 						if (!DoesPropertyNeedDirtyCheck (pi, export)) {
-							print ("\tMarkDirty ();");
-							print ("\t{0} = value;", var_name);
+							// Keep the assigned value alive. The getter must not do this, because that can create a reference cycle.
+							print ("\t{0} (value);", GetStoreInBackingFieldMethod (pi));
 						}
 					}
 				}

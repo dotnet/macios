@@ -995,6 +995,35 @@ namespace Test {
 			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<LocalDelegate>"), "No local model fallback");
 			Assert.That (contents, Does.Not.Contain ("Runtime.GetINativeObject<NSUserActivityDelegate>"), "No imported model fallback");
 			Assert.That (contents, Does.Not.Contain ("does not derive from NSObject"), "Protocol wrappers are accepted");
+
+			var owner = bgen.ApiAssembly.MainModule.Types.Single (v => v.FullName == "WrappedProtocol.DelegateOwner");
+			var constructor = owner.Methods.Single (v => v.IsConstructor && v.Parameters.Count == 2);
+			foreach (var name in new [] { "WeakDelegate", "WeakDataSource" }) {
+				var property = owner.Properties.Single (v => v.Name == name);
+				var storeMethod = owner.Methods.Single (v => v.Name == $"Store{name}InBackingField");
+				Assert.That (storeMethod.Body.Instructions.Any (v => v.OpCode == OpCodes.Stfld && v.Operand is FieldReference field && field.Name == $"__mt_{name}_var"), Is.True, $"{storeMethod.Name} must store the value");
+				bgen.AssertApiCallsMethod (storeMethod, "MarkDirty", $"{storeMethod.Name} must preserve the managed wrapper");
+				var getterStores = property.GetMethod.Body.Instructions.Where (v => v.OpCode == OpCodes.Stfld).ToArray ();
+				Assert.That (getterStores.Select (v => ((FieldReference) v.Operand).Name), Is.EqualTo (new [] { $"__mt_{name}_var" }), $"{name} getter must clear stale values");
+				Assert.That (getterStores [0].Previous.OpCode, Is.EqualTo (OpCodes.Ldnull), $"{name} getter must not cache native values");
+				AssertDoesNotStore (property.GetMethod, $"{name} getter must not cache native values");
+				bgen.AssertApiCallsMethod (property.SetMethod, storeMethod.Name, $"{name} setter must keep managed assignments alive");
+				bgen.AssertApiCallsMethod (constructor, storeMethod.Name, $"PostGet must keep constructor assignments to {name} alive");
+			}
+
+			var postGetProperty = owner.Properties.Single (v => v.Name == "Items");
+			AssertDoesNotStore (postGetProperty.GetMethod, "PostGet on a property must not apply to the getter");
+			bgen.AssertApiCallsMethod (postGetProperty.SetMethod, "StoreWeakDelegateInBackingField", "PostGet on a property must apply to the setter");
+
+			var derivedOwner = bgen.ApiAssembly.MainModule.Types.Single (v => v.FullName == "WrappedProtocol.DerivedDelegateOwner");
+			var derivedConstructor = derivedOwner.Methods.Single (v => v.IsConstructor && v.Parameters.Count == 1 && v.Parameters [0].ParameterType.FullName == "Foundation.NSObject");
+			bgen.AssertApiCallsMethod (derivedConstructor, "StoreWeakDelegateInBackingField", "PostGet must keep the value of an inherited property alive");
+
+			static void AssertDoesNotStore (MethodDefinition method, string message)
+			{
+				var calls = method.Body.Instructions.Select (v => v.Operand).OfType<MethodReference> ().Select (v => v.Name);
+				Assert.That (calls, Has.None.EndsWith ("InBackingField"), message);
+			}
 		}
 
 		[Test]

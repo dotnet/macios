@@ -16,8 +16,19 @@ namespace WrappedProtocol {
 
 	[BaseType (typeof (NSObject))]
 	interface DelegateOwner {
+		[Export ("initWithDelegate:dataSource:")]
+		[PostGet ("WeakDelegate"), PostGet ("WeakDataSource")]
+		NativeHandle Constructor (NSObject @delegate, NSObject dataSource);
+
 		[NullAllowed, Export ("delegate", ArgumentSemantic.Weak)]
 		NSObject WeakDelegate { get; set; }
+
+		[NullAllowed, Export ("dataSource", ArgumentSemantic.Assign)]
+		NSObject WeakDataSource { get; set; }
+
+		[NullAllowed, Export ("items", ArgumentSemantic.Copy)]
+		[PostGet ("WeakDelegate")]
+		NSObject [] Items { get; set; }
 
 		[NullAllowed, Wrap ("WeakDelegate")]
 		INSUserActivityDelegate Delegate { get; set; }
@@ -42,5 +53,12 @@ namespace WrappedProtocol {
 
 		[Static, NullAllowed, Wrap ("WeakSharedDelegate")]
 		INSUserActivityDelegate SharedDelegate { get; set; }
+	}
+
+	[BaseType (typeof (DelegateOwner))]
+	interface DerivedDelegateOwner {
+		[Export ("initWithDerivedDelegate:")]
+		[PostGet ("WeakDelegate")]
+		NativeHandle Constructor (NSObject @delegate);
 	}
 }

@@ -69,7 +69,7 @@ namespace ObjCRuntime {
 <# foreach (var d in delegates.NotOnlyDynamic) { #>
 <#
 	if (d.SkipManagedStaticRegistrar) {
-		Write ("\t\t\tif (!Runtime.IsManagedStaticRegistrar && !Runtime.IsTrimmableStaticRegistrar) {\n\t");
+		Write ("\t\t\tif ((!Runtime.IsManagedStaticRegistrar && !Runtime.IsTrimmableStaticRegistrar) || DynamicRegistrationSupported) {\n\t");
 	}
 #>
 			options->Delegates-><#= d.SimpleEntryPoint #> = (IntPtr) (void *) <#= d.UnmanagedDelegateCast #> &<#= d.SimpleEntryPoint #>;

@@ -1313,6 +1313,19 @@ namespace Xamarin.Linker {
 			return attribute;
 		}
 
+		void EmitNativeEnumConversion (MethodDefinition method, ILProcessor il, TypeReference type, bool toManaged)
+		{
+			var value = il.Body.AddVariable (method.Module.TypeSystem.UInt64);
+			il.Emit (OpCodes.Conv_U8);
+			il.Emit (OpCodes.Stloc, value);
+			il.Emit (OpCodes.Ldtoken, type);
+			il.Emit (OpCodes.Call, abr.Type_GetTypeFromHandle);
+			il.Emit (OpCodes.Ldloc, value);
+			il.EmitLdc (toManaged);
+			EnsureVisible (method, abr.Runtime_ConvertNativeEnumValue);
+			il.Emit (OpCodes.Call, abr.Runtime_ConvertNativeEnumValue);
+		}
+
 		// This emits a conversion between the native and the managed representation of a parameter or return value,
 		// and returns the corresponding native type. The returned nativeType will (must) be a blittable type.
 		bool EmitConversion (MethodDefinition method, ILProcessor il, TypeReference type, bool toManaged, int parameter, [NotNullWhen (true)] out TypeReference? nativeType, List<Instruction> postProcessing, bool isOutParameter = false, int nativeParameterIndex = -1)
@@ -1351,6 +1364,12 @@ namespace Xamarin.Linker {
 			}
 
 			if (type.IsValueType) {
+				if (StaticRegistrar.HasNativeEnumConversion (type)) {
+					EmitNativeEnumConversion (method, il, type, toManaged);
+					nativeType = type;
+					return true;
+				}
+
 				if (type.Is ("System", "Boolean")) {
 					// no conversion necessary either way
 					nativeType = abr.System_Byte;
@@ -1393,6 +1412,46 @@ namespace Xamarin.Linker {
 					}
 
 					if (elementType.IsValueType) {
+						if (StaticRegistrar.HasNativeEnumConversion (elementType)) {
+							var value = il.Body.AddVariable (elementType);
+							var nullPointer = il.Create (OpCodes.Nop);
+							var converted = il.Create (OpCodes.Nop);
+							if (isOutParameter)
+								il.EmitLoadArgument (nativeParameterIndex);
+							il.Emit (OpCodes.Dup);
+							il.Emit (OpCodes.Brfalse, nullPointer);
+							if (!isOutParameter) {
+								il.Emit (OpCodes.Ldind_I8);
+								EmitNativeEnumConversion (method, il, elementType, true);
+								il.Emit (OpCodes.Stloc, value);
+							} else {
+								il.Emit (OpCodes.Pop);
+							}
+							il.Emit (OpCodes.Ldloca, value);
+							il.Emit (OpCodes.Br, converted);
+							il.Append (nullPointer);
+							var asRef = new GenericInstanceMethod (abr.CurrentAssembly.MainModule.ImportReference (abr.Unsafe_AsRef));
+							asRef.GenericArguments.Add (elementType);
+							il.Emit (OpCodes.Call, asRef);
+							il.Append (converted);
+							var conversion = abr.Runtime_ConvertNativeEnumValue;
+							EnsureVisible (method, conversion);
+							var skipCopyback = il.Create (OpCodes.Nop);
+							postProcessing.Add (il.CreateLoadArgument (nativeParameterIndex));
+							postProcessing.Add (il.Create (OpCodes.Brfalse, skipCopyback));
+							postProcessing.Add (il.CreateLoadArgument (nativeParameterIndex));
+							postProcessing.Add (il.Create (OpCodes.Ldtoken, elementType));
+							postProcessing.Add (il.Create (OpCodes.Call, abr.Type_GetTypeFromHandle));
+							postProcessing.Add (il.Create (OpCodes.Ldloc, value));
+							postProcessing.Add (il.Create (OpCodes.Conv_U8));
+							postProcessing.Add (il.CreateLdc (false));
+							postProcessing.Add (il.Create (OpCodes.Call, conversion));
+							postProcessing.Add (il.Create (OpCodes.Stind_I8));
+							postProcessing.Add (skipCopyback);
+							nativeType = new PointerType (elementType);
+							return true;
+						}
+
 						// call !!0& [System.Runtime]System.Runtime.CompilerServices.Unsafe::AsRef<int32>(void*)
 						var mr = new GenericInstanceMethod (abr.CurrentAssembly.MainModule.ImportReference (abr.Unsafe_AsRef));
 						if (isOutParameter)

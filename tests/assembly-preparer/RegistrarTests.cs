@@ -7,6 +7,28 @@ using Xamarin.Linker;
 namespace AssemblyPreparerTests;
 
 public class RegistrarTests : BaseClass {
+	[Test]
+	public void StaticRegistrarDoesNotConvertEnumPointers ()
+	{
+		var code = """
+			using AppKit;
+			using Foundation;
+
+			class Consumer : NSObject {
+				[Export ("consume:")]
+				public unsafe void Consume (NSImageInterpolation* value) {}
+			}
+			""";
+		using var preparer = CreatePreparer (ApplePlatform.MacOSX, p => p.Registrar = RegistrarMode.Static,
+			code, out _, extraCsproj: "<PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>");
+		AssertPrepare (preparer);
+		new RegistrarStep ().Process (preparer.Configuration.DerivedLinkContext);
+
+		var registrar = File.ReadAllText (Path.Combine (preparer.Configuration.CacheDirectory, "registrar.mm"));
+		Assert.That (registrar, Does.Contain ("consume:"), "Exported callback");
+		Assert.That (registrar, Does.Not.Contain ("xamarin_convert_native_enum_value"), "Enum pointer is not a scalar enum");
+	}
+
 	[TestCase ("", "", true)]
 	[TestCase ("", ".0", true)]
 	[TestCase ("", ".0.0", true)]

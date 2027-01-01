@@ -18,6 +18,18 @@ public static class LibTest {
 }
 
 namespace Bindings.Test {
+	[StructLayout (LayoutKind.Sequential)]
+	public readonly record struct SmartEnumPair {
+		public readonly long First;
+		public readonly long Second;
+
+		public SmartEnumPair (long first, long second)
+		{
+			First = first;
+			Second = second;
+		}
+	}
+
 	public static class CFunctions {
 		[DllImport ("__Internal")]
 		public static extern int theUltimateAnswer ();

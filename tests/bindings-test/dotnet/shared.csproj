@@ -99,6 +99,7 @@
       <Link>libframework.h</Link>
     </None>
     <TestLibrariesInput Include="$(TestLibrariesDirectory)\libframework.m" />
+    <TestLibrariesInput Include="$(TestLibrariesDirectory)\libtest.m" />
     <TestLibrariesOutput Include="$(TestLibrariesDirectory)\.libs\libtest.xcframework\Info.plist" />
   </ItemGroup>
 

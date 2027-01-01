@@ -116,6 +116,23 @@ public sealed class Test1 {{
 					Assert.That (fallbackReports, Has.Length.EqualTo (1), "The temporary results directory should contain a new TRX report.");
 					Assert.That (Directory.GetDirectories (appBundle, "TestResults", SearchOption.AllDirectories), Is.Empty, "Results must not be written inside the app bundle.");
 					File.Delete (fallbackReports [0]);
+
+					File.WriteAllText (mainFile, main);
+					File.WriteAllText (testFile, $@"namespace {template};
+
+[TestClass]
+public sealed class Test1 {{
+	[TestMethod]
+	public async Task ThrowsOnTheMainThread ()
+	{{
+		NSRunLoop.Main.BeginInvokeOnMainThread (() => throw new InvalidOperationException (""Unhandled on the main thread""));
+		await Task.Delay (TimeSpan.FromSeconds (5));
+	}}
+}}
+");
+					var crashResult = Execution.RunAsync (DotNet.Executable, testArgs, env, Console.Out, workingDirectory: outputDir, timeout: TimeSpan.FromMinutes (10)).Result;
+					Assert.That (crashResult.ExitCode, Is.Not.EqualTo (0), $"An unhandled exception on the main thread must fail the run:\n{crashResult.Output.MergedOutput}");
+					Assert.That (crashResult.Output.MergedOutput, Does.Contain ("Unhandled on the main thread"), "The exception should be printed.");
 				}
 			} finally {
 				if (device is not null)

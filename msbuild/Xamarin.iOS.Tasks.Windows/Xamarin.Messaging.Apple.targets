@@ -3,6 +3,9 @@
 	<Import Project="$(MSBuildThisFileDirectory)Xamarin.Messaging.targets" Condition="'$(MessagingBuildTargetsImported)' != 'true'" />
 
 	<PropertyGroup>
+		<!-- Defer the default for libraries that only need a Mac if they have XcodeProject items. -->
+		<IsRemoteBuild Condition="'$(IsRemoteBuild)' == '' And ('$(BundleOriginalResources)' != 'true' Or '$(_CanOutputAppBundle)' == 'true')">True</IsRemoteBuild>
+
 		<RebuildDependsOn>
 			EvaluateRemoteBuild;
 			$(RebuildDependsOn);
@@ -17,10 +20,10 @@
 		</BuildDependsOn>
 	</PropertyGroup>
 	
-	<Target Name="EvaluateRemoteBuild">
-		<PropertyGroup>
-			<IsRemoteBuild>True</IsRemoteBuild>
-			<IsRemoteBuild Condition="'$(BundleOriginalResources)' == 'true' And '$(_CanOutputAppBundle)' != 'true' And '@(XcodeProject->Count())' == '0'">False</IsRemoteBuild>
+	<Target Name="EvaluateRemoteBuild" BeforeTargets="EnsureMacConnection">
+		<PropertyGroup Condition="'$(IsRemoteBuild)' == ''">
+			<IsRemoteBuild Condition="'@(XcodeProject->Count())' != '0'">True</IsRemoteBuild>
+			<IsRemoteBuild Condition="'$(IsRemoteBuild)' == ''">False</IsRemoteBuild>
 		</PropertyGroup>
 	</Target>
 

@@ -188,7 +188,19 @@ namespace Xamarin.Tests {
 			BindingXcFrameworksProjectImpl (platform, platformSpecificXcframework, compressedXcframework, AddRemoteProperties ());
 		}
 
-		void BindingXcFrameworksProjectImpl (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework, Dictionary<string, string>? properties = null)
+		[Test]
+		[Category ("RemoteWindows")]
+		public void BindingXcFrameworksProjectOnRemoteWindowsWithIsRemoteBuild ()
+		{
+			Configuration.IgnoreIfNotOnWindows ();
+			var properties = AddRemoteProperties ();
+			properties ["file:IsRemoteBuild"] = "true";
+			var result = BindingXcFrameworksProjectImpl (ApplePlatform.iOS, platformSpecificXcframework: true, compressedXcframework: true, properties: properties);
+			var targets = BinLog.GetAllTargets (result.BinLogPath).Where (v => !v.Skipped).Select (v => v.TargetName);
+			Assert.That (targets, Does.Contain ("_SayHello"), "Ran the Mac connection target");
+		}
+
+		ExecutionResult BindingXcFrameworksProjectImpl (ApplePlatform platform, bool platformSpecificXcframework, bool compressedXcframework, Dictionary<string, string>? properties = null)
 		{
 			var project = "bindings-xcframework-test";
 			var assemblyName = "bindings-framework-test";
@@ -219,7 +231,7 @@ namespace Xamarin.Tests {
 			if (compressedXcframework)
 				properties ["UseZippedXcframework"] = "true";
 
-			DotNet.AssertPack (project_path, properties, msbuildParallelism: false);
+			var result = DotNet.AssertPack (project_path, properties, msbuildParallelism: false);
 
 			string nupkg;
 			if (Configuration.IsBuildingRemotely) {
@@ -304,6 +316,7 @@ namespace Xamarin.Tests {
 			expectedZipFiles.Sort ();
 
 			Assert.That (files.OrderBy (v => v), Is.EqualTo (expectedZipFiles), "nupkg");
+			return result;
 		}
 
 		[Test]

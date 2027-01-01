@@ -95,7 +95,7 @@ using (TextWriter writer = new StreamWriter (outputPath)) {
 			writer.WriteLine ($"				\"Microsoft.{platform}.Runtime.{rid}.{currentApiVersion}\",");
 		}
 	}
-	foreach (var dotnetVersion in sortedAllApiVersions) {
+	foreach (var dotnetVersion in sortedAllApiVersions.Where (v => v.Major < 12)) {
 		writer.WriteLine ($"				\"Microsoft.NET.Runtime.MonoTargets.Sdk.net{dotnetVersion.Major}\",");
 		if (platform != "macOS") {
 			// Runtime targets import every compiler SDK on macOS, including for CoreCLR and arm64-only builds.

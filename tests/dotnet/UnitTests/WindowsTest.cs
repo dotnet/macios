@@ -334,6 +334,7 @@ namespace Xamarin.Tests {
 			Clean (projectPath);
 
 			var properties = GetDefaultProperties (includeRemoteProperties: true);
+			properties ["BundleOriginalResources"] = "true";
 			properties ["file:IsRemoteBuild"] = "true";
 			var result = DotNet.AssertBuild (projectPath, properties, target: "_DetectSdkLocations");
 			AssertTargetExecuted (BinLog.GetAllTargets (result.BinLogPath), "_SayHello", "Mac connection");

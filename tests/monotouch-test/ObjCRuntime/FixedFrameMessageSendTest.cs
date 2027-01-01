@@ -8,7 +8,7 @@ using CoreFoundation;
 namespace MonoTouchFixtures.ObjCRuntime {
 
 	// These message sends are rewritten to use the shared fixed-frame trampoline when the test assembly is trimmed
-	// on arm64 (see OptimizeObjCMsgSendStep). The native methods return a string with all their arguments, so
+	// on arm64 (see OptimizeObjCMsgSendStep). Most native methods return a string with all their arguments, so
 	// any argument the trampoline copies to the wrong stack location shows up as a mismatch.
 	[TestFixture]
 	[Preserve (AllMembers = true)]
@@ -21,6 +21,11 @@ namespace MonoTouchFixtures.ObjCRuntime {
 		[StructLayout (LayoutKind.Sequential)]
 		struct Hfa {
 			public float A, B, C;
+		}
+
+		[StructLayout (LayoutKind.Sequential)]
+		struct Large {
+			public long A, B, C;
 		}
 
 		[StructLayout (LayoutKind.Sequential)]
@@ -45,6 +50,12 @@ namespace MonoTouchFixtures.ObjCRuntime {
 
 		[DllImport (LIBOBJC, EntryPoint = "objc_msgSendSuper")]
 		static extern unsafe IntPtr SendSuperFloats (Super* super, IntPtr selector, double d0, double d1, double d2, double d3, double d4, double d5, double d6, double d7, long a0, long a1, long a2, long a3, long a4, long a5, Hfa hfa, float f, long l0, long l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9, double d);
+
+		[DllImport (LIBOBJC, EntryPoint = "objc_msgSend")]
+		static extern Large SendLarge (IntPtr receiver, IntPtr selector, long a0, long a1, long a2, long a3, long a4, long a5, long a6, long a7);
+
+		[DllImport (LIBOBJC, EntryPoint = "objc_msgSendSuper")]
+		static extern unsafe Large SendSuperLarge (Super* super, IntPtr selector, long a0, long a1, long a2, long a3, long a4, long a5, long a6, long a7);
 
 		const string TinyExpected = "1 2 3 4 5 6 11 22 33 44 -555 666666 77";
 		const string FloatsExpected = "1.5 2.5 3.5 4.5 5.5 6.5 7.5 8.5 1 2 3 4 5 6 10.25 20.5 30.75 40.125 11 12 13 14 15 16 17 18 19 20 99.5";
@@ -93,6 +104,22 @@ namespace MonoTouchFixtures.ObjCRuntime {
 				Assert.That (CFString.FromHandle (direct), Is.EqualTo (FloatsExpected), "objc_msgSend");
 				var viaSuper = SendSuperFloats (&super, selector, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 1, 2, 3, 4, 5, 6, hfa, 40.125f, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 99.5);
 				Assert.That (CFString.FromHandle (viaSuper), Is.EqualTo (FloatsExpected), "objc_msgSendSuper");
+			});
+		}
+
+		[Test]
+		public unsafe void IndirectStructReturn ()
+		{
+			// x64 returns this struct with objc_msgSend_stret, and the optimization only applies to arm64.
+			if (!TestRuntime.IsARM64)
+				Assert.Ignore ("This test only runs on arm64.");
+
+			var selector = Selector.GetHandle ("largeReturn:a1:a2:a3:a4:a5:a6:a7:");
+			Run ((instance, super) => {
+				var direct = SendLarge (instance, selector, 1, 2, 3, 4, 5, 6, 7, 8);
+				Assert.That ((direct.A, direct.B, direct.C), Is.EqualTo ((10L, 11L, 7008L)), "objc_msgSend");
+				var viaSuper = SendSuperLarge (&super, selector, 1, 2, 3, 4, 5, 6, 7, 8);
+				Assert.That ((viaSuper.A, viaSuper.B, viaSuper.C), Is.EqualTo ((10L, 11L, 7008L)), "objc_msgSendSuper");
 			});
 		}
 	}

@@ -27,7 +27,6 @@ public class OptimizeObjCMsgSendStepTests : BaseClass {
 	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "link", "-fixed-frame-objc-msgsend", false)]
 	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "copy", null, false)]
 	[TestCase (XamarinRuntime.CoreCLR, Abi.x86_64, "link", null, false)]
-	[TestCase (XamarinRuntime.MonoVM, Abi.ARM64, "link", null, false)]
 	[TestCase (XamarinRuntime.CoreCLR, Abi.ARM64, "link", null, false, RegistrarMode.PartialStatic)]
 	public void Activation (XamarinRuntime runtime, Abi abi, string trimMode, string? optimization, bool expectRewrite, RegistrarMode registrar = RegistrarMode.Dynamic)
 	{

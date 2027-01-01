@@ -14,4 +14,8 @@
 	<ItemGroup>
 		<Compile Include="../*.cs" />
 	</ItemGroup>
+
+	<ItemGroup Condition="'$(AdditionalDefineConstants)' == 'BIND_INIT_ONLY_PROPERTY'">
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+	</ItemGroup>
 </Project>

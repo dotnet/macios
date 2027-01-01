@@ -22,7 +22,7 @@ namespace ClassKit {
 		PassFail,
 		/// <summary>Indicates an activity that results in a yes or no value</summary>
 		YesNo,
-		/// <summary>To be added.</summary>
+		/// <summary>Indicates that the binary value means correct or incorrect.</summary>
 		CorrectIncorrect,
 	}
 
@@ -62,8 +62,10 @@ namespace ClassKit {
 		Audio,
 		/// <summary>Indicates a context for a video.</summary>
 		Video,
+		/// <summary>Indicates a context for a course.</summary>
 		[iOS (13, 4)]
 		Course,
+		/// <summary>Indicates a custom context type. Use <see cref="ClassKit.CLSContext.CustomTypeName" /> to give it a user-visible name.</summary>
 		[iOS (13, 4)]
 		Custom,
 	}
@@ -93,6 +95,7 @@ namespace ClassKit {
 		InvalidUpdate,
 		/// <summary>More than one error occurred, so the topmost error has an underlying error or errors.</summary>
 		PartialFailure,
+		/// <summary>The operation failed because the user's Managed Apple Account credentials are invalid.</summary>
 		InvalidAccountCredentials,
 	}
 
@@ -125,6 +128,7 @@ namespace ClassKit {
 		[Field ("CLSContextTopicHealthAndFitness")]
 		HealthAndFitness,
 		// CLSContext.Topic should be nullable, thus we should add a null option
+		/// <summary>Indicates that no topic is set.</summary>
 		[Field (null)]
 		None = 1000,
 	}
@@ -231,6 +235,8 @@ namespace ClassKit {
 		[Export ("progress")]
 		double Progress { get; set; }
 
+		/// <summary>Gets the duration.</summary>
+		/// <value>The duration, in seconds.</value>
 		[Export ("duration")]
 		double Duration { get; }
 

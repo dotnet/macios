@@ -27,7 +27,7 @@ parameters:
 - name: macOSName  # comes from the build agent demand named macOS.Name
   displayName: Name of the version of macOS to use for the Address Sanitizer run
   type: string
-  default: 'Tahoe'
+  default: 'GoldenGate'
 
 resources:
   repositories:
@@ -147,6 +147,7 @@ stages:
         onefuzzOSes: azurelinux3
       env:
         onefuzzDropDirectory: $(Pipeline.Workspace)/fuzzing
+        # OneFuzz uses the job token to authenticate uploads to its drop service.
         SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
 # Builds the macOS and Mac Catalyst SDKs with Address Sanitizer, and runs

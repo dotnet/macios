@@ -5,32 +5,32 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration of known document types. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.DocumentType" /> property.</summary>
 	public enum NSDocumentType {
-		/// <summary>To be added.</summary>
+		/// <summary>The document type is unknown.</summary>
 		Unknown = -1,
-		/// <summary>To be added.</summary>
+		/// <summary>Plain text.</summary>
 		PlainText,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format (RTF).</summary>
 		RTF,
-		/// <summary>To be added.</summary>
+		/// <summary>Rich Text Format with attachments (RTFD).</summary>
 		RTFD,
-		/// <summary>To be added.</summary>
+		/// <summary>HTML.</summary>
 		HTML,
-		/// <summary>To be added.</summary>
+		/// <summary>The classic Mac OS SimpleText format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		MacSimpleText,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word document format (<c>.doc</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		DocFormat,
-		/// <summary>To be added.</summary>
+		/// <summary>Microsoft Word XML format (WordML).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WordML,
-		/// <summary>To be added.</summary>
+		/// <summary>Office Open XML format (<c>.docx</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OfficeOpenXml,
-		/// <summary>To be added.</summary>
+		/// <summary>Web archive format.</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		WebArchive,
-		/// <summary>To be added.</summary>
+		/// <summary>OpenDocument text format (<c>.odt</c>).</summary>
 		[NoiOS, NoTV, NoMacCatalyst]
 		OpenDocument,
 	}
@@ -39,9 +39,9 @@ namespace Foundation {
 	// Utility enum, ObjC uses NSString
 	/// <summary>An enumeration that specifies how a document is being viewed. Used with the <see cref="Foundation.NSAttributedStringDocumentAttributes.ViewMode" /> property.</summary>
 	public enum NSDocumentViewMode {
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in normal view mode.</summary>
 		Normal,
-		/// <summary>To be added.</summary>
+		/// <summary>Displays the document in page layout mode.</summary>
 		PageLayout,
 
 	}
@@ -59,15 +59,15 @@ namespace Foundation {
 		Common,
 
 #if MONOMAC
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while waiting for a reply on an <c>NSConnection</c>.</summary>
 		[Field ("NSConnectionReplyMode")]
 		ConnectionReply = 2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while running a modal panel.</summary>
 		[Field ("NSModalPanelRunLoopMode", "AppKit")]
 		ModalPanel,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The mode used while tracking events modally, such as during a mouse drag.</summary>
 		[Field ("NSEventTrackingRunLoopMode", "AppKit")]
 		EventTracking,
 #else
@@ -77,26 +77,26 @@ namespace Foundation {
 		UITracking = 100,
 #endif
 		// If it is not part of these enumerations
-		/// <summary>To be added.</summary>
+		/// <summary>A run loop mode that is not represented by another value of this enumeration.</summary>
 		[Field (null)]
 		Other = 1000,
 	}
 
 	/// <summary>Enumerates download status values.</summary>
 	public enum NSItemDownloadingStatus {
-		/// <summary>To be added.</summary>
+		/// <summary>The downloading status is unknown.</summary>
 		[Field (null)]
 		Unknown = -1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The local copy of the item is the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusCurrent")]
 		Current,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A local copy of the item exists, but it may not be the most recent version.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusDownloaded")]
 		Downloaded,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The item has not been downloaded.</summary>
 		[Field ("NSMetadataUbiquitousItemDownloadingStatusNotDownloaded")]
 		NotDownloaded,
 	}

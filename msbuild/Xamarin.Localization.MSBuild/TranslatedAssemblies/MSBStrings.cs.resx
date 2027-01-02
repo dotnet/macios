@@ -414,7 +414,7 @@
         <value>Zadanému zřizovacímu profilu {0} neodpovídají žádné podpisové identity {1}.</value>
     </data>
   <data name="MultipleProvisioningProfiles" xml:space="preserve">
-        <value>Found {0} provisioning profiles matching the name '{1}'. Set the CodesignProvision property to the UUID of the intended profile instead: '{2}'.</value>
+        <value>Našly se {0} zřizovací profily odpovídající názvu '{1}'. Místo toho nastavte vlastnost CodesignProvision na UUID požadovaného profilu: '{2}'.</value>
         <comment>{0} is the number of matching profiles, {1} is the provisioning profile name, and {2} is a list of matching profile UUIDs.</comment>
     </data>
   <data name="E0146" xml:space="preserve">
@@ -537,7 +537,7 @@
         </comment>
     </data>
   <data name="E0175a" xml:space="preserve">
-        <value>The xcframework '{0}' does not support the requested architectures '{1}' for platform '{2}' and platform variant '{3}'. Supported architectures: '{4}'. Contact the vendor of the xcframework to obtain a version that supports these architectures.</value>
+        <value>'{0}' xcframework nepodporuje požadované architektury '{1}' pro '{2}' platformy a varianty platformy '{3}'. Podporované architektury: '{4}' Obraťte se na dodavatele xcframework a získejte verzi, která podporuje tyto architektury.</value>
     </data>
   <data name="W0176" xml:space="preserve">
         <value>Konfliktní možnosti {0} a {1}. {1} se bude ignorovat.</value>
@@ -1330,11 +1330,11 @@
 {0} - The stack trace of the offending call.</comment>
     </data>
   <data name="W7179" xml:space="preserve">
-        <value>Metadata {0} pro nativní odkaz {1} v balíčku prostředků vazby {2} se ignorují: tato metadata se vypočítávají při sestavení a nelze je nastavit v manifestu balíčku prostředků vazby.</value>
+        <value>Ignoring the metadata '{0}' for the native reference '{1}' in '{2}': this metadata is computed by the build and can't be set in a native reference manifest.</value>
         <comment>Shown when a binding resource package's manifest contains build-controlled path/layout/identity metadata that isn't allowed to be set from a manifest.
 {0} - The name of the metadata (e.g. "RelativePath").
 {1} - The name of the native reference (e.g. "libfoo.dylib").
-{2} - The path to the binding resource package.</comment>
+{2} - The path to the binding resource package or native library manifest.</comment>
     </data>
   <data name="E7180" xml:space="preserve">
         <value>Nativní odkaz {0} v balíčku prostředků vazby {1} je neplatný: název musí být relativní cesta bez segmentů ..</value>
@@ -1631,6 +1631,12 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
         <comment>Shown when the partial-static registrar disables trimming of the platform assembly.
 {0} - The name of the platform assembly. Do not translate 'partial-static'.</comment>
     </data>
+  <data name="W7278" xml:space="preserve">
+        <value>The referenced project '{0}' is an executable. Resources from executable projects will not be included in the app bundle. Reference a class library instead, or set 'WarnOnExecutableProjectReferences' to 'false' to disable this warning.</value>
+        <comment>Shown when referencing an executable project instead of a class library.
+{0} - The path to the referenced project.
+WarnOnExecutableProjectReferences is an MSBuild property name and must not be translated.</comment>
+    </data>
   <data name="W7279" xml:space="preserve">
         <value>Extrahovaný soubor nebo adresář „{0}“ se nepodařilo najít.</value>
         <comment>{0}: extracted resource path.</comment>
@@ -1656,5 +1662,21 @@ Do not translate NativeReference, Kind, Framework, LinkerArgument, .framework, o
     </data>
   <data name="E7294" xml:space="preserve">
         <value>Neplatná hodnota pro MtouchHttpClientHandler ({0}), musí být buď NSUrlSessionHandler, nebo CFNetworkHandler (nebo vůbec nenastavená).</value>
+    </data>
+  <data name="E7295" xml:space="preserve">
+        <value>Balíček „{0}“ povoluje zabezpečený modul runtime s ad hoc podepisováním a obsahuje nativní kód v balíčku („{1}“). Ověření knihoven v zabezpečeném modulu runtime vyžaduje, aby aplikace a nativní kód v balíčku měly stejné ID týmu odvozené z certifikátu, které ad hoc podpisy neposkytují. Nastavte „CodesignKey“ na platnou podpisovou identitu Apple.</value>
+        <comment>Shown when a hardened-runtime bundle uses ad-hoc signing and contains native libraries subject to library validation.
+{0} - The app or extension bundle.
+{1} - A bundled native library or framework.
+CodesignKey and Team ID should not be translated.</comment>
+    </data>
+  <data name="E7299" xml:space="preserve">
+        <value>The native library manifest '{0}' must have a BindingAssembly root element that contains exactly one NativeReference named '{1}'.</value>
+        <comment>{0} - The path to the native library manifest.
+{1} - The filename of the native library.</comment>
+    </data>
+  <data name="E7300" xml:space="preserve">
+        <value>Building XcodeProject items requires a connection to a Mac.</value>
+        <comment>XcodeProject is an MSBuild item name and should not be translated.</comment>
     </data>
 </root>

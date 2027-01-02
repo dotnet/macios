@@ -64,7 +64,7 @@
 		<_RuntimeFrameworkVersion Condition="'$(CUSTOM_DOTNET_VERSION)' != ''">$(CUSTOM_DOTNET_VERSION)</_RuntimeFrameworkVersion>
 	</PropertyGroup>
 
-	<ItemGroup Condition="'$(DisableImplicitFrameworkReferences)' != 'true'">
+	<ItemGroup Condition="'$(DisableImplicitFrameworkReferences)' != 'true' And '$(UsingApplePackageSdk)' != 'true'">
 		<FrameworkReference Include="Microsoft.$(_PlatformName)" IsImplicitlyDefined="true" Pack="false" PrivateAssets="All" />
 		<FrameworkReference Include="Microsoft.$(_PlatformName).Runtimes" IsImplicitlyDefined="true" Pack="false" PrivateAssets="All" />
 	</ItemGroup>

@@ -24,30 +24,29 @@ using System.Runtime.CompilerServices;
 using CoreFoundation;
 
 namespace SearchKit {
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies the type of a SearchKit index.</summary>
+	/// <remarks>Pass a value of this type to <see cref="SKIndex.CreateWithUrl" /> or <see cref="SKIndex.CreateWithMutableData" />.</remarks>
 	public enum SKIndexType {
-		/// <summary>To be added.</summary>
+		/// <summary>The index type is unknown.</summary>
 		Unknown,
-		/// <summary>To be added.</summary>
+		/// <summary>An inverted index, which maps terms to documents.</summary>
 		Inverted,
-		/// <summary>To be added.</summary>
+		/// <summary>A vector index, which maps documents to terms.</summary>
 		Vector,
-		/// <summary>To be added.</summary>
+		/// <summary>An index with the capabilities of both an inverted index and a vector index.</summary>
 		InvertedVector,
 	};
 
-	/// <summary>To be added.</summary>
-	///     <remarks>To be added.</remarks>
+	/// <summary>Specifies options for a search created with <see cref="SKIndex.Search" />.</summary>
 	[Flags]
 	public enum SKSearchOptions {
-		/// <summary>To be added.</summary>
+		/// <summary>The default search options.</summary>
 		Default = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Relevance scores are not computed, which makes the search faster.</summary>
 		NoRelevanceScores = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>A space in the query means OR instead of AND.</summary>
 		SpaceMeansOr = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Finds documents similar to the query text.</summary>
 		FindSimilar = 1 << 2,
 	}
 
@@ -64,6 +63,12 @@ namespace SearchKit {
 		[DllImport (Constants.SearchKitLibrary)]
 		unsafe extern static byte SKSearchFindMatches (IntPtr handle, nint maxCount, IntPtr ids, IntPtr scores, double time, nint* foundCount);
 
+		/// <summary>Finds matching documents within the specified time limit.</summary>
+		/// <param name="maxCount">The maximum number of matches to return.</param>
+		/// <param name="ids">The array in which to store matching document identifiers.</param>
+		/// <param name="waitTime">The maximum time, in seconds, to spend searching.</param>
+		/// <param name="foundCount">On return, the number of matches found.</param>
+		/// <returns>Whether the search can return more matches.</returns>
 		public bool FindMatches (nint maxCount, ref nint [] ids, double waitTime, out nint foundCount)
 		{
 			if (ids is null)
@@ -82,6 +87,13 @@ namespace SearchKit {
 			}
 		}
 
+		/// <summary>Finds matching documents and their relevance scores within the specified time limit.</summary>
+		/// <param name="maxCount">The maximum number of matches to return.</param>
+		/// <param name="ids">The array in which to store matching document identifiers.</param>
+		/// <param name="scores">The array in which to store relevance scores, or <see langword="null" /> to omit scores.</param>
+		/// <param name="waitTime">The maximum time, in seconds, to spend searching.</param>
+		/// <param name="foundCount">On return, the number of matches found.</param>
+		/// <returns>Whether the search can return more matches.</returns>
 		public bool FindMatches (nint maxCount, ref nint [] ids, ref float []? scores, double waitTime, out nint foundCount)
 		{
 			if (ids is null)

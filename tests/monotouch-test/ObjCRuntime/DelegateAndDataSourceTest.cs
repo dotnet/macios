@@ -68,7 +68,7 @@ namespace Xamarin.Mac.Tests {
 									dataSource.SetValue (instance, null, null);
 								}
 							}
-						} catch (NotSupportedException e) when (e.Message.Contains ("This object cannot be invoked because no code was generated for it")) {
+						} catch (NotSupportedException e) when (e.Message.Contains ("This object cannot be invoked because no code was generated for it") || e.Message.Contains ("Object_NotInvokable")) { // The message is a resource key if UseSystemResourceKeys=true
 							Console.WriteLine ($"Not testing {t.FullName}, because it's been partially trimmed away.");
 						} catch (TargetInvocationException e) {
 							failingTypes.Add (t, e.InnerException.Message);

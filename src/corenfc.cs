@@ -21,11 +21,17 @@ namespace CoreNFC {
 		UnsupportedFeature = 1,
 		/// <summary>The session violated a security protocol.</summary>
 		SecurityViolation,
+		/// <summary>An input parameter is invalid.</summary>
 		InvalidParameter,
+		/// <summary>The length of an input parameter, such as the size of a data container, is invalid.</summary>
 		InvalidParameterLength,
+		/// <summary>A parameter value is outside the acceptable range.</summary>
 		ParameterOutOfBound,
+		/// <summary>The NFC radio is disabled.</summary>
 		RadioDisabled = 6,
+		/// <summary>The current system settings or hardware configuration aren't eligible to use the requested reader service.</summary>
 		Ineligible = 7,
+		/// <summary>The user hasn't yet accepted or declined the app's request to use the selected service.</summary>
 		AccessNotAccepted = 8,
 
 		/// <summary>The connection to the tag was lost.</summary>
@@ -34,8 +40,11 @@ namespace CoreNFC {
 		ReaderTransceiveErrorRetryExceeded,
 		/// <summary>The tag responded with an error message.</summary>
 		ReaderTransceiveErrorTagResponseError,
+		/// <summary>The session was already invalidated.</summary>
 		ReaderTransceiveErrorSessionInvalidated,
+		/// <summary>The tag isn't connected.</summary>
 		ReaderTransceiveErrorTagNotConnected,
+		/// <summary>The packet length exceeded the limit.</summary>
 		ReaderTransceiveErrorPacketTooLong = 105,
 
 		/// <summary>The session was canceled by the user.</summary>
@@ -52,9 +61,13 @@ namespace CoreNFC {
 		/// <summary>The command configuration for the tag included invalid values.</summary>
 		TagCommandConfigurationErrorInvalidParameters = 300,
 
+		/// <summary>The NDEF tag isn't writable.</summary>
 		NdefReaderSessionErrorTagNotWritable = 400,
+		/// <summary>Writing to the NDEF tag failed.</summary>
 		NdefReaderSessionErrorTagUpdateFailure = 401,
+		/// <summary>The NDEF tag's memory is too small to store the data.</summary>
 		NdefReaderSessionErrorTagSizeTooSmall = 402,
+		/// <summary>The NDEF tag doesn't contain an NDEF message.</summary>
 		NdefReaderSessionErrorZeroLengthMessage = 403,
 
 		/// <summary>Location authorization was denied by the user.</summary>
@@ -66,13 +79,16 @@ namespace CoreNFC {
 	}
 
 	//[NoTV, NoMac]
-	/// <summary>Enumerates the kinds of NFC tags that can be read (currently only ISO-15693).</summary>
+	/// <summary>Enumerates the kinds of NFC tags that can be read.</summary>
 	[Native]
 	public enum NFCTagType : ulong {
 		/// <summary>An ISO-15693 vicinity card.</summary>
 		Iso15693 = 1,
+		/// <summary>A FeliCa tag.</summary>
 		FeliCa = 2,
+		/// <summary>An ISO 14443-4 type A or type B tag that uses ISO 7816 communication.</summary>
 		Iso7816Compatible = 3,
+		/// <summary>A MIFARE tag based on ISO 14443, such as MIFARE Plus, MIFARE Ultralight or MIFARE DESFire.</summary>
 		MiFare = 4,
 	}
 
@@ -167,16 +183,12 @@ namespace CoreNFC {
 		[Export ("initWithManufacturerCode:customCommandCode:requestParameters:")]
 		NativeHandle Constructor (nuint manufacturerCode, nuint customCommandCode, [NullAllowed] NSData requestParameters);
 
-		/// <param name="manufacturerCode">To be added.</param>
-		/// <param name="customCommandCode">To be added.</param>
-		/// <param name="requestParameters">
-		///           <para>To be added.</para>
-		///           <para tool="nullallowed">This parameter can be <see langword="null" />.</para>
-		///         </param>
-		/// <param name="maximumRetries">To be added.</param>
-		/// <param name="retryInterval">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NFCIso15693CustomCommandConfiguration" /> instance.</summary>
+		/// <param name="manufacturerCode">The manufacturer code.</param>
+		/// <param name="customCommandCode">The custom command code.</param>
+		/// <param name="requestParameters">The custom command's request data, or <see langword="null" /> if there is none.</param>
+		/// <param name="maximumRetries">The maximum number of retries.</param>
+		/// <param name="retryInterval">The retry interval, in seconds.</param>
 		[Export ("initWithManufacturerCode:customCommandCode:requestParameters:maximumRetries:retryInterval:")]
 		NativeHandle Constructor (nuint manufacturerCode, nuint customCommandCode, [NullAllowed] NSData requestParameters, nuint maximumRetries, double retryInterval);
 	}
@@ -204,12 +216,11 @@ namespace CoreNFC {
 		[Export ("initWithRange:chunkSize:")]
 		NativeHandle Constructor (NSRange range, nuint chunkSize);
 
-		/// <param name="range">To be added.</param>
-		/// <param name="chunkSize">To be added.</param>
-		/// <param name="maximumRetries">To be added.</param>
-		/// <param name="retryInterval">To be added.</param>
-		/// <summary>To be added.</summary>
-		/// <remarks>To be added.</remarks>
+		/// <summary>Creates a new <see cref="NFCIso15693ReadMultipleBlocksConfiguration" /> instance.</summary>
+		/// <param name="range">The range.</param>
+		/// <param name="chunkSize">The chunk size.</param>
+		/// <param name="maximumRetries">The maximum number of retries.</param>
+		/// <param name="retryInterval">The retry interval, in seconds.</param>
 		[Export ("initWithRange:chunkSize:maximumRetries:retryInterval:")]
 		NativeHandle Constructor (NSRange range, nuint chunkSize, nuint maximumRetries, double retryInterval);
 	}

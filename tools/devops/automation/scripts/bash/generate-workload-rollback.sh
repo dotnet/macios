@@ -37,6 +37,13 @@ for platform in $DOTNET_PLATFORMS; do
     echo "\"microsoft.net.sdk.$CURRENT_LOWER\": \"$NUGET_VERSION_FULL/$MACIOS_MANIFEST_VERSION_BAND\"," >> "$WORKLOAD_DST"
 done
 
+# Only workloads that use mlaunch depend on the shared Apple tools manifest.
+var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=DOTNET_MOBILE_PLATFORMS)
+if test -n "${var#*=}"; then
+    var=$(make -C "$BUILD_SOURCESDIRECTORY/$BUILD_REPOSITORY_TITLE/tools/devops" print-variable VARIABLE=APPLE_MANIFEST_VERSION_NO_METADATA)
+    echo "\"microsoft.net.sdk.apple\": \"${var#*=}/$MACIOS_MANIFEST_VERSION_BAND\"," >> "$WORKLOAD_DST"
+fi
+
 # Remove the trailing comma from the last entry, because json :/
 sed -i '' '$ s/,$//' "$WORKLOAD_DST"
 

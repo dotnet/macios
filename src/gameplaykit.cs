@@ -29,23 +29,24 @@ namespace GameplayKit {
 	[Native]
 	[Flags]
 	public enum GKMeshGraphTriangulationMode : ulong {
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle vertices.</summary>
 		Vertices = 1 << 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at triangle centers.</summary>
 		Centers = 1 << 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Places graph nodes at the midpoints of triangle edges.</summary>
 		EdgeMidpoints = 1 << 2,
 	}
 
+	/// <summary>Specifies how an R-tree partitions a node when it exceeds its maximum number of children.</summary>
 	[Native]
 	public enum GKRTreeSplitStrategy : long {
-		/// <summary>To be added.</summary>
+		/// <summary>Divides the entries in half by insertion order.</summary>
 		Halve = 0,
-		/// <summary>To be added.</summary>
+		/// <summary>Splits the node using a line that puts half the entries on each side.</summary>
 		Linear = 1,
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses the split whose resulting groups occupy the least area.</summary>
 		Quadratic = 2,
-		/// <summary>To be added.</summary>
+		/// <summary>Chooses the split with the least overlap between the resulting bounding rectangles.</summary>
 		ReduceOverlap = 3,
 	}
 
@@ -128,6 +129,8 @@ namespace GameplayKit {
 		[Export ("rotation")]
 		float Rotation { get; set; }
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 	}
@@ -161,6 +164,8 @@ namespace GameplayKit {
 			set;
 		}
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 	}
@@ -232,6 +237,8 @@ namespace GameplayKit {
 		[Export ("entity", ArgumentSemantic.Weak)]
 		GKEntity Entity { get; }
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 
@@ -278,6 +285,8 @@ namespace GameplayKit {
 		[Export ("removeComponent:")]
 		void RemoveComponent (TComponent component);
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 
@@ -400,6 +409,8 @@ namespace GameplayKit {
 		[Export ("entity")]
 		GKEntity GetEntity ();
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 
@@ -549,10 +560,16 @@ namespace GameplayKit {
 		[Export ("goalToFleeAgent:")]
 		GKGoal GetGoalToFleeAgent (GKAgent agent);
 
+		/// <summary>Gets the goal to avoid obstacles.</summary>
+		/// <param name="obstacles">The obstacles.</param>
+		/// <param name="maxPredictionTime">The max prediction time, in seconds.</param>
 		[Static]
 		[Export ("goalToAvoidObstacles:maxPredictionTime:")]
 		GKGoal GetGoalToAvoidObstacles (GKObstacle [] obstacles, double maxPredictionTime);
 
+		/// <summary>Gets the goal to avoid agents.</summary>
+		/// <param name="agents">The agents.</param>
+		/// <param name="maxPredictionTime">The max prediction time, in seconds.</param>
 		[Static]
 		[Export ("goalToAvoidAgents:maxPredictionTime:")]
 		GKGoal GetGoalToAvoidAgents (GKAgent [] agents, double maxPredictionTime);
@@ -577,14 +594,24 @@ namespace GameplayKit {
 		[Export ("goalToWander:")]
 		GKGoal GetGoalToWander (float speed);
 
+		/// <summary>Gets the goal to intercept agent.</summary>
+		/// <param name="target">The target object.</param>
+		/// <param name="maxPredictionTime">The max prediction time, in seconds.</param>
 		[Static]
 		[Export ("goalToInterceptAgent:maxPredictionTime:")]
 		GKGoal GetGoalToInterceptAgent (GKAgent target, double maxPredictionTime);
 
+		/// <summary>Gets the goal to follow path.</summary>
+		/// <param name="path">The path.</param>
+		/// <param name="maxPredictionTime">The max prediction time, in seconds.</param>
+		/// <param name="forward">Whether to follow the path in the forward direction.</param>
 		[Static]
 		[Export ("goalToFollowPath:maxPredictionTime:forward:")]
 		GKGoal GetGoalToFollowPath (GKPath path, double maxPredictionTime, bool forward);
 
+		/// <summary>Gets the goal to stay on path.</summary>
+		/// <param name="path">The path.</param>
+		/// <param name="maxPredictionTime">The max prediction time, in seconds.</param>
 		[Static]
 		[Export ("goalToStayOnPath:maxPredictionTime:")]
 		GKGoal GetGoalToStayOnPath (GKPath path, double maxPredictionTime);
@@ -1500,6 +1527,8 @@ namespace GameplayKit {
 		[Export ("didEnterWithPreviousState:")]
 		void DidEnter ([NullAllowed] GKState previousState);
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 
@@ -1526,6 +1555,8 @@ namespace GameplayKit {
 		[DesignatedInitializer]
 		NativeHandle Constructor (GKState [] states);
 
+		/// <summary>Updates the object for the specified time.</summary>
+		/// <param name="deltaTimeInSeconds">The delta time in seconds, in seconds.</param>
 		[Export ("updateWithDeltaTime:")]
 		void Update (double deltaTimeInSeconds);
 

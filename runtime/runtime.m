@@ -276,7 +276,7 @@ xamarin_get_nsobject_with_type_for_ptr_created (id self, bool owns, MonoType *ty
 		}
 	}
 
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	MonoObject *rv = xamarin_get_nsobject_with_type (self, rtype, created, exception_gchandle);
 	xamarin_mono_object_release (&rtype);
 	return rv;
@@ -325,7 +325,7 @@ MonoObject *
 xamarin_new_nsobject (id self, MonoClass *klass, GCHandle *exception_gchandle)
 {
 	MonoType *type = mono_class_get_type (klass);
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	xamarin_mono_object_release (&type);
 
 	GCHandle obj = xamarin_create_nsobject (rtype, self, NSObjectFlagsNativeRef, exception_gchandle);
@@ -643,7 +643,7 @@ xamarin_class_get_full_name (MonoClass *klass, GCHandle *exception_gchandle)
 char *
 xamarin_type_get_full_name (MonoType *type, GCHandle *exception_gchandle)
 {
-	MonoReflectionType *rtype = mono_type_get_object (mono_domain_get (), type);
+	MonoReflectionType *rtype = mono_type_get_object (type);
 	char *rv = xamarin_reflection_type_get_full_name (rtype, exception_gchandle);
 	xamarin_mono_object_release (&rtype);
 	return rv;
@@ -765,7 +765,7 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 	if (!xamarin_supports_dynamic_registration) {
 #endif
 		if (xamarin_log_level > 0) {
-			MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
+			MonoReflectionAssembly *rassembly = mono_assembly_get_object (assembly);
 			GCHandle assembly_gchandle = xamarin_gchandle_new ((MonoObject *) rassembly, false);
 			xamarin_mono_object_release (&rassembly);
 
@@ -781,7 +781,7 @@ xamarin_register_monoassembly (MonoAssembly *assembly, GCHandle *exception_gchan
 #endif
 
 #if SUPPORTS_DYNAMIC_REGISTRATION
-	MonoReflectionAssembly *rassembly = mono_assembly_get_object (mono_domain_get (), assembly);
+	MonoReflectionAssembly *rassembly = mono_assembly_get_object (assembly);
 	xamarin_register_assembly (rassembly, exception_gchandle);
 	xamarin_mono_object_release (&rassembly);
 	return *exception_gchandle == INVALID_GCHANDLE;
@@ -1511,16 +1511,12 @@ xamarin_switch_gchandle (id self, bool to_weak)
 	if (to_weak) {
 		free_strong_gchandle (self);
 	} else {
-		MONO_THREAD_ATTACH;
-
 		managed_object = xamarin_gchandle_get_target (old_gchandle);
 		if (managed_object) {
 			if (create_strong_gchandle (self, managed_object)) {
 				xamarin_set_nsobject_flags (managed_object, NSObjectFlagsHasManagedRef);
 			}
 		}
-
-		MONO_THREAD_DETACH;
 		xamarin_mono_object_release (&managed_object);
 
 #if defined(DEBUG_REF_COUNTING)
@@ -1752,7 +1748,7 @@ get_method_block_wrapper_creator (MonoMethod *method, int par, GCHandle *excepti
 		return rv;
 	}
 
-	MonoReflectionMethod *reflection_method = mono_method_get_object (mono_domain_get (), method, NULL);
+	MonoReflectionMethod *reflection_method = mono_method_get_object (method, NULL);
 	res = xamarin_get_block_wrapper_creator (reflection_method, (int) par, exception_gchandle);
 	xamarin_mono_object_release (&reflection_method);
 
@@ -1832,7 +1828,7 @@ cleanup:
 id
 xamarin_get_block_for_delegate (MonoMethod *method, MonoObject *delegate, const char *signature, guint32 token_ref, GCHandle *exception_gchandle)
 {
-	MonoReflectionMethod *reflection_method = mono_method_get_object (mono_domain_get (), method, NULL);
+	MonoReflectionMethod *reflection_method = mono_method_get_object (method, NULL);
 	id rv = xamarin_create_delegate_proxy (reflection_method, delegate, signature, token_ref, exception_gchandle);
 	xamarin_mono_object_release (&reflection_method);
 	return rv;
@@ -1928,8 +1924,8 @@ xamarin_process_nsexception (NSException *ns_exception)
 	xamarin_process_nsexception_using_mode (ns_exception, false, NULL);
 }
 
-void
-xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwManagedAsDefault, GCHandle *output_exception)
+static void
+xamarin_process_nsexception_using_mode_impl (NSException *ns_exception, bool throwManagedAsDefault, GCHandle *output_exception, bool managed_pending)
 {
 	XamarinGCHandle *exc_handle;
 	GCHandle exception_gchandle = INVALID_GCHANDLE;
@@ -1993,7 +1989,9 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 
 		if (output_exception == NULL) {
 			MonoObject *exc = xamarin_gchandle_get_target (handle);
-			mono_runtime_set_pending_exception ((MonoException *) exc, false);
+			// managed_pending selects where the exception is stored: in macios' own storage (checked by
+			// the optimized message-send wrappers), or in the runtime's (checked automatically after libobjc calls).
+			xamarin_bridge_set_pending_exception (exc, managed_pending);
 			xamarin_mono_object_release (&exc);
 			xamarin_gchandle_free (handle);
 		} else {
@@ -2005,6 +2003,18 @@ xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwMan
 		xamarin_assertion_message ("Aborting due to unhandled Objective-C exception:\n%s\n", [[ns_exception description] UTF8String]);
 		break;
 	}
+}
+
+void
+xamarin_process_nsexception_using_mode (NSException *ns_exception, bool throwManagedAsDefault, GCHandle *output_exception)
+{
+	xamarin_process_nsexception_using_mode_impl (ns_exception, throwManagedAsDefault, output_exception, false);
+}
+
+void
+xamarin_process_nsexception_with_managed_pending (NSException *ns_exception, bool throwManagedAsDefault, GCHandle *output_exception)
+{
+	xamarin_process_nsexception_using_mode_impl (ns_exception, throwManagedAsDefault, output_exception, true);
 }
 
 // Since this method may not return, it will release the given exception object.
@@ -2057,8 +2067,6 @@ xamarin_process_managed_exception (MonoObject *exception)
 			NSString *reason;
 			NSDictionary *userInfo;
 			char *fullname;
-			MONO_THREAD_ATTACH;
-			
 			fullname = xamarin_get_object_type_fullname (handle, &exception_gchandle);
 			if (exception_gchandle != INVALID_GCHANDLE) {
 				PRINT (PRODUCT ": Got an exception when trying to get the typename for an exception (this exception will be ignored):");
@@ -2081,9 +2089,7 @@ xamarin_process_managed_exception (MonoObject *exception)
 			}
 
 			userInfo = [NSDictionary dictionaryWithObject: [XamarinGCHandle createWithHandle: handle] forKey: @"XamarinManagedExceptionHandle"];
-			
-			MONO_THREAD_DETACH;
-			
+
 			ns_exc = [[NSException alloc] initWithName: name reason: reason userInfo: userInfo];
 		}
 

@@ -11,7 +11,6 @@ public class BindingTouchConfig {
 	public bool DeleteTemporaryFiles = true;
 	public bool IsDebug = false;
 	public bool IsExternal = false;
-	public bool IsPublicMode = true;
 	public bool? OmitStandardLibrary = null;
 	public bool? InlineSelectors = null;
 	public List<string> LinkWith = new ();

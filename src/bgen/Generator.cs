@@ -58,7 +58,6 @@ using Xamarin.Utils;
 #nullable enable
 
 public partial class Generator : IMemberGatherer {
-	internal bool IsPublicMode;
 	internal const string NativeHandleType = "NativeHandle";
 	BindingTouch BindingTouch;
 	BGenFrameworks Frameworks { get { return BindingTouch.Frameworks!; } }
@@ -200,6 +199,9 @@ public partial class Generator : IMemberGatherer {
 		// formatted: used as an actual type name
 		// !formatted: used in the method name
 		if (mai.IsAligned)
+			return "IntPtr";
+
+		if (mai.IsPointerArray)
 			return "IntPtr";
 
 		if (mai.Type.IsEnum)
@@ -407,7 +409,7 @@ public partial class Generator : IMemberGatherer {
 		return type.Assembly.GetType (type.FullName + "Extensions") is not null;
 	}
 
-	string GetToBindAsWrapper (MethodInfo mi, MemberInformation? minfo = null, ParameterInfo? pi = null)
+	void AppendToBindAsConversion (MethodInfo mi, string? name, StringBuilder convs, StringBuilder disposes, MemberInformation? minfo = null, ParameterInfo? pi = null)
 	{
 		BindAsAttribute attrib;
 		Type originalType;
@@ -439,6 +441,7 @@ public partial class Generator : IMemberGatherer {
 		var parameterName = pi is not null ? pi.Name.GetSafeParamName () : "value";
 		var denullify = isNullable ? ".Value" : string.Empty;
 		var nullCheck = isNullable ? $"{parameterName} is null ? null : " : string.Empty;
+		var ownsWrapper = true;
 
 		if (isNullable || !isValueType)
 			temp = string.Format ("{0} is null ? null : ", parameterName);
@@ -454,6 +457,7 @@ public partial class Generator : IMemberGatherer {
 				throw GetBindAsException ("box", retType.Name, originalType.Name, "container", minfo?.mi, pi);
 			}
 		} else if (originalType == TypeCache.NSString && IsSmartEnum (retType)) {
+			ownsWrapper = false;
 			temp = isNullable ? $"{parameterName} is null ? null : " : string.Empty;
 			temp += $"{TypeManager.FormatType (retType.DeclaringType, retType)}Extensions.GetConstant ({parameterName}{denullify});";
 		} else if (originalType.IsArray && originalType.GetArrayRank () == 1) {
@@ -484,7 +488,10 @@ public partial class Generator : IMemberGatherer {
 		} else
 			throw new BindingException (1048, true, retType.Name);
 
-		return temp;
+		var wrapperName = $"nsb_{name}";
+		convs.AppendLine ($"{(ownsWrapper ? "using " : "")}var {wrapperName} = {temp}");
+		if (!ownsWrapper)
+			disposes.AppendLine ($"GC.KeepAlive ({wrapperName});");
 	}
 
 	string GetFromBindAsWrapper (MemberInformation minfo, out string suffix)
@@ -632,6 +639,7 @@ public partial class Generator : IMemberGatherer {
 		pars.Add (new TrampolineParameterInfo ("IntPtr", "block"));
 		var parameters = mi.GetParameters ();
 		foreach (var pi in parameters) {
+			ValidatePointerParameter (pi);
 			var isForced = HasForcedAttribute (pi, out var isForcedOwns);
 
 			if (pi != parameters [0])
@@ -838,6 +846,14 @@ public partial class Generator : IMemberGatherer {
 
 		var safe_name = pi.Name.GetSafeParamName ();
 
+		if (AttributeManager.HasAttribute<PointerAsArrayAttribute> (pi)) {
+			var elementType = TypeManager.FormatType (mi.DeclaringType, pi.ParameterType.GetElementType () ??
+				throw InvalidPointerParameter (pi, "The parameter must have a struct element type."));
+			by_ref_init.AppendLine ($"fixed ({elementType}* {safe_name}__pointer = {safe_name}) {{");
+			post_return.AppendLine ("}");
+			return $"(IntPtr) {safe_name}__pointer";
+		}
+
 		if (TypeManager.IsWrappedType (pi.ParameterType))
 			return safe_name + "__handle__";
 
@@ -1027,6 +1043,7 @@ public partial class Generator : IMemberGatherer {
 			sb.Append ("_stret");
 
 		foreach (var pi in mi.GetParameters ()) {
+			ValidatePointerParameter (pi);
 			if (IsTarget (pi))
 				continue;
 			sb.Append ("_");
@@ -1338,10 +1355,9 @@ public partial class Generator : IMemberGatherer {
 		return rv;
 	}
 
-	public Generator (BindingTouch binding_touch, Api api, bool is_public_mode, bool external, bool debug)
+	public Generator (BindingTouch binding_touch, Api api, bool external, bool debug)
 	{
 		BindingTouch = binding_touch;
-		IsPublicMode = is_public_mode;
 		this.external = external;
 		this.debug = debug;
 		this.api = api;
@@ -1474,6 +1490,8 @@ public partial class Generator : IMemberGatherer {
 					} else if (attr is FactoryAttribute) {
 						continue;
 					} else if (attr is FactoryMethodAttribute) {
+						continue;
+					} else if (attr is AlwaysReturnNewInstanceAttribute) {
 						continue;
 					} else if (attr is AbstractAttribute) {
 						if (mi.DeclaringType == t)
@@ -2964,6 +2982,7 @@ public partial class Generator : IMemberGatherer {
 		int parCount = parameters.Length;
 		for (int pari = 0; pari < parCount; pari++) {
 			var pi = parameters [pari];
+			ValidatePointerParameter (pi);
 
 			if (comma)
 				sb.Append (", ");
@@ -3013,7 +3032,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				sb.Append (TypeManager.FormatType (declaringType, parType, nullabilityBytes));
 				// some `IntPtr` are decorated with `[NullAttribute]`
-				if (!parType.IsValueType) {
+				if (!parType.IsValueType && !parType.IsPointer) {
 					if (AttributeManager.IsNullable (pi)) {
 						sb.Append ('?');
 					} else if (pi.Position == 0 && mi is MethodInfo minfo) {
@@ -3042,6 +3061,18 @@ public partial class Generator : IMemberGatherer {
 		print (w, "");
 	}
 
+	bool AlwaysReturnsNewInstance (MethodInfo mi, MemberInformation? minfo)
+	{
+		var alwaysReturnNewInstance = AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (mi.ReturnParameter)
+			|| (mi.IsSpecialName && mi.Name.StartsWith ("get_", StringComparison.Ordinal)
+				&& AttributeManager.HasAttribute<AlwaysReturnNewInstanceAttribute> (minfo?.Property ?? GetProperty (mi, getter: true, setter: false)));
+		if (alwaysReturnNewInstance && (!TypeManager.IsWrappedType (mi.ReturnType) || IsProtocolInterface (mi.ReturnType)
+			|| AttributeManager.HasAttribute<AbstractAttribute> (mi.ReturnType)
+			|| TypeManager.IsDictionaryContainerType (mi.ReturnType) || minfo?.is_bindAs == true))
+			throw new BindingException (1132, true, mi.DeclaringType, mi.Name);
+		return alwaysReturnNewInstance;
+	}
+
 	//
 	// Given a method info that has a return value, produce the text necessary on
 	// both sides of a call to wrap the result into user-facing MonoTouch types.
@@ -3059,7 +3090,15 @@ public partial class Generator : IMemberGatherer {
 
 		var mai = new MarshalInfo (this, mi);
 		var owns = (minfo?.is_return_release == true) || (minfo?.is_forced_owns == true) ? "true" : "false";
-		if (GetNativeEnumToManagedExpression (mi.ReturnType, out cast_a, out cast_b, out var _, postproc)) {
+		if (AlwaysReturnsNewInstance (mi, minfo)) {
+			var returnType = TypeManager.FormatType (minfo?.type ?? declaringType, mi.ReturnType);
+			// Evaluate the native call once, and balance ownership after the handle constructor retains it.
+			cast_a = $"((Func<NativeHandle, {returnType}?>) (handle => {{ if (handle == NativeHandle.Zero) return null; var result = new {returnType} (handle);";
+			if (owns == "true" || AttributeManager.HasAttribute<ReleaseAttribute> (mi.ReturnParameter))
+				cast_a += " result.DangerousRelease ();";
+			cast_a += " return result; })) (";
+			cast_b = ")!";
+		} else if (GetNativeEnumToManagedExpression (mi.ReturnType, out cast_a, out cast_b, out var _, postproc)) {
 			// we're done here
 		} else if (mi.ReturnType.IsEnum) {
 			cast_a = "(" + TypeManager.FormatType (minfo?.type ?? mi.DeclaringType, mi.ReturnType) + ") ";
@@ -3451,8 +3490,10 @@ public partial class Generator : IMemberGatherer {
 				convs.AppendFormat (GenerateMarshalString (probe_null), pi.Name, pi.Name.GetSafeParamName ());
 				disposes.AppendFormat (GenerateDisposeString (probe_null), pi.Name);
 			} else if (mai.Type.TryIsArray (out var etype)) {
-				if (HasBindAsAttribute (pi)) {
-					convs.AppendFormat ("using var nsb_{0} = {1}\n", pi.Name, GetToBindAsWrapper (mi, null, pi));
+				if (mai.IsPointerArray) {
+					// The array is pinned by MarshalParameter instead of converted to NSArray.
+				} else if (HasBindAsAttribute (pi)) {
+					AppendToBindAsConversion (mi, pi.Name, convs, disposes, pi: pi);
 				} else if (HasBindAsAttribute (propInfo)) {
 					disposes.AppendFormat ("\nnsb_{0}?.Dispose ();", propInfo.Name);
 				} else if (etype == TypeCache.System_String) {
@@ -3490,7 +3531,7 @@ public partial class Generator : IMemberGatherer {
 			} else if (pi.ParameterType.IsGenericParameter) {
 				//				convs.AppendFormat ("{0}.Handle", pi.Name.GetSafeParamName ());
 			} else if (HasBindAsAttribute (pi)) {
-				convs.AppendFormat ("using var nsb_{0} = {1}\n", pi.Name, GetToBindAsWrapper (mi, null, pi));
+				AppendToBindAsConversion (mi, pi.Name, convs, disposes, pi: pi);
 			} else if (mai.Type.TryIsPointer (out var pointerElementType) && pointerElementType.IsValueType) {
 				// nothing to do
 			} else {
@@ -3585,6 +3626,7 @@ public partial class Generator : IMemberGatherer {
 
 		foreach (var pi in mi.GetParameters ()) {
 			var safe_name = pi.Name.GetSafeParamName ();
+			ValidatePointerParameter (pi);
 			if (!BindThirdPartyLibrary) {
 				if (!mi.IsSpecialName && IsModel (pi.ParameterType)) {
 					// don't warn on obsoleted API, there's likely a new version that fix this
@@ -3612,6 +3654,16 @@ public partial class Generator : IMemberGatherer {
 			} else if (needs_null_check && !allowNullString) {
 				print ("if ({0} is null)", safe_name);
 				print ("\tObjCRuntime.ThrowHelper.ThrowArgumentNullException (nameof ({0}));", safe_name);
+			}
+			if (AttributeManager.HasAttribute<PointerAsArrayAttribute> (pi)) {
+				var (length, signed) = GetPointerArrayLength (mi, pi);
+				var lengthParameter = AttributeManager.GetOneCustomAttribute<PointerAsArrayAttribute> (pi).LengthFromParameter;
+				var invalidArgument = lengthParameter is null ? safe_name : lengthParameter.GetSafeParamName ();
+				var lengthName = $"__pointer_array_length_{pi.Position}";
+				print ($"var {lengthName} = {length};");
+				var negativeCheck = signed ? $"{lengthName} < 0 || " : "";
+				print ($"if ({negativeCheck}(ulong) {lengthName} > (ulong) ({safe_name}?.LongLength ?? 0))");
+				print ($"\tthrow new ArgumentOutOfRangeException (nameof ({invalidArgument}));");
 			}
 		}
 	}
@@ -3672,6 +3724,8 @@ public partial class Generator : IMemberGatherer {
 	//
 	public void GenerateMethodBody (MemberInformation minfo, MethodInfo mi, string? sel, bool null_allowed_override, string? var_name, BodyOption body_options, PropertyInfo? propInfo = null)
 	{
+		if (mi.ReturnType == TypeCache.System_Void || mi.Name == "Constructor")
+			AlwaysReturnsNewInstance (mi, minfo);
 		var type = minfo.type;
 		var category_type = minfo.category_extension_type;
 		var is_appearance = minfo.is_appearance;
@@ -3718,7 +3772,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		if (propInfo is not null && IsSetter (mi) && HasBindAsAttribute (propInfo)) {
-			convs.AppendFormat ("using var nsb_{0} = {1}\n", propInfo.Name, GetToBindAsWrapper (mi, minfo, null));
+			AppendToBindAsConversion (mi, propInfo.Name, convs, disposes, minfo);
 		}
 
 		if (convs.Length > 0)
@@ -4352,6 +4406,7 @@ public partial class Generator : IMemberGatherer {
 		}
 
 		if (generate_getter) {
+			minfo.is_return_release = getter is not null && AttributeManager.HasAttribute<ReleaseAttribute> (getter.ReturnParameter);
 			var ba = GetBindAttribute (getter);
 			var sel = ba is not null ? ba.Selector! : export?.Selector!;
 
@@ -4361,6 +4416,8 @@ public partial class Generator : IMemberGatherer {
 				PrintExport (minfo, sel, export!.ArgumentSemantic);
 			}
 
+			if (minfo.is_return_release)
+				print ("[return: ReleaseAttribute ()]");
 			PrintAttributes (pi.GetGetMethod (), platform: true, preserve: true, advice: true, notImplemented: true, inlinedType: inlinedType, dynamicDependency: true);
 			if (minfo.is_protocol_member && !minfo.is_static) {
 				print ("get {");
@@ -4396,6 +4453,7 @@ public partial class Generator : IMemberGatherer {
 				}
 				print ("}\n");
 			}
+			minfo.is_return_release = false;
 		}
 		if (generate_setter) {
 			var ba = GetBindAttribute (setter);
@@ -4994,10 +5052,10 @@ public partial class Generator : IMemberGatherer {
 	}
 
 	// A [FactoryMethod] can only be applied to an Objective-C 'init' selector: either "init"
-	// itself, or a selector that starts with "init" followed by an uppercase letter.
+	// itself (including "init:"), or a selector that starts with "init" followed by an uppercase letter.
 	static bool IsInitSelector (string selector)
 	{
-		if (selector == "init")
+		if (selector == "init" || selector.StartsWith ("init:", StringComparison.Ordinal))
 			return true;
 		return selector.Length > 4 && selector.StartsWith ("init", StringComparison.Ordinal) && char.IsUpper (selector [4]);
 	}
@@ -5536,6 +5594,10 @@ public partial class Generator : IMemberGatherer {
 				print ($"///   <para>The extension methods for <see cref=\"I{TypeName}\" /> interface allow developers to treat instances of the interface as having all the optional methods of the original {protocol_name} protocol. Since the interface only contains the required members, these extension methods allow developers to call the optional members of the protocol.</para>");
 				print ($"/// </remarks>");
 			}
+			// Extension methods without availability attributes of their own don't get the protocol's availability.
+			// Copy it if the protocol is deprecated or obsoleted, or any attribute has a version above the minimum OS version.
+			if (GetPlatformAttributesToPrint (type, null, null).Any (v => v.AvailabilityKind is AvailabilityKind.Deprecated or AvailabilityKind.Obsoleted || (v.Version is not null && v.Version > Xamarin.SdkVersions.GetMinVersion (v.Platform.AsApplePlatform ()))))
+				PrintPlatformAttributes (type);
 			PrintAttributes (type, preserve: true, advice: true);
 			print ("{1} unsafe static partial class {0}_Extensions {{", TypeName, class_visibility);
 			indent++;

@@ -503,103 +503,109 @@ namespace CoreVideo {
 		NSString HorizontalDisparityAdjustmentKey { get; }
 	}
 
+	/// <summary>Enumerates the transfer functions that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferTransferFunction)" /> and <see cref="CoreVideo.CVImageBuffer.GetTransferFunctionOption(System.Int32)" /> to convert between these values and their standard integer code points. Some values don't have their own code point, so converting a value to a code point and back doesn't always return the original value.</remarks>
 	enum CVImageBufferTransferFunction {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function is unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_240M_1995")]
 		Smpte240M1995,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The transfer function is a gamma curve, whose value is specified by the <see cref="CoreVideo.CVImageBuffer.GammaLevelKey" /> attachment.</summary>
 		[Field ("kCVImageBufferTransferFunction_UseGamma")]
 		UseGamma,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 transfer function. This is equivalent to <see cref="CoreVideo.CVImageBufferTransferFunction.ItuR709_2" />, which is preferred.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_2020")]
 		ItuR2020,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE ST 428-1 transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_ST_428_1")]
 		SmpteST428_1,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The IEC 61966-2-1 sRGB or sYCC transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_sRGB")]
 		SRgb,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE ST 2084 perceptual quantizer (PQ) transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ")]
 		SmpteST2084PQ,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2100 hybrid log-gamma (HLG) transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_ITU_R_2100_HLG")]
 		ItuR2100Hlg,
 
-		/// <summary>To be added.</summary>
+		/// <summary>A linear transfer function.</summary>
 		[Field ("kCVImageBufferTransferFunction_Linear")]
 		Linear,
 	}
 
+	/// <summary>Enumerates the color primaries that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferColorPrimaries)" /> and <see cref="CoreVideo.CVImageBuffer.GetColorPrimariesOption(System.Int32)" /> to convert between these values and their standard integer code points.</remarks>
 	enum CVImageBufferColorPrimaries {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The color primaries are unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The DCI-P3 color primaries, with the DCI white point.</summary>
 		[Field ("kCVImageBufferColorPrimaries_DCI_P3")]
 		DciP3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_ITU_R_2020")]
 		ItuR2020,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P3 color primaries, with the D65 white point.</summary>
 		[Field ("kCVImageBufferColorPrimaries_P3_D65")]
 		P3D65,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The EBU Tech. 3213 color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_EBU_3213")]
 		Ebu3213,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE C color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_SMPTE_C")]
 		SmpteC,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P22 phosphor color primaries.</summary>
 		[Field ("kCVImageBufferColorPrimaries_P22")]
 		P22,
 	}
 
+	/// <summary>Enumerates the matrices used to convert between YCbCr and RGB that can be specified for an image buffer.</summary>
+	/// <remarks>Use <see cref="CoreVideo.CVImageBuffer.GetCodePoint(CoreVideo.CVImageBufferYCbCrMatrix)" /> and <see cref="CoreVideo.CVImageBuffer.GetYCbCrMatrixOption(System.Int32)" /> to convert between these values and their standard integer code points. Some values don't have their own code point, so converting a value to a code point and back doesn't always return the original value.</remarks>
 	enum CVImageBufferYCbCrMatrix {
 
-		/// <summary>To be added.</summary>
+		/// <summary>The YCbCr matrix is unknown. This corresponds to code point 2.</summary>
 		[Field (null)]
 		Unknown = 2, // 2 (the code point for "unknown")
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.709-2 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_709_2")]
 		ItuR709_2,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.601-4 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_601_4")]
 		ItuR601_4,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The SMPTE 240M-1995 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_SMPTE_240M_1995")]
 		Smpte240M1995,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The DCI-P3 YCbCr matrix. This value is no longer supported.</summary>
 		[Deprecated (PlatformName.iOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "This API is no longer supported.")]
@@ -607,7 +613,7 @@ namespace CoreVideo {
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "This API is no longer supported.")]
 		DciP3,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The P3 D65 YCbCr matrix. This value is no longer supported.</summary>
 		[Deprecated (PlatformName.iOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.TvOS, 14, 0, message: "This API is no longer supported.")]
 		[Deprecated (PlatformName.MacOSX, 11, 0, message: "This API is no longer supported.")]
@@ -615,7 +621,7 @@ namespace CoreVideo {
 		[Deprecated (PlatformName.MacCatalyst, 14, 0, message: "This API is no longer supported.")]
 		P3D65,
 
-		/// <summary>To be added.</summary>
+		/// <summary>The ITU-R BT.2020 YCbCr matrix.</summary>
 		[Field ("kCVImageBufferYCbCrMatrix_ITU_R_2020")]
 		ItuR2020,
 	}
